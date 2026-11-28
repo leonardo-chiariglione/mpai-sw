@@ -188,11 +188,14 @@ static class MmmAccount
         }
     }
 
-    // THE WORLD IN ITS OWN EDGE WINDOW, opened by Thalia (not by the page: no pop-up to allow), in the Edge profile of Thalia, which keeps the Personae it downloaded - the second time
+    // THE WORLD IN ITS OWN EDGE WINDOW, opened by Thalia (not by the page: no pop-up to allow), in an Edge profile kept for the world, which keeps the Personae it downloaded - the second time
     // nothing is downloaded again - and the permission for the microphone.
     private static void OpenWorld(string url)
     {
-        var profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Thalia", "edge");
+        // A PROFILE OF ITS OWN, NOT THALIA'S KIOSK (2026-11-28, the author: "i can only commute between mmm and thalia without any possibility to escape"): in the profile of
+        // Thalia's full-screen kiosk the world became a second kiosk window - no title bar, nothing to minimise or close it with; Return to Windows only uncovered it. In its own
+        // profile it is an ordinary window: its title bar minimises and closes it, and the profile keeps the Personae it downloaded (the kiosk's is InPrivate and keeps nothing).
+        var profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Thalia", "edge-world");
         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("msedge", $"--user-data-dir=\"{profile}\" --no-first-run --no-default-browser-check --start-maximized --app=\"{url}\"") { UseShellExecute = true }); }
         catch (Exception e) { Console.WriteLine("opening the world: " + e.Message); }
     }
