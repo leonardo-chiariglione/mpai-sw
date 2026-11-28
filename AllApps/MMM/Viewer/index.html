@@ -682,7 +682,14 @@ async function resumeWith(token, p) {
 // password (Register again, with its credentials). A Visitor gives its first name, last name and a password; a Participant or an Officer an email and an organisation too. A person
 // invited by the chair has its name already; a visitor, whom nobody named, is the name it registers with (its letters). Thalia, the person's own User, may open this page already
 // entered: it gives the User's token after #mmm-token= (never sent to the server in the address; removed from it at once).
-const fromThalia = (() => { const h = new URLSearchParams(location.hash.slice(1)); const t = h.get('mmm-token'), u = h.get('mmm-user'); if (t) history.replaceState(null, '', location.pathname + location.search); return t && u ? { token: t, user: u } : null; })();
+// THALIA'S ENTRY SURVIVES A RELOAD (2026-11-28, the author pressed F5 and got the registration form: "I AM ALREADY REGISTERED WITH THALIA"): the token Thalia gives in the address is
+// taken out of the address and kept for this window (sessionStorage: this window only, gone when it closes), so that F5 enters again as the same User.
+const fromThalia = (() => {
+  const h = new URLSearchParams(location.hash.slice(1)); let t = h.get('mmm-token'), u = h.get('mmm-user');
+  if (t) { history.replaceState(null, '', location.pathname + location.search); try { sessionStorage.setItem('mmm-thalia', JSON.stringify({ token: t, user: u })); } catch { } }
+  else { try { const k = JSON.parse(sessionStorage.getItem('mmm-thalia') || 'null'); if (k) { t = k.token; u = k.user; } } catch { } }
+  return t && u ? { token: t, user: u } : null;
+})();
 function nameTo(user) { Object.assign(client, { name: user, human: user + '-human', persona: user + '-Persona', personae: [user + '-Persona'] }); }
 const accountId = (first, last) => (first + last).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '');
 async function accountForm(note = '') {
@@ -803,6 +810,8 @@ async function enterWithAccount() {
   let hasAUser = !!info.AUser;
   if (!info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
   if (hasAUser) aUserPanel();
+  // the token the User has now (a Register while choosing the Persona or deploying the A-User gives a new one) is the one a reload enters with
+  if (fromThalia) try { sessionStorage.setItem('mmm-thalia', JSON.stringify({ token: client.token, user: client.name })); } catch { }
   officerOutcome(info); setInterval(async () => officerOutcome(await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)), 30000);
   if (info.AccountLevelName === 'MMM Manager') managerButton();
   const q = new URLSearchParams(location.search);
