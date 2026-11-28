@@ -92,6 +92,9 @@ public sealed class TaxiService(HttpClient http, MInstance m)
             foreach (var (taxi, _, _, _) in Taxis.Bays)
                 if ((string?)m.Get(taxi)?.Properties["Occupancy"] == "Occupied" && m.HoldersOf(taxi).FirstOrDefault(h => h != Taxis.Service && string.Join(" ", m.RightsOf(h).Select(r => r.ToJsonString())).Contains($"Taxi-Hire-{taxi}-")) is { } holder)
                     hiredBy[taxi] = holder;
+            // the taxi operator's own driver (CAV-TaxiDriver, started by this server: TaxiDrivers) stopped with the server - its taxi is taken back to its bay, Free (2026-11-28,
+            // the author: "I don't see any taxi" - Taxi-1 had stayed where its driver left it); a CAV Process of someone else may still be running and keeps its taxi
+            foreach (var (taxi, process) in hiredBy.Where(h => h.Value == "CAV-TaxiDriver").ToList()) await ReleaseAsync(taxi, process);
         }
         foreach (var (id, from) in m.InboxWithSenders(Taxis.Service))
         {

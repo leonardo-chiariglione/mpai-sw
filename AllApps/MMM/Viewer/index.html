@@ -1655,7 +1655,9 @@ function startTaxi() {
   // FROM THALIA'S CAV ENTRY (2026-11-28, M3329): the address says go=taxi - the Persona is taken to the taxi rank, beside the first bay, facing the taxi (an MM-Move on the Square).
   if (new URLSearchParams(location.search).get('go') === 'taxi' && !client.atRank && client.loc === 'MVS' && W?.city?.taxiRank?.bays?.length) {
     client.atRank = true;
-    const bay = W.city.taxiRank.bays[0];
+    // beside a taxi waiting at its bay (a taxi a driver has taken out is not there), the first bay if none is seen yet
+    const bays = W.city.taxiRank.bays, at = (b, i) => { const t = drawn.get(`Taxi-${i + 1}`)?.target; return t && Math.hypot(t.x - b.x, -t.z - b.y) < 1.5; };
+    const bay = bays.find(at) ?? bays[0];
     // A FREE PLACE ON THE PAVEMENT (2026-11-28: the author's Persona was put 44 cm behind another one standing at the rank): beside the bay, or the nearest place along the
     // pavement where no other Persona stands within a metre
     const others = [...drawn.entries()].filter(([id, d]) => d.shape === 'persona' && id !== client.persona).map(([, d]) => d.target).filter(Boolean);
