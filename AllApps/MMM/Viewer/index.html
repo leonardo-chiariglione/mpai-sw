@@ -60,7 +60,7 @@
 <body>
 <div id="panel"><h1 id="title">M-Instance</h1><div id="recent" class="muted">waiting for the M-Instance...</div></div>
 <div id="notice"></div>
-<div id="bar"><button id="ghostBtn" style="order:7" title="G">Leave my body</button></div><div id="handsList"></div>
+<div id="bar"><button id="ghostBtn" style="order:7" title="G">Leave my body</button><button id="exitBtn" style="order:99" title="Close the world: your Persona stays where it is">Exit</button></div><div id="handsList"></div>
 <div id="summary" hidden><h2><span id="summaryTitle">Summary</span><span><button id="summaryClose" title="Close this panel">&times;</button><button id="summaryUpdate" title="A new summary, from everything said until now">Update</button></span></h2><div id="summaryText"></div></div>
 <div id="secHelp" hidden><h3 id="secHead">Say to the Secretary</h3>
 <input id="secText" type="text" placeholder="Write to the Secretary, then Enter (for example: raise my hand)" autocomplete="off" style="width:100%;box-sizing:border-box;margin:2px 0 6px;padding:6px 8px;font-size:14px;background:#111;color:#eee;border:1px solid #f2c94c;border-radius:6px">
@@ -452,6 +452,9 @@ function sitPose(g, on) {
 // board is): the board draws them as they now are and presses them.
 const BOARD_TOP = 0.78 - (0.05 - SIT_DROP);          // the table's top, in the frame of a seated Persona
 const boards = new Map(), ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+// EXIT (2026-11-28, the author: "it is not possible to exit this page. you should add an exit button"): the window of the world closes - Thalia opened it; the Persona stays where it
+// is, as when the window is closed. A window the page may not close (opened by hand in a tab) is told how to close it.
+document.getElementById('exitBtn').onclick = () => { window.close(); setTimeout(() => { if (!window.closed) client.notice = 'This window cannot close itself: close it with Alt+F4 (or close its tab).'; }, 400); };
 const barCells = () => [...document.getElementById('bar').children].map((e, i) => ({ e, i })).sort((a, b) => (+a.e.style.order || 0) - (+b.e.style.order || 0) || a.i - b.i).map(x => x.e);
 function boardFor(id, owner) {
   let b = boards.get(id); if (b) return b;
