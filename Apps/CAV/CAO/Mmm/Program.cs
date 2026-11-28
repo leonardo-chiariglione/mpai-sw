@@ -281,6 +281,7 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
 {
     var seen = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
     string? passenger = null; var sent = 0; var told = 0; var replies = new Dictionary<string, int>(); var heardSpeech = 0; DateTime? waitingSince = null;
+    var paid = new HashSet<string>();                                              // the passengers that paid the fare
     while (!stop.IsCancellationRequested && !cabin.Finished.IsCompleted)
     {
         foreach (var (id, from) in await process.InboxAsync())
@@ -288,6 +289,21 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
             if (!seen.Add(id) || from == Taxis.Service) continue;
             var (http1, item) = await process.ReadAsync(id);
             if (item is null || !item.ToJsonString().Contains("OSD-BSO-V1.5")) continue;
+            // THE FARE (2026-11-28): a passenger is taken only once it has paid the Taxi Service; asked the first time it speaks
+            if (!paid.Contains(from))
+            {
+                var answer = await AskTaxiService(process, seen, $"paid {from}");
+                if (answer != "paid")
+                {
+                    var no = $"Taxi-{from}-{(replies[from] = replies.GetValueOrDefault(from) + 1)}";
+                    var say = new JsonObject { ["Say"] = $"The ride costs {Taxis.Fare} MV$: please pay the fare to the Taxi Service first." };
+                    await process.PerformAsync("MM-Send", Uc2.C(no, to: from, with: [Taxis.Message(no, say.ToJsonString())]));
+                    Console.WriteLine($"  {from} has not paid the fare ({answer ?? "no answer"}): told so");
+                    continue;
+                }
+                paid.Add(from);
+                Console.WriteLine($"  {from} paid the fare ({Taxis.Fare} MV$)");
+            }
             var pcm = await Listen(mmm, token, id, stop);
             if (pcm.Length < 3200) continue;                                       // less than 0.1 s: nothing said
             passenger = from;
@@ -312,6 +328,20 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
         }
         await Task.Delay(300, CancellationToken.None);
     }
+}
+
+// A question to the Taxi Service (MM-Send) and its answer, the text of the Message it sends back; null when it says nothing within 10 s.
+static async Task<string?> AskTaxiService(MmmClient process, HashSet<string> seen, string question)
+{
+    var r = await process.PerformAsync("MM-Send", Uc2.C($"Msg-{process.ProcessID}-ask-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: Taxis.Service, with: [Taxis.Message($"Msg-{process.ProcessID}-ask", question)]));
+    if (r.Http != 200) return null;
+    for (var i = 0; i < 50; i++)
+    {
+        await Task.Delay(200);
+        foreach (var (id, sender) in await process.InboxAsync())
+            if (sender == Taxis.Service && seen.Add(id) && (await process.ReadAsync(id)).Item is { } item) return MessageText(item);
+    }
+    return null;
 }
 
 // The data of a Speech Object, as its stream gives them to who may listen: 16 kHz, 16-bit, mono PCM.

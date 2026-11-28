@@ -10,6 +10,8 @@
                        {"Name": "RouteRequest", "Direction": "Input", "DataType": "CAV-INT-V2.0", "IsOptional": true, "Depth": 4, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "RouteResponse", "Direction": "Output", "DataType": "CAV-INT-V2.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "Route", "Direction": "Output", "DataType": "CAV-RTE-V2.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                       {"Name": "AMSDataIn", "Direction": "Input", "DataType": "CAV-AMD-V2.0", "IsOptional": true, "Depth": 1, "Overflow": "DropOldest", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                       {"Name": "AMSDataOut", "Direction": "Output", "DataType": "CAV-AMD-V2.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "AMSHCIMessageOut", "Direction": "Output", "DataType": "CAV-AHM-V2.0", "IsOptional": true, "Depth": 4, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "DomainKnowledge", "Direction": "Output", "DataType": "MMC-DKN-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "PassengerRequest", "Direction": "Input", "DataType": "MMC-DKN-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false}],

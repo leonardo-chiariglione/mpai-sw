@@ -8,7 +8,7 @@ using Mpai.Cav.Ess;
 
 namespace Mpai.Cav.Ams;
 
-// AMS MEMORY, STAGE 1 (CAV-AMM; M3233 3.8). Every decision the AMS takes - Route,
+// AMS MEMORY, STAGE 1 (CAV-AMM; M3233 3.8). The CAV's black box. Every decision the AMS takes - Route,
 // Path, Trajectory, Alert, AMS-MAS Message - kept in the Shared Storage of the
 // Module (the author, 2026/11/01: the AMS Data is what is worth recording for the future, and
 // authorised parties may read it; every AMS AIM writes it and reads it), under ams-data/, with the Full Environment Descriptors it was taken on
@@ -28,11 +28,13 @@ public sealed class AmsMemory(string instanceId, ISharedStorage? storage) : IAim
 
     public async Task RunAsync(IAimPorts ports, AimContext context)
     {
-        while (await ports.SelectAsync(-1, (AmsTypes.Route, 1), (AmsTypes.Path, 1), (AmsTypes.Trajectory, 1), (AmsTypes.Alert, 1), (AmsTypes.Message, 1), (AmsTypes.Fed, 1)) is { } port)
+        while (await ports.SelectAsync(-1, (AmsTypes.Route, 1), (AmsTypes.Path, 1), (AmsTypes.Trajectory, 1), (AmsTypes.Alert, 1), (AmsTypes.Message, 1), (AmsTypes.Fed, 1), (AmsTypes.Data, 1)) is { } port)
         {
             if (await ports.ReadAsync(port.DataType, 1, 0) is not { } m) continue;
             var json = JsonNode.Parse(m.Json)!;
             if (reason is not null) { context.Report("AMS Data not kept: " + reason); reason = null; }
+            // THE BLACK BOX (2026-11-28): the AMS Data another AIM of the AMS records - Route Selection Planning's decisions - is kept and given out with the rest.
+            if (port.DataType == AmsTypes.Data) { Keep(port.DataType, json); await ports.WriteAsync(AmsTypes.Data, 1, json.ToJsonString()); continue; }
             if (port.DataType != AmsTypes.Message) { Absorb(port.DataType, json); continue; }
             // An AMS-MAS Message: the AMS Data of its instant. What was given out before it - the Route, the Path, the
             // Alerts, the Full Environment Descriptors - is taken in first, whatever order the ports were served in.

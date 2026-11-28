@@ -23,7 +23,9 @@
     { "Name": "RouteRequest"              , "Direction": "Output",  "DataType": "CAV-INT-V2.0",  "Technology": "Software", "Protocol": "", "IsRemote": false },
     { "Name": "Route"                     , "Direction": "Output",  "DataType": "CAV-RTE-V2.0",  "Technology": "Software", "Protocol": "", "IsRemote": false },
     { "Name": "RoadStateBusIn" , "Direction": "Input",  "DataType": "CAV-RDS-V2.0", "IsOptional": true, "AcceptedTransports": [ "Bus" ], "Technology": "Software", "Protocol": "", "IsRemote": false },
-    { "Name": "RoadStateBusOut", "Direction": "Output", "DataType": "CAV-RDS-V2.0", "IsOptional": true, "Transport": "Bus", "Technology": "Software", "Protocol": "", "IsRemote": false }
+    { "Name": "RoadStateBusOut", "Direction": "Output", "DataType": "CAV-RDS-V2.0", "IsOptional": true, "Transport": "Bus", "Technology": "Software", "Protocol": "", "IsRemote": false },
+    { "Name": "AMSDataIn", "Direction": "Input", "DataType": "CAV-AMD-V2.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false },
+    { "Name": "AMSDataOut", "Direction": "Output", "DataType": "CAV-AMD-V2.0", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false }
   ],
 
   "SubAIMs":  [ ],

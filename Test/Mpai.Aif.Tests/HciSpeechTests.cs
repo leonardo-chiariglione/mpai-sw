@@ -78,6 +78,7 @@ public class HciSpeechTests
         public readonly List<string> Turns = [];
         public readonly List<JsonNode> Sent = [];
         public readonly List<double> Seconds = [];
+        public readonly List<(JsonNode? Record, bool Requested)> Recorded = [];      // each turn's HCI Data (HCI Memory), and whether the turn sent a Passenger Request
 
         public Cabin()
         {
@@ -106,6 +107,7 @@ public class HciSpeechTests
             var speech = TestAvatar.Speech(r);
             var sent = r.ByType("MMC-DKN-V2.5") is { } a ? JsonNode.Parse(a) : null;          // the Passenger Request
             if (sent is not null) Sent.Add(sent);
+            Recorded.Add((r.ByType("MMC-HMD-V2.5") is { } h ? JsonNode.Parse(h) : null, sent is not null));
             Turns.Add($"{said} | heard: {recognised ?? "-"} | answered: {reply ?? "-"} ({speech?.Data.Length ?? 0} bytes of speech){(sent is null ? "" : " | requested " + Asked(sent))} | {clock.Elapsed.TotalSeconds:0.0} s");
             return (recognised, reply, speech, sent);
         }
@@ -183,6 +185,9 @@ public class HciSpeechTests
             report[voice] = cabin.Turns;
             report[$"{voice}: a turn"] = $"median {cabin.Seconds.Order().ElementAt(cabin.Seconds.Count / 2):0.0} s, longest {cabin.Seconds.Max():0.0} s";
             sent.AddRange(cabin.Sent);
+            // THE RECORD OF THE DIALOGUE (HCI Memory, 2026-11-28): each turn's HCI Data out of HCI, with the Passenger Request where the turn sent one
+            result[$"{voice}: the dialogue recorded in HCI Data"] = cabin.Recorded.All(x => x.Record is not null && (!x.Requested || x.Record["PassengerRequest"] is not null))
+                ? "every turn, with its Passenger Request" : $"{cabin.Recorded.Count(x => x.Record is not null)} of {cabin.Recorded.Count} turns; {cabin.Recorded.Count(x => x.Requested && x.Record?["PassengerRequest"] is not null)} of {cabin.Recorded.Count(x => x.Requested)} requests";
         }
         var schemas = AIF.Metadata.PublishedSchemas.At(Repository.Schemas);
         var schema = schemas[Path.GetFullPath(Path.Combine(Repository.Schemas, "MMC", "V2.5", "data", "DomainKnowledge.json"))];

@@ -23,7 +23,6 @@
    "Name": "TextDescriptorsObject",
    "Direction": "Input",
    "DataType": "MMC-TDO-V2.5",
-   "IsOptional": true,
    "Technology": "Software",
    "Protocol": "",
    "IsRemote": false
@@ -41,7 +40,6 @@
    "Name": "Intention",
    "Direction": "Input",
    "DataType": "MMC-INT-V2.5",
-   "IsOptional": true,
    "Technology": "Software",
    "Protocol": "",
    "IsRemote": false

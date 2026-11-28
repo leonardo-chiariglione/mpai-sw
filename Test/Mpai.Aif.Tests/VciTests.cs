@@ -99,8 +99,7 @@ public class VciTests
             prompt.Contains("move the violin 1 metre to the left") ? "I moved the violin one metre to the left." : "By how many metres?");
         Assert.Equal(AifError.OK, rig.Start());
 
-        // The application gives the Interface its Application Context (what it can be told to do and how), and then what the scene is, as the answer to a listing.
-        Assert.Equal(AifError.OK, rig.Write("MMC-APC-V2.5", 1, File.ReadAllText(JsiRig.ContextFile)));
+        // The application gives the Interface what the scene is, as the answer to a listing (what it can be told to do and how, its guide, the Interface has from its Access).
         Assert.Equal(AifError.OK, rig.Write(VciRig.Ucm, 1, JsiRig.Context(JsiRig.Scene()).ToJsonString()));
 
         // A person speaks. The words leave as the Heard Text; the command leaves at the Application Command Port.

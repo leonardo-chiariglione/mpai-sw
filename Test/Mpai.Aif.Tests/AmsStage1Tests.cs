@@ -564,11 +564,19 @@ public class AmsStage1Tests
 
             // The AMS Data: one for each AMS-MAS Message, valid, carrying what 3.8 says.
             var schema = AIF.Metadata.PublishedSchemas.At(Repository.Schemas)[Path.GetFullPath(Path.Combine(Repository.Schemas, "CAV2", "V2.0", "data", "AMSData.json"))];
-            var valid = data.Count(d => { using var doc = JsonDocument.Parse(d.ToJsonString()); lock (AIF.Metadata.PublishedSchemas.Lock) return schema.Evaluate(doc.RootElement).IsValid; });
+            // an AMS Data that is not valid is named, with the first thing wrong in it (2026-11-28: one in 42 was, twice, under load, and could not be made again)
+            var wrong = new List<string>();
+            foreach (var d in data)
+            {
+                using var doc = JsonDocument.Parse(d.ToJsonString()); Json.Schema.EvaluationResults r;
+                lock (AIF.Metadata.PublishedSchemas.Lock) r = schema.Evaluate(doc.RootElement, new Json.Schema.EvaluationOptions { OutputFormat = Json.Schema.OutputFormat.List });
+                if (!r.IsValid) wrong.Add($"{d["AMSDataID"]} ({(r.Details ?? []).Where(x => !x.IsValid && x.Errors is not null).SelectMany(x => x.Errors!.Select(e => $"{x.InstanceLocation}: {e.Value}")).FirstOrDefault()})");
+            }
+            var valid = data.Count - wrong.Count;
             var ids = data.Select(d => (string?)d["AMSMASMessage"]?["AMSMASMessageID"]).ToHashSet();
             result["AMS-MAS Messages given out"] = messages.Count > 0 ? "some" : "none";
             result["every AMS-MAS Message has its AMS Data"] = messages.All(m => ids.Contains((string?)m["AMSMASMessageID"])) ? "yes" : "no";
-            result["the AMS Data valid against its schema"] = valid == data.Count && data.Count > 0 ? "all" : $"{valid} of {data.Count}";
+            result["the AMS Data valid against its schema"] = valid == data.Count && data.Count > 0 ? "all" : $"{valid} of {data.Count}; not valid: {string.Join("; ", wrong)}";
             result["each AMS Data carries the Route, the Path, the Trajectory, the FED"] =
                 data.Count > 0 && data.All(d => d["RouteID"] is not null && d["Path"] is not null && d["Trajectory"] is not null && d["FED"] is not null) ? "yes" : "no";
 

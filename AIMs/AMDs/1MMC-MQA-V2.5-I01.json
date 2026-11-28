@@ -15,7 +15,6 @@
    "Name": "InputSelector",
    "Direction": "Input",
    "DataType": "OSD-SEL-V1.5",
-   "IsOptional": true,
    "Technology": "Software",
    "Protocol": "",
    "IsRemote": false

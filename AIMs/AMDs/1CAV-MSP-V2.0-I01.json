@@ -7,7 +7,7 @@
   "ExternalPorts":    [{"Name": "PathResponse", "Direction": "Input", "DataType": "CAV-INT-V2.0", "Depth": 1, "Overflow": "DropOldest", "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "FullEnvironmentDescriptors", "Direction": "Input", "DataType": "CAV-FED-V2.0", "Depth": 16, "Technology": "Software", "Protocol": "", "IsRemote": false},
                        {"Name": "RoadStateBusIn", "Direction": "Input", "DataType": "CAV-RDS-V2.0", "IsOptional": true, "Depth": 1, "Overflow": "DropOldest", "AcceptedTransports": ["Bus"], "Technology": "Software", "Protocol": "", "IsRemote": false},
-                       {"Name": "Trajectory", "Direction": "Output", "DataType": "OSD-TRJ-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                       {"Name": "Trajectory", "Direction": "Output", "DataType": "CAV-TRJ-V2.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
   "SubAIMs":          [],
   "Topology":         [],
   "Implementations":  [{"ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1CAV-MSP-V2.0-I01.json", "BinaryName": "Mpai.Cav.Ams", "Architecture": "x86-64", "OperatingSystem": "Windows", "Version": "1.1", "Source": "AIMStorage"}],

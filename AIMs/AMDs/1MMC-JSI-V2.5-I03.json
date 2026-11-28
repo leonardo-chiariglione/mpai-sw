@@ -30,15 +30,6 @@
       "IsRemote": false
     },
     {
-      "Name": "ApplicationContext",
-      "Direction": "Input",
-      "DataType": "MMC-APC-V2.5",
-      "IsOptional": true,
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "ApplicationCommand",
       "Direction": "Output",
       "DataType": "MMM-UCM-V2.2",

@@ -50,6 +50,15 @@ var driver = holders.OfType<JsonObject>().FirstOrDefault(h => (string?)h["proces
 if (driver is null) { Console.WriteLine($"{taxi} has no driver: no CAV has hired it."); return 1; }
 Console.WriteLine($"{taxi} is driven by {driver}.");
 
+// the fare, paid to the Taxi Service from the User's Wallet (Transact) - unless --no-fare, to see the taxi refuse
+async Task<string> WalletAsync() { var w = (await user.ReadAsync(MInstance.WalletOf(who))).Item; return w?["Value"]?[0]?["Amount"]?.ToString() ?? "no Wallet"; }
+Console.WriteLine($"{who}'s Wallet: {await WalletAsync()} {MInstance.Currency}");
+if (!args.Contains("--no-fare"))
+{
+    var pay = await user.PerformAsync("Transact", Uc2.C(with: [Taxis.FareTransaction($"Fare-{who}-{taxi}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", who)]));
+    Console.WriteLine($"{who} pays the fare of {Taxis.Fare} {MInstance.Currency}: {pay.Http} {pay.Response.PaStatus?.Detail}; the Wallet now {await WalletAsync()} {MInstance.Currency}");
+}
+
 var heard = 0; var n = 0;
 foreach (var line in lines)
 {

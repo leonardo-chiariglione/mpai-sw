@@ -30,6 +30,7 @@
 #      UserID                               who the CAV took the passenger to be
 #      Recognised (OSD-BTO:2)               what the CAV heard
 #      Decision (CAV-AMD)                   the decision of the Autonomous Motion Subsystem on each frame
+#      Dialogue (MMC-HMD)                   the record of the dialogue, from HCI Memory: what the passenger said, the answer, the Passenger Request (2026-11-28)
 #
 #  The vehicle is a device that acts on the world: when the Module stops or degrades, the User Agent
 #  brings it to its safe state - stopped - whatever it was last told (the interlock of the interpreter).
@@ -68,6 +69,7 @@ on Start:
     deliver Recognised     (OSD-BTO-V1.5:2)  to device "Hearing"
 
     deliver Decision       (CAV-AMD-V2.0)    to device "Journal"
+    deliver Dialogue       (MMC-HMD-V2.5)    to device "Journal"
 
     loop until Stop:
         wait 1s

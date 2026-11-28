@@ -1615,6 +1615,7 @@ function pcmSource(b64) {
 // A TAXI (2026-11-28, M3329): the human is the passenger. Near a taxi, the Taxi button starts a dialogue with the CAV Process that drives it - found by the Right to move the taxi the
 // Taxi Service gave it: from then on what the human says goes to that Process alone (MM-Send of its Speech Object), and what the taxi says comes back as Messages "Taxi-<User>-<n>"
 // with its words and its own speech, which are shown and played. Pressed again, the dialogue ends.
+const TAXI_FARE = 5;   // MV$, as the Taxi Service asks (Taxis.Fare)
 function startTaxi() {
   client.taxiStarted = true;
   const b = barAdd(document.createElement('button'), 7);
@@ -1634,9 +1635,21 @@ function startTaxi() {
     if (!n || n.d > 10) { client.notice = 'Walk to a taxi first (within 10 m).'; return; }
     const driver = await driverOf(n.t.ID);
     if (!driver) { client.notice = `${n.t.ID} has no driver now: no CAV has hired it.`; return; }
+    // THE FARE (2026-11-28): 5 MV$, paid from the User's Wallet to the Taxi Service (Transact) before the ride - asked first, with what the Wallet has
+    const wallet = async () => { const r = await fetch(`/api/v2.2/items/Wallet-${encodeURIComponent(client.name)}`, { headers: { Authorization: 'Bearer ' + client.token } }); return r.ok ? (await r.json()).ItemValueOrRef?.[0]?.Value?.[0]?.Amount : null; };
+    const has = await wallet();
+    if (has == null) { client.notice = 'You have no Wallet in this M-Instance: enter again to be given one.'; return; }
+    if (!confirm(`The ride costs ${TAXI_FARE} MV$, paid to the Taxi Service. Your Wallet has ${has} MV$. Pay?`)) { client.notice = 'You did not pay: the taxi does not take you.'; return; }
+    const txId = `Fare-${client.name}-${n.t.ID}-${Date.now()}`;
+    const val = { Header: 'MMM-VAL-V2.2', MInstanceID: 'MI1', ValueID: txId + '-Value', Amount: TAXI_FARE, Currency: { Header: 'MMM-CUO-V2.2', MInstanceID: 'MI1', CurrencyObjectID: 'MV', CurrencyData: 'MV$' } };
+    const paid = await act('economy/transact', client.name, { With: [{ Header: 'MMM-TRA-V2.2', MInstanceID: 'MI1', MEnvironmentID: 'ME1', TransactionID: txId, TransactionStatus: 'Model', DescrMetadata: 'The fare of a taxi ride',
+      SenderData: { SenderID: client.name, SenderWalletID: 'Wallet-' + client.name, SToSPValues: [{ ServiceID: 'TaxiService', WalletID: 'Wallet-TaxiService', Value: val }] },
+      ReceiverData: { ReceiverID: 'TaxiService', ReceiverWalletID: 'Wallet-TaxiService' } }] });
+    if (paid.http !== 200) { client.notice = `The fare was not paid: ${paid.body?.paStatus?.detail ?? paid.http}`; return; }
+    client.notice = `You paid ${TAXI_FARE} MV$; your Wallet now has ${await wallet()} MV$.`;
     client.dialogue = true; client.dialogueTo = driver;
     b.style.background = '#4a4020'; b.style.borderColor = '#f2c94c'; b.textContent = 'Taxi: speaking';
-    client.notice = `You speak to ${n.t.ID} (${driver}). Say where you want to go.`;
+    client.notice = `You paid ${TAXI_FARE} MV$. You speak to ${n.t.ID} (${driver}). Say where you want to go.`;
     if (new URLSearchParams(location.search).get('mic') !== 'off' && !client.micOn) { client.micOn = true; microphone(); }
     while (await readMessage(`Taxi-${client.name}-${next}`)) next++;        // the answers given before are not played again
     timer = setInterval(async () => {

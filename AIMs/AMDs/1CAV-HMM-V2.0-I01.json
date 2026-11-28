@@ -1,0 +1,64 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "CAV-HMM-V2.0-I01",
+    "AIMInstID": "1CAV-HMM-V2.0-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "CAV-HMM-V2.0",
+  "APIProfile": "Basic",
+  "Description": "HCI Memory: each HCI Data of the dialogue - what the passenger said, what the CAV answered, their Personal Status, the Passenger Request - kept in the Shared Storage of the Module and given out of HCI.",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "HCIDataIn",
+      "Direction": "Input",
+      "DataType": "MMC-HMD-V2.5",
+      "Depth": 16,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "HCIDataOut",
+      "Direction": "Output",
+      "DataType": "MMC-HMD-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1CAV-HMM-V2.0-I01.json",
+      "BinaryName": "Mpai.Cav.Hci",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "2.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "0.1 GB",
+      "Request": "0.2 GB",
+      "Maximum": "1 GB"
+    },
+    {
+      "Name": "CPU:Class",
+      "Minimum": "Low",
+      "Request": "Low",
+      "Maximum": "Medium"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/hci-memory/"
+    }
+  ]
+}

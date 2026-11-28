@@ -211,25 +211,4 @@ public class AsmVciIntegrationTests
             Assert.Equal(1, From("", "CAE-UCM-V1.0", editor));
         }
     }
-
-    // ---- the guide of the application, against the structure of a guide ------------------------------------------------------------------------------------
-
-    [Fact]
-    public void TheApplicationContextOfAudioSceneManagementFollowsTheStructureOfOne()
-    {
-        var schema = AIF.Metadata.PublishedSchemas.At(Repository.Schemas)[Path.GetFullPath(Path.Combine(Repository.Schemas, "MMC", "V2.5", "data", "ApplicationContext.json"))];
-        using var doc = JsonDocument.Parse(File.ReadAllText(JsiRig.ContextFile));
-        EvaluationResultsText(schema, doc, out var valid, out var why);
-        Assert.True(valid, why);
-    }
-
-    private static void EvaluationResultsText(Json.Schema.JsonSchema schema, JsonDocument doc, out bool valid, out string why)
-    {
-        lock (AIF.Metadata.PublishedSchemas.Lock)
-        {
-            var result = schema.Evaluate(doc.RootElement, new Json.Schema.EvaluationOptions { OutputFormat = Json.Schema.OutputFormat.List });
-            valid = result.IsValid;
-            why = string.Join("\n", (result.Details ?? []).Where(d => !d.IsValid && d.Errors is not null).SelectMany(d => d.Errors!.Select(e => d.InstanceLocation + ": " + e.Value)).Distinct().Take(15));
-        }
-    }
 }

@@ -119,12 +119,16 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
     {
         var replan = false;
         string? command = null;
-        while (await ports.SelectAsync(-1, (AmsTypes.Map, 1), (AmsTypes.Hci, 1), (KnowledgeType, 1), (AmsTypes.Interaction, 1), (AmsTypes.Fed, 1)) is { } port)
+        while (await ports.SelectAsync(-1, (AmsTypes.Map, 1), (AmsTypes.Hci, 1), (KnowledgeType, 1), (AmsTypes.Interaction, 1), (AmsTypes.Fed, 1), (AmsTypes.Data, 1)) is { } port)
         {
             if (await ports.ReadAsync(port.DataType, 1, 0) is not { } m) continue;
             var json = JsonNode.Parse(m.Json)!;
             switch (port.DataType)
             {
+                case AmsTypes.Data:
+                    // the black box, as AMS Memory keeps it: the AMS-MAS Message last sent, which this AIM's own records carry
+                    if (json["AMSMASMessage"] is { } mas) lastMas = mas.DeepClone();
+                    continue;
                 case AmsTypes.Map:
                     map = RoadMap.FromOfflineMapObject(json);
                     await Give(ports, Now());
@@ -172,6 +176,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
                     continue;
             }
             // Full Environment Descriptors: where the CAV is, and how fast.
+            lastFed = json;                                                  // what a decision recorded in the black box was taken on
             if (map is null) continue;
             var segmentId = json["EgoPlacement"]?["SegmentID"]?.GetValue<string>();
             if (segmentId is null) continue;
@@ -295,6 +300,30 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
             ["Header"] = AmsTypes.Hci, ["AMSHCIMessageID"] = id, ["AMSHCIMessageTime"] = EssJson.SimpleTime(id + "-T", ms),
             ["AMSMessage"] = amsMessage
         }.ToJsonString());
+        await Record(ports, ms, amsMessage);
+    }
+
+    // THE BLACK BOX (2026-11-28, the author: "AMS Data is the CAV's black box. It should store everything"): each decision this AIM tells - the Routes proposed, the state of the
+    // Route driven - is recorded as AMS Data for AMS Memory, with the Full Environment Descriptors it was taken on and the AMS-MAS Message last sent, which every AMS Data carries.
+    // Before the first AMS-MAS Message there is none to carry: nothing is recorded then (the author: "RSP records only from the first AMS-MAS Message onward"); the Route
+    // decided is in AMS Memory all the same, from the Route Port.
+    private JsonNode? lastMas, lastFed;
+    private long records;
+    private async Task Record(IAimPorts ports, long ms, JsonObject amsMessage)
+    {
+        if (lastMas is null) return;
+        var id = $"AMD-RSP{++records:D6}";
+        string what = amsMessage["RouteList"] is JsonArray list
+            ? "Routes proposed: " + string.Join("; ", list.OfType<JsonObject>().Select(r => $"{r["RouteID"]} to {r["RouteSegments"]?.AsArray().LastOrDefault()?["WayPoint2ID"]}"))
+            : amsMessage["RouteStatus"] is JsonObject st ? $"Route {st["RouteID"]}: {st["Status"]}" : amsMessage.ToJsonString();
+        var data = new JsonObject
+        {
+            ["Header"] = AmsTypes.Data, ["AMSDataID"] = id, ["AMSDataTime"] = EssJson.SimpleTime(id + "-T", ms),
+            ["AMSMASMessage"] = lastMas.DeepClone(), ["DescrMetadata"] = ("Route Selection Planning. " + what) is { Length: > 2048 } w ? w[..2048] : "Route Selection Planning. " + what
+        };
+        if (routeId is not null) data["RouteID"] = routeId;
+        if (lastFed is not null) data["FED"] = lastFed.DeepClone();
+        try { await ports.WriteAsync(AmsTypes.Data, 1, data.ToJsonString()); } catch (Exception) { }      // an L3 without the Port: nothing to record
     }
 
     // A Route; proposed, each segment with the time the CAV is expected at its end.

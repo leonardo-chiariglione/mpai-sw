@@ -20,7 +20,8 @@
                            {"Name": "DomainKnowledge",       "Direction": "Input",  "DataType": "MMC-DKN-V2.5",                  "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                            {"Name": "MachineTextObject",     "Direction": "Output", "DataType": "OSD-BTO-V1.5",                                      "Technology": "Software", "Protocol": "", "IsRemote": false},
                            {"Name": "MachinePersonalStatus", "Direction": "Output", "DataType": "MMC-EPS-V2.5",                                      "Technology": "Software", "Protocol": "", "IsRemote": false},
-                           {"Name": "EditedSummary",         "Direction": "Output", "DataType": "MMC-SUM-V2.5",                                      "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                           {"Name": "EditedSummary",         "Direction": "Output", "DataType": "MMC-SUM-V2.5",                                      "Technology": "Software", "Protocol": "", "IsRemote": false},
+                           {"Name": "HCIMemoryData",         "Direction": "Output", "DataType": "MMC-HMD-V2.5",                  "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":              [],
 

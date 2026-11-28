@@ -61,6 +61,8 @@
                           {"Output": {"AIMCode": "CAV-FED-V2.0", "DataType": "CAV-ERA-V2.0"}, "Input": {"AIMCode": "", "DataType": "CAV-ERA-V2.0"}},
                           {"Output": {"AIMCode": "CAV-TPD-V2.0", "DataType": "CAV-AMM-V2.0"}, "Input": {"AIMCode": "", "DataType": "CAV-AMM-V2.0"}},
                           {"Output": {"AIMCode": "CAV-AMM-V2.0", "DataType": "CAV-AMD-V2.0"}, "Input": {"AIMCode": "", "DataType": "CAV-AMD-V2.0"}},
+                          {"Output": {"AIMCode": "CAV-AMM-V2.0", "DataType": "CAV-AMD-V2.0"}, "Input": {"AIMCode": "CAV-RSP-V2.0", "DataType": "CAV-AMD-V2.0"}},
+                          {"Output": {"AIMCode": "CAV-RSP-V2.0", "DataType": "CAV-AMD-V2.0"}, "Input": {"AIMCode": "CAV-AMM-V2.0", "DataType": "CAV-AMD-V2.0"}},
                           {"Output": {"AIMCode": "CAV-FED-V2.0", "DataType": "CAV-FED-V2.0"}, "Input": {"AIMCode": "CAV-RSP-V2.0", "DataType": "CAV-FED-V2.0"}},
                           {"Output": {"AIMCode": "CAV-FED-V2.0", "DataType": "CAV-FED-V2.0"}, "Input": {"AIMCode": "CAV-TPD-V2.0", "DataType": "CAV-FED-V2.0"}},
                           {"Output": {"AIMCode": "CAV-TPD-V2.0", "DataType": "CAV-INT-V2.0"}, "Input": {"AIMCode": "CAV-RSP-V2.0", "DataType": "CAV-INT-V2.0"}},

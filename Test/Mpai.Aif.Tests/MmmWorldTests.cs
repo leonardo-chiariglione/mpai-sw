@@ -133,6 +133,47 @@ public class MmmWorldTests
         Assert.Equal(new Dictionary<string, string> { ["Taxi-1"] = "CavA", ["Taxi-2"] = "CavB", ["Taxi-3"] = "CavC" }, service.Hired);
     }
 
+    // THE FARE (2026-11-28, the author: 10,000 MV$ at registration, a taxi ride is 5 MV$): a User registers with a Wallet of 10,000 MV$; it pays the fare to the Taxi Service with
+    // Transact, and the MV$ pass from its Wallet to the Service's; a payment greater than the Wallet is refused and moves nothing; a User may not pay from another's Wallet. The CAV
+    // Process that drives a taxi asks the Service "paid <User>": "paid" once - the fare is then used - and "not paid" for a User that did not pay, or for a fare used already.
+    [Fact]
+    public async Task AUserHasAWalletOfMvAndPaysTheTaxiFareToTheTaxiService()
+    {
+        await using var w = new Running();
+        await w.StartAsync(DateTimeOffset.UtcNow.AddHours(2));
+        var service = new TaxiService(w.Http, w.M);
+        var anna = await Arrive(w.Http, "Anna"); var bruno = await Arrive(w.Http, "Bruno"); var cav = await Arrive(w.Http, "CavA");
+        Assert.Equal(MInstance.StartingMV, w.M.Balance(MInstance.WalletOf("Anna")));
+        Assert.Equal(0m, w.M.Balance(MInstance.WalletOf(Taxis.Service)));
+        var n = 0;
+        async Task<string> Ask(string text)
+        {
+            var before = w.M.Inbox("CavA").Count;
+            Assert.Equal(200, (await cav.PerformAsync("MM-Send", Uc2.C($"Msg-CavA-{++n}", to: Taxis.Service, with: [Taxis.Message($"Msg-CavA-{n}", text)]))).Http);
+            await service.PumpAsync();
+            return Taxis.TextOf(w.M.Get(w.M.Inbox("CavA")[^1])!.Body);
+        }
+        Assert.Equal("Taxi-1", await Ask("hire"));
+        Assert.Equal("not paid", await Ask("paid Anna"));
+
+        Assert.Equal(200, (await anna.PerformAsync("Transact", Uc2.C(with: [Taxis.FareTransaction("Fare-Anna-1", "Anna")]))).Http);
+        Assert.Equal(MInstance.StartingMV - Taxis.Fare, w.M.Balance(MInstance.WalletOf("Anna")));
+        Assert.Equal(Taxis.Fare, w.M.Balance(MInstance.WalletOf(Taxis.Service)));
+        Assert.Equal("paid", await Ask("paid Anna"));
+        Assert.Equal("not paid", await Ask("paid Anna"));                              // the fare is used: one ride
+
+        var big = Taxis.FareTransaction("Fare-Anna-2", "Anna");
+        big["SenderData"]!["SToSPValues"]![0]!["Value"]!["Amount"] = 20000;
+        Assert.Equal(409, (await anna.PerformAsync("Transact", Uc2.C(with: [big]))).Http);       // more than the Wallet has: nothing moves
+        Assert.Equal(MInstance.StartingMV - Taxis.Fare, w.M.Balance(MInstance.WalletOf("Anna")));
+        var other = Taxis.FareTransaction("Fare-Bruno-1", "Bruno");
+        other["SenderData"]!["SenderID"] = "Bruno"; other["SenderData"]!["SenderWalletID"] = MInstance.WalletOf("Anna");
+        Assert.Equal(403, (await bruno.PerformAsync("Transact", Uc2.C(with: [other]))).Http);    // Bruno may not pay from Anna's Wallet
+        Assert.Equal(MInstance.StartingMV, w.M.Balance(MInstance.WalletOf("Bruno")));
+        Assert.Equal(200, (await anna.ReadAsync(MInstance.WalletOf("Anna"))).Http);              // a User reads its own Wallet
+        Assert.Equal(403, (await bruno.ReadAsync(MInstance.WalletOf("Anna"))).Http);             // and no other's
+    }
+
     // THE CITY ROUND THE SQUARE (2026-11-28, M3329): a grid of streets with buildings on both sides, and the taxi rank. No building stands on a street; Rank Street goes from the
     // south edge of the Square to the first street; the bays of the rank are on its lay-by, free; the campus (the Square and its buildings) is inside the grid; the files are glTF.
     [Fact]

@@ -51,7 +51,7 @@
                           {"Output": {"AIMCode": "CAV-TOA-V2.0", "DataType": "CAV-RDS-V2.0", "PortNumber": 1}, "Input": {"AIMCode": "", "DataType": "CAV-RDS-V2.0"}},
                           {"Output": {"AIMCode": "CAV-PSP-V2.0", "DataType": "CAV-INT-V2.0", "PortNumber": 2}, "Input": {"AIMCode": "CAV-MSP-V2.0", "DataType": "CAV-INT-V2.0", "PortNumber": 1}},
                           {"Output": {"AIMCode": "CAV-MSP-V2.0", "DataType": "CAV-INT-V2.0", "PortNumber": 1}, "Input": {"AIMCode": "CAV-PSP-V2.0", "DataType": "CAV-INT-V2.0", "PortNumber": 2}},
-                          {"Output": {"AIMCode": "CAV-MSP-V2.0", "DataType": "OSD-TRJ-V1.5"}, "Input": {"AIMCode": "CAV-TOA-V2.0", "DataType": "OSD-TRJ-V1.5"}},
+                          {"Output": {"AIMCode": "CAV-MSP-V2.0", "DataType": "CAV-TRJ-V2.0"}, "Input": {"AIMCode": "CAV-TOA-V2.0", "DataType": "CAV-TRJ-V2.0"}},
                           {"Output": {"AIMCode": "CAV-TOA-V2.0", "DataType": "CAV-INT-V2.0"}, "Input": {"AIMCode": "CAV-MSP-V2.0", "DataType": "CAV-INT-V2.0", "PortNumber": 2}},
                           {"Output": {"AIMCode": "CAV-TOA-V2.0", "DataType": "CAV-FED-V2.0"}, "Input": {"AIMCode": "", "DataType": "CAV-FED-V2.0"}}],
 

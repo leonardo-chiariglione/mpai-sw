@@ -48,6 +48,7 @@ public sealed class CavWorld : IDisposable
     private readonly List<(double At, string Text)> said = [];
     private readonly List<string> recognised = [];
     private readonly List<byte[]> spoken = [];
+    private readonly List<JsonNode> dialogue = [];                                 // the HCI Data of the dialogue, as HCI Memory gives it out
     private readonly List<double> stepMs = [];
     private readonly List<(double At, string Text)> spoke = [];
     private readonly Queue<(string Who, string Audio)> heard = new();      // what a passenger who is a human says: its voice, as it came (M3329)
@@ -85,6 +86,8 @@ public sealed class CavWorld : IDisposable
     public IReadOnlyList<(double At, string Text)> Said { get { lock (gate) return said.ToList(); } }
     public IReadOnlyList<string> Recognised { get { lock (gate) return recognised.ToList(); } }
     public IReadOnlyList<byte[]> Spoken { get { lock (gate) return spoken.ToList(); } }
+    // The record of the dialogue: each HCI Data (MMC-HMD-V2.5) HCI Memory gave out - what the passenger said, the answer, the Passenger Request of the turn.
+    public IReadOnlyList<JsonNode> Dialogue { get { lock (gate) return dialogue.ToList(); } }
     // The name of the CAV: what the avatar that speaks for it carries (the MachineID of the Module).
     public string MachineName { get; init; } = "CAV";
     // A HUMAN PASSENGER (2026-11-28, M3329): what a human says in the cabin, as a Basic Audio Object - the voice its H-User sent the CAV Process - given to the CAV as the cabin's microphone gives it.
@@ -231,6 +234,7 @@ public sealed class CavWorld : IDisposable
         public Task DeliverAsync(string dataType, string json, CancellationToken cancel)
         {
             var node = JsonNode.Parse(json);
+            if (dataType == "MMC-HMD-V2.5") { lock (w.gate) w.dialogue.Add(node!); return Task.CompletedTask; }     // the record of the dialogue, from HCI Memory (2026-11-28)
             lock (w.gate) { w.decision = node; w.decidedMs = Math.Max(w.decidedMs, Ms(node?["AMSDataTime"])); }
             return Task.CompletedTask;
         }

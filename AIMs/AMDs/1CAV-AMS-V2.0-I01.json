@@ -44,6 +44,8 @@
                           {"Output":{"AIMInstID":"1CAV-TPD-V2.0-I01","DataType":"CAV-AMM-V2.0"},"Input":{"AIMInstID":"","DataType":"CAV-AMM-V2.0","PortNumber":1}},
                           {"Output":{"AIMInstID":"1CAV-TPD-V2.0-I01","DataType":"CAV-AMM-V2.0"},"Input":{"AIMInstID":"1CAV-AMM-V2.0-I01","DataType":"CAV-AMM-V2.0"}},
                           {"Output":{"AIMInstID":"1CAV-AMM-V2.0-I01","DataType":"CAV-AMD-V2.0"},"Input":{"AIMInstID":"","DataType":"CAV-AMD-V2.0","PortNumber":1}},
+                          {"Output":{"AIMInstID":"1CAV-AMM-V2.0-I01","DataType":"CAV-AMD-V2.0"},"Input":{"AIMInstID":"1CAV-RSP-V2.0-I01","DataType":"CAV-AMD-V2.0"}},
+                          {"Output":{"AIMInstID":"1CAV-RSP-V2.0-I01","DataType":"CAV-AMD-V2.0"},"Input":{"AIMInstID":"1CAV-AMM-V2.0-I01","DataType":"CAV-AMD-V2.0"}},
                           {"Output":{"AIMInstID":"1CAV-FED-V2.0-I01","DataType":"CAV-FED-V2.0"},"Input":{"AIMInstID":"1CAV-AMM-V2.0-I01","DataType":"CAV-FED-V2.0"}},
                           {"Output":{"AIMInstID":"1CAV-TPD-V2.0-I01","DataType":"OSD-PAT-V1.5"},"Input":{"AIMInstID":"1CAV-AMM-V2.0-I01","DataType":"OSD-PAT-V1.5"}},
                           {"Output":{"AIMInstID":"","DataType":"CAV-AMM-V2.0","PortNumber":1},"Input":{"AIMInstID":"1CAV-TPD-V2.0-I01","DataType":"CAV-AMM-V2.0"}},

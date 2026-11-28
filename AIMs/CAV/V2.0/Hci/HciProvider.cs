@@ -65,7 +65,7 @@ public sealed class HciProvider(AmdStore store, string root) : IAimProvider, IDi
         "1OSD-BAS-V1.5-I01", "1OSD-BVS-V1.5-I01", "1OSD-BLS-V1.5-I01", "1OSD-MAL-V1.5-I01", "1CAE-QCV-V1.0-I01", "1CAE-ASI-V2.5-I01", "1CAE-AUS-V1.0-I01",
         "1CAE-AII-V2.5-I01", "1CVE-VSI-V1.0-I01", "1CVE-VII-V1.0-I01", "1PAF-FIR-V1.6-I01", "1MMC-SIR-V2.5-I01", "1OSD-IDR-V1.5-I01",
         "1MMC-ASR-V2.5-I01", "1MMC-NLU-V2.5-I01", "1MMC-SPE-V2.5-I01", "1PAF-FPE-V1.6-I01", "1MMC-PMX-V2.5-I01", "1MMC-EDP-V2.5-I01",
-        "1MMC-PDX-V2.5-I01", "1MMC-TTS-V2.5-I01", "1PAF-GFD-V1.6-I01", "1PAF-GBD-V1.6-I01", "1PAF-PMX-V1.6-I02", "1MMC-DKR-V2.5-I02"
+        "1MMC-PDX-V2.5-I01", "1MMC-TTS-V2.5-I01", "1PAF-GFD-V1.6-I01", "1PAF-GBD-V1.6-I01", "1PAF-PMX-V1.6-I02", "1MMC-DKR-V2.5-I02", "1CAV-HMM-V2.0-I01"
     ];
 
     public bool CanCreate(string aimName) => Leaves.Contains(aimName);
@@ -91,6 +91,7 @@ public sealed class HciProvider(AmdStore store, string root) : IAimProvider, IDi
         var ports = AimPortReader.Load(store, aimName);
         return aimName switch
         {
+            "1CAV-HMM-V2.0-I01" => new HciMemory(aimName, storage, ports),                     // the record of the dialogue (2026-11-28)
             "1OSD-BAS-V1.5-I01" => new BasAimProcessor(aimName, ports),
             "1OSD-BVS-V1.5-I01" => new BvsAimProcessor(aimName, ports),
             "1OSD-BLS-V1.5-I01" => new BlsAimProcessor(aimName, ports),

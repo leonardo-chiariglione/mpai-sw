@@ -107,6 +107,7 @@ public sealed class EdpAimProcessor : IAimProcessor
         // person: it is what an application did or did not do, told as the Response Hint, and the reply says it.
         _factsPort        = !_secretary && refined.Length > 0 && refined != _textPort ? refined : "";
         _knowledgePort    = ports.InputOrDefault("MMC-DKN-V2.5", "");
+        _hciDataPort      = ports.OutputOrDefault("MMC-HMD-V2.5", "");
     }
 
     // DOMAIN KNOWLEDGE (MMC-DKN, 2026-11-27): what the application knows of its domain that is relevant to what the person said, retrieved by Domain Knowledge Retrieval
@@ -115,6 +116,9 @@ public sealed class EdpAimProcessor : IAimProcessor
     private readonly string _knowledgePort;
     private Message? _waitingForKnowledge;
     private string? _known;
+    private string? _knownJson;          // that Domain Knowledge as it came on its Port (MMC-DKN JSON); _known is its text, as the model is given it
+    private string? _knownThisTurn;      // the Domain Knowledge the answer of this turn was given from, as JSON: the Passenger Request its HCI Data records
+    private readonly string _hciDataPort;
     private string? KnowledgeOf(Message message)
     {
         if (_knowledgePort.Length == 0 || !message.Ports.TryGetValue(_knowledgePort, out var json) || string.IsNullOrWhiteSpace(json)) return null;
@@ -165,7 +169,7 @@ public sealed class EdpAimProcessor : IAimProcessor
         {
             var knowledge = KnowledgeOf(message);
             var spoken = ReadText(message, _textPort);
-            if (knowledge is not null) _known = knowledge;
+            if (knowledge is not null) { _known = knowledge; _knownJson = message.Ports.GetValueOrDefault(_knowledgePort); }
             if (!string.IsNullOrWhiteSpace(spoken) && _known is null) { _waitingForKnowledge = message; return System.Threading.Tasks.Task.FromResult(new Message { MessageId = message.MessageId, MessageType = message.MessageType, Ports = new Dictionary<string, string>() }); }
             if (string.IsNullOrWhiteSpace(spoken))
             {
@@ -248,6 +252,7 @@ public sealed class EdpAimProcessor : IAimProcessor
         {
             prompt.AppendLine("What you know of the domain of this conversation - answer from it, and never name a place, a thing or a fact of the domain that is not in it:");
             prompt.AppendLine(known);
+            _knownThisTurn = _knownJson;
             _known = null;
         }
         prompt.AppendLine($"Text: \"{userText}\"");
@@ -298,6 +303,23 @@ public sealed class EdpAimProcessor : IAimProcessor
         };
         if (machinePs is not null)                       // EPS out ONLY if EPS was in
             ports[_outPsPort] = MpaiJson.ToJson(machinePs);
+        // HCI DATA (MMC-HMD-V2.5, 2026-11-28): the record of this turn, for HCI Memory - what the person said and what was answered, with the Personal Status of each (a neutral
+        // one where none is known) and the Passenger Request the answer was given from. Given where the L3 has the Port.
+        if (_hciDataPort.Length > 0)
+        {
+            var neutral = MachinePersonalStatus("NEUTRAL", "neutral");
+            var record = new JsonObject
+            {
+                ["Header"] = "MMC-HMD-V2.5",
+                ["UserText"] = JsonNode.Parse(MpaiJson.ToJson(BasicTextObject.FromText(userText))),
+                ["UserPersonalStatus"] = JsonNode.Parse(MpaiJson.ToJson(psIn ?? neutral)),
+                ["MachineText"] = JsonNode.Parse(MpaiJson.ToJson(machineText)),
+                ["MachinePersonalStatus"] = JsonNode.Parse(MpaiJson.ToJson(machinePs ?? neutral))
+            };
+            try { if (_knownThisTurn is { } asked && JsonNode.Parse(asked) is JsonObject request) record["PassengerRequest"] = request; } catch (JsonException) { }   // not Domain Knowledge: not recorded
+            ports[_hciDataPort] = record.ToJsonString();
+        }
+        _knownThisTurn = null;
 
         return System.Threading.Tasks.Task.FromResult(new Message
         {

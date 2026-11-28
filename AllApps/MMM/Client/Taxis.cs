@@ -8,9 +8,32 @@ namespace Mpai.Mmm.Client;
 //
 // A CAV Process hires a taxi by sending the Taxi Service a Message (MM-Send) that says "hire"; the Service answers with a Message that names the taxi it gives - "Taxi-2" - or "busy", and
 // gives the CAV Process the Right to MM-Move that taxi (Rights Change). "release Taxi-2" gives it back: the Service takes the Right away, brings the taxi back to its bay, and it is Free.
+//
+// THE FARE (2026-11-28, the author: "a taxi ride is 5 MV$"): the passenger pays the Taxi Service before the ride - a Transaction (Transact) whose Sender is the passenger's User and
+// whose SToSPValues pay Fare MV$ into the Taxi Service's Wallet. The CAV Process asks the Service "paid <User>" before it takes that User's requests; the Service answers "paid" -
+// and the fare is used for that ride - or "not paid".
 public static class Taxis
 {
     public const string Service = "TaxiService", Rank = "Taxi-Rank";
+    public const decimal Fare = 5m;
+
+    // The Transaction by which a User pays the fare to the Taxi Service.
+    public static JsonObject FareTransaction(string id, string user) => new()
+    {
+        ["Header"] = "MMM-TRA-V2.2", ["MInstanceID"] = "MI1", ["MEnvironmentID"] = "ME1", ["TransactionID"] = id,
+        ["SenderData"] = new JsonObject
+        {
+            ["SenderID"] = user, ["SenderWalletID"] = MInstance.WalletOf(user),
+            ["SToSPValues"] = new JsonArray(new JsonObject
+            {
+                ["ServiceID"] = Service, ["WalletID"] = MInstance.WalletOf(Service),
+                ["Value"] = new JsonObject { ["Header"] = "MMM-VAL-V2.2", ["MInstanceID"] = "MI1", ["ValueID"] = $"{id}-Value", ["Amount"] = Fare,
+                                             ["Currency"] = new JsonObject { ["Header"] = "MMM-CUO-V2.2", ["MInstanceID"] = "MI1", ["CurrencyObjectID"] = "MV", ["CurrencyData"] = MInstance.Currency } }
+            })
+        },
+        ["ReceiverData"] = new JsonObject { ["ReceiverID"] = Service, ["ReceiverWalletID"] = MInstance.WalletOf(Service) },
+        ["TransactionStatus"] = "Model", ["DescrMetadata"] = "The fare of a taxi ride"
+    };
     public static IReadOnlyList<(string ID, double X, double Y, double Yaw)> Bays { get; private set; } = [];
     public static string Square { get; private set; } = "MVS";
 
@@ -20,6 +43,7 @@ public static class Taxis
         var sq = world["square"]!; var (sx, sy) = ((double)sq["x"]!, (double)sq["y"]!);
         Square = (string)rank["at"]!;
         m.AddService(Service);
+        m.OpenWallet(Service, 0m);                                      // the operator's Wallet, where the fares are paid
         var model = (string)rank["taxiModel"]!;
         Bays = rank["bays"]!.AsArray().OfType<JsonObject>().Select((b, i) => ($"Taxi-{i + 1}", (double)b["x"]! - sx, (double)b["y"]! - sy, (double)b["yaw"]!)).ToList();   // on the Square's frame
         foreach (var (id, x, y, yaw) in Bays)
@@ -65,6 +89,7 @@ public sealed class TaxiService(HttpClient http, MInstance m)
             var text = Taxis.TextOf(m.Get(id)?.Body).Trim();
             if (text.Equals("hire", StringComparison.OrdinalIgnoreCase)) await Reply(from, await HireAsync(from) ?? "busy");
             else if (text.StartsWith("release ", StringComparison.OrdinalIgnoreCase)) await Reply(from, await ReleaseAsync(text[8..].Trim(), from) ? "released" : "not yours");
+            else if (text.StartsWith("paid ", StringComparison.OrdinalIgnoreCase)) await Reply(from, Paid(text[5..].Trim(), from) ? "paid" : "not paid");
         }
     }
 
@@ -95,6 +120,24 @@ public sealed class TaxiService(HttpClient http, MInstance m)
         await svc.PerformAsync("Property Change", Uc2.C(taxi, with: [Taxis.Occupancy(taxi, "Free")]));
         hiredBy.Remove(taxi);
         return true;
+    }
+
+    // Has the User paid a fare not yet used? Asked by a CAV Process that has a taxi; the fare is then used for its ride.
+    private readonly HashSet<string> fares = [];                        // the Transactions of fares already used
+    public bool Paid(string user, string process)
+    {
+        if (!hiredBy.ContainsValue(process)) return false;
+        foreach (var (id, _) in m.List("MMM-TRA-V2.2"))
+        {
+            if (fares.Contains(id) || m.Get(id)?.Body is not { } t || (string?)t["TransactionStatus"] != "Final") continue;
+            if ((string?)t["SenderData"]?["SenderID"] != user || (string?)t["ReceiverData"]?["ReceiverID"] != Taxis.Service) continue;
+            var paid = (t["SenderData"]?["SToSPValues"] as JsonArray ?? []).OfType<JsonObject>()
+                       .Where(v => (string?)v["WalletID"] == MInstance.WalletOf(Taxis.Service)).Sum(v => v["Value"]?["Amount"]?.GetValue<decimal>() ?? 0m);
+            if (paid < Taxis.Fare) continue;
+            fares.Add(id);
+            return true;
+        }
+        return false;
     }
 
     private Task Reply(string to, string text) =>

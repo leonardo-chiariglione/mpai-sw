@@ -13,7 +13,7 @@
 
   "ExternalPorts":  [
     { "Name": "FullEnvironmentDescriptorsIn" , "Direction": "Input",   "DataType": "CAV-FED-V2.0",  "Technology": "Software", "Protocol": "", "IsRemote": false },
-    { "Name": "Trajectory"                   , "Direction": "Input",   "DataType": "OSD-TRJ-V1.5",  "Technology": "Software", "Protocol": "", "IsRemote": false },
+    { "Name": "Trajectory"                   , "Direction": "Input",   "DataType": "CAV-TRJ-V2.0",  "Technology": "Software", "Protocol": "", "IsRemote": false },
     { "Name": "AlertIn"                      , "Direction": "Input",   "DataType": "CAV-ALT-V2.0", "IsOptional": true,  "Technology": "Software", "Protocol": "", "IsRemote": false },
     { "Name": "AMSMASMessageIn"              , "Direction": "Input",   "DataType": "CAV-AMM-V2.0", "IsOptional": true,  "Technology": "Software", "Protocol": "", "IsRemote": false },
     { "Name": "FullEnvironmentDescriptorsOut", "Direction": "Output",  "DataType": "CAV-FED-V2.0", "IsOptional": true,  "Technology": "Software", "Protocol": "", "IsRemote": false },

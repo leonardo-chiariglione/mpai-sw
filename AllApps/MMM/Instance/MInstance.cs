@@ -736,7 +736,59 @@ public sealed class MInstance
                 ["Items"] = new JsonArray(createdItems.Select(i => (JsonNode)new JsonObject { ["ItemID"] = i }).ToArray())
             }
         };
+        foreach (var u in users) OpenWallet(u, StartingMV);              // each User's Wallet, with the MV$ the M-Instance gives at registration
         return Ok(201, service, new Complements { With = [JsonValue.Create(account)] }) with { Tokens = tokens };
+    }
+
+    // ---------------------------------------------------------------- Wallets (2026-11-28)
+    // THE WALLET OF A USER (MMM-WAL-V2.2): an Item of the User, its Value in MV$, the currency of this M-Instance. A User has one from its registration, with the
+    // StartingMV the M-Instance gives (the author: 10,000 MV$); a User registered before Wallets existed is given its Wallet when it next enters. A Service has a Wallet too,
+    // opened empty (OpenWallet), to be paid into. MV$ move only in a Transaction: its Sender pays, from its own Wallet, each Value of SToSPValues to the Wallet named there.
+    public const string Currency = "MV$";
+    public const decimal StartingMV = 10000m;
+    public static string WalletOf(string process) => $"Wallet-{process}";
+
+    // The Wallet of the Process, made if it has none, with that amount. Returns the Wallet's ID.
+    public string OpenWallet(string process, decimal amount)
+    {
+        lock (gate)
+        {
+            var id = WalletOf(process);
+            if (!items.ContainsKey(id))
+                items[id] = new Item
+                {
+                    ID = id, DataType = "MMM-WAL-V2.2", Holder = process,
+                    Body = new JsonObject
+                    {
+                        ["Header"] = "MMM-WAL-V2.2", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID, ["WalletID"] = id,
+                        ["AccountID"] = processes.GetValueOrDefault(process)?.HumanID is { } h ? $"Account-{h}" : null,
+                        ["Value"] = new JsonArray(ValueOf(id, amount))
+                    }
+                };
+            return id;
+        }
+    }
+
+    private JsonObject ValueOf(string wallet, decimal amount) => new()
+    {
+        ["Header"] = "MMM-VAL-V2.2", ["MInstanceID"] = ID, ["ValueID"] = $"{wallet}-Value", ["Amount"] = amount,
+        ["Currency"] = new JsonObject { ["Header"] = "MMM-CUO-V2.2", ["MInstanceID"] = ID, ["CurrencyObjectID"] = "MV", ["CurrencyData"] = Currency }
+    };
+
+    // The MV$ in a Wallet; null when there is no such Wallet.
+    public decimal? Balance(string wallet)
+    {
+        lock (gate)
+            return items.GetValueOrDefault(wallet) is { DataType: "MMM-WAL-V2.2", Body: { } b }
+                ? (b["Value"] as JsonArray ?? []).OfType<JsonObject>().Where(v => (string?)v["Currency"]?["CurrencyData"] is null or Currency).Sum(v => v["Amount"]?.GetValue<decimal>() ?? 0m)
+                : null;
+    }
+
+    private void SetBalance(string wallet, decimal amount)
+    {
+        var b = items[wallet].Body!;
+        var others = (b["Value"] as JsonArray ?? []).OfType<JsonObject>().Where(v => (string?)v["Currency"]?["CurrencyData"] is not (null or Currency)).Select(v => (JsonNode)v.DeepClone());
+        b["Value"] = new JsonArray([ValueOf(wallet, amount), .. others]);
     }
 
     // TRSrvc. A Transaction between its Sender (the requesting Process) and its
@@ -755,6 +807,28 @@ public sealed class MInstance
         {
             if (!items.TryGetValue(a, out var it)) return Fail(404, service, "IncID", $"no Asset {a}");
             if (it.Holder != receiver) return Fail(409, service, "Clash", $"{a} is not {receiver}'s to sell");
+        }
+        // THE MV$ THE SENDER PAYS (2026-11-28): each Value of SToSPValues, from the Sender's Wallet to the Wallet it names; all of it, or nothing if the Wallet has not enough.
+        var payments = new List<(string To, decimal Amount)>();
+        foreach (var v in (tr["SenderData"]?["SToSPValues"] as JsonArray ?? []).OfType<JsonObject>())
+        {
+            var to = v["WalletID"]?.GetValue<string>();
+            var amount = v["Value"]?["Amount"]?.GetValue<decimal>() ?? 0m;
+            var currency = v["Value"]?["Currency"]?["CurrencyData"]?.GetValue<string>() ?? Currency;
+            if (currency != Currency) return Fail(422, service, "FaultyPA", $"the currency of this M-Instance is {Currency}, not {currency}");
+            if (amount <= 0) return Fail(422, service, "FaultyPA", "a Value paid is more than 0");
+            if (to is null || Balance(to) is null) return Fail(404, service, "IncID", $"no Wallet {to}");
+            payments.Add((to, amount));
+        }
+        var from = tr["SenderData"]?["SenderWalletID"]?.GetValue<string>() ?? WalletOf(source);
+        if (payments.Count > 0)
+        {
+            if (items.GetValueOrDefault(from) is not { DataType: "MMM-WAL-V2.2" } w || w.Holder != source) return Fail(403, service, "InsRights", $"{from} is not the Wallet of {source}");
+            var total = payments.Sum(x => x.Amount);
+            var has = Balance(from) ?? 0m;
+            if (total > has) return Fail(409, service, "Clash", $"{from} has {has} {Currency}, not the {total} {Currency} to pay");
+            SetBalance(from, has - total);
+            foreach (var (to, amount) in payments) SetBalance(to, (Balance(to) ?? 0m) + amount);
         }
         foreach (var a in assets) items[a].Holder = source;
         tr["TransactionStatus"] = "Final";
@@ -1414,6 +1488,7 @@ public sealed class MInstance
         var tokens = new Dictionary<string, string>();
         // an A-User that has a token keeps it: its agent acts with it, whenever its human enters (2026-11-27)
         foreach (var u in users) { if (!(u.Autonomous && u.Token is not null)) u.Token = NewToken(); tokens[u.ID] = u.Token!; }
+        foreach (var u in processes.Values.Where(p => p.Kind == "User" && p.HumanID == human)) OpenWallet(u.ID, StartingMV);   // a User registered before Wallets existed gets its own now
         return Ok(200, service, new Complements { With = [JsonValue.Create($"Account-{human}")] }) with { Tokens = tokens };
     }
 
