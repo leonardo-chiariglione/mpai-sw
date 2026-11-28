@@ -17,7 +17,8 @@ var root = Root();
 var mmm = new Uri(Arg(args, "--mmm", "http://127.0.0.1:7198"));
 var who = Arg(args, "--who", "Anna");
 var taxi = Arg(args, "--taxi", "Taxi-1");
-var lines = args.Where((a, i) => !a.StartsWith("--", StringComparison.Ordinal) && (i == 0 || !args[i - 1].StartsWith("--", StringComparison.Ordinal))).ToList();
+string[] valued = ["--mmm", "--who", "--taxi", "--credential", "--persona"];          // the options that take a value (--call, --no-fare do not)
+var lines = args.Where((a, i) => !a.StartsWith("--", StringComparison.Ordinal) && (i == 0 || !valued.Contains(args[i - 1]))).ToList();
 if (lines.Count == 0) lines = ["Please take me to the Roundabout.", "Yes, let's go."];
 var outDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "MMM taxi dialogue");
 Directory.CreateDirectory(outDir);
@@ -43,10 +44,20 @@ var at = t?.ToJsonString() ?? "";
 var add = await user.PerformAsync("MM-Add", Uc2.C($"{who}-Persona", at: "MVS", with: Uc2.SpatialAttitude($"SA-{who}", -18, -24)));
 Console.WriteLine($"{who}: Persona at the taxi rank ({add.Http}).");
 
-// the CAV that drives the taxi: the Process holding the Right to move it
-using var rq = new HttpRequestMessage(HttpMethod.Get, $"/api/v3.0/items/{taxi}/rights"); rq.Headers.Authorization = new("Bearer", token);
-var holders = JsonNode.Parse(await (await http.SendAsync(rq)).Content.ReadAsStringAsync()) as JsonArray ?? [];
-var driver = holders.OfType<JsonObject>().FirstOrDefault(h => (string?)h["processID"] != Taxis.Service && h["rights"]!.ToJsonString().Contains($"Taxi-Hire-{taxi}-"))?["processID"]?.GetValue<string>();
+// the CAV that drives the taxi: the Process holding the Right to move it; with --call, the taxi operator is asked for a driver if there is none (as the viewer's Taxi button does)
+async Task<string?> DriverAsync()
+{
+    using var rq = new HttpRequestMessage(HttpMethod.Get, $"/api/v3.0/items/{taxi}/rights"); rq.Headers.Authorization = new("Bearer", token);
+    var holders = JsonNode.Parse(await (await http.SendAsync(rq)).Content.ReadAsStringAsync()) as JsonArray ?? [];
+    return holders.OfType<JsonObject>().FirstOrDefault(h => (string?)h["processID"] != Taxis.Service && h["rights"]!.ToJsonString().Contains($"Taxi-Hire-{taxi}-"))?["processID"]?.GetValue<string>();
+}
+var driver = await DriverAsync();
+if (driver is null && args.Contains("--call"))
+{
+    using var call = new HttpRequestMessage(HttpMethod.Post, "/viewer/taxi/call"); call.Headers.Authorization = new("Bearer", token);
+    Console.WriteLine($"No driver: the taxi operator is called - {await (await http.SendAsync(call)).Content.ReadAsStringAsync()}");
+    for (var i = 0; i < 60 && driver is null; i++) { await Task.Delay(3000); driver = await DriverAsync(); }
+}
 if (driver is null) { Console.WriteLine($"{taxi} has no driver: no CAV has hired it."); return 1; }
 Console.WriteLine($"{taxi} is driven by {driver}.");
 
@@ -60,6 +71,49 @@ if (!args.Contains("--no-fare"))
 }
 
 var heard = 0; var n = 0;
+// GETTING IN (2026-11-28, the author: "make my persona get in"): as the viewer does - the Persona to the door, "open the door" to the CAV, the Right to carry the Persona given to
+// it for the ride, the Persona onto the seat, "aboard <Persona> <M-Location>". The taxi's place is what MM-Capture of the Square shows; the Square's frame is world.json's "square".
+var persona = $"{who}-Persona";
+var world = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AllApps", "MMM", "Viewer", "world", "world.json")))!;
+var (sqx, sqy) = ((double)world["square"]!["x"]!, (double)world["square"]!["y"]!);
+async Task<(double X, double Y, double Yaw)?> TaxiAsync()
+{
+    var r = await user.PerformAsync("MM-Capture", Uc2.C(at: "MVS", with: new JsonObject { ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{who}", ["CartPosition"] = new JsonArray(0.0, 0.0, 1.6), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0) }));
+    var th = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(x => (string?)x["ID"] == taxi);
+    return th is null ? null : ((double)th["X"]!, (double)th["Y"]!, (double?)th["Yaw"] ?? 0);
+}
+async Task<int> PlaceAsync(string id, (double X, double Y) p, double yaw)
+{
+    yaw = (yaw % 360 + 540) % 360 - 180; if (yaw <= -180) yaw += 360;                       // in (-180, 180], as OSD-OSA wants
+    var sa = Uc2.SpatialAttitude(id, Math.Round(p.X - sqx, 3), Math.Round(p.Y - sqy, 3)); sa["Orientation"]!["Orientation"] = new JsonArray(Math.Round(yaw, 2), 0.0, 0.0);
+    return (await user.PerformAsync("MM-Move", Uc2.C(persona, from: "MVS", to: "MVS", with: sa))).Http;
+}
+JsonObject Ride(string verb) => Uc2.Rights($"Ride-{verb}-{persona}-{driver}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", verb, "Granted", Taxis.RideID(persona));
+if (await TaxiAsync() is { } tp)
+{
+    Console.WriteLine($"{who} walks to the door of {taxi}: {await PlaceAsync($"SA-{who}-door", Taxis.Beside(tp.X, tp.Y, tp.Yaw, Taxis.Door), tp.Yaw + 90)}");
+    var o = await user.PerformAsync("MM-Send", Uc2.C($"Door-{who}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: driver, with: [Taxis.Message($"Door-{who}", "open the door")]));
+    await Task.Delay(1500);
+    var open = (string?)(await user.ReadAsync(taxi)).Item?["ItemValueOrRef"]?[0]?["Properties"]?["OpenState"];
+    var give = await user.PerformAsync("Rights Change", Uc2.C(driver, with: [Taxis.RidePA(persona), Ride("May")]));
+    var sit = await PlaceAsync($"SA-{who}-seat", Taxis.Beside(tp.X, tp.Y, tp.Yaw, Taxis.Seat), tp.Yaw);
+    var on = await user.PerformAsync("MM-Send", Uc2.C($"Aboard-{who}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: driver, with: [Taxis.Message($"Aboard-{who}", $"aboard {persona} MVS")]));
+    Console.WriteLine($"{who} asks for the door ({o.Http}; the door: {open ?? "?"}), gives {driver} the Right for the ride ({give.Http}), sits in ({sit}), is on board ({on.Http})");
+    // what the taxi says about its door and the welcome are not answers to what the passenger will say: read before it speaks
+    for (var w = 0; w < 30; w++)
+    {
+        var (h, item) = await user.ReadAsync($"Taxi-{who}-{heard + 1}");
+        if (h == 200 && item is not null)
+        {
+            heard++;
+            var say = (string?)JsonNode.Parse(item["ItemValueOrRef"]?[0]?["MessageData"]?[0]?["MessageData"]?.GetValue<string>() ?? "{}")?["Say"];
+            Console.WriteLine($"  {taxi} says: \"{say}\"");
+            if (say?.StartsWith("Welcome aboard") == true) break;
+            continue;
+        }
+        await Task.Delay(500);
+    }
+}
 foreach (var line in lines)
 {
     var pcm = Speak(root, line);
@@ -100,6 +154,28 @@ foreach (var line in lines)
     }
     if (!got) Console.WriteLine($"  {taxi} said nothing within 3 minutes.");
     await Task.Delay(1500);
+}
+// THE RIDE AND THE ARRIVAL: where the Persona is carried, every 5 s; when the taxi says it has arrived, the Right taken back, the Persona out beside the door, "out"
+var rode = DateTime.UtcNow;
+while (DateTime.UtcNow - rode < TimeSpan.FromMinutes(15))
+{
+    var (h, item) = await user.ReadAsync($"Taxi-{who}-{heard + 1}");
+    if (h == 200 && item is not null)
+    {
+        heard++;
+        var reply = JsonNode.Parse(item["ItemValueOrRef"]?[0]?["MessageData"]?[0]?["MessageData"]?.GetValue<string>() ?? "{}");
+        Console.WriteLine($"  {taxi} says: \"{(string?)reply?["Say"]}\"");
+        if (reply?["Arrived"]?.GetValue<bool>() == true)
+        {
+            var me = (await user.ReadAsync(persona)).Item?.ToJsonString() ?? "";
+            var back = await user.PerformAsync("Rights Change", Uc2.C(driver, with: [Taxis.RidePA(persona), Ride("May Not")]));
+            var out1 = await user.PerformAsync("MM-Send", Uc2.C($"Out-{who}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: driver, with: [Taxis.Message($"Out-{who}", "out")]));
+            Console.WriteLine($"{who} takes the Right back ({back.Http}) and gets out ({out1.Http}); {persona} was carried: {(me.Length > 300 ? me[..300] : me)}");
+            break;
+        }
+        continue;
+    }
+    await Task.Delay(1000);
 }
 return 0;
 

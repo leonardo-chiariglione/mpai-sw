@@ -273,6 +273,21 @@ async function objectOf(t) {
   return g;
 }
 
+// THE DOOR OF A TAXI (2026-11-28): the rear door on the right, the kerb side - the taxi's Item Property OpenState. Open, the leaf swings out on its front hinge and the opening shows;
+// closed, the body of the model is the door. In the frame of the model (it faces +z; its right side is -x; the rear door from z = -0.34 to -1.30).
+const doorParts = { leaf: new THREE.MeshStandardMaterial({ color: 0xf2c230, roughness: 0.5 }), glass: new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.2 }), hole: new THREE.MeshBasicMaterial({ color: 0x0b0b0d }) };
+function taxiDoor(g, open) {
+  let d = g.userData.door;
+  if (!d) {
+    d = new THREE.Group(); const hinge = new THREE.Group(); hinge.position.set(-0.9, 0, -0.34); d.add(hinge);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.65, 0.96), doorParts.leaf); leaf.position.set(-0.025, 0.675, -0.48); hinge.add(leaf);
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.46, 0.86), doorParts.glass); glass.position.set(-0.025, 1.23, -0.45); hinge.add(glass);
+    const hole = new THREE.Mesh(new THREE.BoxGeometry(0.02, 1.1, 0.92), doorParts.hole); hole.position.set(-0.905, 0.92, -0.82); d.add(hole);
+    d.userData.hinge = hinge; g.add(d); g.userData.door = d;
+  }
+  d.visible = open; d.userData.hinge.rotation.y = open ? 70 * Math.PI / 180 : 0;
+}
+
 // ---------------------------------------------------------------- Personae
 // Their 3D Models (Rocketbox, AllApps/MMM/Viewer/personae): the opacity material made
 // transparent; measured as their skeleton poses them; arms brought down from the
@@ -1539,6 +1554,11 @@ async function capture() {   // MM-Capture: the Things of the M-Location that th
   const r = await act('locate/mm-capture', client.name, { At: client.at, With: [pov] });
   const scene = r.body?.complements?.With?.[0]?.ItemValueOrRef?.[0];
   if (r.http === 200 && scene && W?.city?.taxiRank && !client.taxiStarted) startTaxi();
+  if (r.http === 200 && scene && client.aboard) {
+    const me = scene.Things.find(t => t.ID === client.persona);
+    if (me) { const o = origin[client.at] ?? [0, 0]; Object.assign(client, { x: me.X, y: me.Y, yaw: ((me.Yaw ?? 0) + 360) % 360, loc: client.at, ox: o[0], oy: o[1] }); }
+    else { const places = ['MVS', ...envs.keys()]; client.at = places[(places.indexOf(client.at) + 1) % places.length]; }   // carried into another M-Location: looked for there
+  }
   if (r.http === 200 && scene) { client.things = scene.Things; if (W) { doorsAsSeen(scene.Things); conditionsAsSeen(scene.Things); } for (const t of scene.Things) if (t.Kind === 'Speech') hear(t); { const sc = scene.Things.find(t => t.Kind === 'Screen' && (t.Holder !== client.name || sharing?.own) && t.Streaming); watchScreen(sc?.ID ?? null, sc?.Holder === client.name); } }
   else if (W && r.http === 403 && client.loc !== 'MVS') meetingOver();   // the rights of the meeting are gone
 }
@@ -1716,8 +1736,9 @@ function startTaxi() {
     client.notice = `You paid ${TAXI_FARE} MV$; your Wallet now has ${await wallet()} MV$.`;
     client.dialogue = true; client.dialogueTo = driver;
     b.style.background = '#4a4020'; b.style.borderColor = '#f2c94c'; b.textContent = 'Taxi: speaking';
-    client.notice = `You paid ${TAXI_FARE} MV$. You speak to ${n.t.ID} (${driver}). Say where you want to go.`;
+    client.notice = `You paid ${TAXI_FARE} MV$. ${n.t.ID} (${driver}) is waiting for you.`;
     if (new URLSearchParams(location.search).get('mic') !== 'off' && !client.micOn) { client.micOn = true; microphone(); }
+    board(n.t.ID, driver);
     while (await readMessage(`Taxi-${client.name}-${next}`)) next++;        // the answers given before are not played again
     timer = setInterval(async () => {
       const told = await readMessage(`Taxi-${client.name}-${next}`);
@@ -1725,10 +1746,52 @@ function startTaxi() {
       next++;
       let reply = null; try { reply = JSON.parse(told); } catch { }
       if (!reply) return;
+      if (reply.Arrived) getOut();
       document.getElementById('summaryTitle').textContent = n.t.ID; document.getElementById('summaryText').textContent = reply.Say ?? ''; document.getElementById('summary').hidden = false;
       if (reply.Speech) pcmSource(reply.Speech).start();
     }, 600);
   };
+}
+
+// GETTING IN (2026-11-28, the author: "make my persona get in"; "a User performs Actions on its Persona and requests ... the Process driving the taxi to open the door"). Once the fare
+// is paid: the User walks its Persona to the door of the taxi (the rear door on the right, the kerb side) and asks the CAV Process to open it (a Message); it gives that Process the
+// Right to MM-Move its Persona for the ride (Rights Change), moves its Persona onto the seat and tells the Process it is on board ("aboard <Persona> <M-Location>"). The Process
+// closes the door and, as it drives, moves the Persona with the taxi. At the arrival it opens the door and says so: the User takes the Right back, moves its Persona out onto the
+// pavement and says "out". The seat and the door are where Client/Taxis.cs says (Taxis.Seat, Taxis.Door), on the frame of a taxi of yaw 0 (it faces north, its right side is east).
+const TAXI_SEAT = [0.42, -0.75], TAXI_DOOR = [1.5, -0.8];
+const besideTaxi = (t, [ox, oy]) => { const a = (t.Yaw ?? 0) * Math.PI / 180; return [t.X + ox * Math.cos(a) - oy * Math.sin(a), t.Y + ox * Math.sin(a) + oy * Math.cos(a)]; };
+const pause = ms => new Promise(ok => setTimeout(ok, ms));
+const ridePA = () => ({ Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: 'PA-Ride-' + client.persona, Time: simpleTime('PA-Ride-' + client.persona + '-T'), MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona } } });
+const rideRight = (driver, verb) => ({ Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: `Ride-${verb === 'May' ? 'Give' : 'Take'}-${client.persona}-${driver}-${Date.now()}`, RightsData: [{ DeonticVerb: verb, Level: 'Granted', PAIDOrPA: [{ ProcessActionID: 'PA-Ride-' + client.persona }] }] });
+async function board(taxiId, driver) {
+  const taxi = () => (client.things ?? []).find(t => t.ID === taxiId);
+  if (!taxi()) return;
+  const [dx, dy] = besideTaxi(taxi(), TAXI_DOOR), far = () => Math.hypot(client.x - dx, client.y - dy);
+  if (far() > 0.6) { client.notice = `Walking to the door of ${taxiId}...`; goTo(dx, dy); }
+  for (let i = 0; i < 160 && far() > 0.6; i++) await pause(250);
+  if (far() > 0.6) { client.notice = `You did not reach the door of ${taxiId}: walk to it and press Taxi again.`; return; }
+  client.path = null; marker.visible = false;
+  const [tx, ty] = [taxi().X, taxi().Y]; client.yaw = (Math.atan2(-(tx - client.x), ty - client.y) * 180 / Math.PI + 360) % 360;      // facing the taxi
+  await sendTo(driver, `Taxi-Door-${client.name}-${Date.now()}`, 'open the door');
+  for (let i = 0; i < 40 && taxi()?.Properties?.OpenState !== 'Open'; i++) await pause(250);
+  if (taxi()?.Properties?.OpenState !== 'Open') { client.notice = `${taxiId} did not open its door.`; return; }
+  const given = await act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May')] });
+  if (given.http !== 200) { client.notice = `The taxi could not be given the Right to carry you (${given.http}).`; return; }
+  const t = taxi(), [sx, sy] = besideTaxi(t, TAXI_SEAT);
+  Object.assign(client, { x: sx, y: sy, yaw: ((t.Yaw ?? 0) + 360) % 360, sent: '' });
+  await sendPose();                                                          // onto the seat: the last move of its own until it gets out
+  client.aboard = { taxi: taxiId, driver };
+  await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
+  client.notice = `You are in ${taxiId}. Say where you want to go.`;
+}
+async function getOut() {
+  const a = client.aboard; if (!a) return;
+  const taxi = (client.things ?? []).find(t => t.ID === a.taxi);
+  await act('rights/rights-change', client.name, { Nil: a.driver, With: [ridePA(), rideRight(a.driver, 'May Not')] });
+  client.aboard = null;
+  if (taxi) { const [dx, dy] = besideTaxi(taxi, TAXI_DOOR); Object.assign(client, { x: dx, y: dy, sent: '' }); await sendPose(); }
+  await sendTo(a.driver, `Taxi-Out-${client.name}-${Date.now()}`, 'out');
+  client.notice = 'You got out of the taxi.';
 }
 
 function startSecretary() {
@@ -1932,6 +1995,7 @@ function hear(t) {
   };
 }
 async function sendPose() {   // MM-Move: the Persona stands where its User put it, looking where it looks
+  if (client.aboard) return;    // in a taxi: the CAV Process that drives it moves the Persona, with the Right its User gave it for the ride
   const key = [client.x, client.y, client.yaw].map(v => v.toFixed(2)).join(' ');
   if (key === client.sent) return; client.sent = key;
   await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: client.loc, With: [spatial('SA-' + client.name, client.x - client.ox, client.y - client.oy, client.yaw)] });
@@ -2073,6 +2137,10 @@ function driveGhost(dt) {   // the camera of a User out of its body
 
 function drive(dt) {   // the keys: W/S or up/down walk, A/D or left/right turn; the camera is the Persona's eyes
   if (client.ghost) { driveGhost(dt); return; }
+  if (client.aboard) {                                                       // in a taxi: seated, carried; the eyes are where the Persona sits, looking ahead
+    client.eye = (client.eye ?? 1.6) + ((1.6 - SIT_DROP) - (client.eye ?? 1.6)) * Math.min(1, dt * 6);
+    camera.position.set(client.x, client.eye, -client.y); camera.rotation.set(0, client.yaw * Math.PI / 180, 0, 'YXZ'); return;
+  }
   const k = client.keys;
   let fwd = (k.has('w') || k.has('arrowup') ? 1 : 0) - (k.has('s') || k.has('arrowdown') ? 1 : 0);
   const turn = (k.has('a') || k.has('arrowleft') ? 1 : 0) - (k.has('d') || k.has('arrowright') ? 1 : 0);
@@ -2151,15 +2219,18 @@ async function refresh() {
     }
     d.target.set(t.X, (t.Z ?? 0) + (isRoom ? 0.06 : 0), -t.Y);
     d.yaw = t.Yaw ?? null;
+    if (W && d.shape === 'object' && /^Taxi-\d+$/.test(t.ID)) taxiDoor(d.object, t.Properties?.OpenState === 'Open');
     if (t.Kind === 'Persona' && W) { d.real = { x: d.target.x, y: d.target.y, z: d.target.z, yaw: d.yaw }; d.seat = /-S\d+$/.test(t.At ?? '') ? seatInfoOf(t.At) : null; } else { d.seat = null; }      // where it is, and where it is drawn while you look at the screen
     if (t.Kind === 'Persona' && t.At) {
       const at = state.Things.find(x => x.ID === t.At);
-      const sits = W && /-S\d+$/.test(t.At);                       // at a seat of a meeting room
+      const atSeat = W && /-S\d+$/.test(t.At);                     // at a seat of a meeting room
+      const inTaxi = W && state.Things.some(x => /^Taxi-\d+$/.test(x.ID) && Math.hypot(x.X - t.X, x.Y - t.Y) < 1.3);   // or in a taxi (2026-11-28)
+      const sits = atSeat || inTaxi;
       d.target.y = W ? (sits ? 0.05 - SIT_DROP : 0.05) : (t.Depth ?? (at?.At ? 2 : 1)) >= 2 ? 0.14 : 0.06;   // standing on a room's floor, or on a pad; sitting, lowered onto the chair
       sitPose(d.object, sits);
       handUp(d.object, !!client?.hands?.has(t.Holder));          // the hand raised: the Persona's arm goes up
       if (W && client && t.Animation) watchMouth(d, t);          // the mouth: the Animation Stream that animates it
-      if (W && client && sits) boardFor(t.ID, t.Holder ?? t.ID);   // the command board on the table before it
+      if (W && client && atSeat) boardFor(t.ID, t.Holder ?? t.ID);   // the command board on the table before it
     }
     // Shown: what is perceptible and placed - a Persona once added, a Location that is
     // a place of its own or has been placed (a Room on its Parcel).

@@ -48,7 +48,7 @@ public static class Taxis
         Bays = rank["bays"]!.AsArray().OfType<JsonObject>().Select((b, i) => ($"Taxi-{i + 1}", (double)b["x"]! - sx, (double)b["y"]! - sy, (double)b["yaw"]!)).ToList();   // on the Square's frame
         foreach (var (id, x, y, yaw) in Bays)
         {
-            m.AddItem(id, "OSD-3DO-V1.5", Service, Square, x, y, yaw, kind: "Object", properties: [("Occupancy", JsonValue.Create("Free"))]);
+            m.AddItem(id, "OSD-3DO-V1.5", Service, Square, x, y, yaw, kind: "Object", properties: [("Occupancy", JsonValue.Create("Free")), ("OpenState", JsonValue.Create("Closed"))]);
             m.Get(id)!.Model = model;
         }
     }
@@ -56,6 +56,25 @@ public static class Taxis
     // The Right to drive a taxi: MM-Move of that Item, wherever to.
     public static string DriveID(string taxi) => $"PA-Drive-{taxi}";
     public static JsonObject DrivePA(string taxi) => Uc2.PA("MMM-2MP-V3.0", "MMMove", DriveID(taxi), ("RQ1", "Nil", "ItemID", JsonValue.Create(taxi)!));
+    // THE DOOR (2026-11-28, the author: "the User requests the Process driving the taxi to open the door"): the Item Property OpenState of the taxi - its rear door on the right, the
+    // kerb side. The CAV Process that drives it may change it: the Right to Property Change of that Item, given with the Right to drive it.
+    public static string DoorID(string taxi) => $"PA-Door-{taxi}";
+    public static JsonObject DoorPA(string taxi) => Uc2.PA("MMM-PCP-V3.0", "PropertyChange", DoorID(taxi), ("RQ1", "Nil", "ItemID", JsonValue.Create(taxi)!));
+    public static JsonObject OpenState(string taxi, string value) => new()
+    {
+        ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = taxi, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = "OpenState", ["Value"] = value })
+    };
+    // THE PASSENGER'S SEAT AND THE DOOR (2026-11-28, the author: "make my persona get in"), metres in the frame of a taxi whose yaw is 0 (it faces north, its right side is east): the
+    // seat behind the front passenger's, and the place on the pavement outside its door. Turned by the yaw of the taxi (positive turns to the west) and added to where the taxi is.
+    public static readonly (double X, double Y) Seat = (0.42, -0.75), Door = (1.5, -0.8);
+    public static (double X, double Y) Beside(double x, double y, double yawDegrees, (double X, double Y) offset)
+    {
+        var a = yawDegrees * Math.PI / 180;
+        return (x + offset.X * Math.Cos(a) - offset.Y * Math.Sin(a), y + offset.X * Math.Sin(a) + offset.Y * Math.Cos(a));
+    }
+    // The Right a passenger gives the CAV Process for the ride: MM-Move of its Persona, wherever to - the CAV carries it with the taxi. The passenger takes it back when it gets out.
+    public static string RideID(string persona) => $"PA-Ride-{persona}";
+    public static JsonObject RidePA(string persona) => Uc2.PA("MMM-2MP-V3.0", "MMMove", RideID(persona), ("RQ1", "Nil", "ItemID", JsonValue.Create(persona)!));
     public static JsonObject Occupancy(string taxi, string value) => new()
     {
         ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = taxi, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = "Occupancy", ["Value"] = value })
@@ -115,6 +134,7 @@ public sealed class TaxiService(HttpClient http, MInstance m)
             if (hiredBy.ContainsKey(taxi) || (string?)m.Get(taxi)?.Properties["Occupancy"] == "Occupied") continue;
             var r = await svc.PerformAsync("Rights Change", Uc2.C(process, with: [Taxis.DrivePA(taxi), Uc2.Rights($"Taxi-Hire-{taxi}-{process}", "May", "Granted", Taxis.DriveID(taxi))]));
             if (r.Http != 200) return null;
+            await svc.PerformAsync("Rights Change", Uc2.C(process, with: [Taxis.DoorPA(taxi), Uc2.Rights($"Taxi-Door-{taxi}-{process}", "May", "Granted", Taxis.DoorID(taxi))]));
             await svc.PerformAsync("Property Change", Uc2.C(taxi, with: [Taxis.Occupancy(taxi, "Occupied")]));
             hiredBy[taxi] = process;
             return taxi;
@@ -127,10 +147,11 @@ public sealed class TaxiService(HttpClient http, MInstance m)
     {
         if (!hiredBy.TryGetValue(taxi, out var who) || who != process) return false;
         await svc.PerformAsync("Rights Change", Uc2.C(process, with: [Taxis.DrivePA(taxi), Uc2.Rights($"Taxi-Release-{taxi}-{process}", "May Not", "Granted", Taxis.DriveID(taxi))]));
+        await svc.PerformAsync("Rights Change", Uc2.C(process, with: [Taxis.DoorPA(taxi), Uc2.Rights($"Taxi-Door-Release-{taxi}-{process}", "May Not", "Granted", Taxis.DoorID(taxi))]));
         var bay = Taxis.Bays.First(b => b.ID == taxi);
         var at = m.Get(taxi)!.Location ?? Taxis.Square;
         await svc.PerformAsync("MM-Move", Uc2.C(taxi, from: at, to: Taxis.Square, with: Taxis.Place($"SA-{taxi}-bay", bay.X, bay.Y, bay.Yaw)));
-        await svc.PerformAsync("Property Change", Uc2.C(taxi, with: [Taxis.Occupancy(taxi, "Free")]));
+        await svc.PerformAsync("Property Change", Uc2.C(taxi, with: [Taxis.Occupancy(taxi, "Free"), Taxis.OpenState(taxi, "Closed")]));
         hiredBy.Remove(taxi);
         return true;
     }

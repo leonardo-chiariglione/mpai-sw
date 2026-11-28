@@ -78,14 +78,14 @@ if (!reg.Tokens.TryGetValue(cav, out var token)) { Console.WriteLine($"Register:
 var process = new MmmClient(http, cav, token);
 var vehicle = $"{cav}-Vehicle";
 // The Spatial Attitude of the vehicle in the M-Location it is in: on that M-Location's frame.
-JsonObject Attitude((double X, double Y, double Yaw) w)
+JsonObject Attitude((double X, double Y, double Yaw) w, string? of = null)
 {
-    var o = origins[LocOf(w)]; var p = (X: w.X - o.X, Y: w.Y - o.Y, w.Yaw);
+    var o = origins[LocOf(w)]; var p = (X: w.X - o.X, Y: w.Y - o.Y, w.Yaw); var id = $"SA-{of ?? vehicle}";
     return new()
 {
-    ["Header"] = "OSD-OSA-V1.5", ["ObjectSpatialAttitudeID"] = $"SA-{vehicle}",
-    ["Position"] = new JsonObject { ["Header"] = "OSD-OPS-V1.5", ["PositionID"] = $"SA-{vehicle}-P", ["CartPosition"] = new JsonArray(Math.Round(p.X, 3), Math.Round(p.Y, 3), 0.0) },
-    ["Orientation"] = new JsonObject { ["Header"] = "OSD-OOR-V1.5", ["OrientationID"] = $"SA-{vehicle}-O", ["Orientation"] = new JsonArray(Math.Round(p.Yaw, 2), 0.0, 0.0) }
+    ["Header"] = "OSD-OSA-V1.5", ["ObjectSpatialAttitudeID"] = id,
+    ["Position"] = new JsonObject { ["Header"] = "OSD-OPS-V1.5", ["PositionID"] = $"{id}-P", ["CartPosition"] = new JsonArray(Math.Round(p.X, 3), Math.Round(p.Y, 3), 0.0) },
+    ["Orientation"] = new JsonObject { ["Header"] = "OSD-OOR-V1.5", ["OrientationID"] = $"{id}-O", ["Orientation"] = new JsonArray(Math.Round(p.Yaw, 2), 0.0, 0.0) }
 };
 }
 // Where the Vehicle Item is, in the world's frame: the vehicle keeps to the right, half a lane from the line of its road; yaw 0 looks north, positive turns to the west.
@@ -143,6 +143,10 @@ else
 
 // ---- the vehicle moves the Vehicle Item: after each step of the vehicle, the latest pose goes to the M-Instance
 (double X, double Y, double Yaw)? latest = null;
+// THE PASSENGER ON BOARD (2026-11-28, the author: "make my persona get in"): its Persona sits in the taxi, and this Process - with the Right its User gave it for the ride - moves the
+// Persona with the taxi, at the seat, each time it moves the taxi.
+var ride = new Ride();
+(double X, double Y, double Yaw) SeatOf((double X, double Y, double Yaw) taxi) { var s = Taxis.Beside(taxi.X, taxi.Y, taxi.Yaw, Taxis.Seat); return (s.X, s.Y, taxi.Yaw); }
 var moving = new CancellationTokenSource();
 var mover = Task.Run(async () =>
 {
@@ -156,6 +160,12 @@ var mover = Task.Run(async () =>
             var r = await process.PerformAsync("MM-Move", Uc2.C(vehicle, from: loc, to: there, with: Attitude(pose)));
             if (r.Http != 200) Console.WriteLine($"MM-Move: {r.Http} {r.Response.PaStatus?.Detail}");
             else if (there != loc) { Console.WriteLine($"{vehicle}: from the M-Location {loc} to {there}."); loc = there; }
+            if (r.Http == 200 && ride.Persona is { } persona && !ride.Out)
+            {
+                var seat = SeatOf(pose); var into = LocOf(seat);
+                var c = await process.PerformAsync("MM-Move", Uc2.C(persona, from: ride.Loc, to: into, with: Attitude(seat, persona + "-ride")));
+                if (c.Http == 200) ride.Loc = into; else Console.WriteLine($"MM-Move of {persona} with the taxi: {c.Http} {c.Response.PaStatus?.Detail}");
+            }
             sent = pose;
         }
         await Task.Delay(100);
@@ -207,7 +217,7 @@ try
         .RegisterDevice("Map", cabin.Map).RegisterDevice("PointOfView", cabin.PointOfView).RegisterDevice("Journal", cabin.Journal)
         .RegisterAcquire("OSD-BTO-V1.5", (bool _, string? _) => Task.FromResult<string?>(MpaiJson.ToJson(BasicTextObject.FromText(storage))));
     var interpreter = new WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine("  " + line));
-    var talking = listen ? Task.Run(() => Dialogue(process, http, mmm, token, cabin, moving.Token)) : Task.CompletedTask;
+    var talking = listen ? Task.Run(() => Dialogue(process, http, mmm, token, cabin, vehicle, ride, moving.Token)) : Task.CompletedTask;
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
@@ -231,6 +241,24 @@ finally
     await Task.Delay(300); moving.Cancel();
     try { await Task.WhenAll(mover, reading); } catch { }
     if (listen) Console.WriteLine("The dialogue with the passenger is over.");
+    if (asTaxi && ride.Persona is { } aboard && ride.Passenger is { } passengerUser)
+    {
+        // ARRIVED: the door opens and the passenger is told; its User takes its Persona out and says "out". If it says nothing in two minutes, this Process - which still has
+        // the Right for the ride - sets the Persona down on the pavement beside the door.
+        await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
+        var here = latest ?? Pose(sim);
+        var arrived = new JsonObject { ["Say"] = $"We have arrived{(sim.Path.Length - sim.EgoS < 30 ? $" at the {to}" : "")}. The door is open: you may get out.", ["Arrived"] = true };
+        await ride.Tell(process, passengerUser, arrived);
+        Console.WriteLine($"  arrived: the door is open for {passengerUser}");
+        for (var i = 0; i < 600 && !ride.Out; i++) { await ride.Read(process); await Task.Delay(200); }
+        if (!ride.Out)
+        {
+            var door = Taxis.Beside(here.X, here.Y, here.Yaw, Taxis.Door); var spot = (door.X, door.Y, here.Yaw);
+            var r = await process.PerformAsync("MM-Move", Uc2.C(aboard, from: ride.Loc, to: LocOf(spot), with: Attitude(spot, aboard + "-out")));
+            Console.WriteLine($"  {passengerUser} did not get out: {aboard} set down beside the door ({r.Http})");
+        }
+        await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")]));
+    }
     if (asTaxi)
     {
         var back = await process.PerformAsync("MM-Send", Uc2.C($"Msg-{cav}-release-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: Taxis.Service, with: [Taxis.Message($"Msg-{cav}-release", $"release {vehicle}")]));
@@ -277,10 +305,14 @@ static string Passenger(string root, string text, string voice)
 
 // THE DIALOGUE WITH A HUMAN PASSENGER: what reaches this Process from a User other than the Taxi Service is the Speech Object of what its human said - listened to on its stream and
 // given to the cabin; what the CAV says - its words and its speech - goes to the User that spoke last, as a Message "Taxi-<User>-<n>" whose data are { Say, Speech } (16 kHz PCM, base64).
-static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, CancellationToken stop)
+// GETTING IN (2026-11-28, the author: "the User requests the Process driving the taxi to open the door"): the passenger's User also sends Messages in words - "open the door", then
+// "aboard <its Persona> <the M-Location it is in>" once its Persona sits in the taxi and it has given this Process the Right to move it for the ride, and "out" when it has got out.
+// The door is the taxi's Item Property OpenState. What the passenger says is heard only once it is on board: the taxi does not drive off without it.
+static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, CancellationToken stop)
 {
     var seen = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
-    string? passenger = null; var sent = 0; var told = 0; var replies = new Dictionary<string, int>(); var heardSpeech = 0; DateTime? waitingSince = null;
+    ride.Seen = seen;
+    var told = 0; var heardSpeech = 0; DateTime? waitingSince = null;
     var paid = new HashSet<string>();                                              // the passengers that paid the fare
     while (!stop.IsCancellationRequested && !cabin.Finished.IsCompleted)
     {
@@ -288,31 +320,53 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
         {
             if (!seen.Add(id) || from == Taxis.Service) continue;
             var (http1, item) = await process.ReadAsync(id);
-            if (item is null || !item.ToJsonString().Contains("OSD-BSO-V1.5")) continue;
-            // THE FARE (2026-11-28): a passenger is taken only once it has paid the Taxi Service; asked the first time it speaks
+            if (item is null) continue;
+            var speech = item.ToJsonString().Contains("OSD-BSO-V1.5");
+            // THE FARE (2026-11-28): a passenger is taken only once it has paid the Taxi Service; asked the first time it speaks or asks for the door
             if (!paid.Contains(from))
             {
                 var answer = await AskTaxiService(process, seen, $"paid {from}");
                 if (answer != "paid")
                 {
-                    var no = $"Taxi-{from}-{(replies[from] = replies.GetValueOrDefault(from) + 1)}";
-                    var say = new JsonObject { ["Say"] = $"The ride costs {Taxis.Fare} MV$: please pay the fare to the Taxi Service first." };
-                    await process.PerformAsync("MM-Send", Uc2.C(no, to: from, with: [Taxis.Message(no, say.ToJsonString())]));
+                    await ride.Tell(process, from, new JsonObject { ["Say"] = $"The ride costs {Taxis.Fare} MV$: please pay the fare to the Taxi Service first." });
                     Console.WriteLine($"  {from} has not paid the fare ({answer ?? "no answer"}): told so");
                     continue;
                 }
                 paid.Add(from);
                 Console.WriteLine($"  {from} paid the fare ({Taxis.Fare} MV$)");
             }
+            if (!speech)
+            {
+                var words = (MessageText(item) ?? "").Trim();
+                if (words.Equals("open the door", StringComparison.OrdinalIgnoreCase))
+                {
+                    var r = await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
+                    Console.WriteLine($"  {from}: open the door ({r.Http})");
+                    await ride.Tell(process, from, new JsonObject { ["Say"] = r.Http == 200 ? "The door is open: please get in." : "I cannot open the door." });
+                }
+                else if (words.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) && words.Split(' ', StringSplitOptions.RemoveEmptyEntries) is [_, var persona, var at])
+                {
+                    (ride.Passenger, ride.Persona, ride.Loc) = (from, persona, at);
+                    var r = await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")]));
+                    Console.WriteLine($"  {from}: {persona} is on board; the door is closed ({r.Http})");
+                    await ride.Tell(process, from, new JsonObject { ["Say"] = "Welcome aboard. Where would you like to go?" });
+                }
+                else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) ride.Out = true;
+                continue;
+            }
+            if (ride.Passenger != from)
+            {
+                await ride.Tell(process, from, new JsonObject { ["Say"] = "Please get in first: walk to the door and I will open it." });
+                continue;
+            }
             var pcm = await Listen(mmm, token, id, stop);
             if (pcm.Length < 3200) continue;                                       // less than 0.1 s: nothing said
-            passenger = from;
             cabin.Hear(from, Bao(pcm, 16000));
             Console.WriteLine($"  heard {from}: {pcm.Length / 32000.0:0.0} s of speech");
         }
         var said = cabin.Said; var spoken = cabin.Spoken;
         if (spoken.Count > heardSpeech) { Console.WriteLine($"  the CAV's speech: {spoken.Count - heardSpeech} more ({spoken[^1].Length} bytes)"); heardSpeech = spoken.Count; }
-        while (passenger is not null && told < said.Count)
+        while (ride.Passenger is { } passenger && told < said.Count)
         {
             var text = said[told].Text;
             // its speech follows its words: the avatar that says them (PAF-PAV) comes after the text; it is waited for, 20 s at most
@@ -321,10 +375,9 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
             waitingSince = null;
             var reply = new JsonObject { ["Say"] = text };
             if (spoken.Count > told && Pcm16k(spoken[told]) is { } voice) reply["Speech"] = Convert.ToBase64String(voice);
-            var msg = $"Taxi-{passenger}-{(replies[passenger] = replies.GetValueOrDefault(passenger) + 1)}";            // numbered for each passenger: the n-th thing said to them
-            var r = await process.PerformAsync("MM-Send", Uc2.C(msg, to: passenger, with: [Taxis.Message(msg, reply.ToJsonString())]));
-            Console.WriteLine($"  to {passenger}: '{text}' ({r.Http}{(reply["Speech"] is null ? ", no speech" : "")})");
-            told++; sent++;
+            var r = await ride.Tell(process, passenger, reply);
+            Console.WriteLine($"  to {passenger}: '{text}' ({r}{(reply["Speech"] is null ? ", no speech" : "")})");
+            told++;
         }
         await Task.Delay(300, CancellationToken.None);
     }
@@ -450,5 +503,26 @@ static class CityMap
             }
         }
         return new RoadMap("City-and-ProvingGround", 45.0703, 7.6869, wayPoints, segments);
+    }
+}
+
+// THE RIDE: who is on board - the passenger's User, its Persona and the M-Location the Persona is in - and the Messages said to each passenger, numbered "Taxi-<User>-<n>".
+sealed class Ride
+{
+    public string? Passenger, Persona, Loc;
+    public volatile bool Out;
+    public HashSet<string> Seen = [];
+    private readonly Dictionary<string, int> replies = [];
+    public async Task<int> Tell(MmmClient process, string to, JsonObject what)
+    {
+        int n; lock (replies) n = replies[to] = replies.GetValueOrDefault(to) + 1;
+        var msg = $"Taxi-{to}-{n}";
+        return (await process.PerformAsync("MM-Send", Uc2.C(msg, to: to, with: [Taxis.Message(msg, what.ToJsonString())]))).Http;
+    }
+    // after the drive: only the passenger's "out" is waited for
+    public async Task Read(MmmClient process)
+    {
+        foreach (var (id, from) in await process.InboxAsync())
+            if (Seen.Add(id) && from == Passenger && (await process.ReadAsync(id)).Item is { } item && item.ToJsonString().Contains("\"out\"", StringComparison.OrdinalIgnoreCase)) Out = true;
     }
 }
