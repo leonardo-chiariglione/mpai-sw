@@ -144,6 +144,45 @@ static class ThaliaWindow
     [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int i);
     [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] static extern IntPtr SetWindowLongPtr(IntPtr h, int i, IntPtr v);
 
+    // THALIA STEPS ASIDE FOR THE WORLD (2026-11-28, the author: "I press Run under CAV - take a taxi but nothing happens" - the world, an ordinary window, opened behind Thalia's
+    // full-screen one). When a window of the browser whose title begins with `title` appears, Thalia's windows are minimised; when no such window is left (the world closed, with
+    // Exit or its title bar), they are shown again. Nothing is done if the window does not appear within half a minute.
+    public static void StepAsideFor(string title)
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        new System.Threading.Thread(() =>
+        {
+            try
+            {
+                var until = DateTime.UtcNow.AddSeconds(30);
+                while (Titled(title).Count == 0) { if (DateTime.UtcNow > until) return; System.Threading.Thread.Sleep(500); }
+                var thalia = Windows();
+                foreach (var w in thalia) ShowWindow(w, 6);                               // SW_MINIMIZE
+                while (Titled(title).Count > 0) System.Threading.Thread.Sleep(1000);
+                foreach (var w in thalia) { ShowWindow(w, 9); BringWindowToTop(w); }     // SW_RESTORE
+            }
+            catch (Exception e) { Console.Error.WriteLine("[Thalia's window] stepping aside: " + e.Message); }
+        }) { IsBackground = true, Name = "Thalia steps aside" }.Start();
+    }
+
+    // The visible windows of the browser whose title begins with this.
+    static List<IntPtr> Titled(string prefix)
+    {
+        var found = new List<IntPtr>();
+        var browsers = new HashSet<uint>();
+        foreach (var name in new[] { "msedge", "chrome" }) foreach (var p in Process.GetProcessesByName(name)) { browsers.Add((uint)p.Id); p.Dispose(); }
+        EnumWindows((h, _) =>
+        {
+            if (!IsWindowVisible(h)) return true;
+            GetWindowThreadProcessId(h, out var pid);
+            if (!browsers.Contains(pid)) return true;
+            var t = new StringBuilder(256); GetWindowText(h, t, 256);
+            if (t.ToString().StartsWith(prefix, StringComparison.Ordinal)) found.Add(h);
+            return true;
+        }, IntPtr.Zero);
+        return found;
+    }
+
     // The windows of the browser that show Thalia: visible, top-level, of msedge or chrome, titled Thalia...
     static List<IntPtr> Windows()
     {

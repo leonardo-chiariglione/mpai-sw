@@ -196,7 +196,8 @@ static class MmmAccount
         // Thalia's full-screen kiosk the world became a second kiosk window - no title bar, nothing to minimise or close it with; Return to Windows only uncovered it. In its own
         // profile it is an ordinary window: its title bar minimises and closes it, and the profile keeps the Personae it downloaded (the kiosk's is InPrivate and keeps nothing).
         var profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Thalia", "edge-world");
-        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("msedge", $"--user-data-dir=\"{profile}\" --no-first-run --no-default-browser-check --start-maximized --app=\"{url}\"") { UseShellExecute = true }); }
+        // an ordinary window opens behind Thalia's full-screen one: Thalia steps aside while the world is open, and comes back when it is closed (ThaliaWindow.StepAsideFor)
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("msedge", $"--user-data-dir=\"{profile}\" --no-first-run --no-default-browser-check --start-maximized --app=\"{url}\"") { UseShellExecute = true }); ThaliaWindow.StepAsideFor("M-Instance"); }
         catch (Exception e) { Console.WriteLine("opening the world: " + e.Message); }
     }
 
