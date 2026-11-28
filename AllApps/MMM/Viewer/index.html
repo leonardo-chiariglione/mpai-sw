@@ -575,23 +575,43 @@ async function choosePersona(kind = 'H') {
     .filter(e => kind === 'A' ? e.AUser : kind === 'V' ? e.Visitor : !e.AUser && !e.Visitor);
   if (!list.length) return null;
   const box = document.createElement('div');
-  Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: 40, background: 'rgba(15,18,24,.94)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'safe center', gap: '10px', padding: '16px', overflow: 'auto', boxSizing: 'border-box' });
-  box.innerHTML = kind === 'A'
-    ? `<h2 style="margin:0">Would you like an A-User?</h2><div style="max-width:580px;text-align:center;color:var(--muted)">A second User of yours: you tell it in words what to do, and it does it by itself. Its Persona is one of these, so that everybody can see it is an A-User. Later: you are asked again next time. Never: you are not asked again.</div>`
+  // THE WINDOW (2026-11-28, the author: "this screen is not nice"): a card over the world - the names on the left, the Persona turning on the right (a hint until one is clicked),
+  // the buttons in the colours of the page.
+  Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: 40, background: 'rgba(10,13,18,.82)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', overflow: 'auto', boxSizing: 'border-box' });
+  const [head, text, note] = kind === 'A'
+    ? ['Would you like an A-User?', 'A second User of yours: you tell it in words what to do, and it does it by itself. Its Persona is one of these, so that everybody can see it is an A-User.', 'Later: you are asked again next time. Never: you are not asked again.']
     : kind === 'V'
-    ? `<h2 style="margin:0">Your Persona</h2><div style="max-width:580px;text-align:center;color:var(--muted)">As a Visitor you have one User, which you drive yourself. Its Persona is one of these, the Visitors' Personae.</div>`
-    : `<h2 style="margin:0">Your H-User</h2><div style="max-width:580px;text-align:center;color:var(--muted)">The User you drive yourself. Choose the Persona it will bring into the world.</div>`;
-  box.innerHTML += `<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-content:center">
-    <div id="pcList" style="width:260px;height:min(420px,48vh);overflow:auto;background:#252b34;border-radius:8px;padding:4px"></div><div id="pcView" style="width:280px;height:min(420px,48vh);background:#2c333d;border-radius:8px;overflow:hidden"></div></div>
-    <div id="pcName" style="min-height:1.3em;color:var(--muted)"></div><div style="display:flex;gap:10px"><button id="pcGo" style="font-size:20px;padding:8px 28px;border-radius:8px;cursor:pointer" disabled>${kind === 'A' ? 'Deploy my A-User' : 'Next'}</button>${kind === 'A' ? '<button id="pcLater" style="font-size:20px;padding:8px 28px;border-radius:8px;cursor:pointer">Later</button><button id="pcNever" style="font-size:20px;padding:8px 28px;border-radius:8px;cursor:pointer">Never</button>' : ''}</div>`;
+    ? ['Your Persona', 'As a Visitor you have one User, which you drive yourself. Its Persona is one of these, the Visitors’ Personae.', '']
+    : ['Your H-User', 'The User you drive yourself. Choose the Persona it will bring into the world.', ''];
+  box.innerHTML = `<style>
+    .pcCard { background: #1b2027; border: 1px solid #39424e; border-radius: 14px; padding: 22px 26px; box-shadow: 0 12px 40px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 14px; max-width: 640px; width: 100%; }
+    .pcCard h2 { margin: 0; font-size: 22px; }
+    .pcCard p { margin: 0; color: var(--muted); line-height: 1.45; font-size: 14px; }
+    #pcList > div { padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    #pcList > div:hover { background: #2f3742; }
+    .pcBtn { font: 15px system-ui, Arial; padding: 8px 20px; border-radius: 8px; cursor: pointer; background: #252b34; color: #e8e8e8; border: 1px solid #4a5462; }
+    .pcBtn:hover:not(:disabled) { background: #2f3742; }
+    .pcBtn.primary { background: #2f7a5b; border-color: #5a8; color: #fff; }
+    .pcBtn.primary:hover:not(:disabled) { background: #379068; }
+    .pcBtn:disabled { opacity: .45; cursor: default; }
+  </style>
+  <div class="pcCard"><h2>${head}</h2><p>${text}${note ? '<br>' + note : ''}</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+      <div id="pcList" style="flex:1 1 220px;max-height:min(420px,48vh);overflow:auto;background:#222831;border-radius:10px;padding:6px;align-self:flex-start"></div>
+      <div id="pcView" style="position:relative;flex:0 0 280px;height:min(420px,48vh);background:#262d36;border-radius:10px;overflow:hidden"><div id="pcHint" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);font-size:14px">Click a name to see the Persona</div></div>
+    </div>
+    <div id="pcName" style="min-height:1.3em;color:var(--muted);text-align:center;font-size:14px"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">${kind === 'A' ? '<button id="pcNever" class="pcBtn">Never</button><button id="pcLater" class="pcBtn">Later</button>' : ''}<button id="pcGo" class="pcBtn primary" disabled>${kind === 'A' ? 'Deploy my A-User' : 'Next'}</button></div>
+  </div>`;
   document.body.appendChild(box);
   const view = box.querySelector('#pcView'), listEl = box.querySelector('#pcList'), go = box.querySelector('#pcGo');
-  const pr = new THREE.WebGLRenderer({ antialias: true, alpha: true }); pr.setSize(280, 420); view.appendChild(pr.domElement); pr.domElement.style.cssText = 'width:100%;height:100%;object-fit:contain';
+  const pr = new THREE.WebGLRenderer({ antialias: true, alpha: true }); pr.setSize(280, 420); view.appendChild(pr.domElement); pr.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain';
   pr.outputColorSpace = THREE.SRGBColorSpace;
   const ps = new THREE.Scene(); ps.add(new THREE.HemisphereLight(0xffffff, 0x666666, 2.4)); const pl = new THREE.DirectionalLight(0xffffff, 1.5); pl.position.set(2, 4, 5); ps.add(pl);
   const pc = new THREE.PerspectiveCamera(30, 280 / 420, 0.1, 50); let current = null, shown = null, turn = 0;
   const gl = new GLTFLoader(), cache = new Map();
   const show = async name => {
+    box.querySelector('#pcHint')?.remove();
     current = name; go.disabled = false; box.querySelector('#pcName').textContent = (kind === 'A' ? 'Your A-User: ' : 'Your Persona: ') + name.replaceAll('_', ' ');
     for (const el of listEl.children) el.style.background = el.dataset.name === name ? '#3d6a99' : 'transparent';
     if (shown) { ps.remove(shown); shown = null; }
@@ -613,7 +633,7 @@ async function choosePersona(kind = 'H') {
     const turner = new THREE.Group(); turner.add(shown); ps.add(turner); shown = turner;
     pc.position.set(0, 1.0, 4.6); pc.lookAt(0, 0.9, 0);
   };
-  for (const e of list) { const d = document.createElement('div'); d.dataset.name = e.Name; d.textContent = e.Name.replaceAll('_', ' '); Object.assign(d.style, { padding: '4px 8px', cursor: 'pointer', borderRadius: '4px' }); d.onclick = () => show(e.Name); d.ondblclick = () => { show(e.Name); go.click(); }; listEl.appendChild(d); }
+  for (const e of list) { const d = document.createElement('div'); d.dataset.name = e.Name; d.textContent = e.Name.replaceAll('_', ' '); d.onclick = () => show(e.Name); d.ondblclick = () => { show(e.Name); go.click(); }; listEl.appendChild(d); }
   const spin = () => { if (!box.isConnected) return; if (shown) shown.rotation.y = (turn += 0.01); pr.render(ps, pc); requestAnimationFrame(spin); };
   // THE A-USER IS NEVER CHOSEN FOR THE PERSON (2026-11-28, the author: "I selected male 3 but did not select a female for the a-user"): its window opens with no Persona chosen and
   // its button off, so a second click where the H-User's Next was does not deploy an A-User; only a Persona the person clicks does.
