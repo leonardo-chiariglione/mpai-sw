@@ -21,7 +21,7 @@ public class MmmUsersTests
             ["ProcessIDOrProcess"] = new JsonArray(new JsonObject { ["ProcessID"] = user }),
             ["PersonaIDOrPersona"] = new JsonArray(choice is null ? new JsonObject { ["PersonaID"] = $"{user}-Persona" } : new JsonObject { ["PersonaID"] = $"{user}-Persona", ["PersonaChoice"] = choice })
         });
-        return new JsonObject { ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = human, ["PersonalProfileID"] = $"Profile-{human}", ["PersonalProfile"] = pp };
+        return new JsonObject { ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = human, ["PersonalProfileID"] = $"Profile-{human}", ["PersonalProfile"] = pp };
     }
 
     private static async Task<(MInstance M, WebApplication App, HttpClient Http)> WorldAsync(JsonObject? state = null)

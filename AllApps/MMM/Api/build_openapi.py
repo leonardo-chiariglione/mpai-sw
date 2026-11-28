@@ -1,5 +1,5 @@
-# THE MMM-TEC V2.2 API AS OPENAPI 3.1, BUILT FROM THE SCHEMAS. Every schema the API
-# refers to - the four of the API (MMM-API chapter, 3), every MMM V2.2 data schema, and
+# THE MMM-TEC V3.0 API AS OPENAPI 3.1, BUILT FROM THE SCHEMAS. Every schema the API
+# refers to - the four of the API (MMM-API chapter, 3), every MMM V3.0 data schema, and
 # whatever they refer to in OSD, PTF, TFA, AIF and the other standards - becomes a
 # component, its $refs pointing at components. The schemas are not changed: the API
 # is made non-recursive here, by two rules.
@@ -147,7 +147,7 @@ api["StatusedRef"] = {"type": "object", "additionalProperties": False, "required
     "description": "A Rights, Transaction or Service Pricing Model Item and its status: Model in a Request, Final in a Response.",
     "properties": {"itemID": {"type": "string"}, "status": {"type": "string", "enum": ["Model", "Final"]}}}
 api["Complement"] = {"description": "An Item or a Process: by its identifier, as a Statused Reference, or the Item itself.",
-    "oneOf": [{"type": "string"}, R("StatusedRef"), R("MMM4_V22_AnyItem")]}
+    "oneOf": [{"type": "string"}, R("StatusedRef"), R("MMM4_V30_AnyItem")]}
 api["Complements"] = {"type": "object", "additionalProperties": False,
     "description": "The Complements of a Process Action, in the order given by its Backus Naur Form.",
     "properties": {k: {"type": "string"} for k in ("Nil", "At", "From", "To", "Of")} | {"With": {"type": "array", "items": R("Complement")}}}
@@ -162,11 +162,11 @@ api["ProcessActionResponse"] = {"type": "object", "additionalProperties": False,
 api["PaymentRequired"] = {"type": "object", "additionalProperties": False, "required": ["servicePricingModel", "transaction"],
     "properties": {"servicePricingModel": R("StatusedRef"), "transaction": R("StatusedRef")}}
 api["ItemSummary"] = {"type": "object", "additionalProperties": False, "required": ["itemID", "dataType"],
-    "properties": {"itemID": {"type": "string"}, "dataType": {"type": "string", "description": "The Header of the Item, e.g. MMM-PRC-V2.2."}}}
+    "properties": {"itemID": {"type": "string"}, "dataType": {"type": "string", "description": "The Header of the Item, e.g. MMM-PRC-V3.0."}}}
 
-# Every MMM V2.2 data schema is a component, whether a path names it or not.
-roots = sorted(f for f in os.listdir(os.path.join(SCHEMAS, "MMM4", "V2.2", "data")) if f.endswith(".json"))
-for f in roots: component(f"MMM4/V2.2/data/{f}", "", False)
+# Every MMM V3.0 data schema is a component, whether a path names it or not.
+roots = sorted(f for f in os.listdir(os.path.join(SCHEMAS, "MMM4", "V3.0", "data")) if f.endswith(".json"))
+for f in roots: component(f"MMM4/V3.0/data/{f}", "", False)
 for k, v in api.items(): components[k] = v
 
 def pa_responses():
@@ -183,7 +183,7 @@ def pa_responses():
 paths = OrderedDict()
 for service, pas in ACTIONS.items():
     for seg, action in pas:
-        paths[f"/api/v2.2/{service}/{seg}"] = {"post": OrderedDict([
+        paths[f"/api/v3.0/{service}/{seg}"] = {"post": OrderedDict([
             ("tags", [SERVICES[service]]), ("operationId", re.sub(r"[^A-Za-z]", "", action)),
             ("summary", action + (" (Baseline Profile)" if action in BASELINE else "")),
             ("parameters", [{"$ref": "#/components/parameters/IdempotencyKey"}]),
@@ -192,18 +192,18 @@ for service, pas in ACTIONS.items():
 get = lambda summary, schema, params=(): {"get": OrderedDict([("tags", ["Items"]), ("summary", summary),
     ("parameters", [{"name": p, "in": "path", "required": True, "schema": {"type": "string"}} for p in params]),
     ("responses", {"200": {"description": "OK", "content": {"application/json": {"schema": schema}}}, "404": {"description": "Unknown Item or Process."}})])}
-paths["/api/v2.2/items"] = get("List Items, optionally filtered by Data Type acronym.", {"type": "array", "items": R("ItemSummary")})
-paths["/api/v2.2/items"]["get"]["parameters"] = [{"name": "dataType", "in": "query", "required": False, "schema": {"type": "string"}}]
-paths["/api/v2.2/items/{itemID}"] = get("An Item, subject to the Rights of the calling Process.", R("MMM4_V22_AnyItem"), ["itemID"])
-paths["/api/v2.2/items/{itemID}/rights"] = get("Item Capabilities: the Processes holding Rights on the Item.", {"type": "array", "items": R("MMM4_V22_Rights")}, ["itemID"])
-paths["/api/v2.2/processes/{processID}/rights"] = get("The Rights held by a Process.", {"type": "array", "items": R("MMM4_V22_Rights")}, ["processID"])
-paths["/api/v2.2/processes/{processID}/capabilities"] = get("Process Capabilities.", R("MMM4_V22_Capabilities"), ["processID"])
-paths["/api/v2.2/m-instance/capabilities"] = get("M-Instance Capabilities: Profile, Actions, Items, Qualifiers, Rules.", R("MMM4_V22_Capabilities"))
+paths["/api/v3.0/items"] = get("List Items, optionally filtered by Data Type acronym.", {"type": "array", "items": R("ItemSummary")})
+paths["/api/v3.0/items"]["get"]["parameters"] = [{"name": "dataType", "in": "query", "required": False, "schema": {"type": "string"}}]
+paths["/api/v3.0/items/{itemID}"] = get("An Item, subject to the Rights of the calling Process.", R("MMM4_V30_AnyItem"), ["itemID"])
+paths["/api/v3.0/items/{itemID}/rights"] = get("Item Capabilities: the Processes holding Rights on the Item.", {"type": "array", "items": R("MMM4_V30_Rights")}, ["itemID"])
+paths["/api/v3.0/processes/{processID}/rights"] = get("The Rights held by a Process.", {"type": "array", "items": R("MMM4_V30_Rights")}, ["processID"])
+paths["/api/v3.0/processes/{processID}/capabilities"] = get("Process Capabilities.", R("MMM4_V30_Capabilities"), ["processID"])
+paths["/api/v3.0/m-instance/capabilities"] = get("M-Instance Capabilities: Profile, Actions, Items, Qualifiers, Rules.", R("MMM4_V30_Capabilities"))
 
 doc = OrderedDict([
     ("openapi", "3.1.0"),
-    ("info", {"title": "MPAI-MMM API", "version": "2.2",
-              "description": "The API of MMM-TEC V2.2: one POST per Process Action, read-only Items and Capabilities. Built from the MMM-TEC V2.2 JSON Schemas by AllApps/MMM/Api/build_openapi.py; its component schemas contain no recursion."}),
+    ("info", {"title": "MPAI-MMM API", "version": "3.0",
+              "description": "The API of MMM-TEC V3.0: one POST per Process Action, read-only Items and Capabilities. Built from the MMM-TEC V3.0 JSON Schemas by AllApps/MMM/Api/build_openapi.py; its component schemas contain no recursion."}),
     ("servers", [{"url": "https://localhost:7099"}]),
     ("security", [{"bearer": []}]),
     ("paths", paths),
@@ -221,6 +221,9 @@ for name, s in components.items():
                 problems.append(f"{name}: requires '{r}', which is not one of its properties")
 
 json.dump(doc, open(OUT, "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False)
+# the published copy: schemas.mpai.community/MMM4/V3.0/api/MMM-API.json
+PUB = os.path.join(SCHEMAS, "MMM4", "V3.0", "api", "MMM-API.json"); os.makedirs(os.path.dirname(PUB), exist_ok=True)
+json.dump(doc, open(PUB, "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False)
 report = [f"MMM-API.json: {len(paths)} paths, {len(components)} component schemas",
           f"rule 1 (no DataXMData inside a DEM) applied in {len(dem_drops)} schemas",
           f"rule 2 (an identifier below the top) applied at {len(cuts)} references:"] + [f"  {c}" for c in cuts] + \

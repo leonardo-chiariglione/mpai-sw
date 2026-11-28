@@ -42,7 +42,7 @@ public sealed class ProcessActionResponse
 }
 
 // A Rights, Transaction or Service Pricing Model Item and its status: Model in a
-// Request, Final in a Response - the two-phase commit of MMM-TEC V2.2 on the wire.
+// Request, Final in a Response - the two-phase commit of MMM-TEC V3.0 on the wire.
 public sealed class StatusedRef
 {
     public string ItemID { get; set; } = "";
@@ -67,7 +67,7 @@ public static class Wire
         JsonSerializer.SerializeToNode(new StatusedRef { ItemID = itemId, Status = status }, Json)!;
 }
 
-// The Process Action paths of the MMM-API (4): /api/v2.2/<service>/<action>.
+// The Process Action paths of the MMM-API (4): /api/v3.0/<service>/<action>.
 public static class Api
 {
     public static readonly IReadOnlyDictionary<string, string> Paths = new Dictionary<string, string>

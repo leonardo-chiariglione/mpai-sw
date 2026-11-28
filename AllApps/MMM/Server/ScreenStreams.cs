@@ -3,11 +3,11 @@ using System.Net.WebSockets;
 namespace Mpai.Mmm.Server;
 
 // A SHARED SCREEN, AS THE MMM CARRIES IT. The User with the Right to share places in the room a Visual Object that is a stream (MM-Add) and feeds it as it captures its screen: a WebSocket,
-// /ws/v2.2/screen/{id}, whose binary messages are the picture and the sound; the first byte says which:
+// /ws/v3.0/screen/{id}, whose binary messages are the picture and the sound; the first byte says which:
 //   3 video configuration (JSON: codec, width, height)         4 video chunk (flags: bit 0 = key frame; time in microseconds, float64; the compressed data)
 //   5 sound configuration (JSON: codec, sampleRate, channels)   6 sound chunk (time in microseconds, float64; the compressed data: Opus)
 //   1 a picture as JPEG (sent by the Screen Helper, a program outside the browser)    2 sound as raw 16-bit PCM, 24 kHz mono (older)
-// Whoever may see it - whoever has an Item in the room - opens /ws/v2.2/screen/{id}/watch and receives them. The server does not decode anything: it keeps the configurations and the video since the
+// Whoever may see it - whoever has an Item in the room - opens /ws/v3.0/screen/{id}/watch and receives them. The server does not decode anything: it keeps the configurations and the video since the
 // last key frame, so that a watcher that comes in, or one that fell behind, starts from a key frame; the sound it is given as from when it came, all, in order (it is what is heard). A JPEG picture is
 // given as the latest one, not the ones in between. Nothing is kept when the stream is over: the Visual Object is gone.
 public sealed class ScreenStreams

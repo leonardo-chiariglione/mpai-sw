@@ -157,7 +157,7 @@ static class MmmAccount
             if ((string?)me0["email"] is { Length: > 0 } mail) data["Email"] = mail;
             var profile = new JsonObject
             {
-                ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = user + "-human", ["PersonalProfileID"] = $"Profile-{user}-human",
+                ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = user + "-human", ["PersonalProfileID"] = $"Profile-{user}-human",
                 ["PersonalProfile"] = deviceKey is not null
                     ? new JsonObject      // entering with the key of this device
                     {
@@ -170,7 +170,7 @@ static class MmmAccount
                         ["Processes"] = new JsonArray(new JsonObject { ["ProcessIDOrProcess"] = new JsonArray(new JsonObject { ["ProcessID"] = user }), ["PersonaIDOrPersona"] = new JsonArray(new JsonObject { ["PersonaID"] = user + "-Persona" }) })
                     }
             };
-            using var rq = new HttpRequestMessage(HttpMethod.Post, "/api/v2.2/identity/register")
+            using var rq = new HttpRequestMessage(HttpMethod.Post, "/api/v3.0/identity/register")
             {
                 Content = new StringContent(new JsonObject { ["SourceProcessID"] = user + "-human", ["Action"] = "", ["Complements"] = new JsonObject { ["With"] = new JsonArray(profile) } }.ToJsonString(), Encoding.UTF8, "application/json")
             };

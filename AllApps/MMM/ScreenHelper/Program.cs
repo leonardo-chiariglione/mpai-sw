@@ -14,7 +14,7 @@ namespace Mpai.Mmm.ScreenHelper;
 // machine of the sharer. The page of the meeting talks to it on http://127.0.0.1:7391:
 //   GET  /status                 -> {helper, sharing, title}
 //   POST /pick   {server, edit}  -> the sharer chooses, in a window of this program, the window or the screen to share; {ok, kind, title}. With edit, the window chosen is brought to the front.
-//   POST /share  {server, token, id} -> the picture goes to the M-Instance, as compressed video (VP8, by ffmpeg) of the Visual Object `id` (WebSocket /ws/v2.2/screen/{id}); JPEG frames, only when it changes, if there is no ffmpeg
+//   POST /share  {server, token, id} -> the picture goes to the M-Instance, as compressed video (VP8, by ffmpeg) of the Visual Object `id` (WebSocket /ws/v3.0/screen/{id}); JPEG frames, only when it changes, if there is no ffmpeg
 //   POST /stop
 // Only the page that asked for the choice (its Origin is the server given) can start the sharing, and what is shared is what the sharer chose.
 // --auto screen | --auto "part of a window title": chooses without asking (for trying it).
@@ -127,7 +127,7 @@ internal sealed class Helper : ApplicationContext
         var target = picked; picked = null;
         var cts = new CancellationTokenSource(); sharing = cts; title = target.Title; shared = target;
         tray.Text = ("Sharing: " + target.Title).Length > 60 ? ("Sharing: " + target.Title)[..60] : "Sharing: " + target.Title;
-        var uri = new Uri(server.Replace("https://", "wss://").Replace("http://", "ws://") + $"/ws/v2.2/screen/{id}?token={Uri.EscapeDataString(token)}");
+        var uri = new Uri(server.Replace("https://", "wss://").Replace("http://", "ws://") + $"/ws/v3.0/screen/{id}?token={Uri.EscapeDataString(token)}");
         var ws = new ClientWebSocket();
         await ws.ConnectAsync(uri, cts.Token);
         _ = Task.Run(async () =>

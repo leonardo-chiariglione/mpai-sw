@@ -28,7 +28,7 @@ public static class MeetingUseCase
 
     private static JsonObject Profile(string name, params string[] personae) => new()
     {
-        ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
+        ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
         ["PersonalProfile"] = new JsonObject
         {
             ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = name }),

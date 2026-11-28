@@ -20,15 +20,15 @@ public static class Taxis
     // The Transaction by which a User pays the fare to the Taxi Service.
     public static JsonObject FareTransaction(string id, string user) => new()
     {
-        ["Header"] = "MMM-TRA-V2.2", ["MInstanceID"] = "MI1", ["MEnvironmentID"] = "ME1", ["TransactionID"] = id,
+        ["Header"] = "MMM-TRA-V3.0", ["MInstanceID"] = "MI1", ["MEnvironmentID"] = "ME1", ["TransactionID"] = id,
         ["SenderData"] = new JsonObject
         {
             ["SenderID"] = user, ["SenderWalletID"] = MInstance.WalletOf(user),
             ["SToSPValues"] = new JsonArray(new JsonObject
             {
                 ["ServiceID"] = Service, ["WalletID"] = MInstance.WalletOf(Service),
-                ["Value"] = new JsonObject { ["Header"] = "MMM-VAL-V2.2", ["MInstanceID"] = "MI1", ["ValueID"] = $"{id}-Value", ["Amount"] = Fare,
-                                             ["Currency"] = new JsonObject { ["Header"] = "MMM-CUO-V2.2", ["MInstanceID"] = "MI1", ["CurrencyObjectID"] = "MV", ["CurrencyData"] = MInstance.Currency } }
+                ["Value"] = new JsonObject { ["Header"] = "MMM-VAL-V3.0", ["MInstanceID"] = "MI1", ["ValueID"] = $"{id}-Value", ["Amount"] = Fare,
+                                             ["Currency"] = new JsonObject { ["Header"] = "MMM-CUO-V3.0", ["MInstanceID"] = "MI1", ["CurrencyObjectID"] = "MV", ["CurrencyData"] = MInstance.Currency } }
             })
         },
         ["ReceiverData"] = new JsonObject { ["ReceiverID"] = Service, ["ReceiverWalletID"] = MInstance.WalletOf(Service) },
@@ -55,14 +55,14 @@ public static class Taxis
 
     // The Right to drive a taxi: MM-Move of that Item, wherever to.
     public static string DriveID(string taxi) => $"PA-Drive-{taxi}";
-    public static JsonObject DrivePA(string taxi) => Uc2.PA("MMM-2MP-V2.2", "MMMove", DriveID(taxi), ("RQ1", "Nil", "ItemID", JsonValue.Create(taxi)!));
+    public static JsonObject DrivePA(string taxi) => Uc2.PA("MMM-2MP-V3.0", "MMMove", DriveID(taxi), ("RQ1", "Nil", "ItemID", JsonValue.Create(taxi)!));
     public static JsonObject Occupancy(string taxi, string value) => new()
     {
         ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = taxi, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = "Occupancy", ["Value"] = value })
     };
     public static JsonObject Message(string id, string text) => new()
     {
-        ["Header"] = "MMM-MSG-V2.2", ["MInstanceID"] = "MI1", ["MessageID"] = id, ["MessageData"] = new JsonArray(new JsonObject { ["MessageData"] = text })
+        ["Header"] = "MMM-MSG-V3.0", ["MInstanceID"] = "MI1", ["MessageID"] = id, ["MessageData"] = new JsonArray(new JsonObject { ["MessageData"] = text })
     };
     public static string TextOf(JsonObject? message) =>
         (message?["MessageData"] as JsonArray)?.OfType<JsonObject>().Select(d => (string?)d["MessageData"]).FirstOrDefault(t => t is not null) ?? "";
@@ -140,7 +140,7 @@ public sealed class TaxiService(HttpClient http, MInstance m)
     public bool Paid(string user, string process)
     {
         if (!hiredBy.ContainsValue(process)) return false;
-        foreach (var (id, _) in m.List("MMM-TRA-V2.2"))
+        foreach (var (id, _) in m.List("MMM-TRA-V3.0"))
         {
             if (fares.Contains(id) || m.Get(id)?.Body is not { } t || (string?)t["TransactionStatus"] != "Final") continue;
             if ((string?)t["SenderData"]?["SenderID"] != user || (string?)t["ReceiverData"]?["ReceiverID"] != Taxis.Service) continue;

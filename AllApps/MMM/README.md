@@ -1,12 +1,12 @@
 # MPAI-MMM V2.2 - Technologies (MMM-TEC)
 
-The implementation of MMM-TEC V2.2 on this repository: an M-Instance, its Processes and
+The implementation of MMM-TEC V3.0 on this repository: an M-Instance, its Processes and
 Items, operated through the MMM-API. The first target is the Baseline Profile and a
 stripped-down Use Case 2.
 
 | Folder | What it holds |
 |---|---|
-| `Api` | `MMM-API.json`, the MMM-TEC V2.2 API as OpenAPI 3.1, built from the schemas by `build_openapi.py`, with its report `MMM-API-report.txt` |
+| `Api` | `MMM-API.json`, the MMM-TEC V3.0 API as OpenAPI 3.1, built from the schemas by `build_openapi.py`, with its report `MMM-API-report.txt` |
 
 ## Demonstration: "Open the door when the bell rings" (M3313)
 
@@ -52,7 +52,7 @@ viewer needs no internet (its three.js is in `Viewer/lib`, MIT licence).
 | 19 | Friend1 revokes the access: Friend2's next entry is refused (403) | Rights Change |
 
 What this is, and is not: the 19 steps and their order are those of the specification
-(MMM-TEC V2.2, Verification Use Cases, Use Case 2). It uses 11 Process Actions; the
+(MMM-TEC V3.0, Verification Use Cases, Use Case 2). It uses 11 Process Actions; the
 Baseline Profile as the specification lists it has 8, and Register, Transact, Property
 Change and Rights Change are not among them - so this is Use Case 2 as a whole, not a
 Baseline-Profile-only demonstration. It is the author's stripped-down implementation of
@@ -66,7 +66,7 @@ built, not in the schemas:
 1. a Data Type reached inside a Data Exchange Metadata is taken without its own
    `DataXMData`;
 2. where a schema refers back to one it is part of, the inner reference is the
-   identifier of the Item, read at `GET /api/v2.2/items/{itemID}`.
+   identifier of the Item, read at `GET /api/v3.0/items/{itemID}`.
 
 `Test/Mpai.Aif.Tests/MmmApiTests.cs` checks that no component schema reaches itself and
 that every `$ref` resolves. After a change to the schemas:

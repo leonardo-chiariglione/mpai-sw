@@ -61,7 +61,7 @@ public static class Speech
     // Object's, and a stream has no duration until it is over.
     public static JsonObject StreamQualifier(string id) => Qualifier(id, "WebSocket");
 
-    // A USER'S SPEECH, AS THE STANDARD HAS IT (the Verification Use Cases of MMM-TEC V2.2: a human's captured Data becomes an Item and is placed in the M-Instance). The human's Device
+    // A USER'S SPEECH, AS THE STANDARD HAS IT (the Verification Use Cases of MMM-TEC V3.0: a human's captured Data becomes an Item and is placed in the M-Instance). The human's Device
     // UM-Captures the speech at the human's U-Location, With the Speech Qualifier; the Import Service has the Data Identified as an Item (a Speech Object, its Identifier the one the Data was
     // named with); the User MM-Adds it at its seat; the data follows, as it is captured, from the client to the M-Instance (a WebSocket). Returns the Result of the first Process Action that
     // was refused, or that of the MM-Add; with the data complete in the Speech Object when it returns.
@@ -76,7 +76,7 @@ public static class Speech
         if (added.Http != 200) return added;
         var origin = who.Server!;
         using var feed = new ClientWebSocket();
-        await feed.ConnectAsync(new Uri($"ws://{origin.Authority}/ws/v2.2/speech/{id}?token={Uri.EscapeDataString(who.Token!)}"), CancellationToken.None);
+        await feed.ConnectAsync(new Uri($"ws://{origin.Authority}/ws/v3.0/speech/{id}?token={Uri.EscapeDataString(who.Token!)}"), CancellationToken.None);
         for (var i = 0; i < pcm16k.Length; i += 3200)
             await feed.SendAsync(pcm16k.AsMemory(i, Math.Min(3200, pcm16k.Length - i)), WebSocketMessageType.Binary, true, CancellationToken.None);
         await feed.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", CancellationToken.None);

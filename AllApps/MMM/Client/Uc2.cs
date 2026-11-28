@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 
 namespace Mpai.Mmm.Client;
 
-// USE CASE 2 OF MMM-TEC V2.2, "FRIENDS MEET IN THE METAVERSE" (Verification Use
+// USE CASE 2 OF MMM-TEC V3.0, "FRIENDS MEET IN THE METAVERSE" (Verification Use
 // Cases, 2): its M-Instance and its 19 steps, performed by its Processes as clients
 // of the MMM-API. Run by the test, at full speed, and by the server (--demo), a step
 // at a time, for the viewer to show.
@@ -69,7 +69,7 @@ public static class Uc2
 
     public static JsonObject Rights(string id, string verb, string level, params string[] pas) => new()
     {
-        ["Header"] = "MMM-RGT-V2.2", ["MInstanceID"] = MI, ["RightsID"] = id,
+        ["Header"] = "MMM-RGT-V3.0", ["MInstanceID"] = MI, ["RightsID"] = id,
         ["RightsData"] = new JsonArray(new JsonObject
         {
             ["DeonticVerb"] = verb, ["Level"] = level,
@@ -79,7 +79,7 @@ public static class Uc2
 
     private static JsonObject Profile(string human, string user, string persona) => new()
     {
-        ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = MI, ["humanID"] = human, ["PersonalProfileID"] = $"Profile-{human}",
+        ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = MI, ["humanID"] = human, ["PersonalProfileID"] = $"Profile-{human}",
         ["PersonalProfile"] = new JsonObject
         {
             ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = human }),
@@ -93,7 +93,7 @@ public static class Uc2
 
     private static JsonObject Transaction(string id, string buyer, string seller, string asset) => new()
     {
-        ["Header"] = "MMM-TRA-V2.2", ["MInstanceID"] = MI, ["MEnvironmentID"] = "ME1", ["TransactionID"] = id,
+        ["Header"] = "MMM-TRA-V3.0", ["MInstanceID"] = MI, ["MEnvironmentID"] = "ME1", ["TransactionID"] = id,
         ["AssetID"] = new JsonArray(new JsonObject { ["ItemID"] = asset }),
         ["SenderData"] = new JsonObject { ["SenderID"] = buyer, ["SenderWalletID"] = $"Wallet-{buyer}" },
         ["ReceiverData"] = new JsonObject { ["ReceiverID"] = seller, ["ReceiverWalletID"] = $"Wallet-{seller}" },
@@ -102,7 +102,7 @@ public static class Uc2
 
     public static JsonObject Message(string id, string text) => new()
     {
-        ["Header"] = "MMM-MSG-V2.2", ["MInstanceID"] = MI, ["MessageID"] = id, ["MessageData"] = new JsonArray(new JsonObject { ["MessageData"] = text })
+        ["Header"] = "MMM-MSG-V3.0", ["MInstanceID"] = MI, ["MessageID"] = id, ["MessageData"] = new JsonArray(new JsonObject { ["MessageData"] = text })
     };
 
     public static Complements C(string? nil = null, string? at = null, string? from = null, string? to = null, params JsonNode[] with) =>
@@ -142,8 +142,8 @@ public static class Uc2
         var friend1 = new MmmClient(http, "Friend1", reg.Tokens.GetValueOrDefault("Friend1"));
 
         // The Process Actions the Rights name, kept by the M-Instance with them.
-        var addAtParcel = PA("MMM-2DP-V2.2", "MMAdd", "PA-AddAtParcel", ("RQ2", "At", "MLocationID", "ParcelID"));
-        var moveToParcel = PA("MMM-2MP-V2.2", "MMMove", "PA-MoveToParcel", ("RQ3", "To", "PointOfView2", PointOfView("ParcelID")));
+        var addAtParcel = PA("MMM-2DP-V3.0", "MMAdd", "PA-AddAtParcel", ("RQ2", "At", "MLocationID", "ParcelID"));
+        var moveToParcel = PA("MMM-2MP-V3.0", "MMMove", "PA-MoveToParcel", ("RQ3", "To", "PointOfView2", PointOfView("ParcelID")));
         var land = new[] { "PA-AddAtParcel", "PA-MoveToParcel" };
         var buyLand = C(with: [Transaction("Land_Transaction", "Friend1", "Seller", "ParcelID"), addAtParcel, moveToParcel,
                                Rights("Land_Rights", "May", "Acquired", land)]);
@@ -151,42 +151,42 @@ public static class Uc2
         result["retried: the same Response, the land not bought twice"] =
             Said(await friend1.PerformAsync("Transact", buyLand, "buy-land")) == Said(bought) ? "yes" : "no";
 
-        var enterRoom = PA("MMM-2MP-V2.2", "MMMove", "PA-EnterRoom", ("RQ3", "To", "PointOfView2", PointOfView("RoomID")));
+        var enterRoom = PA("MMM-2MP-V3.0", "MMMove", "PA-EnterRoom", ("RQ3", "To", "PointOfView2", PointOfView("RoomID")));
         await Do("Friend1 buys the room", friend1, "Transact", C(with: [Transaction("Room_Transaction", "Friend1", "Seller", "RoomID"), enterRoom,
                                                                          Rights("Room_Rights", "May", "Acquired", "PA-EnterRoom")]));
-        var addPersona = PA("MMM-2DP-V2.2", "MMAdd", "PA-AddPersona1", ("RQ1", "Nil", "Item", "Persona1ID"), ("RQ2", "At", "MLocationID", "MVS"));
+        var addPersona = PA("MMM-2DP-V3.0", "MMAdd", "PA-AddPersona1", ("RQ1", "Nil", "Item", "Persona1ID"), ("RQ2", "At", "MLocationID", "MVS"));
         await Do("Friend1 adds its Persona at MVS", friend1, "MM-Add", C("Persona1ID", at: "MVS",
             with: [SpatialAttitude("SA1"), addPersona, Rights("Persona1_Rights", "May", "Internal", "PA-AddPersona1")]));
         await Do("Friend1 captures data at ULocFriend1", friend1, "UM-Capture", C("DataID", at: "ULocFriend1", with: JsonValue.Create("Qualifier")!));
         var identified = await Do("Friend1 identifies the stream", friend1, "Identify", C("DataID", with: JsonValue.Create("Qualifier")!));
         var stream = identified.Response.Complements?.Nil ?? "";
-        var animate = PA("MMM-2AP-V2.2", "MMAnimate", "PA-AnimatePersona1", ("RQ1", "Nil", "ItemID", "Persona1ID"));
+        var animate = PA("MMM-2AP-V3.0", "MMAnimate", "PA-AnimatePersona1", ("RQ1", "Nil", "ItemID", "Persona1ID"));
         await Do("Friend1 animates its Persona", friend1, "MM-Animate", C("Persona1ID",
             with: [JsonValue.Create(stream)!, animate, Rights("Animate_Rights", "May", "Internal", "PA-AnimatePersona1")]));
-        var usePR = PA("MMM-2SP-V2.2", "MMSend", "PA-MessagePR", ("RQ1", "Nil", "Message", Message("MessagePRID", "")));
+        var usePR = PA("MMM-2SP-V3.0", "MMSend", "PA-MessagePR", ("RQ1", "Nil", "Message", Message("MessagePRID", "")));
         await Do("Friend1 signals its presence", friend1, "MM-Send", C("MessagePRID", to: "PRSrvc",
             with: [Message("MessagePRID", "Friend1 is present"), usePR, Rights("MessagePR_Rights", "May", "Acquired", "PA-MessagePR")]));
         await Do("Friend1 moves to the parcel", friend1, "MM-Move", C("Persona1ID", from: "MVS", to: "ParcelID", with: SpatialAttitude("SA2", x: -3, y: -3)));   // at the Parcel's edge, outside the Room-to-be
-        var addRoom = PA("MMM-2DP-V2.2", "MMAdd", "PA-AddRoom", ("RQ1", "Nil", "Item", "RoomID"), ("RQ2", "At", "MLocationID", "ParcelID"));
+        var addRoom = PA("MMM-2DP-V3.0", "MMAdd", "PA-AddRoom", ("RQ1", "Nil", "Item", "RoomID"), ("RQ2", "At", "MLocationID", "ParcelID"));
         await Do("Friend1 places the room", friend1, "MM-Add", C("RoomID", at: "ParcelID",
             with: [SpatialAttitude("SA3"), addRoom, Rights("AddRoom_Rights", "May", "Acquired", "PA-AddRoom")]));
-        var perceptible = PA("MMM-PCP-V2.2", "PropertyChange", "PA-RoomPerceptible", ("RQ1", "Nil", "ItemID", "RoomID"));
+        var perceptible = PA("MMM-PCP-V3.0", "PropertyChange", "PA-RoomPerceptible", ("RQ1", "Nil", "ItemID", "RoomID"));
         await Do("Friend1 makes the room perceptible", friend1, "Property Change", C("RoomID",
             with: [perceptible, Rights("Property_Rights", "May", "Internal", "PA-RoomPerceptible")]));
         await Do("Friend1 enters the room", friend1, "MM-Move", C("Persona1ID", from: "ParcelID", to: "RoomID", with: SpatialAttitude("SA4")));
-        var actuate = PA("MMM-3CP-V2.2", "MUActuate", "PA-ActuateRoom", ("RQ1", "Nil", "ItemID", "RoomID"), ("RQ3", "At", "ULocation", "ULocFriend1"));
+        var actuate = PA("MMM-3CP-V3.0", "MUActuate", "PA-ActuateRoom", ("RQ1", "Nil", "ItemID", "RoomID"), ("RQ3", "At", "ULocation", "ULocFriend1"));
         await Do("Friend1 renders the room to human1", friend1, "MU-Actuate", C("RoomID", at: "ULocFriend1",
             with: [JsonValue.Create("RItemType")!, SpatialAttitude("SA5"), actuate, Rights("Actuate_Rights", "May", "Internal", "PA-ActuateRoom")]));
-        var use12 = PA("MMM-2SP-V2.2", "MMSend", "PA-Message12", ("RQ1", "Nil", "Message", Message("Message12ID", "")));
+        var use12 = PA("MMM-2SP-V3.0", "MMSend", "PA-Message12", ("RQ1", "Nil", "Message", Message("Message12ID", "")));
         await Do("Friend1 invites Friend2", friend1, "MM-Send", C("Message12ID", to: "Friend2",
             with: [Message("Message12ID", "Come to my room"), use12, Rights("Message12_Rights", "May", "Acquired", "PA-Message12")]));
         result["Friend2 reads the invitation"] = (await friend2.ReadAsync("Message12ID")).Http.ToString();
         result["Seller reads the invitation"] = (await new MmmClient(http, "Seller", m.TokenOf("Seller")).ReadAsync("Message12ID")).Http.ToString();
-        var use21 = PA("MMM-2SP-V2.2", "MMSend", "PA-Message21", ("RQ1", "Nil", "Message", Message("Message21ID", "")));
+        var use21 = PA("MMM-2SP-V3.0", "MMSend", "PA-Message21", ("RQ1", "Nil", "Message", Message("Message21ID", "")));
         await Do("Friend2 accepts", friend2, "MM-Send", C("Message21ID", to: "Friend1",
             with: [Message("Message21ID", "Coming"), use21, Rights("Message21_Rights", "May", "Acquired", "PA-Message21")]));
 
-        var p2EntersRoom = PA("MMM-2MP-V2.2", "MMMove", "PA-Persona2EntersRoom", ("RQ1", "Nil", "ItemID", "Persona2ID"), ("RQ3", "To", "PointOfView2", PointOfView("RoomID")));
+        var p2EntersRoom = PA("MMM-2MP-V3.0", "MMMove", "PA-Persona2EntersRoom", ("RQ1", "Nil", "ItemID", "Persona2ID"), ("RQ3", "To", "PointOfView2", PointOfView("RoomID")));
         Complements moveIn() => C("Persona2ID", from: "MLocFriend2", to: "RoomID",
             with: [SpatialAttitude("SA6"), p2EntersRoom, Rights("Move_Rights", "May", "Acquired", "PA-Persona2EntersRoom")]);
         result["Friend2 enters the room before access is granted"] = Said(await friend2.PerformAsync("MM-Move", moveIn()));

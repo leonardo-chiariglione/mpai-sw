@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 namespace Mpai.Mmm.Server;
 
 // THE MMM-API OF AN M-INSTANCE (MMM-API chapter). One POST per Process Action under
-// /api/v2.2/<service>/<action>; the Items and Capabilities read-only under GET. A
+// /api/v3.0/<service>/<action>; the Items and Capabilities read-only under GET. A
 // Request carries a bearer token, which the M-Instance resolves to the Process it was
 // given to; and an Idempotency-Key: a Request retried with the same key is not
 // performed twice, its first Response is returned. A Registration's Response carries
@@ -35,6 +35,16 @@ public static class MmmServer
         builder.Logging.ClearProviders();
         builder.WebHost.UseUrls(url);
         var app = builder.Build();
+        // THE API IS OF MMM-TEC V3.0 (2026-11-28): /api/v3.0 and /ws/v3.0. A program made before - a Thalia given to the participants, the XRV-LTP venues - still calls
+        // /api/v2.2 and /ws/v2.2: the same API, answered at the same place.
+        app.Use(async (ctx, next) =>
+        {
+            var p = ctx.Request.Path.Value;
+            if (p is not null && (p.StartsWith("/api/v2.2/", StringComparison.Ordinal) || p.StartsWith("/ws/v2.2/", StringComparison.Ordinal)))
+                ctx.Request.Path = p.Replace("/v2.2/", "/v3.0/");
+            await next();
+        });
+        app.UseRouting();   // the routes are matched after that, on the V3.0 path
         // THE JOIN PAGE (2026-11-18): the invitation emails link to it, at a stable address (Tailscale Funnel forwards its /mmm to /join here), and it sends the guest on to the address
         // of the meeting. It holds nothing private, so it is answered to anybody, before any identity or code: join.html and meeting.json of AllApps/MMM/Join, and nothing else.
         var joinFolder = viewer is null ? null : Path.Combine(Path.GetDirectoryName(Path.GetFullPath(viewer).TrimEnd('/', '\\'))!, "Join");
@@ -154,7 +164,7 @@ public static class MmmServer
 
         foreach (var (path, action) in Api.Paths)
         {
-            app.MapPost($"/api/v2.2/{path}", async (HttpContext ctx) =>
+            app.MapPost($"/api/v3.0/{path}", async (HttpContext ctx) =>
             {
                 var key = ctx.Request.Headers["Idempotency-Key"].ToString();
                 if (key.Length == 0) return Results.BadRequest("Idempotency-Key is required");
@@ -207,8 +217,8 @@ public static class MmmServer
 
         // What a human that has not registered yet is shown: the Personae the M-Instance offers (Register takes the choice). No token: there is no User yet.
         // Registration options: the Account Levels, then (for the one chosen) the Personae the M-Instance makes available. No token: there is no User yet.
-        app.MapGet("/api/v2.2/register/options", (HttpContext ctx) => Results.Json(m.AccountLevels.Where(l => l.Id != "Officer" || MayBeOfficer(ctx) || m.RequireCredentials).Select(l => new { id = l.Id, name = l.Name, description = l.Description, price = 0 })));
-        app.MapGet("/api/v2.2/register/personae", () => Results.Json(m.AvailableCatalogueEntries()));      // the Personae nobody has chosen
+        app.MapGet("/api/v3.0/register/options", (HttpContext ctx) => Results.Json(m.AccountLevels.Where(l => l.Id != "Officer" || MayBeOfficer(ctx) || m.RequireCredentials).Select(l => new { id = l.Id, name = l.Name, description = l.Description, price = 0 })));
+        app.MapGet("/api/v3.0/register/personae", () => Results.Json(m.AvailableCatalogueEntries()));      // the Personae nobody has chosen
         // THE PERSON'S ANSWERS (2026-11-27): Never to an A-User; the outcome of its Officer request seen.
         app.MapPost("/viewer/auser/never", (HttpContext ctx) => { if (Caller(ctx) is not { } u) return Results.Unauthorized(); m.NeverAUser(u); return Results.Ok(); });
         app.MapPost("/viewer/officer/seen", (HttpContext ctx) => { if (Caller(ctx) is not { } u) return Results.Unauthorized(); m.OfficerAnswerSeen(u); return Results.Ok(); });
@@ -217,30 +227,30 @@ public static class MmmServer
         app.MapPost("/viewer/manager/answer", (HttpContext ctx, string human, bool approve, string? reason) =>
             Caller(ctx) is not { } u || !m.ActsForTheService(u) ? Results.StatusCode(403)
             : m.AnswerOfficer(human, approve, reason) ? Results.Ok() : Results.NotFound());
-        app.MapGet("/api/v2.2/items", (HttpContext ctx, string? dataType) => Caller(ctx) is { } p
+        app.MapGet("/api/v3.0/items", (HttpContext ctx, string? dataType) => Caller(ctx) is { } p
             ? Results.Json(m.List(dataType).Where(i => m.MayRead(p, i.ID)).Select(i => new { itemID = i.ID, dataType = i.DataType }))
             : Results.Unauthorized());
-        app.MapGet("/api/v2.2/items/{itemID}", (HttpContext ctx, string itemID) =>
+        app.MapGet("/api/v3.0/items/{itemID}", (HttpContext ctx, string itemID) =>
             Caller(ctx) is not { } p ? Results.Unauthorized()
             : m.Get(itemID) is not { } it ? Results.NotFound()
             : m.MayRead(p, itemID) ? Results.Json(m.AsAnyItem(it)) : Results.StatusCode(403));
-        app.MapGet("/api/v2.2/items/{itemID}/rights", (HttpContext ctx, string itemID) =>
+        app.MapGet("/api/v3.0/items/{itemID}/rights", (HttpContext ctx, string itemID) =>
             Caller(ctx) is null ? Results.Unauthorized() : Results.Json(m.HoldersOf(itemID).Select(h => new { processID = h, rights = m.RightsOf(h) })));
-        // Not in MMM-TEC V2.2: how a Process learns which Messages reached it (it reads each by its identifier with GET items/{itemID}).
-        app.MapGet("/api/v2.2/processes/{processID}/inbox", (HttpContext ctx, string processID) =>
+        // Not in MMM-TEC V3.0: how a Process learns which Messages reached it (it reads each by its identifier with GET items/{itemID}).
+        app.MapGet("/api/v3.0/processes/{processID}/inbox", (HttpContext ctx, string processID) =>
             Caller(ctx) != processID ? Results.StatusCode(403) : Results.Json(m.InboxWithSenders(processID).Select(i => new { itemID = i.ID, from = i.From })));
-        app.MapGet("/api/v2.2/processes/{processID}/rights", (HttpContext ctx, string processID) =>
+        app.MapGet("/api/v3.0/processes/{processID}/rights", (HttpContext ctx, string processID) =>
             Caller(ctx) is null ? Results.Unauthorized() : Results.Json(m.RightsOf(processID)));
-        app.MapGet("/api/v2.2/processes/{processID}/capabilities", (HttpContext ctx, string processID) =>
+        app.MapGet("/api/v3.0/processes/{processID}/capabilities", (HttpContext ctx, string processID) =>
             Caller(ctx) is null ? Results.Unauthorized() : Results.Json(new { processID, rights = m.RightsOf(processID).Count }));
-        app.MapGet("/api/v2.2/m-instance/capabilities", () => Results.Json(new JsonObject
+        app.MapGet("/api/v3.0/m-instance/capabilities", () => Results.Json(new JsonObject
         {
             ["MInstanceID"] = m.ID, ["MEnvironmentID"] = m.EnvironmentID,
             ["Actions"] = new JsonArray(m.Performed.Select(a => (JsonNode)a).ToArray())
         }));
         // The Speech Objects that are streams. The client feeds the M-Instance with a WebSocket (a browser cannot give a WebSocket a header, so its token is in the address);
         // whoever may hear the Speech Object listens on a WebSocket, the stream format of its Speech Qualifier: 16 kHz mono Int16 PCM, from the start, as it goes on.
-        app.Map("/ws/v2.2/speech/{itemID}", async (HttpContext ctx, string itemID) =>
+        app.Map("/ws/v3.0/speech/{itemID}", async (HttpContext ctx, string itemID) =>
         {
             var p = ctx.Request.Query["token"].ToString() is { Length: > 0 } t ? m.ProcessOf(t) : null;
             if (!ctx.WebSockets.IsWebSocketRequest) { ctx.Response.StatusCode = 400; return; }
@@ -250,7 +260,7 @@ public static class MmmServer
             await streams.FeedAsync(socket, itemID, m, ctx.RequestAborted);
         });
         // An Animation Stream that arrives as it is captured (the mouth of a Persona that follows the speech of its human): the feed of its User, and whoever may see the Persona watches.
-        app.Map("/ws/v2.2/animation/{itemID}", async (HttpContext ctx, string itemID) =>
+        app.Map("/ws/v3.0/animation/{itemID}", async (HttpContext ctx, string itemID) =>
         {
             var p = ctx.Request.Query["token"].ToString() is { Length: > 0 } t ? m.ProcessOf(t) : null;
             if (!ctx.WebSockets.IsWebSocketRequest) { ctx.Response.StatusCode = 400; return; }
@@ -259,7 +269,7 @@ public static class MmmServer
             using var socket = await ctx.WebSockets.AcceptWebSocketAsync();
             await animations.FeedAsync(socket, itemID, m, ctx.RequestAborted);
         });
-        app.Map("/ws/v2.2/animation/{itemID}/watch", async (HttpContext ctx, string itemID) =>
+        app.Map("/ws/v3.0/animation/{itemID}/watch", async (HttpContext ctx, string itemID) =>
         {
             var p = ctx.Request.Query["token"].ToString() is { Length: > 0 } t ? m.ProcessOf(t) : null;
             if (!ctx.WebSockets.IsWebSocketRequest) { ctx.Response.StatusCode = 400; return; }
@@ -269,7 +279,7 @@ public static class MmmServer
             await animations.WatchAsync(socket, itemID, ctx.RequestAborted);
         });
         // A shared screen: the sharer's feed (its own Visual Object, a stream: only the User with the Right to share has placed one), and whoever may see it, in the room, watches.
-        app.Map("/ws/v2.2/screen/{itemID}", async (HttpContext ctx, string itemID) =>
+        app.Map("/ws/v3.0/screen/{itemID}", async (HttpContext ctx, string itemID) =>
         {
             var p = ctx.Request.Query["token"].ToString() is { Length: > 0 } t ? m.ProcessOf(t) : null;
             if (!ctx.WebSockets.IsWebSocketRequest) { ctx.Response.StatusCode = 400; return; }
@@ -278,7 +288,7 @@ public static class MmmServer
             using var socket = await ctx.WebSockets.AcceptWebSocketAsync();
             await screens.FeedAsync(socket, itemID, m, ctx.RequestAborted);
         });
-        app.Map("/ws/v2.2/screen/{itemID}/watch", async (HttpContext ctx, string itemID) =>
+        app.Map("/ws/v3.0/screen/{itemID}/watch", async (HttpContext ctx, string itemID) =>
         {
             var p = ctx.Request.Query["token"].ToString() is { Length: > 0 } t ? m.ProcessOf(t) : null;
             if (!ctx.WebSockets.IsWebSocketRequest) { ctx.Response.StatusCode = 400; return; }
@@ -291,7 +301,7 @@ public static class MmmServer
         // Whoever hears a Speech Object chooses to: its User's client opens the Speech Object's address, a WebSocket (the stream format its Speech Qualifier declares), and receives
         // the PCM from the start of the Speech Object and as it goes on, then the end. Receiving is the receiver's decision (from this User, not from that one); the M-Instance
         // only refuses whoever may not hear: outside the room, or taken out of the meeting.
-        app.Map("/ws/v2.2/speech/{itemID}/listen", async (HttpContext ctx, string itemID) =>
+        app.Map("/ws/v3.0/speech/{itemID}/listen", async (HttpContext ctx, string itemID) =>
         {
             var p = ctx.Request.Query["token"].ToString() is { Length: > 0 } t ? m.ProcessOf(t) : null;
             if (!ctx.WebSockets.IsWebSocketRequest) { ctx.Response.StatusCode = 400; return; }

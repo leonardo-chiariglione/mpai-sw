@@ -3,8 +3,8 @@ using System.Net.WebSockets;
 namespace Mpai.Mmm.Server;
 
 // THE SPEECH OBJECTS THAT ARE STREAMS (MMM Phase 8). A User's client declares a Speech Object when its speech starts - with the time it lasts, and the address its data
-// is delivered from - and feeds the M-Instance as it captures (a WebSocket, /ws/v2.2/speech/{id}: the client's side). Whoever may hear the Speech Object reads it from
-// /api/v2.2/speech/{id}/stream as an HTTP stream of continuous audio - the Icecast of the Speech Qualifier's stream formats - from its start, and as it goes on. When the
+// is delivered from - and feeds the M-Instance as it captures (a WebSocket, /ws/v3.0/speech/{id}: the client's side). Whoever may hear the Speech Object reads it from
+// /api/v3.0/speech/{id}/stream as an HTTP stream of continuous audio - the Icecast of the Speech Qualifier's stream formats - from its start, and as it goes on. When the
 // stream is over the data is the Speech Object's (read as an Item), and the Secretary, a Process like the others, takes it for the minutes.
 public sealed class SpeechStreams
 {

@@ -1,0 +1,6 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://schemas.mpai.community/MMM4/V3.0/data/ObjectOrID.json",
+  "title":                "Object or ID V3.0",
+  "$defs":                {
+    "AudioObjectOrID":    { "oneOf": [ { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/AudioObject.json" },        { "type": "string" } ] },
+    "VisualObjectOrID":   { "oneOf": [ { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/VisualObject.json" }, { "type": "string" } ] } } }

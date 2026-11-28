@@ -65,7 +65,7 @@ var cav = $"CAV-{who}";
 using var http = new HttpClient { BaseAddress = mmm };
 var profile = new JsonObject
 {
-    ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{who}-human", ["PersonalProfileID"] = $"Profile-{who}-human",
+    ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{who}-human", ["PersonalProfileID"] = $"Profile-{who}-human",
     ["PersonalProfile"] = new JsonObject
     {
         ["Credential"] = Arg(args, "--credential"), ["AccountLevel"] = "Participant",
@@ -348,7 +348,7 @@ static async Task<string?> AskTaxiService(MmmClient process, HashSet<string> see
 static async Task<byte[]> Listen(Uri mmm, string token, string itemId, CancellationToken stop)
 {
     using var ws = new System.Net.WebSockets.ClientWebSocket();
-    var uri = new UriBuilder(mmm) { Scheme = mmm.Scheme == "https" ? "wss" : "ws", Path = $"/ws/v2.2/speech/{Uri.EscapeDataString(itemId)}/listen", Query = "token=" + Uri.EscapeDataString(token) }.Uri;
+    var uri = new UriBuilder(mmm) { Scheme = mmm.Scheme == "https" ? "wss" : "ws", Path = $"/ws/v3.0/speech/{Uri.EscapeDataString(itemId)}/listen", Query = "token=" + Uri.EscapeDataString(token) }.Uri;
     using var all = new MemoryStream();
     try
     {
@@ -402,10 +402,10 @@ static string Bao(byte[] pcm, int rate)
     return MpaiJson.ToJson(BasicAudioObject.FromData(pcm, qualifier));
 }
 
-// The text of a Message (MMM-MSG-V2.2) wherever the Item read holds it.
+// The text of a Message (MMM-MSG-V3.0) wherever the Item read holds it.
 static string? MessageText(JsonNode? n) => n switch
 {
-    JsonObject o when (string?)o["Header"] == "MMM-MSG-V2.2" => Taxis.TextOf(o),
+    JsonObject o when (string?)o["Header"] == "MMM-MSG-V3.0" => Taxis.TextOf(o),
     JsonObject o => o.Select(kv => MessageText(kv.Value)).FirstOrDefault(t => !string.IsNullOrEmpty(t)),
     JsonArray a => a.Select(MessageText).FirstOrDefault(t => !string.IsNullOrEmpty(t)),
     _ => null

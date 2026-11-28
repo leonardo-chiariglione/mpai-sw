@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M-Instance viewer (arms 5)</title>
 <!--
-  THE M-ENVIRONMENT OF AN M-INSTANCE, AS IT CAN BE SEEN (MMM-TEC V2.2). The page reads
+  THE M-ENVIRONMENT OF AN M-INSTANCE, AS IT CAN BE SEEN (MMM-TEC V3.0). The page reads
   the M-Instance's snapshot (./state) twice a second and draws it: its M-Locations as
   pads on the ground, a Location placed at another (a Room on its Parcel) as a room
   there, shown only once perceptible; each Persona, with its 3D Model, where MM-Add
@@ -530,19 +530,19 @@ const spatial = (id, x, y, yaw) => ({ Header: 'OSD-OSA-V1.5', ObjectSpatialAttit
   Position: { Header: 'OSD-OPS-V1.5', PositionID: id + '-P', CartPosition: [x, y, 0] },
   Orientation: { Header: 'OSD-OOR-V1.5', OrientationID: id + '-O', Orientation: [yaw180(yaw), 0, 0] } });   // yaw, pitch, roll: degrees (provisional convention: zero looks north, positive turns to the west)
 async function act(path, source, complements, token = client.token) {      // token: the User's own (the A-User's when the page acts for it)
-  const rs = await fetch('/api/v2.2/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID(), ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+  const rs = await fetch('/api/v3.0/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID(), ...(token ? { Authorization: 'Bearer ' + token } : {}) },
     body: JSON.stringify({ SourceProcessID: source, Action: '', Complements: complements }) });
   return { http: rs.status, tokens: rs.headers.get('MMM-Tokens'), body: await rs.json().catch(() => null) };
 }
 // REGISTERING WITH THE M-INSTANCE (Register). A human does not bring a Persona: the M-Instance offers a catalogue of them (Rocketbox avatars, personae/catalogue) and the human
 // chooses one - this is the Persona its User will bring into the world. A human that registered before (it closed its browser) is not asked again: its User is given a new token,
 // and its Persona is where it stood.
-// REGISTER, AS MMM-TEC V2.2 SAYS IT (Process Actions, Register): the human connects to the M-Instance page and selects Registration; the Register Service shows the Registration options; the human
+// REGISTER, AS MMM-TEC V3.0 SAYS IT (Process Actions, Register): the human connects to the M-Instance page and selects Registration; the Register Service shows the Registration options; the human
 // selects an Account Level (none of ours is a pay service: there is no Service Pricing Model to pay); gives its Personal Data; and selects, among the Processes and Items that Account makes
 // available, the Persona its User will bring. The Request that follows is the last of these steps: the Personal Profile with the level, the data and the choice.
 async function registrationOptions() {
   if (new URLSearchParams(location.search).has('persona') || new URLSearchParams(location.search).has('nochoice')) return null;
-  const levels = await fetch('/api/v2.2/register/options', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
+  const levels = await fetch('/api/v3.0/register/options', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
   if (!levels.length) return null;
   const box = document.createElement('div');
   Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: 40, background: 'rgba(15,18,24,.97)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', padding: '16px', overflow: 'auto' });
@@ -571,7 +571,7 @@ async function registrationOptions() {
 // kind 'V': the H-User of a Visitor, its only User, with one of the Visitors' (sports) Personae, so that everybody sees it is a Visitor (2026-11-27).
 async function choosePersona(kind = 'H') {
   if (new URLSearchParams(location.search).has('persona') || new URLSearchParams(location.search).has('nochoice')) return null;
-  const list = (await fetch('/api/v2.2/register/personae', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []))
+  const list = (await fetch('/api/v3.0/register/personae', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []))
     .filter(e => kind === 'A' ? e.AUser : kind === 'V' ? e.Visitor : !e.AUser && !e.Visitor);
   if (!list.length) return null;
   const box = document.createElement('div');
@@ -641,7 +641,7 @@ async function choosePersona(kind = 'H') {
   // A Persona another human chooses meanwhile is no longer offered: it leaves the list, and if it was the one shown here, the choice is to be made again.
   const poll = setInterval(async () => {
     if (!box.isConnected) { clearInterval(poll); return; }
-    const now = await fetch('/api/v2.2/register/personae', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const now = await fetch('/api/v3.0/register/personae', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
     if (!now) return;
     const free = new Set(now.map(e => e.Name));
     for (const el of [...listEl.children]) if (!free.has(el.dataset.name)) el.remove();
@@ -693,7 +693,7 @@ const fromThalia = (() => {
 function nameTo(user) { Object.assign(client, { name: user, human: user + '-human', persona: user + '-Persona', personae: [user + '-Persona'] }); }
 const accountId = (first, last) => (first + last).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '');
 async function accountForm(note = '') {
-  const levels = await fetch('/api/v2.2/register/options', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
+  const levels = await fetch('/api/v3.0/register/options', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
   const visitor = me.byAccount ?? me.kind === 'visitor', box = document.createElement('div');      // the person is the Account it registers or enters with
   let remembered = {}; try { remembered = JSON.parse(localStorage.getItem('mmm-account') ?? '{}'); } catch { }   // this browser remembers the names (never the password)
   Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: 40, background: 'rgba(15,18,24,.97)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'safe center', gap: '10px', padding: '16px', overflow: 'auto', boxSizing: 'border-box' });
@@ -754,7 +754,7 @@ async function accountForm(note = '') {
   });
 }
 // The Personal Profile of a Register Request: the human, its User and its Persona; with the data, the level and the credentials when it registers; with the password when it enters.
-const profileOf = (user, extra, choice) => ({ Header: 'MMM-PPR-V2.2', MInstanceID: 'MI1', humanID: user + '-human', PersonalProfileID: 'Profile-' + user + '-human',
+const profileOf = (user, extra, choice) => ({ Header: 'MMM-PPR-V3.0', MInstanceID: 'MI1', humanID: user + '-human', PersonalProfileID: 'Profile-' + user + '-human',
   PersonalProfile: { ...extra, Processes: [{ ProcessIDOrProcess: [{ ProcessID: user }], PersonaIDOrPersona: [{ PersonaID: user + '-Persona', ...(choice ? { PersonaChoice: choice } : {}) }] }] } });
 const tokenOf = (reg, user) => (reg.tokens ?? '').split(',').map(p => p.split('=')).find(p => decodeURIComponent(p[0]) === user)?.[1];
 async function enterWithAccount() {
@@ -819,7 +819,7 @@ async function enterWithAccount() {
 }
 // THE ROLE AT THE FIRST ENTRY (2026-11-27): the Account Levels from the bottom - Visitor, Participant, Officer (the Manager's is never offered).
 async function chooseRole() {
-  const levels = await fetch('/api/v2.2/register/options', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
+  const levels = await fetch('/api/v3.0/register/options', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
   const box = document.createElement('div');
   Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: 40, background: 'rgba(15,18,24,.97)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'safe center', gap: '10px', padding: '16px', overflow: 'auto', boxSizing: 'border-box' });
   box.innerHTML = `<h2 style="margin:0">Welcome to the MMM, ${client.name}</h2><div style="max-width:560px;text-align:center;color:var(--muted)">Choose your role.</div>
@@ -871,7 +871,7 @@ async function deployAUser() {
     const choice = await choosePersona('A');
     if (!choice) return false;                                                // Later: asked again at the next entry
     if (choice === '!never') { await fetch('auser/never', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }); return false; }
-    const reg = await act('identity/register', client.human, { With: [{ Header: 'MMM-PPR-V2.2', MInstanceID: 'MI1', humanID: client.human, PersonalProfileID: 'Profile-' + client.human,
+    const reg = await act('identity/register', client.human, { With: [{ Header: 'MMM-PPR-V3.0', MInstanceID: 'MI1', humanID: client.human, PersonalProfileID: 'Profile-' + client.human,
       PersonalProfile: { Processes: [{ ProcessIDOrProcess: [{ ProcessID: aUser }], PersonaIDOrPersona: [{ PersonaID: aPersona, PersonaChoice: choice }] }] } }] });
     if (reg.http === 409 && /was chosen by/.test(reg.body?.paStatus?.detail ?? '')) continue;
     if (reg.http !== 200) { client.notice = `Your A-User was not deployed: ${reg.body?.paStatus?.detail ?? reg.http}`; return false; }
@@ -960,7 +960,7 @@ async function join() {
   let choice, profile, reg;
   for (;;) {                                                                  // a Persona chosen by someone else at the same moment is refused: the choice is made again
   choice = await choosePersona(form?.level === 'Visitor' ? 'V' : 'H');
-  profile = { Header: 'MMM-PPR-V2.2', MInstanceID: 'MI1', humanID: client.human, PersonalProfileID: 'Profile-' + client.human,
+  profile = { Header: 'MMM-PPR-V3.0', MInstanceID: 'MI1', humanID: client.human, PersonalProfileID: 'Profile-' + client.human,
     PersonalProfile: { ...(form ? { AccountLevel: form.level } : {}), Data: [form ? { FirstName: form.first, LastName: form.last, Email: form.email } : { FirstName: client.name }], Processes: [{ ProcessIDOrProcess: [{ ProcessID: client.name }], PersonaIDOrPersona: [...new Set([userName + '-Persona', client.persona])].map(p => ({ PersonaID: p, ...(choice && p === userName + '-Persona' ? { PersonaChoice: choice } : {}) })) }] } };   // a User has its own Personae: the ones it registers with
   reg = await act('identity/register', client.human, { With: [profile] });
   if (reg.http === 409 && /was chosen by/.test(reg.body?.paStatus?.detail ?? '')) continue;
@@ -978,12 +978,12 @@ async function join() {
 // The meeting (&meet): the User asks the MPAI Building Service for a seat (MM-Send), reads which it was given, and moves its Persona there (MM-Move) with the right
 // the MPAI Building Service gave it. The MPAI Building Service and the Secretary are Processes of the M-Instance; the client is only this User.
 const simpleTime = id => ({ Header: 'OSD-STM-V1.5', SimpleTimeID: id, SimpleTimeData: [{ FlagsByte: 3, StartTime: 1767254400000, EndTime: 1767254400000, AccuracyMode: 'single', AccuracyPlusMinus: 1 }] });
-const message = (id, text) => ({ Header: 'MMM-MSG-V2.2', MInstanceID: 'MI1', MessageID: id, MessageData: [{ MessageData: text }] });
+const message = (id, text) => ({ Header: 'MMM-MSG-V3.0', MInstanceID: 'MI1', MessageID: id, MessageData: [{ MessageData: text }] });
 async function askSeat() {
   // Who is in the meeting is the convener's decision (&convene; &invite=Name,Name): the room is open only to the invited. Not invited, the User waits for the
   // invitation - a Message of the MPAI Building Service - and asks again.
   const q = new URLSearchParams(location.search), tell = (id, text) => act('communicate/mm-send', client.name, { Nil: id, To: 'MPAIBuildingService', With: [message(id, text)] });
-  const read = async id => { const rs = await fetch(`/api/v2.2/items/${id}`, { headers: { Authorization: 'Bearer ' + client.token } }); return rs.ok ? (await rs.json()).ItemValueOrRef?.[0]?.MessageData?.[0]?.MessageData : null; };
+  const read = async id => { const rs = await fetch(`/api/v3.0/items/${id}`, { headers: { Authorization: 'Bearer ' + client.token } }); return rs.ok ? (await rs.json()).ItemValueOrRef?.[0]?.MessageData?.[0]?.MessageData : null; };
   const pause = ms => new Promise(r => setTimeout(r, ms));
   if (q.has('convene')) { await tell(`Convene-${client.name}-${Date.now()}`, 'convene'); for (const u of (q.get('invite') ?? '').split(',').filter(Boolean)) await tell(`Invite-${u}-${Date.now()}`, 'invite;user=' + u); }
   let told = null;
@@ -1005,9 +1005,9 @@ async function sit() { const seat = await askSeat(); if (seat) await takeSeat(se
 async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from where it is (the Square, or the meeting room) with the right the MPAI Building Service gave
   if (client.taking) return; client.taking = true;
   const pa = `PA-Sit-${client.persona}`;
-  const sitPA = { Header: 'MMM-2MP-V2.2', MInstanceID: 'MI1', MMMovePAID: pa, Time: simpleTime(pa + '-T'),
+  const sitPA = { Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: pa, Time: simpleTime(pa + '-T'),
     MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona }, RQ3: { Complement: 'To', PointOfView2: { Header: 'OSD-OPV-V1.5', PointOfViewID: seat.seat, CartPosition: [0, 0, 0], Orientation: [0, 0, 0] } } } };
-  const right = { Header: 'MMM-RGT-V2.2', MInstanceID: 'MI1', RightsID: 'Seat-Move-' + client.persona, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
+  const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: 'Seat-Move-' + client.persona, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
   const yaw = Number(seat.yaw);
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: seat.seat, With: [spatial('SA-' + client.name + '-Seat', 0, 0, yaw), sitPA, right] });
   client.taking = false;
@@ -1072,7 +1072,7 @@ function shareButton() {
   document.getElementById('bar').appendChild(e);
 }
 const screenObject = (id, proto) => ({ Header: 'OSD-BVO-V1.5', MInstanceID: 'MI1', BasicVisualObjectID: id,
-  BasicVisualObjectData: [{ DataURI: `${proto}://${location.host}/ws/v2.2/screen/${id}/watch` }],
+  BasicVisualObjectData: [{ DataURI: `${proto}://${location.host}/ws/v3.0/screen/${id}/watch` }],
   VisualQualifier: { Header: 'TFA-VIQ-V1.5', MInstanceID: 'MI1', VisualQualifierID: id + '-Q', SubTypes: {}, Formats: {}, Attributes: { Source: { Real: 'Raster' } } } });
 
 // THE SCREEN HELPER. The browser shows a bar of its own ("Stop sharing") when a page captures a screen, and a page cannot take it away. The Screen Helper is a small program on the sharer's machine
@@ -1112,7 +1112,7 @@ async function startShare(editing = false) {
   const id = `Screen-${client.name}-${Date.now()}`, proto = location.protocol === 'https:' ? 'wss' : 'ws';
   const r = await act('locate/mm-add', client.name, { Nil: id, At: client.at, With: [screenObject(id, proto)] });
   if (r.http !== 200) { share.close(); client.notice = r.http === 403 ? 'You have no Right to share a screen here.' : r.http === 409 ? 'Somebody is sharing a screen already.' : `Cannot share the screen (${r.http}${r.body?.paStatus?.detail ? ': ' + r.body.paStatus.detail : ''}).`; return; }
-  const ws = new WebSocket(`${proto}://${location.host}/ws/v2.2/screen/${id}?token=${encodeURIComponent(client.token)}`); ws.binaryType = 'arraybuffer';
+  const ws = new WebSocket(`${proto}://${location.host}/ws/v3.0/screen/${id}?token=${encodeURIComponent(client.token)}`); ws.binaryType = 'arraybuffer';
   const queue = [];                                                         // what the Unit gives before the WebSocket is open waits for it
   share.onMessage(m => {
     if (ws.readyState === 0) { queue.push(m); return; }
@@ -1201,7 +1201,7 @@ function watchScreen(id, own = false) {          // the shared screen of the roo
   ensureWalls();
   const show = on => { for (const w of wallScreens.walls) w.mesh.visible = on; for (const sb of signBoards) if (sb.userData.mmmSign) sb.visible = !on; if (!on) closeScreenView(); };      // the logo gives way to the screen
   if (!id) { show(false); return; }
-  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v2.2/screen/${id}/watch?token=${encodeURIComponent(client.token)}`); ws.binaryType = 'arraybuffer';
+  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v3.0/screen/${id}/watch?token=${encodeURIComponent(client.token)}`); ws.binaryType = 'arraybuffer';
   watching = { id, ws };
   const draw = (src, sw, sh) => {
     if (shot.width !== sw || shot.height !== sh) { shot.width = sw; shot.height = sh; }
@@ -1476,7 +1476,7 @@ async function microphone() {
   const level = f => Math.sqrt(f.reduce((s, v) => s + v * v, 0) / f.length);
   const int16 = f => { const p = new Int16Array(f.length); for (let i = 0; i < f.length; i++) p[i] = Math.max(-1, Math.min(1, f[i])) * 32767; return p; };
   const time = (id, a, b) => ({ Header: 'OSD-STM-V1.5', SimpleTimeID: id, SimpleTimeData: [{ FlagsByte: 3, StartTime: a, EndTime: b, AccuracyMode: 'single', AccuracyPlusMinus: 1 }] });
-  // A speech, as the standard has it (the Verification Use Cases of MMM-TEC V2.2): this Device UM-Captures it at its human's U-Location, With the Speech Qualifier (the kind of data it is:
+  // A speech, as the standard has it (the Verification Use Cases of MMM-TEC V3.0): this Device UM-Captures it at its human's U-Location, With the Speech Qualifier (the kind of data it is:
   // a stream); the Import Service has the Data Identified as an Item, a Speech Object; the User MM-Adds it at its seat; the data follows, as it is captured, over a WebSocket. The speech
   // has no duration fixed beforehand: it is one Speech Object from the moment the person starts to speak until they stop, however long that is (its Time is in it when it is over).
   function begin(first) {
@@ -1495,7 +1495,7 @@ async function microphone() {
         ? await act('communicate/mm-send', client.name, { Nil: 'Say-' + id, To: o.to, With: [{ Header: 'OSD-BSO-V1.5', MInstanceID: 'MI1', BasicSpeechObjectID: id }] })
         : await act('locate/mm-add', client.name, { Nil: id, At: client.loc });
       if (added.http !== 200) { o.dead = true; return; }
-      o.ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v2.2/speech/${id}?token=${encodeURIComponent(client.token)}`);
+      o.ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v3.0/speech/${id}?token=${encodeURIComponent(client.token)}`);
       o.ws.binaryType = 'arraybuffer';
       o.ws.onopen = () => { o.ready = true; for (const p of o.queue.splice(0)) o.ws.send(p.buffer); if (o.closing) o.ws.close(); };
     })();
@@ -1547,7 +1547,7 @@ async function capture() {   // MM-Capture: the Things of the M-Location that th
 setInterval(() => document.body.classList.toggle('inMeetingRoom', client?.at === 'MeetingRoom'), 300);      // where the meeting buttons are shown
 const barAdd = (el, order) => { el.style.order = order; document.getElementById('bar').appendChild(el); return el; };
 const sendTo = (to, id, text) => act('communicate/mm-send', client.name, { Nil: id, To: to, With: [message(id, text)] });
-const readMessage = async id => { const rs = await fetch(`/api/v2.2/items/${encodeURIComponent(id)}`, { headers: { Authorization: 'Bearer ' + client.token } }); return rs.ok ? (await rs.json()).ItemValueOrRef?.[0]?.MessageData?.[0]?.MessageData : null; };
+const readMessage = async id => { const rs = await fetch(`/api/v3.0/items/${encodeURIComponent(id)}`, { headers: { Authorization: 'Bearer ' + client.token } }); return rs.ok ? (await rs.json()).ItemValueOrRef?.[0]?.MessageData?.[0]?.MessageData : null; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // everything heard from the room goes through this gain: a spoken summary takes the place of it, for the User that asked, and nobody else
 function roomOut(ctx) { return MpaiUnits.loudspeaker.master(); }
@@ -1688,7 +1688,7 @@ function startTaxi() {
   let next = 1, timer = null;
   const nearest = () => (client.things ?? []).filter(t => /^Taxi-\d+$/.test(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).sort((a, b) => a.d - b.d)[0];
   async function driverOf(taxi) {
-    const rs = await fetch(`/api/v2.2/items/${encodeURIComponent(taxi)}/rights`, { headers: { Authorization: 'Bearer ' + client.token } });
+    const rs = await fetch(`/api/v3.0/items/${encodeURIComponent(taxi)}/rights`, { headers: { Authorization: 'Bearer ' + client.token } });
     if (!rs.ok) return null;
     const holders = await rs.json();
     return holders.find(h => h.processID !== 'TaxiService' && JSON.stringify(h.rights).includes(`Taxi-Hire-${taxi}-`))?.processID ?? null;
@@ -1703,13 +1703,13 @@ function startTaxi() {
     for (const x of near) { const d = await driverOf(x.t.ID); if (d) { n = x; driver = d; break; } }
     if (!driver) { callDriver(); return; }
     // THE FARE (2026-11-28): 5 MV$, paid from the User's Wallet to the Taxi Service (Transact) before the ride - asked first, with what the Wallet has
-    const wallet = async () => { const r = await fetch(`/api/v2.2/items/Wallet-${encodeURIComponent(client.name)}`, { headers: { Authorization: 'Bearer ' + client.token } }); return r.ok ? (await r.json()).ItemValueOrRef?.[0]?.Value?.[0]?.Amount : null; };
+    const wallet = async () => { const r = await fetch(`/api/v3.0/items/Wallet-${encodeURIComponent(client.name)}`, { headers: { Authorization: 'Bearer ' + client.token } }); return r.ok ? (await r.json()).ItemValueOrRef?.[0]?.Value?.[0]?.Amount : null; };
     const has = await wallet();
     if (has == null) { client.notice = 'You have no Wallet in this M-Instance: enter again to be given one.'; return; }
     if (!confirm(`The ride costs ${TAXI_FARE} MV$, paid to the Taxi Service. Your Wallet has ${has} MV$. Pay?`)) { client.notice = 'You did not pay: the taxi does not take you.'; return; }
     const txId = `Fare-${client.name}-${n.t.ID}-${Date.now()}`;
-    const val = { Header: 'MMM-VAL-V2.2', MInstanceID: 'MI1', ValueID: txId + '-Value', Amount: TAXI_FARE, Currency: { Header: 'MMM-CUO-V2.2', MInstanceID: 'MI1', CurrencyObjectID: 'MV', CurrencyData: 'MV$' } };
-    const paid = await act('economy/transact', client.name, { With: [{ Header: 'MMM-TRA-V2.2', MInstanceID: 'MI1', MEnvironmentID: 'ME1', TransactionID: txId, TransactionStatus: 'Model', DescrMetadata: 'The fare of a taxi ride',
+    const val = { Header: 'MMM-VAL-V3.0', MInstanceID: 'MI1', ValueID: txId + '-Value', Amount: TAXI_FARE, Currency: { Header: 'MMM-CUO-V3.0', MInstanceID: 'MI1', CurrencyObjectID: 'MV', CurrencyData: 'MV$' } };
+    const paid = await act('economy/transact', client.name, { With: [{ Header: 'MMM-TRA-V3.0', MInstanceID: 'MI1', MEnvironmentID: 'ME1', TransactionID: txId, TransactionStatus: 'Model', DescrMetadata: 'The fare of a taxi ride',
       SenderData: { SenderID: client.name, SenderWalletID: 'Wallet-' + client.name, SToSPValues: [{ ServiceID: 'TaxiService', WalletID: 'Wallet-TaxiService', Value: val }] },
       ReceiverData: { ReceiverID: 'TaxiService', ReceiverWalletID: 'Wallet-TaxiService' } }] });
     if (paid.http !== 200) { client.notice = `The fare was not paid: ${paid.body?.paStatus?.detail ?? paid.http}`; return; }
@@ -1840,7 +1840,7 @@ async function startMouth() {
     const stream = identified.http === 201 ? (identified.body?.complements?.Nil ?? identified.body?.Complements?.Nil) : null;
     if (!stream) return;
     if ((await act('locate/mm-animate', client.name, { Nil: client.persona, With: [stream] })).http !== 200) return;
-    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v2.2/animation/${stream}?token=${encodeURIComponent(client.token)}`);
+    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v3.0/animation/${stream}?token=${encodeURIComponent(client.token)}`);
     const out = { ws, ready: false };
     ws.onopen = () => { out.ready = true; };
     ws.onclose = () => { if (mouthOut === out) { mouthOut = null; setTimeout(startMouth, 1000); } };
@@ -1865,7 +1865,7 @@ function watchMouth(d, t) {
   const id = t.Animation;
   if (!id || !client?.token || mouthWatch.has(id)) return;
   const w = { object: d.object, queue: [], cur: new Float32Array(VIS_COUNT), target: [0, 0], acc: 0, index: null, ws: null };
-  w.ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v2.2/animation/${id}/watch?token=${encodeURIComponent(client.token)}`);
+  w.ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v3.0/animation/${id}/watch?token=${encodeURIComponent(client.token)}`);
   w.ws.onmessage = ev => { try { for (const fr of JSON.parse(ev.data).f ?? []) w.queue.push(fr); if (w.queue.length > 40) w.queue.splice(0, w.queue.length - 40); } catch { } };
   w.ws.onclose = () => { mouthWatch.delete(id); for (let i = 0; i < VIS_COUNT; i++) setViseme(w, i, 0); };
   mouthWatch.set(id, w);
@@ -1916,7 +1916,7 @@ function hear(t) {
   if (heard.has(t.ID) || t.Holder === client.name || !wantsFrom(t.Holder)) return;
   if (!t.Streaming && Date.now() - t.End > 3000) return;   // what was said some time ago is not replayed to a newcomer
   heard.add(t.ID);
-  const ctx = ears(), pan = ctx.createPanner(), ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v2.2/speech/${t.ID}/listen?token=${encodeURIComponent(client.token)}`);
+  const ctx = ears(), pan = ctx.createPanner(), ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/v3.0/speech/${t.ID}/listen?token=${encodeURIComponent(client.token)}`);
   pan.panningModel = 'HRTF'; pan.distanceModel = 'inverse'; pan.refDistance = 1;
   pan.positionX.value = t.X; pan.positionY.value = 1.5; pan.positionZ.value = -t.Y;   // x east, y up, z towards the south: the axes of the viewer
   if (W) roomEcho(ctx, pan); else pan.connect(roomOut(ctx)); ws.binaryType = 'arraybuffer';

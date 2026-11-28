@@ -5,9 +5,9 @@ using Json.Schema;
 namespace Mpai.Mmm;
 
 // THE SCHEMAS OF THE ITEMS, BY HEADER. Every Item an M-Instance receives says what it
-// is by its Header (MMM-RGT-V2.2: Rights); the schema with that Header as its const
+// is by its Header (MMM-RGT-V3.0: Rights); the schema with that Header as its const
 // checks it. The Process Actions are named by their schemas too: MMMovePA.json,
-// Header MMM-2MP-V2.2, is the Process Action MM-Move.
+// Header MMM-2MP-V3.0, is the Process Action MM-Move.
 public sealed class Schemas
 {
     private readonly Dictionary<string, JsonSchema> byHeader = new(StringComparer.Ordinal);

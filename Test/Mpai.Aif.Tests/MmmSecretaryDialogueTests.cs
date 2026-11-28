@@ -16,7 +16,7 @@ public class MmmSecretaryDialogueTests
 {
     private static JsonObject Profile(string name) => new()
     {
-        ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
+        ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
         ["PersonalProfile"] = new JsonObject
         {
             ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = name }),
@@ -105,7 +105,7 @@ public class MmmSecretaryDialogueTests
             var sent = await anna.PerformAsync("MM-Send", Uc2.C($"Say-{id}", to: Meeting.Secretary, with: new JsonObject { ["Header"] = "OSD-BSO-V1.5", ["MInstanceID"] = "MI1", ["BasicSpeechObjectID"] = id }));
             Assert.Equal(200, sent.Http);
             using var feed = new ClientWebSocket();
-            await feed.ConnectAsync(new Uri($"{ws}/ws/v2.2/speech/{id}?token={m.TokenOf("Anna")}"), CancellationToken.None);
+            await feed.ConnectAsync(new Uri($"{ws}/ws/v3.0/speech/{id}?token={m.TokenOf("Anna")}"), CancellationToken.None);
             await feed.SendAsync(Pcm(0.8), WebSocketMessageType.Binary, true, CancellationToken.None);
             for (var i = 0; i < 20; i++) await feed.SendAsync(new byte[3200], WebSocketMessageType.Binary, true, CancellationToken.None);       // 2 s of silence: the request is over
             var reply = $"Secretary-Anna-{n}";

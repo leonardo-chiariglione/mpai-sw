@@ -17,7 +17,7 @@ public class MmmWorldTests
 {
     private static JsonObject Profile(string name) => new()
     {
-        ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
+        ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
         ["PersonalProfile"] = new JsonObject
         {
             ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = name }),
@@ -359,11 +359,11 @@ public class MmmWorldTests
 
         var ws = w.App!.Urls.First().Replace("http", "ws");
         using var feed = new System.Net.WebSockets.ClientWebSocket();
-        await feed.ConnectAsync(new Uri($"{ws}/ws/v2.2/screen/Screen-Anna?token={w.M.TokenOf("Anna")}"), CancellationToken.None);
+        await feed.ConnectAsync(new Uri($"{ws}/ws/v3.0/screen/Screen-Anna?token={w.M.TokenOf("Anna")}"), CancellationToken.None);
         using var watch = new System.Net.WebSockets.ClientWebSocket();
-        await watch.ConnectAsync(new Uri($"{ws}/ws/v2.2/screen/Screen-Anna/watch?token={w.M.TokenOf("Bruno")}"), CancellationToken.None);
+        await watch.ConnectAsync(new Uri($"{ws}/ws/v3.0/screen/Screen-Anna/watch?token={w.M.TokenOf("Bruno")}"), CancellationToken.None);
         using var outside = new System.Net.WebSockets.ClientWebSocket();
-        await Assert.ThrowsAnyAsync<Exception>(() => outside.ConnectAsync(new Uri($"{ws}/ws/v2.2/screen/Screen-Anna/watch?token={w.M.TokenOf("Zed")}"), CancellationToken.None));   // not in the room
+        await Assert.ThrowsAnyAsync<Exception>(() => outside.ConnectAsync(new Uri($"{ws}/ws/v3.0/screen/Screen-Anna/watch?token={w.M.TokenOf("Zed")}"), CancellationToken.None));   // not in the room
 
         // A message is one byte, which says what it is (1: a frame, 2: sound), and the data. The sound reaches whoever watches, in order, and so does the latest frame.
         var frame = new byte[] { 1, 0xFF, 0xD8, 1, 2, 3, 0xFF, 0xD9 };
@@ -408,9 +408,9 @@ public class MmmWorldTests
         Assert.Equal(200, (await anna.PerformAsync("MM-Add", Uc2.C("Screen-V", at: Meeting.Room, with: screen))).Http);
         var ws = w.App!.Urls.First().Replace("http", "ws");
         using var feed = new System.Net.WebSockets.ClientWebSocket();
-        await feed.ConnectAsync(new Uri($"{ws}/ws/v2.2/screen/Screen-V?token={w.M.TokenOf("Anna")}"), CancellationToken.None);
+        await feed.ConnectAsync(new Uri($"{ws}/ws/v3.0/screen/Screen-V?token={w.M.TokenOf("Anna")}"), CancellationToken.None);
         using var early = new System.Net.WebSockets.ClientWebSocket();
-        await early.ConnectAsync(new Uri($"{ws}/ws/v2.2/screen/Screen-V/watch?token={w.M.TokenOf("Bruno")}"), CancellationToken.None);
+        await early.ConnectAsync(new Uri($"{ws}/ws/v3.0/screen/Screen-V/watch?token={w.M.TokenOf("Bruno")}"), CancellationToken.None);
 
         byte[] Chunk(byte kind, bool key, byte tag) => [kind, (byte)(key ? 1 : 0), 0, 0, 0, 0, 0, 0, 0, 0, tag, tag];
         byte[] cfgV = [3, (byte)'{', (byte)'}'], cfgS = [5, (byte)'{', (byte)'}'];
@@ -436,7 +436,7 @@ public class MmmWorldTests
 
         // A watcher that comes now has the configurations, and the video from the last key frame: not the first key frame and the delta after it.
         using var late = new System.Net.WebSockets.ClientWebSocket();
-        await late.ConnectAsync(new Uri($"{ws}/ws/v2.2/screen/Screen-V/watch?token={w.M.TokenOf("Bruno")}"), CancellationToken.None);
+        await late.ConnectAsync(new Uri($"{ws}/ws/v3.0/screen/Screen-V/watch?token={w.M.TokenOf("Bruno")}"), CancellationToken.None);
         var seen = await Read(late, 4);
         Assert.Equal([cfgV, cfgS, key2, delta2], seen);
     }
@@ -469,7 +469,7 @@ public class MmmWorldTests
         Assert.Contains("\"ok\":true", await Call("/share", $"{{\"server\":\"{origin}\",\"token\":\"{w.M.TokenOf("Anna")}\",\"id\":\"Screen-H\"}}"));
         var ws = origin.Replace("http", "ws");
         using var watch = new System.Net.WebSockets.ClientWebSocket();
-        await watch.ConnectAsync(new Uri($"{ws}/ws/v2.2/screen/Screen-H/watch?token={w.M.TokenOf("Anna")}"), CancellationToken.None);
+        await watch.ConnectAsync(new Uri($"{ws}/ws/v3.0/screen/Screen-H/watch?token={w.M.TokenOf("Anna")}"), CancellationToken.None);
         var messages = new List<byte[]>(); using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(6));
         try
         {

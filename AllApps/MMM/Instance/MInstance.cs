@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace Mpai.Mmm;
 
-// AN M-INSTANCE OF MMM-TEC V2.2. It holds Processes (Humans' Users, Services) and
+// AN M-INSTANCE OF MMM-TEC V3.0. It holds Processes (Humans' Users, Services) and
 // Items, and its Services perform the Process Actions the Processes request: each
 // request goes to the Service of its Action (Register to RGSrvc, Transact to TRSrvc,
 // MM-Add, MM-Move, MM-Animate and Property Change to LCSrvc, ...), which checks the
@@ -15,7 +15,7 @@ namespace Mpai.Mmm;
 // registration; Acquired, from Process Actions with other Processes; Granted, by a
 // User to another, for a time. A Right names its Process Actions by ID (PAIDOrPA):
 // the M-Instance keeps those Process Actions, concrete ones (an MM-Move PA,
-// MMM-2MP-V2.2, with its Nil and To), and retrieves them to see what the Right
+// MMM-2MP-V3.0, with its Nil and To), and retrieves them to see what the Right
 // allows. A Process holds a Rights Item once a Service has made it Final: a Request
 // carries it at Status=Model, the Response returns it at Status=Final. May Not
 // prevails over May. What a Process owns - its Personae, what it bought, what it
@@ -437,7 +437,7 @@ public sealed class MInstance
 
     // ---------------------------------------------------------------- the screen shared in a room
     // A SHARED SCREEN is a Visual Object (OSD-BVO) that is a stream: its User - the one with the Right to place it in the room - declares it with the address its frames are delivered
-    // from, and feeds it as it captures (a WebSocket, /ws/v2.2/screen/{id}); whoever has an Item in the room sees it, as it goes on. It has no data kept: when the stream is over the Item is gone.
+    // from, and feeds it as it captures (a WebSocket, /ws/v3.0/screen/{id}); whoever has an Item in the room sees it, as it goes on. It has no data kept: when the stream is over the Item is gone.
     public const string ScreenHeader = "OSD-BVO-V1.5";
     public long? ScreenToFeed(string process, string id)
     {
@@ -643,7 +643,7 @@ public sealed class MInstance
     // their Personae: an Account is opened, the Users created, the Personae theirs.
     private Outcome Register(string service, List<JsonObject> with, string? caller = null)
     {
-        var profile = with.FirstOrDefault(i => Header(i) == "MMM-PPR-V2.2");
+        var profile = with.FirstOrDefault(i => Header(i) == "MMM-PPR-V3.0");
         var human = profile?["humanID"]?.GetValue<string>();
         if (profile is null || human is null) return Fail(422, service, "FaultyPA", "Register takes a Personal Profile with its humanID");
         var secret = profile["PersonalProfile"]?["Credential"]?.GetValue<string>();
@@ -724,13 +724,13 @@ public sealed class MInstance
         var keptProfile = (JsonObject)profile.DeepClone();
         (keptProfile["PersonalProfile"] as JsonObject)?.Remove("Credential");
         items[profile["PersonalProfileID"]?.GetValue<string>() ?? $"Profile-{human}"] =
-            new Item { ID = profile["PersonalProfileID"]?.GetValue<string>() ?? $"Profile-{human}", DataType = "MMM-PPR-V2.2", Body = keptProfile, Holder = human };
+            new Item { ID = profile["PersonalProfileID"]?.GetValue<string>() ?? $"Profile-{human}", DataType = "MMM-PPR-V3.0", Body = keptProfile, Holder = human };
         items[account] = new Item
         {
-            ID = account, DataType = "MMM-ACC-V2.2", Holder = human,
+            ID = account, DataType = "MMM-ACC-V3.0", Holder = human,
             Body = new JsonObject
             {
-                ["Header"] = "MMM-ACC-V2.2", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID, ["HumanID"] = human, ["AccountID"] = account, ["AccountLevel"] = level,
+                ["Header"] = "MMM-ACC-V3.0", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID, ["HumanID"] = human, ["AccountID"] = account, ["AccountLevel"] = level,
                 ["Email"] = profile["PersonalProfile"]?["Data"]?[0]?["Email"]?.GetValue<string>()?.Trim(),        // the Account's email (Participant, Officer): how the chair invites (2026-11-26)
                 ["Processes"] = new JsonArray(users.Select(u => (JsonNode)new JsonObject { ["ProcessID"] = u }).ToArray()),
                 ["Items"] = new JsonArray(createdItems.Select(i => (JsonNode)new JsonObject { ["ItemID"] = i }).ToArray())
@@ -741,7 +741,7 @@ public sealed class MInstance
     }
 
     // ---------------------------------------------------------------- Wallets (2026-11-28)
-    // THE WALLET OF A USER (MMM-WAL-V2.2): an Item of the User, its Value in MV$, the currency of this M-Instance. A User has one from its registration, with the
+    // THE WALLET OF A USER (MMM-WAL-V3.0): an Item of the User, its Value in MV$, the currency of this M-Instance. A User has one from its registration, with the
     // StartingMV the M-Instance gives (the author: 10,000 MV$); a User registered before Wallets existed is given its Wallet when it next enters. A Service has a Wallet too,
     // opened empty (OpenWallet), to be paid into. MV$ move only in a Transaction: its Sender pays, from its own Wallet, each Value of SToSPValues to the Wallet named there.
     public const string Currency = "MV$";
@@ -757,10 +757,10 @@ public sealed class MInstance
             if (!items.ContainsKey(id))
                 items[id] = new Item
                 {
-                    ID = id, DataType = "MMM-WAL-V2.2", Holder = process,
+                    ID = id, DataType = "MMM-WAL-V3.0", Holder = process,
                     Body = new JsonObject
                     {
-                        ["Header"] = "MMM-WAL-V2.2", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID, ["WalletID"] = id,
+                        ["Header"] = "MMM-WAL-V3.0", ["MInstanceID"] = ID, ["MEnvironmentID"] = EnvironmentID, ["WalletID"] = id,
                         ["AccountID"] = processes.GetValueOrDefault(process)?.HumanID is { } h ? $"Account-{h}" : null,
                         ["Value"] = new JsonArray(ValueOf(id, amount))
                     }
@@ -771,15 +771,15 @@ public sealed class MInstance
 
     private JsonObject ValueOf(string wallet, decimal amount) => new()
     {
-        ["Header"] = "MMM-VAL-V2.2", ["MInstanceID"] = ID, ["ValueID"] = $"{wallet}-Value", ["Amount"] = amount,
-        ["Currency"] = new JsonObject { ["Header"] = "MMM-CUO-V2.2", ["MInstanceID"] = ID, ["CurrencyObjectID"] = "MV", ["CurrencyData"] = Currency }
+        ["Header"] = "MMM-VAL-V3.0", ["MInstanceID"] = ID, ["ValueID"] = $"{wallet}-Value", ["Amount"] = amount,
+        ["Currency"] = new JsonObject { ["Header"] = "MMM-CUO-V3.0", ["MInstanceID"] = ID, ["CurrencyObjectID"] = "MV", ["CurrencyData"] = Currency }
     };
 
     // The MV$ in a Wallet; null when there is no such Wallet.
     public decimal? Balance(string wallet)
     {
         lock (gate)
-            return items.GetValueOrDefault(wallet) is { DataType: "MMM-WAL-V2.2", Body: { } b }
+            return items.GetValueOrDefault(wallet) is { DataType: "MMM-WAL-V3.0", Body: { } b }
                 ? (b["Value"] as JsonArray ?? []).OfType<JsonObject>().Where(v => (string?)v["Currency"]?["CurrencyData"] is null or Currency).Sum(v => v["Amount"]?.GetValue<decimal>() ?? 0m)
                 : null;
     }
@@ -796,7 +796,7 @@ public sealed class MInstance
     // becomes Final, and so do the Rights the Sender acquires with it.
     private Outcome Transact(string service, string source, List<JsonObject> with)
     {
-        var tr = with.FirstOrDefault(i => Header(i) == "MMM-TRA-V2.2");
+        var tr = with.FirstOrDefault(i => Header(i) == "MMM-TRA-V3.0");
         if (tr is null) return Fail(422, service, "FaultyPA", "Transact takes a Transaction");
         var trId = tr["TransactionID"]!.GetValue<string>();
         if (tr["SenderData"]?["SenderID"]?.GetValue<string>() != source) return Fail(403, service, "InsRights", "the Sender of a Transaction is the Process requesting it");
@@ -823,7 +823,7 @@ public sealed class MInstance
         var from = tr["SenderData"]?["SenderWalletID"]?.GetValue<string>() ?? WalletOf(source);
         if (payments.Count > 0)
         {
-            if (items.GetValueOrDefault(from) is not { DataType: "MMM-WAL-V2.2" } w || w.Holder != source) return Fail(403, service, "InsRights", $"{from} is not the Wallet of {source}");
+            if (items.GetValueOrDefault(from) is not { DataType: "MMM-WAL-V3.0" } w || w.Holder != source) return Fail(403, service, "InsRights", $"{from} is not the Wallet of {source}");
             var total = payments.Sum(x => x.Amount);
             var has = Balance(from) ?? 0m;
             if (total > has) return Fail(409, service, "Clash", $"{from} has {has} {Currency}, not the {total} {Currency} to pay");
@@ -832,7 +832,7 @@ public sealed class MInstance
         }
         foreach (var a in assets) items[a].Holder = source;
         tr["TransactionStatus"] = "Final";
-        items[trId] = new Item { ID = trId, DataType = "MMM-TRA-V2.2", Body = tr, Holder = source };
+        items[trId] = new Item { ID = trId, DataType = "MMM-TRA-V3.0", Body = tr, Holder = source };
         var rs = new List<JsonNode?> { Wire.Ref(trId, "Final") };
         rs.AddRange(GrantAll(with, source));
         return Ok(200, service, new Complements { With = rs });
@@ -1084,7 +1084,7 @@ public sealed class MInstance
         return Math.Max(0, n - 44) / 32000.0;
     }
 
-    // LCSrvc. Property Change makes an Item its Process owns perceptible and, when the Request carries a Light Source (CVE-LTS-V1.0, RQ7 of MMM-PCP-V2.2), gives
+    // LCSrvc. Property Change makes an Item its Process owns perceptible and, when the Request carries a Light Source (CVE-LTS-V1.0, RQ7 of MMM-PCP-V3.0), gives
     // the Item that Light Source: its Type, Colour and Intensity. A Light Source of another Item is refused.
     private Outcome PropertyChange(string service, string source, Complements c, List<JsonObject> with)
     {
@@ -1137,7 +1137,7 @@ public sealed class MInstance
             data.Body = new JsonObject
             {
                 ["Header"] = "OSD-BSO-V1.5", ["MInstanceID"] = ID, ["BasicSpeechObjectID"] = id,
-                ["BasicSpeechObjectData"] = new JsonArray(new JsonObject { ["DataURI"] = $"/ws/v2.2/speech/{id}/listen" }),
+                ["BasicSpeechObjectData"] = new JsonArray(new JsonObject { ["DataURI"] = $"/ws/v3.0/speech/{id}/listen" }),
                 ["BasicSpeechDataQualifier"] = qualifier.DeepClone()
             };
             data.DataType = "OSD-BSO-V1.5"; data.Streaming = true; data.Location = null; data.Qualifier = null;
@@ -1158,7 +1158,7 @@ public sealed class MInstance
         if (Need(service, c.To, "To") is { } f2) return f2;
         if (!processes.ContainsKey(c.To!)) return Fail(404, service, "IncID", $"no Process {c.To}");
         // What is sent: a Message, or a Speech Object - a User's own capture of what it said, with the time it lasts (a Basic Speech Object, OSD-BSO).
-        var message = with.FirstOrDefault(i => Header(i) is "MMM-MSG-V2.2" or "OSD-BSO-V1.5");
+        var message = with.FirstOrDefault(i => Header(i) is "MMM-MSG-V3.0" or "OSD-BSO-V1.5");
         // A Speech Object the sender already has - its own capture, still a stream - is sent as it is: the recipient is given that Item (it may read it, and listen to it), not a copy.
         if (message is not null && Header(message) == "OSD-BSO-V1.5" && message["BasicSpeechObjectID"]?.GetValue<string>() is { } own && items.TryGetValue(own, out var sent) && sent.Holder == source)
         {
@@ -1166,7 +1166,7 @@ public sealed class MInstance
             if (!inbox.Contains(own)) inbox.Add(own);
             return Ok(200, service, new Complements { With = GrantAll(with, c.To!) });
         }
-        items[c.Nil!] = new Item { ID = c.Nil!, DataType = message is null ? "MMM-MSG-V2.2" : Header(message)!, Body = message, Holder = source };
+        items[c.Nil!] = new Item { ID = c.Nil!, DataType = message is null ? "MMM-MSG-V3.0" : Header(message)!, Body = message, Holder = source };
         var box = inboxes.TryGetValue(c.To!, out var b) ? b : inboxes[c.To!] = [];
         if (!box.Contains(c.Nil!)) box.Add(c.Nil!);          // a Message sent again under the same identifier replaces the first
         return Ok(200, service, new Complements { With = GrantAll(with, c.To!) });
@@ -1191,8 +1191,8 @@ public sealed class MInstance
         var ritem = $"RItem-{c.Nil}";
         items[ritem] = new Item
         {
-            ID = ritem, DataType = "MMM-RIT-V2.2", Holder = source, Location = c.At,
-            Body = new JsonObject { ["Header"] = "MMM-RIT-V2.2", ["MInstanceID"] = ID, ["RItemID"] = ritem, ["RItemType"] = refs.FirstOrDefault() }
+            ID = ritem, DataType = "MMM-RIT-V3.0", Holder = source, Location = c.At,
+            Body = new JsonObject { ["Header"] = "MMM-RIT-V3.0", ["MInstanceID"] = ID, ["RItemID"] = ritem, ["RItemType"] = refs.FirstOrDefault() }
         };
         var rs = new List<JsonNode?>(GrantAll(with, source));
         return Ok(201, service, new Complements { Nil = ritem, With = rs });
@@ -1204,7 +1204,7 @@ public sealed class MInstance
     {
         if (Need(service, c.Nil, "Nil") is { } f1) return f1;
         if (!processes.ContainsKey(c.Nil!)) return Fail(404, service, "IncID", $"no Process {c.Nil}");
-        var rights = with.Where(i => Header(i) == "MMM-RGT-V2.2").ToList();
+        var rights = with.Where(i => Header(i) == "MMM-RGT-V3.0").ToList();
         if (rights.Count == 0) return Fail(422, service, "FaultyPA", "Rights Change takes Rights");
         Store(with);
         // Rights on a place are given by the Process holding the Rights to it: the targets (To, At) of the Process
@@ -1322,20 +1322,27 @@ public sealed class MInstance
     private List<JsonNode?> GrantAll(List<JsonObject> with, string holder)
     {
         Store(with);
-        return with.Where(i => Header(i) == "MMM-RGT-V2.2").Select(r => Grant(r, holder)).ToList();
+        return with.Where(i => Header(i) == "MMM-RGT-V3.0").Select(r => Grant(r, holder)).ToList();
     }
 
     private JsonNode Grant(JsonObject rights, string holder)
     {
         var id = rights["RightsID"]!.GetValue<string>();
-        items[id] = new Item { ID = id, DataType = "MMM-RGT-V2.2", Body = rights, Holder = holder, Status = "Final" };
+        items[id] = new Item { ID = id, DataType = "MMM-RGT-V3.0", Body = rights, Holder = holder, Status = "Final" };
         var held = holdings.TryGetValue(holder, out var h) ? h : holdings[holder] = [];
         if (!held.Contains(id)) held.Add(id);
         return Wire.Ref(id, "Final");
     }
 
     // ---------------------------------------------------------------- helpers
-    private static string? Header(JsonObject i) => i["Header"]?.GetValue<string>();
+    // The Header of an Item, read as MMM-TEC V3.0 (2026-11-28, the author: "all web specs/schemas are 3.0, even though a web spec or a schema is the same as the
+    // previous one"): an Item made with a V2.2 Header (the PGM-AUA V1.0 AIMs, whose published schemas refer to MMM-TEC V2.2) is the same Data Type.
+    private static string? Header(JsonObject i) => i["Header"]?.GetValue<string>() is { } h ? AsV30(h) : null;
+
+    // MMM-XXX-V2.2 -> MMM-XXX-V3.0; the User Command (MMM-UCM-V2.2) is not in V3.0 (an application Data Type) and stays as it is.
+    public static string AsV30(string header) =>
+        header.Length == 12 && header.StartsWith("MMM-", StringComparison.Ordinal) && header.EndsWith("-V2.2", StringComparison.Ordinal) && header != "MMM-UCM-V2.2"
+            ? header[..7] + "V3.0" : header;
 
     private static readonly HashSet<string> NotTheId = ["MInstanceID", "UEnvironmentID", "MEnvironmentID", "humanID", "HumanID", "AssetID"];
     private static string? IdOf(JsonObject i) =>
@@ -1452,7 +1459,7 @@ public sealed class MInstance
         if (profile["PersonalProfile"]?["AccountLevel"]?.GetValue<string>() is { } chosenLevel && users.All(x => accountLevels.GetValueOrDefault(x.ID) is null))
         {
             if (chosenLevel == Manager || !AccountLevels.Any(l => l.Id == chosenLevel)) return Fail(422, service, "FaultyPA", $"{chosenLevel} is not an Account Level offered");
-            var data = items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V2.2" && i.Holder == human)?.Body?["PersonalProfile"]?["Data"]?[0];
+            var data = items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V3.0" && i.Holder == human)?.Body?["PersonalProfile"]?["Data"]?[0];
             if (chosenLevel != "Visitor" && (data?["Email"]?.GetValue<string>() is not { Length: > 0 } || data?["Organisation"]?.GetValue<string>() is not { Length: > 0 }))
                 return Fail(422, service, "FaultyPA", $"the {chosenLevel} Account Level needs an email and an organisation");
             foreach (var u in users) accountLevels[u.ID] = chosenLevel;
@@ -1531,7 +1538,7 @@ public sealed class MInstance
     {
         lock (gate)
         {
-            var d = items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V2.2" && i.Holder == human)?.Body?["PersonalProfile"]?["Data"]?[0];
+            var d = items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V3.0" && i.Holder == human)?.Body?["PersonalProfile"]?["Data"]?[0];
             officerRequests[human] = new OfficerRequest
             {
                 Human = human, First = d?["FirstName"]?.GetValue<string>(), Last = d?["LastName"]?.GetValue<string>(), Organisation = d?["Organisation"]?.GetValue<string>(),
@@ -1567,7 +1574,7 @@ public sealed class MInstance
     {
         if (human is null) return null;
         lock (gate) return items.GetValueOrDefault($"Account-{human}")?.Body?["Email"]?.GetValue<string>()
-            ?? items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V2.2" && i.Holder == human)?.Body?["PersonalProfile"]?["Data"]?[0]?["Email"]?.GetValue<string>();
+            ?? items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V3.0" && i.Holder == human)?.Body?["PersonalProfile"]?["Data"]?[0]?["Email"]?.GetValue<string>();
     }
 
     // THE EMAIL OF A USER'S ACCOUNT: an invitation names it (2026-11-26).
@@ -1577,7 +1584,7 @@ public sealed class MInstance
         {
             if (!processes.TryGetValue(user, out var p) || p.HumanID is null) return null;
             return items.GetValueOrDefault($"Account-{p.HumanID}")?.Body?["Email"]?.GetValue<string>()
-                ?? items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V2.2" && i.Holder == p.HumanID)?.Body?["PersonalProfile"]?["Data"]?[0]?["Email"]?.GetValue<string>();
+                ?? items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V3.0" && i.Holder == p.HumanID)?.Body?["PersonalProfile"]?["Data"]?[0]?["Email"]?.GetValue<string>();
         }
     }
 
@@ -1589,7 +1596,7 @@ public sealed class MInstance
             var level = accountLevels.GetValueOrDefault(user);
             if (level == Manager) return "MMM Manager";
             if (level != "Officer" || !processes.TryGetValue(user, out var p)) return level;
-            var org = items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V2.2" && i.Holder == p.HumanID)?.Body?["PersonalProfile"]?["Data"]?[0]?["Organisation"]?.GetValue<string>();
+            var org = items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V3.0" && i.Holder == p.HumanID)?.Body?["PersonalProfile"]?["Data"]?[0]?["Organisation"]?.GetValue<string>();
             return string.Equals(org?.Trim(), "MPAI", StringComparison.OrdinalIgnoreCase) ? "MPAI Officer" : "Officer";
         }
     }
@@ -1603,7 +1610,7 @@ public sealed class MInstance
             var persona = items.Values.FirstOrDefault(i => i.Holder == user && i.DataType == "OSD-3DO-V1.5");
             var info = new JsonObject { ["User"] = user, ["AccountLevel"] = accountLevels.GetValueOrDefault(user) };
             var levelName = accountLevels.GetValueOrDefault(user);
-            if (levelName == "Officer" && items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V2.2" && i.Holder == p.HumanID)?.Body?["PersonalProfile"]?["Data"]?[0]?["Organisation"]?.GetValue<string>() is { } org
+            if (levelName == "Officer" && items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V3.0" && i.Holder == p.HumanID)?.Body?["PersonalProfile"]?["Data"]?[0]?["Organisation"]?.GetValue<string>() is { } org
                 && string.Equals(org.Trim(), "MPAI", StringComparison.OrdinalIgnoreCase)) levelName = "MPAI Officer";
             if (levelName == Manager) levelName = "MMM Manager";
             info["AccountLevelName"] = levelName;

@@ -33,18 +33,18 @@ public class MmmSchemaTests
         var schemas = AIF.Metadata.PublishedSchemas.At(Repository.Schemas);
         string Check(string file, JsonObject instance)
         {
-            var schema = schemas[Path.GetFullPath(Path.Combine(Repository.Schemas, "MMM4", "V2.2", "data", file + ".json"))];
+            var schema = schemas[Path.GetFullPath(Path.Combine(Repository.Schemas, "MMM4", "V3.0", "data", file + ".json"))];
             using var doc = JsonDocument.Parse(instance.ToJsonString());
             lock (AIF.Metadata.PublishedSchemas.Lock) return schema.Evaluate(doc.RootElement).IsValid ? "valid" : "invalid";
         }
         var result = new Dictionary<string, string>
         {
-            ["Rights granted to Friend2 on Room1"] = Check("Rights", Rights("Rights", "MMM-RGT-V2.2", "May", "Granted")),
-            ["Rights without the Level of a Right"] = Check("Rights", Rights("Rights", "MMM-RGT-V2.2", "May", null)),
-            ["Rights without its identifier"] = Check("Rights", Rights("Rights", "MMM-RGT-V2.2", "May", "Granted", withId: false)),
-            ["Rights with the Header as a pattern"] = Check("Rights", Rights("Rights", "^MMM-RGT-V2.2$", "May", "Granted")),
-            ["Penalties, a May become a May Not"] = Check("Penalties", Rights("Penalties", "MMM-PNL-V2.2", "May Not", "Acquired")),
-            ["Penalties with the Header of Rights"] = Check("Penalties", Rights("Penalties", "MMM-RGT-V2.2", "May Not", "Acquired")),
+            ["Rights granted to Friend2 on Room1"] = Check("Rights", Rights("Rights", "MMM-RGT-V3.0", "May", "Granted")),
+            ["Rights without the Level of a Right"] = Check("Rights", Rights("Rights", "MMM-RGT-V3.0", "May", null)),
+            ["Rights without its identifier"] = Check("Rights", Rights("Rights", "MMM-RGT-V3.0", "May", "Granted", withId: false)),
+            ["Rights with the Header as a pattern"] = Check("Rights", Rights("Rights", "^MMM-RGT-V3.0$", "May", "Granted")),
+            ["Penalties, a May become a May Not"] = Check("Penalties", Rights("Penalties", "MMM-PNL-V3.0", "May Not", "Acquired")),
+            ["Penalties with the Header of Rights"] = Check("Penalties", Rights("Penalties", "MMM-RGT-V3.0", "May Not", "Acquired")),
         };
         Expected.Match("mmm-schemas.json", result);
     }
@@ -65,7 +65,7 @@ public class MmmSchemaTests
 
     private static JsonObject Transaction(bool sender, bool receiver)
     {
-        var o = new JsonObject { ["Header"] = "MMM-TRA-V2.2", ["MInstanceID"] = "MI1", ["MEnvironmentID"] = "ME1", ["TransactionID"] = "Buy-Room1" };
+        var o = new JsonObject { ["Header"] = "MMM-TRA-V3.0", ["MInstanceID"] = "MI1", ["MEnvironmentID"] = "ME1", ["TransactionID"] = "Buy-Room1" };
         if (sender) o["SenderData"] = new JsonObject { ["SenderID"] = "Friend1", ["SenderWalletID"] = "W-Friend1" };
         if (receiver) o["ReceiverData"] = new JsonObject { ["ReceiverID"] = "Seller", ["ReceiverWalletID"] = "W-Seller" };
         return o;
@@ -73,7 +73,7 @@ public class MmmSchemaTests
 
     private static JsonObject SimpleContract(string? status)
     {
-        var o = new JsonObject { ["Header"] = "MMM-SCT-V2.2", ["MInstanceID"] = "MI1", ["SimpleContractID"] = "SC1", ["SimpleContractTime"] = SimpleTime("SC1-T") };
+        var o = new JsonObject { ["Header"] = "MMM-SCT-V3.0", ["MInstanceID"] = "MI1", ["SimpleContractID"] = "SC1", ["SimpleContractTime"] = SimpleTime("SC1-T") };
         if (status is not null) o["Status"] = status;
         return o;
     }
@@ -82,9 +82,9 @@ public class MmmSchemaTests
     {
         var o = new JsonObject
         {
-            ["Header"] = "MMM-LIC-V2.2", ["LicenceID"] = "L1", ["LicensorID"] = "Friend1", ["LicenseeID"] = "Friend2",
-            ["LicensorRights"] = Rights("Rights", "MMM-RGT-V2.2", "May", "Internal"),
-            ["LicenseeRights"] = Rights("Rights", "MMM-RGT-V2.2", "May", "Granted")
+            ["Header"] = "MMM-LIC-V3.0", ["LicenceID"] = "L1", ["LicensorID"] = "Friend1", ["LicenseeID"] = "Friend2",
+            ["LicensorRights"] = Rights("Rights", "MMM-RGT-V3.0", "May", "Internal"),
+            ["LicenseeRights"] = Rights("Rights", "MMM-RGT-V3.0", "May", "Granted")
         };
         if (root is not null) o[root] = value;
         return o;
@@ -100,7 +100,7 @@ public class MmmSchemaTests
             using var doc = JsonDocument.Parse(instance.ToJsonString());
             lock (AIF.Metadata.PublishedSchemas.Lock) return schema.Evaluate(doc.RootElement).IsValid ? "valid" : "invalid";
         }
-        const string mmm = "MMM4/V2.2/data/", osd = "OSD/V1.5/data/";
+        const string mmm = "MMM4/V3.0/data/", osd = "OSD/V1.5/data/";
         var result = new Dictionary<string, string>
         {
             ["Transaction with its sender and receiver"] = Check(mmm + "Transaction", Transaction(true, true)),

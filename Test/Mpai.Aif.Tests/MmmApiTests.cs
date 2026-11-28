@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 
 namespace Mpai.Aif.Tests;
 
-// THE MMM-TEC V2.2 API (AllApps/MMM/Api/MMM-API.json, built from the schemas by
+// THE MMM-TEC V3.0 API (AllApps/MMM/Api/MMM-API.json, built from the schemas by
 // AllApps/MMM/Api/build_openapi.py): the schemas under the server and the client have no
 // recursion (the author, 2026/10/01). Every $ref of the document names a component
 // that exists, and no component reaches itself through its $refs. The paths are
@@ -14,9 +14,9 @@ public class MmmApiTests
 {
     private static readonly string[] Baseline =
     [
-        "/api/v2.2/communicate/mm-send", "/api/v2.2/export/mu-actuate", "/api/v2.2/identity/identify",
-        "/api/v2.2/import/um-actuate", "/api/v2.2/import/um-capture", "/api/v2.2/locate/mm-add",
-        "/api/v2.2/locate/mm-animate", "/api/v2.2/locate/mm-move"
+        "/api/v3.0/communicate/mm-send", "/api/v3.0/export/mu-actuate", "/api/v3.0/identity/identify",
+        "/api/v3.0/import/um-actuate", "/api/v3.0/import/um-capture", "/api/v3.0/locate/mm-add",
+        "/api/v3.0/locate/mm-animate", "/api/v3.0/locate/mm-move"
     ];
 
     private static IEnumerable<string> Refs(JsonNode? node)
@@ -80,8 +80,8 @@ public class MmmApiTests
             ["Process Action paths (POST)"] = paths.Count(p => p.Value!["post"] is not null).ToString(),
             ["Item and Capabilities paths (GET)"] = paths.Count(p => p.Value!["get"] is not null).ToString(),
             ["Baseline Profile paths"] = string.Join(", ", Baseline.Select(b => paths.ContainsKey(b) ? "present" : b + " absent").Distinct()),
-            ["every MMM V2.2 data schema a component"] = Directory.GetFiles(Path.Combine(Repository.Schemas, "MMM4", "V2.2", "data"), "*.json")
-                .Select(f => "MMM4_V22_" + Path.GetFileNameWithoutExtension(f)).Where(n => !schemas.ContainsKey(n))
+            ["every MMM V2.2 data schema a component"] = Directory.GetFiles(Path.Combine(Repository.Schemas, "MMM4", "V3.0", "data"), "*.json")
+                .Select(f => "MMM4_V30_" + Path.GetFileNameWithoutExtension(f)).Where(n => !schemas.ContainsKey(n))
                 .DefaultIfEmpty("yes").Aggregate((a, b) => a == "yes" ? b : a + ", " + b)
         };
         Expected.Match("mmm-api.json", result);

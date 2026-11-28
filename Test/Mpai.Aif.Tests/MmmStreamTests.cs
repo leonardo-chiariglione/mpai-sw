@@ -17,7 +17,7 @@ public class MmmStreamTests
 {
     private static JsonObject Profile(string name) => new()
     {
-        ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
+        ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
         ["PersonalProfile"] = new JsonObject
         {
             ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = name }),
@@ -109,23 +109,23 @@ public class MmmStreamTests
 
         // Only Anna feeds it.
         using (var intruder = new ClientWebSocket())
-            await Assert.ThrowsAnyAsync<Exception>(() => intruder.ConnectAsync(new Uri($"{ws}/ws/v2.2/speech/{id1}?token={m.TokenOf("Bruno")}"), CancellationToken.None));
+            await Assert.ThrowsAnyAsync<Exception>(() => intruder.ConnectAsync(new Uri($"{ws}/ws/v3.0/speech/{id1}?token={m.TokenOf("Bruno")}"), CancellationToken.None));
 
         using var feed = new ClientWebSocket();
-        await feed.ConnectAsync(new Uri($"{ws}/ws/v2.2/speech/{id1}?token={m.TokenOf("Anna")}"), CancellationToken.None);
+        await feed.ConnectAsync(new Uri($"{ws}/ws/v3.0/speech/{id1}?token={m.TokenOf("Anna")}"), CancellationToken.None);
         var first = Pcm(0.2, 0.05); var second = Pcm(0.2, 0.07);
         await feed.SendAsync(first, WebSocketMessageType.Binary, true, CancellationToken.None);
 
         // Bruno has chosen to hear Anna: his client opens the address the Speech Object declares and receives the first of it while Anna is still speaking.
         using var brunoEars = new ClientWebSocket();
-        await brunoEars.ConnectAsync(new Uri($"{ws}/ws/v2.2/speech/{id1}/listen?token={m.TokenOf("Bruno")}"), CancellationToken.None);
+        await brunoEars.ConnectAsync(new Uri($"{ws}/ws/v3.0/speech/{id1}/listen?token={m.TokenOf("Bruno")}"), CancellationToken.None);
         var heardFirst = await Take(brunoEars, first.Length, TimeSpan.FromSeconds(5));
         Assert.Equal(first, heardFirst);                                                            // before the second part was even sent
         Assert.True(m.IsStream(id1));
 
         // Carla, outside the room, may not.
         using var carlaEars = new ClientWebSocket();
-        await Assert.ThrowsAnyAsync<Exception>(() => carlaEars.ConnectAsync(new Uri($"{ws}/ws/v2.2/speech/{id1}/listen?token={m.TokenOf("Carla")}"), CancellationToken.None));
+        await Assert.ThrowsAnyAsync<Exception>(() => carlaEars.ConnectAsync(new Uri($"{ws}/ws/v3.0/speech/{id1}/listen?token={m.TokenOf("Carla")}"), CancellationToken.None));
         Assert.Equal(403, (await carla.ReadAsync(id1)).Http);
 
         // The Secretary does not take it while it is going on.
@@ -148,7 +148,7 @@ public class MmmStreamTests
 
         // A late listener is given what it was, and then the end.
         using var late = new ClientWebSocket();
-        await late.ConnectAsync(new Uri($"{ws}/ws/v2.2/speech/{id1}/listen?token={m.TokenOf("Bruno")}"), CancellationToken.None);
+        await late.ConnectAsync(new Uri($"{ws}/ws/v3.0/speech/{id1}/listen?token={m.TokenOf("Bruno")}"), CancellationToken.None);
         Assert.Equal(first.Length + second.Length, (await Take(late, first.Length + second.Length, TimeSpan.FromSeconds(5))).Length);
         await app.StopAsync();
     }
@@ -186,7 +186,7 @@ public class MmmStreamTests
         Assert.Equal(201, (await bruno.PerformAsync("Identify", Uc2.C(id, with: q.DeepClone()))).Http);
         Assert.Equal(200, (await bruno.PerformAsync("MM-Add", Uc2.C(id, at: seat))).Http);
         using var feed = new ClientWebSocket();
-        await feed.ConnectAsync(new Uri($"{ws}/ws/v2.2/speech/{id}?token={m.TokenOf("Bruno")}"), CancellationToken.None);
+        await feed.ConnectAsync(new Uri($"{ws}/ws/v3.0/speech/{id}?token={m.TokenOf("Bruno")}"), CancellationToken.None);
         for (var s = 0; s < 3; s++) { await feed.SendAsync(Pcm(1.0, 0.05), WebSocketMessageType.Binary, true, CancellationToken.None); for (var i = 0; i < 4; i++) { await services.PumpAsync(); await Task.Delay(50); } }
         Assert.Equal(["Bruno"], services.HandsUp);                                    // 3 s of voice: still up
         for (var s = 0; s < 3; s++) await feed.SendAsync(Pcm(1.0, 0.05), WebSocketMessageType.Binary, true, CancellationToken.None);
@@ -231,7 +231,7 @@ public class MmmStreamTests
         Assert.Equal(201, (await anna.PerformAsync("Identify", Uc2.C(id1, with: q.DeepClone()))).Http);
         Assert.Equal(200, (await anna.PerformAsync("MM-Add", Uc2.C(id1, at: seat))).Http);
         using var feed = new ClientWebSocket();
-        await feed.ConnectAsync(new Uri($"{ws}/ws/v2.2/speech/{id1}?token={m.TokenOf("Anna")}"), CancellationToken.None);
+        await feed.ConnectAsync(new Uri($"{ws}/ws/v3.0/speech/{id1}?token={m.TokenOf("Anna")}"), CancellationToken.None);
 
         // A sentence, then a pause of a second: the stream stays open.
         await feed.SendAsync(Pcm(0.8, 0.05), WebSocketMessageType.Binary, true, CancellationToken.None);
@@ -297,14 +297,14 @@ public class MmmStreamTests
         Assert.Equal(200, (await anna.PerformAsync("MM-Animate", Uc2.C("Anna-Persona", with: stream))).Http);
 
         using var brunoWatch = new ClientWebSocket();
-        await brunoWatch.ConnectAsync(new Uri($"{ws}/ws/v2.2/animation/{stream}/watch?token={m.TokenOf("Bruno")}"), CancellationToken.None);    // in the room: he sees her Persona
+        await brunoWatch.ConnectAsync(new Uri($"{ws}/ws/v3.0/animation/{stream}/watch?token={m.TokenOf("Bruno")}"), CancellationToken.None);    // in the room: he sees her Persona
         using var carlaWatch = new ClientWebSocket();
-        await Assert.ThrowsAnyAsync<Exception>(() => carlaWatch.ConnectAsync(new Uri($"{ws}/ws/v2.2/animation/{stream}/watch?token={m.TokenOf("Carla")}"), CancellationToken.None));   // outside it: she does not
+        await Assert.ThrowsAnyAsync<Exception>(() => carlaWatch.ConnectAsync(new Uri($"{ws}/ws/v3.0/animation/{stream}/watch?token={m.TokenOf("Carla")}"), CancellationToken.None));   // outside it: she does not
         using var intruder = new ClientWebSocket();
-        await Assert.ThrowsAnyAsync<Exception>(() => intruder.ConnectAsync(new Uri($"{ws}/ws/v2.2/animation/{stream}?token={m.TokenOf("Bruno")}"), CancellationToken.None));
+        await Assert.ThrowsAnyAsync<Exception>(() => intruder.ConnectAsync(new Uri($"{ws}/ws/v3.0/animation/{stream}?token={m.TokenOf("Bruno")}"), CancellationToken.None));
 
         using var feed = new ClientWebSocket();
-        await feed.ConnectAsync(new Uri($"{ws}/ws/v2.2/animation/{stream}?token={m.TokenOf("Anna")}"), CancellationToken.None);
+        await feed.ConnectAsync(new Uri($"{ws}/ws/v3.0/animation/{stream}?token={m.TokenOf("Anna")}"), CancellationToken.None);
         var frame = "{\"f\":[[10,0.8],[11,0.5],[0,0]]}";
         await feed.SendAsync(System.Text.Encoding.UTF8.GetBytes(frame), WebSocketMessageType.Text, true, CancellationToken.None);
         var buffer = new byte[1024];

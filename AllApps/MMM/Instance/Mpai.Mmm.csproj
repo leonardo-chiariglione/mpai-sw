@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Mpai.Mmm: an M-Instance of MMM-TEC V2.2: its Processes and Items, the Services
+  <!-- Mpai.Mmm: an M-Instance of MMM-TEC V3.0: its Processes and Items, the Services
        that perform the Process Actions, the Rights that allow them, its Activity
        Data. No HTTP here: the server (AllApps/MMM/Server) puts it behind the MMM-API. -->
 

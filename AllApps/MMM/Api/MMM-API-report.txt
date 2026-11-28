@@ -1,5 +1,5 @@
-MMM-API.json: 36 paths, 320 component schemas
-rule 1 (no DataXMData inside a DEM) applied in 15 schemas
+MMM-API.json: 36 paths, 380 component schemas
+rule 1 (no DataXMData inside a DEM) applied in 16 schemas
 rule 2 (an identifier below the top) applied at 15 references:
   TFA_V15_LocationQualifier -> OSD_V15_LocationObject
   OSD_V15_LocationObject__SubLocIDOrSubLoc -> OSD_V15_LocationObject
@@ -15,6 +15,6 @@ rule 2 (an identifier below the top) applied at 15 references:
   OSD_V15_SceneDescriptors__BasicSceneOrScene -> OSD_V15_SceneDescriptors__BasicSceneOrScene
   OSD_V15_3DModelObject__Sub3ObjectIDOrSub3Object -> OSD_V15_3DModelObject
   OSD_V15_3DModelObject__B3ObjectOr3Object -> OSD_V15_3DModelObject__B3ObjectOr3Object
-  MMM4_V22_Event__EventOrBasicEvent -> MMM4_V22_Event
+  MMM4_V30_Event__EventOrBasicEvent -> MMM4_V30_Event
 corrected $refs of the schemas (0):
 faults reported (0):

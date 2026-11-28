@@ -29,7 +29,10 @@ public sealed class KeptState(MInstance m, string folder)
         }
         try
         {
-            var said = m.RestoreState(JsonNode.Parse(System.IO.File.ReadAllText(File))!.AsObject());
+            // A state kept before 2026-11-28 has the Items of MMM-TEC V2.2: they go on as the same Items of V3.0 (the User Command, not in V3.0, stays V2.2).
+            var text = System.Text.RegularExpressions.Regex.Replace(System.IO.File.ReadAllText(File), @"MMM-(?!UCM)([A-Z0-9]{3})-V2\.2", "MMM-$1-V3.0")
+                .Replace("MMM4/V2.2/", "MMM4/V3.0/").Replace("MMM4/V3.0/data/UserCommand", "MMM4/V2.2/data/UserCommand");
+            var said = m.RestoreState(JsonNode.Parse(text)!.AsObject());
             return "The M-Instance goes on from its last run: " + said + ".";
         }
         catch (Exception e)

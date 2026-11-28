@@ -17,7 +17,7 @@ public class MmmTailscaleTests
 {
     private static JsonObject Profile(string name, string? choice) => new()
     {
-        ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
+        ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
         ["PersonalProfile"] = new JsonObject
         {
             ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = name }),
@@ -31,7 +31,7 @@ public class MmmTailscaleTests
 
     private static async Task<(HttpResponseMessage Response, JsonNode? Body)> Register(HttpClient http, string name, string? choice, string? login)
     {
-        using var rq = new HttpRequestMessage(HttpMethod.Post, "/api/v2.2/identity/register");
+        using var rq = new HttpRequestMessage(HttpMethod.Post, "/api/v3.0/identity/register");
         rq.Headers.Add("Idempotency-Key", Guid.NewGuid().ToString());
         if (login is not null) rq.Headers.Add("Tailscale-User-Login", login);
         rq.Content = JsonContent.Create(new JsonObject { ["SourceProcessID"] = $"{name}-human", ["Action"] = "", ["Complements"] = new JsonObject { ["With"] = new JsonArray(Profile(name, choice)) } });
@@ -68,7 +68,7 @@ public class MmmTailscaleTests
             Assert.Equal("visitor", (string?)visitor["kind"]); Assert.StartsWith("Visitor-", (string?)visitor["name"]);
 
             // A human that is not registered yet is shown what the M-Instance offers: the catalogue of Personae. No token, no User: there is none yet.
-            var offered = JsonNode.Parse(await http.GetStringAsync("/api/v2.2/register/personae"))!.AsArray();
+            var offered = JsonNode.Parse(await http.GetStringAsync("/api/v3.0/register/personae"))!.AsArray();
             Assert.Equal(["Female_Adult_01", "Male_Adult_02"], offered.Select(e => (string)e!["Name"]!).ToArray());
 
             // A person registers as who it is, and only as that.
@@ -121,7 +121,7 @@ public class MmmTailscaleTests
             using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false }) { BaseAddress = new Uri(app.Urls.First()) };
             async Task<string[]> Levels(string? cookie, bool proxied)
             {
-                using var rq = new HttpRequestMessage(HttpMethod.Get, "/api/v2.2/register/options");
+                using var rq = new HttpRequestMessage(HttpMethod.Get, "/api/v3.0/register/options");
                 if (proxied) rq.Headers.Add("X-Forwarded-For", "203.0.113.9");
                 if (cookie is not null) rq.Headers.Add("Cookie", cookie);
                 return JsonNode.Parse(await (await http.SendAsync(rq)).Content.ReadAsStringAsync())!.AsArray().Select(l => (string)l!["id"]!).ToArray();
@@ -132,7 +132,7 @@ public class MmmTailscaleTests
 
             async Task<int> Register(string name, string level, string cookie)
             {
-                using var rq = new HttpRequestMessage(HttpMethod.Post, "/api/v2.2/identity/register");
+                using var rq = new HttpRequestMessage(HttpMethod.Post, "/api/v3.0/identity/register");
                 rq.Headers.Add("Idempotency-Key", Guid.NewGuid().ToString()); rq.Headers.Add("X-Forwarded-For", "203.0.113.9"); rq.Headers.Add("Cookie", cookie);
                 var p = Profile(name, null); p["PersonalProfile"]!["AccountLevel"] = level;
                 rq.Content = JsonContent.Create(new JsonObject { ["SourceProcessID"] = $"{name}-human", ["Action"] = "", ["Complements"] = new JsonObject { ["With"] = new JsonArray(p) } });

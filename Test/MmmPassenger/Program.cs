@@ -25,7 +25,7 @@ Directory.CreateDirectory(outDir);
 using var http = new HttpClient { BaseAddress = mmm };
 var profile = new JsonObject
 {
-    ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{who}-human", ["PersonalProfileID"] = $"Profile-{who}-human",
+    ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{who}-human", ["PersonalProfileID"] = $"Profile-{who}-human",
     ["PersonalProfile"] = new JsonObject
     {
         ["Credential"] = Arg(args, "--credential", "secret1"), ["AccountLevel"] = "Participant",
@@ -44,7 +44,7 @@ var add = await user.PerformAsync("MM-Add", Uc2.C($"{who}-Persona", at: "MVS", w
 Console.WriteLine($"{who}: Persona at the taxi rank ({add.Http}).");
 
 // the CAV that drives the taxi: the Process holding the Right to move it
-using var rq = new HttpRequestMessage(HttpMethod.Get, $"/api/v2.2/items/{taxi}/rights"); rq.Headers.Authorization = new("Bearer", token);
+using var rq = new HttpRequestMessage(HttpMethod.Get, $"/api/v3.0/items/{taxi}/rights"); rq.Headers.Authorization = new("Bearer", token);
 var holders = JsonNode.Parse(await (await http.SendAsync(rq)).Content.ReadAsStringAsync()) as JsonArray ?? [];
 var driver = holders.OfType<JsonObject>().FirstOrDefault(h => (string?)h["processID"] != Taxis.Service && h["rights"]!.ToJsonString().Contains($"Taxi-Hire-{taxi}-"))?["processID"]?.GetValue<string>();
 if (driver is null) { Console.WriteLine($"{taxi} has no driver: no CAV has hired it."); return 1; }
@@ -76,7 +76,7 @@ foreach (var line in lines)
     Console.WriteLine($"{who} says \"{line}\" (UM-Capture {c.Http}, Identify {i2.Http}, MM-Send {s.Http})");
     using (var ws = new ClientWebSocket())
     {
-        await ws.ConnectAsync(new UriBuilder(mmm) { Scheme = "ws", Path = $"/ws/v2.2/speech/{id}", Query = "token=" + Uri.EscapeDataString(token) }.Uri, default);
+        await ws.ConnectAsync(new UriBuilder(mmm) { Scheme = "ws", Path = $"/ws/v3.0/speech/{id}", Query = "token=" + Uri.EscapeDataString(token) }.Uri, default);
         for (var k = 0; k < pcm.Length; k += 2048) await ws.SendAsync(pcm.AsMemory(k, Math.Min(2048, pcm.Length - k)), WebSocketMessageType.Binary, true, default);
         await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "said", default);
     }

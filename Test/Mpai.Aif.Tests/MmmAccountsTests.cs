@@ -21,7 +21,7 @@ public class MmmAccountsTests
             ["ProcessIDOrProcess"] = new JsonArray(new JsonObject { ["ProcessID"] = user }),
             ["PersonaIDOrPersona"] = new JsonArray(choice is null ? new JsonObject { ["PersonaID"] = $"{user}-Persona" } : new JsonObject { ["PersonaID"] = $"{user}-Persona", ["PersonaChoice"] = choice })
         });
-        return new JsonObject { ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{user}-human", ["PersonalProfileID"] = $"Profile-{user}-human", ["PersonalProfile"] = pp };
+        return new JsonObject { ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{user}-human", ["PersonalProfileID"] = $"Profile-{user}-human", ["PersonalProfile"] = pp };
     }
     private static JsonObject Data(string first, string last, string? org = null, string? mail = null)
     {
@@ -93,7 +93,7 @@ public class MmmAccountsTests
         try
         {
             Assert.DoesNotContain(m.AccountLevels, l => l.Id == MInstance.Manager);
-            var options = await http.GetStringAsync("/api/v2.2/register/options");
+            var options = await http.GetStringAsync("/api/v3.0/register/options");
             Assert.DoesNotContain($"\"{MInstance.Manager}\"", options);      // not a level offered (the Officer's description names the MMM Manager, 2026-11-27)
             // an Account opened before the Manager was named: it becomes the Manager's when it enters
             Assert.Equal(201, (await Register(http, "Boss", new JsonObject { ["AccountLevel"] = "Participant", ["Credential"] = "secret1", ["Data"] = new JsonArray(Data("Boss", "X", "MPAI", "boss@example.com")) }, "Male_Adult_01")).Http);

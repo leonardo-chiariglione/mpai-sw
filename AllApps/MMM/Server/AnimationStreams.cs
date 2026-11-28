@@ -5,7 +5,7 @@ namespace Mpai.Mmm.Server;
 
 // AN ANIMATION STREAM, AS THE MMM CARRIES IT. A User that animates its Persona with data it derives as it goes - here the mouth, from the speech of its human (an Animation Qualifier,
 // TFA-AMQ, whose transport format is AudioVisemeStream) - UM-Captures it, has it Identified as a stream Item and MM-Animates its Persona with it. The data then goes out as it is
-// produced: a WebSocket, /ws/v2.2/animation/{id}, whose text messages are the frames. Whoever may see the Persona watches (/ws/v2.2/animation/{id}/watch) and is given the frames as they
+// produced: a WebSocket, /ws/v3.0/animation/{id}, whose text messages are the frames. Whoever may see the Persona watches (/ws/v3.0/animation/{id}/watch) and is given the frames as they
 // arrive, not the ones it missed; a late watcher is given the latest frame. Nothing is kept: when the stream is over it is gone and the Persona is no longer animated by it.
 public sealed class AnimationStreams
 {

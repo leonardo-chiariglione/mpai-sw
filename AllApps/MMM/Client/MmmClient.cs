@@ -22,7 +22,7 @@ public sealed class MmmClient(HttpClient http, string processId, string? token =
     public async Task<Result> PerformAsync(string action, Complements complements, string? idempotencyKey = null)
     {
         var rq = new ProcessActionRequest { SourceProcessID = ProcessID, Action = action, Complements = complements };
-        using var msg = new HttpRequestMessage(HttpMethod.Post, $"/api/v2.2/{PathOf[action]}")
+        using var msg = new HttpRequestMessage(HttpMethod.Post, $"/api/v3.0/{PathOf[action]}")
         {
             Content = JsonContent.Create(rq, options: Wire.Json)
         };
@@ -36,10 +36,10 @@ public sealed class MmmClient(HttpClient http, string processId, string? token =
         return new Result((int)rs.StatusCode, body, tokens);
     }
 
-    // The Messages that reached this Process, and who sent each (an extension of the MMM-API of this M-Instance, not of MMM-TEC V2.2).
+    // The Messages that reached this Process, and who sent each (an extension of the MMM-API of this M-Instance, not of MMM-TEC V3.0).
     public async Task<IReadOnlyList<(string ID, string From)>> InboxAsync()
     {
-        using var msg = new HttpRequestMessage(HttpMethod.Get, $"/api/v2.2/processes/{Uri.EscapeDataString(ProcessID)}/inbox");
+        using var msg = new HttpRequestMessage(HttpMethod.Get, $"/api/v3.0/processes/{Uri.EscapeDataString(ProcessID)}/inbox");
         if (Token is not null) msg.Headers.Authorization = new AuthenticationHeaderValue("Bearer", Token);
         using var rs = await http.SendAsync(msg);
         if (!rs.IsSuccessStatusCode) return [];
@@ -50,7 +50,7 @@ public sealed class MmmClient(HttpClient http, string processId, string? token =
     // An Item, as the M-Instance lets this Process read it; the HTTP status otherwise.
     public async Task<(int Http, JsonObject? Item)> ReadAsync(string itemId)
     {
-        using var msg = new HttpRequestMessage(HttpMethod.Get, $"/api/v2.2/items/{Uri.EscapeDataString(itemId)}");
+        using var msg = new HttpRequestMessage(HttpMethod.Get, $"/api/v3.0/items/{Uri.EscapeDataString(itemId)}");
         if (Token is not null) msg.Headers.Authorization = new AuthenticationHeaderValue("Bearer", Token);
         using var rs = await http.SendAsync(msg);
         return ((int)rs.StatusCode, rs.IsSuccessStatusCode ? JsonNode.Parse(await rs.Content.ReadAsStringAsync()) as JsonObject : null);

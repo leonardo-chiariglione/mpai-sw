@@ -12,12 +12,12 @@ public static class World
     // The Rights the MPAI Building Service gives a User it invites, and takes back when it takes the User out: to move any of its Personae through the doors of the Town Hall.
     public static string DoorID(string user, string location) => $"PA-Door-{user}-{location}";
     public static JsonObject DoorPA(string user, string location) =>
-        Uc2.PA("MMM-2MP-V2.2", "MMMove", DoorID(user, location), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(location)));
+        Uc2.PA("MMM-2MP-V3.0", "MMMove", DoorID(user, location), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(location)));
 
     // A WALK INTO A PLACE (2026-11-27): MM-Animate of a Persona At the M-Location, the Persona not named (any of the holder's) - the Right an A-User needs to walk there.
     public static string WalkID(string user, string location) => $"PA-Walk-{user}-{location}";
     public static JsonObject WalkPA(string user, string location) =>
-        Uc2.PA("MMM-2AP-V2.2", "MMAnimate", WalkID(user, location), ("RQ3", "At", "MLocationID", JsonValue.Create(location)!));
+        Uc2.PA("MMM-2AP-V3.0", "MMAnimate", WalkID(user, location), ("RQ3", "At", "MLocationID", JsonValue.Create(location)!));
 
     // THE AREAS OF THE MPAI BUILDING (2026-11-27): each place that is not public belongs to the area of its wing - the first place through which it is reached from a public
     // one: the Members' wing (the Member Companies area), the Meeting rooms, the Offices of MPAI.

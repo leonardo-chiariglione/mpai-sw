@@ -23,18 +23,18 @@
         "LicenseeID":       { "type": "array", "items": { "type": "string" } } } },
       "RQ3":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "With" },
-        "L-Rights":         { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Rights.json" } } },
+        "L-Rights":         { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Rights.json" } } },
       "RQ4":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "With" },
-        "Licence":          { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Licence.json" } } },
+        "Licence":          { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Licence.json" } } },
       "RQ5":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "With" },
-        "SPM":              { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/ServicePricingModel.json" } } } } },
+        "SPM":              { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json" } } } } },
 
     "LicensePARS":          { "type": "object", "properties": {
       "RS1":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "With" },
-        "Licence":          { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Licence.json" } } },
+        "Licence":          { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Licence.json" } } },
       "RS2":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "With" },
         "PAStatus":         { "type": "array", "items": { "oneOf": [

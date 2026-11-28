@@ -69,16 +69,16 @@ public static class Meeting
     // the User brings, for this meeting, the one it chooses of its Personae; the right is for that Persona and that seat.
     public static string SitID(string persona) => $"PA-Sit-{persona}";
     public static JsonObject SitPA(string persona, string seat) =>
-        Uc2.PA("MMM-2MP-V2.2", "MMMove", SitID(persona), ("RQ1", "Nil", "ItemID", persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(seat)));
+        Uc2.PA("MMM-2MP-V3.0", "MMMove", SitID(persona), ("RQ1", "Nil", "ItemID", persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(seat)));
 
     // The right to place what it says - a Speech Object - at its seat: the seat is where it is heard from.
     public static string SpeakID(string user) => $"PA-Speak-{user}";
     public static JsonObject SpeakPA(string user, string seat) =>
-        Uc2.PA("MMM-2DP-V2.2", "MMAdd", SpeakID(user), ("RQ2", "At", "MLocationID", seat));
+        Uc2.PA("MMM-2DP-V3.0", "MMAdd", SpeakID(user), ("RQ2", "At", "MLocationID", seat));
 
     // The right to share a screen in the room - to place a Visual Object that is a stream there: the convener's only, for now.
     public static string ShareID(string user) => $"PA-Share-{user}";
-    public static JsonObject SharePA(string user) => Uc2.PA("MMM-2DP-V2.2", "MMAdd", ShareID(user), ("RQ2", "At", "MLocationID", Room));
+    public static JsonObject SharePA(string user) => Uc2.PA("MMM-2DP-V3.0", "MMAdd", ShareID(user), ("RQ2", "At", "MLocationID", Room));
 
     // What a User asks: to join, with the Persona it brings (one of its own; if it names none, the one of its name).
     public static string JoinText(string persona) => $"join;persona={persona}";
@@ -438,7 +438,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         try
         {
             using var ws = new ClientWebSocket();
-            await ws.ConnectAsync(new Uri($"ws://{secretary.Server!.Authority}/ws/v2.2/speech/{id}/listen?token={Uri.EscapeDataString(secretary.Token!)}"), CancellationToken.None);
+            await ws.ConnectAsync(new Uri($"ws://{secretary.Server!.Authority}/ws/v3.0/speech/{id}/listen?token={Uri.EscapeDataString(secretary.Token!)}"), CancellationToken.None);
             var piece = new List<byte>(); int quietMs = 0, n = 0; var spoken = false; var start = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             long voiced = 0;                                                     // ms of voice not yet counted for a raised hand (speech to the Secretary does not count)
             async Task Count() { if (!dialogue && voiced > 0) { var v = voiced; voiced = 0; await CountVoice(speaker, v); } }

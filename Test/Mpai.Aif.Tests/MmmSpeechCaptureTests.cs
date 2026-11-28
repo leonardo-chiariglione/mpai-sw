@@ -7,7 +7,7 @@ using Mpai.Mmm.Server;
 
 namespace Mpai.Aif.Tests;
 
-// A USER'S SPEECH THROUGH UM-CAPTURE (MMM-TEC V2.2, the Verification Use Cases: Lecture, Hybrid working). A human's Device UM-Captures speech at its U-Location With the Speech Qualifier,
+// A USER'S SPEECH THROUGH UM-CAPTURE (MMM-TEC V3.0, the Verification Use Cases: Lecture, Hybrid working). A human's Device UM-Captures speech at its U-Location With the Speech Qualifier,
 // the Data is Identified as an Item - here a Speech Object - and the User MM-Adds it at its seat. The M-Instance gives no Item for Data that was only captured, and refuses what the
 // Qualifier does not make possible.
 [Trait("Group", "Fast")]
@@ -28,7 +28,7 @@ public class MmmSpeechCaptureTests
             {
                 With = [new JsonObject
                 {
-                    ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
+                    ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
                     ["PersonalProfile"] = new JsonObject
                     {
                         ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = name }),
