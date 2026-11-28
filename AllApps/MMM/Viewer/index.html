@@ -1726,19 +1726,24 @@ function startTaxi() {
     const wallet = async () => { const r = await fetch(`/api/v3.0/items/Wallet-${encodeURIComponent(client.name)}`, { headers: { Authorization: 'Bearer ' + client.token } }); return r.ok ? (await r.json()).ItemValueOrRef?.[0]?.Value?.[0]?.Amount : null; };
     const has = await wallet();
     if (has == null) { client.notice = 'You have no Wallet in this M-Instance: enter again to be given one.'; return; }
-    if (!confirm(`The ride costs ${TAXI_FARE} MV$, paid to the Taxi Service. Your Wallet has ${has} MV$. Pay?`)) { client.notice = 'You did not pay: the taxi does not take you.'; return; }
+    if (!await payCard(n.t.ID, has)) { client.notice = 'You did not pay: the taxi does not take you.'; return; }
     const txId = `Fare-${client.name}-${n.t.ID}-${Date.now()}`;
     const val = { Header: 'MMM-VAL-V3.0', MInstanceID: 'MI1', ValueID: txId + '-Value', Amount: TAXI_FARE, Currency: { Header: 'MMM-CUO-V3.0', MInstanceID: 'MI1', CurrencyObjectID: 'MV', CurrencyData: 'MV$' } };
     const paid = await act('economy/transact', client.name, { With: [{ Header: 'MMM-TRA-V3.0', MInstanceID: 'MI1', MEnvironmentID: 'ME1', TransactionID: txId, TransactionStatus: 'Model', DescrMetadata: 'The fare of a taxi ride',
       SenderData: { SenderID: client.name, SenderWalletID: 'Wallet-' + client.name, SToSPValues: [{ ServiceID: 'TaxiService', WalletID: 'Wallet-TaxiService', Value: val }] },
       ReceiverData: { ReceiverID: 'TaxiService', ReceiverWalletID: 'Wallet-TaxiService' } }] });
     if (paid.http !== 200) { client.notice = `The fare was not paid: ${paid.body?.paStatus?.detail ?? paid.http}`; return; }
-    client.notice = `You paid ${TAXI_FARE} MV$; your Wallet now has ${await wallet()} MV$.`;
+    client.notice = `You paid ${TAXI_FARE} MV$. ${n.t.ID} (${driver}) is waiting for you.`;
+    await listenTo(n.t.ID, driver);
+    board(n.t.ID, driver);
+  };
+  // THE DIALOGUE WITH THE TAXI: what the human says goes to its CAV Process; what the taxi says is shown and played. Also when the page is loaded again during a ride (2026-11-28):
+  // the Persona sits in a taxi - the page goes on with that ride.
+  async function listenTo(taxiId, driver) {
     client.dialogue = true; client.dialogueTo = driver;
     b.style.background = '#4a4020'; b.style.borderColor = '#f2c94c'; b.textContent = 'Taxi: speaking';
-    client.notice = `You paid ${TAXI_FARE} MV$. ${n.t.ID} (${driver}) is waiting for you.`;
     if (new URLSearchParams(location.search).get('mic') !== 'off' && !client.micOn) { client.micOn = true; microphone(); }
-    board(n.t.ID, driver);
+    const n = { t: { ID: taxiId } };
     while (await readMessage(`Taxi-${client.name}-${next}`)) next++;        // the answers given before are not played again
     timer = setInterval(async () => {
       const told = await readMessage(`Taxi-${client.name}-${next}`);
@@ -1750,7 +1755,33 @@ function startTaxi() {
       document.getElementById('summaryTitle').textContent = n.t.ID; document.getElementById('summaryText').textContent = reply.Say ?? ''; document.getElementById('summary').hidden = false;
       if (reply.Speech) pcmSource(reply.Speech).start();
     }, 600);
-  };
+  }
+  (async () => {                                                              // loaded again while riding: the Persona is in a taxi that has a driver
+    for (let i = 0; i < 20 && !(client.things ?? []).some(t => t.ID === client.persona); i++) await pause(500);   // until the own Persona is seen
+    const me = (client.things ?? []).find(t => t.ID === client.persona);
+    const taxi = me && (client.things ?? []).find(t => /^Taxi-\d+$/.test(t.ID) && Math.hypot(t.X - me.X, t.Y - me.Y) < 1.3);
+    const driver = taxi && await driverOf(taxi.ID);
+    if (!driver || client.aboard) return;
+    client.aboard = { taxi: taxi.ID, driver };
+    client.notice = `You are in ${taxi.ID}.`;
+    await listenTo(taxi.ID, driver);
+  })();
+}
+
+// THE FARE, ASKED ON A CARD OF THE PAGE (2026-11-28, the author: "I pressed taxi but no box appears"): the browser's own question box (confirm) did not show in the window Thalia
+// opens; a card drawn by the page always does. It answers true when the human presses Pay.
+function payCard(taxi, has) {
+  return new Promise(done => {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)';
+    box.innerHTML = `<div style="background:#1b2027;border:1px solid #39424e;border-radius:14px;padding:22px 26px;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:420px;width:calc(100% - 32px);font:15px system-ui,Arial;color:#e8e8e8">
+      <h2 style="margin:0 0 10px;font-size:21px">${taxi}: ${TAXI_FARE} MV$</h2>
+      <p style="margin:0 0 18px;color:#aab3bf;line-height:1.45">The ride costs ${TAXI_FARE} MV$, paid to the Taxi Service from your Wallet, which has ${has} MV$. Then your Persona walks to the taxi's door and gets in.</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end"><button data-a="no" style="font:15px system-ui,Arial;padding:8px 20px;border-radius:8px;cursor:pointer;background:#252b34;color:#e8e8e8;border:1px solid #4a5462">Not now</button>
+      <button data-a="pay" style="font:15px system-ui,Arial;padding:8px 20px;border-radius:8px;cursor:pointer;background:#2f7a5b;color:#fff;border:1px solid #5a8">Pay ${TAXI_FARE} MV$</button></div></div>`;
+    box.addEventListener('click', e => { const a = e.target?.dataset?.a; if (!a) return; box.remove(); done(a === 'pay'); });
+    document.body.appendChild(box);
+  });
 }
 
 // GETTING IN (2026-11-28, the author: "make my persona get in"; "a User performs Actions on its Persona and requests ... the Process driving the taxi to open the door"). Once the fare

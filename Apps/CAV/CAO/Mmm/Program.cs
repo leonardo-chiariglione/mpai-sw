@@ -125,14 +125,16 @@ if (asTaxi)
     }
     if (answer is null or "busy" || !answer.StartsWith("Taxi-", StringComparison.Ordinal)) { Console.WriteLine($"The Taxi Service: {answer ?? "no answer"}."); return 1; }
     vehicle = answer;
-    var outOf = await process.PerformAsync("MM-Move", Uc2.C(vehicle, from: square, to: loc, with: Attitude(Pose(sim))));
-    if (outOf.Http != 200)
+    // WITH A HUMAN PASSENGER (2026-11-28, the author: "I pressed Taxi but the taxi moved away"): the taxi waits at its bay until the passenger is on board; only then is it moved
+    // to where the drive starts (the mover below). With no passenger (a simulated drive) it pulls out at once.
+    var outOf = listen ? null : await process.PerformAsync("MM-Move", Uc2.C(vehicle, from: square, to: loc, with: Attitude(Pose(sim))));
+    if (outOf is not null && outOf.Http != 200)
     {
         Console.WriteLine($"MM-Move of {vehicle} out of the rank: {outOf.Http} {outOf.Response.PaStatus?.Detail}");
         await process.PerformAsync("MM-Send", Uc2.C($"Msg-{cav}-release-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: Taxis.Service, with: [Taxis.Message($"Msg-{cav}-release", $"release {vehicle}")]));
         return 1;
     }
-    Console.WriteLine($"{cav} hired {vehicle} from the Taxi Service and pulled out of the rank.");
+    Console.WriteLine(listen ? $"{cav} hired {vehicle} from the Taxi Service: it waits at its bay for the passenger." : $"{cav} hired {vehicle} from the Taxi Service and pulled out of the rank.");
 }
 else
 {
@@ -154,7 +156,7 @@ var mover = Task.Run(async () =>
     while (!moving.IsCancellationRequested)
     {
         var p = latest;
-        if (p is { } pose && pose != sent)
+        if (p is { } pose && pose != sent && !(asTaxi && listen && ride.Persona is null))     // a taxi with a human passenger moves once the passenger is on board
         {
             var there = LocOf(pose);
             var r = await process.PerformAsync("MM-Move", Uc2.C(vehicle, from: loc, to: there, with: Attitude(pose)));

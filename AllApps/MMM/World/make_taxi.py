@@ -47,8 +47,8 @@ def build(path):
     extrude_x(car, 'cabin', [(-1.0, 1.0), (1.45, 1.0), (0.95, 1.5), (-0.35, 1.52)], -0.8, 0.8)
     # the roof, the pillars between the windows
     extrude_x(car, 'yellow', [(-0.38, 1.5), (0.98, 1.5), (0.95, 1.55), (-0.33, 1.57)], -0.79, 0.79)
-    for y0, y1 in ((0.22, 0.34),):
-        car.box('yellow', -0.81, y0, 1.0, 0.81, y1, 1.51)                     # the B pillar
+    for x0, x1 in ((-0.81, -0.74), (0.74, 0.81)):
+        car.box('yellow', x0, 0.22, 1.0, x1, 0.34, 1.51)                        # the B pillars, one on each side (2026-11-28: a slab across the car hid the road from the back seat)
     # the wheels: tyres with their hubs, half inside the body
     for x0, x1 in ((0.7, 0.95), (-0.95, -0.7)):
         for y in (-1.42, 1.42):
