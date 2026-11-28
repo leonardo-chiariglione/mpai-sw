@@ -144,15 +144,9 @@ solids += [[LAYBY[0] - 2.2, LAYBY[3] - 1, LAYBY[0] - 2.0, LAYBY[3] - 0.8], [LAYB
            [LAYBY[0] - 1.3, SQUARE_EDGE - 1.6, LAYBY[0] - 1.1, SQUARE_EDGE - 1.4]]
 m.glb(os.path.join(OUT, 'city.glb'))
 
-# ------------------------------------------------------------------ the taxi: the vehicle of the Proving Ground, yellow, with a sign on its roof (taxi.glb). It faces south in its own frame.
-car = Mesh()
-car.box('yellow', -0.9, -2.25, 0.3, 0.9, 2.25, 0.95)
-car.box('cabin', -0.82, -0.7, 0.95, 0.82, 1.5, 1.45)
-car.box('roof', -0.3, 0.2, 1.45, 0.3, 0.6, 1.7)
-for x in (-0.95, 0.68):
-    for y in (-1.45, 1.35): car.box('tyre', x, y - 0.33, 0, x + 0.27, y + 0.33, 0.65)
-for x in (-0.75, 0.45): car.box('headlight', x, -2.27, 0.62, x + 0.3, -2.2, 0.8); car.box('taillight', x, 2.2, 0.65, x + 0.3, 2.27, 0.82)
-car.glb(os.path.join(OUT, 'taxi.glb'))
+# ------------------------------------------------------------------ the taxi: a yellow saloon with a sign on its roof (make_taxi.py, taxi.glb). It faces south in its own frame.
+import make_taxi
+make_taxi.build(os.path.join(OUT, 'taxi.glb'))
 
 # ------------------------------------------------------------------ world.json
 path = os.path.join(OUT, 'world.json')
