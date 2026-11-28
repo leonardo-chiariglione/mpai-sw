@@ -1656,7 +1656,12 @@ function startTaxi() {
   if (new URLSearchParams(location.search).get('go') === 'taxi' && !client.atRank && client.loc === 'MVS' && W?.city?.taxiRank?.bays?.length) {
     client.atRank = true;
     const bay = W.city.taxiRank.bays[0];
-    client.x = bay.x - 3; client.y = bay.y; client.yaw = 270;                              // the pavement west of the lay-by; yaw 270 looks east, to the taxi
+    // A FREE PLACE ON THE PAVEMENT (2026-11-28: the author's Persona was put 44 cm behind another one standing at the rank): beside the bay, or the nearest place along the
+    // pavement where no other Persona stands within a metre
+    const others = [...drawn.entries()].filter(([id, d]) => d.shape === 'persona' && id !== client.persona).map(([, d]) => d.target).filter(Boolean);
+    const free = y => others.every(t => Math.hypot(t.x - (bay.x - 3), -t.z - y) > 1.0);
+    const y = [0, 1.2, -1.2, 2.4, -2.4, 3.6, -3.6, 4.8].map(k => bay.y + k).find(free) ?? bay.y;
+    client.x = bay.x - 3; client.y = y; client.yaw = 270;                                  // the pavement west of the lay-by; yaw 270 looks east, to the taxi
     sendPose().then(() => { client.notice = 'You are at the taxi rank. Press Taxi to speak to the taxi beside you.'; });
   }
   // NO DRIVER: the taxi operator is asked for one (its Service starts a CAV Process); the page waits for it, three minutes at most.
