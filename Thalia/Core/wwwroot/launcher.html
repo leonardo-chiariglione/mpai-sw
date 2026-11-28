@@ -1066,6 +1066,8 @@ function row(id, where, entry) {
   go.disabled = !!live || (where === 'local' && entry && !entry.canRun) || (!entry && where === 'local');
   // The App's tab is opened by the click itself (a tab opened later is blocked as a pop-up); it shows the start and becomes the App when ready.
   go.onclick = async () => {
+    // THE CAV (2026-11-28, the author: "under MPAI as a Service there is no CAV - take a taxi"): its client is the MMM world of the User's Account, opened at the taxi rank
+    if (id === 'CAO') { toTaxi(); return; }
     go.disabled = true;
     if (otherScreen()) openApp(`/wait.html?where=${where}&id=${encodeURIComponent(id)}`);
     await fetch(`/api/run/${where}/${id}`, { method: 'POST' });
