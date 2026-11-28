@@ -169,6 +169,11 @@ app.MapGet("/viewer/auser/log", (HttpContext ctx, int? since) => AUserOfCaller(c
     ? Results.Json(new { ready = a.Ready, entries = a.Since(since ?? 0), speech = aUserEars?.Available == true })
     : Results.Json(new { ready = false, entries = Array.Empty<object>(), speech = false }));
 app.MapGet("/viewer/auser/speech/{id}", (HttpContext ctx, string id) => AUserOfCaller(ctx)?.SpeechOf(id) is { } wav ? Results.Bytes(wav, "audio/wav") : Results.NotFound());
+// A TAXI, CALLED BY A HUMAN AT THE RANK (2026-11-28, M3329): the taxi operator's Service starts a CAV Process when none drives a taxi (TaxiDrivers).
+TaxiDrivers? drivers = null;
+app.MapPost("/viewer/taxi/call", (HttpContext ctx) =>
+    !(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null) ? Results.Unauthorized()
+    : drivers is null ? Results.Json(new { state = "none", text = "This M-Instance has no taxis." }) : Results.Json(drivers.Call()));
 await app.StartAsync();
 Console.WriteLine($"M-Instance {m.ID} on {url}; its viewer at {url.TrimEnd('/')}/viewer/");
 if (kept is not null)
@@ -244,6 +249,7 @@ if (m.Get("Taxi-1") is not null)                // the taxis of the Square: thei
     var taxis = new TaxiService(inside, m);
     _ = Task.Run(async () => { while (true) { try { await taxis.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("taxis: " + e.Message); } await Task.Delay(300); } });
     Console.WriteLine($"Taxis: {Taxis.Bays.Count} at the rank on Rank Street.");
+    drivers = new TaxiDrivers(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
 }
 var minutesShown = 0;
 _ = Task.Run(async () => { while (true) { try { await meeting.PumpSummaryAsync(); } catch (Exception e) { Console.Error.WriteLine("summary: " + e.Message); } await Task.Delay(300); } });

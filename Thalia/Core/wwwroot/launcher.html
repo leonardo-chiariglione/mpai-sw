@@ -347,6 +347,8 @@ const FUNCTIONS = [
     [['Apps', () => goView('apps')], ['Running', () => goView('running')], ['Devices', () => goView('devices')]]],
   ['Register an AIM', 'Become an Implementer in the MPAI Store, then offer your AIM (its L3) there, signed with your key, so that Modules and Apps can use it.', 'available',
     [['Open the Store registration page', () => openRegistration()]]],
+  ['CAV - take a taxi', 'Go to the taxi rank of the Metaverse Square in the MMM: your Persona stands beside a taxi. Press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where you want to go, and ride.', 'available',
+    [['To the taxi rank', () => toTaxi()]]],
   ['Make your own Module', 'Combine Basic and Composite AIMs into a Composite AIM that does not exist yet, and submit it.', 'coming']
 ];
 function goFind(place) { scope = place; view = 'apps'; storeDrawn = false; devicesDrawn = false; settingsDrawn = false; aboutDrawn = false; save(); $('#q').focus(); }
@@ -358,7 +360,9 @@ async function openRegistration() {          // the Store starts when it is firs
 // A REMOTE THALIA (the participants' Thalia, 2026-11-26) does what it can: the Apps of MPAI as a Service, and the MMM world (below) - not this machine, the Store or the AIMs.
 const REMOTE_FUNCTIONS = [
   ['Use the Apps of MPAI as a Service', 'The Apps run on the machine of MPAI; the microphone, the camera and the screen they use are yours, the ones chosen in Devices. Run an App, stop it when you have finished.', 'available',
-    [['Apps', () => goView('apps')], ['Running', () => goView('running')], ['Devices', () => goView('devices')]]]
+    [['Apps', () => goView('apps')], ['Running', () => goView('running')], ['Devices', () => goView('devices')]]],
+  ['CAV - take a taxi', 'Go to the taxi rank of the Metaverse Square in the MMM: your Persona stands beside a taxi. Press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where you want to go, and ride.', 'available',
+    [['To the taxi rank', () => toTaxi()]]]
 ];
 const GOES = { 'Run and manage an App': 'apps', 'Use the Apps of MPAI as a Service': 'apps' };
 // Store and Settings do not exist yet: each says what it would enable.
@@ -925,6 +929,13 @@ function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: th
 async function enterNow() {
   const r = await (await fetch('/api/mmm/enter?launch=1', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (!r.ok && /address/i.test(r.text || '') && !isRemote()) askMmmAddress(enterNow);
+}
+// THE CAV ENTRY (2026-11-28, M3329): Thalia enters the MMM for the person, as it does at registration, and the world opens with the Persona taken to the taxi rank (go=taxi).
+// The present CAV App, which drives in a simulation on this machine, is not started from Thalia.
+async function toTaxi() {
+  const r = await (await fetch('/api/mmm/enter?launch=1&go=taxi', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
+  if (!r.ok && /address/i.test(r.text || '') && !isRemote()) { askMmmAddress(toTaxi); return; }
+  if (!r.ok) alert(r.text || 'The MMM world does not answer.');
 }
 async function saveMmmAddress(value) { await fetch('/api/mmm/account', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ address: value }) }); }
 

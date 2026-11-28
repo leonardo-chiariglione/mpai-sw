@@ -78,11 +78,21 @@ public sealed class TaxiService(HttpClient http, MInstance m)
     private readonly HashSet<string> seen = [];
     private readonly Dictionary<string, string> hiredBy = [];          // taxi -> the CAV Process that has it
     private long sent;
+    private bool restored;
+    private readonly long run = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();      // this run of the Service: its Messages are named apart from those of an earlier run, still in the inboxes
 
     public IReadOnlyDictionary<string, string> Hired => hiredBy;
 
     public async Task PumpAsync()
     {
+        // AFTER A RESTART (2026-11-28): the hires are what the M-Instance kept - a CAV Process holding the Right "Taxi-Hire-<taxi>-<Process>" - not what this Service remembered.
+        if (!restored)
+        {
+            restored = true;
+            foreach (var (taxi, _, _, _) in Taxis.Bays)
+                if ((string?)m.Get(taxi)?.Properties["Occupancy"] == "Occupied" && m.HoldersOf(taxi).FirstOrDefault(h => h != Taxis.Service && string.Join(" ", m.RightsOf(h).Select(r => r.ToJsonString())).Contains($"Taxi-Hire-{taxi}-")) is { } holder)
+                    hiredBy[taxi] = holder;
+        }
         foreach (var (id, from) in m.InboxWithSenders(Taxis.Service))
         {
             if (!seen.Add(id)) continue;
@@ -141,5 +151,5 @@ public sealed class TaxiService(HttpClient http, MInstance m)
     }
 
     private Task Reply(string to, string text) =>
-        svc.PerformAsync("MM-Send", Uc2.C($"Msg-TaxiService-{++sent}-{to}", to: to, with: [Taxis.Message($"Msg-TaxiService-{sent}", text)]));
+        svc.PerformAsync("MM-Send", Uc2.C($"Msg-TaxiService-{run}-{++sent}-{to}", to: to, with: [Taxis.Message($"Msg-TaxiService-{run}-{sent}", text)]));
 }

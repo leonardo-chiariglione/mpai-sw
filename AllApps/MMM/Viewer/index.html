@@ -1618,6 +1618,30 @@ function pcmSource(b64) {
 const TAXI_FARE = 5;   // MV$, as the Taxi Service asks (Taxis.Fare)
 function startTaxi() {
   client.taxiStarted = true;
+  // FROM THALIA'S CAV ENTRY (2026-11-28, M3329): the address says go=taxi - the Persona is taken to the taxi rank, beside the first bay, facing the taxi (an MM-Move on the Square).
+  if (new URLSearchParams(location.search).get('go') === 'taxi' && !client.atRank && client.loc === 'MVS' && W?.city?.taxiRank?.bays?.length) {
+    client.atRank = true;
+    const bay = W.city.taxiRank.bays[0];
+    client.x = bay.x - 3; client.y = bay.y; client.yaw = 270;                              // the pavement west of the lay-by; yaw 270 looks east, to the taxi
+    sendPose().then(() => { client.notice = 'You are at the taxi rank. Press Taxi to speak to the taxi beside you.'; });
+  }
+  // NO DRIVER: the taxi operator is asked for one (its Service starts a CAV Process); the page waits for it, three minutes at most.
+  let calling = false;
+  async function callDriver() {
+    if (calling) { client.notice = 'A driver is on the way: it takes about a minute.'; return; }
+    const r = await fetch('/viewer/taxi/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
+    if (!r) { client.notice = 'The taxi operator does not answer.'; return; }
+    client.notice = r.text;
+    if (r.state !== 'coming') return;
+    calling = true;
+    for (let i = 0; i < 60; i++) {
+      await new Promise(ok => setTimeout(ok, 3000));
+      let ready = null;
+      for (const t of (client.things ?? []).filter(t => /^Taxi-\d+$/.test(t.ID))) if (await driverOf(t.ID)) { ready = t; break; }
+      if (ready) { calling = false; client.notice = `${ready.ID} has its driver now${Math.hypot(ready.X - client.x, ready.Y - client.y) > 10 ? ': walk to it and' : ':'} press Taxi.`; return; }
+    }
+    calling = false; client.notice = 'No driver came: press Taxi to ask again.';
+  }
   const b = barAdd(document.createElement('button'), 7);
   b.textContent = 'Taxi'; b.title = 'Near a taxi: speak to the CAV that drives it. Press again to stop.';
   let next = 1, timer = null;
@@ -1631,10 +1655,12 @@ function startTaxi() {
   const stop = note => { client.dialogue = false; client.dialogueTo = null; clearInterval(timer); timer = null; b.style.background = 'var(--panel)'; b.style.borderColor = '#5a8'; b.textContent = 'Taxi'; if (note) client.notice = note; };
   b.onclick = async () => {
     if (client.dialogueTo) { stop('You stopped speaking to the taxi.'); return; }
-    const n = nearest();
-    if (!n || n.d > 10) { client.notice = 'Walk to a taxi first (within 10 m).'; return; }
-    const driver = await driverOf(n.t.ID);
-    if (!driver) { client.notice = `${n.t.ID} has no driver now: no CAV has hired it.`; return; }
+    // the taxis within reach, nearest first: the first that has a driver is the one taken (2026-11-28)
+    const near = (client.things ?? []).filter(t => /^Taxi-\d+$/.test(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).filter(x => x.d <= 10).sort((a, b) => a.d - b.d);
+    if (!near.length) { client.notice = 'Walk to a taxi first (within 10 m).'; return; }
+    let n = null, driver = null;
+    for (const x of near) { const d = await driverOf(x.t.ID); if (d) { n = x; driver = d; break; } }
+    if (!driver) { callDriver(); return; }
     // THE FARE (2026-11-28): 5 MV$, paid from the User's Wallet to the Taxi Service (Transact) before the ride - asked first, with what the Wallet has
     const wallet = async () => { const r = await fetch(`/api/v2.2/items/Wallet-${encodeURIComponent(client.name)}`, { headers: { Authorization: 'Bearer ' + client.token } }); return r.ok ? (await r.json()).ItemValueOrRef?.[0]?.Value?.[0]?.Amount : null; };
     const has = await wallet();

@@ -51,7 +51,7 @@ if (driver is null) { Console.WriteLine($"{taxi} has no driver: no CAV has hired
 Console.WriteLine($"{taxi} is driven by {driver}.");
 
 // the fare, paid to the Taxi Service from the User's Wallet (Transact) - unless --no-fare, to see the taxi refuse
-async Task<string> WalletAsync() { var w = (await user.ReadAsync(MInstance.WalletOf(who))).Item; return w?["Value"]?[0]?["Amount"]?.ToString() ?? "no Wallet"; }
+async Task<string> WalletAsync() { var w = (await user.ReadAsync(MInstance.WalletOf(who))).Item; return w?["ItemValueOrRef"]?[0]?["Value"]?[0]?["Amount"]?.ToString() ?? "no Wallet"; }
 Console.WriteLine($"{who}'s Wallet: {await WalletAsync()} {MInstance.Currency}");
 if (!args.Contains("--no-fare"))
 {
