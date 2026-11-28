@@ -612,7 +612,9 @@ async function choosePersona(kind = 'H') {
   };
   for (const e of list) { const d = document.createElement('div'); d.dataset.name = e.Name; d.textContent = e.Name.replaceAll('_', ' '); Object.assign(d.style, { padding: '4px 8px', cursor: 'pointer', borderRadius: '4px' }); d.onclick = () => show(e.Name); d.ondblclick = () => { show(e.Name); go.click(); }; listEl.appendChild(d); }
   const spin = () => { if (!box.isConnected) return; if (shown) shown.rotation.y = (turn += 0.01); pr.render(ps, pc); requestAnimationFrame(spin); };
-  spin(); show(list[0].Name);
+  // THE A-USER IS NEVER CHOSEN FOR THE PERSON (2026-11-28, the author: "I selected male 3 but did not select a female for the a-user"): its window opens with no Persona chosen and
+  // its button off, so a second click where the H-User's Next was does not deploy an A-User; only a Persona the person clicks does.
+  spin(); if (kind === 'A') box.querySelector('#pcName').textContent = 'Click a Persona to deploy an A-User, or press Later or Never.'; else show(list[0].Name);
   // A Persona another human chooses meanwhile is no longer offered: it leaves the list, and if it was the one shown here, the choice is to be made again.
   const poll = setInterval(async () => {
     if (!box.isConnected) { clearInterval(poll); return; }
