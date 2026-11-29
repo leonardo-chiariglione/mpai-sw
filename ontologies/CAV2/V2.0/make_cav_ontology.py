@@ -239,7 +239,6 @@ for schema, cid in DTYPES.items():
 FINDINGS = [
     ('Concepts of the domain CAV-TEC V2.0 has no place for', 'From M3332, not defined here, proposals for the next version: ' + '; '.join(f'{x["label"]}' for x in GAPS) + '. M3332 gives each with its source and the reason.'),
     ('Terms of two Standards', 'LiDAR, RADAR, Ultrasound, Offline Map, Scene Descriptors and Data are defined by CAV-TEC V2.0 and by MPAI-OSD V1.5 (CAV-TEC adds the physical ranges of the sensors). One owner: this ontology uses those of MPAI-OSD.'),
-    ('Security', 'The Definitions define Security as knowing "the identity of the AIW/AIM that sent the Data"; MPAI-AIF V3.0 has no AI Workflows.'),
     ('Vehicle Response Vocabulary', 'The schema VehicleResponseVocabulary.json has no page.'),
     ('Attributes', 'CAV-Aware and Remote are defined as attributes; Roadside Units and Traffic Lights, which the Definitions give as CAV-Aware, are entities: here CAV-Aware Entity is a class and Roadside Unit one of them.'),
 ]
