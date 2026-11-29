@@ -70,7 +70,7 @@ ptf:TrustOperation a owl:Class ; rdfs:label "Trust Operation"@en ; skos:definiti
 ptf:FullTrustEnvironment a owl:Class ; rdfs:label "Full-Trust Environment"@en ; skos:definition "An environment in which no Process Instance is implicitly trusted; all trust must be established out-of-band through verification of identity, credentials, evidence, and policy."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
     skos:closeMatch aif:ZeroTrust .
 ptf:FullTrustOperation a owl:Class ; rdfs:label "Full-Trust Operation"@en ; skos:definition "Operation happening in a Full-Trust Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
-ptf:Security a owl:Class ; rdfs:label "Security"@en ; skos:definition "A set of metadata and cryptographic parameters that ensure the identity, secure transmission, integrity, encryption and timestamps of Data exchanged between AIF components."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security/> ;
+ptf:Security a owl:Class ; rdfs:label "Security"@en ; skos:definition "A set of metadata and cryptographic parameters that ensure the identity, secure transmission, integrity, encryption and timestamps of Data exchanged between AIF components (Modules or AIMs)."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security/> ;
     skos:notation "PTF-SEC" ;
     rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Security.json> ;
     skos:relatedMatch aif:SecurityAbstractionLayer .

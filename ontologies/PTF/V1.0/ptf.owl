@@ -168,7 +168,7 @@
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#Security">
     <rdfs:label xml:lang="en">Security</rdfs:label>
-    <skos:definition xml:lang="en">A set of metadata and cryptographic parameters that ensure the identity, secure transmission, integrity, encryption and timestamps of Data exchanged between AIF components.</skos:definition>
+    <skos:definition xml:lang="en">A set of metadata and cryptographic parameters that ensure the identity, secure transmission, integrity, encryption and timestamps of Data exchanged between AIF components (Modules or AIMs).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Security.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#SecurityAbstractionLayer"/>
