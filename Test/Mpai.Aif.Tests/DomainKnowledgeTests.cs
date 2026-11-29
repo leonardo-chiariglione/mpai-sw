@@ -33,6 +33,22 @@ public class DomainKnowledgeTests
         Assert.NotNull(found["Domain"]);
     }
 
+    // 2026-11-29: the speech recogniser wrote "Northwest corner" for "North-West Corner": the place is named all the same; a word that only begins with a name does not name it.
+    [Fact]
+    public void ANameSaidWithItsWordsJoinedOrSplitIsNamed()
+    {
+        var knowledge = new JsonObject { ["Items"] = new JsonArray(Place("North-West Corner", "J-250_160", "a corner of the Town"), Place("Park", "J-110_80", "a park"),
+                                                                    new JsonObject { ["ItemID"] = "ask-routes", ["Name"] = "take me to", ["Reference"] = "HCIMessage.RequestedRoutes", ["Text"] = "The passenger asks to be taken to a place." }) };
+        foreach (var said in new[] { "Please take me to the Northwest corner.", "Please take me to the north west corner.", "Please take me to the North-West Corner." })
+        {
+            var named = DkrAimProcessor.Retrieve(knowledge, said)["Items"]!.AsArray().OfType<JsonObject>().Where(i => (double?)i["Relevance"] == 1.0).Select(i => (string?)i["Reference"]).ToList();
+            Assert.Contains("J-250_160", named);
+            Assert.Contains("HCIMessage.RequestedRoutes", named);
+        }
+        var parking = DkrAimProcessor.Retrieve(knowledge, "Where is the parking?")["Items"]!.AsArray().OfType<JsonObject>();
+        Assert.DoesNotContain(parking, i => (string?)i["Reference"] == "J-110_80" && (double?)i["Relevance"] == 1.0);
+    }
+
     [Fact]
     public void WordsOfAnItemFindItAndNothingIsFoundForWordsOfNoItem()
     {
