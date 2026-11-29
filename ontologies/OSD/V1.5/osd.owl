@@ -1,0 +1,1945 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:osd="https://ontologies.mpai.community/OSD/V1.5/osd#">
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd">
+    <rdfs:label xml:lang="en">Ontology of MPAI-OSD V1.5</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd"/>
+    <owl:versionInfo>1.5</owl:versionInfo>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/"/>
+    <rdfs:comment xml:lang="en">Specified by MPAI-OSD V1.5, chapter Ontology. Every element has its source; elements marked MPAI choice say why. W3C OWL-Time, SOSA and OGC GeoSPARQL terms are referenced by their identifiers.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Data">
+    <rdfs:label xml:lang="en">Data</rdfs:label>
+    <skos:definition xml:lang="en">Information in digital form.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#DataFormat">
+    <rdfs:label xml:lang="en">Data Format</rdfs:label>
+    <skos:definition xml:lang="en">A specific digital representation of Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MediaData">
+    <rdfs:label xml:lang="en">Media Data</rdfs:label>
+    <skos:definition xml:lang="en">Data representing Text, Speech, Audio, Visual, 3D Model, LiDAR, RADAR, Ultrasound information.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Data"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject">
+    <rdfs:label xml:lang="en">Data Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including Data of a given Data Type and the Qualifier of that Data Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Qualifier">
+    <rdfs:label xml:lang="en">Qualifier</rdfs:label>
+    <skos:definition xml:lang="en">Data providing information on the Sub-Types, Formats and Attributes of the Data of an Object; specified by MPAI-TFA.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: named by the Objects of MPAI-OSD, specified by MPAI-TFA, which has no ontology yet</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-tfa/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#DigitalRepresentation">
+    <rdfs:label xml:lang="en">Digital Representation</rdfs:label>
+    <skos:definition xml:lang="en">Data corresponding to and representing a physical entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Data"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Descriptor">
+    <rdfs:label xml:lang="en">Descriptor</rdfs:label>
+    <skos:definition xml:lang="en">The Digital Representation of a feature of an Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Identifier">
+    <rdfs:label xml:lang="en">Identifier</rdfs:label>
+    <skos:definition xml:lang="en">The label uniquely associated with a human or an Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Instance">
+    <rdfs:label xml:lang="en">Instance</rdfs:label>
+    <skos:definition xml:lang="en">An element of a set of entities - Scenes, Digital Humans etc. - belonging to some levels in a hierarchical classification (taxonomy).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Human">
+    <rdfs:label xml:lang="en">Human</rdfs:label>
+    <skos:definition xml:lang="en">A human being in a real space.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#DigitalHuman">
+    <rdfs:label xml:lang="en">Digital Human</rdfs:label>
+    <skos:definition xml:lang="en">A Digitised or a Virtual Human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#DigitisedHuman">
+    <rdfs:label xml:lang="en">Digitised Human</rdfs:label>
+    <skos:definition xml:lang="en">An Object that has the appearance of a specific human when rendered.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DigitalHuman"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#VirtualHuman">
+    <rdfs:label xml:lang="en">Virtual Human</rdfs:label>
+    <skos:definition xml:lang="en">An Object created by a computer that has a human appearance when rendered but is not a Digitised Human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DigitalHuman"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#DigitalObject">
+    <rdfs:label xml:lang="en">Digital Object</rdfs:label>
+    <skos:definition xml:lang="en">A Digitised or a Virtual Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#DigitisedObject">
+    <rdfs:label xml:lang="en">Digitised Object</rdfs:label>
+    <skos:definition xml:lang="en">Data representing a real object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DigitalObject"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#VirtualSpace">
+    <rdfs:label xml:lang="en">Virtual Space</rdfs:label>
+    <skos:definition xml:lang="en">A space generated and maintained by a computing platform that can be rendered.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Environment">
+    <rdfs:label xml:lang="en">Environment</rdfs:label>
+    <skos:definition xml:lang="en">A Virtual Space that may be null or may include a Multimodal Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#VirtualSpace"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Rendering">
+    <rdfs:label xml:lang="en">Rendering</rdfs:label>
+    <skos:definition xml:lang="en">The process of instantiating Data or a Virtual Space as a human-perceptible entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Scene">
+    <rdfs:label xml:lang="en">Scene</rdfs:label>
+    <skos:definition xml:lang="en">A composition of Objects located according to a Scene Geometry.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#CentrePoint">
+    <rdfs:label xml:lang="en">Centre Point</rdfs:label>
+    <skos:definition xml:lang="en">The point of an Object selected to have coordinates (0,0,0).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateSystem">
+    <rdfs:label xml:lang="en">Coordinate System</rdfs:label>
+    <skos:definition xml:lang="en">A system where the position of a point is specified by three numbers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/CoordinateTypes.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Medium">
+    <rdfs:label xml:lang="en">Medium</rdfs:label>
+    <skos:definition xml:lang="en">The kind of Media Data of a Data Type of MPAI-OSD: Audio, Speech, Text, Visual, 3D Model, LiDAR, RADAR, Ultrasound, Offline Map, Multimodal or Location.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the second axis of the Data Types of MPAI-OSD, named in each of them; the Definitions name the media in Media Data</dcterms:source>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Audio">
+    <rdfs:label xml:lang="en">Audio</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type an instance of which represents analogue signals - or is rendered to be perceived - in the human-audible range (16 Hz - 20 kHz).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Speech">
+    <rdfs:label xml:lang="en">Speech</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type an instance of which represents or is rendered to be perceived as human utterances.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Text">
+    <rdfs:label xml:lang="en">Text</rdfs:label>
+    <skos:definition xml:lang="en">A series of characters drawn from a finite alphabet of a character set.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Visual">
+    <rdfs:label xml:lang="en">Visual</rdfs:label>
+    <skos:definition xml:lang="en">Data perceptible by a visual device or visible to a human when rendered.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-visual-object/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModel">
+    <rdfs:label xml:lang="en">3D Model</rdfs:label>
+    <skos:definition xml:lang="en">Data representing the surface and relevant features of physical objects from the real world, or Synthetic Data intended for visual rendering, or a mixture of the two.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-3d-model-object/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#LiDAR">
+    <rdfs:label xml:lang="en">LiDAR</rdfs:label>
+    <skos:definition xml:lang="en">Data captured by a LiDAR Device.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-lidar-object/"/>
+    <skos:relatedMatch rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#RADAR">
+    <rdfs:label xml:lang="en">RADAR</rdfs:label>
+    <skos:definition xml:lang="en">Data captured by a RADAR Device.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-radar-object/"/>
+    <skos:relatedMatch rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Ultrasound">
+    <rdfs:label xml:lang="en">Ultrasound</rdfs:label>
+    <skos:definition xml:lang="en">Data captured by an Ultrasound Device.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-ultrasound-object/"/>
+    <skos:relatedMatch rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMap">
+    <rdfs:label xml:lang="en">Offline Map</rdfs:label>
+    <skos:definition xml:lang="en">Data from an Offline Map.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-offline-map-object/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Multimodal">
+    <rdfs:label xml:lang="en">Multimodal</rdfs:label>
+    <skos:definition xml:lang="en">Data whose rendering has both Audio and Visual perceptibility attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/multimodal-object/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#LocationMedium">
+    <rdfs:label xml:lang="en">Location</rdfs:label>
+    <skos:definition xml:lang="en">A region with Space-Time attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-location-object/"/>
+    <skos:relatedMatch rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#PerceptibleEntity">
+    <rdfs:label xml:lang="en">Perceptible Entity</rdfs:label>
+    <skos:definition xml:lang="en">One of: an Object, a Scene (its Scene Descriptors) or an Event (its Event Descriptors) of 3D Model, Audio, Multimodal, Speech, Text or Visual.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/perceptible-entity/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/PerceptibleEntity.json"/>
+    <skos:notation>OSD-PCE</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicPerceptibleEntity">
+    <rdfs:label xml:lang="en">Basic Perceptible Entity</rdfs:label>
+    <skos:definition xml:lang="en">One of: a Basic Object, Basic Scene Descriptors or Basic Event Descriptors of 3D Model, Audio, Multimodal, Speech, Text or Visual.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-perceptible-entity/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicPerceptibleEntity.json"/>
+    <skos:notation>OSD-BPE</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject">
+    <rdfs:label xml:lang="en">Basic Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including: Data of a specific media type perceptible by a specific device and/or a human. Descriptive Data regarding Sub-Types, Formats and Attributes of the Data (optionally).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicPerceptibleEntity"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
+    <skos:notation>OSD-BOB</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Object">
+    <rdfs:label xml:lang="en">Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including a collection of Basic Objects possibly of different Media Types. An Object can have a hierarchical structure where Objects contain Basic Objects and Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Object.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PerceptibleEntity"/>
+    <skos:notation>OSD-OBJ</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the Objects of a scene and their arrangement in the scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicPerceptibleEntity"/>
+    <skos:notation>OSD-BSD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors">
+    <rdfs:label xml:lang="en">Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Scene Descriptors are a Data Type including the Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. Scene Descriptors may be hierarchical, i.e., they may contain Objects and Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PerceptibleEntity"/>
+    <skos:notation>OSD-SCD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry">
+    <rdfs:label xml:lang="en">Basic Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the spatial arrangement of the Objects in a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicSceneGeometry.json"/>
+    <skos:notation>OSD-BSM</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry">
+    <rdfs:label xml:lang="en">Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the arrangement of the Objects of a Scene that may include Objects and Sub-Scenes in a hierarchical fashion.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SceneGeometry.json"/>
+    <skos:notation>OSD-SCG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicEventDescriptors">
+    <rdfs:label xml:lang="en">Basic Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item represented by a series of Basic Scene Descriptors for a certain duration (from a start Time to an end Time).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicEventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicPerceptibleEntity"/>
+    <skos:notation>OSD-BED</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors">
+    <rdfs:label xml:lang="en">Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item represented by a series of Scene Descriptors for a certain duration (from a start Time to an end Time).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/EventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PerceptibleEntity"/>
+    <skos:notation>OSD-EVT</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#EnhancedSceneDescriptors">
+    <rdfs:label xml:lang="en">Enhanced Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Scene Descriptors enriched with additional information generated by AI Modules.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the common class of Enhanced Audio and Enhanced Visual Scene Descriptors</dcterms:source>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicAudioObject">
+    <rdfs:label xml:lang="en">Basic Audio Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including Data representing: A sound of the real world, or Synthetic Data intended for rendering as sound, or A mixture of the two types, and Optionally, descriptive Data regarding Audio Sub-Types, Formats and Attributes. In the following, Data, Qualifier, and Object should be read as Audio Data, Audio Qualifiers, and Audio Object, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-audio-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicAudioObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Audio"/>
+    <skos:notation>OSD-BAO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject">
+    <rdfs:label xml:lang="en">Audio Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type that includes Basic Audio Objects and Audio Objects. Audio Objects may have a hierarchical structure where Audio Objects contain Basic Audio Objects and Audio Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Audio"/>
+    <skos:notation>OSD-AUO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicAudioSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic Audio Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the Audio Objects of a scene, their time and arrangement in the scene, and the Rights that may be exercised on the scene. In the following Object and Scene are to be read as Audio Object and Audio Scene, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-audio-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicAudioSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Audio"/>
+    <skos:notation>OSD-BAS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioSceneDescriptors">
+    <rdfs:label xml:lang="en">Audio Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Audio Scene Descriptors are a Data Type including the Audio Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. Audio Scene Descriptors may be hierarchical, i.e., they may contain Objects and Audio Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Audio"/>
+    <skos:notation>OSD-ASD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicAudioSceneGeometry">
+    <rdfs:label xml:lang="en">Basic Audio Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type describing the arrangement of the Audio Objects in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-audio-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicAudioSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Audio"/>
+    <skos:notation>OSD-BAG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioSceneGeometry">
+    <rdfs:label xml:lang="en">Audio Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the arrangement of the Audio Objects and the Audio Sub-Scenes in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Audio"/>
+    <skos:notation>OSD-ASG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioEventDescriptors">
+    <rdfs:label xml:lang="en">Audio Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item including a series of Audio Scene Descriptors for a duration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioEventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Audio"/>
+    <skos:notation>OSD-AEV</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#EnhancedAudioSceneDescriptors">
+    <rdfs:label xml:lang="en">Enhanced Audio Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Enhanced Audio Scene Descriptors (EAD) provide an enriched representation of a scene described by Audio Scene Descriptors (ASD). EADs include additional information generated by AI modules such as Audio Scene Enhancement, Audio Motion and Proximity analysis, Acoustic Environment Analysis, Audio Salience Mapping, and Domain Access enrichment. EADs support downstream processing, orchestration, and interaction without duplicating the semantics or functionality of the generating AI modules.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/enhanced-audio-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/EnhancedAudioSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EnhancedSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Audio"/>
+    <skos:notation>OSD-EAD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSpeechObject">
+    <rdfs:label xml:lang="en">Basic Speech Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including: Data representing: Content represented as Data whose rendering has vocal attributes, or Synthetic Data intended for rendering as speech, or A mixture of the two types, and Optionally, descriptive Data regarding Speech Sub-Types, Formats and Attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-speech-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicSpeechObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Speech"/>
+    <skos:notation>OSD-BSO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SpeechObject">
+    <rdfs:label xml:lang="en">Speech Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including a collection of Basic Speech Objects. A Speech Object can have a hierarchical structure where Speech Objects contain Basic Speech Objects and Speech Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/speech-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpeechObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Speech"/>
+    <skos:notation>OSD-SPO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSpeechSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic Speech Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the Speech Objects of a scene, their time and arrangement in the scene, and the Rights that may be exercised on the scene. In the following Object and Scene are to be read as Speech Object and Speech Scene, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-speech-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicSpeechSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Speech"/>
+    <skos:notation>OSD-BSS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SpeechSceneDescriptors">
+    <rdfs:label xml:lang="en">Speech Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Speech Scene Descriptors are a Data Type including the Speech Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. Speech Scene Descriptors may be hierarchical, i.e., they may contain Objects and Speech Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/speech-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpeechSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Speech"/>
+    <skos:notation>OSD-SSD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSpeechSceneGeometry">
+    <rdfs:label xml:lang="en">Basic Speech Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type describing the arrangement of the Speech Objects in a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-speech-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicSpeechSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Speech"/>
+    <skos:notation>OSD-BSG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SpeechSceneGeometry">
+    <rdfs:label xml:lang="en">Speech Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the arrangement of the Speech Objects and the Speech Sub-Scenes in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/speech-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpeechSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Speech"/>
+    <skos:notation>OSD-SSG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SpeechEventDescriptors">
+    <rdfs:label xml:lang="en">Speech Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item including a series of Ultrasound Scene Descriptors for a duration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/speech-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpeechEventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Speech"/>
+    <skos:notation>OSD-SEV</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicTextObject">
+    <rdfs:label xml:lang="en">Basic Text Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including text and Text Qualifier.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-text-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicTextObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Text"/>
+    <skos:notation>OSD-BTO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#TextObject">
+    <rdfs:label xml:lang="en">Text Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including a collection of Basic Text Objects. A Text Object can have a hierarchical structure where Text Objects contain Basic Text Objects and Text Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/text-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/TextObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Text"/>
+    <skos:notation>OSD-TXO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicVisualObject">
+    <rdfs:label xml:lang="en">Basic Visual Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including: Visual Data perceptible by a visual device or visible to a human when rendered. Descriptive Data regarding Sub-Types, Formats and Attributes of the Visual Data (optionally). In the following, Data, Qualifier, and Object should be read as Visual Data, Visual Qualifiers, and Visual Object, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-visual-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicVisualObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Visual"/>
+    <skos:notation>OSD-BVO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#VisualObject">
+    <rdfs:label xml:lang="en">Visual Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including a collection of Basic Visual Objects. A Visual Object can have a hierarchical structure where Visual Objects contain Basic Visual Objects and Visual Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Visual"/>
+    <skos:notation>OSD-VIO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicVisualSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic Visual Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the Visual Objects of a scene, their time and arrangement in the scene, and the Rights that may be exercised on the scene. In the following, "Object" and "Scene" are to be read as "Visual Object" and "Visual Scene", respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-visual-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicVisualSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Visual"/>
+    <skos:notation>OSD-BVS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#VisualSceneDescriptors">
+    <rdfs:label xml:lang="en">Visual Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Visual Scene Descriptors are a Data Type including the Visual Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. Visual Scene Descriptors may be hierarchical, i.e., they may contain Objects and Visual Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Visual"/>
+    <skos:notation>OSD-VSD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicVisualSceneGeometry">
+    <rdfs:label xml:lang="en">Basic Visual Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type describing the arrangement of the Visual Objects in a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-visual-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicVisualSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Visual"/>
+    <skos:notation>OSD-BVG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#VisualSceneGeometry">
+    <rdfs:label xml:lang="en">Visual Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the arrangement of the Visual Objects and the Visual Sub-Scenes in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Visual"/>
+    <skos:notation>OSD-VSG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#VisualEventDescriptors">
+    <rdfs:label xml:lang="en">Visual Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item including a series of Visual Scene Descriptors for a duration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualEventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Visual"/>
+    <skos:notation>OSD-VED</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#EnhancedVisualSceneDescriptors">
+    <rdfs:label xml:lang="en">Enhanced Visual Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Enhanced Visual Scene Descriptors (EVD) provide an enriched representation of a scene described by Visual Scene Descriptors (VSD). EVDs include additional information generated by AI modules such as Visual Object Identification, Depth and Occlusion Estimation, Affordance Inference, and Visual Salience Mapping. EVDs support downstream processing, orchestration, and interaction without duplicating the semantics or functionality of the generating AI modules.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/enhanced-visual-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/EnhancedVisualSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EnhancedSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Visual"/>
+    <skos:notation>OSD-EVD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicThreeDModelObject">
+    <rdfs:label xml:lang="en">Basic 3D Model Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including: Data representing The surface and relevant features of physical objects from the real world, or Synthetic Data intended for visual rendering, or A mixture of the two types, and Optionally, a Qualifier providing Data regarding Sub-Types, Formats and Attributes of the 3D Model Data. A Basic 3D Model Object represents the minimal unit of a synthetic entity in a Virtual Space. A Basic 3D Model Object may have a semantic role. One such role is an Avatar, a Basic 3D Model Object (or composition thereof) representing an agent (human, artificial, or hybrid) intended for interaction and/or animation. A Basic 3D Model Object may be static or may be animated by external Animation data. The capability of being animated is independent of the semantic role of the Basic 3D Model Object..</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-3d-model-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Basic3DModelObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModel"/>
+    <skos:notation>OSD-B3O</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject">
+    <rdfs:label xml:lang="en">3D Model Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including a collection of Basic 3D Model Objects. A 3D Model Object can have a hierarchical structure where 3D Model Objects contain Basic 3D Model Objects and 3D Model Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/3d-model-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/3DModelObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModel"/>
+    <skos:notation>OSD-3DO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicThreeDModelSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic 3D Model Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the 3D Model Objects of a scene, their time and arrangement in the scene, and the Rights that may be exercised on the scene. In the following Object and Scene are to be read as 3D Model Object and 3D Model Scene, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-3d-model-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Basic3DModelSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModel"/>
+    <skos:notation>OSD-B3S</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelSceneDescriptors">
+    <rdfs:label xml:lang="en">3D Model Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">3DModel Scene Descriptors are a Data Type including the 3DModel Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. 3DModel Scene Descriptors may be hierarchical, i.e., they may contain Objects and 3DModel Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/3d-model-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/3DModelSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModel"/>
+    <skos:notation>OSD-3SD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicThreeDModelSceneGeometry">
+    <rdfs:label xml:lang="en">Basic 3D Model Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type describing the arrangement of the 3D Model Objects in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-3d-model-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Basic3DModelSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModel"/>
+    <skos:notation>OSD-B3G</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelSceneGeometry">
+    <rdfs:label xml:lang="en">3D Model Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the arrangement of the 3D Model Objects and the 3D Model Sub-Scenes in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/3d-model-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/3DModelSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModel"/>
+    <skos:notation>OSD-3SG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelEventDescriptors">
+    <rdfs:label xml:lang="en">3D Model Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item including a series of 3E Model Scene Descriptors for a duration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/3d-model-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/3DModelEventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModel"/>
+    <skos:notation>OSD-3EV</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicLiDARObject">
+    <rdfs:label xml:lang="en">Basic LiDAR Object</rdfs:label>
+    <skos:definition xml:lang="en">Basic LiDAR Object refers to LiDAR Data representing captured by a LiDAR Device. LiDAR Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats and Attributes of LiDAR Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-lidar-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicLiDARObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LiDAR"/>
+    <skos:notation>OSD-BLO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#LiDARObject">
+    <rdfs:label xml:lang="en">LiDAR Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including a collection of Basic LiDAR Objects. A LiDAR Object can have a hierarchical structure where LiDAR Objects contain Basic LiDAR Objects and LiDAR Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/lidar-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/LiDARObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LiDAR"/>
+    <skos:notation>OSD-LIO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicLiDARSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic LiDAR Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the LiDAR Objects of a scene, their time and arrangement in the scene, and the Rights that may be exercised on the scene. In the following Object and Scene are to be read as LiDAR Object and LiDAR Scene, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-lidar-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicLiDARSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LiDAR"/>
+    <skos:notation>OSD-BLS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#LiDARSceneDescriptors">
+    <rdfs:label xml:lang="en">LiDAR Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">LiDAR Scene Descriptors are a Data Type including the LiDAR Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. LiDAR Scene Descriptors may be hierarchical, i.e., they may contain Objects and LiDAR Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/lidar-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/LiDARSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LiDAR"/>
+    <skos:notation>OSD-LSD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicLiDARSceneGeometry">
+    <rdfs:label xml:lang="en">Basic LiDAR Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type describing the arrangement of the LiDAR Objects in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-lidar-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicLiDARSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LiDAR"/>
+    <skos:notation>OSD-BLG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#LiDARSceneGeometry">
+    <rdfs:label xml:lang="en">LiDAR Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the arrangement of the LiDAR Objects and the LiDAR Sub-Scenes in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/lidar-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/LiDARSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LiDAR"/>
+    <skos:notation>OSD-LSG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#LiDAREventDescriptors">
+    <rdfs:label xml:lang="en">LiDAR Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item including a series of LiDAR Scene Descriptors for a duration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/lidar-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/LiDAREventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LiDAR"/>
+    <skos:notation>OSD-LEV</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicRADARObject">
+    <rdfs:label xml:lang="en">Basic RADAR Object</rdfs:label>
+    <skos:definition xml:lang="en">Basic RADAR Object refers to RADAR Data representing captured by a RADAR Device. RADAR Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats and Attributes of RADAR Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-radar-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicRADARObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RADAR"/>
+    <skos:notation>OSD-BRO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#RADARObject">
+    <rdfs:label xml:lang="en">RADAR Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including a collection of Basic RADAR Objects. A RADAR Object can have a hierarchical structure where RADAR Objects contain Basic RADAR Objects and RADAR Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/radar-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/RADARObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RADAR"/>
+    <skos:notation>OSD-RAO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicRADARSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic RADAR Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the RADAR Objects of a scene, their time and arrangement in the scene, and the Rights that may be exercised on the scene. In the following Object and Scene are to be read as RADAR Object and RADAR Scene, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-radar-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicRADARSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RADAR"/>
+    <skos:notation>OSD-BRS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#RADARSceneDescriptors">
+    <rdfs:label xml:lang="en">RADAR Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">RADAR Scene Descriptors are a Data Type including the RADAR Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. RADAR Scene Descriptors may be hierarchical, i.e., they may contain Objects and RADAR Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/radar-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/RADARSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RADAR"/>
+    <skos:notation>OSD-RSD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicRADARSceneGeometry">
+    <rdfs:label xml:lang="en">Basic RADAR Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type describing the arrangement of the RADAR Objects in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-radar-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicRADARSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RADAR"/>
+    <skos:notation>OSD-BRG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#RADARSceneGeometry">
+    <rdfs:label xml:lang="en">RADAR Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the arrangement of the RADAR Objects and the RADAR Sub-Scenes in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/radar-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/RADARSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RADAR"/>
+    <skos:notation>OSD-RSG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#RADAREventDescriptors">
+    <rdfs:label xml:lang="en">RADAR Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item including a series of RADAR Scene Descriptors for a duration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/radar-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/RADAREventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RADAR"/>
+    <skos:notation>OSD-REV</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicUltrasoundObject">
+    <rdfs:label xml:lang="en">Basic Ultrasound Object</rdfs:label>
+    <skos:definition xml:lang="en">Basic Ultrasound Object refers to Ultrasound Data captured by an Ultrasound Device. Ultrasound Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats and Attributes of Ultrasound Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-ultrasound-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicUltrasoundObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Ultrasound"/>
+    <skos:notation>OSD-BUO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#UltrasoundObject">
+    <rdfs:label xml:lang="en">Ultrasound Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including a collection of Basic Ultrasound Objects. A Ultrasound Object can have a hierarchical structure where Ultrasound Objects contain Basic Ultrasound Objects and Ultrasound Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/ultrasound-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/UltrasoundObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Ultrasound"/>
+    <skos:notation>OSD-USO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicUltrasoundSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic Ultrasound Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the Ultrasound Objects of a scene, their time and arrangement in the scene, and the Rights that may be exercised on the scene. In the following Object and Scene are to be read as Ultrasound Object and Ultrasound Scene, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-ultrasound-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicUltrasoundSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Ultrasound"/>
+    <skos:notation>OSD-BUS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#UltrasoundSceneDescriptors">
+    <rdfs:label xml:lang="en">Ultrasound Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Ultrasound Scene Descriptors are a Data Type including the Ultrasound Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. Ultrasound Scene Descriptors may be hierarchical, i.e., they may contain Objects and Ultrasound Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/ultrasound-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/UltrasoundSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Ultrasound"/>
+    <skos:notation>OSD-USD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicUltrasoundSceneGeometry">
+    <rdfs:label xml:lang="en">Basic Ultrasound Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type describing the arrangement of the Ultrasound Objects in a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-ultrasound-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicUltrasoundSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Ultrasound"/>
+    <skos:notation>OSD-BUG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#UltrasoundSceneGeometry">
+    <rdfs:label xml:lang="en">Ultrasound Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the arrangement of the Ultrasound Objects and the Ultrasound Sub-Scenes in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/ultrasound-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/UltrasoundSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Ultrasound"/>
+    <skos:notation>OSD-USG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#UltrasoundEventDescriptors">
+    <rdfs:label xml:lang="en">Ultrasound Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item including a series of Ultrasound Scene Descriptors for a duration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/ultrasound-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/UltrasoundEventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Ultrasound"/>
+    <skos:notation>OSD-UED</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicOfflineMapObject">
+    <rdfs:label xml:lang="en">Basic Offline Map Object</rdfs:label>
+    <skos:definition xml:lang="en">Basic Offline Map Object refers to Offline Map Data representing from a single Offline Map. Offline Map Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats and Attributes of LiDAR Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-offline-map-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicOfflineMapObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMap"/>
+    <skos:notation>OSD-BOO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMapObject">
+    <rdfs:label xml:lang="en">Offline Map Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including a collection of Basic Offline Map Objects. An Offline Map Object can have a hierarchical structure where Offline Map Objects contain Basic Offline Map Objects and Offline Map Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/offline-map-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OfflineMapObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMap"/>
+    <skos:notation>OSD-OMO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicOfflineMapSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic Offline Map Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the Offline Map Objects of a scene, their time and arrangement in the scene, and the Rights that may be exercised on the scene. In the following Object and Scene are to be read as Offline Map Object and Offline Map Scene, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-offline-map-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicOfflineMapSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMap"/>
+    <skos:notation>OSD-BOS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMapSceneDescriptors">
+    <rdfs:label xml:lang="en">Offline Map Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Offline Map Scene Descriptors are a Data Type including the Offline Map Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. Offline Map Scene Descriptors may be hierarchical, i.e., they may contain Objects and Offline Map Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/offline-map-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OfflineMapSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMap"/>
+    <skos:notation>OSD-OSD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicOfflineMapSceneGeometry">
+    <rdfs:label xml:lang="en">Basic Offline Map Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type describing the arrangement of the Offline Map Objects in a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-offline-map-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicOfflineMapSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMap"/>
+    <skos:notation>OSD-BOG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMapSceneGeometry">
+    <rdfs:label xml:lang="en">Offline Map Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the arrangement of the Offline Map Objects and the Offline Map Sub-Scenes in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/offline-map-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OfflineMapSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMap"/>
+    <skos:notation>OSD-OSG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMapEventDescriptors">
+    <rdfs:label xml:lang="en">Offline Map Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item including a series of Offline Map Scene Descriptors for a duration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/offline-map-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OfflineMapEventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMap"/>
+    <skos:notation>OSD-OEV</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicMultimodalObject">
+    <rdfs:label xml:lang="en">Basic Multimodal Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including Data representing: A sound and visual of the real world, or Synthetic Data intended for rendering as sound and visual, or A mixture of the two types, and Optionally, descriptive Data regarding Multimodal Sub-Types, Formats and Attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-multimodal-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicMultimodalObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Multimodal"/>
+    <skos:notation>OSD-BMO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalObject">
+    <rdfs:label xml:lang="en">Multimodal Object</rdfs:label>
+    <skos:definition xml:lang="en">A Multimodal Object is a Data Type whose rendering has both Audio and Visual perceptibility attributes. Multimodal Objects may have a hierarchical structure where Multimodal Objects contain Basic Multimodal Objects and Multimodal Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/multimodal-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/MultimodalObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Multimodal"/>
+    <skos:notation>OSD-MMO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicMultimodalSceneDescriptors">
+    <rdfs:label xml:lang="en">Basic Multimodal Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the Multimodal Objects of a scene, their time and arrangement in the scene, and the Rights that may be exercised on the scene. In the following Object and Scene are to be read as Multimodal Object and Multimodal Scene, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-multimodal-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicMultimodalSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Multimodal"/>
+    <skos:notation>OSD-BMS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors">
+    <rdfs:label xml:lang="en">Multimodal Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">Multimodal Scene Descriptors are a Data Type including the Multimodal Objects of a scene, their Sub-Scenes, and their arrangement in the Scene. Multimodal Scene Descriptors may be hierarchical, i.e., they may contain Objects and Multimodal Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/multimodal-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/MultimodalSceneDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Multimodal"/>
+    <skos:notation>OSD-MSD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicMultimodalSceneGeometry">
+    <rdfs:label xml:lang="en">Basic Multimodal Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type describing the arrangement of the Multimodal Objects in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-multimodal-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicMultimodalSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Multimodal"/>
+    <skos:notation>OSD-BMG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneGeometry">
+    <rdfs:label xml:lang="en">Multimodal Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the arrangement of the Multimodal Objects and the Multimodal Sub-Scenes in a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/multimodal-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/MultimodalSceneGeometry.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Multimodal"/>
+    <skos:notation>OSD-MSG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalEventDescriptors">
+    <rdfs:label xml:lang="en">Multimodal Event Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">An Item including a series of Multimodal Scene Descriptors for a duration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/multimodal-event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/MultimodalEventDescriptors.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Multimodal"/>
+    <skos:notation>OSD-MEV</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicLocationObject">
+    <rdfs:label xml:lang="en">Basic Location Object</rdfs:label>
+    <skos:definition xml:lang="en">Basic Location Object refers to A region with Space-Time attributes that is not exposed as further subdivided. Location Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats and Attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-location-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicLocationObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LocationMedium"/>
+    <skos:notation>OSD-BLC</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#LocationObject">
+    <rdfs:label xml:lang="en">Location Object</rdfs:label>
+    <skos:definition xml:lang="en">A region with Space-Time attributes that is further subdivided into Locations down to Basic Locations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/location-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/LocationObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LocationMedium"/>
+    <skos:notation>OSD-LOC</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Location">
+    <rdfs:label xml:lang="en">Location</rdfs:label>
+    <skos:definition xml:lang="en">Location is a Data Type representing a portion of Space-Time defined as a wrapped region composed of connected elementary space portions. A Location SHALL define: a wrapped region (boundary enclosing space) a set of elementary space portions composing the region structural relationships (connectivity) between the portions a hierarchical composition down to non-subdivided Basic Locations</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/location/"/>
+    <skos:relatedMatch rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LocationMedium"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime">
+    <rdfs:label xml:lang="en">Space-Time</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing Spatial Attitude and Time information.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/space-time/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json"/>
+    <skos:notation>OSD-SPT</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude">
+    <rdfs:label xml:lang="en">Spatial Attitude</rdfs:label>
+    <skos:definition xml:lang="en">An Item representing the Position and Orientation of an Object, and their velocities and accelerations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-attitude/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json"/>
+    <skos:notation>OSD-OSA</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Position">
+    <rdfs:label xml:lang="en">Position</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing an Object’s position, velocity, and acceleration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/position/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Position.json"/>
+    <skos:notation>OSD-OPS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Orientation">
+    <rdfs:label xml:lang="en">Orientation</rdfs:label>
+    <skos:definition xml:lang="en">An Item representing an Object’s orientation, orientation velocity, and orientation acceleration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/orientation/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Orientation.json"/>
+    <skos:notation>OSD-OOR</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView">
+    <rdfs:label xml:lang="en">Point of View</rdfs:label>
+    <skos:definition xml:lang="en">Position and Orientation of an Object in a Virtual Environment, excluding velocity and acceleration, including Field of View.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/point-of-view/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json"/>
+    <skos:notation>OSD-OPV</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Coordinates">
+    <rdfs:label xml:lang="en">Coordinates</rdfs:label>
+    <skos:definition xml:lang="en">A set of three numbers used to indicate the position of a point in a space.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/coordinates/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Coordinates.json"/>
+    <skos:notation>OSD-CRD</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Point">
+    <rdfs:label xml:lang="en">Point</rdfs:label>
+    <skos:definition xml:lang="en">Point.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/point/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Point.json"/>
+    <skos:relatedMatch rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <skos:notation>OSD-PNT</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#PoseMatrix">
+    <rdfs:label xml:lang="en">Pose Matrix</rdfs:label>
+    <skos:definition xml:lang="en">The Pose Matrix Data Type expresses the position, orientation, and scale of an object in a Virtual Space through a homogeneous 4×4 transformation matrix thus providing an explicit and implementation-neutral representation of rigid or scaled transforms relative to a specified Reference Frame.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/pose-matrix/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/PoseMatrix.json"/>
+    <skos:notation>OSD-PMX</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Trajectory">
+    <rdfs:label xml:lang="en">Trajectory</rdfs:label>
+    <skos:definition xml:lang="en">The sequence of start and end Spatial Attitudes SA (SA1, SA2,…, SAi) and corresponding Times t (t1, t2, tj) expected and actual of a series of segments.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/trajectory/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Trajectory.json"/>
+    <skos:notation>OSD-TRJ</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Path">
+    <rdfs:label xml:lang="en">Path</rdfs:label>
+    <skos:definition xml:lang="en">Path is a sequence of Points of View.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/path/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Path.json"/>
+    <skos:notation>OSD-PAT</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Plot">
+    <rdfs:label xml:lang="en">Plot</rdfs:label>
+    <skos:definition xml:lang="en">The Plot object represents multi-dimensional trajectory or spatial-temporal data associated with an environment and instance context. It supports 2D, 3D, and 4D representations and is time-referenced.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/plot/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Plot.json"/>
+    <skos:notation>OSD-PLT</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Time">
+    <rdfs:label xml:lang="en">Time</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of a time value.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/time/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Time.json"/>
+    <skos:relatedMatch rdf:resource="http://www.w3.org/2006/time#TemporalPosition"/>
+    <skos:notation>OSD-TIM</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime">
+    <rdfs:label xml:lang="en">Simple Time</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of (duration of) time specified by MPAI.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/simple-time/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json"/>
+    <skos:relatedMatch rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <skos:notation>OSD-STM</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#TimeExpression">
+    <rdfs:label xml:lang="en">Time Expression</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type that specifies how an event or time interval repeats over time based on RFC 5545.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/time-expression/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/TimeExpression.json"/>
+    <skos:relatedMatch rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <skos:notation>OSD-TEX</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#RRULE">
+    <rdfs:label xml:lang="en">RRULE</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type that specifies how an event or time interval repeats over time based on RFC 5545.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/rrule/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/RRULE.json"/>
+    <skos:notation>OSD-RRL</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#TemporalCue">
+    <rdfs:label xml:lang="en">Temporal Cue</rdfs:label>
+    <skos:definition xml:lang="en">A structured data type that represents a time-related signal used to interpret and align actions or events with temporal context.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/temporal-cue/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/TemporalCue.json"/>
+    <skos:notation>OSD-TMC</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialCue">
+    <rdfs:label xml:lang="en">Spatial Cue</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type conveying information about position, orientation, spatial relationships, and activation conditions within a defined reference frame and providing absolute, relative, semantic, regional, or constrained spatial targeting for multimodal interactions in MPAI-OSD..</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-cue/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialCue.json"/>
+    <skos:notation>OSD-OSC</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAnchor">
+    <rdfs:label xml:lang="en">Spatial Anchor</rdfs:label>
+    <skos:definition xml:lang="en">The Spatial Anchor Data Type represents a physical or conceptual reference used to determine position, orientation, or spatial relationships in a Space. A Spatial Anchor may refer to an absolute location, a relative object, a semantic zone, or a defined 3D volume, enabling consistent multimodal interpretation of spatial cues and interactions.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-anchor/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAnchor.json"/>
+    <skos:notation>OSD-SPA</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#RangeConstraints">
+    <rdfs:label xml:lang="en">Range Constraints</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type that constrains spatial interpretation by limiting allowable distance, directional displacement, or semantic range relative to a spatial anchor. RangeConstraint refines Spatial Cues by restricting where or how far a cue applies, using numeric bounds, directional offsets, or semantic qualifiers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/range-constraint/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/RangeConstraints.json"/>
+    <skos:notation>OSD-RCN</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleLocation">
+    <rdfs:label xml:lang="en">Simple Location</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type providing a simple format to represent a real or virtual region with Space-Time attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/simple-location/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SimpleLocation.json"/>
+    <skos:relatedMatch rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <skos:notation>OSD-SLC</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ClosedSpace">
+    <rdfs:label xml:lang="en">Closed Space</rdfs:label>
+    <skos:definition xml:lang="en">A space enclosed by walls: its shape a Simple Location - a combination of Right Parallelepipeds. The walls are the faces of the Right Parallelepipeds, named Floor, Ceiling, Front, Back, Left and Right as Right Parallelepiped names them; a face where two Right Parallelepipeds meet is an opening, not a wall. What the walls are made of - their Materials - is not part of the Closed Space: it belongs to the acoustics of the Scene, the Walls and the DefaultMaterial of its Acoustic Profile (CAE-ACP).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/closed-space/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/ClosedSpace.json"/>
+    <skos:notation>OSD-CSP</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#GeometricSolid">
+    <rdfs:label xml:lang="en">Geometric Solid</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type that conveys geometric spatial regions used to define areas of interest, constraints, or target zones within a three-dimensional coordinate system. It supports a standard set of geometric solids used in MPAI-OSD V1.5: Right Parallelepiped, Sphere, and Cylinder. Region definitions are used by higher-level spatial structures (e.g., Spatial Cue) to localise cues, validate positions, and constrain spatial interpretation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/geometric-solid/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/GeometricSolid.json"/>
+    <skos:relatedMatch rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <skos:notation>OSD-GMS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#RightParallelepiped">
+    <rdfs:label xml:lang="en">Right Parallelepiped</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing a rectangle (2D or right parallelepiped containing a 2D or 3D Visual Object, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/right-parallelepiped/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/RightParallelepiped.json"/>
+    <skos:relatedMatch rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#GeometricSolid"/>
+    <skos:notation>OSD-RPP</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BoundingBox">
+    <rdfs:label xml:lang="en">Bounding Box</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing a rectangle or right parallelepiped containing a 2D or 3D Visual Object, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/bounding-box/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BoundingBox.json"/>
+    <skos:relatedMatch rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <skos:notation>OSD-BBX</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#VisualGeometry">
+    <rdfs:label xml:lang="en">Visual Geometry</rdfs:label>
+    <skos:definition xml:lang="en">Visual Geometry is a Visual Data Type representing the boundary of a spatial entity using explicitly defined geometric primitives. A Visual Geometry SHALL define: a surface representation a set of geometric elements structural relationships enabling reconstruction of the surface</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualGeometry.json"/>
+    <skos:relatedMatch rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <skos:notation>OSD-VGM</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#DeviceSceneGeometry">
+    <rdfs:label xml:lang="en">Device Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the Point of View of the Devices capturing media information, possibly grouped according to the characteristics of Devices.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/device-scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/DeviceSceneGeometry.json"/>
+    <skos:notation>OSD-DSG</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Annotation">
+    <rdfs:label xml:lang="en">Annotation</rdfs:label>
+    <skos:definition xml:lang="en">Annotation is Data attached to an Object or a Scene. As opposed to Qualifier that describes intrinsic properties of an Object, an Annotation is spatially and temporally local and changeable.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/annotation/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Annotation.json"/>
+    <skos:notation>OSD-ANN</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#InstanceIdentifier">
+    <rdfs:label xml:lang="en">Instance Identifier</rdfs:label>
+    <skos:definition xml:lang="en">The Instance Identifier (IID) is a Data Type associating one or more candidate identifiers with an instance belonging to a set of entities (e.g. Speech, Objects, Visual Objects, User IDs) defined within one or more levels of a hierarchical classification (taxonomy). When multiple candidate identifiers are present, the Instance Identifier represents an ordered set of identity hypotheses, where the first element shall be interpreted as the primary (selected) Instance ID, and subsequent elements shall be interpreted as alternative candidate Instance IDs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/instance-identifier/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/InstanceIdentifier.json"/>
+    <skos:notation>OSD-IID</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Material">
+    <rdfs:label xml:lang="en">Material</rdfs:label>
+    <skos:definition xml:lang="en">What a surface is made of, as far as it acts on what reaches it: for sound, the fractions of energy it absorbs, scatters and lets through. Each fraction by frequency band; a renderer maps the bands given onto its own (for example 400 Hz, 2.5 kHz and 15 kHz).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/material/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Material.json"/>
+    <skos:notation>OSD-MTR</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Depth">
+    <rdfs:label xml:lang="en">Depth</rdfs:label>
+    <skos:definition xml:lang="en">Depth (OSD-DPT) Is produced by the Depth &amp; Occlusion Estimation Sub-AIM of the Visual Scene AIM. Represents the estimated distance of a visual object from the user’s point of view, expressed in meters. Includes depth value accuracy to support improved downstream processing.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/depth/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Depth.json"/>
+    <skos:notation>OSD-DPT</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionFlag">
+    <rdfs:label xml:lang="en">Occlusion Flag</rdfs:label>
+    <skos:definition xml:lang="en">Occlusion Flag (OSD-OCF) Is produced by the Depth &amp; Occlusion Estimation (PGM-DOE). Represents the visibility status of a visual object relative to the user’s point of view, based on spatial geometry and scene composition. Informs salience ranking, interaction feasibility, and prompt construction by indicating whether an object is fully visible, partially hidden, or completely obscured.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/occlusion-flag/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OcclusionFlag.json"/>
+    <skos:notation>OSD-OFL</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceScore">
+    <rdfs:label xml:lang="en">Salience Score</rdfs:label>
+    <skos:definition xml:lang="en">Salience Score.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+    <skos:notation>OSD-SAL</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionPotential">
+    <rdfs:label xml:lang="en">Interaction Potential</rdfs:label>
+    <skos:definition xml:lang="en">The Interaction Potential Data Type quantifies how strongly an object invites or supports interaction within a Virtual Space. It provides a numeric score in the [0–1] range and an optional classification describing the dominant interaction mode (physical, visual, semantic). It supplements or refines Affordance-based interpretation by indicating the likelihood or salience of an interaction opportunity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/interaction-potential/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/InteractionPotential.json"/>
+    <skos:notation>OSD-IAP</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AffordanceTags">
+    <rdfs:label xml:lang="en">Affordance Tags</rdfs:label>
+    <skos:definition xml:lang="en">Affordance Tags (OSD-AFT) Are produced by Affordance Inference (PGM-AFI). Represent the actionable properties of visual objects, inferred from geometry, orientation, and spatial context. Guide interaction modeling, salience ranking, and prompt enrichment by indicating what types of physical or semantic actions an object invites.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/affordance-tags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AffordanceTags.json"/>
+    <skos:notation>OSD-AFT</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ObjectAffordance">
+    <rdfs:label xml:lang="en">Object Affordance</rdfs:label>
+    <skos:definition xml:lang="en">The Object Affordance Data Type declares what interactions are feasible for objects in a scene, under stated roles, policies, constraints, and contexts. It references baseline scene descriptors (visual and/or audio), specifies the scope (global / object / zone), and annotates objects with Visual, Audio, and Haptic Affordances, accompanied by confidence, compliance, and optional fallback strategies.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/object-affordance/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/ObjectAffordance.json"/>
+    <skos:notation>OSD-OAF</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioMotionFlags">
+    <rdfs:label xml:lang="en">Audio Motion Flags</rdfs:label>
+    <skos:definition xml:lang="en">Audio Motion Flags is a Data Type representing the detected motion patterns of Audio Objects within an OSD-described space. It provides structured classification of motion behaviour (e.g., approaching, receding), confidence scoring, optional motion vectors, and temporal windows for each Audio Object detected or processed by an AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-motion-flags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json"/>
+    <skos:notation>OSD-AMF</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioProximityClass">
+    <rdfs:label xml:lang="en">Audio Proximity Class</rdfs:label>
+    <skos:definition xml:lang="en">Audio Proximity Class is a Data Type representing the perceived distance class of Audio Objects relative to the user within an OSD-defined Virtual Space. It provides a discrete proximity level (e.g., Near, Mid, Far), an associated confidence score, an optional distance estimate, and the time window over which the proximity was evaluated.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-proximity-class/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioProximityClass.json"/>
+    <skos:notation>OSD-APC</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#VisualProfile">
+    <rdfs:label xml:lang="en">Visual Profile</rdfs:label>
+    <skos:definition xml:lang="en">Visual Profile is data describing the environmental visual characteristics of a Visual Scene. It includes illumination, tonal, atmospheric, scene-structure, and inter-object descriptors, enabling interoperable analysis, rendering, and interpretation of the conditions under which the Visual Objects of the Scene are seen. The Visual Profile characterises the Scene rather than the Visual Objects it contains: characteristics intrinsic to a Visual Object are carried by the Visual Object itself.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-profile/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ObjectOrID">
+    <rdfs:label xml:lang="en">Object or ID</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type that lets a property carry either an Object or the identifier (ID) of an Object, by media type. It is defined by the four alternatives of Table 1.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/object-or-id/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/ObjectOrID.json"/>
+    <skos:notation>OSD-OBI</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Selector">
+    <rdfs:label xml:lang="en">Selector</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type used to indicate specific operating values of an AIW or AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/selector/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Selector.json"/>
+    <skos:notation>OSD-SEL</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicPointerObject">
+    <rdfs:label xml:lang="en">Basic Pointer Object</rdfs:label>
+    <skos:definition xml:lang="en">Basic Pointer Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-pointer-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicPointerObject.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <skos:notation>OSD-BPO</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateType">
+    <rdfs:label xml:lang="en">Coordinate Type</rdfs:label>
+    <skos:definition xml:lang="en">The kind of Coordinate System in which Coordinates are given.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: named by the schema, which has no page</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/CoordinateTypes.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateSystem"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionStatus">
+    <rdfs:label xml:lang="en">Occlusion Status</rdfs:label>
+    <skos:definition xml:lang="en">The visibility of a Visual Object from the point of view of the user.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/occlusion-flag/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OcclusionFlag.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevel">
+    <rdfs:label xml:lang="en">Proximity Level</rdfs:label>
+    <skos:definition xml:lang="en">The perceived distance class of an Audio Object relative to the user.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: named by the schema, which has no page</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioProximityClass.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MotionType">
+    <rdfs:label xml:lang="en">Motion Type</rdfs:label>
+    <skos:definition xml:lang="en">The detected motion pattern of an Audio Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-motion-flags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionType">
+    <rdfs:label xml:lang="en">Interaction Type</rdfs:label>
+    <skos:definition xml:lang="en">The dominant kind of interaction an Object invites.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/interaction-potential/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/InteractionPotential.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SolidType">
+    <rdfs:label xml:lang="en">Solid Type</rdfs:label>
+    <skos:definition xml:lang="en">The standard geometric solid a Geometric Solid is.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/geometric-solid/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/GeometricSolid.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SurfaceType">
+    <rdfs:label xml:lang="en">Surface Type</rdfs:label>
+    <skos:definition xml:lang="en">The kind of surface representation of a Visual Geometry.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualGeometry.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel">
+    <rdfs:label xml:lang="en">Salience Level</rdfs:label>
+    <skos:definition xml:lang="en">How salient an Object is.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorType">
+    <rdfs:label xml:lang="en">Anchor Type</rdfs:label>
+    <skos:definition xml:lang="en">The kind of reference a Spatial Anchor is.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-anchor/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAnchor.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrame">
+    <rdfs:label xml:lang="en">Reference Frame</rdfs:label>
+    <skos:definition xml:lang="en">The frame in which a Spatial Cue is given.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/template/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialCue.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingMode">
+    <rdfs:label xml:lang="en">Audio Rendering Mode</rdfs:label>
+    <skos:definition xml:lang="en">How an Audio Scene is rendered.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ofMedium">
+    <rdfs:label xml:lang="en">is of medium</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type of MPAI-OSD is of a medium (Visual, Audio, ...); the classes of the pattern are subclasses of their medium.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the second axis of the Data Types</dcterms:source>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Medium"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasQualifier">
+    <rdfs:label xml:lang="en">has Qualifier</rdfs:label>
+    <skos:definition xml:lang="en">A Basic Object includes, optionally, a Qualifier describing the Sub-Types, Formats and Attributes of its Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BasicObject.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Qualifier"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasBasicObject">
+    <rdfs:label xml:lang="en">has Basic Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object is a collection of Basic Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Object.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicObject"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasSubObject">
+    <rdfs:label xml:lang="en">has Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object can have a hierarchical structure where Objects contain Basic Objects and Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Object.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasObject">
+    <rdfs:label xml:lang="en">has Object</rdfs:label>
+    <skos:definition xml:lang="en">Scene Descriptors include the Objects of a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SceneDescriptors.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasSubScene">
+    <rdfs:label xml:lang="en">has Sub-Scene</rdfs:label>
+    <skos:definition xml:lang="en">Scene Descriptors may be hierarchical: they may contain Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SceneDescriptors.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasGeometry">
+    <rdfs:label xml:lang="en">has Scene Geometry</rdfs:label>
+    <skos:definition xml:lang="en">Scene Descriptors include the arrangement of their Objects in the Scene: a Scene Geometry.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SceneDescriptors.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#arranges">
+    <rdfs:label xml:lang="en">arranges</rdfs:label>
+    <skos:definition xml:lang="en">A Scene Geometry is the arrangement of the Objects of a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/scene-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SceneGeometry.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneGeometry"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#describesScene">
+    <rdfs:label xml:lang="en">describes</rdfs:label>
+    <skos:definition xml:lang="en">Scene Descriptors represent a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Scene"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#seriesOf">
+    <rdfs:label xml:lang="en">is a series of</rdfs:label>
+    <skos:definition xml:lang="en">Event Descriptors are a series of Scene Descriptors for a duration, from a start Time to an end Time.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/event-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/EventDescriptors.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EventDescriptors"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#enriches">
+    <rdfs:label xml:lang="en">enriches</rdfs:label>
+    <skos:definition xml:lang="en">Enhanced Scene Descriptors provide an enriched representation of a scene described by Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/enhanced-visual-scene-descriptors/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#EnhancedSceneDescriptors"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasSpaceTime">
+    <rdfs:label xml:lang="en">has Space-Time</rdfs:label>
+    <skos:definition xml:lang="en">An Object, a Scene or an Item has its Spatial Attitude and Time.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/space-time/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasSpatialAttitude">
+    <rdfs:label xml:lang="en">has Spatial Attitude</rdfs:label>
+    <skos:definition xml:lang="en">Space-Time represents Spatial Attitude and Time information.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/space-time/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasTime">
+    <rdfs:label xml:lang="en">has Time</rdfs:label>
+    <skos:definition xml:lang="en">Space-Time, Event Descriptors and Trajectories have Times.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/space-time/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Time"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasPosition">
+    <rdfs:label xml:lang="en">has Position</rdfs:label>
+    <skos:definition xml:lang="en">A Spatial Attitude or a Point of View has a Position.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-attitude/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Position"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasOrientation">
+    <rdfs:label xml:lang="en">has Orientation</rdfs:label>
+    <skos:definition xml:lang="en">A Spatial Attitude or a Point of View has an Orientation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-attitude/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Orientation"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasCoordinates">
+    <rdfs:label xml:lang="en">has Coordinates</rdfs:label>
+    <skos:definition xml:lang="en">A Position is given by the Coordinates of a representative point.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Position.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Position"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Coordinates"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#inCoordinateSystem">
+    <rdfs:label xml:lang="en">is in</rdfs:label>
+    <skos:definition xml:lang="en">Coordinates are given in a Coordinate System.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/CoordinateTypes.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Coordinates"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateType"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasPointOfView">
+    <rdfs:label xml:lang="en">has Point of View</rdfs:label>
+    <skos:definition xml:lang="en">A Path is a sequence of Points of View; a Device Scene Geometry gives the Points of View of the Devices.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/path/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Path.json"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasSegmentAttitude">
+    <rdfs:label xml:lang="en">has Spatial Attitude</rdfs:label>
+    <skos:definition xml:lang="en">A Trajectory is the sequence of start and end Spatial Attitudes and Times, expected and actual, of a series of segments.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/trajectory/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Trajectory.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Trajectory"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#subdividedInto">
+    <rdfs:label xml:lang="en">is subdivided into</rdfs:label>
+    <skos:definition xml:lang="en">A Location Object is further subdivided into Locations down to Basic Locations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/location-object/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/LocationObject.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LocationObject"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicLocationObject"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasShape">
+    <rdfs:label xml:lang="en">has shape</rdfs:label>
+    <skos:definition xml:lang="en">A Closed Space is a space enclosed by walls; its shape a Simple Location - a combination of Right Parallelepipeds.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/closed-space/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/ClosedSpace.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ClosedSpace"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleLocation"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#composedOf">
+    <rdfs:label xml:lang="en">is composed of</rdfs:label>
+    <skos:definition xml:lang="en">A Simple Location is a combination of Right Parallelepipeds.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/closed-space/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SimpleLocation.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleLocation"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RightParallelepiped"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasSolidType">
+    <rdfs:label xml:lang="en">is of type</rdfs:label>
+    <skos:definition xml:lang="en">A Geometric Solid is one of the standard solids of MPAI-OSD V1.5.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/geometric-solid/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/GeometricSolid.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#GeometricSolid"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SolidType"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#contains">
+    <rdfs:label xml:lang="en">contains</rdfs:label>
+    <skos:definition xml:lang="en">A Bounding Box is a rectangle or right parallelepiped containing a 2D or 3D Visual Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/bounding-box/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/BoundingBox.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BoundingBox"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#VisualObject"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#attachedTo">
+    <rdfs:label xml:lang="en">is attached to</rdfs:label>
+    <skos:definition xml:lang="en">An Annotation is Data attached to an Object or a Scene, spatially and temporally local and changeable.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/annotation/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/Annotation.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Annotation"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#identifies">
+    <rdfs:label xml:lang="en">identifies</rdfs:label>
+    <skos:definition xml:lang="en">An Instance Identifier associates candidate identifiers with an instance of a set of entities defined in a hierarchical classification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/instance-identifier/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/InstanceIdentifier.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#InstanceIdentifier"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Instance"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#about">
+    <rdfs:label xml:lang="en">is about</rdfs:label>
+    <skos:definition xml:lang="en">Depth, Occlusion Flag, Salience Score, Interaction Potential, Affordance Tags, Object Affordance, Audio Motion Flags and Audio Proximity Class say something about an Object.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: what these Data Types have in common, each said on its page</dcterms:source>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasOcclusionStatus">
+    <rdfs:label xml:lang="en">has status</rdfs:label>
+    <skos:definition xml:lang="en">The visibility status of a Visual Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/occlusion-flag/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OcclusionFlag.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionFlag"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionStatus"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasProximity">
+    <rdfs:label xml:lang="en">has level</rdfs:label>
+    <skos:definition xml:lang="en">The perceived distance class of an Audio Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-proximity-class/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioProximityClass.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioProximityClass"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevel"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasMotion">
+    <rdfs:label xml:lang="en">has motion</rdfs:label>
+    <skos:definition xml:lang="en">The detected motion pattern of an Audio Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-motion-flags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioMotionFlags"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MotionType"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasInteractionType">
+    <rdfs:label xml:lang="en">has type</rdfs:label>
+    <skos:definition xml:lang="en">The dominant interaction an Object invites.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/interaction-potential/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/InteractionPotential.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionPotential"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionType"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasSalienceLevel">
+    <rdfs:label xml:lang="en">has level</rdfs:label>
+    <skos:definition xml:lang="en">The salience of an Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceScore"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasAnchorType">
+    <rdfs:label xml:lang="en">has type</rdfs:label>
+    <skos:definition xml:lang="en">The kind of reference a Spatial Anchor is.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-anchor/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAnchor.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAnchor"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorType"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#inReferenceFrame">
+    <rdfs:label xml:lang="en">is in</rdfs:label>
+    <skos:definition xml:lang="en">The frame in which a Spatial Cue is given.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-cue/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialCue.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialCue"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrame"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#hasSurfaceType">
+    <rdfs:label xml:lang="en">has surface</rdfs:label>
+    <skos:definition xml:lang="en">The surface representation of a Visual Geometry.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualGeometry.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#VisualGeometry"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SurfaceType"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#renderedAs">
+    <rdfs:label xml:lang="en">is rendered as</rdfs:label>
+    <skos:definition xml:lang="en">The rendering mode of an Audio Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioSceneDescriptors"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingMode"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#closerThan">
+    <rdfs:label xml:lang="en">is closer than</rdfs:label>
+    <skos:definition xml:lang="en">A Proximity Level is closer than the next.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the order in which the schema lists them</dcterms:source>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevel"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevel"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#higherThan">
+    <rdfs:label xml:lang="en">is higher than</rdfs:label>
+    <skos:definition xml:lang="en">A Salience Level is higher than the next.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the order of the levels</dcterms:source>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateTypeCartesian">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateType"/>
+    <skos:notation>Cartesian</skos:notation>
+    <rdfs:label xml:lang="en">Cartesian</rdfs:label>
+    <skos:definition xml:lang="en">A coordinate system where the three numbers are the signed distances from the point to three mutually perpendicular planes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/CoordinateTypes.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateTypeSpherical">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateType"/>
+    <skos:notation>Spherical</skos:notation>
+    <rdfs:label xml:lang="en">Spherical</rdfs:label>
+    <skos:definition xml:lang="en">A coordinate system where the three numbers are the radial distance of the point from a fixed origin, the polar angle measured from a fixed zenith direction, and the azimuthal angle of its orthogonal projection on a reference plane.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/CoordinateTypes.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateTypeCylindrical">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateType"/>
+    <skos:notation>Cylindrical</skos:notation>
+    <rdfs:label xml:lang="en">Cylindrical</rdfs:label>
+    <skos:definition xml:lang="en">The value "Cylindrical" of Coordinate Type.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: a schema value with no page</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/CoordinateTypes.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateTypeGeodetic">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateType"/>
+    <skos:notation>Geodetic</skos:notation>
+    <rdfs:label xml:lang="en">Geodetic</rdfs:label>
+    <skos:definition xml:lang="en">The value "Geodetic" of Coordinate Type.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: a schema value with no page</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/CoordinateTypes.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateTypeToroidal">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#CoordinateType"/>
+    <skos:notation>Toroidal</skos:notation>
+    <rdfs:label xml:lang="en">Toroidal</rdfs:label>
+    <skos:definition xml:lang="en">The value "Toroidal" of Coordinate Type.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: a schema value with no page</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/CoordinateTypes.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionStatusVisible">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionStatus"/>
+    <skos:notation>Visible</skos:notation>
+    <rdfs:label xml:lang="en">Visible</rdfs:label>
+    <skos:definition xml:lang="en">The value "Visible" of Occlusion Status.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/occlusion-flag/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OcclusionFlag.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionStatusPartiallyOccluded">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionStatus"/>
+    <skos:notation>PartiallyOccluded</skos:notation>
+    <rdfs:label xml:lang="en">PartiallyOccluded</rdfs:label>
+    <skos:definition xml:lang="en">The value "PartiallyOccluded" of Occlusion Status.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/occlusion-flag/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OcclusionFlag.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionStatusFullyOccluded">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#OcclusionStatus"/>
+    <skos:notation>FullyOccluded</skos:notation>
+    <rdfs:label xml:lang="en">FullyOccluded</rdfs:label>
+    <skos:definition xml:lang="en">The value "FullyOccluded" of Occlusion Status.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/occlusion-flag/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/OcclusionFlag.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevelNear">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevel"/>
+    <skos:notation>Near</skos:notation>
+    <rdfs:label xml:lang="en">Near</rdfs:label>
+    <skos:definition xml:lang="en">The value "Near" of Proximity Level.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: a schema value with no page</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioProximityClass.json"/>
+    <osd:closerThan rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevelMid"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevelMid">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevel"/>
+    <skos:notation>Mid</skos:notation>
+    <rdfs:label xml:lang="en">Mid</rdfs:label>
+    <skos:definition xml:lang="en">The value "Mid" of Proximity Level.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: a schema value with no page</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioProximityClass.json"/>
+    <osd:closerThan rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevelFar"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevelFar">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ProximityLevel"/>
+    <skos:notation>Far</skos:notation>
+    <rdfs:label xml:lang="en">Far</rdfs:label>
+    <skos:definition xml:lang="en">The value "Far" of Proximity Level.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: a schema value with no page</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioProximityClass.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MotionTypeStationary">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MotionType"/>
+    <skos:notation>Stationary</skos:notation>
+    <rdfs:label xml:lang="en">Stationary</rdfs:label>
+    <skos:definition xml:lang="en">The value "Stationary" of Motion Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-motion-flags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MotionTypeApproaching">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MotionType"/>
+    <skos:notation>Approaching</skos:notation>
+    <rdfs:label xml:lang="en">Approaching</rdfs:label>
+    <skos:definition xml:lang="en">The value "Approaching" of Motion Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-motion-flags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MotionTypeReceding">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MotionType"/>
+    <skos:notation>Receding</skos:notation>
+    <rdfs:label xml:lang="en">Receding</rdfs:label>
+    <skos:definition xml:lang="en">The value "Receding" of Motion Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-motion-flags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MotionTypeOrbiting">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MotionType"/>
+    <skos:notation>Orbiting</skos:notation>
+    <rdfs:label xml:lang="en">Orbiting</rdfs:label>
+    <skos:definition xml:lang="en">The value "Orbiting" of Motion Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-motion-flags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MotionTypeIntermittent">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MotionType"/>
+    <skos:notation>Intermittent</skos:notation>
+    <rdfs:label xml:lang="en">Intermittent</rdfs:label>
+    <skos:definition xml:lang="en">The value "Intermittent" of Motion Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-motion-flags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MotionTypeErratic">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MotionType"/>
+    <skos:notation>Erratic</skos:notation>
+    <rdfs:label xml:lang="en">Erratic</rdfs:label>
+    <skos:definition xml:lang="en">The value "Erratic" of Motion Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-motion-flags/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionTypePhysical">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionType"/>
+    <skos:notation>Physical</skos:notation>
+    <rdfs:label xml:lang="en">Physical</rdfs:label>
+    <skos:definition xml:lang="en">The value "Physical" of Interaction Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/interaction-potential/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/InteractionPotential.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionTypeVisual">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionType"/>
+    <skos:notation>Visual</skos:notation>
+    <rdfs:label xml:lang="en">Visual</rdfs:label>
+    <skos:definition xml:lang="en">The value "Visual" of Interaction Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/interaction-potential/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/InteractionPotential.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionTypeSemantic">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionType"/>
+    <skos:notation>Semantic</skos:notation>
+    <rdfs:label xml:lang="en">Semantic</rdfs:label>
+    <skos:definition xml:lang="en">The value "Semantic" of Interaction Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/interaction-potential/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/InteractionPotential.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionTypeNone">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#InteractionType"/>
+    <skos:notation>None</skos:notation>
+    <rdfs:label xml:lang="en">None</rdfs:label>
+    <skos:definition xml:lang="en">The value "None" of Interaction Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/interaction-potential/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/InteractionPotential.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SolidTypeRightParallelepiped">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SolidType"/>
+    <skos:notation>RightParallelepiped</skos:notation>
+    <rdfs:label xml:lang="en">RightParallelepiped</rdfs:label>
+    <skos:definition xml:lang="en">The value "RightParallelepiped" of Solid Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/geometric-solid/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/GeometricSolid.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SolidTypeSphere">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SolidType"/>
+    <skos:notation>Sphere</skos:notation>
+    <rdfs:label xml:lang="en">Sphere</rdfs:label>
+    <skos:definition xml:lang="en">The value "Sphere" of Solid Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/geometric-solid/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/GeometricSolid.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SolidTypeCylinder">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SolidType"/>
+    <skos:notation>Cylinder</skos:notation>
+    <rdfs:label xml:lang="en">Cylinder</rdfs:label>
+    <skos:definition xml:lang="en">The value "Cylinder" of Solid Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/geometric-solid/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/GeometricSolid.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SurfaceTypeTriangleMesh">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SurfaceType"/>
+    <skos:notation>TriangleMesh</skos:notation>
+    <rdfs:label xml:lang="en">TriangleMesh</rdfs:label>
+    <skos:definition xml:lang="en">The value "TriangleMesh" of Surface Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualGeometry.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SurfaceTypePolygonSurface">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SurfaceType"/>
+    <skos:notation>PolygonSurface</skos:notation>
+    <rdfs:label xml:lang="en">PolygonSurface</rdfs:label>
+    <skos:definition xml:lang="en">The value "PolygonSurface" of Surface Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualGeometry.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SurfaceTypeNURBSSurface">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SurfaceType"/>
+    <skos:notation>NURBSSurface</skos:notation>
+    <rdfs:label xml:lang="en">NURBSSurface</rdfs:label>
+    <skos:definition xml:lang="en">The value "NURBSSurface" of Surface Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/visual-geometry/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/VisualGeometry.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelNone">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+    <skos:notation>none</skos:notation>
+    <rdfs:label xml:lang="en">none</rdfs:label>
+    <skos:definition xml:lang="en">The value "none" of Salience Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelVeryLow">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+    <skos:notation>very_low</skos:notation>
+    <rdfs:label xml:lang="en">very_low</rdfs:label>
+    <skos:definition xml:lang="en">The value "very_low" of Salience Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+    <osd:higherThan rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelNone"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelLow">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+    <skos:notation>low</skos:notation>
+    <rdfs:label xml:lang="en">low</rdfs:label>
+    <skos:definition xml:lang="en">The value "low" of Salience Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+    <osd:higherThan rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelVeryLow"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelMedium">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+    <skos:notation>medium</skos:notation>
+    <rdfs:label xml:lang="en">medium</rdfs:label>
+    <skos:definition xml:lang="en">The value "medium" of Salience Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+    <osd:higherThan rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelLow"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelHigh">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+    <skos:notation>high</skos:notation>
+    <rdfs:label xml:lang="en">high</rdfs:label>
+    <skos:definition xml:lang="en">The value "high" of Salience Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+    <osd:higherThan rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelMedium"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelVeryHigh">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+    <skos:notation>very_high</skos:notation>
+    <rdfs:label xml:lang="en">very_high</rdfs:label>
+    <skos:definition xml:lang="en">The value "very_high" of Salience Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+    <osd:higherThan rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelHigh"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevelUnknown">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SalienceLevel"/>
+    <skos:notation>unknown</skos:notation>
+    <rdfs:label xml:lang="en">unknown</rdfs:label>
+    <skos:definition xml:lang="en">The value "unknown" of Salience Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorTypeAbsolute">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorType"/>
+    <skos:notation>absolute</skos:notation>
+    <rdfs:label xml:lang="en">absolute</rdfs:label>
+    <skos:definition xml:lang="en">The value "absolute" of Anchor Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-anchor/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAnchor.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorTypeRelative">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorType"/>
+    <skos:notation>relative</skos:notation>
+    <rdfs:label xml:lang="en">relative</rdfs:label>
+    <skos:definition xml:lang="en">The value "relative" of Anchor Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-anchor/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAnchor.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorTypeSemantic">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorType"/>
+    <skos:notation>semantic</skos:notation>
+    <rdfs:label xml:lang="en">semantic</rdfs:label>
+    <skos:definition xml:lang="en">The value "semantic" of Anchor Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-anchor/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAnchor.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorTypeVolume">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AnchorType"/>
+    <skos:notation>volume</skos:notation>
+    <rdfs:label xml:lang="en">volume</rdfs:label>
+    <skos:definition xml:lang="en">The value "volume" of Anchor Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/spatial-anchor/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialAnchor.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrameWorld">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrame"/>
+    <skos:notation>World</skos:notation>
+    <rdfs:label xml:lang="en">World</rdfs:label>
+    <skos:definition xml:lang="en">The value "World" of Reference Frame.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/template/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialCue.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrameEntity">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrame"/>
+    <skos:notation>Entity</skos:notation>
+    <rdfs:label xml:lang="en">Entity</rdfs:label>
+    <skos:definition xml:lang="en">The value "Entity" of Reference Frame.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/template/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialCue.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrameDevice">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrame"/>
+    <skos:notation>Device</skos:notation>
+    <rdfs:label xml:lang="en">Device</rdfs:label>
+    <skos:definition xml:lang="en">The value "Device" of Reference Frame.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/template/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialCue.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrameObject">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ReferenceFrame"/>
+    <skos:notation>Object</skos:notation>
+    <rdfs:label xml:lang="en">Object</rdfs:label>
+    <skos:definition xml:lang="en">The value "Object" of Reference Frame.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/template/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/SpatialCue.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingModeMono">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingMode"/>
+    <skos:notation>Mono</skos:notation>
+    <rdfs:label xml:lang="en">Mono</rdfs:label>
+    <skos:definition xml:lang="en">The value "Mono" of Audio Rendering Mode.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingModeStereo">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingMode"/>
+    <skos:notation>Stereo</skos:notation>
+    <rdfs:label xml:lang="en">Stereo</rdfs:label>
+    <skos:definition xml:lang="en">The value "Stereo" of Audio Rendering Mode.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingModeMultichannel">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingMode"/>
+    <skos:notation>Multichannel</skos:notation>
+    <rdfs:label xml:lang="en">Multichannel</rdfs:label>
+    <skos:definition xml:lang="en">The value "Multichannel" of Audio Rendering Mode.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingModeBinaural">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingMode"/>
+    <skos:notation>Binaural</skos:notation>
+    <rdfs:label xml:lang="en">Binaural</rdfs:label>
+    <skos:definition xml:lang="en">The value "Binaural" of Audio Rendering Mode.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-descriptors/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json"/>
+  </owl:NamedIndividual>
+</rdf:RDF>
