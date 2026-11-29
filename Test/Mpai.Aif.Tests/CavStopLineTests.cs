@@ -23,7 +23,7 @@ public class CavStopLineTests
         using var cav = new CaoInTheLoop(sim);
         const string voice = "en_GB-alan-medium";
         var log = new List<string>();
-        double? line = null, stoppedAt = null, lineGoneAt = null, goneOnAt = null; var said = 0; var agreed = false; var lastYes = -100.0;
+        double? line = null, stoppedAt = null, lineGoneAt = null, goneOnAt = null; var said = 0; var agreed = false; var lastYes = -100.0; var saidLogged = 0;
         IReadOnlyList<(string DataType, string Json)> responses = [];
         for (var steps = 0; steps < 2500 && !sim.Arrived; steps++)
         {
@@ -34,6 +34,13 @@ public class CavStopLineTests
             if (line is { } l && stoppedAt is null && sim.EgoSpeed < 0.1 && sim.EgoS > l - 60) { stoppedAt = sim.EgoS; log.Add($"{sim.Time:0.0} s: stopped {l - (sim.EgoS + Simulation.VehicleLength / 2):0.0} m before the line"); }
             if (stoppedAt is not null && lineGoneAt is null && sim.Time > 0) { if (sim.EgoSpeed < 0.1 && ++quiet > 50) { sim.StopLines.Clear(); lineGoneAt = sim.Time; log.Add($"{sim.Time:0.0} s: the line taken away (green)"); } }
             if (lineGoneAt is not null && goneOnAt is null && sim.EgoSpeed > 2) { goneOnAt = sim.Time; log.Add($"{sim.Time:0.0} s: going on"); }
+            // while it waits after the green: every 5 s what the CAV says, sees ahead and decides (the AMS Data of the step)
+            if (lineGoneAt is not null && goneOnAt is null && steps % 50 == 0)
+            {
+                var fed = cav.Data?.ToJsonString() ?? "";
+                log.Add($"{sim.Time:0.0} s: speed {sim.EgoSpeed:0.0}; said {string.Join(" / ", cav.Said.Skip(saidLogged))}; AMS Data {(fed.Length > 600 ? fed[..600] : fed)}");
+                saidLogged = cav.Said.Count;
+            }
             if (line is { } ll && sim.StopLines.ContainsKey("test") && sim.EgoS + Simulation.VehicleLength / 2 > ll) { log.Add($"{sim.Time:0.0} s: CROSSED the line at {sim.EgoSpeed:0.0} m/s"); break; }
             var sensed = sim.Sense();
             var commands = cav.Step(sensed, responses);
