@@ -10,6 +10,10 @@ public static class CameraRenderer
     public const double Focal = 500, CameraHeight = 1.5, Horizon = 140, Lane = 3.5, RoadHalf = 1.5 * Lane;
 
     public static readonly (byte R, byte G, byte B) Silver = (150, 150, 158), DarkRed = (120, 30, 35), Blue = (40, 70, 140), White = (220, 220, 225);
+    // A STOP LINE (2026-11-29, the MMM's red lights: Simulation.StopLines): drawn where it is - the bottom of its box on the row of its distance, which is what the ESS
+    // reads the distance from - but never larger than a car at StopLineSize metres, the nearest a detector takes a car's rear for one: so that it is seen up to the line.
+    public static readonly (byte R, byte G, byte B) StopLine = (200, 30, 30);
+    public const double StopLineSize = 14;
 
     // What a pinhole camera 1.5 m above the road sees: sky, grass, three lanes and
     // their lines, dashes moving with the ego, and the rear of each vehicle - 1.8 m
@@ -52,7 +56,7 @@ public static class CameraRenderer
         {
             var (d, lateral, paint) = vehicles[i];
             if (d < 2) continue;
-            var s = Focal / d;
+            var s = Focal / (paint == StopLine ? Math.Max(d, StopLineSize) : d);
             int cw = (int)Math.Round(1.8 * s), ch = (int)Math.Round(1.45 * s);
             int bottom = (int)Math.Round(Horizon + Focal * CameraHeight / d);
             int left = (int)Math.Round(Width / 2.0 + Focal * lateral / d) - cw / 2, top = bottom - ch;

@@ -45,7 +45,7 @@ public sealed class Simulation
     // outside (the MMM's Proving Ground: the Signals of its traffic lights) at any time; a line is not an obstacle that can be hit (no collision is counted).
     public System.Collections.Concurrent.ConcurrentDictionary<string, double> StopLines { get; } = new();
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, ScenarioVehicle> lineLooks = new();
-    private static ScenarioVehicle LineLook(string id) => lineLooks.GetOrAdd(id, i => new ScenarioVehicle(i, 0, 0, [(0, 0)], (200, 30, 30)));
+    private static ScenarioVehicle LineLook(string id) => lineLooks.GetOrAdd(id, i => new ScenarioVehicle(i, 0, 0, [(0, 0)], CameraRenderer.StopLine));
 
     // WITH ITS MECHANICAL SUBSYSTEMS (M3237 3.1): the ego is the vehicle the MAS's
     // commands move, not the model of Phase 8. Its place on the Route is its
