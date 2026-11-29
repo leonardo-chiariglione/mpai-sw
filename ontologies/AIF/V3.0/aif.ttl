@@ -50,7 +50,7 @@ aif:Channel a owl:Class ; rdfs:label "Channel"@en ; skos:definition "A physical 
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Topology> .
 aif:Topology a owl:Class ; rdfs:label "Topology"@en ; skos:definition "The set of Channels connecting the AIMs of a Composite AIM or of a Module."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/v3-0/definitions/> ;
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Topology> .
-aif:DataType a owl:Class ; rdfs:label "Data Type"@en ; skos:definition "The type of the data an AIM receives or produces at a Port, specified by the Standard that specifies the AIM."@en ; dcterms:source "MPAI choice: the Definitions say \"An instance of the Data Types defined by 6.1.1\", a clause this version no longer has"@en ;
+aif:DataType a owl:Class ; rdfs:label "Data Type"@en ; skos:definition "The type of the data received or produced at a Port of an AIM, specified by the Standard that specifies the AIM; the Data Types of MPAI-AIF are specified in Data Types."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/v3-0/definitions/> ;
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions> .
 aif:Metadata a owl:Class ; rdfs:label "Metadata"@en ; skos:definition "Data associated to Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/v3-0/definitions/> .
 aif:AIFMetadata a owl:Class ; rdfs:label "AIF Metadata"@en ; skos:definition "The data set describing the capabilities of an AIF as set by the AIF Implementer."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/v3-0/definitions/> ;
@@ -139,6 +139,8 @@ aif:portDataType a owl:ObjectProperty ; rdfs:label "has Data Type"@en ; rdfs:dom
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions> .
 aif:portProtocol a owl:ObjectProperty ; rdfs:label "uses Protocol"@en ; rdfs:domain aif:Port ; rdfs:range aif:Protocol ; skos:definition "A Port uses a Protocol, where one applies."@en ; dcterms:source <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json> ;
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions> .
+aif:firewallProtocol a owl:ObjectProperty ; rdfs:label "opens the firewall for"@en ; rdfs:domain aif:AIMImplementation ; rdfs:range aif:TransportProtocol ; skos:definition "An AIM Implementation requires firewall openings, each for a Transport Protocol (TCP or UDP), a Direction and a port Range."@en ; dcterms:source <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations> .
 aif:hasTopology a owl:ObjectProperty ; rdfs:label "has Topology"@en ; rdfs:domain aif:CompositeAIM ; rdfs:range aif:Topology ; skos:definition "A Composite AIM or a Module has the Topology of its Channels."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/v3-0/definitions/> ;
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Topology> .
 aif:hasChannel a owl:ObjectProperty ; rdfs:label "has Channel"@en ; rdfs:domain aif:Topology ; rdfs:range aif:Channel ; skos:definition "A Topology is a set of Channels."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/v3-0/definitions/> ;
@@ -180,11 +182,11 @@ aif:authenticatesBy a owl:ObjectProperty ; rdfs:label "authenticates by"@en ; rd
 aif:securedVersionOf a owl:ObjectProperty ; rdfs:label "is the secured version of"@en ; rdfs:domain aif:Protocol ; rdfs:range aif:Protocol ; skos:definition "A protocol that is another carried over a secure transport (HTTPS of HTTP, CoAPS of CoAP)."@en ; dcterms:source "MPAI choice: relation between values of the vocabulary"@en .
 aif:distributionOf a owl:ObjectProperty ; rdfs:label "is a distribution of"@en ; rdfs:domain aif:OperatingSystem ; rdfs:range aif:OperatingSystem ; skos:definition "An operating system that is a distribution of another (Ubuntu, Debian, Red Hat of Linux)."@en ; dcterms:source "MPAI choice: relation between values of the vocabulary"@en .
 
-aif:Memory a owl:NamedIndividual, aif:Resource ; rdfs:label "Memory"@en ; skos:notation "Memory"@en ; skos:definition "Main memory; Minimum, Maximum and Request in bytes (the vocabulary) - in the AIM Metadata a number, a space and the unit, in GB."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;
+aif:Memory a owl:NamedIndividual, aif:Resource ; rdfs:label "Memory"@en ; skos:notation "Memory"@en ; skos:definition "Main memory; Minimum, Maximum and Request each a number, a space and GB (e.g. 8 GB)."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy> .
-aif:Storage a owl:NamedIndividual, aif:Resource ; rdfs:label "Storage"@en ; skos:notation "Storage"@en ; skos:definition "Storage space an AIM needs."@en ; dcterms:source <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json> ;
+aif:Storage a owl:NamedIndividual, aif:Resource ; rdfs:label "Storage"@en ; skos:notation "Storage"@en ; skos:definition "Storage space; Minimum, Maximum and Request each a number, a space and GB."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy> .
-aif:StorageType a owl:NamedIndividual, aif:Resource ; rdfs:label "Storage Type"@en ; skos:notation "Storage Type"@en ; skos:definition "The kind of storage an AIM needs."@en ; dcterms:source <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json> ;
+aif:StorageType a owl:NamedIndividual, aif:Resource ; rdfs:label "StorageType"@en ; skos:notation "StorageType"@en ; skos:definition "The kind of storage, in words (e.g. SSD)."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy> .
 aif:CPUNumber a owl:NamedIndividual, aif:Resource ; rdfs:label "CPU:Number"@en ; skos:notation "CPU:Number"@en ; skos:definition "The number of CPUs (0 means all)."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;
     rdfs:seeAlso <https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy> .

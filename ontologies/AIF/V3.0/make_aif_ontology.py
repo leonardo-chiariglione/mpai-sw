@@ -42,7 +42,7 @@ CLASSES = [
     ('RemotePort', 'Remote Port', 'Port', 'A Port associated with a specific remote AIM.', DEF, None),
     ('Channel', 'Channel', None, 'A physical or logical connection between an output Port of an AIM and an input Port of an AIM.', DEF, AIMMD + '#/properties/Topology'),
     ('Topology', 'Topology', None, 'The set of Channels connecting the AIMs of a Composite AIM or of a Module.', DEF, AIMMD + '#/properties/Topology'),
-    ('DataType', 'Data Type', None, 'The type of the data an AIM receives or produces at a Port, specified by the Standard that specifies the AIM.', CHOICE + ': the Definitions say "An instance of the Data Types defined by 6.1.1", a clause this version no longer has', AIMMD + '#/$defs/PortOptions'),
+    ('DataType', 'Data Type', None, 'The type of the data received or produced at a Port of an AIM, specified by the Standard that specifies the AIM; the Data Types of MPAI-AIF are specified in Data Types.', DEF, AIMMD + '#/$defs/PortOptions'),
     ('Metadata', 'Metadata', None, 'Data associated to Data.', DEF, None),
     ('AIFMetadata', 'AIF Metadata', 'Metadata', 'The data set describing the capabilities of an AIF as set by the AIF Implementer.', DEF, AIFMD),
     ('AIMMetadata', 'AIM Metadata', 'Metadata', 'The description of an AIM as a Standard specifies it.', DEF, AIMMD),
@@ -102,6 +102,7 @@ RELATIONS = [
     ('hasPort', 'has Port', 'AIM', 'Port', 'An AIM has Ports, its interfaces.', DEF, AIMMD + '#/properties/ExternalPorts'),
     ('portDataType', 'has Data Type', 'Port', 'DataType', 'A Port is addressed by its Data Type and Port Number.', AIMMD, AIMMD + '#/$defs/PortOptions'),
     ('portProtocol', 'uses Protocol', 'Port', 'Protocol', 'A Port uses a Protocol, where one applies.', AIMMD, AIMMD + '#/$defs/PortOptions'),
+    ('firewallProtocol', 'opens the firewall for', 'AIMImplementation', 'TransportProtocol', 'An AIM Implementation requires firewall openings, each for a Transport Protocol (TCP or UDP), a Direction and a port Range.', AIMMD, AIMMD + '#/properties/Implementations'),
     ('hasTopology', 'has Topology', 'CompositeAIM', 'Topology', 'A Composite AIM or a Module has the Topology of its Channels.', DEF, AIMMD + '#/properties/Topology'),
     ('hasChannel', 'has Channel', 'Topology', 'Channel', 'A Topology is a set of Channels.', DEF, AIMMD + '#/properties/Topology'),
     ('fromPort', 'from Port', 'Channel', 'Port', 'A Channel leaves an output Port.', DEF, AIMMD + '#/$defs/PortID'),
@@ -129,9 +130,9 @@ RELATIONS = [
 # ---- individuals of the vocabulary: (id, name, class, definition, source, holder, extra triples)
 R = AIMMD + '#/$defs/ResourcePolicy'
 INDIVIDUALS = [
-    ('Memory', 'Memory', 'Resource', 'Main memory; Minimum, Maximum and Request in bytes (the vocabulary) - in the AIM Metadata a number, a space and the unit, in GB.', VOC, R, []),
-    ('Storage', 'Storage', 'Resource', 'Storage space an AIM needs.', AIMMD, R, []),
-    ('StorageType', 'Storage Type', 'Resource', 'The kind of storage an AIM needs.', AIMMD, R, []),
+    ('Memory', 'Memory', 'Resource', 'Main memory; Minimum, Maximum and Request each a number, a space and GB (e.g. 8 GB).', VOC, R, []),
+    ('Storage', 'Storage', 'Resource', 'Storage space; Minimum, Maximum and Request each a number, a space and GB.', VOC, R, []),
+    ('StorageType', 'StorageType', 'Resource', 'The kind of storage, in words (e.g. SSD).', VOC, R, []),
     ('CPUNumber', 'CPU:Number', 'Resource', 'The number of CPUs (0 means all).', VOC, R, []),
     ('CPUClass', 'CPU:Class', 'Resource', 'The class of the CPU: Low, Medium or High.', VOC, R, []),
     ('GPUNumber', 'GPU:Number', 'Resource', 'The number of GPUs (0 means all).', VOC, R, []),
@@ -177,14 +178,7 @@ INDIVIDUALS = [
 ]
 
 # ---- what the ontology found where the vocabulary and the schemas differ (proposals for this draft)
-FINDINGS = [
-    ('Resource Policy', 'The AIM Metadata schema has two Resources the vocabulary page has not (Storage, StorageType), and gives Memory in GB where the vocabulary gives bytes.'),
-    ('Protocol', 'The Firewall entries of an Implementation allow only TCP and UDP (or any string), while a Port allows the fourteen protocols of the vocabulary.'),
-    ('OS', 'The vocabulary calls the field OS; the AIM Metadata calls it OperatingSystem.'),
-    ('OSVersion', 'The vocabulary page writes { "MinimumOSver": string ) - the closing brace is a parenthesis.'),
-    ('Authentication', 'The vocabulary lists three Authentication methods; the AIF Metadata schema takes any string for Authentication.'),
-    ('Data Type', 'The Definitions define Data Type as "An instance of the Data Types defined by 6.1.1", a clause this version no longer has.'),
-]
+FINDINGS = []       # 2026-11-29: the six differences found by the first build were fixed in AIF V3.0 (the author: "fix the six differences in AIF V3.0")
 
 
 def ttl():
@@ -272,7 +266,7 @@ def page():
     rel = {r[0]: r[1] for r in RELATIONS}
     parts.append(table('Table 4 – The values of the vocabulary', ['Value', 'Is a', 'Definition', 'Related', 'Source', 'Holder'],
                        [[e(n), e(name[c]), e(d), e('; '.join(f'{rel[p]} {o}' for p, o in x)), src(s), hold(h)] for iid, n, c, d, s, h, x in INDIVIDUALS]))
-    parts.append(table('Table 5 – Where the vocabulary and the Data Types of MPAI-AIF V3.0 differ', ['Element', 'Difference'], [[e(a), e(b)] for a, b in FINDINGS]))
+    if FINDINGS: parts.append(table('Table 5 – Where the vocabulary and the Data Types of MPAI-AIF V3.0 differ', ['Element', 'Difference'], [[e(a), e(b)] for a, b in FINDINGS]))
     return '\n'.join(parts)
 
 

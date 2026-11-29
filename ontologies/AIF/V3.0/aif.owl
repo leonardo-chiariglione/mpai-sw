@@ -131,8 +131,8 @@
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#DataType">
     <rdfs:label xml:lang="en">Data Type</rdfs:label>
-    <skos:definition xml:lang="en">The type of the data an AIM receives or produces at a Port, specified by the Standard that specifies the AIM.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: the Definitions say "An instance of the Data Types defined by 6.1.1", a clause this version no longer has</dcterms:source>
+    <skos:definition xml:lang="en">The type of the data received or produced at a Port of an AIM, specified by the Standard that specifies the AIM; the Data Types of MPAI-AIF are specified in Data Types.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Metadata">
@@ -451,6 +451,14 @@
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Protocol"/>
   </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#firewallProtocol">
+    <rdfs:label xml:lang="en">opens the firewall for</rdfs:label>
+    <skos:definition xml:lang="en">An AIM Implementation requires firewall openings, each for a Transport Protocol (TCP or UDP), a Direction and a port Range.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TransportProtocol"/>
+  </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#hasTopology">
     <rdfs:label xml:lang="en">has Topology</rdfs:label>
     <skos:definition xml:lang="en">A Composite AIM or a Module has the Topology of its Channels.</skos:definition>
@@ -627,7 +635,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
     <skos:notation>Memory</skos:notation>
     <rdfs:label xml:lang="en">Memory</rdfs:label>
-    <skos:definition xml:lang="en">Main memory; Minimum, Maximum and Request in bytes (the vocabulary) - in the AIM Metadata a number, a space and the unit, in GB.</skos:definition>
+    <skos:definition xml:lang="en">Main memory; Minimum, Maximum and Request each a number, a space and GB (e.g. 8 GB).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
   </owl:NamedIndividual>
@@ -635,16 +643,16 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
     <skos:notation>Storage</skos:notation>
     <rdfs:label xml:lang="en">Storage</rdfs:label>
-    <skos:definition xml:lang="en">Storage space an AIM needs.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <skos:definition xml:lang="en">Storage space; Minimum, Maximum and Request each a number, a space and GB.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#StorageType">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
-    <skos:notation>Storage Type</skos:notation>
-    <rdfs:label xml:lang="en">Storage Type</rdfs:label>
-    <skos:definition xml:lang="en">The kind of storage an AIM needs.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <skos:notation>StorageType</skos:notation>
+    <rdfs:label xml:lang="en">StorageType</rdfs:label>
+    <skos:definition xml:lang="en">The kind of storage, in words (e.g. SSD).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#CPUNumber">

@@ -81,7 +81,8 @@
       "Firewall":         { "description": "Firewall openings the Implementation requires; each entry gives a Protocol, a Direction and a port Range.",
                             "anyOf": [ { "type": "array", "items": {
                             "type": "object", "additionalProperties": false, "required": [ "Protocol", "Direction", "Range" ], "properties": {
-        "Protocol":       { "anyOf": [ { "enum": [ "TCP", "UDP" ] },                { "type": "string" } ] },
+        "Protocol":       { "description": "The transport protocol of the opening: TCP or UDP, the Transport Protocols of the Ontology of MPAI-AIF; the protocol a Port uses to exchange data is the Protocol of the Port. Other text only as template text in an L2 (e.g. TCP | UDP).",
+                            "anyOf": [ { "enum": [ "TCP", "UDP" ] },                { "type": "string" } ] },
         "Direction":      { "anyOf": [ { "enum": [ "Ingress", "Egress", "Both" ] }, { "type": "string" } ] },
         "Version":        { "anyOf": [ { "enum": [ "IPV4", "IPV6" ] },              { "type": "string" } ] },
         "Source":         { "type": "string" },
@@ -264,7 +265,7 @@
       "DataType":         { "$ref": "#/$defs/DataTypeOrSet", "description": "The Data Type the Port carries, where the end states it rather than, or besides, a label." },
       "PortNumber":       { "type": "integer", "minimum": 1, "description": "Selects which Port is meant when the AIM has more than one of the same Direction and Data Type; omitted => 1." } } },
 
-    "ResourcePolicy":     { "$comment": "Derived from the MPAI Ontology V3.0 ResourcePolicy definition, with quantities expressed as a number, a space, and the unit. Memory is in GB rather than the bytes given in the Ontology.",
+    "ResourcePolicy":     { "$comment": "The Resource Policy of the Ontology of MPAI-AIF V3.0: quantities expressed as a number, a space, and the unit; Memory and Storage in GB, StorageType in words.",
                             "type": "object", "additionalProperties": false,
                             "required": [ "Name", "Minimum", "Maximum", "Request" ],
                             "properties": {
@@ -276,8 +277,11 @@
       "Request":          true },
 
       "allOf": [
-        { "if":   { "properties": { "Name": { "const": "Memory" } }, "required": [ "Name" ] },
+        { "if":   { "properties": { "Name": { "enum": [ "Memory", "Storage" ] } }, "required": [ "Name" ] },
           "then": { "properties": { "Minimum": { "$ref": "#/$defs/RPMem" }, "Maximum": { "$ref": "#/$defs/RPMem" }, "Request": { "$ref": "#/$defs/RPMem" } } } },
+
+        { "if":   { "properties": { "Name": { "const": "StorageType" } }, "required": [ "Name" ] },
+          "then": { "properties": { "Minimum": { "$ref": "#/$defs/RPText" }, "Maximum": { "$ref": "#/$defs/RPText" }, "Request": { "$ref": "#/$defs/RPText" } } } },
 
         { "if":   { "properties": { "Name": { "enum": [ "CPU:Number", "GPU:Number" ] } }, "required": [ "Name" ] },
           "then": { "properties": { "Minimum": { "$ref": "#/$defs/RPInt" }, "Maximum": { "$ref": "#/$defs/RPInt" }, "Request": { "$ref": "#/$defs/RPInt" } } } },
@@ -297,6 +301,9 @@
     "RPMem":              { "description": "A number, a space, and GB, e.g. 8 GB.",
                             "anyOf": [ { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)? GB$" },
                                        { "$dynamicRef": "#placeholder" } ] },
+
+    "RPText":             { "description": "The kind of storage in words, e.g. SSD.",
+                            "anyOf": [ { "type": "string" }, { "$dynamicRef": "#placeholder" } ] },
 
     "RPInt":              { "description": "0 means all.",
                             "anyOf": [ { "type": "integer", "minimum": 0 }, { "$dynamicRef": "#placeholder" } ] },

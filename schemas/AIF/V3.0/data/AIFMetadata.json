@@ -24,7 +24,7 @@
 
       "TrustedServices":   { "type": "object", "properties": {
         "Communication":   { "type": "string" },
-        "Authentication":  { "type": "string" },
+        "Authentication":  { "type": "string", "enum": ["Token Authentication", "Certificate-based Authentication", "Password-based Authentication"], "description": "The Authentication Methods of the Ontology of MPAI-AIF V3.0" },
         "Encryption":      { "type": "string" },
         "Attestation":     { "type": "string" },
         "Extension":       { "type": "string" } } },
