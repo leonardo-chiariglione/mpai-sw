@@ -275,10 +275,10 @@ public class XrvLtpWorkflowTests
         }
     }
 
-    // The Personal Profile a guest registers with (MMM-PPR-V2.2): its User and its Persona, which has the guest's name.
+    // The Personal Profile a guest registers with (MMM-PPR-V3.0): its User and its Persona, which has the guest's name.
     private static JsonObject Profile(string name) => new()
     {
-        ["Header"] = "MMM-PPR-V2.2", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
+        ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = $"{name}-human", ["PersonalProfileID"] = $"Profile-{name}-human",
         ["PersonalProfile"] = new JsonObject
         {
             ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = name }),
