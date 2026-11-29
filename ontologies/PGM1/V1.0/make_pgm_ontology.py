@@ -66,15 +66,14 @@ def cls(name, parents=(), dfn='', src=DEF, group='term', cid_=None, notation=Non
 # ---- 1 the Definitions
 ROWS = [(r[0].strip(), flat(r[1])) for r in PAGES['definitions']['tables'][1:] if len(r) > 1]
 OWNED = []
-OWNERS = {'Action': 'mmm:Action', 'Process Action': 'mmm:ProcessAction', 'Time Expression': 'osd:TimeExpression'}
+OWNERS = {'Action': 'mmm:Action', 'Process Action': 'mmm:ProcessAction', 'Time Expression': 'osd:TimeExpression', 'Personality': 'mmc:PersonalityProfile', 'Context': 'mmc:Context'}
 TERMP = {'A-User': ['mmm:User'], 'H-User': ['mmm:User'], 'User': ['mmm:User'], 'Body Animation Object': ['paf:AnimationObject'], 'Face Animation Object': ['paf:AnimationObject']}
-TERMM = {'Affordance': [('relatedMatch', 'osd:ObjectAffordance')], 'Personality': [('relatedMatch', 'mmc:PersonalityProfile')], 'Context': [('relatedMatch', 'mmc:Context')]}
+TERMM = {'Affordance': [('relatedMatch', 'osd:ObjectAffordance')]}
 for term, dfn in ROWS:
     if term in OWNERS: OWNED.append((term, OWNERS[term], dfn or '(no definition)')); continue
     name = {'User': 'User (of the A-User)'}.get(term, term)
     if term == 'H-User' and dfn.endswith('by'): dfn += ' PGM-AUA.'
     cls(name, TERMP.get(term, []), dfn, DEF, matches=TERMM.get(term, []))
-CLASSES['Personality']['src'] = DEF
 cls('Responsible Human', ['osd:Human'], 'The human under whose responsibility the A-User - as every Process - works; it lives in the universe, issues Human Commands through the User Agent and is asked when the A-User cannot decide by itself.',
     CHOICE + ': named by the Architecture ("Every Process works under the responsibility of a human")')
 cls('A-User Module', ['aif:Module'], 'The A-User as a Module of MPAI-AIF: AIMs connected by Channels, run by a Controller; it contains neither the Controller nor the User Agent.', ARCH)
@@ -102,7 +101,10 @@ for slug, p in PAGES.items():
         k = s.split('/')[-1][:-5]
         if '/PGM1/' in s and k in SCHEMAS: PAGEOF.setdefault(k, slug)
 DTPAGES_USED = set()
+MMCDT = {'PGM-PRS': 'mmc:PersonalityProfile', 'PGM-PRP': 'mmc:Proposition'}
 for acr, name in sorted(TAB.items()):
+    if acr in MMCDT:
+        OWNED.append((f'{name} ({acr})', MMCDT[acr], 'The Data Type of MPAI-MMC that PGM-AUA uses.')); continue
     sname = HDR.get(acr)
     slug = PAGEOF.get(sname) if sname else None
     d = ''
@@ -116,9 +118,6 @@ for acr, name in sorted(TAB.items()):
     i = cls(name, parents, d or f'The {name} Data Type of PGM-AUA.', DT + slug + '/' if slug else (SCH + 'data/' + sname + '.json' if sname else DT), 'dt', notation=acr,
             holder=SCH + 'data/' + sname + '.json' if sname else None)
     if not d: CLASSES[i]['src'] = CHOICE + ': no page and no schema description'
-for k in ('Personality',):
-    CLASSES[k]['group'] = 'dt'
-CLASSES['Proposition']['matches'].append(('relatedMatch', 'mmc:Proposition'))
 UNLISTED = sorted(s for s, p in PAGES.items() if p['parent'] == 35488 and s not in DTPAGES_USED)
 
 # ---- 3 the AIMs
@@ -221,9 +220,9 @@ rel('finalResponseOf', 'gives', 'BasicKnowledge', 'FinalResponse', 'The Final Re
 rel('expresses', 'expresses', 'FinalResponse', 'CommunicativeFunctionName', 'A Final Response may express Communicative Functions at a Level (0, 1 or 2) that Basic Knowledge declares.', DT + 'auc-bkn/')
 rel('animates', 'animates', 'BodyAnimationObject', 'paf:PortableAvatar', 'A Body Animation Object animates the body, a Face Animation Object the face, of the Portable Avatar of the A-User, generated from an Action.')
 rel('generatedFrom', 'is generated from', 'FaceAnimationObject', 'mmm:Action', 'A Face Animation Object is generated from an Action.')
-rel('modulates', 'modulates', 'Modulation', 'Personality', 'Modulation adapts and aligns a response to the User\'s Personal Status and to the A-User\'s Personality.')
+rel('modulates', 'modulates', 'Modulation', 'mmc:PersonalityProfile', 'Modulation adapts and aligns a response to the User\'s Personal Status and to the A-User\'s Personality.')
 rel('adaptsTo', 'adapts to', 'Modulation', 'mmc:PersonalStatus', 'Modulation adapts a response to the User\'s Personal Status.')
-rel('contextOf', 'is part of', 'Context', 'mmm:MInstance', 'The Context is the part of the metaverse of interest to the A-User in a given Time Cue.')
+rel('contextOf', 'is part of', 'mmc:Context', 'mmm:MInstance', 'The Context is the part of the metaverse of interest to the A-User in a given Time Cue.')
 rel('pointsTo', 'is pointed to by', 'Referent', 'UserOfTheAUser', 'A Referent is semantically pointed to or implied by the User\'s input, gesture, gaze or interaction.')
 rel('measures', 'quantifies', 'SalienceScore', 'osd:AudioObject', 'A Salience score quantifies the perceptual prominence of an Audio Object within a given time window.')
 rel('offeredBy', 'is offered by', 'Affordance', 'osd:Scene', 'Affordances are action possibilities offered by a scene or its objects.')
@@ -234,8 +233,6 @@ rel('hasSubAIM', 'has Sub-AIM', 'aif:CompositeAIM', 'aif:AIM', 'A Composite AIM 
 FINDINGS = [
     ('MMM-TEC version', 'PGM-AUA names MMM-TEC V2.2 (Scope; the grammar of Process Actions in AUC-BKN); this ontology references the ontology of MMM-TEC V3.0, the only one.'),
     ('User', 'PGM-AUA defines User as "the conversational partner of the A-User"; MMM-TEC as "a Process representing a human". Here the User of the A-User is a kind of MMM-TEC User. Action and Process Action are those of MMM-TEC (Table 6), defined by PGM-AUA in other words; Time Expression has no definition and is that of MPAI-OSD.'),
-    ('Personality, Proposition, Context', 'Personality (PGM-PRS) is related to the Personality Profile of MPAI-MMC, Proposition (PGM-PRP: referent resolutions, contextual facts, timing guidance, phrasing constraints) to the Proposition of MPAI-MMC (the content of a belief), Context (the part of the metaverse of interest) to the Context of MPAI-MMC (information about a communication): three names shared with different meanings.'),
-    ('Data Type pages', 'The Data Types pages that no row of the Data Types table names: ' + ', '.join(UNLISTED) + '.'),
     ('Data Types table', 'The table has an empty row' + ('; the Data Types of the table without a schema of PGM-AUA V1.0: ' + ', '.join(sorted(n for a, n in TAB.items() if a not in HDR)) if any(a not in HDR for a in TAB) else '; every PGM Data Type of the table has its schema and its page') + '.'),
     ('AIMs', 'The AIMs of the AI Modules table without a page: ' + (', '.join(sorted(n for a, n in ACR.items() if a not in AIMPAGE)) or 'none') + '; without a schema: ' + (', '.join(sorted(n for a, n in ACR.items() if a not in AIMBY)) or 'none') + '.'),
     ('Vocabularies', 'The Communicative Functions and Behaviours (Gaze, Deictic, Nod, HeadShake ...) are close to the Behavior Markup Language (BML) and the Speech Acts and Discourse Roles to ISO 24617-2 dialogue acts: neither has an OWL form. The Process Action Status of Domain Access are the errors of the Process Action Response of MMM-TEC (closeMatch).'),

@@ -22,17 +22,11 @@ pgm:BodyAnimationObject a owl:Class ; rdfs:label "Body Animation Object"@en ; sk
     rdfs:subClassOf paf:AnimationObject .
 pgm:Canvas a owl:Class ; rdfs:label "Canvas"@en ; skos:definition "The geometric container that contains the AV Scene providing the coordinate system, the dimensions, and Audio-Visual Scene used by the Geometry Parser and the Spatial Reasoning Engine rely on."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
 pgm:Constraints a owl:Class ; rdfs:label "Constraints"@en ; skos:definition "Geometric, Topological, Space-Time, Intent-driven rules or limitations that govern spatial relationships and interactions."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
-pgm:Context a owl:Class ; rdfs:label "Context"@en ; skos:definition "The part of the metaverse of interest to the A-User in a given Time Cue."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
-    skos:relatedMatch mmc:Context .
 pgm:FaceAnimationObject a owl:Class ; rdfs:label "Face Animation Object"@en ; skos:definition "An Animation Object that animates the face of the Portable Avatar of the A-User, generated from an Action. Its Animation Qualifier names the content format of the animation."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
     rdfs:subClassOf paf:AnimationObject .
 pgm:HUser a owl:Class ; rdfs:label "H-User"@en ; skos:definition "A User directly operated by a human. It is the typical – but not exclusive – type of conversational partner of the A-User specified by PGM-AUA."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
     rdfs:subClassOf mmm:User .
 pgm:Modulation a owl:Class ; rdfs:label "Modulation"@en ; skos:definition "The process of adapting and aligning a response to the User’s Personal Status and to the A-User’s Personality Profile, respectively."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
-pgm:Personality a owl:Class ; rdfs:label "Personality"@en ; skos:definition "The expressive identity of the A-User system – defined by a coherent set of traits, communicative preferences, and behavioural tendencies that shape how responses are produced and adapted."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
-    skos:notation "PGM-PRS" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/Personality.json> ;
-    skos:relatedMatch mmc:PersonalityProfile .
 pgm:Referent a owl:Class ; rdfs:label "Referent"@en ; skos:definition "Any entity – physical, conceptual, or contextual – that is semantically pointed to or implied by the User’s input, gesture, gaze, or interaction."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
 pgm:ResponseScaffolding a owl:Class ; rdfs:label "Response scaffolding"@en ; skos:definition "The structured, layered approach an AI agent uses to provide a response reflecting its reasoning."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
 pgm:SalienceScore a owl:Class ; rdfs:label "Salience score"@en ; skos:definition "A value between 0 and 1 – computed based on Loudness, Spatial Proximity, Frequency uniqueness, Temporal Onset, and Semantic Role – that quantifies the perceptual prominence of an Audio Object within a given time window and, therefore reflects how likely the A-User is to attend to or prioritise that sound."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
@@ -113,10 +107,6 @@ pgm:HarmonisedMultimodalContext a owl:Class ; rdfs:label "Harmonised Multimodal 
 pgm:PCPrompt a owl:Class ; rdfs:label "PC Prompt"@en ; skos:definition "The structured prompt that Prompt Creation submits to Basic Knowledge to open the Model Context Protocol session. It carries the representation of the scene context, of the Intent of the User, of the resolved referents, of the constraints of the Goal and of the expressive configuration of the A-User and, when A-User Control so requires, the Action context that Basic Knowledge needs to produce Actions and Process Actions."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/pc-prompt/> ;
     skos:notation "PGM-PCP" ;
     rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/PCPrompt.json> .
-pgm:Proposition a owl:Class ; rdfs:label "Proposition"@en ; skos:definition "Propositions produced by Prompt Creation. A Proposition links a subject to an object through a predicate, with spatial and temporal context where applicable. Intent and Referent Analysis uses Propositions to express the resolution of the referring expressions (pronouns, definite descriptions, demonstratives, deictic gestures); Prompt Contextualisation adds Propositions that represent contextual facts, timing guidance and phrasing constraints."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/proposition/> ;
-    skos:notation "PGM-PRP" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/Proposition.json> ;
-    skos:relatedMatch mmc:Proposition .
 pgm:RankedAudioObjects a owl:Class ; rdfs:label "Ranked Audio Objects"@en ; skos:definition "The Audio Objects of the scene ordered by the salience score computed by Audio Salience Mapping."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/ranked-audio-objects/> ;
     skos:notation "PGM-RAO" ;
     rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/RankedAudioObjects.json> .
@@ -502,12 +492,12 @@ pgm:generatedFrom a owl:ObjectProperty ; rdfs:label "is generated from"@en ; sko
     rdfs:range mmm:Action .
 pgm:modulates a owl:ObjectProperty ; rdfs:label "modulates"@en ; skos:definition "Modulation adapts and aligns a response to the User's Personal Status and to the A-User's Personality."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
     rdfs:domain pgm:Modulation ;
-    rdfs:range pgm:Personality .
+    rdfs:range mmc:PersonalityProfile .
 pgm:adaptsTo a owl:ObjectProperty ; rdfs:label "adapts to"@en ; skos:definition "Modulation adapts a response to the User's Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
     rdfs:domain pgm:Modulation ;
     rdfs:range mmc:PersonalStatus .
 pgm:contextOf a owl:ObjectProperty ; rdfs:label "is part of"@en ; skos:definition "The Context is the part of the metaverse of interest to the A-User in a given Time Cue."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
-    rdfs:domain pgm:Context ;
+    rdfs:domain mmc:Context ;
     rdfs:range mmm:MInstance .
 pgm:pointsTo a owl:ObjectProperty ; rdfs:label "is pointed to by"@en ; skos:definition "A Referent is semantically pointed to or implied by the User's input, gesture, gaze or interaction."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
     rdfs:domain pgm:Referent ;
