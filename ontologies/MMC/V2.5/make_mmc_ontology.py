@@ -251,9 +251,8 @@ FINDINGS = [
     ('EmotionML', 'MPAI-MMC references W3C EmotionML and Ekman. Of Ekman\'s six (the EmotionML "big6"), Anger, Disgust, Fear, Happiness and Sadness are Emotion Categories of MPAI-MMC; Surprise is a Cognitive State Category. The general labels that are EmotionML "everyday categories" are matched by identifier (through the Onyx ontology, which gives EmotionML in OWL).'),
     ('ISO 24617', 'Semantic Relations in Discourse, Discourse Structure Representation, Predicate Role Mapping and the Time Event Data Types follow parts of ISO 24617 (SemAF), which has no OWL form: time relations are related to OWL-Time, semantic roles to PreMOn (PropBank, VerbNet, FrameNet in OWL).'),
     ('No published ontology', 'Cognitive State and Social Attitude (Hobbs and Gordon), the Theory-of-Mind Data Types (Belief, Goal, Intent, Knowledge, Motivation, Proposition) and the Personality Profile (Big Five, HEXACO) have no ontology in common use: they are defined here only.'),
-    ('Other MPAI ontologies', 'MPAI-PAF V1.6 names Personal Status and Entity State as placeholders, MMM-TEC V3.0 references the Personal Status Data Types by schema, XRV-LTP V1.0 defines Personal Status, Cognitive State, Emotion and Social Attitude itself: they can now reference this ontology. Here mmc:PersonalStatus and mmc:EntityState are skos:exactMatch the PAF placeholders.'),
+    ('Other MPAI ontologies', 'MPAI-PAF V1.6 references the Personal Status and Entity State of this ontology by their identifiers (it does not import it, as this ontology imports MPAI-PAF); MMM-TEC V3.0 and XRV-LTP V1.0 import it, for Personal Status, its Factors and, in MMM-TEC, the Summary.'),
 ]
-M('PersonalStatus', ('exactMatch', 'paf:PersonalStatus')); M('EntityState', ('exactMatch', 'paf:EntityState'))
 
 
 def t(x): return f'<{x}>' if x.startswith('http') else (x if ext(x) else f'mmc:{x}')

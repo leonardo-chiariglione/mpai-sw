@@ -1,6 +1,7 @@
 @prefix paf: <https://ontologies.mpai.community/PAF/V1.6/paf#> .
 @prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
 @prefix x3d: <https://www.web3d.org/specifications/X3dOntology4.0#> .
+@prefix mmc: <https://ontologies.mpai.community/MMC/V2.5/mmc#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -59,10 +60,6 @@ paf:Accessory a owl:Class ; rdfs:label "Accessory"@en ; skos:definition "An Acce
     skos:relatedMatch x3d:Shape .
 paf:AccessoryType a owl:Class ; rdfs:label "Accessory Type"@en ; skos:definition "The type of an Accessory: a wearable or attachable element such as clothing, ornaments, or wearable devices."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
     rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
-paf:PersonalStatus a owl:Class ; rdfs:label "Personal Status"@en ; skos:definition "The Personal Status of the Entity an Avatar represents; specified by MPAI-MMC."@en ; dcterms:source "MPAI choice: used by the Portable Avatar, specified by MPAI-MMC, which has no ontology yet"@en ;
-    rdfs:seeAlso <https://mpai.community/standards/mpai-mmc/v2-5/data-types/personal-status/> .
-paf:EntityState a owl:Class ; rdfs:label "Entity State"@en ; skos:definition "The state of the Entity an Avatar represents; specified by MPAI-MMC."@en ; dcterms:source "MPAI choice: used by the Portable Avatar, specified by MPAI-MMC, which has no ontology yet"@en ;
-    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/EntityState.json> .
 paf:MLModelObject a owl:Class ; rdfs:label "ML Model Object"@en ; skos:definition "An ML Model, here for Speech Synthesis; specified by MPAI-AIP."@en ; dcterms:source "MPAI choice: used by the Portable Avatar, specified by MPAI-AIP, which has no ontology yet"@en ;
     rdfs:seeAlso <https://schemas.mpai.community/AIP/V1.0/data/MLModelObject.json> .
 
@@ -120,10 +117,10 @@ paf:hasBodyDescriptors a owl:ObjectProperty ; rdfs:label "has Body Descriptors O
     rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/BodyDescriptorsObject> .
 paf:hasPersonalStatus a owl:ObjectProperty ; rdfs:label "has Personal Status"@en ; skos:definition "The Personal Status of the Entity the Avatar represents."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
-    rdfs:range paf:PersonalStatus .
+    rdfs:range mmc:PersonalStatus .
 paf:hasEntityState a owl:ObjectProperty ; rdfs:label "has Entity State"@en ; skos:definition "The state of the Entity the Avatar represents."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
-    rdfs:range paf:EntityState ;
+    rdfs:range mmc:EntityState ;
     rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/EntityState> .
 paf:hasAccessory a owl:ObjectProperty ; rdfs:label "has Accessory"@en ; skos:definition "The Accessories attached to the Avatar, each with its Space-Time."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;

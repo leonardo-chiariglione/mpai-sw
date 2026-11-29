@@ -52,8 +52,7 @@ mmc:ObjectDescriptors a owl:Class ; rdfs:label "Object Descriptors"@en ; skos:de
 mmc:PersonalStatus a owl:Class ; rdfs:label "Personal Status"@en ; skos:definition "The ensemble of information internal to a person, including Emotion, Cognitive State, and Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
     skos:notation "MMC-EPS" ;
     rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json> ;
-    skos:relatedMatch onyx:EmotionSet ;
-    skos:exactMatch paf:PersonalStatus .
+    skos:relatedMatch onyx:EmotionSet .
 mmc:Pitch a owl:Class ; rdfs:label "Pitch"@en ; skos:definition "The fundamental frequency of Speech. Pitch is the attribute that makes it possible to judge sounds as “higher” and “lower.”"@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
 mmc:RefinedText a owl:Class ; rdfs:label "Refined Text"@en ; skos:definition "The Text resulting from the analysis of the Text produced by Automatic Speech Recognition made by Natural Language Understanding."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
 mmc:SpeechFeatures a owl:Class ; rdfs:label "Speech Features"@en ; skos:definition "Aspects of a speech segment that enable its description and reproduction, e.g., degree of vocal tension, Pitch, etc., and that can be automatically recognised and extracted for speech synthesis or other related purposes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
@@ -152,8 +151,7 @@ mmc:Intent a owl:Class ; rdfs:label "Intent"@en ; skos:definition "The digital r
     rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Intent.json> .
 mmc:EntityState a owl:Class ; rdfs:label "Entity State"@en ; skos:definition "A digital representation of the mental state of an Entity based on the Theory of Mind principle. It models Beliefs, Intentions, Goals, and Knowledge. An Entity State can be Assigned (by a human or another Entity if the Entity is artificial). Inferred (regardless of the human/artificial distinction, for both the inferrer and the inferee). Entity is one of: A Process rendered as a Virtual Human. A Human or a rendered Digital Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/entity-state/> ;
     skos:notation "MMC-EST" ;
-    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/EntityState.json> ;
-    skos:exactMatch paf:EntityState .
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/EntityState.json> .
 mmc:MentalState a owl:Class ; rdfs:label "Mental State"@en ; skos:definition "A state of an Entity modelled by the Theory of Mind: a Belief, a Goal, an Intent, Knowledge or a Motivation."@en ; dcterms:source "MPAI choice: the common class of the Theory-of-Mind Data Types (Entity State page)"@en .
 mmc:EntityPersonalStatus a owl:Class ; rdfs:label "Entity Personal Status"@en ; skos:definition "The Personal Status of an Entity, with its four Modalities."@en ; dcterms:source "MPAI choice: the schema EntityPersonalStatus.json has no page"@en ;
     rdfs:subClassOf mmc:PersonalStatus ;

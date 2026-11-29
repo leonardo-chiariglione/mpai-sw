@@ -11,9 +11,9 @@ Procedure of CIDOC CRM (LRMoo 1.1.1 no longer has F25 Performance Plan); perform
 Virtual Environments, its place. Those identifiers are referenced (skos:closeMatch, skos:relatedMatch); nothing is copied. MovieLabs' Ontology for Media Creation
 is kept for CAE-ASM (the author).
 
-The ontology imports those of MPAI-OSD V1.5, MPAI-PAF V1.6 and MPAI-PTF V1.0, which XRV-LTP references and whose Data Types its schemas take (dcterms:requires);
-Data Types of Standards that have no ontology yet (AIH Biometric Data and Brainwaves, MMC Personal Status, CVE Light Source, TFA Qualifiers) are referenced by their
-schemas. The Data Types of the Real and of the Virtual Environment are one pattern - Data In, Data Out, Operator, Participant and Performance Descriptors and Status,
+The ontology imports those of MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-PTF V1.0 and MPAI-MMC V2.5 (Personal Status and its Factors), which XRV-LTP references and whose
+Data Types its schemas take (dcterms:requires); Data Types that no ontology covers (AIH Biometric Data and Brainwaves, CVE Light Source, TFA Qualifiers) are
+referenced by their schemas. The Data Types of the Real and of the Virtual Environment are one pattern - Data In, Data Out, Operator, Participant and Performance Descriptors and Status,
 Venue Specification - given as kind x environment. Definitions and Data Type definitions are those of the pages read into sources\xrv-pages.json on 2026-11-29.
 
     python ontologies/XRV1/V1.0/make_xrv_ontology.py      -> beside it: xrv.ttl, xrv.owl and xrv-ontology.html (the chapter's content)
@@ -25,9 +25,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 HOST = 'https://ontologies.mpai.community'
 BASE = HOST + '/XRV1/V1.0/xrv#'
-EXT = {'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'ptf': HOST + '/PTF/V1.0/ptf#',
+EXT = {'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'ptf': HOST + '/PTF/V1.0/ptf#', 'mmc': HOST + '/MMC/V2.5/mmc#',
        'lrmoo': 'http://iflastandards.info/ns/lrm/lrmoo/', 'crm': 'http://www.cidoc-crm.org/cidoc-crm/', 'schema': 'https://schema.org/'}
-IMPORTED = ('osd', 'paf', 'ptf')
+IMPORTED = ('osd', 'paf', 'ptf', 'mmc')
 WEB = 'https://mpai.community/standards/mpai-xrv/ltp/v1-0/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
 SCH = 'https://schemas.mpai.community/XRV1/V1.0/data/'
@@ -80,10 +80,6 @@ cls('Controller', 'Controller', [], d('Controller'), DEF)
 # ---- the humans: what the Performance does to them
 cls('Gesture', 'Gesture', [], d('Gesture'), DEF)
 cls('Feature', 'Feature', [], d('Feature'), DEF)
-cls('PersonalStatus', 'Personal Status', [], d('Personal Status') + ' Specified by MPAI-MMC.', DEF, 'https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json')
-cls('CognitiveState', 'Cognitive State', [], re.sub(r'\s*such as:?$', '.', d('Cognitive State')), DEF)
-cls('Emotion', 'Emotion', [], re.sub(r'\s*such as:?$', '.', d('Emotion')), DEF)
-cls('SocialAttitude', 'Social Attitude', [], re.sub(r',?\s*e\.g\.:?$', '.', d('Social Attitude')), DEF)
 cls('VolumetricVisualData', 'Volumetric Visual Data', [], d('Volumetric Visual Data'), DEF)
 
 # ---- 2 the Data Types: the pattern Real/Virtual Environment x kind, and the others
@@ -118,7 +114,7 @@ for slug, p in sorted(PAGES.items()):
     txt = json.dumps(SCHEMAS[schema]); req = []
     for std, name in sorted(set(re.findall(r'schemas\.mpai\.community/([A-Z0-9]+)/V[0-9.]+/data/([A-Za-z0-9]+)\.json', txt))):
         if std == 'OSD': req.append('osd:' + name.replace('3DModel', 'ThreeDModel'))
-        elif std in ('PAF', 'PTF'): req.append(std.lower() + ':' + name)
+        elif std in ('PAF', 'PTF', 'MMC'): req.append(std.lower() + ':' + name)
         elif std != 'XRV1': req.append(f'https://schemas.mpai.community/{std}/' + re.search(rf'{std}/(V[0-9.]+)/data/{name}', txt).group(1) + f'/data/{name}.json')
     title = re.sub(r'^XRV-LTP V1\.0( Data Types?)?\s*[-–]?\s*', '', p['title']).strip() or schema
     cls(schema, title, parents, clean(p['definition']), DT + slug + '/', SCH + schema + '.json', h.rsplit('-V', 1)[0] if h else None, MATCH.get(schema, []), req)
@@ -163,7 +159,6 @@ rel('pointsTo', 'points to', 'CuePoint', 'Cue', 'A Cue Point is a pointer to the
 rel('callsOut', 'calls out', 'Script', 'Action', 'The Script calls out the Real and Virtual Actions.', DEF)
 rel('lists', 'lists the commands of', 'ActionTable', 'Action', 'The Action Table is the list of commands and data needed to execute all Real and Virtual Actions called out in the Script.', DEF)
 rel('conditionedBy', 'is conditioned by', 'CueCondition', None, 'Cue Conditions are defined by the Performance, Participant and Operator Descriptors and Statuses.', DEF)
-rel('combinesStatus', 'combines', 'PersonalStatus', None, 'Personal Status is the combination of Cognitive State, Emotion and Social Attitude.', DEF)
 rel('associates', 'associates', 'ScriptVenueAssociations', 'Script', 'Associations relate measurable elements of the Script (characters, objects, participants, operator consoles) with data sources of the Real and Virtual Venue.', DEF)
 rel('occursDuring', 'occurs during', 'Event', 'Show', 'An Event is an occurrence during a Show that is relevant to the Script.', DT + 'event/')
 rel('ensembleOf', 'is the ensemble of', 'ShowDescriptors', None, 'Show Descriptors are the ensemble of all Performance, Participant and Operator Descriptors and Status from both the Real and Virtual Environment.', DEF)
@@ -172,8 +167,8 @@ rel('specifies', 'specifies', 'VenueSpecification', 'Environment', 'A Venue Spec
 FINDINGS = [
     ('Performance', 'XRV-LTP calls Performance "the set of Performers and Objects ... functional to theatrical production per the Script" and Show "the live theatrical performance": the performance as event of LRMoo (F31 Performance) and schema.org (PerformingArtsEvent) is the Show of XRV-LTP, not its Performance.'),
     ('Scene', 'The Scene of the Cue List (Acts, Scenes, Scene Elements) is a part of a dramatic structure; the Scene of MPAI-OSD is a composition of Objects located according to a Scene Geometry. Two concepts under one name: here "Scene (of a Script)".'),
-    ('Terms of other Standards', 'Avatar (MPAI-PAF), Personal Status, Cognitive State, Emotion and Social Attitude (MPAI-MMC), Audio Object, LiDAR Data and Data (MPAI-OSD), MoCap (MPAI-PAF) are defined by XRV-LTP too. Avatar, Audio Object, LiDAR, Data and MoCap are those of the imported ontologies; the others are defined here until MPAI-MMC has an ontology.'),
-    ('Data Types of Standards without ontology', 'The schemas take Biometric Data and Brainwaves of AIH-HSP V1.1 (not in its ontology, which covers its taxonomies), Personal Status of MPAI-MMC, Light Source of MPAI-CVE and Qualifiers of MPAI-TFA: they are referenced by their schemas.'),
+    ('Terms of other Standards', 'Avatar (MPAI-PAF), Personal Status, Cognitive State, Emotion and Social Attitude (MPAI-MMC), Audio Object, LiDAR Data and Data (MPAI-OSD), MoCap (MPAI-PAF) are defined by XRV-LTP too, in other words: they are those of the imported ontologies.'),
+    ('Data Types no ontology covers', 'The schemas take Biometric Data and Brainwaves of AIH-HSP V1.1 (not in its ontology, which covers its taxonomies), Light Source of MPAI-CVE and Qualifiers of MPAI-TFA: they are referenced by their schemas.'),
     ('Performance Plan', 'LRMoo 1.1.1 (November 2025) no longer has F25 Performance Plan: the Script is related to E29 Design or Procedure of CIDOC CRM.'),
     ('Gesture Attributes', 'The page gives Gesture Attributes the acronym XRV-GSA; the schema GestureAttributes.json has no Header.'),
 ]
@@ -186,7 +181,7 @@ def ttl():
            '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
            f'<{BASE[:-1]}> a owl:Ontology ; rdfs:label "Ontology of XRV-LTP V1.0"@en ; owl:versionIRI <{BASE[:-1]}> ; owl:versionInfo "1.0" ;',
            '    ' + ' ; '.join(f'owl:imports <{EXT[k][:-1]}>' for k in IMPORTED) + ' ;',
-           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by XRV-LTP V1.0, chapter Ontology: the live Performance. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6 and MPAI-PTF V1.0; LRMoo, CIDOC CRM and schema.org terms are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
+           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by XRV-LTP V1.0, chapter Ontology: the live Performance. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-PTF V1.0 and MPAI-MMC V2.5; LRMoo, CIDOC CRM and schema.org terms are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
     def q(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"@en'
     def lit(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
     def src(s): return f'<{s}>' if s.startswith('http') else q(s)
@@ -212,7 +207,7 @@ def chapter():
     e = html.escape
     name = {c[0]: c[1] for c in CLASSES}
     EXTWEB = {'osd': ('MPAI-OSD', 'https://mpai.community/standards/mpai-osd/v1-5/ontology/'), 'paf': ('MPAI-PAF', 'https://mpai.community/standards/mpai-paf/v1-6/ontology/'),
-              'ptf': ('MPAI-PTF', 'https://mpai.community/standards/mpai-ptf/v1-0/ontology/')}
+              'ptf': ('MPAI-PTF', 'https://mpai.community/standards/mpai-ptf/v1-0/ontology/'), 'mmc': ('MPAI-MMC', 'https://mpai.community/standards/mpai-mmc/v2-5/ontology/')}
     def nm(x):
         if x is None: return 'any'
         if isinstance(x, str) and x.startswith('http'): return f'<a href="{e(x)}">{e(x.split("/data/")[0].split("/")[-2] + ": " + x.split("/")[-1][:-5])}</a>'
@@ -239,9 +234,9 @@ def chapter():
              'audience - and the plan it follows. In XRV-LTP the Show is the performance as event, close to F31 Performance of <a href="https://cidoc-crm.org/extensions/lrmoo/">LRMoo</a> '
              '(IFLA and CIDOC CRM) and to TheaterEvent and PerformingArtsEvent of <a href="https://schema.org/PerformingArtsEvent">schema.org</a>; the Script is its plan, related to '
              'E29 Design or Procedure of <a href="https://cidoc-crm.org/">CIDOC CRM</a>; the XR Venue its place. Their identifiers are referenced; nothing is copied.</p>',
-             '<p>XRV-LTP references MPAI-OSD V1.5, MPAI-PAF V1.6 and MPAI-PTF V1.0: this ontology imports their ontologies and uses their elements - the Objects, Scene Descriptors, '
+             '<p>XRV-LTP references MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-PTF V1.0 and MPAI-MMC V2.5: this ontology imports their ontologies and uses their elements - the Objects, Scene Descriptors, '
              'Spatial Attitude, Point of View and Virtual Space of MPAI-OSD, the Avatar, Portable Avatar, Face and Body Descriptors and MoCap Objects of MPAI-PAF, the Data Exchange Metadata '
-             'of MPAI-PTF. The Data Types of the Real and of the Virtual Environment are one pattern - Data In, Data Out, Operator, Participant and Performance Descriptors and Status, '
+             'of MPAI-PTF, the Personal Status, Cognitive State, Emotion and Social Attitude of MPAI-MMC. The Data Types of the Real and of the Virtual Environment are one pattern - Data In, Data Out, Operator, Participant and Performance Descriptors and Status, '
              'Venue Specification - given as kind and environment.</p>',
              f'<p>The ontology in OWL is at <a href="{BASE[:-1]}.owl">{BASE[:-1]}.owl</a> (RDF/XML) and, the same in Turtle, at <a href="{BASE[:-1]}.ttl">{BASE[:-1]}.ttl</a>; '
              'this page and those files say the same thing. Other Standards reference its elements by their identifiers, which begin with ' + e(BASE) + '.</p>']

@@ -1,6 +1,7 @@
 @prefix mmm: <https://ontologies.mpai.community/MMM4/V3.0/mmm#> .
 @prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
 @prefix paf: <https://ontologies.mpai.community/PAF/V1.6/paf#> .
+@prefix mmc: <https://ontologies.mpai.community/MMC/V2.5/mmc#> .
 @prefix odrl: <http://www.w3.org/ns/odrl/2/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix dpv: <https://w3id.org/dpv#> .
@@ -15,8 +16,8 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://ontologies.mpai.community/MMM4/V3.0/mmm> a owl:Ontology ; rdfs:label "Ontology of MMM-TEC V3.0"@en ; owl:versionIRI <https://ontologies.mpai.community/MMM4/V3.0/mmm> ; owl:versionInfo "3.0" ;
-    owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:imports <https://ontologies.mpai.community/PAF/V1.6/paf> ;
-    dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5 and MPAI-PAF V1.6; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .
+    owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:imports <https://ontologies.mpai.community/PAF/V1.6/paf> ; owl:imports <https://ontologies.mpai.community/MMC/V2.5/mmc> ;
+    dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6 and MPAI-MMC V2.5; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .
 
 mmm:Item a owl:Class ; rdfs:label "Item"@en ; skos:definition "A Data Type representing a perceptible or abstract object in an M-Instance referenced by a unique Identifier and describing its capabilities, qualifier(s), metadata, Processes that hold Rights on the Item, and links it to an M-Environment if relevant."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     skos:notation "MMM-ITM" ;
@@ -447,8 +448,6 @@ mmm:SimpleContract a owl:Class ; rdfs:label "Simple Contract"@en ; skos:definiti
     skos:notation "MMM-SCT" ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/SimpleContract.json> ;
     rdfs:seeAlso <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/simple-contract/> .
-mmm:Summary a owl:Class ; rdfs:label "Summary"@en ; skos:definition "An Item representing a text-based abridged outline of the utterance(s) of one or more Entities represented by their User ID and including Space-Time, Text, and Personal Statuses."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
-    rdfs:subClassOf mmm:Item .
 mmm:Transaction a owl:Class ; rdfs:label "Transaction"@en ; skos:definition "A data type representing the transfer of digital assets, rights, or values among participants in an MPAI-MMM ecosystem. A Transaction records the identifiers of the involved parties, the assets or processes being transacted, the values exchanged, and the metadata required for traceability, validation, and auditing."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Item ;
     skos:notation "MMM-TRA" ;
@@ -695,6 +694,9 @@ mmm:representsHuman a owl:ObjectProperty ; rdfs:label "represents"@en ; skos:def
 mmm:personaOf a owl:ObjectProperty ; rdfs:label "represents"@en ; skos:definition "A Persona is a Model representing a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:Persona ;
     rdfs:range osd:Human .
+mmm:displays a owl:ObjectProperty ; rdfs:label "displays"@en ; skos:definition "MM-PropertyChange modifies the characteristics of an Item, displaying a specific Personal Status if the Item is a Persona."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+    rdfs:domain mmm:Persona ;
+    rdfs:range mmc:PersonalStatus .
 mmm:referencesHuman a owl:ObjectProperty ; rdfs:label "references"@en ; skos:definition "An Account uniquely references a human registered with an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:Account ;
     rdfs:range osd:Human .

@@ -118,18 +118,6 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#PersonalStatus">
-    <rdfs:label xml:lang="en">Personal Status</rdfs:label>
-    <skos:definition xml:lang="en">The Personal Status of the Entity an Avatar represents; specified by MPAI-MMC.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: used by the Portable Avatar, specified by MPAI-MMC, which has no ontology yet</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/personal-status/"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#EntityState">
-    <rdfs:label xml:lang="en">Entity State</rdfs:label>
-    <skos:definition xml:lang="en">The state of the Entity an Avatar represents; specified by MPAI-MMC.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: used by the Portable Avatar, specified by MPAI-MMC, which has no ontology yet</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/EntityState.json"/>
-  </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#MLModelObject">
     <rdfs:label xml:lang="en">ML Model Object</rdfs:label>
     <skos:definition xml:lang="en">An ML Model, here for Speech Synthesis; specified by MPAI-AIP.</skos:definition>
@@ -245,7 +233,7 @@
     <skos:definition xml:lang="en">The Personal Status of the Entity the Avatar represents.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PersonalStatus"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
   </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#hasEntityState">
     <rdfs:label xml:lang="en">has Entity State</rdfs:label>
@@ -253,7 +241,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/EntityState"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#EntityState"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EntityState"/>
   </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#hasAccessory">
     <rdfs:label xml:lang="en">has Accessory</rdfs:label>

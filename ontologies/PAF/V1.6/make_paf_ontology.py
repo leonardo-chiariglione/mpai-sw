@@ -6,8 +6,9 @@ Objects, the 3D Model Object of the Avatar, the Multimodal Scene Descriptors of 
 Visual, 3D Model) are OSD's. What is MPAI-PAF's - the Avatar, the Portable Avatar, the Face and the Body and their Descriptors Objects, the Animation, MoCap and
 Texture Map, the Head Model, the Accessories - is defined here, from the pages of MPAI-PAF V1.6 read on 2026-11-29 into sources\paf-pages.json.
 Where the X3D Ontology 4.0 of the Web3D Consortium (https://www.web3d.org/specifications/X3dOntology4.0, with the H-Anim humanoid, ISO/IEC 19774) has a close
-concept, it is referenced by its identifier (skos:relatedMatch); nothing is copied. Personal Status and Entity State (MPAI-MMC) and the ML Model Object (MPAI-AIP)
-have no ontology yet: they are named here and point to their Standards.
+concept, it is referenced by its identifier (skos:relatedMatch); nothing is copied. Personal Status and Entity State are those of the ontology of MPAI-MMC V2.5,
+referenced by their identifiers (not imported: the MPAI-MMC ontology imports this one); the ML Model Object (MPAI-AIP) has no ontology yet: it is named here and
+points to its Standard.
 
     python ontologies/PAF/V1.6/make_paf_ontology.py      -> beside it: paf.owl, paf.ttl and paf-ontology.html (the chapter's content)
 """
@@ -22,7 +23,7 @@ DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
 SCH = 'https://schemas.mpai.community/PAF/V1.6/data/'
 OSDWEB = 'https://mpai.community/standards/mpai-osd/v1-5/'
 MMC, AIP = 'https://mpai.community/standards/mpai-mmc/v2-5/data-types/', 'https://mpai.community/standards/mpai-aip/'
-EXT = {'osd': OSD, 'x3d': 'https://www.web3d.org/specifications/X3dOntology4.0#'}
+EXT = {'osd': OSD, 'x3d': 'https://www.web3d.org/specifications/X3dOntology4.0#', 'mmc': HOST + '/MMC/V2.5/mmc#'}
 CHOICE = 'MPAI choice'
 
 PAGES = {p['slug']: p for p in json.load(open(os.path.join(HERE, 'sources', 'paf-pages.json'), encoding='utf-8'))['pages']}
@@ -54,8 +55,6 @@ cls('HeadModel', 'Head Model', [], pdef('head-model'), page('head-model'), SCH +
 cls('Accessory', 'Accessory', [], pdef('accessory'), page('accessory'), SCH + 'Accessory.json', 'PAF-ACC', [('relatedMatch', 'x3d:Shape')])
 cls('AccessoryType', 'Accessory Type', [], 'The type of an Accessory: a wearable or attachable element such as clothing, ornaments, or wearable devices.', page('accessory'), SCH + 'Accessory.json#/properties/Type')
 # terms of other MPAI Standards that have no ontology yet: named here, pointing to their Standards
-cls('PersonalStatus', 'Personal Status', [], 'The Personal Status of the Entity an Avatar represents; specified by MPAI-MMC.', CHOICE + ': used by the Portable Avatar, specified by MPAI-MMC, which has no ontology yet', MMC + 'personal-status/')
-cls('EntityState', 'Entity State', [], 'The state of the Entity an Avatar represents; specified by MPAI-MMC.', CHOICE + ': used by the Portable Avatar, specified by MPAI-MMC, which has no ontology yet', 'https://schemas.mpai.community/MMC/V2.5/data/EntityState.json')
 cls('MLModelObject', 'ML Model Object', [], 'An ML Model, here for Speech Synthesis; specified by MPAI-AIP.', CHOICE + ': used by the Portable Avatar, specified by MPAI-AIP, which has no ontology yet', 'https://schemas.mpai.community/AIP/V1.0/data/MLModelObject.json')
 
 ACC = ['belt', 'bracelet', 'braces', 'cloth', 'earrings', 'eyewear', 'footwear', 'gloves', 'hairtie', 'hat', 'necklace', 'piercing', 'pin', 'ring', 'sash', 'scarf', 'shawl', 'socks', 'stockings', 'tie', 'watch']
@@ -77,8 +76,8 @@ RELATIONS = [
     ('hasSpeechModel', 'has speech model', 'PortableAvatar', 'MLModelObject', 'An ML Model for Speech Synthesis, or its ID.', page('portable-avatar'), PA + '#/properties/MLModelOrMLModelID'),
     ('hasFaceDescriptors', 'has Face Descriptors Object', 'PortableAvatar', 'FaceDescriptorsObject', 'The Face Descriptors Object of the Avatar: descriptive (of a human) or generative (of a machine).', page('portable-avatar'), PA + '#/properties/FaceDescriptorsObject'),
     ('hasBodyDescriptors', 'has Body Descriptors Object', 'PortableAvatar', 'BodyDescriptorsObject', 'The Body Descriptors Object of the Avatar: descriptive (of a human) or generative (of a machine).', page('portable-avatar'), PA + '#/properties/BodyDescriptorsObject'),
-    ('hasPersonalStatus', 'has Personal Status', 'PortableAvatar', 'PersonalStatus', 'The Personal Status of the Entity the Avatar represents.', page('portable-avatar'), None),
-    ('hasEntityState', 'has Entity State', 'PortableAvatar', 'EntityState', 'The state of the Entity the Avatar represents.', page('portable-avatar'), PA + '#/properties/EntityState'),
+    ('hasPersonalStatus', 'has Personal Status', 'PortableAvatar', 'mmc:PersonalStatus', 'The Personal Status of the Entity the Avatar represents.', page('portable-avatar'), None),
+    ('hasEntityState', 'has Entity State', 'PortableAvatar', 'mmc:EntityState', 'The state of the Entity the Avatar represents.', page('portable-avatar'), PA + '#/properties/EntityState'),
     ('hasAccessory', 'has Accessory', 'PortableAvatar', 'Accessory', 'The Accessories attached to the Avatar, each with its Space-Time.', page('portable-avatar'), PA + '#/properties/Accessories'),
     ('ofAccessoryType', 'is of type', 'Accessory', 'AccessoryType', 'An Accessory identifies its type.', page('accessory'), SCH + 'Accessory.json#/properties/Type'),
     ('describesFace', 'describes', 'FaceDescriptorsObject', 'Face', 'Face Descriptors Data represent the features of the Face of an Entity.', page('face-descriptors-object'), SCH + 'FaceDescriptorsObject.json'),
@@ -175,6 +174,7 @@ def chapter():
         if x is None: return 'any'
         if x.startswith('osd:'): return f'<a href="{e(OSDWEB)}ontology/">MPAI-OSD: {e(OSDNAME.get(x, x[4:]))}</a>'
         if x.startswith('x3d:'): return f'<a href="{e(ref(x))}">X3D: {e(x[4:])}</a>'
+        if x.startswith('mmc:'): return f'<a href="https://mpai.community/standards/mpai-mmc/v2-5/ontology/">MPAI-MMC: {e({"mmc:PersonalStatus": "Personal Status", "mmc:EntityState": "Entity State"}.get(x, x[4:]))}</a>'
         return e(name.get(x, x))
     def src(s):
         if not s.startswith('http'): return e(s)
@@ -188,8 +188,9 @@ def chapter():
              'An element marked <em>MPAI choice</em> has no definition of its own in this Technical Specification; the reason is given.</p>',
              f'<p>A Portable Avatar is made of Data Types of MPAI-OSD V1.5 - Space-Time, Spatial Attitude, Selector, Text and Speech Objects, the 3D Model Object of the Avatar, '
              f'the Multimodal Scene Descriptors of the scene. This ontology imports the <a href="{OSDWEB}ontology/">ontology of MPAI-OSD V1.5</a> and uses its elements; the terms '
-             'that both Standards define (Human, Digital Human, Visual, 3D Model) are those of MPAI-OSD. Personal Status and Entity State (MPAI-MMC) and the ML Model Object (MPAI-AIP) '
-             'have no ontology yet: they are named here and point to their Standards. Where the X3D Ontology 4.0 of the Web3D Consortium - with the H-Anim humanoid, ISO/IEC 19774 - '
+             'that both Standards define (Human, Digital Human, Visual, 3D Model) are those of MPAI-OSD. Personal Status and Entity State are those of the '
+             '<a href="https://mpai.community/standards/mpai-mmc/v2-5/ontology/">ontology of MPAI-MMC V2.5</a>, referenced by their identifiers; the ML Model Object (MPAI-AIP) '
+             'has no ontology yet: it is named here and points to its Standard. Where the X3D Ontology 4.0 of the Web3D Consortium - with the H-Anim humanoid, ISO/IEC 19774 - '
              'has a close concept, it is referenced by its identifier.</p>',
              f'<p>The ontology in OWL is at <a href="{BASE[:-1]}.owl">{BASE[:-1]}.owl</a> (RDF/XML) and, the same in Turtle, at <a href="{BASE[:-1]}.ttl">{BASE[:-1]}.ttl</a>; '
              'this page and those files say the same thing. Other Standards reference its elements by their identifiers, which begin with ' + e(BASE) + '.</p>']

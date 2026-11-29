@@ -7,7 +7,7 @@ M-Instance; Items are moved between the Universe and the Metaverse; Assets are p
 Definitions of MMM-TEC V3.0 (one table for MMM-ARC and MMM-TEC), the Data Types and Process Actions of its pages and schemas.
 
 The Objects, Scenes, Locations and Space-Time Data Types are of MPAI-OSD V1.5, the Avatar and Animation Object of MPAI-PAF V1.6: this ontology imports their
-ontologies. Personal Status and its Factors (MPAI-MMC V2.5), Qualifiers (MPAI-TFA V1.5) and the Acoustic Profile and Audio Source (CAE-ASM V1.0) are referenced.
+ontologies, and that of MPAI-MMC V2.5 for Personal Status, its Factors and the Summary. Qualifiers (MPAI-TFA V1.5) and the Acoustic Profile and Audio Source (CAE-ASM V1.0) are referenced.
 Where a concept of another ontology is close, it is given by its identifier (skos:closeMatch / skos:relatedMatch); nothing is copied:
   W3C ODRL 2.2 (rights, permissions, prohibitions, duties, agreements)   http://www.w3.org/ns/odrl/2/
   W3C PROV-O (provenance, agents)                                        http://www.w3.org/ns/prov#
@@ -27,10 +27,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 HOST = 'https://ontologies.mpai.community'
 BASE = HOST + '/MMM4/V3.0/mmm#'
-EXT = {'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'odrl': 'http://www.w3.org/ns/odrl/2/', 'prov': 'http://www.w3.org/ns/prov#', 'dpv': 'https://w3id.org/dpv#',
+EXT = {'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'mmc': HOST + '/MMC/V2.5/mmc#', 'odrl': 'http://www.w3.org/ns/odrl/2/', 'prov': 'http://www.w3.org/ns/prov#', 'dpv': 'https://w3id.org/dpv#',
        'sosa': 'http://www.w3.org/ns/sosa/', 'org': 'http://www.w3.org/ns/org#', 'cred': 'https://www.w3.org/2018/credentials#', 'geo': 'http://www.opengis.net/ont/geosparql#', 'schema': 'https://schema.org/'}
 EXTNAME = {'odrl': 'ODRL', 'prov': 'PROV-O', 'dpv': 'DPV', 'sosa': 'SOSA', 'org': 'ORG', 'cred': 'VC', 'geo': 'GeoSPARQL', 'schema': 'schema.org'}
-IMPORTED = ('osd', 'paf')
+IMPORTED = ('osd', 'paf', 'mmc')
 WEB = 'https://mpai.community/standards/mpai-mmm/tec/v3-0/'
 DEF, DT, PA = WEB + 'definitions/', WEB + 'data-types/', WEB + 'process-actions/'
 SCH = 'https://schemas.mpai.community/MMM4/V3.0/'
@@ -68,7 +68,7 @@ OWNED_ITEMS = {'Basic Object': 'osd:BasicObject', 'Basic Scene Descriptors': 'os
                'Object': 'osd:Object', 'Orientation': 'osd:Orientation', 'Point of View': 'osd:PointOfView', 'Position': 'osd:Position', 'Scene Descriptors': 'osd:SceneDescriptors',
                'Scene Geometry': 'osd:SceneGeometry', 'Space-Time': 'osd:SpaceTime', 'Spatial Attitude': 'osd:SpatialAttitude', 'Time': 'osd:Time'}
 MMC = 'https://schemas.mpai.community/MMC/V2.5/data/'
-MMC_ITEMS = {'Personal Status': MMC + 'PersonalStatus.json', 'Cognitive State': MMC + 'CognitiveState.json', 'Emotion': MMC + 'Emotion.json', 'Social Attitude': MMC + 'SocialAttitude.json'}
+MMC_ITEMS = {'Personal Status': 'mmc:PersonalStatus', 'Cognitive State': 'mmc:CognitiveState', 'Emotion': 'mmc:Emotion', 'Social Attitude': 'mmc:SocialAttitude', 'Summary': 'mmc:Summary'}
 ACTION_ALIAS = {'MM-Anim': 'MM-Animate', 'MM-PropertyChange': 'Property Change', 'Change': 'Rights Change'}
 
 CLASSES = {}
@@ -289,6 +289,7 @@ rel('appliesTo', 'applies to', 'Rules', 'ProcessKind', 'A Rule includes a Proces
 rel('prohibits', 'prohibits', 'Penalty', 'Action', 'A Penalty is the set of Actions and Process Actions a Process is prohibited from performing as a result of its non-compliance.')
 rel('representsHuman', 'represents', 'User', 'osd:Human', 'A User is a Process representing a human.')
 rel('personaOf', 'represents', 'Persona', 'osd:Human', 'A Persona is a Model representing a human.')
+rel('displays', 'displays', 'Persona', 'mmc:PersonalStatus', 'MM-PropertyChange modifies the characteristics of an Item, displaying a specific Personal Status if the Item is a Persona.')
 rel('referencesHuman', 'references', 'Account', 'osd:Human', 'An Account uniquely references a human registered with an M-Instance.')
 rel('includesProfile', 'includes', 'Account', 'PersonalProfile', 'An Account includes the IDs of the human\'s Personal Profile, Processes and their Internal Rights.')
 rel('includesProcess', 'includes', 'Account', 'Process', 'An Account includes the IDs of the human\'s Processes.')
@@ -365,7 +366,7 @@ def ttl():
            '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
            f'<{BASE[:-1]}> a owl:Ontology ; rdfs:label "Ontology of MMM-TEC V3.0"@en ; owl:versionIRI <{BASE[:-1]}> ; owl:versionInfo "3.0" ;',
            '    ' + ' ; '.join(f'owl:imports <{EXT[k][:-1]}>' for k in IMPORTED) + ' ;',
-           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5 and MPAI-PAF V1.6; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
+           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6 and MPAI-MMC V2.5; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
     for c in CLASSES.values():
         L = [f'mmm:{c["id"]} a owl:Class ; rdfs:label {q(c["name"])} ; skos:definition {q(c["dfn"])} ; dcterms:source {src(c["src"])}'] + [f'rdfs:subClassOf {t(p)}' for p in c['parents']]
         if c.get('alias'): L.append(f'skos:altLabel {q(c["alias"])}')
@@ -394,7 +395,7 @@ def ttl():
 def chapter():
     e = html.escape
     name = {c['id']: c['name'] for c in CLASSES.values()}
-    EXTWEB = {'osd': ('MPAI-OSD', 'https://mpai.community/standards/mpai-osd/v1-5/ontology/'), 'paf': ('MPAI-PAF', 'https://mpai.community/standards/mpai-paf/v1-6/ontology/')}
+    EXTWEB = {'osd': ('MPAI-OSD', 'https://mpai.community/standards/mpai-osd/v1-5/ontology/'), 'paf': ('MPAI-PAF', 'https://mpai.community/standards/mpai-paf/v1-6/ontology/'), 'mmc': ('MPAI-MMC', 'https://mpai.community/standards/mpai-mmc/v2-5/ontology/')}
     def words(n): return re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', n).replace('Three D', '3D')
     def nm(x):
         if x is None: return 'any'
@@ -419,7 +420,7 @@ def chapter():
              'Technical Specification; the reason is given.</p>',
              '<p>Processes - Apps, Devices, Services and Users - perform Actions on Items in M-Instances, as their Rights let them and under the Rules of the M-Instance; Items go from the Universe '
              'to the Metaverse and back; Assets are posted, licensed and transacted with Values in Wallets. The Objects, Scenes, Locations and the Space-Time Data Types are of MPAI-OSD V1.5, the '
-             'Avatar and the Animation Object of MPAI-PAF V1.6: this ontology imports their ontologies (Table 6). Personal Status and its Factors (MPAI-MMC), the Qualifiers (MPAI-TFA) and the '
+             'Avatar and the Animation Object of MPAI-PAF V1.6, Personal Status, its Factors and the Summary of MPAI-MMC V2.5: this ontology imports their ontologies (Table 6). The Qualifiers (MPAI-TFA) and the '
              'Acoustic Profile and Audio Source (CAE-ASM) are referenced by their schemas.</p>',
              '<p>Where a concept of another ontology is close, it is given by its identifier: rights, permissions, prohibitions, duties and agreements of W3C '
              '<a href="https://www.w3.org/TR/odrl-vocab/">ODRL</a>, provenance and agents of <a href="https://www.w3.org/TR/prov-o/">PROV-O</a>, personal data of '
