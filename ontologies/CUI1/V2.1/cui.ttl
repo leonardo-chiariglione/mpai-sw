@@ -1,0 +1,353 @@
+@prefix cui: <https://ontologies.mpai.community/CUI1/V2.1/cui#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ontologies.mpai.community/CUI1/V2.1/cui> a owl:Ontology ; rdfs:label "Ontology of CUI-CPP V2.1"@en ; owl:versionIRI <https://ontologies.mpai.community/CUI1/V2.1/cui> ; owl:versionInfo "2.1" ;
+    dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/> ; rdfs:comment "Specified by CUI-CPP V2.1, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+cui:Company a owl:Class ; rdfs:label "Company"@en ; skos:definition "The company being assessed by a CUI-CPP implementation."@en ; dcterms:source "MPAI choice: used throughout the Definitions (\"the Company being assessed\"), not defined on its own"@en .
+cui:CompanyDefault a owl:Class ; rdfs:label "Company Default"@en ; skos:definition "The status of a company who has failed to make full and timely payments on its obligations."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:BusinessDiscontinuity a owl:Class ; rdfs:label "Business Discontinuity"@en ; skos:definition "An interruption of the operations of a company for a period of time less than 2% of the Prediction Horizon."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:PredictionHorizon a owl:Class ; rdfs:label "Prediction Horizon"@en ; skos:definition "Number of months for which Company Performance Prediction is sought."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    skos:notation "CUI-PRH" .
+cui:CompanyPerformancePrediction a owl:Class ; rdfs:label "Company Performance Prediction"@en ; skos:definition "The set of Organisation Descriptors, Primary Default Descriptors, Primary Discontinuity Descriptors, and Secondary Discontinuity Probability."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:Descriptors a owl:Class ; rdfs:label "Descriptors"@en ; skos:definition "Data describing a Company, produced from its Statements or by the processing of the AIMs of CUI-CPP."@en ; dcterms:source "MPAI choice: the common class of the six Descriptors of the Definitions"@en .
+cui:FinancialDescriptors a owl:Class ; rdfs:label "Financial Descriptors"@en ; skos:definition "Data produced based on a set of accounting principles driving maintenance and reporting of company accounts so that financial statements can be consistent, transparent, and comparable across companies."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Descriptors ;
+    skos:notation "CUI-FND" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/FinancialDescriptors.json> .
+cui:GovernanceDescriptors a owl:Class ; rdfs:label "Governance Descriptors"@en ; skos:definition "A set of indices/parameters that are used to assess the adequacy of the organisational model."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Descriptors ;
+    skos:notation "CUI-GVD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/GovernanceDescriptors.json> .
+cui:OrganisationDescriptors a owl:Class ; rdfs:label "Organisation Descriptors"@en ; skos:definition "A set of indices/parameters that include a Company Assessment and a vector of numbers representing the importance of a particular Governance Descriptor on the Company Assessment."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Descriptors ;
+    skos:notation "CUI-ORD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/OrganisationDescriptors.json> .
+cui:PrimaryDefaultDescriptors a owl:Class ; rdfs:label "Primary Default Descriptors"@en ; skos:definition "The Primary Default Probability, and two vectors of numbers representing the importance of a particular Governance Descriptor and of a particular Financial Descriptor on the Primary Default Probability."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Descriptors ;
+    skos:notation "CUI-DFD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/PrimaryDefaultDescriptors.json> .
+cui:PrimaryDiscontinuityDescriptors a owl:Class ; rdfs:label "Primary Discontinuity Descriptors"@en ; skos:definition "A vector of Primary Discontinuity Probabilities for each Machine Learning Model processing a Risk, and a matrix of numbers representing the importance of Governance Descriptors and Financial Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Descriptors ;
+    skos:notation "CUI-DSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json> .
+cui:PrimaryRiskDescriptors a owl:Class ; rdfs:label "Primary Risk Descriptors"@en ; skos:definition "Descriptors provided by the Company being assessed about the Risks for which compliant Machine Learning Modules are available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Descriptors ;
+    skos:notation "CUI-PRD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/PrimaryRiskDescriptors.json> .
+cui:CyberRiskDescriptors a owl:Class ; rdfs:label "Cyber Risk Descriptors"@en ; skos:definition "The Primary Risk Descriptors of Cyber Risk."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/primary-risk-descriptors/> ;
+    rdfs:subClassOf cui:PrimaryRiskDescriptors ;
+    skos:notation "CUI-YRD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/CyberRiskDescriptors.json> .
+cui:ClimateRiskDescriptors a owl:Class ; rdfs:label "Climate Risk Descriptors"@en ; skos:definition "The Primary Risk Descriptors of Climate Risk."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/primary-risk-descriptors/> ;
+    rdfs:subClassOf cui:PrimaryRiskDescriptors ;
+    skos:notation "CUI-LRD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/ClimateRiskDescriptors.json> .
+cui:SecondaryDiscontinuityProbability a owl:Class ; rdfs:label "Secondary Discontinuity Probability"@en ; skos:definition "The probability that a company being assessed with an MPAI-CUI implementation suffers from a discontinuity in its business operations."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    skos:notation "CUI-SRP" .
+cui:Statements a owl:Class ; rdfs:label "Statements"@en ; skos:definition "What the Company being assessed states about itself."@en ; dcterms:source "MPAI choice: the common class of the four Statements of the Definitions"@en .
+cui:FinancialStatements a owl:Class ; rdfs:label "Financial Statements"@en ; skos:definition "Statements by the Company being assessed about Company financial data."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Statements ;
+    skos:notation "CUI-FNS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/FinancialStatements.json> .
+cui:GovernanceStatements a owl:Class ; rdfs:label "Governance Statements"@en ; skos:definition "Statements by the Company being assessed about Company governance."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Statements ;
+    skos:notation "CUI-GVS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/GovernanceStatements.json> .
+cui:PrimaryRiskStatements a owl:Class ; rdfs:label "Primary Risk Statements"@en ; skos:definition "Statements by the Company being assessed about the Risks for which compliant Machine Learning Modules are available in the CUI-CAP."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Statements ;
+    skos:notation "CUI-PRS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/PrimaryRiskStatements.json> .
+cui:CyberRiskStatements a owl:Class ; rdfs:label "Cyber Risk Statements"@en ; skos:definition "The Primary Risk Statements about Cyber Risk."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/cyber-risk-statements/> ;
+    rdfs:subClassOf cui:PrimaryRiskStatements ;
+    skos:notation "CUI-YRS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/CyberRiskStatements.json> .
+cui:ClimateRiskStatements a owl:Class ; rdfs:label "Climate Risk Statements"@en ; skos:definition "The Primary Risk Statements about Climate Risk."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/climate-risk-statements/> ;
+    rdfs:subClassOf cui:PrimaryRiskStatements ;
+    skos:notation "CUI-LRS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/ClimateRiskStatements.json> .
+cui:SecondaryRiskStatements a owl:Class ; rdfs:label "Secondary Risk Statements"@en ; skos:definition "Statements by the Company being assessed about the Company-perceived first level Risks of the Risk Taxonomy: self-assessed Company Risks for which an AI Module is not available or may not be used."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Statements ;
+    skos:notation "CUI-SRS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .
+cui:SecondaryRiskStatement a owl:Class ; rdfs:label "Secondary Risk Statement"@en ; skos:definition "What the Company states about one Risk: its Impact, Probability and Severity, each on the scale none, Low, Medium, High, and its Retention."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .
+cui:SecondaryRiskMatrix a owl:Class ; rdfs:label "Secondary Risk Matrix"@en ; skos:definition "The matrix that defines, for each Risk for which an AIM is not available, the characteristics affecting the Company Business Continuity: Occurrence, Impact, Severity and Retention."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    skos:notation "CUI-SRM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:RiskRating a owl:Class ; rdfs:label "Risk Rating"@en ; skos:definition "A row of the Secondary Risk Matrix: the Occurrence, Impact, Severity and Retention of one Risk."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:RiskAssessment a owl:Class ; rdfs:label "Risk Assessment"@en ; skos:definition "Attributes indicating the internal company assessment that measure potential or existing Vertical Risks, and their impact on the Business Continuity."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:RiskTaxonomy a owl:Class ; rdfs:label "Risk Taxonomy"@en ; skos:definition "The classification of the Risks: in Areas, the Areas in categories, the categories in Risks."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    skos:notation "CUI-RKT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:Risk a owl:Class ; rdfs:label "Risk"@en ; skos:definition "An entity classified by the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:PrimaryRisk a owl:Class ; rdfs:label "Primary Risk"@en ; skos:definition "Risk whose impact is estimated based on an available trained AI model."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Risk .
+cui:SecondaryRisk a owl:Class ; rdfs:label "Secondary Risk"@en ; skos:definition "Risk whose impact is estimated based on Prediction Result Perturbation processing because a trained AI model is not available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Risk .
+cui:VerticalRisk a owl:Class ; rdfs:label "Vertical Risk"@en ; skos:definition "A risk that must be understood in a specific context/domain of the business."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Risk .
+cui:SeismicRisk a owl:Class ; rdfs:label "Seismic Risk"@en ; skos:definition "The measure of the possible losses associated with the behaviour of a building or structure in likely earthquakes."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Risk .
+cui:BusinessRisk a owl:Class ; rdfs:label "Business Risk"@en ; skos:definition "A Risk of the Business Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:Risk ;
+    skos:notation "Business Area" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area> .
+cui:ClimateRisk a owl:Class ; rdfs:label "Climate Risk"@en ; skos:definition "Risk of financial loss, disruption, or damage, caused by the occurrence of extreme weather events; in the Risk Taxonomy, a Risk of the Climate Area."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Risk ;
+    skos:notation "Climate Area" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area> .
+cui:CyberRisk a owl:Class ; rdfs:label "Cyber Risk"@en ; skos:definition "Risk of financial loss, disruption, or damage, caused by the failure of the digital technologies due to unauthorised access, use, disclosure, disruption, modification, or destruction of the systems; in the Risk Taxonomy, a Risk of the Cyber Area."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:subClassOf cui:Risk ;
+    skos:notation "Cyber Area" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area> .
+cui:ScaleValue a owl:Class ; rdfs:label "Scale Value"@en ; skos:definition "A value of one of the ordered scales of the Secondary Risk Matrix and of the Secondary Risk Statements."@en ; dcterms:source "MPAI choice: the common class of the four scales, so that their values can be ordered"@en .
+cui:OccurrenceLevel a owl:Class ; rdfs:label "Occurrence"@en ; skos:definition "The likelihood of the Risk happening, measured with three possible outcomes."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:subClassOf cui:ScaleValue ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:ImpactLevel a owl:Class ; rdfs:label "Impact"@en ; skos:definition "The extent of damage or disruption that would result if the Risk occurred, on a scale of three."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:subClassOf cui:ScaleValue ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:SeverityLevel a owl:Class ; rdfs:label "Severity"@en ; skos:definition "The impact of a Risk on the ability of the Company to deliver compliant products to the customer, on the internal efficiency, and in damage to people, to the environment or to property, measured by the estimated time needed to restore normal business activities; five values."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:subClassOf cui:ScaleValue ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:StatementLevel a owl:Class ; rdfs:label "Statement Level"@en ; skos:definition "The scale on which the Company states the Impact, Probability and Severity of a Risk: none, Low, Medium, High."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:subClassOf cui:ScaleValue ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .
+cui:RiskManagementRisk a owl:Class ; rdfs:label "Risk Management Risk"@en ; skos:definition "A Risk of the category \"Risk Managements\" of the Business Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:BusinessRisk ;
+    skos:notation "Risk Managements" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Risk%20Managements> .
+cui:FinanceRisk a owl:Class ; rdfs:label "Finance Risk"@en ; skos:definition "A Risk of the category \"Finance\" of the Business Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:BusinessRisk ;
+    skos:notation "Finance" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Finance> .
+cui:StrategicOperationalRisk a owl:Class ; rdfs:label "Strategic/Operational Risk"@en ; skos:definition "A Risk of the category \"Strategic/Operational\" of the Business Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:BusinessRisk ;
+    skos:notation "Strategic/Operational" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Strategic/Operational> .
+cui:ComplianceRisk a owl:Class ; rdfs:label "Compliance Risk"@en ; skos:definition "A Risk of the category \"Compliance\" of the Business Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:BusinessRisk ;
+    skos:notation "Compliance" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Compliance> .
+cui:PhysicalRisk a owl:Class ; rdfs:label "Physical Risk"@en ; skos:definition "A Risk of the category \"Physical Risks\" of the Climate Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:ClimateRisk ;
+    skos:notation "Physical Risks" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area/properties/Physical%20Risks> .
+cui:TransitionalRisk a owl:Class ; rdfs:label "Transitional Risk"@en ; skos:definition "A Risk of the category \"Transitional Risks\" of the Climate Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:ClimateRisk ;
+    skos:notation "Transitional Risks" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area/properties/Transitional%20Risks> .
+cui:EsgRisk a owl:Class ; rdfs:label "ESG Risk"@en ; skos:definition "A Risk of the category \"ESG\" of the Climate Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:ClimateRisk ;
+    skos:notation "ESG" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area/properties/ESG> .
+cui:DigitalisationRisk a owl:Class ; rdfs:label "Digitalisation Risk"@en ; skos:definition "A Risk of the category \"Digitalisation\" of the Cyber Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:CyberRisk ;
+    skos:notation "Digitalisation" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Digitalisation> .
+cui:EmbeddedSystemsAndIotRisk a owl:Class ; rdfs:label "Embedded Systems & IoT Risk"@en ; skos:definition "A Risk of the category \"Embedded Systems & IoT\" of the Cyber Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:CyberRisk ;
+    skos:notation "Embedded Systems & IoT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Embedded%20Systems%20&%20IoT> .
+cui:CyberSecurityRisk a owl:Class ; rdfs:label "Cyber Security Risk"@en ; skos:definition "A Risk of the category \"Cyber\" of the Cyber Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:CyberRisk ;
+    skos:notation "Cyber" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Cyber> .
+cui:LegalRisk a owl:Class ; rdfs:label "Legal Risk"@en ; skos:definition "A Risk of the category \"Legal\" of the Cyber Area of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:subClassOf cui:CyberRisk ;
+    skos:notation "Legal" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Legal> .
+
+cui:states a owl:ObjectProperty ; rdfs:label "states"@en ; rdfs:domain cui:Company ; rdfs:range cui:Statements ; skos:definition "The Company being assessed makes Statements about itself."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:describes a owl:ObjectProperty ; rdfs:label "describes"@en ; rdfs:domain cui:Descriptors ; rdfs:range cui:Company ; skos:definition "Descriptors describe the Company being assessed."@en ; dcterms:source "MPAI choice: what the Descriptors of the Definitions are about"@en .
+cui:comprises a owl:ObjectProperty ; rdfs:label "comprises"@en ; rdfs:domain cui:CompanyPerformancePrediction ; rdfs:range cui:Descriptors ; skos:definition "A Company Performance Prediction is the set of Organisation Descriptors, Primary Default Descriptors, Primary Discontinuity Descriptors and Secondary Discontinuity Probability."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:comprisesProbability a owl:ObjectProperty ; rdfs:label "comprises"@en ; rdfs:domain cui:CompanyPerformancePrediction ; rdfs:range cui:SecondaryDiscontinuityProbability ; skos:definition "A Company Performance Prediction includes the Secondary Discontinuity Probability."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:forHorizon a owl:ObjectProperty ; rdfs:label "is sought for"@en ; rdfs:domain cui:CompanyPerformancePrediction ; rdfs:range cui:PredictionHorizon ; skos:definition "A Company Performance Prediction is sought for a number of months, its Prediction Horizon."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:probabilityOfDefault a owl:ObjectProperty ; rdfs:label "gives the probability of"@en ; rdfs:domain cui:PrimaryDefaultDescriptors ; rdfs:range cui:CompanyDefault ; skos:definition "Primary Default Descriptors give the Primary Default Probability: the probability of Company Default."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/PrimaryDefaultDescriptors.json> .
+cui:probabilityOfDiscontinuity a owl:ObjectProperty ; rdfs:label "gives the probability of"@en ; rdfs:domain cui:PrimaryDiscontinuityDescriptors ; rdfs:range cui:BusinessDiscontinuity ; skos:definition "Primary Discontinuity Descriptors give, for each Machine Learning Model processing a Risk, the probability of Business Discontinuity."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json> .
+cui:secondaryProbabilityOf a owl:ObjectProperty ; rdfs:label "is the probability of"@en ; rdfs:domain cui:SecondaryDiscontinuityProbability ; rdfs:range cui:BusinessDiscontinuity ; skos:definition "The Secondary Discontinuity Probability is the probability that the Company suffers from a discontinuity in its business operations."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:aboutPrimaryRisk a owl:ObjectProperty ; rdfs:label "is about"@en ; rdfs:domain cui:PrimaryRiskDescriptors ; rdfs:range cui:PrimaryRisk ; skos:definition "Primary Risk Descriptors are about the Risks for which compliant Machine Learning Modules are available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/PrimaryRiskDescriptors.json> .
+cui:aboutRisk a owl:ObjectProperty ; rdfs:label "is about"@en ; rdfs:domain cui:SecondaryRiskStatement ; rdfs:range cui:Risk ; skos:definition "A Secondary Risk Statement is about one Risk of the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .
+cui:hasStatement a owl:ObjectProperty ; rdfs:label "has Statement"@en ; rdfs:domain cui:SecondaryRiskStatements ; rdfs:range cui:SecondaryRiskStatement ; skos:definition "The Secondary Risk Statements are a Statement for each Risk."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .
+cui:statedImpact a owl:ObjectProperty ; rdfs:label "has stated Impact"@en ; rdfs:domain cui:SecondaryRiskStatement ; rdfs:range cui:StatementLevel ; skos:definition "The extent of damage or disruption that would result if the Risk occurred."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .
+cui:statedProbability a owl:ObjectProperty ; rdfs:label "has stated Probability"@en ; rdfs:domain cui:SecondaryRiskStatement ; rdfs:range cui:StatementLevel ; skos:definition "The likelihood or chance of a risk event occurring."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .
+cui:statedSeverity a owl:ObjectProperty ; rdfs:label "has stated Severity"@en ; rdfs:domain cui:SecondaryRiskStatement ; rdfs:range cui:StatementLevel ; skos:definition "The severity of the consequences."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .
+cui:statedRetention a owl:DatatypeProperty ; rdfs:label "has stated Retention"@en ; rdfs:domain cui:SecondaryRiskStatement ; rdfs:range xsd:decimal ; skos:definition "The percentage of the potential effect of the Risk which is retained in the Company, i.e., not transferred to a third party such as an insurance company."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .
+cui:hasRating a owl:ObjectProperty ; rdfs:label "has Rating"@en ; rdfs:domain cui:SecondaryRiskMatrix ; rdfs:range cui:RiskRating ; skos:definition "The Secondary Risk Matrix has a row for each Risk for which an AIM is not available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:rates a owl:ObjectProperty ; rdfs:label "rates"@en ; rdfs:domain cui:RiskRating ; rdfs:range cui:SecondaryRisk ; skos:definition "A Risk Rating is about one Risk for which an AIM is not available."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:hasOccurrence a owl:ObjectProperty ; rdfs:label "has Occurrence"@en ; rdfs:domain cui:RiskRating ; rdfs:range cui:OccurrenceLevel ; skos:definition "The likelihood of the Risk happening."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:hasImpact a owl:ObjectProperty ; rdfs:label "has Impact"@en ; rdfs:domain cui:RiskRating ; rdfs:range cui:ImpactLevel ; skos:definition "The extent of damage or disruption that would result if the Risk occurred."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:hasSeverity a owl:ObjectProperty ; rdfs:label "has Severity"@en ; rdfs:domain cui:RiskRating ; rdfs:range cui:SeverityLevel ; skos:definition "The impact of the Risk measured by the estimated time needed to restore normal business activities."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:hasRetention a owl:DatatypeProperty ; rdfs:label "has Retention"@en ; rdfs:domain cui:RiskRating ; rdfs:range xsd:decimal ; skos:definition "The percentage of the potential effect of the Risk which is retained in the Company."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:classifiedBy a owl:ObjectProperty ; rdfs:label "is classified by"@en ; rdfs:domain cui:Risk ; rdfs:range cui:RiskTaxonomy ; skos:definition "A Risk is an entity classified by the Risk Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:assesses a owl:ObjectProperty ; rdfs:label "assesses"@en ; rdfs:domain cui:RiskAssessment ; rdfs:range cui:VerticalRisk ; skos:definition "A Risk Assessment measures potential or existing Vertical Risks and their impact on Business Continuity."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/> .
+cui:higherThan a owl:ObjectProperty ; rdfs:label "is higher than"@en ; rdfs:domain cui:ScaleValue ; rdfs:range cui:ScaleValue ; skos:definition "A value of a scale is higher than the next one of the same scale, in the order the page gives."@en ; dcterms:source "MPAI choice: the order in which the scales are given"@en .
+
+cui:RiskFundamentalMarkets a owl:NamedIndividual, cui:RiskManagementRisk ; rdfs:label "Fundamental Markets"@en ; skos:notation "Fundamental Markets" ; skos:definition "The Risk \"Fundamental Markets\" of the Risk Taxonomy, in the category \"Risk Management Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:TheftRisk a owl:NamedIndividual, cui:RiskManagementRisk ; rdfs:label "Theft Risk"@en ; skos:notation "Theft Risk" ; skos:definition "The Risk \"Theft Risk\" of the Risk Taxonomy, in the category \"Risk Management Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:FireRisk a owl:NamedIndividual, cui:RiskManagementRisk ; rdfs:label "Fire Risk"@en ; skos:notation "Fire Risk" ; skos:definition "The Risk \"Fire Risk\" of the Risk Taxonomy, in the category \"Risk Management Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskLegislativePolicy a owl:NamedIndividual, cui:RiskManagementRisk ; rdfs:label "Legislative/Policy"@en ; skos:notation "Legislative/Policy" ; skos:definition "The Risk \"Legislative/Policy\" of the Risk Taxonomy, in the category \"Risk Management Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskKeyman a owl:NamedIndividual, cui:RiskManagementRisk ; rdfs:label "Keyman"@en ; skos:notation "Keyman" ; skos:definition "The Risk \"Keyman\" of the Risk Taxonomy, in the category \"Risk Management Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskKeyCustomers a owl:NamedIndividual, cui:RiskManagementRisk ; rdfs:label "Key Customers"@en ; skos:notation "Key Customers" ; skos:definition "The Risk \"Key Customers\" of the Risk Taxonomy, in the category \"Risk Management Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:ExchangeRateRisk a owl:NamedIndividual, cui:FinanceRisk ; rdfs:label "Exchange rate risk"@en ; skos:notation "Exchange rate risk" ; skos:definition "The Risk \"Exchange rate risk\" of the Risk Taxonomy, in the category \"Finance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:InterestRateRisk a owl:NamedIndividual, cui:FinanceRisk ; rdfs:label "Interest rate risk"@en ; skos:notation "Interest rate risk" ; skos:definition "The Risk \"Interest rate risk\" of the Risk Taxonomy, in the category \"Finance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskCreditFromBanks a owl:NamedIndividual, cui:FinanceRisk ; rdfs:label "Credit from banks"@en ; skos:notation "Credit from banks" ; skos:definition "The Risk \"Credit from banks\" of the Risk Taxonomy, in the category \"Finance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskFluctuationInRawMaterialPrices a owl:NamedIndividual, cui:FinanceRisk ; rdfs:label "Fluctuation in raw material prices"@en ; skos:notation "Fluctuation in raw material prices" ; skos:definition "The Risk \"Fluctuation in raw material prices\" of the Risk Taxonomy, in the category \"Finance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskCreditFromThirdParties a owl:NamedIndividual, cui:FinanceRisk ; rdfs:label "Credit from third parties"@en ; skos:notation "Credit from third parties" ; skos:definition "The Risk \"Credit from third parties\" of the Risk Taxonomy, in the category \"Finance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskContractualConstraintsDeliveries a owl:NamedIndividual, cui:StrategicOperationalRisk ; rdfs:label "Contractual constraints – deliveries"@en ; skos:notation "Contractual constraints – deliveries" ; skos:definition "The Risk \"Contractual constraints – deliveries\" of the Risk Taxonomy, in the category \"Strategic/Operational Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskProductCompliance a owl:NamedIndividual, cui:StrategicOperationalRisk ; rdfs:label "Product compliance"@en ; skos:notation "Product compliance" ; skos:definition "The Risk \"Product compliance\" of the Risk Taxonomy, in the category \"Strategic/Operational Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskNewSuccessfulCompetitors a owl:NamedIndividual, cui:StrategicOperationalRisk ; rdfs:label "New successful competitors"@en ; skos:notation "New successful competitors" ; skos:definition "The Risk \"New successful competitors\" of the Risk Taxonomy, in the category \"Strategic/Operational Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskRevocationOfDistributionConcessionContracts a owl:NamedIndividual, cui:StrategicOperationalRisk ; rdfs:label "Revocation of distribution/concession contracts"@en ; skos:notation "Revocation of distribution/concession contracts" ; skos:definition "The Risk \"Revocation of distribution/concession contracts\" of the Risk Taxonomy, in the category \"Strategic/Operational Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskSuppliers a owl:NamedIndividual, cui:StrategicOperationalRisk ; rdfs:label "Suppliers"@en ; skos:notation "Suppliers" ; skos:definition "The Risk \"Suppliers\" of the Risk Taxonomy, in the category \"Strategic/Operational Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskCreditFromMembers a owl:NamedIndividual, cui:StrategicOperationalRisk ; rdfs:label "Credit from members"@en ; skos:notation "Credit from members" ; skos:definition "The Risk \"Credit from members\" of the Risk Taxonomy, in the category \"Strategic/Operational Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskGovernance a owl:NamedIndividual, cui:ComplianceRisk ; rdfs:label "Governance"@en ; skos:notation "Governance" ; skos:definition "The Risk \"Governance\" of the Risk Taxonomy, in the category \"Compliance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskConflictOfInterest a owl:NamedIndividual, cui:ComplianceRisk ; rdfs:label "Conflict of interest"@en ; skos:notation "Conflict of interest" ; skos:definition "The Risk \"Conflict of interest\" of the Risk Taxonomy, in the category \"Compliance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:CorporateGroupRisk a owl:NamedIndividual, cui:ComplianceRisk ; rdfs:label "Corporate group risk"@en ; skos:notation "Corporate group risk" ; skos:definition "The Risk \"Corporate group risk\" of the Risk Taxonomy, in the category \"Compliance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskThirdPartyProtection a owl:NamedIndividual, cui:ComplianceRisk ; rdfs:label "Third party protection"@en ; skos:notation "Third party protection" ; skos:definition "The Risk \"Third party protection\" of the Risk Taxonomy, in the category \"Compliance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskEmployeeDirectorCollaboratorProtection a owl:NamedIndividual, cui:ComplianceRisk ; rdfs:label "Employee/Director/Collaborator protection"@en ; skos:notation "Employee/Director/Collaborator protection" ; skos:definition "The Risk \"Employee/Director/Collaborator protection\" of the Risk Taxonomy, in the category \"Compliance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:ComplicityRisk a owl:NamedIndividual, cui:ComplianceRisk, cui:EsgRisk ; rdfs:label "Complicity risk"@en ; skos:notation "Complicity risk" ; skos:definition "The Risk \"Complicity risk\" of the Risk Taxonomy, in the categories \"Compliance Risk\" and \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskRespectForHumanRights a owl:NamedIndividual, cui:ComplianceRisk ; rdfs:label "Respect for human rights"@en ; skos:notation "Respect for human rights" ; skos:definition "The Risk \"Respect for human rights\" of the Risk Taxonomy, in the category \"Compliance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:TaxAccountingErrorRisk a owl:NamedIndividual, cui:ComplianceRisk ; rdfs:label "Tax accounting error risk"@en ; skos:notation "Tax accounting error risk" ; skos:definition "The Risk \"Tax accounting error risk\" of the Risk Taxonomy, in the category \"Compliance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskCounterfeitingAndSabotage a owl:NamedIndividual, cui:ComplianceRisk ; rdfs:label "Counterfeiting & Sabotage"@en ; skos:notation "Counterfeiting & Sabotage" ; skos:definition "The Risk \"Counterfeiting & Sabotage\" of the Risk Taxonomy, in the category \"Compliance Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskBusinessInterruptionNaturalEvents a owl:NamedIndividual, cui:PhysicalRisk ; rdfs:label "Business interruption - natural events"@en ; skos:notation "Business interruption - natural events" ; skos:definition "The Risk \"Business interruption - natural events\" of the Risk Taxonomy, in the category \"Physical Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskOfNaturalDisasters a owl:NamedIndividual, cui:PhysicalRisk ; rdfs:label "Risk of natural disasters"@en ; skos:notation "Risk of natural disasters" ; skos:definition "The Risk \"Risk of natural disasters\" of the Risk Taxonomy, in the category \"Physical Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskSeismicEvents a owl:NamedIndividual, cui:PhysicalRisk ; rdfs:label "Seismic events"@en ; skos:notation "Seismic events" ; skos:definition "The Risk \"Seismic events\" of the Risk Taxonomy, in the category \"Physical Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskFloods a owl:NamedIndividual, cui:PhysicalRisk ; rdfs:label "Floods"@en ; skos:notation "Floods" ; skos:definition "The Risk \"Floods\" of the Risk Taxonomy, in the category \"Physical Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskEmissionOfHarmfulGases a owl:NamedIndividual, cui:TransitionalRisk ; rdfs:label "Emission of harmful gases"@en ; skos:notation "Emission of harmful gases" ; skos:definition "The Risk \"Emission of harmful gases\" of the Risk Taxonomy, in the category \"Transitional Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskEnvironmentPollution a owl:NamedIndividual, cui:TransitionalRisk ; rdfs:label "Environment/Pollution"@en ; skos:notation "Environment/Pollution" ; skos:definition "The Risk \"Environment/Pollution\" of the Risk Taxonomy, in the category \"Transitional Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskEnergyManagement a owl:NamedIndividual, cui:TransitionalRisk ; rdfs:label "Energy management"@en ; skos:notation "Energy management" ; skos:definition "The Risk \"Energy management\" of the Risk Taxonomy, in the category \"Transitional Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskMarketDemand a owl:NamedIndividual, cui:TransitionalRisk ; rdfs:label "Market demand"@en ; skos:notation "Market demand" ; skos:definition "The Risk \"Market demand\" of the Risk Taxonomy, in the category \"Transitional Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskWaterManagement a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Water Management"@en ; skos:notation "Water Management" ; skos:definition "The Risk \"Water Management\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskWasteManagement a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Waste Management"@en ; skos:notation "Waste Management" ; skos:definition "The Risk \"Waste Management\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskStakeholderInvolvement a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Stakeholder Involvement"@en ; skos:notation "Stakeholder Involvement" ; skos:definition "The Risk \"Stakeholder Involvement\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskWorkplaceSafetyAndHygiene a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Workplace Safety & Hygiene"@en ; skos:notation "Workplace Safety & Hygiene" ; skos:definition "The Risk \"Workplace Safety & Hygiene\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskRelationshipsAndWorkingConditions a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Relationships & Working Conditions"@en ; skos:notation "Relationships & Working Conditions" ; skos:definition "The Risk \"Relationships & Working Conditions\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:DiscriminationRisk a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Discrimination Risk"@en ; skos:notation "Discrimination Risk" ; skos:definition "The Risk \"Discrimination Risk\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskGdpr a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "GDPR"@en ; skos:notation "GDPR" ; skos:definition "The Risk \"GDPR\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskCorruptionPrevention a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Corruption Prevention"@en ; skos:notation "Corruption Prevention" ; skos:definition "The Risk \"Corruption Prevention\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskAntiMoneyLaundering a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Anti-Money Laundering"@en ; skos:notation "Anti-Money Laundering" ; skos:definition "The Risk \"Anti-Money Laundering\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskViolationOfNationalRegulations a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Violation of national regulations"@en ; skos:notation "Violation of national regulations" ; skos:definition "The Risk \"Violation of national regulations\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskImageAndEthics a owl:NamedIndividual, cui:EsgRisk ; rdfs:label "Image & Ethics"@en ; skos:notation "Image & Ethics" ; skos:definition "The Risk \"Image & Ethics\" of the Risk Taxonomy, in the category \"ESG Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskDataLossAndBackup a owl:NamedIndividual, cui:DigitalisationRisk, cui:EmbeddedSystemsAndIotRisk ; rdfs:label "Data Loss and Backup"@en ; skos:notation "Data Loss and Backup" ; skos:definition "The Risk \"Data Loss and Backup\" of the Risk Taxonomy, in the categories \"Digitalisation Risk\" and \"Embedded Systems & IoT Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskBusinessInterruptionItEvents a owl:NamedIndividual, cui:DigitalisationRisk ; rdfs:label "Business interruption - IT events"@en ; skos:notation "Business interruption - IT events" ; skos:definition "The Risk \"Business interruption - IT events\" of the Risk Taxonomy, in the category \"Digitalisation Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskCredentialLoss a owl:NamedIndividual, cui:DigitalisationRisk ; rdfs:label "Credential loss"@en ; skos:notation "Credential loss" ; skos:definition "The Risk \"Credential loss\" of the Risk Taxonomy, in the category \"Digitalisation Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskOfUnauthorizedAccess a owl:NamedIndividual, cui:EmbeddedSystemsAndIotRisk, cui:CyberSecurityRisk ; rdfs:label "Risk of unauthorized access"@en ; skos:notation "Risk of unauthorized access" ; skos:definition "The Risk \"Risk of unauthorized access\" of the Risk Taxonomy, in the categories \"Embedded Systems & IoT Risk\" and \"Cyber Security Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskOfEnablingRemoteTools a owl:NamedIndividual, cui:CyberSecurityRisk ; rdfs:label "Risk of enabling remote tools"@en ; skos:notation "Risk of enabling remote tools" ; skos:definition "The Risk \"Risk of enabling remote tools\" of the Risk Taxonomy, in the category \"Cyber Security Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskAiAct a owl:NamedIndividual, cui:LegalRisk ; rdfs:label "AI act"@en ; skos:notation "AI act" ; skos:definition "The Risk \"AI act\" of the Risk Taxonomy, in the category \"Legal Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:RiskAccessibilityAct a owl:NamedIndividual, cui:LegalRisk ; rdfs:label "Accessibility act"@en ; skos:notation "Accessibility act" ; skos:definition "The Risk \"Accessibility act\" of the Risk Taxonomy, in the category \"Legal Risk\"."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json> .
+cui:OccurrenceHigh a owl:NamedIndividual, cui:OccurrenceLevel ; rdfs:label "High"@en ; skos:notation "High" ; skos:definition "The risk is expected to occur."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> ;
+    cui:higherThan cui:OccurrenceMedium .
+cui:OccurrenceMedium a owl:NamedIndividual, cui:OccurrenceLevel ; rdfs:label "Medium"@en ; skos:notation "Medium" ; skos:definition "The risk may occur at some time."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> ;
+    cui:higherThan cui:OccurrenceLow .
+cui:OccurrenceLow a owl:NamedIndividual, cui:OccurrenceLevel ; rdfs:label "Low"@en ; skos:notation "Low" ; skos:definition "The risk may occur only in exceptional circumstances or is unlikely to occur."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:ImpactMajor a owl:NamedIndividual, cui:ImpactLevel ; rdfs:label "Major"@en ; skos:notation "Major" ; skos:definition "Company processes and/or products and services are altered significantly."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> ;
+    cui:higherThan cui:ImpactModerate .
+cui:ImpactModerate a owl:NamedIndividual, cui:ImpactLevel ; rdfs:label "Moderate"@en ; skos:notation "Moderate" ; skos:definition "Some minor changes in the company processes and/or products and services."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> ;
+    cui:higherThan cui:ImpactMinor .
+cui:ImpactMinor a owl:NamedIndividual, cui:ImpactLevel ; rdfs:label "Minor"@en ; skos:notation "Minor" ; skos:definition "Relatively minor changes in the Company processes, and/or products and services."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:SeveritySerious a owl:NamedIndividual, cui:SeverityLevel ; rdfs:label "Serious"@en ; skos:notation "Serious" ; skos:definition "Very important consequences on the conformity of products or the impossibility of delivery; damage to people, the environment or important damage to property. Estimated recovery time greater than 15 days."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> ;
+    cui:higherThan cui:SeverityVeryRelevant .
+cui:SeverityVeryRelevant a owl:NamedIndividual, cui:SeverityLevel ; rdfs:label "Very relevant"@en ; skos:notation "Very relevant" ; skos:definition "Very important consequences on the conformity of the products or the impossibility of their delivery; no damage to persons, marginal damage to the environment or major property damage. Estimated recovery time from 4 to 14 days."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> ;
+    cui:higherThan cui:SeverityRelevant .
+cui:SeverityRelevant a owl:NamedIndividual, cui:SeverityLevel ; rdfs:label "Relevant"@en ; skos:notation "Relevant" ; skos:definition "Significant consequences on product conformity or on-time delivery; substantial loss of internal efficiency; no damage to people and the environment but possible major damage to property. Estimated recovery time from 3 to 10 days."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> ;
+    cui:higherThan cui:SeverityNotVeryRelevant .
+cui:SeverityNotVeryRelevant a owl:NamedIndividual, cui:SeverityLevel ; rdfs:label "Not very relevant"@en ; skos:notation "Not very relevant" ; skos:definition "Minor impacts on the ability to deliver compliant products; marginal loss of internal efficiency; no damage to people, environment, or property. Estimated recovery time from 2 to 5 days."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> ;
+    cui:higherThan cui:SeverityIrrelevant .
+cui:SeverityIrrelevant a owl:NamedIndividual, cui:SeverityLevel ; rdfs:label "Irrelevant"@en ; skos:notation "Irrelevant" ; skos:definition "No impact on the ability to deliver compliant products; no loss of internal efficiency; no damage to people, environment, or property. Estimated recovery time from 1 to 8 hours."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json> .
+cui:StatedHigh a owl:NamedIndividual, cui:StatementLevel ; rdfs:label "High"@en ; skos:notation "High" ; skos:definition "The highest value of the scale."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> ;
+    cui:higherThan cui:StatedMedium .
+cui:StatedMedium a owl:NamedIndividual, cui:StatementLevel ; rdfs:label "Medium"@en ; skos:notation "Medium" ; skos:definition "The middle value of the scale."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> ;
+    cui:higherThan cui:StatedLow .
+cui:StatedLow a owl:NamedIndividual, cui:StatementLevel ; rdfs:label "Low"@en ; skos:notation "Low" ; skos:definition "The lowest value of the scale that is not none."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> ;
+    cui:higherThan cui:StatedNone .
+cui:StatedNone a owl:NamedIndividual, cui:StatementLevel ; rdfs:label "none"@en ; skos:notation "none" ; skos:definition "The Risk has no Impact, Probability or Severity."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json> .

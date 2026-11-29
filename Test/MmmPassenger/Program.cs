@@ -59,13 +59,14 @@ if (groundAt >= 0 && groundAt + 2 < args.Length)
     }
     for (var i = 0; i < 60; i++)
     {
-        var onGround = await SeenAsync();
-        if (new[] { "Alpha", "Beta", "Gamma" }.All(n => onGround.Contains($"CAV-{n}-Vehicle"))) { Console.WriteLine("Alpha, Beta and Gamma are on the Entrance Plaza."); break; }
-        if (i % 10 == 0)
+
+        if (i % 10 == 0)          // also when the vehicles are there: a CAV whose program ended is brought back by the operator
         {
             using var call = new HttpRequestMessage(HttpMethod.Post, "/viewer/ground/cavs"); call.Headers.Authorization = new("Bearer", token);
             Console.WriteLine($"The CAVs: {await (await http.SendAsync(call)).Content.ReadAsStringAsync()}");
         }
+        var onGround = await SeenAsync();
+        if (new[] { "Alpha", "Beta", "Gamma" }.All(n => onGround.Contains($"CAV-{n}-Vehicle"))) { Console.WriteLine("Alpha, Beta and Gamma are on the Entrance Plaza."); await Task.Delay(5000); break; }
         await Task.Delay(3000);
     }
     var seenGround = (await user.InboxAsync()).Select(m => m.ID).ToHashSet();

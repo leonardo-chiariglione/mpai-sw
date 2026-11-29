@@ -1,0 +1,562 @@
+@prefix aih: <https://ontologies.mpai.community/AIH1/V1.1/aih#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/AIH1/V1.1/aih> a owl:Ontology ; rdfs:label "Ontology of AIH-HSP V1.1"@en ; owl:versionIRI <https://ontologies.mpai.community/AIH1/V1.1/aih> ; owl:versionInfo "1.1" ;
+    dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/> ; rdfs:comment "Specified by AIH-HSP V1.1, chapter Ontology. Every element has its source; elements marked MPAI choice say why. Terms of the W3C Data Privacy Vocabulary are referenced by their identifiers."@en .
+
+aih:HealthSecurePlatform a owl:Class ; rdfs:label "Health Secure Platform"@en ; skos:definition "The ICT platform offering AIH services."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:HealthBackEnd a owl:Class ; rdfs:label "Health Back End"@en ; skos:definition "The part of the Health Secure Platform collecting, storing, and processing health data, and carrying out Federated Learning functions on the AI Models from the Front End."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    skos:notation "HBE" .
+aih:HealthFrontEnd a owl:Class ; rdfs:label "Health Front End"@en ; skos:definition "The end-user devices collecting and processing personal health data and updating the AI Models received from the Health Secure Platform Back End."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    skos:notation "HFE" .
+aih:HealthDevice a owl:Class ; rdfs:label "Health Device"@en ; skos:definition "A device from which a Health Front End receives the Health Data of its End User."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/health-data/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/HealthData.json> .
+aih:FederatedLearningSystem a owl:Class ; rdfs:label "Federated Learning System"@en ; skos:definition "The system aggregating the data describing each of the AIH Model Instances for the update of a global Model for AIH system-wide distribution."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    skos:notation "FLS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/FederatedLearn.json> .
+aih:ExternalSource a owl:Class ; rdfs:label "External Source"@en ; skos:definition "A platform other than the Health Secure Platform from which the Health Back End may collect subsidiary data for health-related predictions."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:SecureDataVault a owl:Class ; rdfs:label "Secure Data Vault"@en ; skos:definition "A repository that holds several types of data in an encrypted format; access to the data is controlled by the user through the presentation of appropriate credentials."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:Blockchain a owl:Class ; rdfs:label "Blockchain"@en ; skos:definition "A shared immutable ledger stored on a peer-to-peer network of computers."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:SmartContract a owl:Class ; rdfs:label "Smart Contract"@en ; skos:definition "A Program stored on a Blockchain that runs when activated by an external entity, e.g., a User or another Smart Contract."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:Service a owl:Class ; rdfs:label "Service"@en ; skos:definition "Software functionality, or a set of software functionalities, such as the retrieval of specified information or the execution of a set of operations."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:Token a owl:Class ; rdfs:label "Token"@en ; skos:definition "Service-specific Data provided by the Back End to a User who registers with the Back End to enable the User to access specific Services."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/tokens/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/Tokens.json> .
+aih:User a owl:Class ; rdfs:label "User"@en ; skos:definition "Any entity involved in or accessing the Health Secure Platform."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/UserProfile.json> .
+aih:EndUser a owl:Class ; rdfs:label "End User"@en ; skos:definition "The holder of a Health Front End instance; individual who interacts with the AIH platform, primarily via a personal device, providing personal health data and receiving personalised data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:subClassOf aih:User ;
+    skos:notation "End User" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> ;
+    skos:closeMatch <https://w3id.org/dpv#DataSubject> .
+aih:ThirdPartyUser a owl:Class ; rdfs:label "Third-Party User"@en ; skos:definition "An Entity - excluding the AIH System and the End User - accessing the Health Back End to process some stored AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:subClassOf aih:User ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ThirdPartyUserProfile.json> .
+aih:DataUserRole a owl:Class ; rdfs:label "Data User Role"@en ; skos:definition "The role a User has towards the AIH Data of an End User."@en ; dcterms:source "MPAI choice: the Data Users of the taxonomy are of two kinds - roles and kinds of entity - which a User may combine (a Clinical Entity authorised by an End User)"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> .
+aih:AuthorisedEntity a owl:Class ; rdfs:label "Authorised Entity"@en ; skos:definition "Entity that has been authorised by an End User to process some of their AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:ThirdPartyUser ;
+    skos:notation "Authorised Entity" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> .
+aih:Caregiver a owl:Class ; rdfs:label "Caregiver"@en ; skos:definition "Health providers that interact with the Health Secure Platform to provide health and care services to specific End Users (nurses, caregivers, etc.)."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:ThirdPartyUser ;
+    skos:notation "Caregiver" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> .
+aih:EntityKind a owl:Class ; rdfs:label "Entity Kind"@en ; skos:definition "The kind of entity a Third-Party User is."@en ; dcterms:source "MPAI choice: the second axis of the Data Users of the taxonomy (see Data User Role)"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> .
+aih:NonProfitEntity a owl:Class ; rdfs:label "Non-Profit Entity"@en ; skos:definition "Entity that is non-profit, e.g., a university."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:ThirdPartyUser ;
+    skos:notation "Non-Profit Entity" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> ;
+    skos:closeMatch <https://w3id.org/dpv#NonProfitOrganisation> .
+aih:ProfitEntity a owl:Class ; rdfs:label "Profit Entity"@en ; skos:definition "Entity that is for profit, e.g., a pharmaceutical company."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:ThirdPartyUser ;
+    skos:notation "Profit Entity" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> ;
+    skos:closeMatch <https://w3id.org/dpv#ForProfitOrganisation> .
+aih:ClinicalEntity a owl:Class ; rdfs:label "Clinical Entity"@en ; skos:definition "Entity that looks after the health of patients."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:ThirdPartyUser ;
+    skos:notation "Clinical Entity" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> ;
+    skos:closeMatch <https://w3id.org/dpv#HealthcareOrganisation> .
+aih:HealthData a owl:Class ; rdfs:label "Health Data"@en ; skos:definition "End User's Data received by a Health Front End from a Health Device."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/health-data/> ;
+    skos:notation "AIH-HLD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/HealthData.json> .
+aih:AIHData a owl:Class ; rdfs:label "AIH Data"@en ; skos:definition "Data that a Health Front End produces by combining Health Data with a Model Licence; it may be processed locally and then sent to the Health Back End."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data/> ;
+    skos:notation "AIH-AHD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHData.json> .
+aih:ProcessedAIHData a owl:Class ; rdfs:label "Processed AIH Data"@en ; skos:definition "AIH Data that has undergone processing by an AIH Data Processing AIM designed to perform transformative procedures such as extract features, assess disease evolution, etc."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:subClassOf aih:AIHData .
+aih:TimeSeriesData a owl:Class ; rdfs:label "Time Series Data"@en ; skos:definition "A collection of data points collected over time (e.g., heartbeats per minute, brain electrical activity, electrocardiogram)."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:PersonallyIdentifiableInformation a owl:Class ; rdfs:label "Personally Identifiable Information"@en ; skos:definition "Any data that can be used to distinguish or trace an individual's identity, either alone or when combined with other information."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    skos:notation "PII" ;
+    skos:closeMatch <https://w3id.org/dpv#PersonalData> .
+aih:Provenance a owl:Class ; rdfs:label "Provenance"@en ; skos:definition "A record trail that accounts for the origin of a piece of data together with an explanation of how and why it got to the present place."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:AIHDataObject a owl:Class ; rdfs:label "AIH Data Object"@en ; skos:definition "The data of a kind that AIH Data carries, identified by its Data Type (an AIH Data Class)."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataClass> .
+aih:BehaviouralSignalObject a owl:Class ; rdfs:label "Behavioural Signal Object"@en ; skos:definition "Observable human behavioural activity captured through sensors or digital interaction systems."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:AIHDataObject ;
+    skos:notation "AIH-BSO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/BehaviouralSignalObject.json> .
+aih:ClinicalRecordObject a owl:Class ; rdfs:label "Clinical Record Object"@en ; skos:definition "Symbolic health information such as diagnoses, observations, procedures, medications, and laboratory results."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:AIHDataObject ;
+    skos:notation "AIH-CRO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ClinicalRecordObject.json> .
+aih:EHRObject a owl:Class ; rdfs:label "EHR Object"@en ; skos:definition "Electronic Health Record of a person."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:AIHDataObject ;
+    skos:notation "AIH-EHO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/EHRObject.json> .
+aih:MedicalImagingObject a owl:Class ; rdfs:label "Medical Imaging Object"@en ; skos:definition "Spatially organised visual representations of anatomical or functional structures."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:AIHDataObject ;
+    skos:notation "AIH-MDI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/MedicalImagingObject.json> .
+aih:OmicsObject a owl:Class ; rdfs:label "Omics Object"@en ; skos:definition "Molecular-level biological information derived from assays such as whole-genome sequencing, whole-exome sequencing, etc."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:AIHDataObject ;
+    skos:notation "AIH-GOM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/OmicsObject.json> .
+aih:PhysiologicalSignalObject a owl:Class ; rdfs:label "Physiological Signal Object"@en ; skos:definition "Biosignals captured from physiological processes whose primary structure is a sampled temporal sequence representing time-series measurements acquired from sensors."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:AIHDataObject ;
+    skos:notation "AIH-PSO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/PhysiologicalSignalObject.json> .
+aih:NeurophysiologicalSignalObject a owl:Class ; rdfs:label "Neurophysiological Signal Object"@en ; skos:definition "Biosignals captured from neural or neuro-cognitive processes."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:AIHDataObject ;
+    skos:notation "AIH-NSO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/NeurophysiologicalSignalObject.json> .
+aih:ECGObject a owl:Class ; rdfs:label "ECG Object"@en ; skos:definition "Electrical activity of the heart recorded over time."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:PhysiologicalSignalObject ;
+    skos:notation "AIH-ECO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ECGObject.json> .
+aih:EEGObject a owl:Class ; rdfs:label "EEG Object"@en ; skos:definition "Electrical activity of the brain recorded over time."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:subClassOf aih:NeurophysiologicalSignalObject ;
+    skos:notation "AIH-EEO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/EEGObject.json> .
+aih:Licence a owl:Class ; rdfs:label "Licence"@en ; skos:definition "Document that creates a bond between a User, their AIH Data, the Health Back Ends, and any Third-Party User expressed by the conditions that regulate the access to that data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:ModelLicence a owl:Class ; rdfs:label "Model Licence"@en ; skos:definition "The AIH Data Licence that a Health Front End sends to the Health Back End."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/model-licence/> ;
+    rdfs:subClassOf aih:Licence ;
+    skos:notation "AIH-MDL" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ModelLicence.json> .
+aih:BlockchainLicence a owl:Class ; rdfs:label "Blockchain Licence"@en ; skos:definition "The Smart Contract in which the Blockchain stores a Model Licence."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/blockchain-licence/> ;
+    rdfs:subClassOf aih:SmartContract ;
+    skos:notation "AIH-BCL" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/BlockchainLicence.json> .
+aih:AIHModel a owl:Class ; rdfs:label "AIH Model"@en ; skos:definition "An AIM trained model for processing AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:AIHModelInstance a owl:Class ; rdfs:label "AIH Model Instance"@en ; skos:definition "A local End User instance of the AIH Model."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/FederatedLearn.json> .
+aih:Process a owl:Class ; rdfs:label "Process"@en ; skos:definition "What the Health Secure Platform does with AIH Data: one of the Process Types."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json> .
+aih:Access a owl:Class ; rdfs:label "Access"@en ; skos:definition "The process of a User or a Service to perform a data operation or function on the Health Secure Platform."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:subClassOf aih:Process .
+aih:Audit a owl:Class ; rdfs:label "Audit"@en ; skos:definition "Process that determines if the services are safeguarding licencing and maintaining data integrity and privacy."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:subClassOf aih:Process ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/Audit.json> .
+aih:Authentication a owl:Class ; rdfs:label "Authentication"@en ; skos:definition "Process of verifying and attesting the identification of a User or a Service."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:subClassOf aih:Process .
+aih:Anonymisation a owl:Class ; rdfs:label "Anonymisation"@en ; skos:definition "The process of removing or transforming personally identifiable information from data to make it impossible to identify an individual, even with additional information."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:subClassOf aih:Process ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/DeIDAndAnonym.json> ;
+    skos:closeMatch <https://w3id.org/dpv#Anonymisation> .
+aih:DeIdentification a owl:Class ; rdfs:label "De-identification"@en ; skos:definition "A mechanism that breaks the link between data and the individual with whom the data is initially associated; a type of data anonymisation."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:subClassOf aih:Anonymisation ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/DeIDAndAnonym.json> ;
+    skos:closeMatch <https://w3id.org/dpv#Deidentification> .
+aih:Pseudonymisation a owl:Class ; rdfs:label "Pseudonymisation"@en ; skos:definition "The processing of personal data in such a way that the data can no longer be attributed to a specific individual without the use of additional information, provided that this additional information is kept separately and is subject to technical and organisational measures to ensure non-attribution."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:subClassOf aih:Process ;
+    skos:closeMatch <https://w3id.org/dpv#Pseudonymisation> .
+aih:ProcessType a owl:Class ; rdfs:label "Process Type"@en ; skos:definition "A Type of Processing that can be performed on AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json> .
+aih:DataStatus a owl:Class ; rdfs:label "Data Status"@en ; skos:definition "The state of AIH Data in terms of Anonymised, Pseudonymised, Identified."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus> .
+aih:DataUsage a owl:Class ; rdfs:label "Data Usage"@en ; skos:definition "A type of authorised usage of AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> .
+aih:DisclosureUsage a owl:Class ; rdfs:label "Disclosure Usage"@en ; skos:definition "A Data Usage that says to whom, and in which state, the processed data may be made known."@en ; dcterms:source "MPAI choice: the Data Usages of the taxonomy are of two kinds - who may see the processed data, and for what purpose it may be used"@en ;
+    rdfs:subClassOf aih:DataUsage ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> .
+aih:PurposeUsage a owl:Class ; rdfs:label "Purpose Usage"@en ; skos:definition "A Data Usage that says for what purpose, and by whom, the processed data may be used."@en ; dcterms:source "MPAI choice: the second kind of the Data Usages (see Disclosure Usage)"@en ;
+    rdfs:subClassOf aih:DataUsage ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> ;
+    skos:relatedMatch <https://w3id.org/dpv#Purpose> .
+aih:DeIDAndAnonymAlgorithm a owl:Class ; rdfs:label "DeID and Anonym Algorithm"@en ; skos:definition "A De-identification and Anonymisation Algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> .
+aih:TransformationTechnique a owl:Class ; rdfs:label "Transformation Technique"@en ; skos:definition "An Algorithm that changes or removes values of the data."@en ; dcterms:source "MPAI choice: the Algorithms of the taxonomy are of four kinds - transformations, privacy models, cryptographic methods, synthesis - which lead to different Data Statuses"@en ;
+    rdfs:subClassOf aih:DeIDAndAnonymAlgorithm ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> .
+aih:PrivacyModel a owl:Class ; rdfs:label "Privacy Model"@en ; skos:definition "An Algorithm stated as a guarantee on the data that results (k-anonymity, l-diversity, differential privacy), met by transformations."@en ; dcterms:source "MPAI choice: see Transformation Technique"@en ;
+    rdfs:subClassOf aih:DeIDAndAnonymAlgorithm ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> .
+aih:CryptographicTechnique a owl:Class ; rdfs:label "Cryptographic Technique"@en ; skos:definition "An Algorithm that encrypts or hashes the data."@en ; dcterms:source "MPAI choice: see Transformation Technique"@en ;
+    rdfs:subClassOf aih:DeIDAndAnonymAlgorithm ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> .
+aih:DataSynthesis a owl:Class ; rdfs:label "Data Synthesis"@en ; skos:definition "An Algorithm that produces new data in place of the original."@en ; dcterms:source "MPAI choice: see Transformation Technique"@en ;
+    rdfs:subClassOf aih:DeIDAndAnonymAlgorithm ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> .
+aih:DataAnomaly a owl:Class ; rdfs:label "Data Anomaly"@en ; skos:definition "A class of alert messages caused by anomalies in health data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly> .
+aih:PatternAnomaly a owl:Class ; rdfs:label "Pattern Anomaly"@en ; skos:definition "An anomaly defined by how data deviate from the rest of the data (a point, in a context, a set)."@en ; dcterms:source "MPAI choice: the Anomalies of the taxonomy are of two kinds - by the pattern of the data, and by the medical condition that causes them"@en ;
+    rdfs:subClassOf aih:DataAnomaly ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly> .
+aih:ConditionAnomaly a owl:Class ; rdfs:label "Condition Anomaly"@en ; skos:definition "An anomaly defined by the medical condition that causes it."@en ; dcterms:source "MPAI choice: see Pattern Anomaly"@en ;
+    rdfs:subClassOf aih:DataAnomaly ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly> .
+aih:Risk a owl:Class ; rdfs:label "Risk"@en ; skos:definition "A Risk classified according to the Manchester Triage System."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk> .
+aih:ARAData a owl:Class ; rdfs:label "ARA Data"@en ; skos:definition "Data describing anomaly in and risk from AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/ara-data/> ;
+    skos:notation "AIH-ARD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ARAData.json> .
+aih:ProcessingType a owl:Class ; rdfs:label "AIH Data Processing Type"@en ; skos:definition "The kind of health state inferred from health data as a result of processing."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    skos:notation "AIH-HPT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:InferenceOperation a owl:Class ; rdfs:label "Inference Operation"@en ; skos:definition "What an AIH Data Processing Type does with a health state: detects, classifies, quantifies, characterises, monitors, predicts, derives or assesses it."@en ; dcterms:source "MPAI choice: each of the 40 names of the AIH Data Processing Types is an operation on a domain of health data; the ontology says the two"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:HealthDataDomain a owl:Class ; rdfs:label "Health Data Domain"@en ; skos:definition "The kind of health data an AIH Data Processing Type infers from: health data of any kind, behavioural, clinical, molecular, imaging, neural or physiological."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+
+aih:partOf a owl:ObjectProperty ; rdfs:label "is part of"@en ; rdfs:domain aih:HealthBackEnd ; rdfs:range aih:HealthSecurePlatform ; skos:definition "The Health Back End and the Health Front Ends are the parts of the Health Secure Platform."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:holds a owl:ObjectProperty ; rdfs:label "holds"@en ; rdfs:domain aih:EndUser ; rdfs:range aih:HealthFrontEnd ; skos:definition "An End User is the holder of a Health Front End instance."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:receivesFrom a owl:ObjectProperty ; rdfs:label "receives Health Data from"@en ; rdfs:domain aih:HealthFrontEnd ; rdfs:range aih:HealthDevice ; skos:definition "A Health Front End receives the Health Data of its End User from Health Devices."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/health-data/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/HealthData.json> .
+aih:produces a owl:ObjectProperty ; rdfs:label "produces"@en ; rdfs:domain aih:HealthFrontEnd ; rdfs:range aih:AIHData ; skos:definition "A Health Front End produces AIH Data by combining Health Data with a Model Licence."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHData.json> .
+aih:combines a owl:ObjectProperty ; rdfs:label "combines"@en ; rdfs:domain aih:AIHData ; rdfs:range aih:HealthData ; skos:definition "AIH Data combines Health Data with a Model Licence."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHData.json> .
+aih:underLicence a owl:ObjectProperty ; rdfs:label "is under"@en ; rdfs:domain aih:AIHData ; rdfs:range aih:ModelLicence ; skos:definition "AIH Data carries the Model Licence of its End User."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHData.json> .
+aih:hasDataClass a owl:ObjectProperty ; rdfs:label "is of Data Class"@en ; rdfs:domain aih:AIHData ; rdfs:range aih:AIHDataObject ; skos:definition "AIH Data carries data of one of the AIH Data Classes."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataClass> .
+aih:hasStatus a owl:ObjectProperty ; rdfs:label "has Data Status"@en ; rdfs:domain aih:AIHData ; rdfs:range aih:DataStatus ; skos:definition "AIH Data is Identified, Pseudonymised or Anonymised."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus> .
+aih:allowsUsage a owl:ObjectProperty ; rdfs:label "allows Usage"@en ; rdfs:domain aih:Licence ; rdfs:range aih:DataUsage ; skos:definition "A Licence states the Data Usages it allows."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/model-licence/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ModelLicence.json> .
+aih:allowsUser a owl:ObjectProperty ; rdfs:label "allows User"@en ; rdfs:domain aih:Licence ; rdfs:range aih:User ; skos:definition "A Licence states the Users that may access the AIH Data, by their kind and role."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ModelLicence.json> .
+aih:allowsProcess a owl:ObjectProperty ; rdfs:label "allows Process Type"@en ; rdfs:domain aih:Licence ; rdfs:range aih:ProcessType ; skos:definition "A Licence states the Process Types that may be performed on the AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/licence-confirm/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/LicenceConfirm.json> .
+aih:storedAs a owl:ObjectProperty ; rdfs:label "is stored as"@en ; rdfs:domain aih:ModelLicence ; rdfs:range aih:BlockchainLicence ; skos:definition "The Blockchain stores a Model Licence as a Smart Contract, the Blockchain Licence."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/blockchain-licence/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/BlockchainLicence.json> .
+aih:storedOn a owl:ObjectProperty ; rdfs:label "is stored on"@en ; rdfs:domain aih:SmartContract ; rdfs:range aih:Blockchain ; skos:definition "A Smart Contract is a Program stored on a Blockchain."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:confirms a owl:ObjectProperty ; rdfs:label "confirms"@en ; rdfs:domain aih:BlockchainLicence ; rdfs:range aih:Process ; skos:definition "The Blockchain confirms that a Process of a Process Type on AIH Data conforms with the Blockchain Licence."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/licence-confirm/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/LicenceConfirm.json> .
+aih:ofType a owl:ObjectProperty ; rdfs:label "is of Process Type"@en ; rdfs:domain aih:Process ; rdfs:range aih:ProcessType ; skos:definition "A Process is of one of the Process Types."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json> .
+aih:accesses a owl:ObjectProperty ; rdfs:label "accesses"@en ; rdfs:domain aih:ThirdPartyUser ; rdfs:range aih:HealthBackEnd ; skos:definition "A Third-Party User accesses the Health Back End to process some stored AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:givenTokens a owl:ObjectProperty ; rdfs:label "is given"@en ; rdfs:domain aih:User ; rdfs:range aih:Token ; skos:definition "A User who registers with the Health Back End is given Tokens to access specific Services."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/tokens/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/Tokens.json> .
+aih:hasRole a owl:ObjectProperty ; rdfs:label "has role"@en ; rdfs:domain aih:User ; rdfs:range aih:DataUserRole ; skos:definition "A User has a role towards the AIH Data of an End User."@en ; dcterms:source "MPAI choice: the first axis of the Data Users"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> .
+aih:hasEntityKind a owl:ObjectProperty ; rdfs:label "is of kind"@en ; rdfs:domain aih:ThirdPartyUser ; rdfs:range aih:EntityKind ; skos:definition "A Third-Party User is an entity of a kind."@en ; dcterms:source "MPAI choice: the second axis of the Data Users"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> .
+aih:updates a owl:ObjectProperty ; rdfs:label "updates"@en ; rdfs:domain aih:HealthFrontEnd ; rdfs:range aih:AIHModelInstance ; skos:definition "A Health Front End updates the AI Models received from the Health Back End: its AIH Model Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:instanceOf a owl:ObjectProperty ; rdfs:label "is an instance of"@en ; rdfs:domain aih:AIHModelInstance ; rdfs:range aih:AIHModel ; skos:definition "An AIH Model Instance is a local End User instance of the AIH Model."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:aggregates a owl:ObjectProperty ; rdfs:label "aggregates"@en ; rdfs:domain aih:FederatedLearningSystem ; rdfs:range aih:AIHModelInstance ; skos:definition "The Federated Learning System aggregates the data describing each of the AIH Model Instances for the update of a global Model."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/FederatedLearn.json> .
+aih:collectsFrom a owl:ObjectProperty ; rdfs:label "collects from"@en ; rdfs:domain aih:HealthBackEnd ; rdfs:range aih:ExternalSource ; skos:definition "The Health Back End may collect subsidiary data from External Sources."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/> .
+aih:appliesAlgorithm a owl:ObjectProperty ; rdfs:label "applies"@en ; rdfs:domain aih:Anonymisation ; rdfs:range aih:DeIDAndAnonymAlgorithm ; skos:definition "A De-identification or Anonymisation applies an Algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/de-id-and-anonym/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/DeIDAndAnonym.json> .
+aih:leadsTo a owl:ObjectProperty ; rdfs:label "leads to"@en ; rdfs:domain aih:DeIDAndAnonymAlgorithm ; rdfs:range aih:DataStatus ; skos:definition "An Algorithm leads to a Data Status of the data it is applied to: what it does to the link between the data and the End User."@en ; dcterms:source "MPAI choice: from the Definitions of Anonymisation and Pseudonymisation - an Algorithm that keeps a way back to the End User (a mapping, a hash of an identifier) leads to Pseudonymised data; one that removes it leads towards Anonymised data, whether it does depends on the data and on the Privacy Model met"@en .
+aih:requiresStatus a owl:ObjectProperty ; rdfs:label "requires"@en ; rdfs:domain aih:DisclosureUsage ; rdfs:range aih:DataStatus ; skos:definition "A Disclosure Usage requires the processed data to have a Data Status."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> .
+aih:restrictedTo a owl:ObjectProperty ; rdfs:label "is restricted to"@en ; rdfs:domain aih:PurposeUsage ; rdfs:range aih:User ; skos:definition "A Purpose Usage restricts the use of the processed data to some Users."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> .
+aih:hasRisk a owl:ObjectProperty ; rdfs:label "has Risk"@en ; rdfs:domain aih:ARAData ; rdfs:range aih:Risk ; skos:definition "ARA Data says the Risk that an anomaly in AIH Data presents."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/ara-data/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ARAData.json> .
+aih:hasAnomaly a owl:ObjectProperty ; rdfs:label "has Anomaly"@en ; rdfs:domain aih:ARAData ; rdfs:range aih:DataAnomaly ; skos:definition "ARA Data says the anomaly found in AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/ara-data/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ARAData.json> .
+aih:moreUrgentThan a owl:ObjectProperty ; rdfs:label "is more urgent than"@en ; rdfs:domain aih:Risk ; rdfs:range aih:Risk ; skos:definition "A Risk level is more urgent than the next one: Red, Orange, Yellow, Green, Blue."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk> .
+aih:hasOperation a owl:ObjectProperty ; rdfs:label "has operation"@en ; rdfs:domain aih:ProcessingType ; rdfs:range aih:InferenceOperation ; skos:definition "The operation an AIH Data Processing Type performs on a health state."@en ; dcterms:source "MPAI choice: see Inference Operation"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:hasDomain a owl:ObjectProperty ; rdfs:label "has domain"@en ; rdfs:domain aih:ProcessingType ; rdfs:range aih:HealthDataDomain ; skos:definition "The kind of health data an AIH Data Processing Type infers from."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:domainOf a owl:ObjectProperty ; rdfs:label "is the domain of"@en ; rdfs:domain aih:HealthDataDomain ; rdfs:range aih:AIHDataObject ; skos:definition "The AIH Data Classes whose data a Health Data Domain is."@en ; dcterms:source "MPAI choice: the domains named by the Definition of the AIH Data Processing Types, related to the AIH Data Classes of the taxonomy that have the same names"@en .
+
+aih:RoleEndUser a owl:NamedIndividual, aih:DataUserRole ; rdfs:label "End User"@en ; skos:notation "End User" ; skos:definition "The End User whose AIH Data it is."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> .
+aih:RoleAuthorised a owl:NamedIndividual, aih:DataUserRole ; rdfs:label "Authorised Entity"@en ; skos:notation "Authorised Entity" ; skos:definition "A User an End User has authorised to process some of their AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> .
+aih:RoleCaregiver a owl:NamedIndividual, aih:DataUserRole ; rdfs:label "Caregiver"@en ; skos:notation "Caregiver" ; skos:definition "A User providing health and care services to specific End Users."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> .
+aih:KindNonProfit a owl:NamedIndividual, aih:EntityKind ; rdfs:label "Non-Profit Entity"@en ; skos:notation "Non-Profit Entity" ; skos:definition "An entity that is non-profit, e.g., a university."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> ;
+    skos:closeMatch <https://w3id.org/dpv#NonProfitOrganisation> .
+aih:KindProfit a owl:NamedIndividual, aih:EntityKind ; rdfs:label "Profit Entity"@en ; skos:notation "Profit Entity" ; skos:definition "An entity that is for profit, e.g., a pharmaceutical company."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> ;
+    skos:closeMatch <https://w3id.org/dpv#ForProfitOrganisation> .
+aih:KindClinical a owl:NamedIndividual, aih:EntityKind ; rdfs:label "Clinical Entity"@en ; skos:notation "Clinical Entity" ; skos:definition "An entity that looks after the health of patients."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser> ;
+    skos:closeMatch <https://w3id.org/dpv#HealthcareOrganisation> .
+aih:Anonymised a owl:NamedIndividual, aih:DataStatus ; rdfs:label "Anonymised"@en ; skos:notation "Anonymised" ; skos:definition "AIH Data that has undergone Anonymisation: AIH Data may be used if Anonymised."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus> ;
+    skos:closeMatch <https://w3id.org/dpv#AnonymisedData> .
+aih:Pseudonymised a owl:NamedIndividual, aih:DataStatus ; rdfs:label "Pseudonymised"@en ; skos:notation "Pseudonymised" ; skos:definition "AIH Data that has undergone Pseudonymisation: AIH Data may be used if Pseudonymised."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus> ;
+    skos:closeMatch <https://w3id.org/dpv#PseudonymisedData> .
+aih:Identified a owl:NamedIndividual, aih:DataStatus ; rdfs:label "Identified"@en ; skos:notation "Identified" ; skos:definition "AIH Data of an Identified End User: AIH Data may be used for an Identified End User."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus> .
+aih:Unrestricted a owl:NamedIndividual, aih:DisclosureUsage ; rdfs:label "Unrestricted"@en ; skos:notation "Unrestricted" ; skos:definition "The processed data is open to public or semi-public consultation."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> .
+aih:PublishedPseudonymised a owl:NamedIndividual, aih:DisclosureUsage ; rdfs:label "Pseudonymised"@en ; skos:notation "Pseudonymised" ; skos:definition "The processed data may be published if End User identities are pseudonymised."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> ;
+    aih:requiresStatus aih:Pseudonymised .
+aih:PublishedAnonymised a owl:NamedIndividual, aih:DisclosureUsage ; rdfs:label "Anonymised"@en ; skos:notation "Anonymised" ; skos:definition "The processed data may be published if End User identities are anonymised."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> ;
+    aih:requiresStatus aih:Anonymised .
+aih:Research a owl:NamedIndividual, aih:PurposeUsage ; rdfs:label "Research"@en ; skos:notation "Research" ; skos:definition "The processed data may be published if the publication is made on a journal to report research results."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> ;
+    skos:closeMatch <https://w3id.org/dpv#ScientificResearch> .
+aih:PatientUse a owl:NamedIndividual, aih:PurposeUsage ; rdfs:label "Patient Use"@en ; skos:notation "Patient Use" ; skos:definition "The processed data may only be used by the patient or by individuals authorised by the patient."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> .
+aih:HealthCare a owl:NamedIndividual, aih:PurposeUsage ; rdfs:label "Health Care"@en ; skos:notation "Health Care" ; skos:definition "The processed data may only be used by a Clinical Entity for health-related purposes in the Clinical Entity."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage> .
+aih:DataMasking a owl:NamedIndividual, aih:TransformationTechnique ; rdfs:label "Data Masking"@en ; skos:notation "Data Masking" ; skos:definition "Replaces sensitive data with altered values while preserving the original data structure and format."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Pseudonymised .
+aih:DataAggregation a owl:NamedIndividual, aih:TransformationTechnique ; rdfs:label "Data Aggregation"@en ; skos:notation "Data Aggregation" ; skos:definition "Combines multiple data records into summary values to reduce individual data exposure."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Anonymised ;
+    skos:relatedMatch <https://w3id.org/dpv#Aggregate> .
+aih:Generalisation a owl:NamedIndividual, aih:TransformationTechnique ; rdfs:label "Generalisation"@en ; skos:notation "Generalisation" ; skos:definition "Substitutes specific data values with broader categories to reduce identifiability."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Anonymised .
+aih:Perturbation a owl:NamedIndividual, aih:TransformationTechnique ; rdfs:label "Perturbation"@en ; skos:notation "Perturbation" ; skos:definition "Introduces controlled modifications or noise into data to prevent accurate inference of original values."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Anonymised .
+aih:Tokenisation a owl:NamedIndividual, aih:TransformationTechnique ; rdfs:label "Tokenisation"@en ; skos:notation "Tokenisation" ; skos:definition "Replaces sensitive data with surrogate tokens, with original values stored in a secure mapping."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Pseudonymised .
+aih:RemovalOfIdentifiers a owl:NamedIndividual, aih:TransformationTechnique ; rdfs:label "Removal of Identifiers"@en ; skos:notation "Removal of Identifiers" ; skos:definition "Deletes direct identifiers from a dataset to reduce the likelihood of re-identification."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Pseudonymised ;
+    skos:relatedMatch <https://w3id.org/dpv#DataRedaction> .
+aih:KAnonymity a owl:NamedIndividual, aih:PrivacyModel ; rdfs:label "K-Anonymity"@en ; skos:notation "K-Anonymity" ; skos:definition "Ensures each record is indistinguishable from at least k-1 others based on quasi-identifiers."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Anonymised .
+aih:LDiversity a owl:NamedIndividual, aih:PrivacyModel ; rdfs:label "L-Diversity"@en ; skos:notation "L-Diversity" ; skos:definition "Ensures that multiple distinct sensitive values exist within each k-anonymous group."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Anonymised .
+aih:DifferentialPrivacy a owl:NamedIndividual, aih:PrivacyModel ; rdfs:label "Differential Privacy"@en ; skos:notation "Differential Privacy" ; skos:definition "Provides formal guarantees by limiting the influence of any single data subject through calibrated noise."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Anonymised ;
+    skos:closeMatch <https://w3id.org/dpv#DifferentialPrivacy> .
+aih:Hashing a owl:NamedIndividual, aih:CryptographicTechnique ; rdfs:label "Hashing"@en ; skos:notation "Hashing" ; skos:definition "Applies a one-way cryptographic transformation that prevents recovery of the original data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Pseudonymised ;
+    skos:closeMatch <https://w3id.org/dpv#HashFunctions> .
+aih:HomomorphicEncryption a owl:NamedIndividual, aih:CryptographicTechnique ; rdfs:label "Homomorphic Encryption"@en ; skos:notation "Homomorphic Encryption" ; skos:definition "Enables computation on encrypted data and returns encrypted results without plaintext exposure."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    skos:closeMatch <https://w3id.org/dpv#HomomorphicEncryption> .
+aih:SyntheticDataGeneration a owl:NamedIndividual, aih:DataSynthesis ; rdfs:label "Synthetic Data Generation"@en ; skos:notation "Synthetic Data Generation" ; skos:definition "Produces artificial data exhibiting statistical similarity to real data without representing real individuals."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique> ;
+    aih:leadsTo aih:Anonymised ;
+    skos:relatedMatch <https://w3id.org/dpv#SyntheticData> .
+aih:PointAnomaly a owl:NamedIndividual, aih:PatternAnomaly ; rdfs:label "Point Anomaly"@en ; skos:notation "Point Anomaly" ; skos:definition "Individual data points that deviate significantly from the rest of the dataset. Example: sudden spikes in heart rate or blood pressure readings."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly> .
+aih:ContextualAnomaly a owl:NamedIndividual, aih:PatternAnomaly ; rdfs:label "Contextual Anomaly"@en ; skos:notation "Contextual Anomaly" ; skos:definition "Anomalous data points in a specific context, which may be normal in another. Example: elevated heart rate during sleep versus during exercise."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly> .
+aih:CollectiveAnomaly a owl:NamedIndividual, aih:PatternAnomaly ; rdfs:label "Collective Anomaly"@en ; skos:notation "Collective Anomaly" ; skos:definition "A set of related data points that collectively deviate from the expected pattern. Example: a series of abnormal ECG readings indicating a potential cardiac event."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly> .
+aih:MedicalConditionAnomaly a owl:NamedIndividual, aih:ConditionAnomaly ; rdfs:label "Medical Condition Anomaly"@en ; skos:notation "Medical Condition Anomaly" ; skos:definition "Abnormalities in patient data due to medical conditions. Examples: seizures, falls, arrhythmias, atrial fibrillation, ventricular tachycardia."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly> .
+aih:Red a owl:NamedIndividual, aih:Risk ; rdfs:label "Red"@en ; skos:notation "Red" ; skos:definition "Emergency. Critical situations that require immediate attention."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk> ;
+    aih:moreUrgentThan aih:Orange .
+aih:Orange a owl:NamedIndividual, aih:Risk ; rdfs:label "Orange"@en ; skos:notation "Orange" ; skos:definition "Very urgent. Patients who need quick attention but whose condition is not immediately life-threatening."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk> ;
+    aih:moreUrgentThan aih:Yellow .
+aih:Yellow a owl:NamedIndividual, aih:Risk ; rdfs:label "Yellow"@en ; skos:notation "Yellow" ; skos:definition "Urgent. The patient needs care, but the condition is not serious."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk> ;
+    aih:moreUrgentThan aih:Green .
+aih:Green a owl:NamedIndividual, aih:Risk ; rdfs:label "Green"@en ; skos:notation "Green" ; skos:definition "Less urgent. Patients with less severe conditions that can wait a bit longer for care."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk> ;
+    aih:moreUrgentThan aih:Blue .
+aih:Blue a owl:NamedIndividual, aih:Risk ; rdfs:label "Blue"@en ; skos:notation "Blue" ; skos:definition "Non-urgent. Patients whose conditions are not urgent and can wait for care."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk> .
+aih:Store a owl:NamedIndividual, aih:ProcessType ; rdfs:label "Store"@en ; skos:notation "Store" ; skos:definition "Store AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json> .
+aih:Auditing a owl:NamedIndividual, aih:ProcessType ; rdfs:label "Auditing"@en ; skos:notation "Auditing" ; skos:definition "Audit the Processing of AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json> .
+aih:DeIDAndAnonym a owl:NamedIndividual, aih:ProcessType ; rdfs:label "DeIDAndAnonym"@en ; skos:notation "DeIDAndAnonym" ; skos:definition "De-Identify and Anonymise AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json> .
+aih:AIHDataProcessing a owl:NamedIndividual, aih:ProcessType ; rdfs:label "AIHDataProcessing"@en ; skos:notation "AIHDataProcessing" ; skos:definition "Process AIH Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json> .
+aih:LicenceChange a owl:NamedIndividual, aih:ProcessType ; rdfs:label "LicenceChange"@en ; skos:notation "LicenceChange" ; skos:definition "Change a Licence."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json> .
+aih:Detection a owl:NamedIndividual, aih:InferenceOperation ; rdfs:label "Detection"@en ; skos:notation "Detection" ; skos:definition "Detection of the presence of a state, a condition, an event or a structure."@en ; dcterms:source "MPAI choice: read from the names of the AIH Data Processing Types"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:Classification a owl:NamedIndividual, aih:InferenceOperation ; rdfs:label "Classification"@en ; skos:notation "Classification" ; skos:definition "Classification into a state or category."@en ; dcterms:source "MPAI choice: read from the names of the AIH Data Processing Types"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:Quantification a owl:NamedIndividual, aih:InferenceOperation ; rdfs:label "Quantification"@en ; skos:notation "Quantification" ; skos:definition "Quantification of a measure, a parameter or an extent."@en ; dcterms:source "MPAI choice: read from the names of the AIH Data Processing Types"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:Characterisation a owl:NamedIndividual, aih:InferenceOperation ; rdfs:label "Characterisation"@en ; skos:notation "Characterisation" ; skos:definition "Derivation of characteristic properties, patterns, profiles or signatures."@en ; dcterms:source "MPAI choice: read from the names of the AIH Data Processing Types"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:Monitoring a owl:NamedIndividual, aih:InferenceOperation ; rdfs:label "Monitoring"@en ; skos:notation "Monitoring" ; skos:definition "Assessment of an evolution over time."@en ; dcterms:source "MPAI choice: read from the names of the AIH Data Processing Types"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:Prediction a owl:NamedIndividual, aih:InferenceOperation ; rdfs:label "Prediction"@en ; skos:notation "Prediction" ; skos:definition "Prediction of a future state, outcome or risk."@en ; dcterms:source "MPAI choice: read from the names of the AIH Data Processing Types"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:Derivation a owl:NamedIndividual, aih:InferenceOperation ; rdfs:label "Derivation"@en ; skos:notation "Derivation" ; skos:definition "Derivation of a phenotype, an outcome or a state from data."@en ; dcterms:source "MPAI choice: read from the names of the AIH Data Processing Types"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:Assessment a owl:NamedIndividual, aih:InferenceOperation ; rdfs:label "Assessment"@en ; skos:notation "Assessment" ; skos:definition "Assessment of a risk or a prognosis."@en ; dcterms:source "MPAI choice: read from the names of the AIH Data Processing Types"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:AnyHealthData a owl:NamedIndividual, aih:HealthDataDomain ; rdfs:label "Health data of any kind"@en ; skos:notation "Health data of any kind" ; skos:definition "Health-relevant states inferred independently of the kind of data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> .
+aih:BehaviouralData a owl:NamedIndividual, aih:HealthDataDomain ; rdfs:label "Behavioural data"@en ; skos:notation "Behavioural data" ; skos:definition "Data of human behaviour."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:domainOf aih:BehaviouralSignalObject .
+aih:ClinicalData a owl:NamedIndividual, aih:HealthDataDomain ; rdfs:label "Clinical data"@en ; skos:notation "Clinical data" ; skos:definition "Data of clinical records."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:domainOf aih:ClinicalRecordObject ;
+    aih:domainOf aih:EHRObject .
+aih:MolecularData a owl:NamedIndividual, aih:HealthDataDomain ; rdfs:label "Biological (omics) data"@en ; skos:notation "Biological (omics) data" ; skos:definition "Molecular-level biological data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:domainOf aih:OmicsObject .
+aih:ImagingData a owl:NamedIndividual, aih:HealthDataDomain ; rdfs:label "Imaging data"@en ; skos:notation "Imaging data" ; skos:definition "Medical images."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:domainOf aih:MedicalImagingObject .
+aih:NeuralData a owl:NamedIndividual, aih:HealthDataDomain ; rdfs:label "Neurophysiological data"@en ; skos:notation "Neurophysiological data" ; skos:definition "Data of neural or neuro-cognitive processes."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:domainOf aih:NeurophysiologicalSignalObject ;
+    aih:domainOf aih:EEGObject .
+aih:PhysiologicalData a owl:NamedIndividual, aih:HealthDataDomain ; rdfs:label "Physiological data"@en ; skos:notation "Physiological data" ; skos:definition "Data of physiological processes."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:domainOf aih:PhysiologicalSignalObject ;
+    aih:domainOf aih:ECGObject .
+aih:HealthStateDetection a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "HealthStateDetection"@en ; skos:notation "HealthStateDetection" ; skos:definition "Detection of the presence of a health-relevant state or condition."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Detection ;
+    aih:hasDomain aih:AnyHealthData .
+aih:HealthStateClassification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "HealthStateClassification"@en ; skos:notation "HealthStateClassification" ; skos:definition "Classification of an individual into a health-relevant state or category."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Classification ;
+    aih:hasDomain aih:AnyHealthData .
+aih:HealthStateQuantification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "HealthStateQuantification"@en ; skos:notation "HealthStateQuantification" ; skos:definition "Quantification of a health-relevant measure or parameter."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Quantification ;
+    aih:hasDomain aih:AnyHealthData .
+aih:HealthStateCharacterisation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "HealthStateCharacterisation"@en ; skos:notation "HealthStateCharacterisation" ; skos:definition "Derivation of characteristic properties of a health state."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Characterisation ;
+    aih:hasDomain aih:AnyHealthData .
+aih:HealthStateMonitoring a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "HealthStateMonitoring"@en ; skos:notation "HealthStateMonitoring" ; skos:definition "Assessment of the evolution of a health state over time."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Monitoring ;
+    aih:hasDomain aih:AnyHealthData .
+aih:HealthStatePrediction a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "HealthStatePrediction"@en ; skos:notation "HealthStatePrediction" ; skos:definition "Prediction of a future health state or outcome."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Prediction ;
+    aih:hasDomain aih:AnyHealthData .
+aih:HealthPhenotypeDerivation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "HealthPhenotypeDerivation"@en ; skos:notation "HealthPhenotypeDerivation" ; skos:definition "Derivation of a health phenotype from health data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Derivation ;
+    aih:hasDomain aih:AnyHealthData .
+aih:BehaviouralStateDetection a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "BehaviouralStateDetection"@en ; skos:notation "BehaviouralStateDetection" ; skos:definition "Detection of behaviour indicative of a health-relevant condition."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Detection ;
+    aih:hasDomain aih:BehaviouralData .
+aih:BehaviouralStateClassification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "BehaviouralStateClassification"@en ; skos:notation "BehaviouralStateClassification" ; skos:definition "Classification of behavioural health states."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Classification ;
+    aih:hasDomain aih:BehaviouralData .
+aih:BehaviouralPatternCharacterisation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "BehaviouralPatternCharacterisation"@en ; skos:notation "BehaviouralPatternCharacterisation" ; skos:definition "Characterisation of behavioural patterns relevant to health."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Characterisation ;
+    aih:hasDomain aih:BehaviouralData .
+aih:BehaviouralTrendMonitoring a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "BehaviouralTrendMonitoring"@en ; skos:notation "BehaviouralTrendMonitoring" ; skos:definition "Monitoring of behavioural changes over time."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Monitoring ;
+    aih:hasDomain aih:BehaviouralData .
+aih:BehaviouralRiskPrediction a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "BehaviouralRiskPrediction"@en ; skos:notation "BehaviouralRiskPrediction" ; skos:definition "Prediction of health risk based on behavioural data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Prediction ;
+    aih:hasDomain aih:BehaviouralData .
+aih:ClinicalConditionDetection a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "ClinicalConditionDetection"@en ; skos:notation "ClinicalConditionDetection" ; skos:definition "Detection of a clinical condition from clinical data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Detection ;
+    aih:hasDomain aih:ClinicalData .
+aih:ClinicalStateClassification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "ClinicalStateClassification"@en ; skos:notation "ClinicalStateClassification" ; skos:definition "Classification of an individual's clinical state."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Classification ;
+    aih:hasDomain aih:ClinicalData .
+aih:ClinicalOutcomeDerivation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "ClinicalOutcomeDerivation"@en ; skos:notation "ClinicalOutcomeDerivation" ; skos:definition "Derivation of clinical outcomes or endpoints."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Derivation ;
+    aih:hasDomain aih:ClinicalData .
+aih:ClinicalPhenotypeDerivation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "ClinicalPhenotypeDerivation"@en ; skos:notation "ClinicalPhenotypeDerivation" ; skos:definition "Derivation of a clinical phenotype."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Derivation ;
+    aih:hasDomain aih:ClinicalData .
+aih:ClinicalRiskAssessment a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "ClinicalRiskAssessment"@en ; skos:notation "ClinicalRiskAssessment" ; skos:definition "Assessment of clinical risk or prognosis."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Assessment ;
+    aih:hasDomain aih:ClinicalData .
+aih:MolecularVariantDetection a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "MolecularVariantDetection"@en ; skos:notation "MolecularVariantDetection" ; skos:definition "Detection of molecular or genomic variants."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Detection ;
+    aih:hasDomain aih:MolecularData .
+aih:MolecularProfileQuantification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "MolecularProfileQuantification"@en ; skos:notation "MolecularProfileQuantification" ; skos:definition "Quantification of molecular expression profiles."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Quantification ;
+    aih:hasDomain aih:MolecularData .
+aih:MolecularSignatureCharacterisation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "MolecularSignatureCharacterisation"@en ; skos:notation "MolecularSignatureCharacterisation" ; skos:definition "Characterisation of molecular signatures."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Characterisation ;
+    aih:hasDomain aih:MolecularData .
+aih:BiomarkerStateDerivation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "BiomarkerStateDerivation"@en ; skos:notation "BiomarkerStateDerivation" ; skos:definition "Derivation of health state through biomarkers."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Derivation ;
+    aih:hasDomain aih:MolecularData .
+aih:MolecularRiskPrediction a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "MolecularRiskPrediction"@en ; skos:notation "MolecularRiskPrediction" ; skos:definition "Prediction of health risk based on molecular data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Prediction ;
+    aih:hasDomain aih:MolecularData .
+aih:AnatomicalStructureDetection a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "AnatomicalStructureDetection"@en ; skos:notation "AnatomicalStructureDetection" ; skos:definition "Detection of anatomical structures or anomalies."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Detection ;
+    aih:hasDomain aih:ImagingData .
+aih:PathologicalStateClassification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "PathologicalStateClassification"@en ; skos:notation "PathologicalStateClassification" ; skos:definition "Classification of pathological imaging findings."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Classification ;
+    aih:hasDomain aih:ImagingData .
+aih:LesionExtentQuantification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "LesionExtentQuantification"@en ; skos:notation "LesionExtentQuantification" ; skos:definition "Quantification of lesion or structural extent."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Quantification ;
+    aih:hasDomain aih:ImagingData .
+aih:ImagingPhenotypeCharacterisation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "ImagingPhenotypeCharacterisation"@en ; skos:notation "ImagingPhenotypeCharacterisation" ; skos:definition "Derivation of imaging-based phenotypes."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Characterisation ;
+    aih:hasDomain aih:ImagingData .
+aih:DiseaseProgressionMonitoring a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "DiseaseProgressionMonitoring"@en ; skos:notation "DiseaseProgressionMonitoring" ; skos:definition "Monitoring of disease evolution through imaging."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Monitoring ;
+    aih:hasDomain aih:ImagingData .
+aih:ImageDerivedRiskPrediction a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "ImageDerivedRiskPrediction"@en ; skos:notation "ImageDerivedRiskPrediction" ; skos:definition "Prediction of health risk from imaging features."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Prediction ;
+    aih:hasDomain aih:ImagingData .
+aih:NeuralEventDetection a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "NeuralEventDetection"@en ; skos:notation "NeuralEventDetection" ; skos:definition "Detection of neurophysiological events."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Detection ;
+    aih:hasDomain aih:NeuralData .
+aih:BrainStateClassification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "BrainStateClassification"@en ; skos:notation "BrainStateClassification" ; skos:definition "Classification of brain or cognitive states."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Classification ;
+    aih:hasDomain aih:NeuralData .
+aih:NeuroActivityQuantification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "NeuroActivityQuantification"@en ; skos:notation "NeuroActivityQuantification" ; skos:definition "Quantification of neural activity measures."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Quantification ;
+    aih:hasDomain aih:NeuralData .
+aih:NeuralPatternCharacterisation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "NeuralPatternCharacterisation"@en ; skos:notation "NeuralPatternCharacterisation" ; skos:definition "Characterisation of neural patterns."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Characterisation ;
+    aih:hasDomain aih:NeuralData .
+aih:NeuroStateMonitoring a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "NeuroStateMonitoring"@en ; skos:notation "NeuroStateMonitoring" ; skos:definition "Monitoring of neurofunctional state over time."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Monitoring ;
+    aih:hasDomain aih:NeuralData .
+aih:NeurologicalRiskPrediction a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "NeurologicalRiskPrediction"@en ; skos:notation "NeurologicalRiskPrediction" ; skos:definition "Prediction of neurological health risk."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Prediction ;
+    aih:hasDomain aih:NeuralData .
+aih:PhysiologicalEventDetection a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "PhysiologicalEventDetection"@en ; skos:notation "PhysiologicalEventDetection" ; skos:definition "Detection of physiological events."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Detection ;
+    aih:hasDomain aih:PhysiologicalData .
+aih:PhysiologicalStateClassification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "PhysiologicalStateClassification"@en ; skos:notation "PhysiologicalStateClassification" ; skos:definition "Classification of physiological health states."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Classification ;
+    aih:hasDomain aih:PhysiologicalData .
+aih:PhysiologicalParameterQuantification a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "PhysiologicalParameterQuantification"@en ; skos:notation "PhysiologicalParameterQuantification" ; skos:definition "Quantification of physiological parameters."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Quantification ;
+    aih:hasDomain aih:PhysiologicalData .
+aih:PhysiologicalProfileCharacterisation a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "PhysiologicalProfileCharacterisation"@en ; skos:notation "PhysiologicalProfileCharacterisation" ; skos:definition "Characterisation of physiological profiles."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Characterisation ;
+    aih:hasDomain aih:PhysiologicalData .
+aih:PhysiologicalTrendMonitoring a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "PhysiologicalTrendMonitoring"@en ; skos:notation "PhysiologicalTrendMonitoring" ; skos:definition "Monitoring of physiological trends."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Monitoring ;
+    aih:hasDomain aih:PhysiologicalData .
+aih:PhysiologicalRiskPrediction a owl:NamedIndividual, aih:ProcessingType ; rdfs:label "PhysiologicalRiskPrediction"@en ; skos:notation "PhysiologicalRiskPrediction" ; skos:definition "Prediction of health risk from physiological data."@en ; dcterms:source <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json> ;
+    aih:hasOperation aih:Prediction ;
+    aih:hasDomain aih:PhysiologicalData .
