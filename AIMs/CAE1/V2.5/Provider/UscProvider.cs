@@ -86,7 +86,10 @@ public sealed class UscProvider : IAimProvider
                                        settings.TryGetValue("FilmEndSeconds", out var end) && double.TryParse(end, System.Globalization.CultureInfo.InvariantCulture, out var seconds) ? seconds : null,
                                        // The trained classifier is the file the Controller obtained from Access (AccessSources of the L3, Setting "TicModel"); without it the rules classify.
                                        settings.TryGetValue("TicModel", out var model) && model.Length > 0 ? new TapeIrregularityModel(model) : null,
-                                       settings.TryGetValue("TicMinProbability", out var minimum) && double.TryParse(minimum, System.Globalization.CultureInfo.InvariantCulture, out var probability) ? probability : 0.8),
+                                       settings.TryGetValue("TicMinProbability", out var minimum) && double.TryParse(minimum, System.Globalization.CultureInfo.InvariantCulture, out var probability) ? probability : 0.8,
+                                       // N-12 (2026-11-29): under the minimum probability the rules decide, and where they find nothing the model's answer is taken (Setting
+                                       // "TicModelWhenRulesSilent", true unless "false"): on the simulated test clips 0.800 -> 0.872 (seen), 0.762 -> 0.834 (unseen)
+                                       !(settings.TryGetValue("TicModelWhenRulesSilent", out var silent) && silent.Equals("false", StringComparison.OrdinalIgnoreCase))),
             Tar => new TarAimProcessor(aimName, ports.Input("CAE-IRR-V2.5"), ports.Input("OSD-BAO-V1.5"), ports.Output("CAE-ELS-V2.5"), ports.Output("OSD-BAO-V1.5")),
             Pap => new PapAimProcessor(aimName, ports.Input("OSD-BAO-V1.5", 1), ports.Input("OSD-BAO-V1.5", 2), ports.Input("CAE-ELS-V2.5"), ports.Input("CAE-IRR-V2.5"), ports.Input("OSD-BVO-V1.5"), ports.Input("OSD-BMO-V1.5"),
                                        ports.Output("OSD-BAO-V1.5", 1), ports.Output("OSD-BAO-V1.5", 2)),

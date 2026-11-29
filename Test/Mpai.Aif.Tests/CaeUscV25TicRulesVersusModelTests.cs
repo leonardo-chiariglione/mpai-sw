@@ -45,7 +45,7 @@ public class CaeUscV25TicRulesVersusModelTests
                 {
                     ["rules"] = () => new TicAimProcessor("tic", Clips, AudioIrr, ImagesIn, VideoIrr, Irr, ImagesOut),
                     ["model"] = () => new TicAimProcessor("tic", Clips, AudioIrr, ImagesIn, VideoIrr, Irr, ImagesOut, null, model, 0.0),
-                    ["aim"] = () => new TicAimProcessor("tic", Clips, AudioIrr, ImagesIn, VideoIrr, Irr, ImagesOut, null, model),
+                    ["aim"] = () => new TicAimProcessor("tic", Clips, AudioIrr, ImagesIn, VideoIrr, Irr, ImagesOut, null, model, 0.8, true),      // as deployed (N-12, 2026-11-29: the model where the rules find nothing)
                 };
                 var right = ways.Keys.ToDictionary(k => k, _ => 0);
                 var perClass = ways.Keys.ToDictionary(k => k, _ => new Dictionary<string, int[]>());               // class -> [right, total]
