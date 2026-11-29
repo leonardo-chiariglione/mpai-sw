@@ -9,7 +9,7 @@
     - LTP, VMS: Thalia starts the program (LTP) or the server and its page (VMS); they must be running 20 s later (and the page must answer).
   Then Thalia stops the App, and what it started must be gone. Needs the Apps built (their launchers build them) and, for ASM, CAS and CPS, Ollama.
 
-    powershell -ExecutionPolicy Bypass -File Thalia\Test-ThaliaApps.ps1 [-Apps AES,ASM,...] [-Data <folder>] [-Where local|mas] [-FromStore]
+    powershell -ExecutionPolicy Bypass -File AllApps\THL\Test-ThaliaApps.ps1 [-Apps AES,ASM,...] [-Data <folder>] [-Where local|mas] [-FromStore]
   (N-49, 2026-11-24)
 
   -FromStore (2026-11-25): the Apps are not given to Thalia with the software: Thalia obtains each from its Store first (the User's Obtain), then runs it as a local App.
@@ -21,7 +21,7 @@ param([string[]]$Apps = @('AES', 'SME', 'SRS', 'EES', 'ARP', 'EAE', 'CPP', 'ASM'
       [ValidateSet('local', 'mas')][string]$Where = 'local', [switch]$FromStore)
 $Apps = @($Apps | ForEach-Object { $_ -split ',' })
 $ErrorActionPreference = 'Continue'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 if (-not $Data) { $Data = Join-Path $env:USERPROFILE ('Downloads\Claude-work\thalia-apps-' + [guid]::NewGuid().ToString('N').Substring(0, 8)) }
 $results = Join-Path $Data 'results'; New-Item -ItemType Directory -Force $Data, $results | Out-Null
 $base = 'http://localhost:5299'
@@ -57,8 +57,8 @@ function ModuleStarts([string]$controller, [string]$module) {
 }
 
 Push-Location $root
-& dotnet build Thalia\Core\Thalia.csproj -nologo -v q -o Thalia\Core\bin\Dev | Out-Null; if ($LASTEXITCODE) { throw 'The build of Thalia failed.' }
-& dotnet build Thalia\Controller\ThaliaController.csproj -nologo -v q | Out-Null; if ($LASTEXITCODE) { throw 'The build of the local Controller failed.' }
+& dotnet build AllApps\THL\Core\Thalia.csproj -nologo -v q -o AllApps\THL\Core\bin\Dev | Out-Null; if ($LASTEXITCODE) { throw 'The build of Thalia failed.' }
+& dotnet build AllApps\THL\Controller\ThaliaController.csproj -nologo -v q | Out-Null; if ($LASTEXITCODE) { throw 'The build of the local Controller failed.' }
 $masUrl = 'https://localhost:5108'; $mas = $null
 if ($Where -eq 'mas') {
     # an instance of MPAI as a Service of this check: built apart (bin\Review), its own port, the Apps of the User's instance; no warm-up (the models load when an App starts)
@@ -72,7 +72,7 @@ if ($Where -eq 'mas') {
     if (-not $up) { Stop-Process -Id $mas.Id -Force -ErrorAction SilentlyContinue; throw 'The MPAI as a Service instance of the check did not come up.' }
 }
 $bundled = if ($FromStore -or $Where -eq 'mas') { 'NONE' } else { 'MTS,MCA,AMQ,NPR,' + ($Apps -join ',') }
-$thalia = Start-Process dotnet -ArgumentList 'Thalia\Core\bin\Dev\Thalia.dll', '--Urls', $base, '--Apps', $bundled, '--Data', "`"$Data`"", '--Store', 'http://127.0.0.1:5021/', '--Mas', "$masUrl/", '--NoWindows', 'true' `
+$thalia = Start-Process dotnet -ArgumentList 'AllApps\THL\Core\bin\Dev\Thalia.dll', '--Urls', $base, '--Apps', $bundled, '--Data', "`"$Data`"", '--Store', 'http://127.0.0.1:5021/', '--Mas', "$masUrl/", '--NoWindows', 'true' `
     -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $Data 'thalia.log') -RedirectStandardError (Join-Path $Data 'thalia.err')
 try {
     for ($i = 0; $i -lt 60; $i++) { try { Invoke-RestMethod "$base/api/prefs" -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep 1 } }

@@ -2,14 +2,14 @@
 # It holds: Thalia, the App client, the avatar files, the four seasonal pictures, and remote.json (the address of the Service and THE USER'S TOKEN).
 # The package needs no installation of .NET on the laptop; it needs Tailscale (signed in with the same account) and Edge.
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 $remoteJson = Join-Path $env:LOCALAPPDATA 'Thalia\remote\remote.json'
 if (-not (Test-Path $remoteJson)) { throw 'Start Thalia-Service.bat once first: it makes remote.json (the address of the Service and the token).' }
 $pkg = Join-Path $env:TEMP 'Thalia-Remote'
 if (Test-Path $pkg) { Remove-Item $pkg -Recurse -Force }
 New-Item -ItemType Directory -Force $pkg | Out-Null
 
-dotnet publish (Join-Path $root 'Thalia\Core\Thalia.csproj') -c Release -r win-x64 --self-contained -o (Join-Path $pkg 'Thalia') -nologo -v q -clp:ErrorsOnly
+dotnet publish (Join-Path $root 'AllApps\THL\Core\Thalia.csproj') -c Release -r win-x64 --self-contained -o (Join-Path $pkg 'Thalia') -nologo -v q -clp:ErrorsOnly
 if ($LASTEXITCODE) { throw 'publish of Thalia failed' }
 dotnet publish (Join-Path $root 'AIF\UserAgent\Clients\Browser\Host\RcaWeb.Host.csproj') -c Release -r win-x64 --self-contained -o (Join-Path $pkg 'Host') -nologo -v q -clp:ErrorsOnly
 if ($LASTEXITCODE) { throw 'publish of the App client failed' }

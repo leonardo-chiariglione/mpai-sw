@@ -240,7 +240,7 @@ static class StoreRoutes
         try
         {
             if (await AnswersAsync(c.StoreUrl)) return null;
-            var dll = new[] { Path.Combine(c.Root, "Thalia", "Store", "bin", "StoreService.dll"), Path.Combine(c.Root, "Store", "Service", "bin", "Debug", "net10.0", "StoreService.dll") }.FirstOrDefault(File.Exists);
+            var dll = new[] { Path.Combine(c.Root, "AllApps", "THL", "Store", "bin", "StoreService.dll"), Path.Combine(c.Root, "Store", "Service", "bin", "Debug", "net10.0", "StoreService.dll") }.FirstOrDefault(File.Exists);
             if (dll is null) return "The MPAI Store is not built on this machine (dotnet build Store\\Service\\StoreService.csproj -o Thalia\\Store\\bin).";
             var data = Path.Combine(c.Data, "Store"); Directory.CreateDirectory(data);
             var info = new ProcessStartInfo("dotnet", $"\"{dll}\" --Urls {c.StoreUrl.GetLeftPart(UriPartial.Authority)} --Root \"{data}\" --Packages \"{Path.Combine(data, "packages")}\" --Schemas \"{Path.Combine(c.Root, "schemas")}\"") { WorkingDirectory = c.Root, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };

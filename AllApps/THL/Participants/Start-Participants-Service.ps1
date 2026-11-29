@@ -8,7 +8,7 @@
 # participants.json (beside the token) holds what the participants' Thalia needs: the address of this Service, the token, and the address of the MMM world. Make-Package.ps1 puts it in the package.
 param([int]$Port = 5107, [int]$TailnetPort = 8443)
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 $ts   = 'C:\Program Files\Tailscale\tailscale.exe'
 if (-not (Test-Path $ts)) { throw 'Tailscale is not installed on this machine.' }
 $status = & $ts status --json | ConvertFrom-Json

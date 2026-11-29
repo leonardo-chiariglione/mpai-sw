@@ -14,7 +14,7 @@ using Mpai.Mas.Server;
 //
 // The Launcher (http://localhost:5199/) shows one catalogue: the local Apps of this machine and the Apps of the MPAI as a Service instance, each with
 // what its Module needs. Run starts an App, local or MAS-based, with the same control:
-//   local      an instance of the local Controller for this App (Thalia\Controller, its own process: GEN-1), then the App's client pointed at it;
+//   local      an instance of the local Controller for this App (AllApps\THL\Controller, its own process: GEN-1), then the App's client pointed at it;
 //   MAS-based  the App's client pointed at the MPAI as a Service instance (started here if it is on this machine and not running).
 // The App's client is the browser User Agent of the MAS App (AIF\UserAgent\Clients\Browser): it reads the App's Workflow from the Controller it is
 // given and runs it with the browser's devices, so a local App and a MAS-based App behave the same (GEN-3). Stop ends the App's client and, for a
@@ -37,8 +37,8 @@ if (remote)
     masToken = (string?)j["Token"];
     mmmJoin = (string?)j["Mmm"] ?? (string?)j["MmmJoin"];         // the MMM world on the Tailscale network (Mmm), or a join page (MmmJoin)
 }
-// The Launcher's page is in Thalia\Core\wwwroot (Full) or beside the program (Remote), wherever the program is started from.
-var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = args, ContentRootPath = remote ? AppContext.BaseDirectory : Path.Combine(root, "Thalia", "Core") });
+// The Launcher's page is in AllApps\THL\Core\wwwroot (Full) or beside the program (Remote), wherever the program is started from.
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = args, ContentRootPath = remote ? AppContext.BaseDirectory : Path.Combine(root, "AllApps", "THL", "Core") });
 builder.WebHost.UseUrls(builder.Configuration["Urls"] ?? "http://localhost:5199");
 var app = builder.Build();
 
@@ -62,7 +62,7 @@ string[] AllIds() => appIds.Concat(installed.Ids()).Distinct().ToArray();
 
 var fromStore = new Dictionary<string, JsonObject>();                       // L3s asked of the Store, kept for the session
 var controllerAims = Path.Combine(thaliaData, "Controller", "AIMs");       // what the Controller of this machine obtained from the Store: its folder of its own
-var controllerDll = Path.Combine(root, "Thalia", "Controller", "bin", "Debug", "net10.0", "ThaliaController.dll");
+var controllerDll = Path.Combine(root, "AllApps", "THL", "Controller", "bin", "Debug", "net10.0", "ThaliaController.dll");
 var hostProject   = remote ? Path.Combine(root, "Host") : Path.Combine(root, "AIF", "UserAgent", "Clients", "Browser", "Host");
 var hostDll       = remote ? Path.Combine(hostProject, "RcaWeb.Host.dll") : Path.Combine(hostProject, "bin", "Debug", "net10.0", "RcaWeb.Host.dll");
 var hostExe       = Path.Combine(hostProject, RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "RcaWeb.Host.exe" : "RcaWeb.Host");
@@ -348,7 +348,7 @@ app.Lifetime.ApplicationStopping.Register(() => { foreach (var r in running.Valu
 if (!remote && builder.Configuration["NoWindows"] != "true")
 {
     var demo = thaliaData.TrimEnd('\\', '/').EndsWith("Thalia-demo", StringComparison.OrdinalIgnoreCase);
-    ThaliaWindow.Keep(Path.Combine(app.Environment.WebRootPath, "thalia.ico"), $"\"{Path.Combine(root, "Thalia", demo ? "Thalia-demo.bat" : "Thalia.bat")}\"",
+    ThaliaWindow.Keep(Path.Combine(app.Environment.WebRootPath, "thalia.ico"), $"\"{Path.Combine(root, "AllApps", "THL", demo ? "Thalia-demo.bat" : "Thalia.bat")}\"",
                       () => app.Lifetime.ApplicationStopping.IsCancellationRequested);
 }
 

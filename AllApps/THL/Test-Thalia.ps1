@@ -2,13 +2,13 @@
   Test-Thalia.ps1 - checks the functions of Thalia that do not need a person: the Store, obtaining, updating and removing an App, running, pausing and resuming it, and the settings.
 
   It starts its own Thalia (port 5299) with its own folder of data and its own Store (port 5021), in a temporary folder: nothing of the User's Thalia, Store or Apps is touched. It builds what it runs
-  (Thalia into Thalia\Core\bin\Dev, the Store into Thalia\Store\bin). Running an App starts its Module (up to a minute or two): -NoRun leaves that out.
+  (Thalia into AllApps\THL\Core\bin\Dev, the Store into AllApps\THL\Store\bin). Running an App starts its Module (up to a minute or two): -NoRun leaves that out.
 
-    powershell -ExecutionPolicy Bypass -File Thalia\Test-Thalia.ps1 [-NoRun]
+    powershell -ExecutionPolicy Bypass -File AllApps\THL\Test-Thalia.ps1 [-NoRun]
 #>
 param([switch]$NoRun)
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $work = Join-Path $env:USERPROFILE 'Downloads\Claude-work'     # the only place it writes: Downloads, deleted at the end (never Temp)
 $data = Join-Path $work ("thalia-test-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
 $base = 'http://localhost:5299'; $storeAt = 'http://127.0.0.1:5021/'
@@ -24,20 +24,20 @@ function Post($path, $body = $null) {
 Write-Host "Building..." -ForegroundColor Cyan
 Push-Location $root
 try {
-    & dotnet build Thalia\Core\Thalia.csproj -nologo -v q -o Thalia\Core\bin\Dev | Out-Null; if ($LASTEXITCODE) { throw 'The build of Thalia failed.' }
+    & dotnet build AllApps\THL\Core\Thalia.csproj -nologo -v q -o AllApps\THL\Core\bin\Dev | Out-Null; if ($LASTEXITCODE) { throw 'The build of Thalia failed.' }
     # The local Controller the Apps run under (it carries the Store's AIM provider and the codecs of the Data Types).
-    & dotnet build Thalia\Controller\ThaliaController.csproj -nologo -v q | Out-Null; if ($LASTEXITCODE) { throw 'The build of the local Controller failed.' }
+    & dotnet build AllApps\THL\Controller\ThaliaController.csproj -nologo -v q | Out-Null; if ($LASTEXITCODE) { throw 'The build of the local Controller failed.' }
     # The AIM of an Implementer that the test runs from the Store: its package is made from what this builds.
     & dotnet build AIMs\AIH\V1.1\ADT\Mpai.Aih.Adt.csproj -nologo -v q | Out-Null; if ($LASTEXITCODE) { throw 'The build of the AIM AIH-ADT failed.' }
-    # A Store running from Thalia\Store\bin (the one of the User, on 5020) locks the folder: then the Store as it was last built is tested, and this says so, so that the test can run beside other work.
-    & dotnet build Store\Service\StoreService.csproj -nologo -v q -o Thalia\Store\bin | Out-Null
+    # A Store running from AllApps\THL\Store\bin (the one of the User, on 5020) locks the folder: then the Store as it was last built is tested, and this says so, so that the test can run beside other work.
+    & dotnet build Store\Service\StoreService.csproj -nologo -v q -o AllApps\THL\Store\bin | Out-Null
     if ($LASTEXITCODE) {
-        if (Test-Path Thalia\Store\bin\StoreService.dll) { Write-Host 'The Store could not be rebuilt (it is running from Thalia\Store\bin): the Store as last built is tested.' -ForegroundColor Yellow }
+        if (Test-Path AllApps\THL\Store\bin\StoreService.dll) { Write-Host 'The Store could not be rebuilt (it is running from AllApps\THL\Store\bin): the Store as last built is tested.' -ForegroundColor Yellow }
         else { throw 'The build of the Store failed.' }
     }
 } finally { Pop-Location }
 
-$thalia = Start-Process dotnet -ArgumentList 'Thalia\Core\bin\Dev\Thalia.dll', '--Urls', $base, '--Data', "`"$data`"", '--Store', $storeAt -WorkingDirectory $root -WindowStyle Hidden -PassThru `
+$thalia = Start-Process dotnet -ArgumentList 'AllApps\THL\Core\bin\Dev\Thalia.dll', '--Urls', $base, '--Data', "`"$data`"", '--Store', $storeAt -WorkingDirectory $root -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput (Join-Path $data 'thalia.log' | ForEach-Object { New-Item -ItemType Directory -Force (Split-Path $_) | Out-Null; $_ }) -RedirectStandardError (Join-Path $data 'thalia.err')
 try {
     for ($i = 0; $i -lt 40; $i++) { try { Invoke-RestMethod "$base/api/prefs" -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep 1 } }

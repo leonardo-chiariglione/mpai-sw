@@ -7,7 +7,7 @@
 # The token and the certificate are in %LOCALAPPDATA%\Thalia\remote. Port 5106 (the local Service of Thalia keeps 5105 on this machine only).
 param([int]$Port = 5106)
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 $ts   = 'C:\Program Files\Tailscale\tailscale.exe'
 if (-not (Test-Path $ts)) { throw 'Tailscale is not installed on this machine (https://tailscale.com/download).' }
 

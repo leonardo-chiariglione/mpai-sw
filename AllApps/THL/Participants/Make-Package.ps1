@@ -2,7 +2,7 @@
 # in Downloads. It holds Thalia, the App client, the avatar files, the seasonal pictures, and remote.json: the address of the participants' Service, THEIR TOKEN, and the join page of the MMM
 # meeting. It needs no installation (no .NET, no Tailscale); it needs Edge. Start Thalia-Participants-Service.bat once first: it makes participants.json.
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 $participants = Join-Path $env:LOCALAPPDATA 'Thalia\participants\participants.json'
 if (-not (Test-Path $participants)) { throw 'Start Thalia-Participants-Service.bat once first: it makes participants.json (the address of the Service, the token, the join page).' }
 $pkg = Join-Path $env:TEMP 'Thalia-MPAI'
@@ -11,7 +11,7 @@ New-Item -ItemType Directory -Force $pkg | Out-Null
 
 # NO PROGRAM OF OUR OWN (2026-11-26): an antivirus (AVG, IDP.HELU.PSD11) blocked the unsigned Thalia.exe that a self-contained publish makes. The package holds .dll files only, run by
 # a copy of Microsoft's own dotnet.exe and the .NET runtime of this machine (runtime\: signed by Microsoft), so that nothing has to be installed and no unknown program is started.
-dotnet publish (Join-Path $root 'Thalia\Core\Thalia.csproj') -c Release --no-self-contained -p:UseAppHost=false -o (Join-Path $pkg 'Thalia') -nologo -v q -clp:ErrorsOnly
+dotnet publish (Join-Path $root 'AllApps\THL\Core\Thalia.csproj') -c Release --no-self-contained -p:UseAppHost=false -o (Join-Path $pkg 'Thalia') -nologo -v q -clp:ErrorsOnly
 if ($LASTEXITCODE) { throw 'publish of Thalia failed' }
 dotnet publish (Join-Path $root 'AIF\UserAgent\Clients\Browser\Host\RcaWeb.Host.csproj') -c Release --no-self-contained -p:UseAppHost=false -o (Join-Path $pkg 'Host') -nologo -v q -clp:ErrorsOnly
 if ($LASTEXITCODE) { throw 'publish of the App client failed' }

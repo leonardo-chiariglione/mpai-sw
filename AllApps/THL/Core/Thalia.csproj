@@ -2,7 +2,7 @@
 
   <!-- THALIA - the environment in which the User finds, starts and stops Apps (MPAI-THL V1.0, Full Profile, first version).
        The core keeps the catalogue (the local Apps of this machine and the Apps of the chosen MPAI as a Service instances) and the App life cycle,
-       and serves the Launcher to the browser. A local App runs under an instance of the local Controller of its own (Thalia\Controller); a
+       and serves the Launcher to the browser. A local App runs under an instance of the local Controller of its own (AllApps\THL\Controller); a
        MAS-based App under its MPAI as a Service instance. Either way the App's User Agent is the same browser client, reached through the
        Controller-User Agent API only (GEN-1, GEN-3). Plain .NET: no Windows-only code. -->
 
@@ -15,13 +15,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Apps\MAS\Server\Mpai.Mas.Server.csproj" />
+    <ProjectReference Include="..\..\..\Apps\MAS\Server\Mpai.Mas.Server.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- THE UNITS OF A BROWSER (AIF\UserAgent\PhysicalLayer\Browser\mpai-units.js): one file for every page. Run from the repository, Thalia serves it from where it is; in a published or Remote package it is
          beside the program (units\mpai-units.js). Never a second copy in the source. -->
-    <None Include="..\..\AIF\UserAgent\PhysicalLayer\Browser\mpai-units.js" Link="units\mpai-units.js" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\..\AIF\UserAgent\PhysicalLayer\Browser\mpai-units.js" Link="units\mpai-units.js" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

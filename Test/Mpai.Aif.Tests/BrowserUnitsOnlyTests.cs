@@ -26,7 +26,7 @@ public class BrowserUnitsOnlyTests
         var root = Repository.Root;
         var offenders = new List<string>();
         var seenNotYet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var top in new[] { "Apps", "AllApps", "AIF", "Thalia", "MPAIStore" })
+        foreach (var top in new[] { "Apps", "AllApps", "AIF", "MPAIStore" })
         {
             var dir = Path.Combine(root, top);
             if (!Directory.Exists(dir)) continue;

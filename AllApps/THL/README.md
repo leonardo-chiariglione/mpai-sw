@@ -33,7 +33,7 @@ Not done yet, and shown as "coming": **Make your own Module** (the AIM life cycl
 
 ## Tests
 
-`powershell -ExecutionPolicy Bypass -File Thalia\Test-Thalia.ps1` starts its own Thalia and Store in a temporary folder and checks 28 things without a person (the Store, obtain, update, remove, run, pause, resume, settings);
+`powershell -ExecutionPolicy Bypass -File AllApps\THL\Test-Thalia.ps1` starts its own Thalia and Store in a temporary folder and checks 28 things without a person (the Store, obtain, update, remove, run, pause, resume, settings);
 `-NoRun` leaves out running an App (it takes a minute or two). `dotnet test Test\Mpai.Aif.Tests --filter ThaliaStoreTests` tests the Apps shelf of the Store.
-`powershell -ExecutionPolicy Bypass -File Thalia\Test-ThaliaApps.ps1` checks, one App at a time, that Thalia starts AES, SME, SRS, EES, ARP, EAE, CPP, ASM, CAS, CPS, TMA, LTP, VMS and AUA and that each does its
+`powershell -ExecutionPolicy Bypass -File AllApps\THL\Test-ThaliaApps.ps1` checks, one App at a time, that Thalia starts AES, SME, SRS, EES, ARP, EAE, CPP, ASM, CAS, CPS, TMA, LTP, VMS and AUA and that each does its
 job (with files, on the Controller Thalia started), then that stopping it stops all it started (42 checks; about 10 minutes).
