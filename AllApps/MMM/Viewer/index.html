@@ -1798,6 +1798,7 @@ function payCard(taxi, has) {
 // closes the door and, as it drives, moves the Persona with the taxi. At the arrival it opens the door and says so: the User takes the Right back, moves its Persona out onto the
 // pavement and says "out". The seat and the door are where Client/Taxis.cs says (Taxis.Seat, Taxis.Door), on the frame of a taxi of yaw 0 (it faces north, its right side is east).
 const TAXI_SEAT = [0.42, -0.75], TAXI_DOOR = [1.5, -0.8];
+const taxiSeen = new Map();      // taxi -> { now: [x, y], was: [x, y] }, as the refreshes of the viewer found it
 const besideTaxi = (t, [ox, oy]) => { const a = (t.Yaw ?? 0) * Math.PI / 180; return [t.X + ox * Math.cos(a) - oy * Math.sin(a), t.Y + ox * Math.sin(a) + oy * Math.cos(a)]; };
 const pause = ms => new Promise(ok => setTimeout(ok, ms));
 const ridePA = () => ({ Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: 'PA-Ride-' + client.persona, Time: simpleTime('PA-Ride-' + client.persona + '-T'), MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona } } });
@@ -2240,6 +2241,8 @@ async function refresh() {
   const hidden = new Set(state.Hidden ?? []);   // not drawn yet: a demonstration brings them in
   const seen = new Set();
   screenShownNow = window.mmmForceScreen ?? state.Things.some(x => x.Kind === 'Screen' && x.Streaming);      // (mmmForceScreen: for trying the room without a screen)
+  // where each taxi is now and was at the refresh before: the CAV moves the taxi, then the Persona in it - a refresh between the two finds the Persona at the seat of where the taxi was
+  for (const x of state.Things) if (/^Taxi-\d+$/.test(x.ID)) { const k = taxiSeen.get(x.ID); taxiSeen.set(x.ID, { now: [x.X, x.Y], was: k && (k.now[0] !== x.X || k.now[1] !== x.Y) ? k.now : (k?.was ?? [x.X, x.Y]) }); }
   for (const t of state.Things) {
     seen.add(t.ID);
     const isRoom = t.Kind === 'Location' && t.At;
@@ -2263,7 +2266,11 @@ async function refresh() {
     if (t.Kind === 'Persona' && t.At) {
       const at = state.Things.find(x => x.ID === t.At);
       const atSeat = W && /-S\d+$/.test(t.At);                     // at a seat of a meeting room
-      const inTaxi = W && state.Things.some(x => /^Taxi-\d+$/.test(x.ID) && Math.hypot(x.X - t.X, x.Y - t.Y) < 1.3);   // or in a taxi (2026-11-28)
+      // or in a taxi (2026-11-28) - at its seat where the taxi is or was a moment ago; drawn at the seat of the drawn taxi, not walked after it (2026-11-29, N-52: at the
+      // pace of a walk the seated Persona trailed the taxi by tens of metres)
+      const rideIn = W ? [...taxiSeen].find(([, k]) => [k.now, k.was].some(([x, y]) => Math.hypot(x - t.X, y - t.Y) < 1.3))?.[0] ?? null : null;
+      d.rideIn = rideIn;
+      const inTaxi = !!rideIn;
       const sits = atSeat || inTaxi;
       d.target.y = W ? (sits ? 0.05 - SIT_DROP : 0.05) : (t.Depth ?? (at?.At ? 2 : 1)) >= 2 ? 0.14 : 0.06;   // standing on a room's floor, or on a pad; sitting, lowered onto the chair
       sitPose(d.object, sits);
@@ -2378,6 +2385,12 @@ renderer.setAnimationLoop(() => {
   for (const d of drawn.values()) {
     // the height of a seated Persona is the one the refresh gave (lowered onto its chair): only where it is on the floor changes here
     if (d.seat && d.real) { const c = lookingAtScreen ? compactSeat(d.seat.q, lookWall) : null; d.target.set(c ? d.seat.cx + c.x : d.real.x, d.target.y, c ? -(d.seat.cy + c.y) : d.real.z); d.yaw = c ? c.yaw : d.real.yaw; }
+    const cab = d.rideIn ? drawn.get(d.rideIn) : null;
+    if (cab) {          // a Persona in a taxi: at the seat of the taxi as it is drawn
+      const [sx, sy] = besideTaxi({ X: cab.object.position.x, Y: -cab.object.position.z, Yaw: cab.yaw ?? 0 }, TAXI_SEAT);
+      d.target.x = sx; d.target.z = -sy; d.yaw = cab.yaw ?? d.yaw;
+      d.object.position.set(sx, d.target.y, -sy);
+    }
     const p = d.object.position, to = d.target, dist = p.distanceTo(to);
     if (dist > 0.01) {
       const step = Math.min(dist, d.shape === 'object' ? dt * Math.max(6, dist * 3) : 2.0 * dt * Math.max(1, dist / 3));     // a vehicle keeps up with where it is

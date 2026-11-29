@@ -160,11 +160,15 @@ async Task Announce(string text)
 var moving = new CancellationTokenSource();
 var mover = Task.Run(async () =>
 {
+    var departed = false;
     (double X, double Y, double Yaw)? sent = null;
     while (!moving.IsCancellationRequested)
     {
         var p = latest;
-        if (p is { } pose && pose != sent && !(asTaxi && listen && ride.Persona is null))     // a taxi with a human passenger moves once the passenger is on board
+        // a taxi with a human passenger moves once the passenger is on board and the vehicle sets off (2026-11-29, N-52: at "aboard" it jumped from its bay to where the
+        // drive starts while the passenger was still saying where to go)
+        if (!departed && asTaxi && listen && ride.Persona is not null) { lock (sim) departed = sim.EgoSpeed > 0.3; }
+        if (p is { } pose && pose != sent && !(asTaxi && listen && (ride.Persona is null || !departed)))
         {
             var there = LocOf(pose);
             var r = await process.PerformAsync("MM-Move", Uc2.C(vehicle, from: loc, to: there, with: Attitude(pose)));
@@ -185,7 +189,9 @@ var mover = Task.Run(async () =>
 // one Item for each direction, Signal Red/Amber/Green, changed by the Proving Ground Service) that the Route goes through; the light the vehicle faces is the one of the direction
 // it comes from (north-south or east-west), its stop line StopBack metres before the middle of the junction. While that light is red - or amber with room to stop - the stop line is
 // across the vehicle's lane (Simulation.StopLines): the camera sees it and the CAV stops there; green, it goes on.
-const double StopBack = 9, Comfort = 3;
+const double StopBack = 9, Hard = 5, AmberGo = 2.0;          // Hard: the braking (m/s2) a stop at a light may ask for; AmberGo: the seconds of the clock in which it may still cross on amber
+List<(string Signal, double S)> StopsOnRoute()
+{
 var stops = new List<(string Signal, double S)>();
 foreach (var sig in env["signals"]!.AsArray().OfType<JsonObject>())
 {
@@ -208,6 +214,9 @@ foreach (var sig in env["signals"]!.AsArray().OfType<JsonObject>())
         stops.Add(((string)sig["id"]!, last - StopBack));
 }
 Console.WriteLine($"Traffic lights on the Route: {(stops.Count == 0 ? "none" : string.Join(", ", stops.OrderBy(x => x.S).Select(x => $"{x.Signal} at {x.S:0} m")))}.");
+return stops;
+}
+var stops = StopsOnRoute();
 
 // ---- the conditions of the Proving Ground, read from the M-Instance every half second: the grip of the road and the weather the vehicle's sensors report, and its traffic lights
 var reading = Task.Run(async () =>
@@ -215,8 +224,13 @@ var reading = Task.Run(async () =>
     string? told = null;
     var shown = new Dictionary<string, string>();
     var halted = new HashSet<string>(); var stood = new HashSet<string>(); var greenTold = new HashSet<string>();   // the lights it said it stops at, stood still at, and set off from
+    var holding = new HashSet<string>(); var committed = new HashSet<string>();      // the lights it stops for until green; those it goes through on amber or red
+    var pace = 0.0; var clock = System.Diagnostics.Stopwatch.StartNew(); double? lastS = null; var lastT = 0.0;   // metres of the Route per second of the clock
     while (!moving.IsCancellationRequested)
     {
+        { double egoNow; lock (sim) egoNow = sim.EgoS; var t = clock.Elapsed.TotalSeconds;
+          if (lastS is { } ls && t - lastT > 0.2) pace = 0.6 * pace + 0.4 * Math.Max(0, egoNow - ls) / (t - lastT);
+          lastS = egoNow; lastT = t; }
         var r = await process.PerformAsync("MM-Capture", Uc2.C(at: ProvingGround.ID, with: new JsonObject
         {
             ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}", ["CartPosition"] = new JsonArray(0.0, 0.0, 1.2), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0)
@@ -241,18 +255,27 @@ var reading = Task.Run(async () =>
             var colour = (string?)things.FirstOrDefault(x => (string?)x["ID"] == signal)?["Properties"]?["Signal"] ?? "Green";
             double ego, speed; lock (sim) { ego = sim.EgoS; speed = sim.EgoSpeed; }
             var toLine = s - ego - Simulation.VehicleLength / 2;
-            var stop = toLine > -1 && (colour == "Red" || colour == "Amber" && toLine > speed * speed / (2 * Comfort) + 2);
-            if (stop) sim.StopLines[key] = s; else sim.StopLines.TryRemove(key, out _);
+            // THE LIGHTS CHANGE ON THE CLOCK, THE VEHICLE MOVES IN SIMULATED TIME (2026-11-29, N-52: amber at 30 m, 13.4 m/s - "room to stop" said go on - but the simulation ran at
+            // about 0.4 of the clock: 6 s of the clock to the line, and the amber of 3 s was red 6 m before it). On amber it goes on only if the line is less than AmberGo seconds of
+            // the clock away at the pace the vehicle has on the clock; otherwise it stops if it can (braking Hard). A red or amber it cannot stop for any more it goes through
+            // (committed, no stop line, no "we stop"); a stop once decided is kept until green.
+            if (colour == "Green") { holding.Remove(key); committed.Remove(key); }
+            var canStop = toLine > speed * speed / (2 * Hard) + 1;
+            var clockToLine = toLine / Math.Max(pace, 0.1);
+            var stop = toLine > -1 && !committed.Contains(key) && colour is "Red" or "Amber" &&
+                       (holding.Contains(key) || canStop && (colour == "Red" || clockToLine > AmberGo));
+            if (!stop && toLine > -1 && colour is "Red" or "Amber") committed.Add(key);
+            if (stop) { holding.Add(key); sim.StopLines[key] = s; } else sim.StopLines.TryRemove(key, out _);
             var state = toLine < -1 ? "passed" : stop ? "stop" : "go";
             // WHAT IS SAID IS WHAT THE VEHICLE DOES (2026-11-29, N-52: at a light it waited at, the CAV said "Green light: off we go." at each green and "The light is turning red"
             // at each amber while it stood still at the line): "we stop" is said once while it is moving towards the line, "off we go" once it moves again after a stop
             if (shown.GetValueOrDefault(key) != state && toLine < 120)
             {
-                Console.WriteLine($"  {signal} {colour}, {toLine:0} m ahead: {state} ({speed:0.0} m/s)");
+                Console.WriteLine($"  {signal} {colour}, {toLine:0} m ahead: {state} ({speed:0.0} m/s, {pace:0.0} m/s of the clock)");
                 shown[key] = state;
             }
             if (state == "stop" && toLine < 60 && halted.Add(key)) _ = Announce(colour == "Red" ? "Red light ahead: we stop at the line." : "The light is turning red: we stop at the line.");
-            if (halted.Contains(key) && speed < 0.3) stood.Add(key);
+            if (halted.Contains(key) && speed < 0.3 && toLine > -1 && toLine < 15) stood.Add(key);      // stood at this light's line, not at another one further on
             if (stood.Contains(key) && state != "stop" && speed > 1.0 && greenTold.Add(key)) _ = Announce("Green light: off we go.");
         }
         await Task.Delay(500);
@@ -298,12 +321,52 @@ try
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
-    var said = 0;
+    var said = 0; DateTime? standing = null; const double ArrivedWithin = 15;     // as CAV-RSP (AIMs\CAV\V2.0\Ams\RouteSelectionPlanning.cs)
     while (!cabin.Finished.IsCompleted && !run.IsCompleted && !stop.IsCancellationRequested)
     {
+        // WHERE THE PASSENGER SAID TO GO (2026-11-29, N-52: "Please take me to the Park." - the CAV drove to the Park, but its simulation measured the drive along the Route to
+        // the Roundabout, made from --to before anybody spoke: the lights were those of that Route and the taxi never "arrived"). A place of the map in what the passenger said,
+        // other than where the simulation goes, while the taxi has not left: the Route from where it stands to that place, its lights, and the place in what is said.
+        if (listen && cabin.Recognised.LastOrDefault(u => SaidPlace(u) is not null) is { } heard && SaidPlace(heard) is { } place && !string.Equals(place, to, StringComparison.OrdinalIgnoreCase))
+        {
+            double ego, speed; lock (sim) { ego = sim.EgoS; speed = sim.EgoSpeed; }
+            // the Route as the CAV's Route Selection Planning makes it (Candidates): the segment the vehicle is on, then the fastest from its end - not the fastest from the
+            // start, which may break a tie the other way (to the Park: via J2 and y=80, or via J5 and x=441, both 150 m; the simulation measured one, the CAV drove the other)
+            var here = route[0];
+            IReadOnlyList<RoadSegment>? other = here.To == Place(place) ? [here] : map.FastestRoute(here.To, Place(place)) is { } rest ? [here, .. rest] : null;
+            if (ego < 1 && speed < 0.3 && other is not null)
+            {
+                lock (sim) sim.Reroute(other);
+                route = other;
+                to = place; stops = StopsOnRoute();
+                Console.WriteLine($"The passenger said \"{heard}\": the Route is now from {from} to {to}, {other.Count} road segments, {sim.Path.Length:0} m.");
+            }
+        }
+        // THE ROUTE THE CAV SELECTED (2026-11-29, N-52: to the Park there are two Routes of 150 m from the rank; the passenger's "yes" may select either): the Path of its Path
+        // Selection Planning, in the AMS Data its Journal gives, goes through the way points of that Route - the simulation is measured along those, while the vehicle is near its start.
+        if (listen && cabin.Decision?["Path"]?["Path"] is JsonArray along && along.Count >= 2 && RouteAlong(along) is { } driven && !driven.SequenceEqual(route))
+        {
+            double ego; lock (sim) ego = sim.EgoS;
+            if (ego < 20)
+            {
+                lock (sim) sim.Reroute(driven);
+                route = driven; stops = StopsOnRoute();
+                if (map.WayPoints.FirstOrDefault(w => w.Id == driven[^1].To)?.Name is { } named) to = named;
+                Console.WriteLine($"The Route the CAV selected: {string.Join(" ", driven.Select(g => g.To))}; {sim.Path.Length:0} m to {to}.");
+            }
+        }
         foreach (var (at, text) in cabin.Said.Skip(said)) Console.WriteLine($"{at,6:0.0} s  the CAV: {text}");
         said = cabin.Said.Count;
         await Task.WhenAny(cabin.Finished, run, Task.Delay(500));
+        // ARRIVED AS THE CAV SAYS IT (2026-11-29, N-52): its Route Selection Planning declares the Route Arrived when the vehicle stands within 15 m of its end (ArrivedWithin);
+        // the simulation counts an arrival only within 2 m. To the Park - the junction J6, whose light stops the vehicle 13-15 m before it - the CAV had arrived and stood still
+        // through every green while the drive went on. Standing 3 s within those 15 m ends the drive here as well.
+        if (listen && ride.Persona is not null)
+        {
+            double left, speed; lock (sim) { left = sim.Path.Length - sim.EgoS; speed = sim.EgoSpeed; }
+            if (left <= ArrivedWithin && speed < 0.2 && sim.EgoS > 1) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(3)) { Console.WriteLine($"Standing {left:0} m from the end of the Route: arrived."); break; } }
+            else standing = null;
+        }
     }
     if (cabin.Failure is not null)       // which AIM did not do its part
         foreach (var x in api.Status(interpreter.ModuleId).Aims.Where(x => x.Status.ToString() is not ("Alive" or "Running") || x.Reports.Count > 0))
@@ -344,6 +407,39 @@ finally
     try { File.Delete(settings); Directory.Delete(storage, recursive: true); } catch { }
 }
 return 0;
+
+// The Route through the way points a Path goes through, in its order (the Path runs along the centre lines of the map; a way point within 5 m of it is on it - a turn may be rounded; the junctions are 70 m apart or more), from the start of
+// the Route the simulation has. Null if the way points found are not joined by road segments.
+IReadOnlyList<RoadSegment>? RouteAlong(JsonArray points)
+{
+    var xy = points.OfType<JsonObject>().Select(p => p["PointOfView"]?["CartPosition"] as JsonArray).Where(c => c is { Count: >= 2 }).Select(c => ((double)c![0]!, (double)c[1]!)).ToList();
+    if (xy.Count < 2) return null;
+    var on = new List<(string Id, double Arc)>();
+    foreach (var w in map.WayPoints)
+    {
+        double arc = 0, best = double.MaxValue, at = 0;
+        for (var i = 0; i + 1 < xy.Count; i++)
+        {
+            var (ax, ay) = xy[i]; var (bx, by) = xy[i + 1]; var (dx, dy) = (bx - ax, by - ay); var len = Math.Sqrt(dx * dx + dy * dy);
+            var t = len < 1e-9 ? 0 : Math.Clamp(((w.East - ax) * dx + (w.North - ay) * dy) / (len * len), 0, 1);
+            var d = Math.Sqrt(Math.Pow(ax + t * dx - w.East, 2) + Math.Pow(ay + t * dy - w.North, 2));
+            if (d < best) { best = d; at = arc + t * len; }
+            arc += len;
+        }
+        if (best < 5) on.Add((w.Id, at));
+    }
+    var ids = on.OrderBy(o => o.Arc).Select(o => o.Id).ToList();
+    if (ids.Count == 0) return null;
+    if (ids[0] != route[0].From) ids.Insert(0, route[0].From);
+    var segments = new List<RoadSegment>();
+    for (var i = 0; i + 1 < ids.Count; i++)
+        if (map.Segments.FirstOrDefault(g => g.From == ids[i] && g.To == ids[i + 1]) is { } g) segments.Add(g); else return null;
+    return segments.Count > 0 ? segments : null;
+}
+
+// A place of the map named in what the passenger said (the longest name that fits, so that "North-West Corner" is not taken for something shorter), not where the taxi stands.
+string? SaidPlace(string words) => map.WayPoints.Where(w => w.Name is { } n && !string.Equals(n, from, StringComparison.OrdinalIgnoreCase) && words.Contains(n, StringComparison.OrdinalIgnoreCase))
+                                       .Select(w => w.Name!).OrderByDescending(n => n.Length).FirstOrDefault();
 
 // The repository: the folder with AIMs\AMDs and schemas, from where this program runs.
 static string Root()

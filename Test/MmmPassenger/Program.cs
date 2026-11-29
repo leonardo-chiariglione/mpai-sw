@@ -17,7 +17,9 @@ var root = Root();
 var mmm = new Uri(Arg(args, "--mmm", "http://127.0.0.1:7198"));
 var who = Arg(args, "--who", "Anna");
 var taxi = Arg(args, "--taxi", "Taxi-1");
-string[] valued = ["--mmm", "--who", "--taxi", "--credential", "--persona"];          // the options that take a value (--call, --no-fare do not)
+string[] valued = ["--mmm", "--who", "--taxi", "--credential", "--persona", "--linger"];
+// --linger <s>: a pause at the open door, in the seat before saying "aboard", and at the arrival before getting out - time to look at it in a viewer
+var linger = TimeSpan.FromSeconds(double.Parse(Arg(args, "--linger", "0"), System.Globalization.CultureInfo.InvariantCulture));          // the options that take a value (--call, --no-fare do not)
 var lines = args.Where((a, i) => !a.StartsWith("--", StringComparison.Ordinal) && (i == 0 || !valued.Contains(args[i - 1]))).ToList();
 if (lines.Count == 0) lines = ["Please take me to the Roundabout.", "Yes, let's go."];
 var outDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "MMM taxi dialogue");
@@ -84,27 +86,38 @@ async Task<(int Http, JsonNode? Item)> NextReplyAsync()
 var persona = $"{who}-Persona";
 var world = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AllApps", "MMM", "Viewer", "world", "world.json")))!;
 var (sqx, sqy) = ((double)world["square"]!["x"]!, (double)world["square"]!["y"]!);
+// the Proving Ground's frame, for a taxi that has carried the Persona there
+var pg = ProvingGround.Environment(world.AsObject());
+var origins = new Dictionary<string, (double X, double Y)> { ["MVS"] = (sqx, sqy) };
+if (pg is not null) origins[ProvingGround.ID] = ((double)pg["x"]!, (double)pg["y"]!);
+async Task<JsonObject[]> ThingsAsync(string at)
+{
+    var r = await user.PerformAsync("MM-Capture", Uc2.C(at: at, with: new JsonObject { ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{who}", ["CartPosition"] = new JsonArray(0.0, 0.0, 1.6), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0) }));
+    return (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().ToArray() ?? [];
+}
 async Task<(double X, double Y, double Yaw)?> TaxiAsync()
 {
     var r = await user.PerformAsync("MM-Capture", Uc2.C(at: "MVS", with: new JsonObject { ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{who}", ["CartPosition"] = new JsonArray(0.0, 0.0, 1.6), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0) }));
     var th = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(x => (string?)x["ID"] == taxi);
     return th is null ? null : ((double)th["X"]!, (double)th["Y"]!, (double?)th["Yaw"] ?? 0);
 }
-async Task<int> PlaceAsync(string id, (double X, double Y) p, double yaw)
+async Task<int> PlaceAsync(string id, (double X, double Y) p, double yaw, string at = "MVS")
 {
     yaw = (yaw % 360 + 540) % 360 - 180; if (yaw <= -180) yaw += 360;                       // in (-180, 180], as OSD-OSA wants
-    var sa = Uc2.SpatialAttitude(id, Math.Round(p.X - sqx, 3), Math.Round(p.Y - sqy, 3)); sa["Orientation"]!["Orientation"] = new JsonArray(Math.Round(yaw, 2), 0.0, 0.0);
-    return (await user.PerformAsync("MM-Move", Uc2.C(persona, from: "MVS", to: "MVS", with: sa))).Http;
+    var o = origins[at];
+    var sa = Uc2.SpatialAttitude(id, Math.Round(p.X - o.X, 3), Math.Round(p.Y - o.Y, 3)); sa["Orientation"]!["Orientation"] = new JsonArray(Math.Round(yaw, 2), 0.0, 0.0);
+    return (await user.PerformAsync("MM-Move", Uc2.C(persona, from: at, to: at, with: sa))).Http;
 }
 JsonObject Ride(string verb) => Uc2.Rights($"Ride-{verb}-{persona}-{driver}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", verb, "Granted", Taxis.RideID(persona));
 if (await TaxiAsync() is { } tp)
 {
     Console.WriteLine($"{who} walks to the door of {taxi}: {await PlaceAsync($"SA-{who}-door", Taxis.Beside(tp.X, tp.Y, tp.Yaw, Taxis.Door), tp.Yaw + 90)}");
     var o = await user.PerformAsync("MM-Send", Uc2.C($"Door-{who}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: driver, with: [Taxis.Message($"Door-{who}", "open the door")]));
-    await Task.Delay(1500);
-    var open = (string?)(await user.ReadAsync(taxi)).Item?["ItemValueOrRef"]?[0]?["Properties"]?["OpenState"];
+    await Task.Delay(1500 + (int)linger.TotalMilliseconds);
+    var open = (string?)(await ThingsAsync("MVS")).FirstOrDefault(x => (string?)x["ID"] == taxi)?["Properties"]?["OpenState"];      // as MM-Capture shows it, as the viewer reads it
     var give = await user.PerformAsync("Rights Change", Uc2.C(driver, with: [Taxis.RidePA(persona), Ride("May")]));
     var sit = await PlaceAsync($"SA-{who}-seat", Taxis.Beside(tp.X, tp.Y, tp.Yaw, Taxis.Seat), tp.Yaw);
+    await Task.Delay(linger);
     var on = await user.PerformAsync("MM-Send", Uc2.C($"Aboard-{who}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: driver, with: [Taxis.Message($"Aboard-{who}", $"aboard {persona} MVS")]));
     Console.WriteLine($"{who} asks for the door ({o.Http}; the door: {open ?? "?"}), gives {driver} the Right for the ride ({give.Http}), sits in ({sit}), is on board ({on.Http})");
     // what the taxi says about its door and the welcome are not answers to what the passenger will say: read before it speaks
@@ -164,7 +177,7 @@ foreach (var line in lines)
     await Task.Delay(1500);
 }
 // THE RIDE AND THE ARRIVAL: where the Persona is carried, every 5 s; when the taxi says it has arrived, the Right taken back, the Persona out beside the door, "out"
-var rode = DateTime.UtcNow;
+var rode = DateTime.UtcNow; var checks = 0; var maxOff = 0.0; var seen = new List<string>();
 while (DateTime.UtcNow - rode < TimeSpan.FromMinutes(15))
 {
     var (h, item) = await NextReplyAsync();
@@ -175,17 +188,61 @@ while (DateTime.UtcNow - rode < TimeSpan.FromMinutes(15))
         Console.WriteLine($"  {taxi} says: \"{(string?)reply?["Say"]}\"");
         if (reply?["Arrived"]?.GetValue<bool>() == true)
         {
-            var me = (await user.ReadAsync(persona)).Item?.ToJsonString() ?? "";
+            // where the Persona was carried: the M-Location whose MM-Capture shows it, and the taxi there (2026-11-29, N-52: it steps out beside the door, as the viewer's getOut)
+            string? loc = null; JsonObject? seated = null, cab = null;
+            foreach (var l in origins.Keys)
+            {
+                var things = await ThingsAsync(l);
+                if (things.FirstOrDefault(x => (string?)x["ID"] == persona) is { } me) { loc = l; seated = me; cab = things.FirstOrDefault(x => (string?)x["ID"] == taxi); break; }
+            }
+            Console.WriteLine($"{persona} was carried to {loc ?? "?"}: at ({(double?)seated?["X"]:0.0}, {(double?)seated?["Y"]:0.0}); {taxi} at ({(double?)cab?["X"]:0.0}, {(double?)cab?["Y"]:0.0}, yaw {(double?)cab?["Yaw"]:0})");
+            var door = (string?)cab?["Properties"]?["OpenState"];
+            await Task.Delay(linger);
             var back = await user.PerformAsync("Rights Change", Uc2.C(driver, with: [Taxis.RidePA(persona), Ride("May Not")]));
+            var step = -1;
+            if (loc is not null && cab is not null)
+            {
+                var (tx, ty, tyaw) = ((double)cab["X"]!, (double)cab["Y"]!, (double?)cab["Yaw"] ?? 0);
+                step = await PlaceAsync($"SA-{who}-out", Taxis.Beside(tx, ty, tyaw, Taxis.Door), tyaw + 90, loc);
+            }
             var out1 = await user.PerformAsync("MM-Send", Uc2.C($"Out-{who}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: driver, with: [Taxis.Message($"Out-{who}", "out")]));
-            Console.WriteLine($"{who} takes the Right back ({back.Http}) and gets out ({out1.Http}); {persona} was carried: {(me.Length > 300 ? me[..300] : me)}");
+            Console.WriteLine($"{who} sees the door {door ?? "?"}, takes the Right back ({back.Http}), steps out beside the door ({step}) and says out ({out1.Http})");
+            // the door closes and the taxi goes back to its bay, Free
+            for (var k = 0; k < 30; k++)
+            {
+                await Task.Delay(1000);
+                var bay = (await ThingsAsync("MVS")).FirstOrDefault(x => (string?)x["ID"] == taxi); var ti = bay?["Properties"];
+                if ((string?)ti?["Occupancy"] == "Free") { Console.WriteLine($"{taxi} after {k + 1} s: door {(string?)ti?["OpenState"]}, {(string?)ti?["Occupancy"]}, at the rank {Where(bay)}"); break; }
+                if (k == 29) Console.WriteLine($"{taxi} not back at the rank, Free, within 30 s: {bay?["Properties"]?.ToJsonString() ?? "not seen at the Square"}");
+            }
+            var after = (await ThingsAsync(loc ?? "MVS")).FirstOrDefault(x => (string?)x["ID"] == persona);
+            Console.WriteLine($"{persona} after the ride: at {loc} ({(double?)after?["X"]:0.0}, {(double?)after?["Y"]:0.0})");
             break;
         }
         continue;
     }
+    // every 10 s: where the taxi and the Persona are, and how far the Persona is from the seat
+    if ((DateTime.UtcNow - rode).TotalSeconds >= checks * 10)
+    {
+        checks++;
+        foreach (var l in origins.Keys)
+        {
+            var things = await ThingsAsync(l);
+            var me = things.FirstOrDefault(x => (string?)x["ID"] == persona); var cab = things.FirstOrDefault(x => (string?)x["ID"] == taxi);
+            if (me is null || cab is null) continue;
+            var seat = Taxis.Beside((double)cab["X"]!, (double)cab["Y"]!, (double?)cab["Yaw"] ?? 0, Taxis.Seat);
+            var off = Math.Sqrt(Math.Pow((double)me["X"]! - seat.X, 2) + Math.Pow((double)me["Y"]! - seat.Y, 2));
+            maxOff = Math.Max(maxOff, off); if (!seen.Contains(l)) seen.Add(l);
+            Console.WriteLine($"  {(DateTime.UtcNow - rode).TotalSeconds,5:0} s  {taxi} in {l} at ({(double)cab["X"]!:0.0}, {(double)cab["Y"]!:0.0}); {persona} {off:0.00} m from the seat");
+            break;
+        }
+    }
     await Task.Delay(1000);
 }
+Console.WriteLine($"The ride: {persona} seen in {string.Join(", ", seen)}; at most {maxOff:0.00} m from the seat.");
 return 0;
+
+static string Where(JsonObject? t) => t is null ? "not seen" : $"({(double)t["X"]!:0.0}, {(double)t["Y"]!:0.0})";
 
 static string Root()
 {

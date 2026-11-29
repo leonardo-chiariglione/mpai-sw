@@ -32,7 +32,7 @@ public sealed class Simulation
     private const double OdometryScale = 1.015, GnssSigma = 1.5;
 
     public RoadMap Map { get; }
-    public RoutePath Path { get; }
+    public RoutePath Path { get; private set; }
     public DateTimeOffset Start { get; }
     public int StepNumber { get; private set; }
     public double Time => StepNumber * Step;
@@ -75,6 +75,14 @@ public sealed class Simulation
         EgoSpeed = egoSpeed;
         others = vehicles.Select(v => (v, v.Start, SpeedOf(v, 0))).ToList();
         noise = new Random(seed); grain = new Random(seed + 1);
+    }
+
+    // A ROUTE SAID AFTER THE SIMULATION WAS MADE (2026-11-29, N-52): the passenger of a taxi of the MMM names the place to go once on board. While the vehicle has not left, the
+    // Route it is measured along becomes that one (from the same start), and where the vehicle is on it is found again.
+    public void Reroute(IReadOnlyList<RoadSegment> route)
+    {
+        Path = new RoutePath(Map, route);
+        if (Mechanics is { } v) (EgoS, EgoOffset) = Path.Project(v.East, v.North, 0); else EgoS = 0;
     }
 
     // Arrived at the end of the Route; moved by its mechanical subsystems, the CAV
