@@ -71,6 +71,14 @@ if (!args.Contains("--no-fare"))
 }
 
 var heard = 0; var n = 0;
+// WHAT THE TAXI SAYS (2026-11-29): the Messages "Taxi-<who>-<run>-<n>" of its CAV Process, taken from the inbox as they arrive (a new driver numbers them anew)
+var told = (await user.InboxAsync()).Select(m => m.ID).ToHashSet();
+async Task<(int Http, JsonNode? Item)> NextReplyAsync()
+{
+    foreach (var (id, from) in await user.InboxAsync())
+        if (from == driver && id.StartsWith($"Taxi-{who}-", StringComparison.Ordinal) && told.Add(id)) return await user.ReadAsync(id);
+    return (404, null);
+}
 // GETTING IN (2026-11-28, the author: "make my persona get in"): as the viewer does - the Persona to the door, "open the door" to the CAV, the Right to carry the Persona given to
 // it for the ride, the Persona onto the seat, "aboard <Persona> <M-Location>". The taxi's place is what MM-Capture of the Square shows; the Square's frame is world.json's "square".
 var persona = $"{who}-Persona";
@@ -102,7 +110,7 @@ if (await TaxiAsync() is { } tp)
     // what the taxi says about its door and the welcome are not answers to what the passenger will say: read before it speaks
     for (var w = 0; w < 30; w++)
     {
-        var (h, item) = await user.ReadAsync($"Taxi-{who}-{heard + 1}");
+        var (h, item) = await NextReplyAsync();
         if (h == 200 && item is not null)
         {
             heard++;
@@ -138,7 +146,7 @@ foreach (var line in lines)
     var waited = DateTime.UtcNow; var got = false;
     while (DateTime.UtcNow - waited < TimeSpan.FromMinutes(3))
     {
-        var (h, item) = await user.ReadAsync($"Taxi-{who}-{heard + 1}");
+        var (h, item) = await NextReplyAsync();
         if (h == 200 && item is not null)
         {
             heard++; got = true;
@@ -159,7 +167,7 @@ foreach (var line in lines)
 var rode = DateTime.UtcNow;
 while (DateTime.UtcNow - rode < TimeSpan.FromMinutes(15))
 {
-    var (h, item) = await user.ReadAsync($"Taxi-{who}-{heard + 1}");
+    var (h, item) = await NextReplyAsync();
     if (h == 200 && item is not null)
     {
         heard++;

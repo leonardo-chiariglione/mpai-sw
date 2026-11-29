@@ -1705,7 +1705,7 @@ function startTaxi() {
   }
   const b = barAdd(document.createElement('button'), 7);
   b.textContent = 'Taxi'; b.title = 'Near a taxi: speak to the CAV that drives it. Press again to stop.';
-  let next = 1, timer = null;
+  let timer = null;
   const nearest = () => (client.things ?? []).filter(t => /^Taxi-\d+$/.test(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).sort((a, b) => a.d - b.d)[0];
   async function driverOf(taxi) {
     const rs = await fetch(`/api/v3.0/items/${encodeURIComponent(taxi)}/rights`, { headers: { Authorization: 'Bearer ' + client.token } });
@@ -1744,16 +1744,24 @@ function startTaxi() {
     b.style.background = '#4a4020'; b.style.borderColor = '#f2c94c'; b.textContent = 'Taxi: speaking';
     if (new URLSearchParams(location.search).get('mic') !== 'off' && !client.micOn) { client.micOn = true; microphone(); }
     const n = { t: { ID: taxiId } };
-    while (await readMessage(`Taxi-${client.name}-${next}`)) next++;        // the answers given before are not played again
+    // WHAT THE TAXI SAYS: the Messages its CAV Process sends this User, as they arrive in the User's inbox (2026-11-29: they were read by number, and a new driver numbered
+    // from 1 again over the Messages the page had already counted, so nothing was shown or heard). Those already there are not played again.
+    const inbox = async () => { const r = await fetch(`/api/v3.0/processes/${encodeURIComponent(client.name)}/inbox`, { headers: { Authorization: 'Bearer ' + client.token } }).catch(() => null); return r?.ok ? await r.json() : []; };
+    const heard = new Set((await inbox()).map(m => m.itemID)); let busy = false;
     timer = setInterval(async () => {
-      const told = await readMessage(`Taxi-${client.name}-${next}`);
-      if (!told) return;
-      next++;
-      let reply = null; try { reply = JSON.parse(told); } catch { }
-      if (!reply) return;
-      if (reply.Arrived) getOut();
-      document.getElementById('summaryTitle').textContent = n.t.ID; document.getElementById('summaryText').textContent = reply.Say ?? ''; document.getElementById('summary').hidden = false;
-      if (reply.Speech) pcmSource(reply.Speech).start();
+      if (busy) return; busy = true;
+      try {
+        for (const m of await inbox()) {
+          if (heard.has(m.itemID) || m.from !== driver || !m.itemID.startsWith(`Taxi-${client.name}-`)) continue;
+          heard.add(m.itemID);
+          const told = await readMessage(m.itemID);
+          let reply = null; try { reply = JSON.parse(told); } catch { }
+          if (!reply) continue;
+          if (reply.Arrived) getOut();
+          document.getElementById('summaryTitle').textContent = n.t.ID; document.getElementById('summaryText').textContent = reply.Say ?? ''; document.getElementById('summary').hidden = false;
+          if (reply.Speech) pcmSource(reply.Speech).start();
+        }
+      } finally { busy = false; }
     }, 600);
   }
   (async () => {                                                              // loaded again while riding: the Persona is in a taxi that has a driver

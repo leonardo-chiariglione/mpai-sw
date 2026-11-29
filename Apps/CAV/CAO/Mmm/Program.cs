@@ -306,7 +306,7 @@ static string Passenger(string root, string text, string voice)
 }
 
 // THE DIALOGUE WITH A HUMAN PASSENGER: what reaches this Process from a User other than the Taxi Service is the Speech Object of what its human said - listened to on its stream and
-// given to the cabin; what the CAV says - its words and its speech - goes to the User that spoke last, as a Message "Taxi-<User>-<n>" whose data are { Say, Speech } (16 kHz PCM, base64).
+// given to the cabin; what the CAV says - its words and its speech - goes to the User that spoke last, as a Message "Taxi-<User>-<run>-<n>" whose data are { Say, Speech } (16 kHz PCM, base64).
 // GETTING IN (2026-11-28, the author: "the User requests the Process driving the taxi to open the door"): the passenger's User also sends Messages in words - "open the door", then
 // "aboard <its Persona> <the M-Location it is in>" once its Persona sits in the taxi and it has given this Process the Right to move it for the ride, and "out" when it has got out.
 // The door is the taxi's Item Property OpenState. What the passenger says is heard only once it is on board: the taxi does not drive off without it.
@@ -515,10 +515,12 @@ sealed class Ride
     public volatile bool Out;
     public HashSet<string> Seen = [];
     private readonly Dictionary<string, int> replies = [];
+    public readonly long Run = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     public async Task<int> Tell(MmmClient process, string to, JsonObject what)
     {
         int n; lock (replies) n = replies[to] = replies.GetValueOrDefault(to) + 1;
-        var msg = $"Taxi-{to}-{n}";
+        // named for this run of the CAV (2026-11-29: a new driver numbered from 1 again over the Messages of the one before, which the passenger's page had already counted)
+        var msg = $"Taxi-{to}-{Run}-{n}";
         return (await process.PerformAsync("MM-Send", Uc2.C(msg, to: to, with: [Taxis.Message(msg, what.ToJsonString())]))).Http;
     }
     // after the drive: only the passenger's "out" is waited for
