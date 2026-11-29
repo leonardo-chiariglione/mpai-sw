@@ -7,7 +7,7 @@ M-Instance; Items are moved between the Universe and the Metaverse; Assets are p
 Definitions of MMM-TEC V3.0 (one table for MMM-ARC and MMM-TEC), the Data Types and Process Actions of its pages and schemas.
 
 The Objects, Scenes, Locations and Space-Time Data Types are of MPAI-OSD V1.5, the Avatar and Animation Object of MPAI-PAF V1.6: this ontology imports their
-ontologies, and that of MPAI-MMC V2.5 for Personal Status, its Factors and the Summary. Qualifiers (MPAI-TFA V1.5) and the Acoustic Profile and Audio Source (CAE-ASM V1.0) are referenced.
+ontologies, that of MPAI-MMC V2.5 for Personal Status, its Factors and the Summary, and that of CAE-ASM V1.0 for the Acoustic Profile and the Audio Source. Qualifiers (MPAI-TFA V1.5) are referenced.
 Where a concept of another ontology is close, it is given by its identifier (skos:closeMatch / skos:relatedMatch); nothing is copied:
   W3C ODRL 2.2 (rights, permissions, prohibitions, duties, agreements)   http://www.w3.org/ns/odrl/2/
   W3C PROV-O (provenance, agents)                                        http://www.w3.org/ns/prov#
@@ -27,10 +27,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 HOST = 'https://ontologies.mpai.community'
 BASE = HOST + '/MMM4/V3.0/mmm#'
-EXT = {'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'mmc': HOST + '/MMC/V2.5/mmc#', 'odrl': 'http://www.w3.org/ns/odrl/2/', 'prov': 'http://www.w3.org/ns/prov#', 'dpv': 'https://w3id.org/dpv#',
+EXT = {'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'mmc': HOST + '/MMC/V2.5/mmc#', 'cae': HOST + '/CAE3/V1.0/cae#', 'odrl': 'http://www.w3.org/ns/odrl/2/', 'prov': 'http://www.w3.org/ns/prov#', 'dpv': 'https://w3id.org/dpv#',
        'sosa': 'http://www.w3.org/ns/sosa/', 'org': 'http://www.w3.org/ns/org#', 'cred': 'https://www.w3.org/2018/credentials#', 'geo': 'http://www.opengis.net/ont/geosparql#', 'schema': 'https://schema.org/'}
 EXTNAME = {'odrl': 'ODRL', 'prov': 'PROV-O', 'dpv': 'DPV', 'sosa': 'SOSA', 'org': 'ORG', 'cred': 'VC', 'geo': 'GeoSPARQL', 'schema': 'schema.org'}
-IMPORTED = ('osd', 'paf', 'mmc')
+IMPORTED = ('osd', 'paf', 'mmc', 'cae')
 WEB = 'https://mpai.community/standards/mpai-mmm/tec/v3-0/'
 DEF, DT, PA = WEB + 'definitions/', WEB + 'data-types/', WEB + 'process-actions/'
 SCH = 'https://schemas.mpai.community/MMM4/V3.0/'
@@ -335,8 +335,8 @@ PERCEPTION = {'3D Model Object': 'osd:ThreeDModelObject', '3D Model Event Descri
               'Audio-Visual Scene Geometry': 'osd:MultimodalSceneGeometry', 'Basic Location Object': 'osd:BasicLocationObject', 'Location Object': 'osd:LocationObject', 'Speech Object': 'osd:SpeechObject',
               'Speech Event Descriptors': 'osd:SpeechEventDescriptors', 'Speech Scene Descriptors': 'osd:SpeechSceneDescriptors', 'Speech Scene Geometry': 'osd:SpeechSceneGeometry',
               'Visual Object': 'osd:VisualObject', 'Visual Event Descriptors': 'osd:VisualEventDescriptors', 'Visual Scene Descriptors': 'osd:VisualSceneDescriptors',
-              'Visual Scene Geometry': 'osd:VisualSceneGeometry', 'Audio Source': 'https://schemas.mpai.community/CAE3/V1.0/data/AudioSource.json',
-              'Light Source': 'https://schemas.mpai.community/CVE/V1.0/data/LightSource.json', 'Acoustic Profile': 'https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json',
+              'Visual Scene Geometry': 'osd:VisualSceneGeometry', 'Audio Source': 'cae:AudioSource',
+              'Light Source': 'https://schemas.mpai.community/CVE/V1.0/data/LightSource.json', 'Acoustic Profile': 'cae:AcousticProfile',
               'Perceptible Entity': 'osd:PerceptibleEntity', 'Text Object': 'osd:TextObject', 'Simple Time': 'osd:SimpleTime'}
 for k, v in PERCEPTION.items():
     if k not in {o[0] for o in OWNED}: OWNED.append((k, v, ''))
@@ -366,7 +366,7 @@ def ttl():
            '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
            f'<{BASE[:-1]}> a owl:Ontology ; rdfs:label "Ontology of MMM-TEC V3.0"@en ; owl:versionIRI <{BASE[:-1]}> ; owl:versionInfo "3.0" ;',
            '    ' + ' ; '.join(f'owl:imports <{EXT[k][:-1]}>' for k in IMPORTED) + ' ;',
-           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6 and MPAI-MMC V2.5; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
+           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-MMC V2.5 and CAE-ASM V1.0; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
     for c in CLASSES.values():
         L = [f'mmm:{c["id"]} a owl:Class ; rdfs:label {q(c["name"])} ; skos:definition {q(c["dfn"])} ; dcterms:source {src(c["src"])}'] + [f'rdfs:subClassOf {t(p)}' for p in c['parents']]
         if c.get('alias'): L.append(f'skos:altLabel {q(c["alias"])}')
@@ -395,7 +395,7 @@ def ttl():
 def chapter():
     e = html.escape
     name = {c['id']: c['name'] for c in CLASSES.values()}
-    EXTWEB = {'osd': ('MPAI-OSD', 'https://mpai.community/standards/mpai-osd/v1-5/ontology/'), 'paf': ('MPAI-PAF', 'https://mpai.community/standards/mpai-paf/v1-6/ontology/'), 'mmc': ('MPAI-MMC', 'https://mpai.community/standards/mpai-mmc/v2-5/ontology/')}
+    EXTWEB = {'osd': ('MPAI-OSD', 'https://mpai.community/standards/mpai-osd/v1-5/ontology/'), 'paf': ('MPAI-PAF', 'https://mpai.community/standards/mpai-paf/v1-6/ontology/'), 'mmc': ('MPAI-MMC', 'https://mpai.community/standards/mpai-mmc/v2-5/ontology/'), 'cae': ('CAE-ASM', 'https://mpai.community/standards/mpai-cae/asm/v1-0/ontology/')}
     def words(n): return re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', n).replace('Three D', '3D')
     def nm(x):
         if x is None: return 'any'
@@ -420,8 +420,8 @@ def chapter():
              'Technical Specification; the reason is given.</p>',
              '<p>Processes - Apps, Devices, Services and Users - perform Actions on Items in M-Instances, as their Rights let them and under the Rules of the M-Instance; Items go from the Universe '
              'to the Metaverse and back; Assets are posted, licensed and transacted with Values in Wallets. The Objects, Scenes, Locations and the Space-Time Data Types are of MPAI-OSD V1.5, the '
-             'Avatar and the Animation Object of MPAI-PAF V1.6, Personal Status, its Factors and the Summary of MPAI-MMC V2.5: this ontology imports their ontologies (Table 6). The Qualifiers (MPAI-TFA) and the '
-             'Acoustic Profile and Audio Source (CAE-ASM) are referenced by their schemas.</p>',
+             'Avatar and the Animation Object of MPAI-PAF V1.6, Personal Status, its Factors and the Summary of MPAI-MMC V2.5, the Acoustic Profile and the Audio Source of CAE-ASM V1.0: '
+             'this ontology imports their ontologies (Table 6). The Qualifiers (MPAI-TFA) are referenced by their schemas.</p>',
              '<p>Where a concept of another ontology is close, it is given by its identifier: rights, permissions, prohibitions, duties and agreements of W3C '
              '<a href="https://www.w3.org/TR/odrl-vocab/">ODRL</a>, provenance and agents of <a href="https://www.w3.org/TR/prov-o/">PROV-O</a>, personal data of '
              '<a href="https://w3id.org/dpv">DPV</a>, sensors and actuators of <a href="https://www.w3.org/TR/vocab-ssn/">SOSA</a>, organisations of <a href="https://www.w3.org/TR/vocab-org/">ORG</a>, '
