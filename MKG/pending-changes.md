@@ -2314,3 +2314,6 @@ Found reading the pages for the person managing their own User from Thalia; noth
 - Web Definitions of AIF V3.0 (page 44164): Data Type = "The type of the data received or produced at a Port of an AIM, specified by the Standard that specifies the AIM; the Data Types of MPAI-AIF are specified in Data Types" (was "An instance of the Data Types defined by 6.1.1", a clause V3.0 does not have).
 - Ontology of AIF V3.0 rebuilt (68 classes, 30 relations - new: an AIM Implementation opens the firewall for a Transport Protocol -, 45 values, 852 triples); chapter page 48281 republished without the table of differences.
 - Upload sets: Downloads\Upload-2026-11-29-schemas (AIF\V3.0\data: AIMMetadata.json, AIFMetadata.json) - NOT uploaded; Downloads\Upload-2026-11-29-ontologies refreshed. Rebuild the MKG for AIF V3.0.
+
+## 2026-11-29 N-53: MMM-API.json rebuilt with the Service Access Token (whole test run after MMM-TEC V3.0)
+- SCHEMA (published copy of the API) MMM4/V3.0/api/MMM-API.json and AllApps\MMM\Api\MMM-API.json: build_openapi.py run again; the component MMM4_V30_ServiceAccessToken added (schemas\MMM4\V3.0\data\ServiceAccessToken.json, a9fe8409, came after the API was built); 380 -> 381 components, nothing else changed. Upload set: Downloads\Upload-2026-11-29-schemas\MMM4\V3.0\api\MMM-API.json - NOT uploaded.
