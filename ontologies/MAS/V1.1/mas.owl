@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:mas="https://ontologies.mpai.community/MAS/V1.1/mas#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#UniqueUniversalIdentifier">
+    <rdfs:label xml:lang="en">Unique Universal Identifier</rdfs:label>
+    <skos:definition xml:lang="en">A 128-bit number designed to be a unique identifier for objects in computer systems. Recommended for the Service Controller Instance and Module Instance IDs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+    <skos:notation>UUID</skos:notation>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#describesParadigm">
+    <rdfs:label xml:lang="en">describes</rdfs:label>
+    <skos:definition xml:lang="en">The application security paradigm is described by the Service Level Agreement.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceLevelAgreement"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#SecurityParadigm"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#givesBout">
+    <rdfs:label xml:lang="en">gives Bout</rdfs:label>
+    <skos:definition xml:lang="en">The Service Controller Instance gives the Bout of an output Port, a Remote Client Application holding an Instance Credential that of an input Port.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Bout"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#PauseModule">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Pause AI Module</rdfs:label>
+    <skos:notation>GET /MPAI/AIFU/{cid}/MODULE/{mid}/Pause</skos:notation>
+    <skos:definition xml:lang="en">Requests the Service Controller Instance to suspend a Module.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#CloseBout">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Close Bout</rdfs:label>
+    <skos:notation>DELETE /MPAI/AIFU/{cid}/MODULE/{mid}/Output/{DataType}/{PortNumber}/Bout</skos:notation>
+    <skos:definition xml:lang="en">Closes the Bout in force on an output Port: the Service Controller Instance gives the CloseBout Trust Message.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ModuleStatus">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">AI Module Status</rdfs:label>
+    <skos:notation>GET /MPAI/AIFU/{cid}/MODULE/{mid}</skos:notation>
+    <skos:definition xml:lang="en">Requests the current status of a Module.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#GetBout">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Get Bout</rdfs:label>
+    <skos:notation>GET /MPAI/AIFU/{cid}/MODULE/{mid}/Output/{DataType}/{PortNumber}/Bout</skos:notation>
+    <skos:definition xml:lang="en">Returns the Bout in force on an output Port.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DocVideo">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#DocumentationType"/>
+    <rdfs:label xml:lang="en">Video</rdfs:label>
+    <skos:notation>Video</skos:notation>
+    <skos:definition xml:lang="en">The value "Video" of Documentation Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#creates">
+    <rdfs:label xml:lang="en">creates</rdfs:label>
+    <skos:definition xml:lang="en">The MAS API Service creates a Controller Instance for the management of the AIMs launched for a Remote Client Application.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#MASAPIService"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#offersAccessTo">
+    <rdfs:label xml:lang="en">offers access to</rdfs:label>
+    <skos:definition xml:lang="en">MPAI as a Service is a Service offering access to a Service Controller Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#MPAIasAService"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#restricts">
+    <rdfs:label xml:lang="en">is a restriction of</rdfs:label>
+    <skos:definition xml:lang="en">An AIM Description is a restriction of an AI Module Metadata.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#AIMDescription"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMMetadata"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#StateActive">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ModuleState"/>
+    <rdfs:label xml:lang="en">ACTIVE</rdfs:label>
+    <skos:notation>ACTIVE</skos:notation>
+    <skos:definition xml:lang="en">The Module State ACTIVE.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#provisionsThrough">
+    <rdfs:label xml:lang="en">provisions through</rdfs:label>
+    <skos:definition xml:lang="en">The Service Controller Instance initiates the provisioning and life cycle management of the resources required for the AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#DeploymentController"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#requests">
+    <rdfs:label xml:lang="en">requests</rdfs:label>
+    <skos:definition xml:lang="en">The Remote Client Application issues the Requests of the API.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#RemoteClientApplication"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal409">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal"/>
+    <rdfs:label xml:lang="en">409</rdfs:label>
+    <skos:notation>409</skos:notation>
+    <skos:definition xml:lang="en">The Port may not be given as a Bout.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#retrievesFrom">
+    <rdfs:label xml:lang="en">retrieves from</rdfs:label>
+    <skos:definition xml:lang="en">The Service Controller Instance retrieves Descriptions and Components of AIMs from the MPAI Store.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#MPAIStore"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DirectionOutputInput">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#PortDirection"/>
+    <rdfs:label xml:lang="en">OutputInput</rdfs:label>
+    <skos:notation>OutputInput</skos:notation>
+    <skos:definition xml:lang="en">The value "OutputInput" of Port Direction.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#governedBy">
+    <rdfs:label xml:lang="en">is governed by</rdfs:label>
+    <skos:definition xml:lang="en">The Service Level Agreement is agreed before the use of the Server API.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#MPAIasAService"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceLevelAgreement"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal415">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal"/>
+    <rdfs:label xml:lang="en">415</rdfs:label>
+    <skos:notation>415</skos:notation>
+    <skos:definition xml:lang="en">The Remote Client Application does not accept application/zstd.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#takesOutput">
+    <rdfs:label xml:lang="en">takes data from</rdfs:label>
+    <skos:definition xml:lang="en">The Remote Client Application receives the data of the output Ports of the launched Modules, in full or as Bout Instances.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#RemoteClientApplication"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ControlPlane">
+    <rdfs:label xml:lang="en">Control Plane</rdfs:label>
+    <skos:definition xml:lang="en">The deployment and control plane, responsible for the creation and termination of the infrastructure, with no access to application data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal422">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal"/>
+    <rdfs:label xml:lang="en">422</rdfs:label>
+    <skos:notation>422</skos:notation>
+    <skos:definition xml:lang="en">The Service Controller Instance refuses a Bout it is given (MPAI-PTF AcceptBout).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DirectionInputOutput">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#PortDirection"/>
+    <rdfs:label xml:lang="en">InputOutput</rdfs:label>
+    <skos:notation>InputOutput</skos:notation>
+    <skos:definition xml:lang="en">The value "InputOutput" of Port Direction.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#exposes">
+    <rdfs:label xml:lang="en">exposes</rdfs:label>
+    <skos:definition xml:lang="en">The MAS API Service exposes the API to Remote Client Applications.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#MASAPIService"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ContentJSON">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ContentType"/>
+    <rdfs:label xml:lang="en">application/json</rdfs:label>
+    <skos:notation>application/json</skos:notation>
+    <skos:definition xml:lang="en">A native JSON object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#CreationOfInfrastructure">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServicePhase"/>
+    <rdfs:label xml:lang="en">Creation of infrastructure</rdfs:label>
+    <skos:notation>Creation of infrastructure</skos:notation>
+    <skos:definition xml:lang="en">Creation of a Controller instance and launch of the desired AI Modules; the responsibility of the control plane.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#MessageExchange">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServicePhase"/>
+    <rdfs:label xml:lang="en">Message Exchange</rdfs:label>
+    <skos:notation>Message Exchange</skos:notation>
+    <skos:definition xml:lang="en">Delivery of messages to the input Ports and reception from the output Ports of the AI Modules, also as Bouts; the responsibility of the data plane.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#SecurityBearer">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#SecurityParadigm"/>
+    <rdfs:label xml:lang="en">BEARER</rdfs:label>
+    <skos:notation>BEARER</skos:notation>
+    <skos:definition xml:lang="en">The HTTP security paradigm BEARER.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <skos:closeMatch rdf:resource="https://www.w3.org/2019/wot/security#BearerSecurityScheme"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#addresses">
+    <rdfs:label xml:lang="en">addresses</rdfs:label>
+    <skos:definition xml:lang="en">A Port Path names a boundary Port of the Module by its Data Type and Port Number.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#PortPath"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#provesWith">
+    <rdfs:label xml:lang="en">proves its identity with</rdfs:label>
+    <skos:definition xml:lang="en">A Remote Client Application that will give Bouts on input Ports sends its Cryptographic Instance Identity as proof.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#RemoteClientApplication"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceIdentity"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#RoutePrefix">
+    <rdfs:label xml:lang="en">Route Prefix</rdfs:label>
+    <skos:definition xml:lang="en">The prefix of the routes of the API: /MPAI/AIFU, or the alternative prefix the Controller Initialisation Response may return, to be used in all later Requests for that Service Controller Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#GiveBout">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Give Bout</rdfs:label>
+    <skos:notation>POST /MPAI/AIFU/{cid}/MODULE/{mid}/Input/{DataType}/{PortNumber}/Bout</skos:notation>
+    <skos:definition xml:lang="en">Gives the Service Controller Instance a Bout for an input Port, signed with the key of the Instance Credential; the Service Controller Instance accepts it (AcceptBout).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#givesInput">
+    <rdfs:label xml:lang="en">gives data to</rdfs:label>
+    <skos:definition xml:lang="en">The Remote Client Application delivers data to the input Ports of the launched Modules, in full or as Bout Instances.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#RemoteClientApplication"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+  </owl:ObjectProperty>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas">
+    <rdfs:label xml:lang="en">Ontology of MPAI-MAS V1.1</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas"/>
+    <owl:versionInfo>1.1</owl:versionInfo>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/"/>
+    <rdfs:comment xml:lang="en">Specified by MPAI-MAS V1.1, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0 and MPAI-PTF V1.0; terms of OWL-S 1.2, the W3C Web of Things Thing Description 1.1 and W3C DCAT 3 are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#SecurityBasic">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#SecurityParadigm"/>
+    <rdfs:label xml:lang="en">BASIC</rdfs:label>
+    <skos:notation>BASIC</skos:notation>
+    <skos:definition xml:lang="en">The HTTP security paradigm BASIC.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <skos:closeMatch rdf:resource="https://www.w3.org/2019/wot/security#BasicSecurityScheme"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#hasPhase">
+    <rdfs:label xml:lang="en">has phase</rdfs:label>
+    <skos:definition xml:lang="en">The life cycle of an MPAI as a Service Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#MPAIasAService"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServicePhase"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#usesClient">
+    <rdfs:label xml:lang="en">uses</rdfs:label>
+    <skos:definition xml:lang="en">The Remote Client Application issues HTTPS Requests to the Server API through the local API Client.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#RemoteClientApplication"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIClient"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#SigningEachInstance">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#SigningMode"/>
+    <rdfs:label xml:lang="en">EachInstance</rdfs:label>
+    <skos:notation>EachInstance</skos:notation>
+    <skos:definition xml:lang="en">Each Bout Instance is signed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#implementsAPI">
+    <rdfs:label xml:lang="en">implements</rdfs:label>
+    <skos:definition xml:lang="en">The MAS API Service implements the MAS API.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#MASAPIService"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#MASAPI"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ReceiveOutputData">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Receive Output Data</rdfs:label>
+    <skos:notation>GET /MPAI/AIFU/{cid}/MODULE/{mid}/Output/{DataType}/{PortNumber}</skos:notation>
+    <skos:definition xml:lang="en">Receives the data delivered by an output Port of a Module.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#verifiesWith">
+    <rdfs:label xml:lang="en">verifies with</rdfs:label>
+    <skos:definition xml:lang="en">With the public key of the Trust Anchor the Remote Client Application verifies the Bouts the Service Controller Instance gives and the Instance Credential it issues.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#RemoteClientApplication"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustAnchor"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#validatedBy">
+    <rdfs:label xml:lang="en">is validated by</rdfs:label>
+    <skos:definition xml:lang="en">The MPAI Store tests the conformance of the code downloaded from the URL declared in the AIM Metadata.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#AIMBundle"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#StoreService"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#checkedBy">
+    <rdfs:label xml:lang="en">is checked by</rdfs:label>
+    <skos:definition xml:lang="en">A received Package is checked for validity by submitting its calculated fingerprint to the MPAI Store.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#Package"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#StoreService"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DocTutorial">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#DocumentationType"/>
+    <rdfs:label xml:lang="en">Tutorial</rdfs:label>
+    <skos:notation>Tutorial</skos:notation>
+    <skos:definition xml:lang="en">The value "Tutorial" of Documentation Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ContentZstd">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ContentType"/>
+    <rdfs:label xml:lang="en">application/zstd</rdfs:label>
+    <skos:notation>application/zstd</skos:notation>
+    <skos:definition xml:lang="en">A compressed JSON object: a Bout Instance, a Zstandard frame (RFC 8878).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#TerminateModule">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Terminate AI Module</rdfs:label>
+    <skos:notation>GET /MPAI/AIFU/{cid}/MODULE/{mid}/Stop</skos:notation>
+    <skos:definition xml:lang="en">Releases a Module instantiated by the Service Controller Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#submits">
+    <rdfs:label xml:lang="en">submits</rdfs:label>
+    <skos:definition xml:lang="en">An Implementer submits an AIM Bundle to the MPAI Store for conformance validation and publication.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#Implementer"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#AIMBundle"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ResumeModule">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Resume AI Module</rdfs:label>
+    <skos:notation>GET /MPAI/AIFU/{cid}/MODULE/{mid}/Resume</skos:notation>
+    <skos:definition xml:lang="en">Requests the Service Controller Instance to resume a paused Module.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#launches">
+    <rdfs:label xml:lang="en">launches</rdfs:label>
+    <skos:definition xml:lang="en">The Service Controller Instance launches the Modules the Remote Client Application asks for, giving each an identity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Module"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal401">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal"/>
+    <rdfs:label xml:lang="en">401</rdfs:label>
+    <skos:notation>401</skos:notation>
+    <skos:definition xml:lang="en">The Remote Client Application gives a Bout and holds no valid Instance Credential of the Service Controller Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#TerminationOfInfrastructure">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServicePhase"/>
+    <rdfs:label xml:lang="en">Termination of infrastructure</rdfs:label>
+    <skos:notation>Termination of infrastructure</skos:notation>
+    <skos:definition xml:lang="en">Termination of the AI Modules and release of the Controller.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#OpenBout">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Open Bout</rdfs:label>
+    <skos:notation>POST /MPAI/AIFU/{cid}/MODULE/{mid}/Output/{DataType}/{PortNumber}/Bout</skos:notation>
+    <skos:definition xml:lang="en">Has the Messages of an output Port given as a Bout, signed by the Controller of the Service Controller Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#runsOnServer">
+    <rdfs:label xml:lang="en">runs on</rdfs:label>
+    <skos:definition xml:lang="en">A Server is a remote machine executing one or more AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#Server"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#issuesCredential">
+    <rdfs:label xml:lang="en">issues</rdfs:label>
+    <skos:definition xml:lang="en">The Service Controller Instance issues an Instance Credential to a Remote Client Application that sent a proof of identity, valid until the Instance is deleted.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InstanceCredential"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal404">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal"/>
+    <rdfs:label xml:lang="en">404</rdfs:label>
+    <skos:notation>404</skos:notation>
+    <skos:definition xml:lang="en">No Bout is in force.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#activatedBy">
+    <rdfs:label xml:lang="en">is activated by</rdfs:label>
+    <skos:definition xml:lang="en">The Service Controller Instance is the instance of a Controller to be activated by the Remote Client Application.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#RemoteClientApplication"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#SigningChain">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#SigningMode"/>
+    <rdfs:label xml:lang="en">Chain</rdfs:label>
+    <skos:notation>Chain</skos:notation>
+    <skos:definition xml:lang="en">The Bout Instances are signed as a chain, at the interval ChainInterval.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#givesAnchor">
+    <rdfs:label xml:lang="en">gives</rdfs:label>
+    <skos:definition xml:lang="en">The Response to the Controller Initialisation gives the Trust Anchor of the Controller of the Service Controller Instance; only from it is it accepted.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustAnchor"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#SecurityDigest">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#SecurityParadigm"/>
+    <rdfs:label xml:lang="en">DIGEST</rdfs:label>
+    <skos:notation>DIGEST</skos:notation>
+    <skos:definition xml:lang="en">The HTTP security paradigm DIGEST.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <skos:closeMatch rdf:resource="https://www.w3.org/2019/wot/security#DigestSecurityScheme"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#provisions">
+    <rdfs:label xml:lang="en">provisions</rdfs:label>
+    <skos:definition xml:lang="en">The Deployment Controller provisions the resources for the AIM, through installation and configuration to operation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#DeploymentController"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#DeployedResources"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DeleteControllerInstance">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Delete Remote Controller Instance</rdfs:label>
+    <skos:notation>DELETE /MPAI/AIFU/Controller/{cid}</skos:notation>
+    <skos:definition xml:lang="en">Releases the Service Controller Instance; the Instance Credential of the Remote Client Application is revoked and the Bouts it gives are closed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DataPlane">
+    <rdfs:label xml:lang="en">Data Plane</rdfs:label>
+    <skos:definition xml:lang="en">The application data plane, responsible for the exchange of application data, which is not exposed to the control plane; it carries the Bouts.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#securedBy">
+    <rdfs:label xml:lang="en">is secured by</rdfs:label>
+    <skos:definition xml:lang="en">All API requests use the most recent version of TLS.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#TransportLayerSecurity"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#SendInputData">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Send Input Data</rdfs:label>
+    <skos:notation>POST /MPAI/AIFU/{cid}/MODULE/{mid}/Input/{DataType}/{PortNumber}</skos:notation>
+    <skos:definition xml:lang="en">Delivers input data prepared by the Remote Client Application to an input Port of a Module.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DocSpecification">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#DocumentationType"/>
+    <rdfs:label xml:lang="en">Specification</rdfs:label>
+    <skos:notation>Specification</skos:notation>
+    <skos:definition xml:lang="en">The value "Specification" of Documentation Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#InitialiseControllerInstance">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Initialise the Controller Instance</rdfs:label>
+    <skos:notation>POST /MPAI/AIFU/Controller</skos:notation>
+    <skos:definition xml:lang="en">Creates a Service Controller Instance and returns its identifier, the Trust Anchor of its Controller and, where a proof was sent, an Instance Credential.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#describes">
+    <rdfs:label xml:lang="en">describes</rdfs:label>
+    <skos:definition xml:lang="en">An AIM Description describes an AIM, Basic or Composite, implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#AIMDescription"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#StartModule">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">Start AI Module</rdfs:label>
+    <skos:notation>POST /MPAI/AIFU/{cid}/MODULE/Start</skos:notation>
+    <skos:definition xml:lang="en">Requests the Service Controller Instance to initiate a Module.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#inPlane">
+    <rdfs:label xml:lang="en">is in plane</rdfs:label>
+    <skos:definition xml:lang="en">Creation and termination of the infrastructure belong to the control plane, message exchange to the data plane.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServicePhase"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#StatePaused">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ModuleState"/>
+    <rdfs:label xml:lang="en">PAUSED</rdfs:label>
+    <skos:notation>PAUSED</skos:notation>
+    <skos:definition xml:lang="en">The Module State PAUSED.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#EndBout">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation"/>
+    <rdfs:label xml:lang="en">End Bout</rdfs:label>
+    <skos:notation>POST /MPAI/AIFU/{cid}/MODULE/{mid}/Input/{DataType}/{PortNumber}/Bout/Close</skos:notation>
+    <skos:definition xml:lang="en">Ends the Bout the Remote Client Application gives on an input Port, with the CloseBout Trust Message signed by it.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#selectedFrom">
+    <rdfs:label xml:lang="en">is selected from</rdfs:label>
+    <skos:definition xml:lang="en">The Server API negotiates through the Store API the selection of appropriate AIM Descriptions.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#AIMDescription"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#MPAIStore"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DocManual">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#DocumentationType"/>
+    <rdfs:label xml:lang="en">Manual</rdfs:label>
+    <skos:notation>Manual</skos:notation>
+    <skos:definition xml:lang="en">The value "Manual" of Documentation Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#MASAPIService">
+    <rdfs:label xml:lang="en">MAS API Service</rdfs:label>
+    <skos:definition xml:lang="en">Exposes a REST API allowing Remote Client Applications to use AI Modules as a Service: the Server API, which creates the Service Controller Instances and forwards the requests to them.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <skos:closeMatch rdf:resource="http://www.w3.org/ns/dcat#DataService"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#AIMDescription">
+    <rdfs:label xml:lang="en">AIM Description</rdfs:label>
+    <skos:definition xml:lang="en">AIM Description describes an AIM, Basic or Composite, implementation in terms of Identifier, Types, Ports and Documentation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+    <skos:notation>MAS-AID</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json"/>
+    <skos:relatedMatch rdf:resource="http://www.daml.org/services/owl-s/1.2/Profile.owl#Profile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#StoreService">
+    <rdfs:label xml:lang="en">MPAI Store Service</rdfs:label>
+    <skos:definition xml:lang="en">Provides a package validation, registration and verification service for AIM Bundles, Metadata and Packages: the MPAI Store as the Service Controller Instance and the Implementers reach it, through the Store API.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#MASAPI">
+    <rdfs:label xml:lang="en">MAS API</rdfs:label>
+    <skos:definition xml:lang="en">The remote HTTPS-based protocol that exposes the MPAI-AIF Basic API functionality to a Remote Client Application: the minimum profile of its Request and Response Messages.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <skos:relatedMatch rdf:resource="http://www.daml.org/services/owl-s/1.2/Service.owl#ServiceGrounding"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DeployedResources">
+    <rdfs:label xml:lang="en">Deployed Resources</rdfs:label>
+    <skos:definition xml:lang="en">The deployed VM and/or containerised resources required for the running of AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance">
+    <rdfs:label xml:lang="en">Service Controller Instance</rdfs:label>
+    <skos:definition xml:lang="en">The instance of a Controller to be activated by the Remote Client Application.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Controller"/>
+    <skos:notation>SCI</skos:notation>
+    <skos:relatedMatch rdf:resource="https://www.w3.org/2019/wot/td#Thing"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#MPAIasAService">
+    <rdfs:label xml:lang="en">MPAI as a Service</rdfs:label>
+    <skos:definition xml:lang="en">A Service offering access to a Service Controller Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+    <skos:notation>MaaS</skos:notation>
+    <skos:closeMatch rdf:resource="http://www.daml.org/services/owl-s/1.2/Service.owl#Service"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#RemoteClientApplication">
+    <rdfs:label xml:lang="en">Remote Client Application</rdfs:label>
+    <skos:definition xml:lang="en">Application running on a device that is remote to the Service Controller Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+    <skos:notation>RCA</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ModuleState">
+    <rdfs:label xml:lang="en">Module State</rdfs:label>
+    <skos:definition xml:lang="en">The state of a Module in a Service Controller Instance, with the date of its change, as the Responses of the API give it.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Status"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#SecurityParadigm">
+    <rdfs:label xml:lang="en">Security Paradigm</rdfs:label>
+    <skos:definition xml:lang="en">The application security paradigm, chosen from the standard HTTP security paradigms (BASIC, DIGEST, BEARER); not normative.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <skos:closeMatch rdf:resource="https://www.w3.org/2019/wot/security#SecurityScheme"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ContentType">
+    <rdfs:label xml:lang="en">Content Type</rdfs:label>
+    <skos:definition xml:lang="en">The media type of the data of a Port in the body of a Request or Response: a native JSON object or a compressed JSON object (a Bout Instance).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#PortDirection">
+    <rdfs:label xml:lang="en">Port Direction</rdfs:label>
+    <skos:definition xml:lang="en">The direction of the communication flow of a Port of an AIM Description.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#Server">
+    <rdfs:label xml:lang="en">Server</rdfs:label>
+    <skos:definition xml:lang="en">A remote machine executing one or more AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#APIOperation">
+    <rdfs:label xml:lang="en">API Operation</rdfs:label>
+    <skos:definition xml:lang="en">A Request of the MAS API and its Response: an HTTP method on a route under the prefix /MPAI/AIFU, or under the prefix the Service Controller Instance returned.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <skos:relatedMatch rdf:resource="https://www.w3.org/2019/wot/td#InteractionAffordance"/>
+    <skos:relatedMatch rdf:resource="http://www.daml.org/services/owl-s/1.2/Process.owl#AtomicProcess"/>
+    <skos:relatedMatch rdf:resource="https://www.w3.org/2019/wot/hypermedia#Form"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DeploymentController">
+    <rdfs:label xml:lang="en">Deployment Controller</rdfs:label>
+    <skos:definition xml:lang="en">Responsible for the provisioning and life cycle management of the resources required for the running of Controllers and AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#SigningMode">
+    <rdfs:label xml:lang="en">Signing Mode</rdfs:label>
+    <skos:definition xml:lang="en">How the Service Controller Instance signs the Bout Instances of a Bout it opens on an output Port: each Instance, or a chain at an interval.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#TransportLayerSecurity">
+    <rdfs:label xml:lang="en">Transport Layer Security</rdfs:label>
+    <skos:definition xml:lang="en">Cryptographic protocol providing secure communication over a computer network. Every API request uses its most recent version (RFC 8446).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/definitions/"/>
+    <skos:notation>TLS</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#Implementer">
+    <rdfs:label xml:lang="en">Implementer</rdfs:label>
+    <skos:definition xml:lang="en">Who registers with the MPAI Store, receiving an Implementer ID, and submits AIM Bundles for conformance validation and publication.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceLevelAgreement">
+    <rdfs:label xml:lang="en">Service Level Agreement</rdfs:label>
+    <skos:definition xml:lang="en">What a Remote Client Application and the MPAI as a Service Provider negotiate and agree before the use of the Server API; it describes the application security paradigm.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <skos:notation>SLA</skos:notation>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#AIMBundle">
+    <rdfs:label xml:lang="en">AIM Bundle</rdfs:label>
+    <skos:definition xml:lang="en">What an Implementer submits to the MPAI Store: the AIM Metadata containing the implementation package URLs and fingerprints.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#APIClient">
+    <rdfs:label xml:lang="en">API Client</rdfs:label>
+    <skos:definition xml:lang="en">The local client through which a Remote Client Application issues HTTPS Requests to the Server API.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: named by the Architecture ("through the local API Client")</dcterms:source>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ServicePhase">
+    <rdfs:label xml:lang="en">Service Phase</rdfs:label>
+    <skos:definition xml:lang="en">A phase of the life cycle of an MPAI as a Service Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#Refusal">
+    <rdfs:label xml:lang="en">Refusal</rdfs:label>
+    <skos:definition xml:lang="en">A refusal of a Bout operation: a standard HTTP status code (RFC 9110) with, as body, the MPAI-PTF Error Code of the check that failed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+    <skos:relatedMatch rdf:resource="https://www.w3.org/2019/wot/hypermedia#AdditionalExpectedResponse"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#DocumentationType">
+    <rdfs:label xml:lang="en">Documentation Type</rdfs:label>
+    <skos:definition xml:lang="en">The type of a document an AIM Description references.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#Package">
+    <rdfs:label xml:lang="en">Package</rdfs:label>
+    <skos:definition xml:lang="en">The implementation of an AIM, retrieved from the Implementer's repository by the provisioned resources and checked for validity by submitting its calculated fingerprint to the MPAI Store before activation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#PortPath">
+    <rdfs:label xml:lang="en">Port Path</rdfs:label>
+    <skos:definition xml:lang="en"><![CDATA[A boundary Port of a Module in a request URL: two path segments, its Data Type in canonical form and its Port Number, under /Input/ or /Output/; the form <DataType>#<PortNumber> is used outside a URL.]]></skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/api/"/>
+  </owl:Class>
+</rdf:RDF>

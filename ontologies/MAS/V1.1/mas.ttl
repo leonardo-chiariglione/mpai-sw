@@ -1,0 +1,206 @@
+@prefix mas: <https://ontologies.mpai.community/MAS/V1.1/mas#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix ptf: <https://ontologies.mpai.community/PTF/V1.0/ptf#> .
+@prefix service: <http://www.daml.org/services/owl-s/1.2/Service.owl#> .
+@prefix profile: <http://www.daml.org/services/owl-s/1.2/Profile.owl#> .
+@prefix process: <http://www.daml.org/services/owl-s/1.2/Process.owl#> .
+@prefix grounding: <http://www.daml.org/services/owl-s/1.2/Grounding.owl#> .
+@prefix td: <https://www.w3.org/2019/wot/td#> .
+@prefix wotsec: <https://www.w3.org/2019/wot/security#> .
+@prefix hctl: <https://www.w3.org/2019/wot/hypermedia#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/MAS/V1.1/mas> a owl:Ontology ; rdfs:label "Ontology of MPAI-MAS V1.1"@en ; owl:versionIRI <https://ontologies.mpai.community/MAS/V1.1/mas> ; owl:versionInfo "1.1" ;
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ; owl:imports <https://ontologies.mpai.community/PTF/V1.0/ptf> ;
+    dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/> ; rdfs:comment "Specified by MPAI-MAS V1.1, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0 and MPAI-PTF V1.0; terms of OWL-S 1.2, the W3C Web of Things Thing Description 1.1 and W3C DCAT 3 are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .
+
+mas:MPAIasAService a owl:Class ; rdfs:label "MPAI as a Service"@en ; skos:definition "A Service offering access to a Service Controller Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
+    skos:notation "MaaS" ;
+    skos:closeMatch service:Service .
+mas:ServiceControllerInstance a owl:Class ; rdfs:label "Service Controller Instance"@en ; skos:definition "The instance of a Controller to be activated by the Remote Client Application."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
+    rdfs:subClassOf aif:Controller ;
+    skos:notation "SCI" ;
+    skos:relatedMatch td:Thing .
+mas:RemoteClientApplication a owl:Class ; rdfs:label "Remote Client Application"@en ; skos:definition "Application running on a device that is remote to the Service Controller Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
+    skos:notation "RCA" .
+mas:APIClient a owl:Class ; rdfs:label "API Client"@en ; skos:definition "The local client through which a Remote Client Application issues HTTPS Requests to the Server API."@en ; dcterms:source "MPAI choice: named by the Architecture (\"through the local API Client\")"@en .
+mas:MASAPIService a owl:Class ; rdfs:label "MAS API Service"@en ; skos:definition "Exposes a REST API allowing Remote Client Applications to use AI Modules as a Service: the Server API, which creates the Service Controller Instances and forwards the requests to them."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    skos:closeMatch dcat:DataService .
+mas:Server a owl:Class ; rdfs:label "Server"@en ; skos:definition "A remote machine executing one or more AIMs."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> .
+mas:StoreService a owl:Class ; rdfs:label "MPAI Store Service"@en ; skos:definition "Provides a package validation, registration and verification service for AIM Bundles, Metadata and Packages: the MPAI Store as the Service Controller Instance and the Implementers reach it, through the Store API."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:DeploymentController a owl:Class ; rdfs:label "Deployment Controller"@en ; skos:definition "Responsible for the provisioning and life cycle management of the resources required for the running of Controllers and AIMs."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:DeployedResources a owl:Class ; rdfs:label "Deployed Resources"@en ; skos:definition "The deployed VM and/or containerised resources required for the running of AIMs."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:Implementer a owl:Class ; rdfs:label "Implementer"@en ; skos:definition "Who registers with the MPAI Store, receiving an Implementer ID, and submits AIM Bundles for conformance validation and publication."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:AIMBundle a owl:Class ; rdfs:label "AIM Bundle"@en ; skos:definition "What an Implementer submits to the MPAI Store: the AIM Metadata containing the implementation package URLs and fingerprints."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    skos:relatedMatch aif:AIMImplementation .
+mas:Package a owl:Class ; rdfs:label "Package"@en ; skos:definition "The implementation of an AIM, retrieved from the Implementer's repository by the provisioned resources and checked for validity by submitting its calculated fingerprint to the MPAI Store before activation."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:ControlPlane a owl:Class ; rdfs:label "Control Plane"@en ; skos:definition "The deployment and control plane, responsible for the creation and termination of the infrastructure, with no access to application data."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:DataPlane a owl:Class ; rdfs:label "Data Plane"@en ; skos:definition "The application data plane, responsible for the exchange of application data, which is not exposed to the control plane; it carries the Bouts."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:ServiceLevelAgreement a owl:Class ; rdfs:label "Service Level Agreement"@en ; skos:definition "What a Remote Client Application and the MPAI as a Service Provider negotiate and agree before the use of the Server API; it describes the application security paradigm."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    skos:notation "SLA" .
+mas:SecurityParadigm a owl:Class ; rdfs:label "Security Paradigm"@en ; skos:definition "The application security paradigm, chosen from the standard HTTP security paradigms (BASIC, DIGEST, BEARER); not normative."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    skos:closeMatch wotsec:SecurityScheme .
+mas:TransportLayerSecurity a owl:Class ; rdfs:label "Transport Layer Security"@en ; skos:definition "Cryptographic protocol providing secure communication over a computer network. Every API request uses its most recent version (RFC 8446)."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
+    skos:notation "TLS" .
+mas:UniqueUniversalIdentifier a owl:Class ; rdfs:label "Unique Universal Identifier"@en ; skos:definition "A 128-bit number designed to be a unique identifier for objects in computer systems. Recommended for the Service Controller Instance and Module Instance IDs."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
+    skos:notation "UUID" .
+mas:MASAPI a owl:Class ; rdfs:label "MAS API"@en ; skos:definition "The remote HTTPS-based protocol that exposes the MPAI-AIF Basic API functionality to a Remote Client Application: the minimum profile of its Request and Response Messages."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    skos:relatedMatch service:ServiceGrounding .
+mas:APIOperation a owl:Class ; rdfs:label "API Operation"@en ; skos:definition "A Request of the MAS API and its Response: an HTTP method on a route under the prefix /MPAI/AIFU, or under the prefix the Service Controller Instance returned."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    skos:relatedMatch td:InteractionAffordance ;
+    skos:relatedMatch process:AtomicProcess ;
+    skos:relatedMatch hctl:Form .
+mas:RoutePrefix a owl:Class ; rdfs:label "Route Prefix"@en ; skos:definition "The prefix of the routes of the API: /MPAI/AIFU, or the alternative prefix the Controller Initialisation Response may return, to be used in all later Requests for that Service Controller Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:PortPath a owl:Class ; rdfs:label "Port Path"@en ; skos:definition "A boundary Port of a Module in a request URL: two path segments, its Data Type in canonical form and its Port Number, under /Input/ or /Output/; the form <DataType>#<PortNumber> is used outside a URL."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:Refusal a owl:Class ; rdfs:label "Refusal"@en ; skos:definition "A refusal of a Bout operation: a standard HTTP status code (RFC 9110) with, as body, the MPAI-PTF Error Code of the check that failed."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    skos:relatedMatch hctl:AdditionalExpectedResponse .
+mas:ServicePhase a owl:Class ; rdfs:label "Service Phase"@en ; skos:definition "A phase of the life cycle of an MPAI as a Service Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:ModuleState a owl:Class ; rdfs:label "Module State"@en ; skos:definition "The state of a Module in a Service Controller Instance, with the date of its change, as the Responses of the API give it."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    skos:relatedMatch aif:Status .
+mas:SigningMode a owl:Class ; rdfs:label "Signing Mode"@en ; skos:definition "How the Service Controller Instance signs the Bout Instances of a Bout it opens on an output Port: each Instance, or a chain at an interval."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:ContentType a owl:Class ; rdfs:label "Content Type"@en ; skos:definition "The media type of the data of a Port in the body of a Request or Response: a native JSON object or a compressed JSON object (a Bout Instance)."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:AIMDescription a owl:Class ; rdfs:label "AIM Description"@en ; skos:definition "AIM Description describes an AIM, Basic or Composite, implementation in terms of Identifier, Types, Ports and Documentation."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> ;
+    skos:notation "MAS-AID" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json> ;
+    skos:relatedMatch profile:Profile .
+mas:PortDirection a owl:Class ; rdfs:label "Port Direction"@en ; skos:definition "The direction of the communication flow of a Port of an AIM Description."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json> .
+mas:DocumentationType a owl:Class ; rdfs:label "Documentation Type"@en ; skos:definition "The type of a document an AIM Description references."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json> .
+
+mas:offersAccessTo a owl:ObjectProperty ; rdfs:label "offers access to"@en ; skos:definition "MPAI as a Service is a Service offering access to a Service Controller Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
+    rdfs:domain mas:MPAIasAService ;
+    rdfs:range mas:ServiceControllerInstance .
+mas:governedBy a owl:ObjectProperty ; rdfs:label "is governed by"@en ; skos:definition "The Service Level Agreement is agreed before the use of the Server API."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    rdfs:domain mas:MPAIasAService ;
+    rdfs:range mas:ServiceLevelAgreement .
+mas:describesParadigm a owl:ObjectProperty ; rdfs:label "describes"@en ; skos:definition "The application security paradigm is described by the Service Level Agreement."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    rdfs:domain mas:ServiceLevelAgreement ;
+    rdfs:range mas:SecurityParadigm .
+mas:usesClient a owl:ObjectProperty ; rdfs:label "uses"@en ; skos:definition "The Remote Client Application issues HTTPS Requests to the Server API through the local API Client."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:RemoteClientApplication ;
+    rdfs:range mas:APIClient .
+mas:requests a owl:ObjectProperty ; rdfs:label "requests"@en ; skos:definition "The Remote Client Application issues the Requests of the API."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:RemoteClientApplication ;
+    rdfs:range mas:APIOperation .
+mas:exposes a owl:ObjectProperty ; rdfs:label "exposes"@en ; skos:definition "The MAS API Service exposes the API to Remote Client Applications."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:MASAPIService ;
+    rdfs:range mas:APIOperation .
+mas:implementsAPI a owl:ObjectProperty ; rdfs:label "implements"@en ; skos:definition "The MAS API Service implements the MAS API."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:MASAPIService ;
+    rdfs:range mas:MASAPI .
+mas:creates a owl:ObjectProperty ; rdfs:label "creates"@en ; skos:definition "The MAS API Service creates a Controller Instance for the management of the AIMs launched for a Remote Client Application."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:MASAPIService ;
+    rdfs:range mas:ServiceControllerInstance .
+mas:activatedBy a owl:ObjectProperty ; rdfs:label "is activated by"@en ; skos:definition "The Service Controller Instance is the instance of a Controller to be activated by the Remote Client Application."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
+    rdfs:domain mas:ServiceControllerInstance ;
+    rdfs:range mas:RemoteClientApplication .
+mas:launches a owl:ObjectProperty ; rdfs:label "launches"@en ; skos:definition "The Service Controller Instance launches the Modules the Remote Client Application asks for, giving each an identity."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:ServiceControllerInstance ;
+    rdfs:range aif:Module .
+mas:retrievesFrom a owl:ObjectProperty ; rdfs:label "retrieves from"@en ; skos:definition "The Service Controller Instance retrieves Descriptions and Components of AIMs from the MPAI Store."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:ServiceControllerInstance ;
+    rdfs:range aif:MPAIStore .
+mas:provisionsThrough a owl:ObjectProperty ; rdfs:label "provisions through"@en ; skos:definition "The Service Controller Instance initiates the provisioning and life cycle management of the resources required for the AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:ServiceControllerInstance ;
+    rdfs:range mas:DeploymentController .
+mas:provisions a owl:ObjectProperty ; rdfs:label "provisions"@en ; skos:definition "The Deployment Controller provisions the resources for the AIM, through installation and configuration to operation."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:DeploymentController ;
+    rdfs:range mas:DeployedResources .
+mas:runsOnServer a owl:ObjectProperty ; rdfs:label "runs on"@en ; skos:definition "A Server is a remote machine executing one or more AIMs."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
+    rdfs:domain aif:AIM ;
+    rdfs:range mas:Server .
+mas:issuesCredential a owl:ObjectProperty ; rdfs:label "issues"@en ; skos:definition "The Service Controller Instance issues an Instance Credential to a Remote Client Application that sent a proof of identity, valid until the Instance is deleted."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    rdfs:domain mas:ServiceControllerInstance ;
+    rdfs:range ptf:InstanceCredential .
+mas:givesAnchor a owl:ObjectProperty ; rdfs:label "gives"@en ; skos:definition "The Response to the Controller Initialisation gives the Trust Anchor of the Controller of the Service Controller Instance; only from it is it accepted."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    rdfs:domain mas:ServiceControllerInstance ;
+    rdfs:range ptf:TrustAnchor .
+mas:provesWith a owl:ObjectProperty ; rdfs:label "proves its identity with"@en ; skos:definition "A Remote Client Application that will give Bouts on input Ports sends its Cryptographic Instance Identity as proof."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    rdfs:domain mas:RemoteClientApplication ;
+    rdfs:range ptf:CryptographicInstanceIdentity .
+mas:verifiesWith a owl:ObjectProperty ; rdfs:label "verifies with"@en ; skos:definition "With the public key of the Trust Anchor the Remote Client Application verifies the Bouts the Service Controller Instance gives and the Instance Credential it issues."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    rdfs:domain mas:RemoteClientApplication ;
+    rdfs:range ptf:TrustAnchor .
+mas:givesInput a owl:ObjectProperty ; rdfs:label "gives data to"@en ; skos:definition "The Remote Client Application delivers data to the input Ports of the launched Modules, in full or as Bout Instances."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:RemoteClientApplication ;
+    rdfs:range aif:Port .
+mas:takesOutput a owl:ObjectProperty ; rdfs:label "takes data from"@en ; skos:definition "The Remote Client Application receives the data of the output Ports of the launched Modules, in full or as Bout Instances."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:RemoteClientApplication ;
+    rdfs:range aif:Port .
+mas:givesBout a owl:ObjectProperty ; rdfs:label "gives Bout"@en ; skos:definition "The Service Controller Instance gives the Bout of an output Port, a Remote Client Application holding an Instance Credential that of an input Port."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:range aif:Bout .
+mas:addresses a owl:ObjectProperty ; rdfs:label "addresses"@en ; skos:definition "A Port Path names a boundary Port of the Module by its Data Type and Port Number."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    rdfs:domain mas:PortPath ;
+    rdfs:range aif:Port .
+mas:describes a owl:ObjectProperty ; rdfs:label "describes"@en ; skos:definition "An AIM Description describes an AIM, Basic or Composite, implementation."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> ;
+    rdfs:domain mas:AIMDescription ;
+    rdfs:range aif:AIM .
+mas:restricts a owl:ObjectProperty ; rdfs:label "is a restriction of"@en ; skos:definition "An AIM Description is a restriction of an AI Module Metadata."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
+    rdfs:domain mas:AIMDescription ;
+    rdfs:range aif:AIMMetadata .
+mas:selectedFrom a owl:ObjectProperty ; rdfs:label "is selected from"@en ; skos:definition "The Server API negotiates through the Store API the selection of appropriate AIM Descriptions."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:AIMDescription ;
+    rdfs:range aif:MPAIStore .
+mas:submits a owl:ObjectProperty ; rdfs:label "submits"@en ; skos:definition "An Implementer submits an AIM Bundle to the MPAI Store for conformance validation and publication."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:Implementer ;
+    rdfs:range mas:AIMBundle .
+mas:validatedBy a owl:ObjectProperty ; rdfs:label "is validated by"@en ; skos:definition "The MPAI Store tests the conformance of the code downloaded from the URL declared in the AIM Metadata."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:AIMBundle ;
+    rdfs:range mas:StoreService .
+mas:checkedBy a owl:ObjectProperty ; rdfs:label "is checked by"@en ; skos:definition "A received Package is checked for validity by submitting its calculated fingerprint to the MPAI Store."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:Package ;
+    rdfs:range mas:StoreService .
+mas:securedBy a owl:ObjectProperty ; rdfs:label "is secured by"@en ; skos:definition "All API requests use the most recent version of TLS."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    rdfs:domain mas:APIOperation ;
+    rdfs:range mas:TransportLayerSecurity .
+mas:hasPhase a owl:ObjectProperty ; rdfs:label "has phase"@en ; skos:definition "The life cycle of an MPAI as a Service Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:MPAIasAService ;
+    rdfs:range mas:ServicePhase .
+mas:inPlane a owl:ObjectProperty ; rdfs:label "is in plane"@en ; skos:definition "Creation and termination of the infrastructure belong to the control plane, message exchange to the data plane."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> ;
+    rdfs:domain mas:ServicePhase .
+
+mas:SecurityBasic a owl:NamedIndividual, mas:SecurityParadigm ; rdfs:label "BASIC"@en ; skos:notation "BASIC" ; skos:definition "The HTTP security paradigm BASIC."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    skos:closeMatch wotsec:BasicSecurityScheme .
+mas:SecurityDigest a owl:NamedIndividual, mas:SecurityParadigm ; rdfs:label "DIGEST"@en ; skos:notation "DIGEST" ; skos:definition "The HTTP security paradigm DIGEST."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    skos:closeMatch wotsec:DigestSecurityScheme .
+mas:SecurityBearer a owl:NamedIndividual, mas:SecurityParadigm ; rdfs:label "BEARER"@en ; skos:notation "BEARER" ; skos:definition "The HTTP security paradigm BEARER."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> ;
+    skos:closeMatch wotsec:BearerSecurityScheme .
+mas:InitialiseControllerInstance a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Initialise the Controller Instance"@en ; skos:notation "POST /MPAI/AIFU/Controller" ; skos:definition "Creates a Service Controller Instance and returns its identifier, the Trust Anchor of its Controller and, where a proof was sent, an Instance Credential."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:StartModule a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Start AI Module"@en ; skos:notation "POST /MPAI/AIFU/{cid}/MODULE/Start" ; skos:definition "Requests the Service Controller Instance to initiate a Module."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:PauseModule a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Pause AI Module"@en ; skos:notation "GET /MPAI/AIFU/{cid}/MODULE/{mid}/Pause" ; skos:definition "Requests the Service Controller Instance to suspend a Module."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:ModuleStatus a owl:NamedIndividual, mas:APIOperation ; rdfs:label "AI Module Status"@en ; skos:notation "GET /MPAI/AIFU/{cid}/MODULE/{mid}" ; skos:definition "Requests the current status of a Module."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:ResumeModule a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Resume AI Module"@en ; skos:notation "GET /MPAI/AIFU/{cid}/MODULE/{mid}/Resume" ; skos:definition "Requests the Service Controller Instance to resume a paused Module."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:SendInputData a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Send Input Data"@en ; skos:notation "POST /MPAI/AIFU/{cid}/MODULE/{mid}/Input/{DataType}/{PortNumber}" ; skos:definition "Delivers input data prepared by the Remote Client Application to an input Port of a Module."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:ReceiveOutputData a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Receive Output Data"@en ; skos:notation "GET /MPAI/AIFU/{cid}/MODULE/{mid}/Output/{DataType}/{PortNumber}" ; skos:definition "Receives the data delivered by an output Port of a Module."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:OpenBout a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Open Bout"@en ; skos:notation "POST /MPAI/AIFU/{cid}/MODULE/{mid}/Output/{DataType}/{PortNumber}/Bout" ; skos:definition "Has the Messages of an output Port given as a Bout, signed by the Controller of the Service Controller Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:GetBout a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Get Bout"@en ; skos:notation "GET /MPAI/AIFU/{cid}/MODULE/{mid}/Output/{DataType}/{PortNumber}/Bout" ; skos:definition "Returns the Bout in force on an output Port."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:CloseBout a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Close Bout"@en ; skos:notation "DELETE /MPAI/AIFU/{cid}/MODULE/{mid}/Output/{DataType}/{PortNumber}/Bout" ; skos:definition "Closes the Bout in force on an output Port: the Service Controller Instance gives the CloseBout Trust Message."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:GiveBout a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Give Bout"@en ; skos:notation "POST /MPAI/AIFU/{cid}/MODULE/{mid}/Input/{DataType}/{PortNumber}/Bout" ; skos:definition "Gives the Service Controller Instance a Bout for an input Port, signed with the key of the Instance Credential; the Service Controller Instance accepts it (AcceptBout)."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:EndBout a owl:NamedIndividual, mas:APIOperation ; rdfs:label "End Bout"@en ; skos:notation "POST /MPAI/AIFU/{cid}/MODULE/{mid}/Input/{DataType}/{PortNumber}/Bout/Close" ; skos:definition "Ends the Bout the Remote Client Application gives on an input Port, with the CloseBout Trust Message signed by it."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:TerminateModule a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Terminate AI Module"@en ; skos:notation "GET /MPAI/AIFU/{cid}/MODULE/{mid}/Stop" ; skos:definition "Releases a Module instantiated by the Service Controller Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:DeleteControllerInstance a owl:NamedIndividual, mas:APIOperation ; rdfs:label "Delete Remote Controller Instance"@en ; skos:notation "DELETE /MPAI/AIFU/Controller/{cid}" ; skos:definition "Releases the Service Controller Instance; the Instance Credential of the Remote Client Application is revoked and the Bouts it gives are closed."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:Refusal404 a owl:NamedIndividual, mas:Refusal ; rdfs:label "404"@en ; skos:notation "404" ; skos:definition "No Bout is in force."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:Refusal409 a owl:NamedIndividual, mas:Refusal ; rdfs:label "409"@en ; skos:notation "409" ; skos:definition "The Port may not be given as a Bout."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:Refusal415 a owl:NamedIndividual, mas:Refusal ; rdfs:label "415"@en ; skos:notation "415" ; skos:definition "The Remote Client Application does not accept application/zstd."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:Refusal401 a owl:NamedIndividual, mas:Refusal ; rdfs:label "401"@en ; skos:notation "401" ; skos:definition "The Remote Client Application gives a Bout and holds no valid Instance Credential of the Service Controller Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:Refusal422 a owl:NamedIndividual, mas:Refusal ; rdfs:label "422"@en ; skos:notation "422" ; skos:definition "The Service Controller Instance refuses a Bout it is given (MPAI-PTF AcceptBout)."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:CreationOfInfrastructure a owl:NamedIndividual, mas:ServicePhase ; rdfs:label "Creation of infrastructure"@en ; skos:notation "Creation of infrastructure" ; skos:definition "Creation of a Controller instance and launch of the desired AI Modules; the responsibility of the control plane."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:MessageExchange a owl:NamedIndividual, mas:ServicePhase ; rdfs:label "Message Exchange"@en ; skos:notation "Message Exchange" ; skos:definition "Delivery of messages to the input Ports and reception from the output Ports of the AI Modules, also as Bouts; the responsibility of the data plane."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:TerminationOfInfrastructure a owl:NamedIndividual, mas:ServicePhase ; rdfs:label "Termination of infrastructure"@en ; skos:notation "Termination of infrastructure" ; skos:definition "Termination of the AI Modules and release of the Controller."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/architecture-and-operation/> .
+mas:StateActive a owl:NamedIndividual, mas:ModuleState ; rdfs:label "ACTIVE"@en ; skos:notation "ACTIVE" ; skos:definition "The Module State ACTIVE."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:StatePaused a owl:NamedIndividual, mas:ModuleState ; rdfs:label "PAUSED"@en ; skos:notation "PAUSED" ; skos:definition "The Module State PAUSED."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:SigningEachInstance a owl:NamedIndividual, mas:SigningMode ; rdfs:label "EachInstance"@en ; skos:notation "EachInstance" ; skos:definition "Each Bout Instance is signed."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:SigningChain a owl:NamedIndividual, mas:SigningMode ; rdfs:label "Chain"@en ; skos:notation "Chain" ; skos:definition "The Bout Instances are signed as a chain, at the interval ChainInterval."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:ContentJSON a owl:NamedIndividual, mas:ContentType ; rdfs:label "application/json"@en ; skos:notation "application/json" ; skos:definition "A native JSON object."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:ContentZstd a owl:NamedIndividual, mas:ContentType ; rdfs:label "application/zstd"@en ; skos:notation "application/zstd" ; skos:definition "A compressed JSON object: a Bout Instance, a Zstandard frame (RFC 8878)."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
+mas:DirectionOutputInput a owl:NamedIndividual, mas:PortDirection ; rdfs:label "OutputInput"@en ; skos:notation "OutputInput" ; skos:definition "The value \"OutputInput\" of Port Direction."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> .
+mas:DirectionInputOutput a owl:NamedIndividual, mas:PortDirection ; rdfs:label "InputOutput"@en ; skos:notation "InputOutput" ; skos:definition "The value \"InputOutput\" of Port Direction."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> .
+mas:DocSpecification a owl:NamedIndividual, mas:DocumentationType ; rdfs:label "Specification"@en ; skos:notation "Specification" ; skos:definition "The value \"Specification\" of Documentation Type."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> .
+mas:DocManual a owl:NamedIndividual, mas:DocumentationType ; rdfs:label "Manual"@en ; skos:notation "Manual" ; skos:definition "The value \"Manual\" of Documentation Type."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> .
+mas:DocTutorial a owl:NamedIndividual, mas:DocumentationType ; rdfs:label "Tutorial"@en ; skos:notation "Tutorial" ; skos:definition "The value \"Tutorial\" of Documentation Type."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> .
+mas:DocVideo a owl:NamedIndividual, mas:DocumentationType ; rdfs:label "Video"@en ; skos:notation "Video" ; skos:definition "The value \"Video\" of Documentation Type."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> .
