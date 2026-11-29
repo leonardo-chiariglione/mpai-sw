@@ -1,0 +1,3223 @@
+{
+ "Header": "MMC-DKN-V2.5",
+ "DomainKnowledgeID": "CAV-TEC-V2.0+AUTO-ONTOLOGY-2026-11-29+SIGNS+RULES",
+ "Domain": "Connected Autonomous Vehicle (CAV): an autonomous car that drives its passengers to a destination, as CAV-TEC V2.0 specifies it - what a passenger can ask of it and what it tells, and the terms of the domain. With the terms of automobile driving of the Domain Ontology for Automobiles (M3332): road network, traffic control, the vehicle, the trip, the roles, conditions and automation.",
+ "DescrMetadata": "The Domain Type layer of the Domain Knowledge of a CAV: the 36 items of CavTecDomainKnowledge.json (none lost; 25 joined with the ontology element that is the same thing, their synonyms added) and 96 items made from the Domain Ontology for Automobiles (Access\\CAV\\Ontology\\automobile.ttl, N-54, M3332): names, synonyms (from the sources and Open English WordNet 2024, CC BY 4.0), lay words, definitions, the MPAI Data Type that holds each, and its source.",
+ "Items": [
+  {
+   "ItemID": "ask-routes",
+   "Name": "take me to",
+   "Synonyms": [
+    "drive me to",
+    "bring me to",
+    "get me to",
+    "go to",
+    "I want to go to",
+    "I need to get to",
+    "I'd like to go to",
+    "can you take me",
+    "how do I get to",
+    "route to",
+    "destination",
+    "trip to",
+    "ride to",
+    "head to",
+    "where to",
+    "drop me at",
+    "drop-off",
+    "I'm going to"
+   ],
+   "Reference": "HCIMessage.RequestedRoutes",
+   "Text": "The passenger can ask the CAV to be taken to a destination. The CAV asks its Autonomous Motion Subsystem for the Routes to that destination, possibly through intermediate stops, and proposes them to the passenger, each with the time the CAV is expected to arrive; if the destination cannot be reached, it says so. The place designated as the end of a trip.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/ ; Open English WordNet 2024 (synset destination); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Destination"
+  },
+  {
+   "ItemID": "select-route",
+   "Name": "select a route",
+   "Synonyms": [
+    "choose",
+    "the first one",
+    "the second one",
+    "the third one",
+    "that one",
+    "take the shorter",
+    "the fastest",
+    "the quickest",
+    "the most comfortable",
+    "I'll take",
+    "I prefer",
+    "the other one"
+   ],
+   "Reference": "HCIMessage.SelectedRouteID",
+   "Text": "When the CAV has proposed more than one Route, the passenger selects one of them, e.g. the shorter, the faster or the more comfortable.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "cmd-execute",
+   "Name": "start",
+   "Synonyms": [
+    "let's go",
+    "go ahead",
+    "drive",
+    "off we go",
+    "start driving",
+    "begin",
+    "depart",
+    "set off",
+    "Route Command Execute"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Execute",
+   "Text": "The passenger tells the CAV to start driving the selected Route (Route Command Execute). The Route Command Execute the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Execute); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandExecute"
+  },
+  {
+   "ItemID": "cmd-suspend",
+   "Name": "wait",
+   "Synonyms": [
+    "wait here",
+    "pull over",
+    "hold on",
+    "pause",
+    "stop for a moment",
+    "stop here for a minute",
+    "just a minute",
+    "halt",
+    "let me out for a moment",
+    "wait for me",
+    "suspend",
+    "Route Command Suspend"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Suspend",
+   "Text": "The passenger asks the CAV to halt for a while and then go on along the same Route (Route Command Suspend): the Route is kept and can be resumed. The Route Command Suspend the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Suspend); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandSuspend"
+  },
+  {
+   "ItemID": "cmd-resume",
+   "Name": "go on",
+   "Synonyms": [
+    "continue",
+    "carry on",
+    "keep going",
+    "move on",
+    "let's go again",
+    "drive on",
+    "resume",
+    "we can go now",
+    "Route Command Resume"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Resume",
+   "Text": "The passenger asks the CAV to go on along the Route it had suspended (Route Command Resume). The Route Command Resume the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Resume); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandResume"
+  },
+  {
+   "ItemID": "cmd-change",
+   "Name": "change the route",
+   "Synonyms": [
+    "change destination",
+    "go somewhere else",
+    "another way",
+    "a different route",
+    "take another road",
+    "change of plan",
+    "reroute",
+    "instead",
+    "Route Command Change",
+    "go another way"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Change",
+   "Text": "The passenger asks the CAV to change the Route, e.g. for another destination or another way (Route Command Change). The Route Command Change the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Change); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandChange"
+  },
+  {
+   "ItemID": "cmd-stop",
+   "Name": "stop",
+   "Synonyms": [
+    "stop the car",
+    "cancel the trip",
+    "end the trip",
+    "abandon",
+    "forget it",
+    "I want to get out",
+    "that's enough",
+    "we are done",
+    "stop driving",
+    "Route Command Stop"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Stop",
+   "Text": "The passenger asks the CAV to stop and abandon the Route (Route Command Stop): the trip ends there. To halt and go on later, the passenger asks to wait. The Route Command Stop the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Stop); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandStop"
+  },
+  {
+   "ItemID": "ask-view",
+   "Name": "show me",
+   "Synonyms": [
+    "let me see",
+    "what do you see",
+    "what's outside",
+    "show me the view from",
+    "what is around us",
+    "look at",
+    "camera"
+   ],
+   "Reference": "HCIMessage.StreamPointOfView",
+   "Text": "The passenger can ask to see what the CAV perceives outside, or the view from a place the passenger names; the CAV renders it from the Point of View of that place.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "route-list",
+   "Name": "proposed routes",
+   "Synonyms": [
+    "options",
+    "which routes",
+    "how long will it take",
+    "how far",
+    "arrival time",
+    "when will we arrive",
+    "ETA"
+   ],
+   "Reference": "AMSMessage.RouteList",
+   "Text": "The CAV proposes the Routes to the destination, each a sequence of Way Points with the time the CAV is expected at the end of each segment.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "status-executing",
+   "Name": "driving",
+   "Synonyms": [
+    "on the way",
+    "en route",
+    "are we moving",
+    "where are we going"
+   ],
+   "Reference": "AMSMessage.RouteStatus:Executing",
+   "Text": "Route Status Executing: the CAV is driving the Route it was commanded to drive.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "status-suspended",
+   "Name": "suspended",
+   "Synonyms": [
+    "waiting",
+    "paused",
+    "why are we stopped",
+    "why did we stop"
+   ],
+   "Reference": "AMSMessage.RouteStatus:Suspended",
+   "Text": "Route Status Suspended: the CAV has halted and the Route can be resumed.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "status-stopped",
+   "Name": "stopped",
+   "Synonyms": [
+    "cancelled",
+    "trip ended",
+    "abandoned"
+   ],
+   "Reference": "AMSMessage.RouteStatus:Stopped",
+   "Text": "Route Status Stopped: the CAV has halted and the Route is abandoned.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "status-arrived",
+   "Name": "arrived",
+   "Synonyms": [
+    "are we there yet",
+    "we are here",
+    "destination reached",
+    "have we arrived",
+    "is this the place",
+    "Arrival"
+   ],
+   "Reference": "AMSMessage.RouteStatus:Arrived",
+   "Text": "Route Status Arrived: the CAV has stopped at the destination of the Route. The CAV reaching the destination of the Route; the estimated arrival time is known for each Way Point.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/ ; MPAI CAV-TEC V2.0 - Data Type schemas (AMSHCIMessage RouteStatus 'Arrived'; Route EstimatedArrDepSpaceTime); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Arrival"
+  },
+  {
+   "ItemID": "failure",
+   "Name": "failure",
+   "Synonyms": [
+    "breakdown",
+    "battery low",
+    "something wrong",
+    "problem with the car",
+    "malfunction",
+    "is the car ok"
+   ],
+   "Reference": "AMSMessage.FailureID",
+   "Text": "The CAV tells the passenger of a failure of its equipment, e.g. a low battery or a mechanical failure. An equipment failure of the CAV the AMS tells the HCI: battery low or mechanics.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/ ; MPAI CAV-TEC V2.0 - Data Type schemas (FailureIDs.json; AMSHCIMessage AMSMessage.FailureID); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Failure"
+  },
+  {
+   "ItemID": "env-ice",
+   "Name": "ice",
+   "Synonyms": [
+    "icy",
+    "black ice",
+    "frozen",
+    "slippery",
+    "frost",
+    "water ice",
+    "frozen road"
+   ],
+   "Reference": "Ice",
+   "Text": "A condition of the environment along a Route: ice on the road. Water frozen in the solid state (Open English WordNet).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Ice); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Ice"
+  },
+  {
+   "ItemID": "env-wind",
+   "Name": "wind",
+   "Synonyms": [
+    "windy",
+    "gusts",
+    "storm",
+    "air current",
+    "current of air",
+    "gust"
+   ],
+   "Reference": "Wind",
+   "Text": "A condition of the environment along a Route: strong wind. Air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure (Open English WordNet).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.WindConditions); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Wind"
+  },
+  {
+   "ItemID": "env-water",
+   "Name": "water",
+   "Synonyms": [
+    "flooded",
+    "flood",
+    "puddle",
+    "wet road",
+    "rain",
+    "submerged",
+    "Flooding",
+    "deluge",
+    "inundation",
+    "water on the road"
+   ],
+   "Reference": "Water",
+   "Text": "A condition of the environment along a Route: water on the road. The rising of a body of water and its overflowing onto normally dry land (Open English WordNet).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType 'flooding'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Flooding"
+  },
+  {
+   "ItemID": "env-pothole",
+   "Name": "pothole",
+   "Synonyms": [
+    "hole in the road",
+    "bump",
+    "damaged road",
+    "roadwork",
+    "chuckhole",
+    "bumpy"
+   ],
+   "Reference": "Pothole",
+   "Text": "A condition of the environment along a Route: a pothole. A pit or hole produced by wear or weathering (especially in a road surface) (Open English WordNet).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType 'pothole'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pothole"
+  },
+  {
+   "ItemID": "cav",
+   "Name": "CAV",
+   "Synonyms": [
+    "connected autonomous vehicle",
+    "self-driving car",
+    "autonomous car",
+    "driverless car",
+    "robotaxi",
+    "this car"
+   ],
+   "Text": "A Connected Autonomous Vehicle (CAV) is a land-based vehicle that reaches a destination on its own: it interacts with humans and services, senses the environment, exchanges information with other CAVs and CAV-aware entities, and drives itself in compliance with the applicable traffic laws. The information technology components of a land-based vehicle enabling it to autonomously reach a specified Point of View, interacting with humans, sensing the environment, communicating with other CAVs and issuing instructions to its Brakes, Motors and Wheels in compliance with traffic laws.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Connected Autonomous Vehicle'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#CAV"
+  },
+  {
+   "ItemID": "hci",
+   "Name": "Human-CAV Interaction",
+   "Synonyms": [
+    "HCI",
+    "talk to the car",
+    "who are you",
+    "what can you do",
+    "who am I talking to",
+    "avatar"
+   ],
+   "Text": "Human-CAV Interaction (HCI) is the part of the CAV that talks with humans: it recognises a human as a legitimate user, understands the request to be taken to a destination and conducts the dialogue with the Autonomous Motion Subsystem to satisfy it, recognises the identities of several humans and the objects they point at, converses with the passengers, understanding their emotional state, and can present itself as an avatar. The CAV Subsystem that converses with the humans in and around the CAV.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Remote - HCI'; HCI Subsystem); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Human"
+  },
+  {
+   "ItemID": "ams",
+   "Name": "Autonomous Motion Subsystem",
+   "Synonyms": [
+    "AMS",
+    "who drives",
+    "how do you drive",
+    "planning",
+    "who decides"
+   ],
+   "Text": "The Autonomous Motion Subsystem (AMS) is the central intelligence of the CAV: it plans the Routes, decides how to move and instructs the Motion Actuation Subsystem, using what the Environment Sensing Subsystem perceives and what other CAVs in range tell.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/"
+  },
+  {
+   "ItemID": "ess",
+   "Name": "Environment Sensing Subsystem",
+   "Synonyms": [
+    "ESS",
+    "sensors",
+    "how do you see",
+    "cameras",
+    "LiDAR",
+    "RADAR"
+   ],
+   "Text": "The Environment Sensing Subsystem (ESS) perceives the environment of the CAV with its sensors - cameras, LiDAR, RADAR, ultrasound, microphones - and the Offline Map, and describes it to the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/"
+  },
+  {
+   "ItemID": "mas",
+   "Name": "Motion Actuation Subsystem",
+   "Synonyms": [
+    "MAS",
+    "brakes",
+    "motor",
+    "steering",
+    "accelerate",
+    "slow down"
+   ],
+   "Text": "The Motion Actuation Subsystem (MAS) carries out the movements the AMS decides, commanding the Motors (to accelerate), the Brakes (to slow down) and the Wheels (to steer).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/"
+  },
+  {
+   "ItemID": "dialogue-amsroutes",
+   "Name": "during the trip",
+   "Synonyms": [
+    "while driving",
+    "preferences",
+    "comfortable",
+    "scenic"
+   ],
+   "Text": "While the CAV moves, the passenger can converse with it, ask what it perceives, ask about the state of the CAV and of the road, and ask to change, suspend, resume or stop the Route. The AMS may offer alternatives to satisfy the passenger's preferences, e.g. a longer but more comfortable Route or a shorter but bumpier one.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/"
+  },
+  {
+   "ItemID": "route",
+   "Name": "Route",
+   "Synonyms": [
+    "itinerary",
+    "way",
+    "path",
+    "road to take",
+    "journey",
+    "which way",
+    "the way",
+    "another way"
+   ],
+   "Text": "A Route is a sequence of Way Points on an Offline Map, each with the time the CAV is expected to arrive and to leave; it is the plan the CAV follows and records where it actually stopped or slowed down.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Route'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Route"
+  },
+  {
+   "ItemID": "waypoint",
+   "Name": "Way Point",
+   "Synonyms": [
+    "waypoint",
+    "place on the map"
+   ],
+   "Text": "A Way Point is a point on an Offline Map; a Route is a sequence of them. A destination the passenger names is a Way Point. The coordinates of a point on an Offline Map.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Waypoint'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Waypoint"
+  },
+  {
+   "ItemID": "offline-map",
+   "Name": "Offline Map",
+   "Synonyms": [
+    "map",
+    "the map",
+    "where can you go",
+    "places you know",
+    "road map"
+   ],
+   "Text": "An Offline Map is a previously created digital map of an environment, with its metadata: the CAV uses it to know the places and plan the Routes.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Offline Map'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#OfflineMap"
+  },
+  {
+   "ItemID": "point-of-view",
+   "Name": "Point of View",
+   "Synonyms": [
+    "position",
+    "where are we",
+    "where am I",
+    "location",
+    "heading",
+    "our location"
+   ],
+   "Text": "A Point of View is a Position and an Orientation: where the CAV is and where it faces. A trip goes from the Point of View where the CAV is to the destination Point of View. A Position and an Orientation.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/ ; MPAI OSD V1.5 - Data Type schemas (PointOfView.json); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PointOfView"
+  },
+  {
+   "ItemID": "road-state",
+   "Name": "Road State",
+   "Synonyms": [
+    "road conditions",
+    "how is the road",
+    "state of the road",
+    "is the road ok"
+   ],
+   "Reference": "AMSMessage.RoadState",
+   "Text": "The Road State describes the state of the road the CAV is traversing: weather, water, damage, potholes, roadworks.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/"
+  },
+  {
+   "ItemID": "cav-state",
+   "Name": "CAV State",
+   "Synonyms": [
+    "state of the car",
+    "how is the car",
+    "car status",
+    "battery",
+    "speed"
+   ],
+   "Reference": "AMSMessage.CAVState",
+   "Text": "The CAV State describes the state of the CAV, as the AMS assesses it from what it knows and from what other CAVs and roadside units tell. The state of the CAV as its AMS assesses it: battery, brake, motor and wheel responsiveness.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('CAV - State'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#VehicleState"
+  },
+  {
+   "ItemID": "traffic",
+   "Name": "Traffic",
+   "Synonyms": [
+    "traffic jam",
+    "congestion",
+    "cars around",
+    "busy road"
+   ],
+   "Text": "Traffic is the set of CAVs, other vehicles, humans and objects moving in or near a road. The set of CAVs, CAV-Aware entities, humans and objects moving in or near a Road.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Traffic'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Traffic"
+  },
+  {
+   "ItemID": "traffic-rules",
+   "Name": "Traffic Rules",
+   "Synonyms": [
+    "rules of the road",
+    "highway code",
+    "speed limit",
+    "laws",
+    "is it allowed",
+    "is that allowed",
+    "is it legal",
+    "the rules",
+    "the law"
+   ],
+   "Text": "Traffic Rules are the digital representation of the traffic rules applying to an environment: the CAV drives in compliance with them. The rules of the road applying where the CAV drives: Chapter II of the Vienna Convention on Road Traffic (1968) with the parameters of the Contracting Party.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Traffic - Rules'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficRule"
+  },
+  {
+   "ItemID": "traffic-signals",
+   "Name": "Traffic Signals",
+   "Synonyms": [
+    "traffic light",
+    "traffic lights",
+    "red light",
+    "green light",
+    "road sign",
+    "signs",
+    "signals",
+    "road signs and lights"
+   ],
+   "Text": "Traffic Signals are the signals on and around a road - signs, traffic lights - with their positions and meaning. The signs, light signals and markings on a road and around it, with their positions and what they mean to road users.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Traffic - Signals'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficSignal"
+  },
+  {
+   "ItemID": "weather",
+   "Name": "Weather",
+   "Synonyms": [
+    "rain",
+    "fog",
+    "snow",
+    "temperature",
+    "is it cold",
+    "is it raining",
+    "atmospheric condition",
+    "weather condition",
+    "what's the weather",
+    "how cold is it outside",
+    "outside temperature"
+   ],
+   "Text": "Weather data are temperature, humidity, air pressure, ice, wind and water in its various states: the CAV takes them into account.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Data - Weather'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Weather"
+  },
+  {
+   "ItemID": "remote-cav",
+   "Name": "Remote CAV",
+   "Synonyms": [
+    "other cars",
+    "other vehicles",
+    "car in front",
+    "message to another car"
+   ],
+   "Text": "A Remote CAV is another CAV in range: the CAV exchanges information with it, and its passengers can exchange messages with the passengers of the Remote CAV through their HCIs. A CAV in range, outside the Ego CAV, reachable through a wireless link.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Remote'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RemoteCAV"
+  },
+  {
+   "ItemID": "cav-aware",
+   "Name": "CAV-aware",
+   "Synonyms": [
+    "roadside unit",
+    "smart traffic light",
+    "infrastructure",
+    "CAV-Aware entity"
+   ],
+   "Text": "A CAV-aware entity has some of the sensing and communication capabilities of a CAV without being one, e.g. a Roadside Unit or a Traffic Light that tells the CAV what it knows. Equipment with some of the sensing and communication capabilities of a CAV without being one, e.g. Roadside Units and Traffic Lights.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('CAV - Aware'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#CAVAware"
+  },
+  {
+   "ItemID": "auto-Road",
+   "Name": "Road",
+   "Synonyms": [
+    "street",
+    "the road",
+    "this street",
+    "which road",
+    "what road is this"
+   ],
+   "Text": "Road: The entire surface of any way or street open to public traffic; for a CAV, a portion of the Environment typically used by CAVs for their movements. In MPAI: CAV-TEC V2.0 Road (RoadID); CAV-TEC V2.0 Road (RoadCategory); CAV-TEC V2.0 Road Attributes (Types).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (d); CAV-TEC Definitions 'Road'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Road"
+  },
+  {
+   "ItemID": "auto-Carriageway",
+   "Name": "Carriageway",
+   "Synonyms": [
+    "roadway",
+    "the other side of the road",
+    "the roadway"
+   ],
+   "Text": "Carriageway: The part of a road normally used by vehicular traffic; a road may comprise several carriageways clearly separated from one another. In MPAI: CAV-TEC V2.0 Road (Segments). Not in CAV-TEC V2.0: No Carriageway in Road (CAV-ROA).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (e)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Carriageway"
+  },
+  {
+   "ItemID": "auto-Lane",
+   "Name": "Lane",
+   "Synonyms": [
+    "traffic lane",
+    "change lanes",
+    "the left lane",
+    "the right lane",
+    "the fast lane",
+    "the bus lane",
+    "move over"
+   ],
+   "Text": "Lane: Any one of the longitudinal strips into which the carriageway is divisible, whether or not marked, wide enough for one moving line of motor vehicles. In MPAI: CAV-TEC V2.0 Road (Segments); CAV-TEC V2.0 Road Attributes (NumberOfLanes); CAV-TEC V2.0 Full Environment Descriptors (EgoPlacement.Lane).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (g)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Lane"
+  },
+  {
+   "ItemID": "auto-Intersection",
+   "Name": "Intersection",
+   "Synonyms": [
+    "junction",
+    "crossroads",
+    "fork",
+    "crossroad",
+    "crossway",
+    "the crossing",
+    "the corner",
+    "next junction",
+    "turn at the junction"
+   ],
+   "Text": "Intersection: Any level crossroad, junction or fork, including the open areas formed by them. Not in CAV-TEC V2.0: No Junction element in Road (CAV-ROA) or the Offline Map Data Types.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (h)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Intersection"
+  },
+  {
+   "ItemID": "auto-Roundabout",
+   "Name": "Roundabout",
+   "Synonyms": [
+    "circle",
+    "rotary",
+    "traffic circle",
+    "the roundabout",
+    "go round",
+    "second exit",
+    "take the exit"
+   ],
+   "Text": "Roundabout: An intersection at which traffic moves round a central island in one direction (OEWN: a road junction at which traffic streams circularly around a central island). Not in CAV-TEC V2.0: No Roundabout in Road (CAV-ROA); only its signs.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (signs A 'Roundabout ahead', D 'Compulsory roundabout'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Roundabout"
+  },
+  {
+   "ItemID": "auto-LevelCrossing",
+   "Name": "Level-crossing",
+   "Synonyms": [
+    "grade crossing",
+    "level crossing",
+    "railway crossing",
+    "train crossing",
+    "the barrier is down"
+   ],
+   "Text": "Level-crossing: Any level intersection between a road and a railway or tramway track with its own track formation.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (i)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LevelCrossing"
+  },
+  {
+   "ItemID": "auto-Motorway",
+   "Name": "Motorway",
+   "Synonyms": [
+    "expressway",
+    "freeway",
+    "state highway",
+    "superhighway",
+    "throughway",
+    "thruway",
+    "highway",
+    "main road",
+    "the motorway",
+    "take the highway",
+    "avoid the motorway"
+   ],
+   "Text": "Motorway: A road specially designed and built for motor traffic, not serving bordering properties, with separate carriageways and no level crossings, sign-posted as a motorway. In MPAI: CAV-TEC V2.0 Road (RoadCategory); CAV-TEC V2.0 Road Attributes (Types).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (j)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Motorway"
+  },
+  {
+   "ItemID": "auto-BuiltUpArea",
+   "Name": "Built-up area",
+   "Synonyms": [
+    "urban area",
+    "populated area",
+    "in town",
+    "the city centre",
+    "downtown",
+    "out of town"
+   ],
+   "Text": "Built-up area: An area with entries and exits specially sign-posted as such, or otherwise defined in domestic legislation. In MPAI: CAV-TEC V2.0 Road (RoadCategory).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (c)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#BuiltUpArea"
+  },
+  {
+   "ItemID": "auto-RoadSegment",
+   "Name": "Road Segment",
+   "Synonyms": [
+    "this stretch",
+    "this part of the road"
+   ],
+   "Text": "Road Segment: A part of a road between two Way Points, identified by its Road, Section and Segment Number, with the lanes in it. In MPAI: CAV-TEC V2.0 Road (Segments); CAV-TEC V2.0 Route (RouteSegments).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (Road.json $defs SegmentID; Route.json RouteSegments); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadSegment"
+  },
+  {
+   "ItemID": "auto-PedestrianCrossing",
+   "Name": "Pedestrian crossing",
+   "Synonyms": [
+    "zebra crossing",
+    "crossing",
+    "crossover",
+    "crosswalk",
+    "zebra",
+    "people crossing"
+   ],
+   "Text": "Pedestrian crossing: A place on the carriageway marked or signed for pedestrians to cross, where drivers let pedestrians pass (VC68 Article 21).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Pedestrian crossing'; markings 'Parallel stripes'; VC68 Article 21); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PedestrianCrossing"
+  },
+  {
+   "ItemID": "auto-Pavement",
+   "Name": "Pavement",
+   "Synonyms": [
+    "sidewalk",
+    "the sidewalk",
+    "the footpath",
+    "by the kerb",
+    "at the curb"
+   ],
+   "Text": "Pavement: The part of a road reserved for pedestrians, beside the carriageway (OEWN: walk consisting of a paved area for pedestrians; usually beside a street or roadway). Not in CAV-TEC V2.0: No Pavement (sidewalk) or kerb in Road (CAV-ROA).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 20 (2) (VC68-20-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pavement"
+  },
+  {
+   "ItemID": "auto-StopLine",
+   "Name": "Stop line",
+   "Synonyms": [
+    "the line",
+    "the white line",
+    "stop at the line"
+   ],
+   "Text": "Stop line: A transverse line on the carriageway marking where a vehicle stops when a sign or signal requires it to stop. In MPAI: CAV-TEC V2.0 Road Signs And Signals (RoadMarkings). Not in CAV-TEC V2.0: Road Signs and Signals (CAV-RSS) says only that Road Markings are present.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (road markings 'Stop line'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#StopLine"
+  },
+  {
+   "ItemID": "auto-Tunnel",
+   "Name": "Tunnel",
+   "Synonyms": [
+    "the tunnel"
+   ],
+   "Text": "Tunnel: A passage of the road under ground or through a hill, where lights are used (VC68 Article 32).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Tunnel'; VC68 Article 32); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Tunnel"
+  },
+  {
+   "ItemID": "auto-BusStop",
+   "Name": "Bus stop",
+   "Synonyms": [
+    "the bus stop"
+   ],
+   "Text": "Bus stop: A place on a bus route where buses stop to set down and take on passengers (OEWN).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Bus stop'; VC68 Article 21 (2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#BusStop"
+  },
+  {
+   "ItemID": "auto-ParkingPlace",
+   "Name": "Parking place",
+   "Synonyms": [
+    "car park",
+    "parking area",
+    "parking lot",
+    "parking space",
+    "find a parking",
+    "park here"
+   ],
+   "Text": "Parking place: A place where vehicles may be parked. Not in CAV-TEC V2.0: No parking place in the Offline Map Data Types or Road; only the sign.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Parking'; VC68 Article 1 (k)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ParkingPlace"
+  },
+  {
+   "ItemID": "auto-TaxiRank",
+   "Name": "Taxi rank",
+   "Synonyms": [
+    "cabstand",
+    "taxistand",
+    "taxi stand",
+    "where taxis wait"
+   ],
+   "Text": "Taxi rank: A place where taxis wait to be hired (OEWN: a place where taxis park while awaiting customers). Not in CAV-TEC V2.0: No taxi rank in CAV-TEC; for an MMM taxi it is a Way Point of the Offline Map (Domain Instance layer).",
+   "Source": "Open English WordNet 2024 (synset of 'taxistand'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TaxiRank"
+  },
+  {
+   "ItemID": "auto-EmergencyStoppingPlace",
+   "Name": "Emergency stopping place",
+   "Synonyms": [
+    "lay-by",
+    "hard shoulder",
+    "somewhere safe to stop"
+   ],
+   "Text": "Emergency stopping place: A place beside the carriageway where a vehicle may stop in an emergency.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Emergency stopping place'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#EmergencyStoppingPlace"
+  },
+  {
+   "ItemID": "auto-RoadWorks",
+   "Name": "Road works",
+   "Synonyms": [
+    "road construction",
+    "roadworks",
+    "construction",
+    "road closed",
+    "lane closed"
+   ],
+   "Text": "Road works: Work on the road that narrows, closes or changes it for a time. In MPAI: CAV-TEC V2.0 Road State (DynamicRoadGeometry.LaneClosures).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign A 'Road works'; CAV-TEC Definitions 'Road State' (roadwork position)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadWorks"
+  },
+  {
+   "ItemID": "auto-RoadSign",
+   "Name": "Road sign",
+   "Synonyms": [
+    "traffic sign",
+    "sign",
+    "that sign",
+    "what does the sign say",
+    "what's that sign"
+   ],
+   "Text": "Road sign: A sign beside or above a road conveying a warning, priority, prohibition, obligation, regulation or information to road users. In MPAI: CAV-TEC V2.0 Traffic Sign Objects (TrafficSignObject.TrafficObjects.RecognisedRoadSign); CAV-TEC V2.0 Traffic Rules (Signs).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (categories A to H); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadSign"
+  },
+  {
+   "ItemID": "auto-StopSign",
+   "Name": "STOP sign",
+   "Synonyms": [],
+   "Text": "STOP sign: A priority sign requiring the driver to stop at the line and give way.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign B 'STOP'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#StopSign"
+  },
+  {
+   "ItemID": "auto-GiveWaySign",
+   "Name": "GIVE WAY sign",
+   "Synonyms": [
+    "yield sign",
+    "yield",
+    "give way"
+   ],
+   "Text": "GIVE WAY sign: A priority sign requiring the driver to give way to the vehicles on the road approached.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign B 'GIVE WAY'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWaySign"
+  },
+  {
+   "ItemID": "auto-SpeedLimitSign",
+   "Name": "Maximum speed sign",
+   "Synonyms": [
+    "speed sign",
+    "the limit sign"
+   ],
+   "Text": "Maximum speed sign: A prohibitory sign limiting the speed to the figure it shows.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign C 'Maximum speed limited to the figure indicated'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SpeedLimitSign"
+  },
+  {
+   "ItemID": "auto-NoEntrySign",
+   "Name": "NO ENTRY sign",
+   "Synonyms": [
+    "no entry",
+    "wrong way",
+    "can't go in there"
+   ],
+   "Text": "NO ENTRY sign: A prohibitory sign forbidding entry to all vehicles.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign C 'No entry'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#NoEntrySign"
+  },
+  {
+   "ItemID": "auto-NoParkingSign",
+   "Name": "PARKING PROHIBITED sign",
+   "Synonyms": [
+    "no parking",
+    "can't park here",
+    "can you stop here"
+   ],
+   "Text": "PARKING PROHIBITED sign: A prohibitory sign forbidding parking.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign C 'Parking prohibited'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#NoParkingSign"
+  },
+  {
+   "ItemID": "auto-OneWaySign",
+   "Name": "ONE-WAY sign",
+   "Synonyms": [
+    "one-way street",
+    "one way street"
+   ],
+   "Text": "ONE-WAY sign: A special regulation sign showing that traffic moves in one direction only.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'One-way'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#OneWaySign"
+  },
+  {
+   "ItemID": "auto-TrafficLight",
+   "Name": "Traffic light signal",
+   "Synonyms": [
+    "traffic signal",
+    "stoplight",
+    "traffic light",
+    "the lights",
+    "the traffic lights",
+    "the light",
+    "the signal",
+    "red light",
+    "green light"
+   ],
+   "Text": "Traffic light signal: A light signal regulating traffic by colour (red, amber, green), position or flashing; a traffic light that communicates is CAV-Aware. In MPAI: CAV-TEC V2.0 Road Signs And Signals (TrafficLightSignals). Not in CAV-TEC V2.0: Road Signs and Signals (CAV-RSS) says only that a Traffic Light Signal is present.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' (traffic light signals); CAV-TEC Definitions 'CAV - Aware' (Traffic Lights)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficLight"
+  },
+  {
+   "ItemID": "auto-TrafficLightState",
+   "Name": "Traffic light state",
+   "Synonyms": [
+    "is it red",
+    "is it green",
+    "what colour is the light"
+   ],
+   "Text": "Traffic light state: The aspect a traffic light shows at a time, each with its meaning to the driver. Not in CAV-TEC V2.0: No Traffic Light State Data Type in CAV-TEC (see Traffic light signal).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights': Green, Amber, Red, Arrows, flashing lights); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficLightState"
+  },
+  {
+   "ItemID": "auto-LightRed",
+   "Name": "Red",
+   "Synonyms": [
+    "red light",
+    "it's red",
+    "stop at the red"
+   ],
+   "Text": "Red: The red aspect of a traffic light signal; its effect on the driver: Stop.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Red; effect Stop (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightRed"
+  },
+  {
+   "ItemID": "auto-LightAmber",
+   "Name": "Amber",
+   "Synonyms": [
+    "yellow light",
+    "orange light",
+    "amber light"
+   ],
+   "Text": "Amber: The amber aspect of a traffic light signal; its effect on the driver: StopUnlessUnsafe.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Amber; effect StopUnlessUnsafe (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightAmber"
+  },
+  {
+   "ItemID": "auto-LightGreen",
+   "Name": "Green",
+   "Synonyms": [
+    "go-ahead",
+    "green light",
+    "it's green",
+    "go on green"
+   ],
+   "Text": "Green: The green aspect of a traffic light signal; its effect on the driver: Proceed.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Green; effect Proceed (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightGreen"
+  },
+  {
+   "ItemID": "auto-LightAmberFlashing",
+   "Name": "Amber flashing",
+   "Synonyms": [
+    "flashing yellow",
+    "blinking amber"
+   ],
+   "Text": "Amber flashing: The amber flashing aspect of a traffic light signal; its effect on the driver: ProceedWithCaution.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Amber-Flashing-Light-Or-Two-Amber-Lights-Flashing-Alternately; effect ProceedWithCaution (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightAmberFlashing"
+  },
+  {
+   "ItemID": "auto-LightArrow",
+   "Name": "Arrow",
+   "Synonyms": [
+    "green arrow",
+    "filter arrow"
+   ],
+   "Text": "Arrow: The arrow aspect of a traffic light signal; its effect on the driver: ProceedInDirection.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Arrows; effect ProceedInDirection (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightArrow"
+  },
+  {
+   "ItemID": "auto-RoadMarking",
+   "Name": "Road marking",
+   "Synonyms": [
+    "the lines on the road",
+    "white lines",
+    "double line"
+   ],
+   "Text": "Road marking: A line, arrow or inscription on the road surface conveying a regulation, warning or guidance. In MPAI: CAV-TEC V2.0 Road Signs And Signals (RoadMarkings).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Markings'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadMarking"
+  },
+  {
+   "ItemID": "auto-GiveWay",
+   "Name": "Give way",
+   "Synonyms": [
+    "yield",
+    "let them pass",
+    "who goes first",
+    "right of way",
+    "priority"
+   ],
+   "Text": "Give way: To give way to other vehicles is not to continue or resume an advance or manoeuvre that might compel their drivers to change direction or speed abruptly.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (aa)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay"
+  },
+  {
+   "ItemID": "auto-SpeedLimit",
+   "Name": "Speed limit",
+   "Synonyms": [
+    "how fast can we go",
+    "what's the limit",
+    "are we speeding",
+    "too fast",
+    "speed limit here"
+   ],
+   "Text": "Speed limit: The maximum speed allowed on a road, set by the Contracting Party generally or locally and shown by signs. In MPAI: CAV-TEC V2.0 Road Attributes (MaxSpeed); CAV-TEC V2.0 Road Attributes (MinSpeed).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 13 (5) (VC68-13-5); Road Attributes MaxSpeed); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SpeedLimit"
+  },
+  {
+   "ItemID": "auto-AuthorizedOfficial",
+   "Name": "Authorized official",
+   "Synonyms": [
+    "traffic police",
+    "traffic cop",
+    "the policeman",
+    "the officer waving",
+    "police directing traffic"
+   ],
+   "Text": "Authorized official: A person authorized to direct traffic, whose instructions take precedence over signs, lights and rules. Not in CAV-TEC V2.0: No way in CAV-TEC to describe an official's instruction (perceived gestures) to the AMS; Traffic Sign Objects has only PriorityInformation Police.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 6 (2), (4) (VC68-6-2, VC68-6-4)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#AuthorizedOfficial"
+  },
+  {
+   "ItemID": "auto-Vehicle",
+   "Name": "Power-driven vehicle",
+   "Synonyms": [
+    "motor vehicle",
+    "automotive vehicle",
+    "vehicle"
+   ],
+   "Text": "Power-driven vehicle: Any self-propelled road vehicle other than a rail-borne one; a motor vehicle is one normally used for carrying persons or goods. In MPAI: CAV-TEC V2.0 Vehicle Types; CAV-TEC V2.0 C A V Identifier (CAVIdentifier).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (o), (p)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Vehicle"
+  },
+  {
+   "ItemID": "auto-Car",
+   "Name": "Car",
+   "Synonyms": [
+    "auto",
+    "automobile",
+    "motorcar",
+    "this car",
+    "the car"
+   ],
+   "Text": "Car: A motor vehicle with four wheels; usually propelled by an internal combustion engine (Open English WordNet). In MPAI: CAV-TEC V2.0 Vehicle Types.",
+   "Source": "Open English WordNet 2024 (synset car); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Car"
+  },
+  {
+   "ItemID": "auto-Taxi",
+   "Name": "Taxi",
+   "Synonyms": [
+    "cab",
+    "taxicab",
+    "robotaxi",
+    "the cab",
+    "this taxi",
+    "ride"
+   ],
+   "Text": "Taxi: A car that takes passengers where they want to go for a fare; a robotaxi is a taxi driven by a CAV. In MPAI: CAV-TEC V2.0 Vehicle Types. Not in CAV-TEC V2.0: No vehicle use (taxi, private, bus) in CAV-TEC; Vehicle Types has 'Car' only.",
+   "Source": "Open English WordNet 2024 (synset taxi); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Taxi"
+  },
+  {
+   "ItemID": "auto-EgoCAV",
+   "Name": "Ego CAV",
+   "Synonyms": [
+    "this vehicle",
+    "yourself"
+   ],
+   "Text": "Ego CAV: The object in the Environment that the CAV recognises as being itself. In MPAI: CAV-TEC V2.0 Full Environment Descriptors (EgoSpatialAttitude).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('CAV - Ego'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#EgoCAV"
+  },
+  {
+   "ItemID": "auto-RoadsideUnit",
+   "Name": "Roadside Unit",
+   "Synonyms": [
+    "RSU"
+   ],
+   "Text": "Roadside Unit: A wireless communicating device on the roadside giving information to CAVs in range. Not in CAV-TEC V2.0: No Roadside Unit message Data Type distinct from the Remote AMS/HCI messages.",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Roadside Unit'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadsideUnit"
+  },
+  {
+   "ItemID": "auto-Door",
+   "Name": "Door",
+   "Synonyms": [
+    "car door",
+    "open the door",
+    "unlock the door",
+    "let me out",
+    "the door won't open",
+    "close the door"
+   ],
+   "Text": "Door: A door of the cabin, open or closed, locked or unlocked, with a child lock; VC68 Article 24 forbids opening a door without danger being excluded. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for doors.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.Door.Row1.PassengerSide.IsOpen / IsLocked / IsChildLockActive); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Door"
+  },
+  {
+   "ItemID": "auto-Window",
+   "Name": "Window",
+   "Synonyms": [
+    "car window",
+    "open the window",
+    "close the window",
+    "window down",
+    "window up"
+   ],
+   "Text": "Window: A window of a door, with its position (open, closed, partly open). Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for windows.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.Door.*.Window); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Window"
+  },
+  {
+   "ItemID": "auto-Seat",
+   "Name": "Seat",
+   "Synonyms": [
+    "car seat",
+    "move the seat",
+    "my seat"
+   ],
+   "Text": "Seat: A seat of the cabin with its position; CAV-TEC Personal Preferences has the preferred seat position. In MPAI: CAV-TEC V2.0 Personal Preferences (PersonalPreferenceData.SeatPosition).",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.Seat.Row1.PassengerSide.Position); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Seat"
+  },
+  {
+   "ItemID": "auto-SeatBelt",
+   "Name": "Seat belt",
+   "Synonyms": [
+    "seatbelt",
+    "buckle up",
+    "fasten your seatbelt",
+    "my belt"
+   ],
+   "Text": "Seat belt: The belt of a seat, engaged or not. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for seat belts.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.Seat.*.IsBelted); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SeatBelt"
+  },
+  {
+   "ItemID": "auto-VehicleLight",
+   "Name": "Vehicle lights",
+   "Synonyms": [
+    "headlight",
+    "headlamp",
+    "lights on",
+    "turn on the lights",
+    "full beam",
+    "dipped lights"
+   ],
+   "Text": "Vehicle lights: The exterior lights of the vehicle: driving (high) and passing (low) beams, fog lights, direction indicators, brake lights and hazard lights. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for lights.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Articles 32, 33 (VC68-32, VC68-33); VSS Vehicle.Body.Lights); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#VehicleLight"
+  },
+  {
+   "ItemID": "auto-DirectionIndicator",
+   "Name": "Direction indicator",
+   "Synonyms": [
+    "turn signal",
+    "blinker",
+    "trafficator",
+    "turn indicator",
+    "indicate",
+    "signal left",
+    "signal right"
+   ],
+   "Text": "Direction indicator: The flashing light by which a driver warns before turning or moving laterally. In MPAI: CAV-TEC V2.0 Basic Environment Descriptors (BasicEnvironmentObjects).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 14 (3) (VC68-14-3); VSS Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DirectionIndicator"
+  },
+  {
+   "ItemID": "auto-HazardLights",
+   "Name": "Hazard warning lights",
+   "Synonyms": [
+    "hazards",
+    "flashers",
+    "emergency lights"
+   ],
+   "Text": "Hazard warning lights: All direction indicators flashing together, warning that the vehicle is a hazard; VC68 Article 23 (5) requires a warning when stationary. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for hazard lights.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Body.Lights.Hazard.IsSignaling); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#HazardLights"
+  },
+  {
+   "ItemID": "auto-Horn",
+   "Name": "Horn",
+   "Synonyms": [
+    "honk",
+    "beep",
+    "sound the horn"
+   ],
+   "Text": "Horn: The audible warning device of the vehicle, used only to avoid an accident or, outside built-up areas, to warn a driver of overtaking.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 28 (VC68-28); VSS Vehicle.Body.Horn.IsActive); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Horn"
+  },
+  {
+   "ItemID": "auto-Wiper",
+   "Name": "Windscreen wiper",
+   "Synonyms": [
+    "windshield wiper",
+    "wiper",
+    "wiper blade",
+    "wipers on",
+    "the wipers"
+   ],
+   "Text": "Windscreen wiper: The wiper of the windscreen, with its mode (off, slow, medium, fast, interval, rain sensor). Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for wipers.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Body.Windshield.Front.Wiping.Mode); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Wiper"
+  },
+  {
+   "ItemID": "auto-ClimateControl",
+   "Name": "Climate control",
+   "Synonyms": [
+    "HVAC",
+    "air conditioning",
+    "air conditioner",
+    "it's hot",
+    "it's cold",
+    "turn up the heat",
+    "AC on",
+    "too warm in here",
+    "temperature"
+   ],
+   "Text": "Climate control: Heating, ventilation and air conditioning of the cabin, with the cabin air temperature. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for climate.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.HVAC.IsAirConditioningActive, AmbientAirTemperature); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ClimateControl"
+  },
+  {
+   "ItemID": "auto-Trunk",
+   "Name": "Trunk",
+   "Synonyms": [
+    "automobile trunk",
+    "boot",
+    "luggage compartment",
+    "the boot",
+    "my luggage",
+    "my bags",
+    "open the trunk"
+   ],
+   "Text": "Trunk: The luggage compartment of the vehicle, open or closed. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for the trunk.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Body.Trunk.Rear.IsOpen); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Trunk"
+  },
+  {
+   "ItemID": "auto-Battery",
+   "Name": "Traction battery",
+   "Synonyms": [
+    "electric battery",
+    "charge",
+    "battery level",
+    "will the battery last",
+    "do we have enough charge"
+   ],
+   "Text": "Traction battery: The battery that powers the vehicle, with its remaining capacity (percentage) and the range it allows. In MPAI: CAV-TEC V2.0 C A V State (CAVState.BatteryState.Percentage); CAV-TEC V2.0 Failure I Ds. Not in CAV-TEC V2.0: No remaining range (VSS Vehicle.Powertrain.TractionBattery.Range) in CAV State.",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (CAVState.json CAVState.BatteryState; FailureIDs BatteryLow; VSS TractionBattery.StateOfCharge.Displayed); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Battery"
+  },
+  {
+   "ItemID": "auto-Brake",
+   "Name": "Brake",
+   "Synonyms": [
+    "slow down"
+   ],
+   "Text": "Brake: A system activated by the Motion Actuation Subsystem to decelerate a CAV. In MPAI: CAV-TEC V2.0 Brake Command (BrakeCommand); CAV-TEC V2.0 C A V State (CAVState.BrakeResponsiveness).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Brake'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Brake"
+  },
+  {
+   "ItemID": "auto-Motor",
+   "Name": "Motor",
+   "Synonyms": [
+    "engine",
+    "accelerate",
+    "faster"
+   ],
+   "Text": "Motor: A system activated by the Motion Actuation Subsystem to accelerate a CAV. In MPAI: CAV-TEC V2.0 Motor Command (MotorCommand).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Motor'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Motor"
+  },
+  {
+   "ItemID": "auto-Wheel",
+   "Name": "Wheel",
+   "Synonyms": [
+    "steering",
+    "steering wheel",
+    "steer",
+    "turn"
+   ],
+   "Text": "Wheel: A system activated by the Motion Actuation Subsystem to steer a CAV. In MPAI: CAV-TEC V2.0 Wheel Command (WheelCommand).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Wheel'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Wheel"
+  },
+  {
+   "ItemID": "auto-Sensor",
+   "Name": "Environment Sensing Technology",
+   "Synonyms": [
+    "LiDAR",
+    "RADAR",
+    "camera",
+    "ultrasound",
+    "GNSS",
+    "detector",
+    "sensing element",
+    "sensor",
+    "how do you see",
+    "your sensors",
+    "can you see it"
+   ],
+   "Text": "Environment Sensing Technology: One of the technologies by which the Environment Sensing Subsystem senses the environment: audio, LiDAR, RADAR, ultrasound, visual, Offline Map. In MPAI: CAV-TEC V2.0 E S S Scene Descriptors (ESSSceneDescriptors).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Environment Sensing Technology'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Sensor"
+  },
+  {
+   "ItemID": "auto-Speed",
+   "Name": "Speed",
+   "Synonyms": [
+    "velocity",
+    "how fast are we going",
+    "what speed",
+    "slow down",
+    "speed up",
+    "go faster",
+    "drive slower"
+   ],
+   "Text": "Speed: How fast the vehicle moves, as measured by the speedometer. In MPAI: CAV-TEC V2.0 Spatial Data (SpatialData); CAV-TEC V2.0 Motor Response (AchievedVelocity). Not in CAV-TEC V2.0: The AMS-HCI Message carries no speed for the passenger and no request to drive slower or faster (Personal Preferences has only PreferredDrivingStyle).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Data - Speedometer'; VSS Vehicle.Speed); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Speed"
+  },
+  {
+   "ItemID": "auto-Trip",
+   "Name": "Trip",
+   "Synonyms": [
+    "journey",
+    "journeying",
+    "the ride",
+    "our trip",
+    "the journey",
+    "how long is the ride"
+   ],
+   "Text": "Trip: A passenger's journey in the CAV from an origin to a destination along a Route, with its stops, arrival and fare. In MPAI: CAV-TEC V2.0 A M S H C I Message (HCIMessage.RequestedRoutes); CAV-TEC V2.0 A M S H C I Message (AMSMessage.RouteStatus). Not in CAV-TEC V2.0: No Trip in CAV-TEC.",
+   "Source": "Open English WordNet 2024 (synset trip / journey); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Trip"
+  },
+  {
+   "ItemID": "auto-Origin",
+   "Name": "Origin",
+   "Synonyms": [
+    "where we started",
+    "pick me up",
+    "pick-up point",
+    "from here"
+   ],
+   "Text": "Origin: The place where a trip begins. In MPAI: CAV-TEC V2.0 Route (RouteSegments.WayPoint1ID); OSD V1.5 Point Of View (PointOfViewID).",
+   "Source": "Open English WordNet 2024 (synset point of departure); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Origin"
+  },
+  {
+   "ItemID": "auto-Stop",
+   "Name": "Stop",
+   "Synonyms": [
+    "layover",
+    "stopover",
+    "stop on the way",
+    "make a stop",
+    "via",
+    "on the way",
+    "drop my friend first"
+   ],
+   "Text": "Stop: An intermediate place where the CAV halts on a trip before its destination (OEWN: a brief stay in the course of a journey). In MPAI: CAV-TEC V2.0 A M S H C I Message (HCIMessage.RequestedRoutes).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (AMSHCIMessage HCIMessage.RequestedRoutes 'List of requested Routes with Stops'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Stop"
+  },
+  {
+   "ItemID": "auto-ArrivalTime",
+   "Name": "Estimated arrival time",
+   "Synonyms": [
+    "ETA",
+    "when do we get there",
+    "how long",
+    "are we nearly there",
+    "how much longer",
+    "what time will we arrive",
+    "will I be late"
+   ],
+   "Text": "Estimated arrival time: The time the CAV is expected to arrive at a Way Point, and so at the destination. In MPAI: CAV-TEC V2.0 Route (RouteSegments.EstimatedArrDepSpaceTime).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (Route.json RouteSegments.EstimatedArrDepSpaceTime); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ArrivalTime"
+  },
+  {
+   "ItemID": "auto-Distance",
+   "Name": "Distance",
+   "Synonyms": [
+    "length",
+    "is it far",
+    "how far",
+    "how many kilometres",
+    "how far is it"
+   ],
+   "Text": "Distance: The length of the way between two places; for a passenger, how far the destination still is. In MPAI: CAV-TEC V2.0 Road Attributes (Length). Not in CAV-TEC V2.0: No length or remaining distance in Route (CAV-RTE).",
+   "Source": "Open English WordNet 2024 (synset distance); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Distance"
+  },
+  {
+   "ItemID": "auto-Fare",
+   "Name": "Fare",
+   "Synonyms": [
+    "how much",
+    "what's the fare",
+    "the price",
+    "pay",
+    "can I pay by card",
+    "receipt",
+    "how much does it cost"
+   ],
+   "Text": "Fare: The sum charged for riding in a public conveyance (OEWN). Not in CAV-TEC V2.0: No fare, payment or receipt in CAV-TEC; a taxi CAV needs them (the MMM taxi of N-52 has its own).",
+   "Source": "Open English WordNet 2024 (synset fare); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Fare"
+  },
+  {
+   "ItemID": "auto-PickUpSetDown",
+   "Name": "Standing (pick up or set down)",
+   "Synonyms": [
+    "pull over",
+    "let me out here",
+    "drop me here",
+    "stop here",
+    "pick up",
+    "stop over there"
+   ],
+   "Text": "Standing (pick up or set down): A vehicle is standing when it is stationary for the time needed to pick up or set down persons or to load or unload goods. In MPAI: CAV-TEC V2.0 Route Command I Ds. Not in CAV-TEC V2.0: No 'stop here to set down' command.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (k) (i)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PickUpSetDown"
+  },
+  {
+   "ItemID": "auto-Parking",
+   "Name": "Parking",
+   "Synonyms": [
+    "park",
+    "wait here",
+    "park the car"
+   ],
+   "Text": "Parking: A vehicle is parked when it is stationary beyond the time needed to pick up or set down persons or goods.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (k) (ii)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Parking"
+  },
+  {
+   "ItemID": "auto-TrafficJam",
+   "Name": "Traffic jam",
+   "Synonyms": [
+    "congestion",
+    "snarl-up",
+    "traffic",
+    "why are we stuck",
+    "is there traffic",
+    "delay",
+    "jam"
+   ],
+   "Text": "Traffic jam: A queue of slow or stopped traffic, with its length, severity and the delay it causes. In MPAI: CAV-TEC V2.0 Road State (TrafficJam.EstimatedDelay).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json TrafficJam (Length, Severity, EstimatedDelay)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficJam"
+  },
+  {
+   "ItemID": "auto-Detour",
+   "Name": "Detour",
+   "Synonyms": [
+    "roundabout way",
+    "another way",
+    "avoid",
+    "go round it",
+    "a shortcut",
+    "diversion"
+   ],
+   "Text": "Detour: A different way taken because the planned one is blocked or slow. In MPAI: CAV-TEC V2.0 Route Command I Ds; CAV-TEC V2.0 Road State (Hazard.RecommendedAction).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.RecommendedAction 'reroute'; RouteCommandIDs Change); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Detour"
+  },
+  {
+   "ItemID": "auto-RoadUserRole",
+   "Name": "Road user",
+   "Synonyms": [
+    "other cars",
+    "people on the road"
+   ],
+   "Text": "Road user: Anyone using a road: drivers, passengers, pedestrians, cyclists and the persons who guide animals. In MPAI: CAV-TEC V2.0 Traffic Rules (Rules).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Chapter II, Article 7 (VC68-7-1)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadUserRole"
+  },
+  {
+   "ItemID": "auto-Driver",
+   "Name": "Driver",
+   "Synonyms": [
+    "who is driving",
+    "is anyone driving",
+    "no driver"
+   ],
+   "Text": "Driver: Any person who drives a vehicle (including a cycle) or guides animals on a road; the requirement of a driver is deemed satisfied by a compliant automated driving system (Article 34 bis).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (v); Article 34 bis); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Driver"
+  },
+  {
+   "ItemID": "auto-Passenger",
+   "Name": "Passenger",
+   "Synonyms": [
+    "rider",
+    "my friend"
+   ],
+   "Text": "Passenger: A traveller riding in a vehicle who is not operating it (OEWN). In MPAI: CAV-TEC V2.0 Personal Profile (PersonalProfileData); CAV-TEC V2.0 Personal Preferences (PersonalPreferenceData).",
+   "Source": "Open English WordNet 2024 (synset passenger; VC68 TrafficRules AppliesTo 'Passenger'; J3016 passenger (no driving role)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Passenger"
+  },
+  {
+   "ItemID": "auto-Pedestrian",
+   "Name": "Pedestrian",
+   "Synonyms": [
+    "walker",
+    "people",
+    "someone crossing",
+    "a man walking",
+    "that person"
+   ],
+   "Text": "Pedestrian: A person going on foot (OEWN), using pavements or verges and crossing at crossings. In MPAI: CAV-TEC V2.0 Basic Environment Descriptors (BasicEnvironmentObjects); OSD V1.5 Instance Identifier (InstanceIdentifierData.Taxonomy.TaxonomyDataURI). Not in CAV-TEC V2.0: CAV-TEC fixes no Taxonomy for the Instance Identifier (OSD-IID) of an Environment Object, so 'pedestrian', 'cyclist', 'car' are free labels; this ontology could be it (TaxonomyDataURI = automobile.ttl, TaxonomyLevelIDs = RoadUserRole, Pedestrian).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 20 (VC68-20-2, VC68-20-6)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pedestrian"
+  },
+  {
+   "ItemID": "auto-Cyclist",
+   "Name": "Cyclist",
+   "Synonyms": [
+    "bicyclist",
+    "bicycler",
+    "biker",
+    "a bike",
+    "the cyclist",
+    "bicycle"
+   ],
+   "Text": "Cyclist: A person riding a cycle, a vehicle of at least two wheels propelled solely by muscular energy. In MPAI: CAV-TEC V2.0 Vehicle Types; OSD V1.5 Instance Identifier (InstanceIdentifierData.InstanceLabel).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (l); Article 27 (VC68-27)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Cyclist"
+  },
+  {
+   "ItemID": "auto-Motorcyclist",
+   "Name": "Motor cyclist",
+   "Synonyms": [
+    "motorcyclist",
+    "motorbike",
+    "scooter"
+   ],
+   "Text": "Motor cyclist: A person riding a motor cycle. In MPAI: CAV-TEC V2.0 Vehicle Types.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (n); Article 27); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Motorcyclist"
+  },
+  {
+   "ItemID": "auto-PriorityVehicle",
+   "Name": "Priority vehicle",
+   "Synonyms": [
+    "ambulance",
+    "police car",
+    "fire engine",
+    "siren",
+    "emergency vehicle"
+   ],
+   "Text": "Priority vehicle: A vehicle with special luminous and audible warnings (ambulance, police, fire service) to which other road users make room. In MPAI: CAV-TEC V2.0 A M S Alert Message I Ds; CAV-TEC V2.0 Traffic Sign Objects (TrafficSignObject.TrafficObjects.PriorityInformation).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 34 (1) (VC68-34-1); AMSAlertMessageIDs Ambulance, Authority); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PriorityVehicle"
+  },
+  {
+   "ItemID": "auto-RemoteAssistant",
+   "Name": "Remote assistant",
+   "Synonyms": [
+    "can I talk to a person",
+    "call someone",
+    "help",
+    "operator"
+   ],
+   "Text": "Remote assistant: A person outside the vehicle who gives an automated driving system advice or information, without driving it in real time. Not in CAV-TEC V2.0: No remote assistance or human operator in CAV-TEC.",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 (remote assistance); EDMC AUTO RemoteAssistant); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RemoteAssistant"
+  },
+  {
+   "ItemID": "auto-Rain",
+   "Name": "Rain",
+   "Synonyms": [
+    "rainfall",
+    "raining",
+    "wet",
+    "downpour"
+   ],
+   "Text": "Rain: Water falling in drops from vapor condensed in the atmosphere (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Rain).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Rain); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Rain"
+  },
+  {
+   "ItemID": "auto-Snow",
+   "Name": "Snow",
+   "Synonyms": [
+    "snowfall",
+    "snowing",
+    "snowy"
+   ],
+   "Text": "Snow: Precipitation falling from clouds in the form of ice crystals (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Snow).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Snow); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Snow"
+  },
+  {
+   "ItemID": "auto-Fog",
+   "Name": "Fog",
+   "Synonyms": [
+    "foggy",
+    "mist",
+    "can't see"
+   ],
+   "Text": "Fog: Droplets of water vapor suspended in the air near the ground (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Fog).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Fog); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Fog"
+  },
+  {
+   "ItemID": "auto-Hail",
+   "Name": "Hail",
+   "Synonyms": [
+    "hailing"
+   ],
+   "Text": "Hail: Precipitation of ice pellets when there are strong rising air currents (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Hail).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Hail); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Hail"
+  },
+  {
+   "ItemID": "auto-OutsideTemperature",
+   "Name": "Air temperature",
+   "Synonyms": [
+    "temperature",
+    "hot outside",
+    "cold outside",
+    "degrees"
+   ],
+   "Text": "Air temperature: The degree of hotness or coldness of a body or environment (corresponding to its molecular activity) (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Temperature).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Temperature); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#OutsideTemperature"
+  },
+  {
+   "ItemID": "auto-Illumination",
+   "Name": "Illumination",
+   "Synonyms": [
+    "daylight",
+    "night",
+    "darkness",
+    "it's dark",
+    "at night",
+    "sun in the eyes",
+    "is it light"
+   ],
+   "Text": "Illumination: The light in which the CAV drives: day, night (between nightfall and dawn), dusk, low sun, artificial lighting; lights are used at night and when visibility is inadequate. Not in CAV-TEC V2.0: No illumination (day/night, low sun) in Weather Data (CAV-WDT) or Road State (CAV-RDS), though VC68-32 depends on it.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 32 (VC68-32); ISO 34503 / PAS 1883 environmental conditions: illumination); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Illumination"
+  },
+  {
+   "ItemID": "auto-Visibility",
+   "Name": "Visibility",
+   "Synonyms": [
+    "visibleness",
+    "can you see",
+    "poor visibility"
+   ],
+   "Text": "Visibility: How far one can see; inadequate in fog, snowfall or heavy rain. In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Fog).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 32 (VC68-32); WeatherData Fog 'Fog density / visibility'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Visibility"
+  },
+  {
+   "ItemID": "auto-RoadSurfaceCondition",
+   "Name": "Road surface condition",
+   "Synonyms": [
+    "slippery",
+    "is the road wet",
+    "is it safe"
+   ],
+   "Text": "Road surface condition: The state of the road surface: wetness, snow depth, ice, oil, and the friction it gives. In MPAI: CAV-TEC V2.0 Road State (SurfaceCondition).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json SurfaceCondition); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadSurfaceCondition"
+  },
+  {
+   "ItemID": "auto-Grip",
+   "Name": "Grip",
+   "Synonyms": [
+    "friction",
+    "traction",
+    "adhesive friction",
+    "slipping",
+    "skid",
+    "skidding"
+   ],
+   "Text": "Grip: The friction between tyres and road, estimated as a coefficient. In MPAI: CAV-TEC V2.0 Road State (SurfaceCondition.FrictionCoefficientEstimate).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json SurfaceCondition.FrictionCoefficientEstimate; VehicleResponseVocabulary Surface.Friction); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Grip"
+  },
+  {
+   "ItemID": "auto-Hazard",
+   "Name": "Hazard",
+   "Synonyms": [
+    "endangerment",
+    "jeopardy",
+    "peril",
+    "risk",
+    "what's that on the road",
+    "danger",
+    "obstacle",
+    "something in the road"
+   ],
+   "Text": "Hazard: Something on the road that endangers driving: pothole, debris, animal, fallen tree, flooding, obstruction, ice patch. In MPAI: CAV-TEC V2.0 Road State (Hazard.HazardType).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Hazard"
+  },
+  {
+   "ItemID": "auto-Debris",
+   "Name": "Debris",
+   "Synonyms": [
+    "detritus",
+    "rubble",
+    "rubbish on the road"
+   ],
+   "Text": "Debris: The remains of something that has been destroyed or broken up (Open English WordNet). In MPAI: CAV-TEC V2.0 Road State (Hazard.HazardType).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType 'debris'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Debris"
+  },
+  {
+   "ItemID": "auto-AnimalOnRoad",
+   "Name": "Animal on the road",
+   "Synonyms": [
+    "animal",
+    "creature",
+    "a dog",
+    "a cat",
+    "deer"
+   ],
+   "Text": "Animal on the road: A living organism characterized by voluntary movement (Open English WordNet). In MPAI: CAV-TEC V2.0 Road State (Hazard.HazardType).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType 'animal'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#AnimalOnRoad"
+  },
+  {
+   "ItemID": "auto-ODD",
+   "Name": "Operational design domain",
+   "Synonyms": [
+    "ODD",
+    "can you drive in this",
+    "is it safe to drive",
+    "why can't you go there"
+   ],
+   "Text": "Operational design domain: The conditions (scenery, environment, traffic) under which an automated driving system is designed to operate; outside them it performs a fallback. Not in CAV-TEC V2.0: No Operational Design Domain in CAV-TEC.",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 (ODD); ISO 34503:2023 taxonomy: scenery, environmental conditions, dynamic elements); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ODD"
+  },
+  {
+   "ItemID": "auto-DrivingAutomationLevel",
+   "Name": "Level of driving automation",
+   "Synonyms": [
+    "SAE level",
+    "automation level",
+    "are you self-driving",
+    "is this autonomous",
+    "what level are you",
+    "do you need a driver"
+   ],
+   "Text": "Level of driving automation: One of six levels (0 to 5) by which J3016 classifies how much of the driving a system performs. Not in CAV-TEC V2.0: No level of driving automation in CAV-TEC (CAV Identifier has no field for it).",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 levels 0 to 5; EDMC AUTO DrivingAutomation); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DrivingAutomationLevel"
+  },
+  {
+   "ItemID": "auto-ConditionalDrivingAutomation",
+   "Name": "Level 3 - Conditional driving automation",
+   "Synonyms": [
+    "level 3"
+   ],
+   "Text": "Level 3 - Conditional driving automation: The system drives within its ODD; a fallback-ready user takes over when asked. (MPAI wording of SAE J3016.)",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 level 3; EDMC AUTO ConditionalDrivingAutomation); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ConditionalDrivingAutomation"
+  },
+  {
+   "ItemID": "auto-HighDrivingAutomation",
+   "Name": "Level 4 - High driving automation",
+   "Synonyms": [
+    "level 4"
+   ],
+   "Text": "Level 4 - High driving automation: The system drives and performs its own fallback within its ODD; no driver needed there. (MPAI wording of SAE J3016.)",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 level 4; EDMC AUTO HighDrivingAutomation); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#HighDrivingAutomation"
+  },
+  {
+   "ItemID": "auto-FullDrivingAutomation",
+   "Name": "Level 5 - Full driving automation",
+   "Synonyms": [
+    "level 5"
+   ],
+   "Text": "Level 5 - Full driving automation: As level 4, with no ODD limits. (MPAI wording of SAE J3016.)",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 level 5; EDMC AUTO FullDrivingAutomation); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#FullDrivingAutomation"
+  },
+  {
+   "ItemID": "auto-ADS",
+   "Name": "Automated driving system",
+   "Synonyms": [
+    "ADS",
+    "self-driving system",
+    "autopilot",
+    "self-driving",
+    "autonomous",
+    "who's driving",
+    "the computer drives"
+   ],
+   "Text": "Automated driving system: The hardware and software that perform the whole dynamic driving task on a sustained basis; when it complies with the regulations, the requirement of a driver is deemed satisfied (VC68 Article 34 bis).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 34 bis (ECE/TRANS/WP.1/2020/1/Rev.1); J3016 ADS (levels 3-5)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ADS"
+  },
+  {
+   "ItemID": "auto-DDTFallback",
+   "Name": "Fallback",
+   "Synonyms": [
+    "what if something goes wrong",
+    "what if you break down",
+    "emergency"
+   ],
+   "Text": "Fallback: The response, by the system or a user, to a system failure or to leaving the ODD, that ends in a minimal risk condition. In MPAI: CAV-TEC V2.0 A M S H C I Message (AMSMessage.FailureID). Not in CAV-TEC V2.0: No fallback or minimal risk manoeuvre in the AMS-HCI Message.",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 (DDT fallback); EDMC AUTO DynamicDrivingTaskFallback); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DDTFallback"
+  },
+  {
+   "ItemID": "auto-MinimalRiskCondition",
+   "Name": "Minimal risk condition",
+   "Synonyms": [
+    "safe stop",
+    "stopped safely",
+    "why did we stop"
+   ],
+   "Text": "Minimal risk condition: A stable, stopped condition the vehicle is brought to, to reduce the risk of a crash when a trip cannot go on. In MPAI: CAV-TEC V2.0 A M S H C I Message.",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 (minimal risk condition); EDMC AUTO MinimalRiskCondition); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#MinimalRiskCondition"
+  },
+  {
+   "ItemID": "sign-A-Left-Bend",
+   "Name": "Left bend",
+   "Text": "Road sign Left bend (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Left-Bend"
+  },
+  {
+   "ItemID": "sign-A-Right-Bend",
+   "Name": "Right bend",
+   "Text": "Road sign Right bend (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Right-Bend"
+  },
+  {
+   "ItemID": "sign-A-Two-Or-More-Bends-The-First-To-The-Left",
+   "Name": "Two or more bends, the first to the left",
+   "Text": "Road sign Two or more bends, the first to the left (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Two-Or-More-Bends-The-First-To-The-Left"
+  },
+  {
+   "ItemID": "sign-A-Two-Or-More-Bends-The-First-To-The-Right",
+   "Name": "Two or more bends, the first to the right",
+   "Text": "Road sign Two or more bends, the first to the right (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Two-Or-More-Bends-The-First-To-The-Right"
+  },
+  {
+   "ItemID": "sign-A-Dangerous-Descent",
+   "Name": "Dangerous descent",
+   "Text": "Road sign Dangerous descent (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Dangerous-Descent"
+  },
+  {
+   "ItemID": "sign-A-Steep-Ascent",
+   "Name": "Steep ascent",
+   "Text": "Road sign Steep ascent (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Steep-Ascent"
+  },
+  {
+   "ItemID": "sign-A-Carriageway-Narrows",
+   "Name": "Carriageway narrows",
+   "Text": "Road sign Carriageway narrows (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Carriageway-Narrows"
+  },
+  {
+   "ItemID": "sign-A-Swing-Bridge",
+   "Name": "Swing bridge",
+   "Text": "Road sign Swing bridge (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Swing-Bridge"
+  },
+  {
+   "ItemID": "sign-A-Road-Leads-On-To-Quay-Or-River-Bank",
+   "Name": "Road leads on to quay or river bank",
+   "Text": "Road sign Road leads on to quay or river bank (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Road-Leads-On-To-Quay-Or-River-Bank"
+  },
+  {
+   "ItemID": "sign-A-Uneven-Road",
+   "Name": "Uneven road",
+   "Text": "Road sign Uneven road (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Uneven-Road"
+  },
+  {
+   "ItemID": "sign-A-Dangerous-Shoulders",
+   "Name": "Dangerous shoulders",
+   "Text": "Road sign Dangerous shoulders (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Dangerous-Shoulders"
+  },
+  {
+   "ItemID": "sign-A-Slippery-Road",
+   "Name": "Slippery road",
+   "Text": "Road sign Slippery road (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Slippery-Road"
+  },
+  {
+   "ItemID": "sign-A-Loose-Gravel",
+   "Name": "Loose gravel",
+   "Text": "Road sign Loose gravel (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Loose-Gravel"
+  },
+  {
+   "ItemID": "sign-A-Falling-Rocks",
+   "Name": "Falling rocks",
+   "Text": "Road sign Falling rocks (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Falling-Rocks"
+  },
+  {
+   "ItemID": "sign-A-Pedestrian-Crossing-Ahead",
+   "Name": "Pedestrian crossing ahead",
+   "Text": "Road sign Pedestrian crossing ahead (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-21-1b.",
+   "Source": "Signs-1968.json A-Pedestrian-Crossing-Ahead"
+  },
+  {
+   "ItemID": "sign-A-Children",
+   "Name": "Children",
+   "Text": "Road sign Children (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Children"
+  },
+  {
+   "ItemID": "sign-A-Cyclists-Entering-Or-Crossing",
+   "Name": "Cyclists entering or crossing",
+   "Text": "Road sign Cyclists entering or crossing (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Cyclists-Entering-Or-Crossing"
+  },
+  {
+   "ItemID": "sign-A-Cattle-Or-Other-Animals-Crossing",
+   "Name": "Cattle or other animals crossing",
+   "Text": "Road sign Cattle or other animals crossing (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Cattle-Or-Other-Animals-Crossing"
+  },
+  {
+   "ItemID": "sign-A-Road-Works",
+   "Name": "Road works",
+   "Text": "Road sign Road works (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Road-Works"
+  },
+  {
+   "ItemID": "sign-A-Light-Signals",
+   "Name": "Light signals",
+   "Text": "Road sign Light signals (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Light-Signals"
+  },
+  {
+   "ItemID": "sign-A-Intersection-With-General-Priority-Rule",
+   "Name": "Intersection with general priority rule",
+   "Text": "Road sign Intersection with general priority rule (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-18-4.",
+   "Source": "Signs-1968.json A-Intersection-With-General-Priority-Rule"
+  },
+  {
+   "ItemID": "sign-A-Intersection-Whose-Users-Must-Give-Way",
+   "Name": "Intersection whose users must give way",
+   "Text": "Road sign Intersection whose users must give way (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Intersection-Whose-Users-Must-Give-Way"
+  },
+  {
+   "ItemID": "sign-A-Roundabout-Ahead",
+   "Name": "Roundabout ahead",
+   "Text": "Road sign Roundabout ahead (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Roundabout-Ahead"
+  },
+  {
+   "ItemID": "sign-A-Intersection-With-Light-Signal",
+   "Name": "Intersection with light signal",
+   "Text": "Road sign Intersection with light signal (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Intersection-With-Light-Signal"
+  },
+  {
+   "ItemID": "sign-A-Two-Way-Traffic",
+   "Name": "Two-way traffic",
+   "Text": "Road sign Two-way traffic (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Two-Way-Traffic"
+  },
+  {
+   "ItemID": "sign-A-Traffic-Congestion",
+   "Name": "Traffic congestion",
+   "Text": "Road sign Traffic congestion (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Traffic-Congestion"
+  },
+  {
+   "ItemID": "sign-A-Level-Crossing-With-Gates",
+   "Name": "Level-crossing with gates",
+   "Text": "Road sign Level-crossing with gates (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-19.",
+   "Source": "Signs-1968.json A-Level-Crossing-With-Gates"
+  },
+  {
+   "ItemID": "sign-A-Other-Level-Crossing",
+   "Name": "Other level-crossing",
+   "Text": "Road sign Other level-crossing (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-19.",
+   "Source": "Signs-1968.json A-Other-Level-Crossing"
+  },
+  {
+   "ItemID": "sign-A-Intersection-With-A-Tramway-Line",
+   "Name": "Intersection with a tramway line",
+   "Text": "Road sign Intersection with a tramway line (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-18-7.",
+   "Source": "Signs-1968.json A-Intersection-With-A-Tramway-Line"
+  },
+  {
+   "ItemID": "sign-A-Airfield",
+   "Name": "Airfield",
+   "Text": "Road sign Airfield (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Airfield"
+  },
+  {
+   "ItemID": "sign-A-Cross-Wind",
+   "Name": "Cross-wind",
+   "Text": "Road sign Cross-wind (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Cross-Wind"
+  },
+  {
+   "ItemID": "sign-A-Other-Dangers",
+   "Name": "Other dangers",
+   "Text": "Road sign Other dangers (Danger warning signs, Convention on Road Signs and Signals 1968): Caution, rule VC68-13-1.",
+   "Source": "Signs-1968.json A-Other-Dangers"
+  },
+  {
+   "ItemID": "sign-B-Give-Way",
+   "Name": "Give way",
+   "Text": "Road sign GIVE WAY (Priority signs, Convention on Road Signs and Signals 1968): GiveWay, rule VC68-5-1.",
+   "Source": "Signs-1968.json B-Give-Way"
+  },
+  {
+   "ItemID": "sign-B-Stop",
+   "Name": "Stop",
+   "Text": "Road sign STOP (Priority signs, Convention on Road Signs and Signals 1968): StopAndGiveWay, rule VC68-5-1.",
+   "Source": "Signs-1968.json B-Stop"
+  },
+  {
+   "ItemID": "sign-B-Priority-Road",
+   "Name": "Priority road",
+   "Text": "Road sign PRIORITY ROAD (Priority signs, Convention on Road Signs and Signals 1968): HasPriority, rule VC68-5-1.",
+   "Source": "Signs-1968.json B-Priority-Road"
+  },
+  {
+   "ItemID": "sign-B-End-Of-Priority",
+   "Name": "End of priority",
+   "Text": "Road sign END OF PRIORITY (Priority signs, Convention on Road Signs and Signals 1968): EndOfPriority, rule VC68-5-1.",
+   "Source": "Signs-1968.json B-End-Of-Priority"
+  },
+  {
+   "ItemID": "sign-B-Priority-For-Oncoming-Traffic",
+   "Name": "Priority for oncoming traffic",
+   "Text": "Road sign Priority for oncoming traffic (Priority signs, Convention on Road Signs and Signals 1968): GiveWayToOncoming, rule VC68-5-1.",
+   "Source": "Signs-1968.json B-Priority-For-Oncoming-Traffic"
+  },
+  {
+   "ItemID": "sign-B-Priority-Over-Oncoming-Traffic",
+   "Name": "Priority over oncoming traffic",
+   "Text": "Road sign Priority over oncoming traffic (Priority signs, Convention on Road Signs and Signals 1968): PriorityOverOncoming, rule VC68-5-1.",
+   "Source": "Signs-1968.json B-Priority-Over-Oncoming-Traffic"
+  },
+  {
+   "ItemID": "sign-C-No-Entry",
+   "Name": "No entry",
+   "Text": "Road sign NO ENTRY (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry"
+  },
+  {
+   "ItemID": "sign-C-Closed-To-All-Vehicles-In-Both-Directions",
+   "Name": "Closed to all vehicles in both directions",
+   "Text": "Road sign CLOSED TO ALL VEHICLES IN BOTH DIRECTIONS (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-Closed-To-All-Vehicles-In-Both-Directions"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Any-Power-Driven-Vehicle-Except-Two-Wheeled-Motor-Cycles-Without-Side-Car",
+   "Name": "No entry for any power driven vehicle except two-wheeled motor cycles without side-car",
+   "Text": "Road sign NO ENTRY FOR ANY POWER DRIVEN VEHICLE EXCEPT TWO-WHEELED MOTOR CYCLES WITHOUT SIDE-CAR (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Any-Power-Driven-Vehicle-Except-Two-Wheeled-Motor-Cycles-Without-Side-Car"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Motor-Cycles",
+   "Name": "No entry for motor cycles",
+   "Text": "Road sign NO ENTRY FOR MOTOR CYCLES (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Motor-Cycles"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Cycles",
+   "Name": "No entry for cycles",
+   "Text": "Road sign NO ENTRY FOR CYCLES (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Cycles"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Mopeds",
+   "Name": "No entry for mopeds",
+   "Text": "Road sign NO ENTRY FOR MOPEDS (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Mopeds"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Goods-Vehicles",
+   "Name": "No entry for goods vehicles",
+   "Text": "Road sign NO ENTRY FOR GOODS VEHICLES (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Goods-Vehicles"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Any-Power-Driven-Vehicle-Drawing-A-Trailer-Other-Than-A-Semi-Trailer-Or-A-Single-Axle-Trailer",
+   "Name": "No entry for any power driven vehicle drawing a trailer other than a semi-trailer or a single axle trailer",
+   "Text": "Road sign NO ENTRY FOR ANY POWER DRIVEN VEHICLE DRAWING A TRAILER OTHER THAN A SEMI-TRAILER OR A SINGLE AXLE TRAILER (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Any-Power-Driven-Vehicle-Drawing-A-Trailer-Other-Than-A-Semi-Trailer-Or-A-Single-Axle-Trailer"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Any-Power-Driven-Vehicle-Drawing-A-Trailer",
+   "Name": "No entry for any power-driven vehicle drawing a trailer",
+   "Text": "Road sign NO ENTRY FOR ANY POWER-DRIVEN VEHICLE DRAWING A TRAILER (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Any-Power-Driven-Vehicle-Drawing-A-Trailer"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Vehicles-Carrying-Dangerous-Goods-For-Which-Special-Sign-Plating-Is-Prescribed",
+   "Name": "No entry for vehicles carrying dangerous goods for which special sign plating is prescribed",
+   "Text": "Road sign NO ENTRY FOR VEHICLES CARRYING DANGEROUS GOODS FOR WHICH SPECIAL SIGN PLATING IS PRESCRIBED (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Vehicles-Carrying-Dangerous-Goods-For-Which-Special-Sign-Plating-Is-Prescribed"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Pedestrians",
+   "Name": "No entry for pedestrians",
+   "Text": "Road sign NO ENTRY FOR PEDESTRIANS (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Pedestrians"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Animal-Drawn-Vehicles",
+   "Name": "No entry for animal-drawn vehicles",
+   "Text": "Road sign NO ENTRY FOR ANIMAL-DRAWN VEHICLES (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Animal-Drawn-Vehicles"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Handcarts",
+   "Name": "No entry for handcarts",
+   "Text": "Road sign NO ENTRY FOR HANDCARTS (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Handcarts"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Power-Driven-Agricultural-Vehicles",
+   "Name": "No entry for power driven agricultural vehicles",
+   "Text": "Road sign NO ENTRY FOR POWER DRIVEN AGRICULTURAL VEHICLES (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Power-Driven-Agricultural-Vehicles"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Power-Driven-Vehicles",
+   "Name": "No entry for power driven vehicles",
+   "Text": "Road sign NO ENTRY FOR POWER DRIVEN VEHICLES (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Power-Driven-Vehicles"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Power-Driven-Vehicles-Or-Animal-Drawn-Vehicles",
+   "Name": "No entry for power driven vehicles or animal-drawn vehicles",
+   "Text": "Road sign NO ENTRY FOR POWER DRIVEN VEHICLES OR ANIMAL-DRAWN VEHICLES (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Power-Driven-Vehicles-Or-Animal-Drawn-Vehicles"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Vehicles-Having-An-Overall-Width-Exceeding-Metres",
+   "Name": "No entry for vehicles having an overall width exceeding ... metres",
+   "Text": "Road sign NO ENTRY FOR VEHICLES HAVING AN OVERALL WIDTH EXCEEDING ... METRES (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Vehicles-Having-An-Overall-Width-Exceeding-Metres"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Vehicles-Having-An-Overall-Height-Exceeding-Metres",
+   "Name": "No entry for vehicles having an overall height exceeding ... metres",
+   "Text": "Road sign NO ENTRY FOR VEHICLES HAVING AN OVERALL HEIGHT EXCEEDING ... METRES (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Vehicles-Having-An-Overall-Height-Exceeding-Metres"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Vehicles-Exceeding-Tonnes-Laden-Mass",
+   "Name": "No entry for vehicles exceeding ... tonnes laden mass",
+   "Text": "Road sign NO ENTRY FOR VEHICLES EXCEEDING ... TONNES LADEN MASS (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Vehicles-Exceeding-Tonnes-Laden-Mass"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Vehicles-Having-A-Mass-Exceeding-Tonnes-On-One-Axle",
+   "Name": "No entry for vehicles having a mass exceeding ... tonnes on one axle",
+   "Text": "Road sign NO ENTRY FOR VEHICLES HAVING A MASS EXCEEDING ... TONNES ON ONE AXLE (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Vehicles-Having-A-Mass-Exceeding-Tonnes-On-One-Axle"
+  },
+  {
+   "ItemID": "sign-C-No-Entry-For-Vehicles-Or-Combinations-Of-Vehicles-Exceeding-Metres-In-Length",
+   "Name": "No entry for vehicles or combinations of vehicles exceeding ... metres in length",
+   "Text": "Road sign NO ENTRY FOR VEHICLES OR COMBINATIONS OF VEHICLES EXCEEDING ... METRES IN LENGTH (Prohibition and restriction of entry, Convention on Road Signs and Signals 1968): NoEntry, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Entry-For-Vehicles-Or-Combinations-Of-Vehicles-Exceeding-Metres-In-Length"
+  },
+  {
+   "ItemID": "sign-C-Driving-Of-Vehicles-Less-Than-Metres-Apart-Prohibited",
+   "Name": "Driving of vehicles less than ... metres apart prohibited",
+   "Text": "Road sign DRIVING OF VEHICLES LESS THAN ... METRES APART PROHIBITED (Distance between vehicles, Convention on Road Signs and Signals 1968): MinimumDistance, rule VC68-13-3.",
+   "Source": "Signs-1968.json C-Driving-Of-Vehicles-Less-Than-Metres-Apart-Prohibited"
+  },
+  {
+   "ItemID": "sign-C-No-Left-Turn",
+   "Name": "No left turn",
+   "Text": "Road sign NO LEFT TURN (Prohibition of turning, Convention on Road Signs and Signals 1968): NoTurn, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Left-Turn"
+  },
+  {
+   "ItemID": "sign-C-No-Right-Turn",
+   "Name": "No right turn",
+   "Text": "Road sign NO RIGHT TURN (Prohibition of turning, Convention on Road Signs and Signals 1968): NoTurn, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-Right-Turn"
+  },
+  {
+   "ItemID": "sign-C-No-U-Turns",
+   "Name": "No u-turns",
+   "Text": "Road sign NO U-TURNS (Prohibition of U-turns, Convention on Road Signs and Signals 1968): NoUTurn, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-No-U-Turns"
+  },
+  {
+   "ItemID": "sign-C-Overtaking-Prohibited",
+   "Name": "Overtaking prohibited",
+   "Text": "Road sign OVERTAKING PROHIBITED (Prohibition of overtaking, Convention on Road Signs and Signals 1968): NoOvertaking, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-Overtaking-Prohibited"
+  },
+  {
+   "ItemID": "sign-C-Overtaking-By-Goods-Vehicles-Prohibited",
+   "Name": "Overtaking by goods vehicles prohibited",
+   "Text": "Road sign OVERTAKING BY GOODS VEHICLES PROHIBITED (Prohibition of overtaking, Convention on Road Signs and Signals 1968): NoOvertaking, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-Overtaking-By-Goods-Vehicles-Prohibited"
+  },
+  {
+   "ItemID": "sign-C-Maximum-Speed-Limited-To-The-Figure-Indicated",
+   "Name": "Maximum speed limited to the figure indicated",
+   "Text": "Road sign MAXIMUM SPEED LIMITED TO THE FIGURE INDICATED (Speed limit, Convention on Road Signs and Signals 1968): SpeedLimit, rule VC68-13-5.",
+   "Source": "Signs-1968.json C-Maximum-Speed-Limited-To-The-Figure-Indicated"
+  },
+  {
+   "ItemID": "sign-C-Use-Of-Audible-Warning-Devices-Prohibited",
+   "Name": "Use of audible warning devices prohibited",
+   "Text": "Road sign USE OF AUDIBLE WARNING DEVICES PROHIBITED (Prohibition of the use of audible warning devices, Convention on Road Signs and Signals 1968): NoAudibleWarning, rule VC68-28.",
+   "Source": "Signs-1968.json C-Use-Of-Audible-Warning-Devices-Prohibited"
+  },
+  {
+   "ItemID": "sign-C-Passing-Without-Stopping-Prohibited",
+   "Name": "Passing without stopping prohibited",
+   "Text": "Road sign PASSING WITHOUT STOPPING PROHIBITED (Prohibition of passing without stopping, Convention on Road Signs and Signals 1968): StopAndGiveWay, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-Passing-Without-Stopping-Prohibited"
+  },
+  {
+   "ItemID": "sign-C-End-Of-All-Local-Prohibitions-Imposed-On-Moving-Vehicles",
+   "Name": "End of all local prohibitions imposed on moving vehicles",
+   "Text": "Road sign END OF ALL LOCAL PROHIBITIONS IMPOSED ON MOVING VEHICLES (End of prohibition or restriction, Convention on Road Signs and Signals 1968): EndOfLocalProhibitions, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-End-Of-All-Local-Prohibitions-Imposed-On-Moving-Vehicles"
+  },
+  {
+   "ItemID": "sign-C-End-Of-Speed-Limit",
+   "Name": "End of speed limit",
+   "Text": "Road sign END OF SPEED LIMIT (End of prohibition or restriction, Convention on Road Signs and Signals 1968): EndOfSpeedLimit, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-End-Of-Speed-Limit"
+  },
+  {
+   "ItemID": "sign-C-End-Of-Prohibition-Of-Overtaking",
+   "Name": "End of prohibition of overtaking",
+   "Text": "Road sign END OF PROHIBITION OF OVERTAKING (End of prohibition or restriction, Convention on Road Signs and Signals 1968): EndOfNoOvertaking, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-End-Of-Prohibition-Of-Overtaking"
+  },
+  {
+   "ItemID": "sign-C-End-Of-Prohibition-Of-Overtaking-For-Goods-Vehicles",
+   "Name": "End of prohibition of overtaking for goods vehicles",
+   "Text": "Road sign END OF PROHIBITION OF OVERTAKING FOR GOODS VEHICLES (End of prohibition or restriction, Convention on Road Signs and Signals 1968): EndOfNoOvertaking, rule VC68-5-1.",
+   "Source": "Signs-1968.json C-End-Of-Prohibition-Of-Overtaking-For-Goods-Vehicles"
+  },
+  {
+   "ItemID": "sign-C-Parking-Prohibited",
+   "Name": "Parking prohibited",
+   "Text": "Road sign PARKING PROHIBITED (Prohibition or restriction of standing and parking, Convention on Road Signs and Signals 1968): NoParking, rule VC68-23-3.",
+   "Source": "Signs-1968.json C-Parking-Prohibited"
+  },
+  {
+   "ItemID": "sign-C-Standing-And-Parking-Prohibited",
+   "Name": "Standing and parking prohibited",
+   "Text": "Road sign STANDING AND PARKING PROHIBITED (Prohibition or restriction of standing and parking, Convention on Road Signs and Signals 1968): NoStanding, rule VC68-23-3.",
+   "Source": "Signs-1968.json C-Standing-And-Parking-Prohibited"
+  },
+  {
+   "ItemID": "sign-C-Alternate-Parking",
+   "Name": "Alternate parking",
+   "Text": "Road sign ALTERNATE PARKING (Prohibition or restriction of standing and parking, Convention on Road Signs and Signals 1968): AlternateParking, rule VC68-23-3.",
+   "Source": "Signs-1968.json C-Alternate-Parking"
+  },
+  {
+   "ItemID": "sign-D-Direction-To-Be-Followed",
+   "Name": "Direction to be followed",
+   "Text": "Road sign DIRECTION TO BE FOLLOWED (Mandatory signs, Convention on Road Signs and Signals 1968): MandatoryDirection, rule VC68-5-1.",
+   "Source": "Signs-1968.json D-Direction-To-Be-Followed"
+  },
+  {
+   "ItemID": "sign-D-Pass-This-Side",
+   "Name": "Pass this side",
+   "Text": "Road sign PASS THIS SIDE (Mandatory signs, Convention on Road Signs and Signals 1968): PassThisSide, rule VC68-22.",
+   "Source": "Signs-1968.json D-Pass-This-Side"
+  },
+  {
+   "ItemID": "sign-D-Compulsory-Roundabout",
+   "Name": "Compulsory roundabout",
+   "Text": "Road sign COMPULSORY ROUNDABOUT (Mandatory signs, Convention on Road Signs and Signals 1968): MandatoryDirection, rule VC68-5-1.",
+   "Source": "Signs-1968.json D-Compulsory-Roundabout"
+  },
+  {
+   "ItemID": "sign-D-Compulsory-Cycle-Track",
+   "Name": "Compulsory cycle track",
+   "Text": "Road sign COMPULSORY CYCLE TRACK (Mandatory signs, Convention on Road Signs and Signals 1968): ReservedTrack, rule VC68-5-1.",
+   "Source": "Signs-1968.json D-Compulsory-Cycle-Track"
+  },
+  {
+   "ItemID": "sign-D-Compulsory-Footpath",
+   "Name": "Compulsory footpath",
+   "Text": "Road sign COMPULSORY FOOTPATH (Mandatory signs, Convention on Road Signs and Signals 1968): ReservedTrack, rule VC68-5-1.",
+   "Source": "Signs-1968.json D-Compulsory-Footpath"
+  },
+  {
+   "ItemID": "sign-D-Compulsory-Track-For-Riders-On-Horseback",
+   "Name": "Compulsory track for riders on horseback",
+   "Text": "Road sign COMPULSORY TRACK FOR RIDERS ON HORSEBACK (Mandatory signs, Convention on Road Signs and Signals 1968): ReservedTrack, rule VC68-5-1.",
+   "Source": "Signs-1968.json D-Compulsory-Track-For-Riders-On-Horseback"
+  },
+  {
+   "ItemID": "sign-D-Compulsory-Minimum-Speed",
+   "Name": "Compulsory minimum speed",
+   "Text": "Road sign COMPULSORY MINIMUM SPEED (Mandatory signs, Convention on Road Signs and Signals 1968): MinimumSpeed, rule VC68-13-5.",
+   "Source": "Signs-1968.json D-Compulsory-Minimum-Speed"
+  },
+  {
+   "ItemID": "sign-D-End-Of-Compulsory-Minimum-Speed",
+   "Name": "End of compulsory minimum speed",
+   "Text": "Road sign END OF COMPULSORY MINIMUM SPEED (Mandatory signs, Convention on Road Signs and Signals 1968): EndOfMinimumSpeed, rule VC68-13-5.",
+   "Source": "Signs-1968.json D-End-Of-Compulsory-Minimum-Speed"
+  },
+  {
+   "ItemID": "sign-D-Snow-Chains-Compulsory",
+   "Name": "Snow chains compulsory",
+   "Text": "Road sign SNOW CHAINS COMPULSORY (Mandatory signs, Convention on Road Signs and Signals 1968): Equipment, rule VC68-5-1.",
+   "Source": "Signs-1968.json D-Snow-Chains-Compulsory"
+  },
+  {
+   "ItemID": "sign-D-Compulsory-Direction-For-Vehicles-Carrying-Dangerous-Goods",
+   "Name": "Compulsory direction for vehicles carrying dangerous goods",
+   "Text": "Road sign Compulsory direction for vehicles carrying dangerous goods (Mandatory signs, Convention on Road Signs and Signals 1968): MandatoryDirection, rule VC68-5-1.",
+   "Source": "Signs-1968.json D-Compulsory-Direction-For-Vehicles-Carrying-Dangerous-Goods"
+  },
+  {
+   "ItemID": "sign-E-Compulsory-Minimum-Speed-Applying-To-Different-Lanes",
+   "Name": "Compulsory minimum speed applying to different lanes",
+   "Text": "Road sign COMPULSORY MINIMUM SPEED APPLYING TO DIFFERENT LANES (Special regulation signs, Convention on Road Signs and Signals 1968): MinimumSpeedPerLane, rule VC68-13-5.",
+   "Source": "Signs-1968.json E-Compulsory-Minimum-Speed-Applying-To-Different-Lanes"
+  },
+  {
+   "ItemID": "sign-E-Compulsory-Minimum-Speed-Applying-To-One-Lane",
+   "Name": "Compulsory minimum speed applying to one lane",
+   "Text": "Road sign COMPULSORY MINIMUM SPEED APPLYING TO ONE LANE (Special regulation signs, Convention on Road Signs and Signals 1968): MinimumSpeedPerLane, rule VC68-13-5.",
+   "Source": "Signs-1968.json E-Compulsory-Minimum-Speed-Applying-To-One-Lane"
+  },
+  {
+   "ItemID": "sign-E-Speed-Limits-Applying-To-Different-Lanes",
+   "Name": "Speed limits applying to different lanes",
+   "Text": "Road sign SPEED LIMITS APPLYING TO DIFFERENT LANES (Special regulation signs, Convention on Road Signs and Signals 1968): SpeedLimitPerLane, rule VC68-13-5.",
+   "Source": "Signs-1968.json E-Speed-Limits-Applying-To-Different-Lanes"
+  },
+  {
+   "ItemID": "sign-E-Lane-Reserved-For-Buses",
+   "Name": "Lane reserved for buses",
+   "Text": "Road sign Lane reserved for buses (Special regulation signs, Convention on Road Signs and Signals 1968): ReservedLane, rule VC68-5-1.",
+   "Source": "Signs-1968.json E-Lane-Reserved-For-Buses"
+  },
+  {
+   "ItemID": "sign-E-One-Way",
+   "Name": "One-way",
+   "Text": "Road sign ONE-WAY (Special regulation signs, Convention on Road Signs and Signals 1968): OneWay, rule VC68-5-1.",
+   "Source": "Signs-1968.json E-One-Way"
+  },
+  {
+   "ItemID": "sign-E-Preselection",
+   "Name": "Preselection",
+   "Text": "Road sign Preselection (Special regulation signs, Convention on Road Signs and Signals 1968): LanePreselection, rule VC68-5-1.",
+   "Source": "Signs-1968.json E-Preselection"
+  },
+  {
+   "ItemID": "sign-E-Motorway",
+   "Name": "Motorway",
+   "Text": "Road sign MOTORWAY (Special regulation signs, Convention on Road Signs and Signals 1968): MotorwayStart, rule VC68-25-1.",
+   "Source": "Signs-1968.json E-Motorway"
+  },
+  {
+   "ItemID": "sign-E-End-Of-Motorway",
+   "Name": "End of motorway",
+   "Text": "Road sign END OF MOTORWAY (Special regulation signs, Convention on Road Signs and Signals 1968): MotorwayEnd, rule VC68-25-1.",
+   "Source": "Signs-1968.json E-End-Of-Motorway"
+  },
+  {
+   "ItemID": "sign-E-Road-For-Motor-Vehicles",
+   "Name": "Road for motor vehicles",
+   "Text": "Road sign ROAD FOR MOTOR VEHICLES (Special regulation signs, Convention on Road Signs and Signals 1968): MotorwayStart, rule VC68-25-1.",
+   "Source": "Signs-1968.json E-Road-For-Motor-Vehicles"
+  },
+  {
+   "ItemID": "sign-E-End-Of-Road-For-Motor-Vehicles",
+   "Name": "End of road for motor vehicles",
+   "Text": "Road sign END OF ROAD FOR MOTOR VEHICLES (Special regulation signs, Convention on Road Signs and Signals 1968): MotorwayEnd, rule VC68-25-1.",
+   "Source": "Signs-1968.json E-End-Of-Road-For-Motor-Vehicles"
+  },
+  {
+   "ItemID": "sign-E-Beginning-Of-A-Built-Up-Area",
+   "Name": "Beginning of a built-up area",
+   "Text": "Road sign Beginning of a built-up area (Special regulation signs, Convention on Road Signs and Signals 1968): BuiltUpAreaStart, rule VC68-13-5.",
+   "Source": "Signs-1968.json E-Beginning-Of-A-Built-Up-Area"
+  },
+  {
+   "ItemID": "sign-E-End-Of-A-Built-Up-Area",
+   "Name": "End of a built-up area",
+   "Text": "Road sign End of a built-up area (Special regulation signs, Convention on Road Signs and Signals 1968): BuiltUpAreaEnd, rule VC68-13-5.",
+   "Source": "Signs-1968.json E-End-Of-A-Built-Up-Area"
+  },
+  {
+   "ItemID": "sign-E-Zone",
+   "Name": "Zone",
+   "Text": "Road sign ZONE (Special regulation signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json E-Zone"
+  },
+  {
+   "ItemID": "sign-E-Zone-In-Which-Parking-Is-Prohibited",
+   "Name": "Zone in which parking is prohibited",
+   "Text": "Road sign Zone in which parking is prohibited (Special regulation signs, Convention on Road Signs and Signals 1968): NoParking, rule VC68-23-3.",
+   "Source": "Signs-1968.json E-Zone-In-Which-Parking-Is-Prohibited"
+  },
+  {
+   "ItemID": "sign-E-Zone-In-Which-Parking-Is-Prohibited-At-Certain-Times",
+   "Name": "Zone in which parking is prohibited at certain times",
+   "Text": "Road sign Zone in which parking is prohibited at certain times (Special regulation signs, Convention on Road Signs and Signals 1968): NoParking, rule VC68-23-3.",
+   "Source": "Signs-1968.json E-Zone-In-Which-Parking-Is-Prohibited-At-Certain-Times"
+  },
+  {
+   "ItemID": "sign-E-Parking-Zone",
+   "Name": "Parking zone",
+   "Text": "Road sign Parking zone (Special regulation signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json E-Parking-Zone"
+  },
+  {
+   "ItemID": "sign-E-Maximum-Speed-Zone",
+   "Name": "Maximum speed zone",
+   "Text": "Road sign Maximum speed zone (Special regulation signs, Convention on Road Signs and Signals 1968): SpeedLimit, rule VC68-13-5.",
+   "Source": "Signs-1968.json E-Maximum-Speed-Zone"
+  },
+  {
+   "ItemID": "sign-E-End-Of-Zone-In-Which-Parking-Is-Prohibited",
+   "Name": "End of zone in which parking is prohibited",
+   "Text": "Road sign End of zone in which parking is prohibited (Special regulation signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json E-End-Of-Zone-In-Which-Parking-Is-Prohibited"
+  },
+  {
+   "ItemID": "sign-E-End-Of-Zone-In-Which-Parking-Is-Prohibited-At-Certain-Times",
+   "Name": "End of zone in which parking is prohibited at certain times",
+   "Text": "Road sign End of zone in which parking is prohibited at certain times (Special regulation signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json E-End-Of-Zone-In-Which-Parking-Is-Prohibited-At-Certain-Times"
+  },
+  {
+   "ItemID": "sign-E-End-Of-Parking-Zone",
+   "Name": "End of parking zone",
+   "Text": "Road sign End of parking zone (Special regulation signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json E-End-Of-Parking-Zone"
+  },
+  {
+   "ItemID": "sign-E-End-Of-Maximum-Speed-Zone",
+   "Name": "End of maximum speed zone",
+   "Text": "Road sign End of maximum speed zone (Special regulation signs, Convention on Road Signs and Signals 1968): EndOfSpeedLimit, rule VC68-13-5.",
+   "Source": "Signs-1968.json E-End-Of-Maximum-Speed-Zone"
+  },
+  {
+   "ItemID": "sign-E-Tunnel",
+   "Name": "Tunnel",
+   "Text": "Road sign TUNNEL (Special regulation signs, Convention on Road Signs and Signals 1968): TunnelStart, rule VC68-32.",
+   "Source": "Signs-1968.json E-Tunnel"
+  },
+  {
+   "ItemID": "sign-E-End-Of-Tunnel",
+   "Name": "End of tunnel",
+   "Text": "Road sign END OF TUNNEL (Special regulation signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json E-End-Of-Tunnel"
+  },
+  {
+   "ItemID": "sign-E-Pedestrian-Crossing",
+   "Name": "Pedestrian crossing",
+   "Text": "Road sign PEDESTRIAN CROSSING (Special regulation signs, Convention on Road Signs and Signals 1968): PedestrianCrossing, rule VC68-21-1b.",
+   "Source": "Signs-1968.json E-Pedestrian-Crossing"
+  },
+  {
+   "ItemID": "sign-E-Hospital",
+   "Name": "Hospital",
+   "Text": "Road sign HOSPITAL (Special regulation signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json E-Hospital"
+  },
+  {
+   "ItemID": "sign-E-Parking",
+   "Name": "Parking",
+   "Text": "Road sign PARKING (Special regulation signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json E-Parking"
+  },
+  {
+   "ItemID": "sign-E-Bus-Stop",
+   "Name": "Bus stop",
+   "Text": "Road sign BUS STOP (Special regulation signs, Convention on Road Signs and Signals 1968): BusStop, rule VC68-21-2.",
+   "Source": "Signs-1968.json E-Bus-Stop"
+  },
+  {
+   "ItemID": "sign-E-Tramway-Stop",
+   "Name": "Tramway stop",
+   "Text": "Road sign TRAMWAY STOP (Special regulation signs, Convention on Road Signs and Signals 1968): TramStop, rule VC68-21-2.",
+   "Source": "Signs-1968.json E-Tramway-Stop"
+  },
+  {
+   "ItemID": "sign-E-Emergency-Stopping-Place",
+   "Name": "Emergency stopping place",
+   "Text": "Road sign EMERGENCY STOPPING PLACE (Special regulation signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json E-Emergency-Stopping-Place"
+  },
+  {
+   "ItemID": "sign-F-First-Aid-Station",
+   "Name": "First-aid station",
+   "Text": "Road sign FIRST-AID STATION (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-First-Aid-Station"
+  },
+  {
+   "ItemID": "sign-F-Breakdown-Service",
+   "Name": "Breakdown service",
+   "Text": "Road sign BREAKDOWN SERVICE (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Breakdown-Service"
+  },
+  {
+   "ItemID": "sign-F-Telephone",
+   "Name": "Telephone",
+   "Text": "Road sign TELEPHONE (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Telephone"
+  },
+  {
+   "ItemID": "sign-F-Filling-Station",
+   "Name": "Filling station",
+   "Text": "Road sign FILLING STATION (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Filling-Station"
+  },
+  {
+   "ItemID": "sign-F-Hotel-Or-Motel",
+   "Name": "HOTEL or MOTEL",
+   "Text": "Road sign HOTEL or MOTEL (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Hotel-Or-Motel"
+  },
+  {
+   "ItemID": "sign-F-Restaurant",
+   "Name": "Restaurant",
+   "Text": "Road sign RESTAURANT (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Restaurant"
+  },
+  {
+   "ItemID": "sign-F-Refreshments-Or-Cafeteria",
+   "Name": "Refreshments or cafeteria",
+   "Text": "Road sign REFRESHMENTS OR CAFETERIA (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Refreshments-Or-Cafeteria"
+  },
+  {
+   "ItemID": "sign-F-Picnic-Site",
+   "Name": "Picnic site",
+   "Text": "Road sign PICNIC SITE (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Picnic-Site"
+  },
+  {
+   "ItemID": "sign-F-Starting-Point-For-Walks",
+   "Name": "Starting-point for walks",
+   "Text": "Road sign STARTING-POINT FOR WALKS (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Starting-Point-For-Walks"
+  },
+  {
+   "ItemID": "sign-F-Camping-Site",
+   "Name": "Camping site",
+   "Text": "Road sign CAMPING SITE (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Camping-Site"
+  },
+  {
+   "ItemID": "sign-F-Caravan-Site",
+   "Name": "Caravan site",
+   "Text": "Road sign CARAVAN SITE (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Caravan-Site"
+  },
+  {
+   "ItemID": "sign-F-Camping-And-Caravan-Site",
+   "Name": "Camping and caravan site",
+   "Text": "Road sign CAMPING AND CARAVAN SITE (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Camping-And-Caravan-Site"
+  },
+  {
+   "ItemID": "sign-F-Youth-Hostel",
+   "Name": "Youth hostel",
+   "Text": "Road sign YOUTH HOSTEL (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Youth-Hostel"
+  },
+  {
+   "ItemID": "sign-F-Emergency-Telephone",
+   "Name": "Emergency telephone",
+   "Text": "Road sign EMERGENCY TELEPHONE (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Emergency-Telephone"
+  },
+  {
+   "ItemID": "sign-F-Extinguisher",
+   "Name": "Extinguisher",
+   "Text": "Road sign EXTINGUISHER (Information, facilities or service signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json F-Extinguisher"
+  },
+  {
+   "ItemID": "sign-G-Advance-Direction-Sign",
+   "Name": "Advance direction sign",
+   "Text": "Road sign Advance direction sign (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Advance-Direction-Sign"
+  },
+  {
+   "ItemID": "sign-G-No-Through-Road",
+   "Name": "No through road",
+   "Text": "Road sign NO THROUGH ROAD (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-No-Through-Road"
+  },
+  {
+   "ItemID": "sign-G-Direction-Sign",
+   "Name": "Direction sign",
+   "Text": "Road sign Direction sign (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Direction-Sign"
+  },
+  {
+   "ItemID": "sign-G-Road-Identification-Sign",
+   "Name": "Road identification sign",
+   "Text": "Road sign Road identification sign (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Road-Identification-Sign"
+  },
+  {
+   "ItemID": "sign-G-Place-Identification-Sign",
+   "Name": "Place identification sign",
+   "Text": "Road sign Place identification sign (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Place-Identification-Sign"
+  },
+  {
+   "ItemID": "sign-G-Confirmatory-Sign",
+   "Name": "Confirmatory sign",
+   "Text": "Road sign Confirmatory sign (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Confirmatory-Sign"
+  },
+  {
+   "ItemID": "sign-G-Number-And-Direction-Of-Traffic-Lanes",
+   "Name": "Number and direction of traffic lanes",
+   "Text": "Road sign Number and direction of traffic lanes (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Number-And-Direction-Of-Traffic-Lanes"
+  },
+  {
+   "ItemID": "sign-G-Closure-Of-A-Traffic-Lane",
+   "Name": "Closure of a traffic lane",
+   "Text": "Road sign Closure of a traffic lane (Direction, position or indication signs, Convention on Road Signs and Signals 1968): LaneClosed, rule VC68-5-1.",
+   "Source": "Signs-1968.json G-Closure-Of-A-Traffic-Lane"
+  },
+  {
+   "ItemID": "sign-G-General-Speed-Limits",
+   "Name": "General speed limits",
+   "Text": "Road sign GENERAL SPEED LIMITS (Direction, position or indication signs, Convention on Road Signs and Signals 1968): InformsSpeedLimits, rule VC68-13-5.",
+   "Source": "Signs-1968.json G-General-Speed-Limits"
+  },
+  {
+   "ItemID": "sign-G-Road-Open-Or-Closed",
+   "Name": "Road open or closed",
+   "Text": "Road sign ROAD OPEN OR CLOSED (Direction, position or indication signs, Convention on Road Signs and Signals 1968): RoadOpenOrClosed, rule VC68-5-1.",
+   "Source": "Signs-1968.json G-Road-Open-Or-Closed"
+  },
+  {
+   "ItemID": "sign-G-Chains-Or-Snow-Tyres-Recommended",
+   "Name": "Chains or snow tyres recommended",
+   "Text": "Road sign CHAINS OR SNOW TYRES RECOMMENDED (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Chains-Or-Snow-Tyres-Recommended"
+  },
+  {
+   "ItemID": "sign-G-Open-As-Far-As",
+   "Name": "Open as far as",
+   "Text": "Road sign OPEN AS FAR AS (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Open-As-Far-As"
+  },
+  {
+   "ItemID": "sign-G-Advisory-Speed",
+   "Name": "Advisory speed",
+   "Text": "Road sign ADVISORY SPEED (Direction, position or indication signs, Convention on Road Signs and Signals 1968): AdvisorySpeed, rule VC68-13-1.",
+   "Source": "Signs-1968.json G-Advisory-Speed"
+  },
+  {
+   "ItemID": "sign-G-Advised-Itinerary-For-Heavy-Vehicles",
+   "Name": "Advised itinerary for heavy vehicles",
+   "Text": "Road sign ADVISED ITINERARY FOR HEAVY VEHICLES (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Advised-Itinerary-For-Heavy-Vehicles"
+  },
+  {
+   "ItemID": "sign-G-Escape-Lane",
+   "Name": "Escape lane",
+   "Text": "Road sign ESCAPE LANE (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Escape-Lane"
+  },
+  {
+   "ItemID": "sign-G-Pedestrian-Overpass-Or-Underpass",
+   "Name": "Pedestrian overpass or underpass",
+   "Text": "Road sign Pedestrian overpass or underpass (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Pedestrian-Overpass-Or-Underpass"
+  },
+  {
+   "ItemID": "sign-G-Exit-From-A-Motorway",
+   "Name": "Exit from a motorway",
+   "Text": "Road sign Exit from a motorway (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Exit-From-A-Motorway"
+  },
+  {
+   "ItemID": "sign-G-Emergency-Exit",
+   "Name": "Emergency exit",
+   "Text": "Road sign Emergency exit (Direction, position or indication signs, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json G-Emergency-Exit"
+  },
+  {
+   "ItemID": "sign-H-Additional-Panel",
+   "Name": "Additional panel",
+   "Text": "Road sign Additional panel (Additional panels, Convention on Road Signs and Signals 1968): QualifiesSign, rule None.",
+   "Source": "Signs-1968.json H-Additional-Panel"
+  },
+  {
+   "ItemID": "sign-Lights-Green",
+   "Name": "Green",
+   "Text": "Road sign Green (Traffic light signals for vehicular traffic, Convention on Road Signs and Signals 1968): Proceed, rule VC68-5-2.",
+   "Source": "Signs-1968.json Lights-Green"
+  },
+  {
+   "ItemID": "sign-Lights-Amber",
+   "Name": "Amber",
+   "Text": "Road sign Amber (Traffic light signals for vehicular traffic, Convention on Road Signs and Signals 1968): StopUnlessUnsafe, rule VC68-5-2.",
+   "Source": "Signs-1968.json Lights-Amber"
+  },
+  {
+   "ItemID": "sign-Lights-Red",
+   "Name": "Red",
+   "Text": "Road sign Red (Traffic light signals for vehicular traffic, Convention on Road Signs and Signals 1968): Stop, rule VC68-5-2.",
+   "Source": "Signs-1968.json Lights-Red"
+  },
+  {
+   "ItemID": "sign-Lights-Arrows",
+   "Name": "Arrows",
+   "Text": "Road sign Arrows (Traffic light signals for vehicular traffic, Convention on Road Signs and Signals 1968): ProceedInDirection, rule VC68-5-2.",
+   "Source": "Signs-1968.json Lights-Arrows"
+  },
+  {
+   "ItemID": "sign-Lights-Lights-Placed-On-Lanes",
+   "Name": "Lights placed on lanes",
+   "Text": "Road sign Lights placed on lanes (Traffic light signals for vehicular traffic, Convention on Road Signs and Signals 1968): LaneOpenOrClosed, rule VC68-5-2.",
+   "Source": "Signs-1968.json Lights-Lights-Placed-On-Lanes"
+  },
+  {
+   "ItemID": "sign-Lights-Red-Flashing-Light-Or-Two-Red-Lights-Flashing-Alternately",
+   "Name": "Red flashing light, or two red lights flashing alternately",
+   "Text": "Road sign Red flashing light, or two red lights flashing alternately (Traffic light signals for vehicular traffic, Convention on Road Signs and Signals 1968): Stop, rule VC68-19.",
+   "Source": "Signs-1968.json Lights-Red-Flashing-Light-Or-Two-Red-Lights-Flashing-Alternately"
+  },
+  {
+   "ItemID": "sign-Lights-Amber-Flashing-Light-Or-Two-Amber-Lights-Flashing-Alternately",
+   "Name": "Amber flashing light, or two amber lights flashing alternately",
+   "Text": "Road sign Amber flashing light, or two amber lights flashing alternately (Traffic light signals for vehicular traffic, Convention on Road Signs and Signals 1968): ProceedWithCaution, rule VC68-5-2.",
+   "Source": "Signs-1968.json Lights-Amber-Flashing-Light-Or-Two-Amber-Lights-Flashing-Alternately"
+  },
+  {
+   "ItemID": "sign-Markings-Single-Continuous-Line",
+   "Name": "Single continuous line",
+   "Text": "Road sign Single continuous line (Road markings, Convention on Road Signs and Signals 1968): NoCrossingLine, rule VC68-5-1.",
+   "Source": "Signs-1968.json Markings-Single-Continuous-Line"
+  },
+  {
+   "ItemID": "sign-Markings-Double-Continuous-Line",
+   "Name": "Double continuous line",
+   "Text": "Road sign Double continuous line (Road markings, Convention on Road Signs and Signals 1968): NoCrossingLine, rule VC68-5-1.",
+   "Source": "Signs-1968.json Markings-Double-Continuous-Line"
+  },
+  {
+   "ItemID": "sign-Markings-Broken-Line",
+   "Name": "Broken line",
+   "Text": "Road sign Broken line (Road markings, Convention on Road Signs and Signals 1968): MayCrossLine, rule VC68-5-1.",
+   "Source": "Signs-1968.json Markings-Broken-Line"
+  },
+  {
+   "ItemID": "sign-Markings-Double-Broken-Line",
+   "Name": "Double broken line",
+   "Text": "Road sign Double broken line (Road markings, Convention on Road Signs and Signals 1968): ReversibleLaneLine, rule VC68-5-1.",
+   "Source": "Signs-1968.json Markings-Double-Broken-Line"
+  },
+  {
+   "ItemID": "sign-Markings-Zigzag-Line",
+   "Name": "Zigzag line",
+   "Text": "Road sign Zigzag line (Road markings, Convention on Road Signs and Signals 1968): NoParking, rule VC68-23-3.",
+   "Source": "Signs-1968.json Markings-Zigzag-Line"
+  },
+  {
+   "ItemID": "sign-Markings-Stop-Line",
+   "Name": "Stop line",
+   "Text": "Road sign Stop line (Road markings, Convention on Road Signs and Signals 1968): StopHere, rule VC68-5-1.",
+   "Source": "Signs-1968.json Markings-Stop-Line"
+  },
+  {
+   "ItemID": "sign-Markings-Give-Way-Line",
+   "Name": "Give way line",
+   "Text": "Road sign Give way line (Road markings, Convention on Road Signs and Signals 1968): GiveWayHere, rule VC68-5-1.",
+   "Source": "Signs-1968.json Markings-Give-Way-Line"
+  },
+  {
+   "ItemID": "sign-Markings-Arrow",
+   "Name": "Arrow",
+   "Text": "Road sign Arrow (Road markings, Convention on Road Signs and Signals 1968): ProceedInDirection, rule VC68-5-1.",
+   "Source": "Signs-1968.json Markings-Arrow"
+  },
+  {
+   "ItemID": "sign-Markings-Parallel-Stripes",
+   "Name": "Parallel stripes",
+   "Text": "Road sign Parallel stripes (Road markings, Convention on Road Signs and Signals 1968): PedestrianCrossing, rule VC68-21-1b.",
+   "Source": "Signs-1968.json Markings-Parallel-Stripes"
+  },
+  {
+   "ItemID": "sign-Markings-Oblique-Stripes",
+   "Name": "Oblique stripes",
+   "Text": "Road sign Oblique stripes (Road markings, Convention on Road Signs and Signals 1968): NoDriving, rule VC68-5-1.",
+   "Source": "Signs-1968.json Markings-Oblique-Stripes"
+  },
+  {
+   "ItemID": "sign-Markings-Inscriptions",
+   "Name": "Inscriptions",
+   "Text": "Road sign Inscriptions (Road markings, Convention on Road Signs and Signals 1968).",
+   "Source": "Signs-1968.json Markings-Inscriptions"
+  },
+  {
+   "ItemID": "sign-Works-Barrier-Painted-With-Alternate-Coloured-Stripes",
+   "Name": "Barrier painted with alternate-coloured stripes",
+   "Text": "Road sign Barrier painted with alternate-coloured stripes (Signs for road works, Convention on Road Signs and Signals 1968): RoadWorks, rule VC68-34-4.",
+   "Source": "Signs-1968.json Works-Barrier-Painted-With-Alternate-Coloured-Stripes"
+  },
+  {
+   "ItemID": "sign-Works-Lights-Or-Devices-Marking-Road-Works",
+   "Name": "Lights or devices marking road works",
+   "Text": "Road sign Lights or devices marking road works (Signs for road works, Convention on Road Signs and Signals 1968): RoadWorks, rule VC68-34-4.",
+   "Source": "Signs-1968.json Works-Lights-Or-Devices-Marking-Road-Works"
+  },
+  {
+   "ItemID": "sign-LevelCrossing-Red-Flashing-Light-At-A-Level-Crossing",
+   "Name": "Red flashing light at a level-crossing",
+   "Text": "Road sign Red flashing light at a level-crossing (Level-crossing signals, Convention on Road Signs and Signals 1968): Stop, rule VC68-19.",
+   "Source": "Signs-1968.json LevelCrossing-Red-Flashing-Light-At-A-Level-Crossing"
+  },
+  {
+   "ItemID": "sign-LevelCrossing-Sound-Signal-At-A-Level-Crossing",
+   "Name": "Sound signal at a level-crossing",
+   "Text": "Road sign Sound signal at a level-crossing (Level-crossing signals, Convention on Road Signs and Signals 1968): Stop, rule VC68-19.",
+   "Source": "Signs-1968.json LevelCrossing-Sound-Signal-At-A-Level-Crossing"
+  },
+  {
+   "ItemID": "rule-VC68-5-1",
+   "Name": "Status of signs and signals",
+   "Text": "VC68-5-1 Status of signs and signals: Road-users shall comply with the instructions conveyed by road signs, traffic light signals and road markings even if the said instructions appear to contradict other traffic regulations.",
+   "Source": "VC1968-Chapter2.json VC68-5-1"
+  },
+  {
+   "ItemID": "rule-VC68-5-2",
+   "Name": "Lights over priority signs",
+   "Text": "VC68-5-2 Lights over priority signs: Instructions conveyed by traffic light signals shall take precedence over those conveyed by road signs regulating priority.",
+   "Source": "VC1968-Chapter2.json VC68-5-2"
+  },
+  {
+   "ItemID": "rule-VC68-6-2",
+   "Name": "Obey authorized officials",
+   "Text": "VC68-6-2 Obey authorized officials: Road-users shall promptly obey all instructions given by authorized officials directing traffic.",
+   "Source": "VC1968-Chapter2.json VC68-6-2"
+  },
+  {
+   "ItemID": "rule-VC68-6-4",
+   "Name": "Officials over signs, lights and rules",
+   "Text": "VC68-6-4 Officials over signs, lights and rules: The instructions given by authorized officials directing traffic shall take precedence over those conveyed by road signs, traffic light signals and road markings, and over traffic regulations.",
+   "Source": "VC1968-Chapter2.json VC68-6-4"
+  },
+  {
+   "ItemID": "rule-VC68-7-1",
+   "Name": "General rule: no danger, no obstruction",
+   "Text": "VC68-7-1 General rule: no danger, no obstruction: Road-users shall avoid any behaviour likely to endanger or obstruct traffic, to endanger persons, or to cause damage to public or private property.",
+   "Source": "VC1968-Chapter2.json VC68-7-1"
+  },
+  {
+   "ItemID": "rule-VC68-7-2",
+   "Name": "Objects on the road",
+   "Text": "VC68-7-2 Objects on the road: Road-users shall not obstruct traffic or risk making it dangerous by throwing, depositing or leaving any object or substance on the road; if unable to avoid it, they shall remove it as soon as possible or warn other road-users.",
+   "Source": "VC1968-Chapter2.json VC68-7-2"
+  },
+  {
+   "ItemID": "rule-VC68-8-1",
+   "Name": "Every moving vehicle has a driver",
+   "Text": "VC68-8-1 Every moving vehicle has a driver: Every moving vehicle or combination of vehicles shall have a driver.",
+   "Source": "VC1968-Chapter2.json VC68-8-1"
+  },
+  {
+   "ItemID": "rule-VC68-8-3",
+   "Name": "Fitness to drive",
+   "Text": "VC68-8-3 Fitness to drive: Every driver shall possess the necessary physical and mental ability and be in a fit physical and mental condition to drive.",
+   "Source": "VC1968-Chapter2.json VC68-8-3"
+  },
+  {
+   "ItemID": "rule-VC68-8-4",
+   "Name": "Knowledge and skill",
+   "Text": "VC68-8-4 Knowledge and skill: Every driver of a power-driven vehicle shall possess the knowledge and skill necessary for driving the vehicle.",
+   "Source": "VC1968-Chapter2.json VC68-8-4"
+  },
+  {
+   "ItemID": "rule-VC68-8-5",
+   "Name": "Always in control",
+   "Text": "VC68-8-5 Always in control: Every driver shall at all times be able to control his vehicle or to guide his animals.",
+   "Source": "VC1968-Chapter2.json VC68-8-5"
+  },
+  {
+   "ItemID": "rule-VC68-9",
+   "Name": "Flocks and herds in sections",
+   "Text": "VC68-9 Flocks and herds in sections: Flocks and herds should be divided into sections of moderate length spaced sufficiently far apart for the convenience of traffic.",
+   "Source": "VC1968-Chapter2.json VC68-9"
+  },
+  {
+   "ItemID": "rule-VC68-10-1",
+   "Name": "One direction of traffic in a State",
+   "Text": "VC68-10-1 One direction of traffic in a State: The direction of traffic shall be the same on all roads in a State except, where appropriate, on roads used solely or principally by through traffic between two other States.",
+   "Source": "VC1968-Chapter2.json VC68-10-1"
+  },
+  {
+   "ItemID": "rule-VC68-10-3",
+   "Name": "Keep near the edge of the traffic side",
+   "Text": "VC68-10-3 Keep near the edge of the traffic side: Every driver of a vehicle shall, to the extent permitted by circumstances, keep his vehicle near the edge of the carriageway appropriate to the direction of traffic.",
+   "Source": "VC1968-Chapter2.json VC68-10-3"
+  },
+  {
+   "ItemID": "rule-VC68-10-4",
+   "Name": "Not the opposite carriageway",
+   "Text": "VC68-10-4 Not the opposite carriageway: Where a road comprises two or three carriageways, no driver shall take the carriageway situated on the side opposite to that appropriate to the direction of traffic.",
+   "Source": "VC1968-Chapter2.json VC68-10-4"
+  },
+  {
+   "ItemID": "rule-VC68-10-5",
+   "Name": "Not the opposite half of a wide two-way carriageway",
+   "Text": "VC68-10-5 Not the opposite half of a wide two-way carriageway: On two-way carriageways having four or more lanes, no driver shall take the lanes entirely on the opposite half; on three lanes, not the lane at the opposite edge.",
+   "Source": "VC1968-Chapter2.json VC68-10-5"
+  },
+  {
+   "ItemID": "rule-VC68-11-1",
+   "Name": "Overtake on the side opposite to the traffic side",
+   "Text": "VC68-11-1 Overtake on the side opposite to the traffic side: Drivers overtaking shall do so on the side opposite to that appropriate to the direction of traffic; on the traffic side if the driver overtaken has signalled and moved over to turn to the other side.",
+   "Source": "VC1968-Chapter2.json VC68-11-1"
+  },
+  {
+   "ItemID": "rule-VC68-11-2",
+   "Name": "Before overtaking, make sure",
+   "Text": "VC68-11-2 Before overtaking, make sure: Before overtaking: no follower has begun to overtake; the driver ahead has not signalled to overtake; the lane is clear far enough ahead not to endanger or impede oncoming traffic; the driver can resume the position of Article 10, paragraph 3.",
+   "Source": "VC1968-Chapter2.json VC68-11-2"
+  },
+  {
+   "ItemID": "rule-VC68-11-3",
+   "Name": "No overtaking at a crest or blind bend",
+   "Text": "VC68-11-3 No overtaking at a crest or blind bend: Overtaking on two-way carriageways is prohibited when approaching the crest of a hill and, if visibility is inadequate, on bends, unless lanes marked as closed to oncoming traffic are used.",
+   "Source": "VC1968-Chapter2.json VC68-11-3"
+  },
+  {
+   "ItemID": "rule-VC68-11-4",
+   "Name": "Wide berth when overtaking",
+   "Text": "VC68-11-4 Wide berth when overtaking: When overtaking, a driver shall give the road-user or road-users overtaken a sufficiently wide berth.",
+   "Source": "VC1968-Chapter2.json VC68-11-4"
+  },
+  {
+   "ItemID": "rule-VC68-11-5",
+   "Name": "May stay in the overtaking lane",
+   "Text": "VC68-11-5 May stay in the overtaking lane: With at least two lanes in his direction, a driver who would have to overtake again shortly after moving back may remain in the overtaking lane, without undue inconvenience to faster vehicles from behind.",
+   "Source": "VC1968-Chapter2.json VC68-11-5"
+  },
+  {
+   "ItemID": "rule-VC68-11-6",
+   "Name": "Lines of traffic",
+   "Text": "VC68-11-6 Lines of traffic: In dense traffic moving in lines, a faster line is not overtaking; a driver not in the lane nearest the traffic-side edge may change lanes only to prepare to turn or to park.",
+   "Source": "VC1968-Chapter2.json VC68-11-6"
+  },
+  {
+   "ItemID": "rule-VC68-11-7",
+   "Name": "No straddling lane markings in lines",
+   "Text": "VC68-11-7 No straddling lane markings in lines: When moving in lines, drivers are forbidden, if the lanes are indicated by longitudinal markings, to straddle these markings.",
+   "Source": "VC1968-Chapter2.json VC68-11-7"
+  },
+  {
+   "ItemID": "rule-VC68-11-8",
+   "Name": "No overtaking at intersections and level-crossings",
+   "Text": "VC68-11-8 No overtaking at intersections and level-crossings: No driver shall overtake a vehicle other than a two-wheeler immediately before or on an intersection other than a roundabout (unless on the priority road, or traffic is directed by an official or lights), nor before or on a level-crossing without gates or half-gates.",
+   "Source": "VC1968-Chapter2.json VC68-11-8"
+  },
+  {
+   "ItemID": "rule-VC68-11-9",
+   "Name": "Overtaking near a pedestrian crossing",
+   "Text": "VC68-11-9 Overtaking near a pedestrian crossing: A vehicle shall not overtake another approaching or stopped before a pedestrian crossing otherwise than at a speed low enough to stop immediately if a pedestrian is on the crossing.",
+   "Source": "VC1968-Chapter2.json VC68-11-9"
+  },
+  {
+   "ItemID": "rule-VC68-11-10",
+   "Name": "Let the follower overtake",
+   "Text": "VC68-11-10 Let the follower overtake: A driver who perceives that a following driver wishes to overtake shall keep close to the traffic-side edge and refrain from accelerating; a slow or bulky vehicle shall slow down and if necessary pull in.",
+   "Source": "VC1968-Chapter2.json VC68-11-10"
+  },
+  {
+   "ItemID": "rule-VC68-11-11",
+   "Name": "Passing on the traffic side in multi-lane roads",
+   "Text": "VC68-11-11 Passing on the traffic side in multi-lane roads: Contracting Parties may, on one-way and on multi-lane carriageways with marked lanes, allow vehicles in one lane to overtake on the traffic side vehicles in another lane.",
+   "Source": "VC1968-Chapter2.json VC68-11-11"
+  },
+  {
+   "ItemID": "rule-VC68-12-1",
+   "Name": "Passing oncoming traffic",
+   "Text": "VC68-12-1 Passing oncoming traffic: When passing oncoming traffic, a driver shall leave sufficient lateral space and, if necessary, move close to the traffic-side edge; if impeded, he shall slow down and if necessary stop.",
+   "Source": "VC1968-Chapter2.json VC68-12-1"
+  },
+  {
+   "ItemID": "rule-VC68-12-2",
+   "Name": "Mountain roads: downhill gives way",
+   "Text": "VC68-12-2 Mountain roads: downhill gives way: On mountain roads where passing is impossible or difficult, the driver travelling downhill pulls in to let the vehicle proceeding uphill pass, and reverses if one has to.",
+   "Source": "VC1968-Chapter2.json VC68-12-2"
+  },
+  {
+   "ItemID": "rule-VC68-13-1",
+   "Name": "Speed: stop within the forward vision",
+   "Text": "VC68-13-1 Speed: stop within the forward vision: Every driver shall have his vehicle under control and adjust its speed to the circumstances so as to be able to stop within his range of forward vision and short of any foreseeable obstruction; he shall slow down and if necessary stop when visibility is not good.",
+   "Source": "VC1968-Chapter2.json VC68-13-1"
+  },
+  {
+   "ItemID": "rule-VC68-13-2",
+   "Name": "Not abnormally slowly",
+   "Text": "VC68-13-2 Not abnormally slowly: No driver shall impede the normal progress of other vehicles by travelling abnormally slowly without proper cause.",
+   "Source": "VC1968-Chapter2.json VC68-13-2"
+  },
+  {
+   "ItemID": "rule-VC68-13-3",
+   "Name": "Safe distance behind",
+   "Text": "VC68-13-3 Safe distance behind: The driver of a vehicle moving behind another vehicle shall keep at a sufficient distance from that other vehicle to avoid collision if the vehicle in front should suddenly slow down or stop.",
+   "Source": "VC1968-Chapter2.json VC68-13-3"
+  },
+  {
+   "ItemID": "rule-VC68-13-4",
+   "Name": "Heavy vehicles leave room to overtake",
+   "Text": "VC68-13-4 Heavy vehicles leave room to overtake: Outside built-up areas, vehicles of more than 3,500 kg or more than 10 m keep such distance behind power-driven vehicles that overtaking vehicles can move into the space in front.",
+   "Source": "VC1968-Chapter2.json VC68-13-4"
+  },
+  {
+   "ItemID": "rule-VC68-13-5",
+   "Name": "Speed limits are domestic",
+   "Text": "VC68-13-5 Speed limits are domestic: Nothing in this Convention prevents Contracting Parties from prescribing general or local speed limits, minimum and maximum speeds, or minimum intervals.",
+   "Source": "VC1968-Chapter2.json VC68-13-5"
+  },
+  {
+   "ItemID": "rule-VC68-14-1",
+   "Name": "Manoeuvres without risk",
+   "Text": "VC68-14-1 Manoeuvres without risk: A driver wishing to pull out, move over or turn shall first make sure that he can do so without risk of endangering other road-users behind, ahead or about to pass, having regard to their position, direction and speed.",
+   "Source": "VC1968-Chapter2.json VC68-14-1"
+  },
+  {
+   "ItemID": "rule-VC68-14-2",
+   "Name": "U-turn and reversing",
+   "Text": "VC68-14-2 U-turn and reversing: Any driver wishing to make a U-turn or to reverse shall first make sure that he can do so without endangering or impeding other road-users.",
+   "Source": "VC1968-Chapter2.json VC68-14-2"
+  },
+  {
+   "ItemID": "rule-VC68-14-3",
+   "Name": "Signal before and during",
+   "Text": "VC68-14-3 Signal before and during: Before turning or moving laterally, the driver shall give clear and sufficient warning by the direction-indicators, throughout the manoeuvre, ceasing when it is completed.",
+   "Source": "VC1968-Chapter2.json VC68-14-3"
+  },
+  {
+   "ItemID": "rule-VC68-15",
+   "Name": "Let buses move off from stops",
+   "Text": "VC68-15 Let buses move off from stops: In built-up areas drivers should slow down and if necessary stop to allow public-transport vehicles to move off from marked stops.",
+   "Source": "VC1968-Chapter2.json VC68-15"
+  },
+  {
+   "ItemID": "rule-VC68-16-1",
+   "Name": "Position for turning",
+   "Text": "VC68-16-1 Position for turning: Turning to the traffic side: keep close to that edge and turn tight; turning to the other side: move close to the centreline (or the opposite edge of a one-way carriageway) and enter the other road on its traffic side.",
+   "Source": "VC1968-Chapter2.json VC68-16-1"
+  },
+  {
+   "ItemID": "rule-VC68-16-2",
+   "Name": "Turning gives way to oncoming and to cycle tracks",
+   "Text": "VC68-16-2 Turning gives way to oncoming and to cycle tracks: While changing direction, the driver shall allow oncoming vehicles on the carriageway he is leaving, and cycles and mopeds on cycle tracks crossing the carriageway he enters, to pass.",
+   "Source": "VC1968-Chapter2.json VC68-16-2"
+  },
+  {
+   "ItemID": "rule-VC68-17-1",
+   "Name": "No abrupt braking",
+   "Text": "VC68-17-1 No abrupt braking: No driver of a vehicle shall brake abruptly unless it is necessary to do so for safety reasons.",
+   "Source": "VC1968-Chapter2.json VC68-17-1"
+  },
+  {
+   "ItemID": "rule-VC68-17-2",
+   "Name": "Slowing down with warning",
+   "Text": "VC68-17-2 Slowing down with warning: A driver intending to slow down appreciably shall first make sure he can do so without danger and give warning; the stop lights give that warning.",
+   "Source": "VC1968-Chapter2.json VC68-17-2"
+  },
+  {
+   "ItemID": "rule-VC68-18-1",
+   "Name": "Approach intersections able to stop",
+   "Text": "VC68-18-1 Approach intersections able to stop: Every driver approaching an intersection shall exercise extra care and drive at such a speed as to be able to stop to allow vehicles having the right of way to pass.",
+   "Source": "VC1968-Chapter2.json VC68-18-1"
+  },
+  {
+   "ItemID": "rule-VC68-18-2",
+   "Name": "From a path or earth-track, give way",
+   "Text": "VC68-18-2 From a path or earth-track, give way: Every driver emerging from a path or an earth-track on to another road shall give way to vehicles travelling on that road.",
+   "Source": "VC1968-Chapter2.json VC68-18-2"
+  },
+  {
+   "ItemID": "rule-VC68-18-3",
+   "Name": "From a property, give way",
+   "Text": "VC68-18-3 From a property, give way: Every driver emerging on to a road from a property bordering thereon shall give way to vehicles travelling on that road.",
+   "Source": "VC1968-Chapter2.json VC68-18-3"
+  },
+  {
+   "ItemID": "rule-VC68-18-4",
+   "Name": "Unsigned intersections: priority rule",
+   "Text": "VC68-18-4 Unsigned intersections: priority rule: Where traffic keeps to the right, the driver shall give way at intersections (other than from paths, tracks and motorway entries) to vehicles approaching from his right; where traffic keeps to the left, the right of way is regulated domestically.",
+   "Source": "VC1968-Chapter2.json VC68-18-4"
+  },
+  {
+   "ItemID": "rule-VC68-18-5",
+   "Name": "Do not enter a blocked intersection",
+   "Text": "VC68-18-5 Do not enter a blocked intersection: Even if traffic lights authorize him, a driver shall not enter an intersection if he will probably be obliged to stop on it, obstructing cross traffic.",
+   "Source": "VC1968-Chapter2.json VC68-18-5"
+  },
+  {
+   "ItemID": "rule-VC68-18-6",
+   "Name": "Clearing a signalled intersection",
+   "Text": "VC68-18-6 Clearing a signalled intersection: A driver who has entered a signalled intersection may clear it without waiting for his direction to open, provided he does not impede road-users moving in the open direction.",
+   "Source": "VC1968-Chapter2.json VC68-18-6"
+  },
+  {
+   "ItemID": "rule-VC68-18-7",
+   "Name": "Give way to rail-borne vehicles",
+   "Text": "VC68-18-7 Give way to rail-borne vehicles: At intersections, drivers of vehicles not moving on rails shall give way to rail-borne vehicles.",
+   "Source": "VC1968-Chapter2.json VC68-18-7"
+  },
+  {
+   "ItemID": "rule-VC68-19",
+   "Name": "Level-crossings",
+   "Text": "VC68-19 Level-crossings: Moderate speed; no entry while gates or half-gates are down, closing or rising; without gates or lights, enter only after making sure no train approaches; do not linger; if stopped, move off the track or warn the train.",
+   "Source": "VC1968-Chapter2.json VC68-19"
+  },
+  {
+   "ItemID": "rule-VC68-20-2",
+   "Name": "Pedestrians on pavements, else at the edge",
+   "Text": "VC68-20-2 Pedestrians on pavements, else at the edge: Pedestrians use pavements or verges where there are any; otherwise they may walk on the carriageway, as close as possible to its edge (recommended: facing the traffic).",
+   "Source": "VC1968-Chapter2.json VC68-20-2"
+  },
+  {
+   "ItemID": "rule-VC68-20-6",
+   "Name": "Pedestrians crossing",
+   "Text": "VC68-20-6 Pedestrians crossing: Pedestrians shall not step on to the carriageway without care; they use a crossing nearby, obey its lights, take approaching vehicles into account, and do not linger.",
+   "Source": "VC1968-Chapter2.json VC68-20-6"
+  },
+  {
+   "ItemID": "rule-VC68-21-1a",
+   "Name": "Signalled crossing: stop when forbidden, let pedestrians pass",
+   "Text": "VC68-21-1a Signalled crossing: stop when forbidden, let pedestrians pass: At a crossing regulated by lights or an official, drivers forbidden to proceed stop short of it; when allowed, they do not obstruct pedestrians on it; turning drivers give way to pedestrians using or about to use it.",
+   "Source": "VC1968-Chapter2.json VC68-21-1a"
+  },
+  {
+   "ItemID": "rule-VC68-21-1b",
+   "Name": "Unsignalled crossing: approach slowly, stop for pedestrians",
+   "Text": "VC68-21-1b Unsignalled crossing: approach slowly, stop for pedestrians: At an unregulated crossing, drivers approach only at a speed low enough not to endanger pedestrians using or about to use it and, if necessary, stop to let them cross.",
+   "Source": "VC1968-Chapter2.json VC68-21-1b"
+  },
+  {
+   "ItemID": "rule-VC68-21-2",
+   "Name": "Passengers at a bus stop",
+   "Text": "VC68-21-2 Passengers at a bus stop: Drivers intending to overtake on the traffic side a public transport vehicle at a marked stop shall slow down and if necessary stop to allow passengers to board or alight.",
+   "Source": "VC1968-Chapter2.json VC68-21-2"
+  },
+  {
+   "ItemID": "rule-VC68-21-3",
+   "Name": "Stricter pedestrian priority allowed",
+   "Text": "VC68-21-3 Stricter pedestrian priority allowed: Contracting Parties may require drivers to stop in all cases when pedestrians are on or stepping on to a crossing, and to let pedestrians crossing at or very near an intersection pass.",
+   "Source": "VC1968-Chapter2.json VC68-21-3"
+  },
+  {
+   "ItemID": "rule-VC68-22",
+   "Name": "Islands on the carriageway",
+   "Text": "VC68-22 Islands on the carriageway: A driver may pass either side of islands and posts, except where a sign shows the side, or the island is on the centreline of a two-way carriageway: then keep to its traffic side.",
+   "Source": "VC1968-Chapter2.json VC68-22"
+  },
+  {
+   "ItemID": "rule-VC68-23-1",
+   "Name": "Standing and parking: off the carriageway, else at the edge",
+   "Text": "VC68-23-1 Standing and parking: off the carriageway, else at the edge: Outside built-up areas, stand or park off the carriageway as far as possible, never on cycle tracks; on the carriageway, as close as possible to the edge of the traffic side, parallel to it, not two abreast.",
+   "Source": "VC1968-Chapter2.json VC68-23-1"
+  },
+  {
+   "ItemID": "rule-VC68-23-3",
+   "Name": "Where standing or parking is prohibited",
+   "Text": "VC68-23-3 Where standing or parking is prohibited: No standing on pedestrian, cycle or level crossings, on or near rail tracks, under flyovers and in tunnels, near crests and blind bends, beside a no-crossing marking leaving less than 3 m; no parking near level-crossings, intersections and stops, before entries, where it blocks others, on priority roads outside built-up areas, or hiding signs.",
+   "Source": "VC1968-Chapter2.json VC68-23-3"
+  },
+  {
+   "ItemID": "rule-VC68-23-4",
+   "Name": "Leaving the vehicle",
+   "Text": "VC68-23-4 Leaving the vehicle: A driver shall not leave his vehicle without suitable precautions against accidents and, for a motor vehicle, against its unauthorized use.",
+   "Source": "VC1968-Chapter2.json VC68-23-4"
+  },
+  {
+   "ItemID": "rule-VC68-23-5",
+   "Name": "Warning device when stationary",
+   "Text": "VC68-23-5 Warning device when stationary: A power-driven vehicle stationary on the carriageway outside a built-up area, at night unseen or where standing is prohibited, is signalled by a warning device at a sufficient distance.",
+   "Source": "VC1968-Chapter2.json VC68-23-5"
+  },
+  {
+   "ItemID": "rule-VC68-24",
+   "Name": "Opening of doors",
+   "Text": "VC68-24 Opening of doors: It shall be prohibited to open the door of a vehicle, to leave it open, or to alight without having made sure that to do so cannot endanger other road-users.",
+   "Source": "VC1968-Chapter2.json VC68-24"
+  },
+  {
+   "ItemID": "rule-VC68-25-1",
+   "Name": "Motorways: who may use them, no stopping, no U-turns",
+   "Text": "VC68-25-1 Motorways: who may use them, no stopping, no U-turns: On motorways: no pedestrians, animals, cycles, slow vehicles; no standing or parking outside marked sites (move off and warn if forced to stop); no U-turns, no reversing, no driving on the central strip.",
+   "Source": "VC1968-Chapter2.json VC68-25-1"
+  },
+  {
+   "ItemID": "rule-VC68-25-2",
+   "Name": "Entering a motorway",
+   "Text": "VC68-25-2 Entering a motorway: Without an acceleration lane, give way to vehicles on the motorway; with one, use it and merge as Article 14, paragraphs 1 and 3, require.",
+   "Source": "VC1968-Chapter2.json VC68-25-2"
+  },
+  {
+   "ItemID": "rule-VC68-25-3",
+   "Name": "Leaving a motorway",
+   "Text": "VC68-25-3 Leaving a motorway: A driver leaving a motorway shall move into the lane of the exit in good time and enter the deceleration lane as soon as he can.",
+   "Source": "VC1968-Chapter2.json VC68-25-3"
+  },
+  {
+   "ItemID": "rule-VC68-26",
+   "Name": "Do not cut across processions",
+   "Text": "VC68-26 Do not cut across processions: It shall be prohibited to cut across troop columns, files of school-children accompanied by a person in charge, and other processions; persons in invalid chairs may use pavements.",
+   "Source": "VC1968-Chapter2.json VC68-26"
+  },
+  {
+   "ItemID": "rule-VC68-27",
+   "Name": "Cyclists, moped drivers, motor cyclists",
+   "Text": "VC68-27 Cyclists, moped drivers, motor cyclists: Hold the handlebars, no towing, no hampering loads, passengers only as allowed; cyclists may be required to use cycle tracks; Contracting Parties may allow cycling two abreast.",
+   "Source": "VC1968-Chapter2.json VC68-27"
+  },
+  {
+   "ItemID": "rule-VC68-28",
+   "Name": "Audible and luminous warnings",
+   "Text": "VC68-28 Audible and luminous warnings: Audible warnings only to avoid an accident or, outside built-up areas, to warn a driver he is about to be overtaken, not prolonged; luminous warnings instead between nightfall and dawn.",
+   "Source": "VC1968-Chapter2.json VC68-28"
+  },
+  {
+   "ItemID": "rule-VC68-29",
+   "Name": "Clear the track for trams",
+   "Text": "VC68-29 Clear the track for trams: Where a railway uses a carriageway, every road-user shall, on the approach of a tram or other rail-borne vehicle, clear the track as soon as possible.",
+   "Source": "VC1968-Chapter2.json VC68-29"
+  },
+  {
+   "ItemID": "rule-VC68-30",
+   "Name": "Loading of vehicles",
+   "Text": "VC68-30 Loading of vehicles: Never above the permissible maximum weight; the load stowed so as not to endanger, obstruct the view, cause nuisance or mask lights and plates; projections marked (more than 1 m front or rear; more than 0.40 m laterally at night).",
+   "Source": "VC1968-Chapter2.json VC68-30"
+  },
+  {
+   "ItemID": "rule-VC68-31",
+   "Name": "Behaviour in case of accident",
+   "Text": "VC68-31 Behaviour in case of accident: Stop without additional danger; make the site safe and keep its traces if someone was killed or seriously injured; identify oneself if asked; notify the police and stay if someone was injured or killed.",
+   "Source": "VC1968-Chapter2.json VC68-31"
+  },
+  {
+   "ItemID": "rule-VC68-32",
+   "Name": "Lighting at night",
+   "Text": "VC68-32 Lighting at night: Between nightfall and dawn, and when visibility is inadequate (fog, snowfall, heavy rain, tunnel), vehicles show white or selective-yellow lights to the front and red to the rear; never red to the front or white to the rear.",
+   "Source": "VC1968-Chapter2.json VC68-32"
+  },
+  {
+   "ItemID": "rule-VC68-33",
+   "Name": "Use of the lights",
+   "Text": "VC68-33 Use of the lights: No driving lights where the road is adequately lit or when standing; dip them when passing or following closely; passing lights otherwise; fog lights only in fog, snowfall or heavy rain.",
+   "Source": "VC1968-Chapter2.json VC68-33"
+  },
+  {
+   "ItemID": "rule-VC68-34-1",
+   "Name": "Make room for priority vehicles",
+   "Text": "VC68-34-1 Make room for priority vehicles: When warned of the approach of a priority vehicle by its special luminous and audible warning devices, every road-user shall leave room clear for it to pass and shall, if necessary, stop.",
+   "Source": "VC1968-Chapter2.json VC68-34-1"
+  },
+  {
+   "ItemID": "rule-VC68-34-4",
+   "Name": "Passing road works equipment",
+   "Text": "VC68-34-4 Passing road works equipment: To overtake or pass road works equipment at work, other drivers may, to the extent necessary and with all due precautions, disregard Articles 11 and 12.",
+   "Source": "VC1968-Chapter2.json VC68-34-4"
+  },
+  {
+   "ItemID": "rule-VC68-34bis",
+   "Name": "Automated driving",
+   "Text": "VC68-34bis Automated driving: The requirement that every moving vehicle shall have a driver is deemed to be satisfied while the vehicle is using an automated driving system which complies with domestic technical regulations and any applicable international legal instrument, and with domestic legislation governing operation; the effect is limited to the territory of that Contracting Party.",
+   "Source": "VC1968-Chapter2.json VC68-34bis"
+  }
+ ]
+}

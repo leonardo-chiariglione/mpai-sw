@@ -1,0 +1,525 @@
+[
+ {
+  "N": 1,
+  "Q": "Stop at the lights, please.",
+  "Expected": [
+   "auto-TrafficLight",
+   "cmd-suspend"
+  ]
+ },
+ {
+  "N": 2,
+  "Q": "Is it far?",
+  "Expected": [
+   "auto-Distance"
+  ]
+ },
+ {
+  "N": 3,
+  "Q": "Pull over here.",
+  "Expected": [
+   "cmd-suspend",
+   "auto-PickUpSetDown"
+  ]
+ },
+ {
+  "N": 4,
+  "Q": "What's that sign?",
+  "Expected": [
+   "auto-RoadSign"
+  ]
+ },
+ {
+  "N": 5,
+  "Q": "Open the door.",
+  "Expected": [
+   "auto-Door"
+  ]
+ },
+ {
+  "N": 6,
+  "Q": "How long until we get there?",
+  "Expected": [
+   "auto-ArrivalTime"
+  ]
+ },
+ {
+  "N": 7,
+  "Q": "How much will this cost?",
+  "Expected": [
+   "auto-Fare"
+  ]
+ },
+ {
+  "N": 8,
+  "Q": "Can I pay by card?",
+  "Expected": [
+   "auto-Fare"
+  ]
+ },
+ {
+  "N": 9,
+  "Q": "Why are we stopping? The light is red.",
+  "Expected": [
+   "auto-LightRed"
+  ]
+ },
+ {
+  "N": 10,
+  "Q": "Is the light green yet?",
+  "Expected": [
+   "auto-LightGreen"
+  ]
+ },
+ {
+  "N": 11,
+  "Q": "Why did you slow down at the zebra?",
+  "Expected": [
+   "auto-PedestrianCrossing"
+  ]
+ },
+ {
+  "N": 12,
+  "Q": "Is there a lot of traffic on the way?",
+  "Expected": [
+   "auto-TrafficJam",
+   "traffic"
+  ]
+ },
+ {
+  "N": 13,
+  "Q": "Can we avoid the motorway?",
+  "Expected": [
+   "auto-Motorway",
+   "cmd-change"
+  ]
+ },
+ {
+  "N": 14,
+  "Q": "Take the next exit at the roundabout.",
+  "Expected": [
+   "auto-Roundabout"
+  ]
+ },
+ {
+  "N": 15,
+  "Q": "Turn left at the junction.",
+  "Expected": [
+   "auto-Intersection"
+  ]
+ },
+ {
+  "N": 16,
+  "Q": "Drop me off at the corner.",
+  "Expected": [
+   "auto-PickUpSetDown",
+   "auto-Intersection"
+  ]
+ },
+ {
+  "N": 17,
+  "Q": "Can you let me out on the sidewalk side?",
+  "Expected": [
+   "auto-Pavement",
+   "auto-PickUpSetDown"
+  ]
+ },
+ {
+  "N": 18,
+  "Q": "Is the road slippery?",
+  "Expected": [
+   "auto-RoadSurfaceCondition",
+   "auto-Grip"
+  ]
+ },
+ {
+  "N": 19,
+  "Q": "Is it raining outside?",
+  "Expected": [
+   "auto-Rain",
+   "weather"
+  ]
+ },
+ {
+  "N": 20,
+  "Q": "Can you drive in this fog?",
+  "Expected": [
+   "auto-Fog",
+   "auto-Visibility"
+  ]
+ },
+ {
+  "N": 21,
+  "Q": "Will there be ice on the road tonight?",
+  "Expected": [
+   "env-ice"
+  ]
+ },
+ {
+  "N": 22,
+  "Q": "Turn on the air conditioning, it's hot.",
+  "Expected": [
+   "auto-ClimateControl"
+  ]
+ },
+ {
+  "N": 23,
+  "Q": "Open the window a bit.",
+  "Expected": [
+   "auto-Window"
+  ]
+ },
+ {
+  "N": 24,
+  "Q": "Put my bags in the boot.",
+  "Expected": [
+   "auto-Trunk"
+  ]
+ },
+ {
+  "N": 25,
+  "Q": "How much battery is left?",
+  "Expected": [
+   "auto-Battery"
+  ]
+ },
+ {
+  "N": 26,
+  "Q": "How fast are we going?",
+  "Expected": [
+   "auto-Speed"
+  ]
+ },
+ {
+  "N": 27,
+  "Q": "What's the speed limit here?",
+  "Expected": [
+   "auto-SpeedLimit"
+  ]
+ },
+ {
+  "N": 28,
+  "Q": "Please drive slower.",
+  "Expected": [
+   "auto-Speed"
+  ]
+ },
+ {
+  "N": 29,
+  "Q": "Is anyone driving this car?",
+  "Expected": [
+   "auto-Driver",
+   "auto-ADS"
+  ]
+ },
+ {
+  "N": 30,
+  "Q": "Are you a self-driving car?",
+  "Expected": [
+   "auto-ADS",
+   "cav"
+  ]
+ },
+ {
+  "N": 31,
+  "Q": "What level of autonomy do you have?",
+  "Expected": [
+   "auto-DrivingAutomationLevel"
+  ]
+ },
+ {
+  "N": 32,
+  "Q": "What happens if you break down?",
+  "Expected": [
+   "auto-DDTFallback",
+   "failure"
+  ]
+ },
+ {
+  "N": 33,
+  "Q": "Why did we stop in the middle of the road?",
+  "Expected": [
+   "auto-MinimalRiskCondition",
+   "status-stopped"
+  ]
+ },
+ {
+  "N": 34,
+  "Q": "Can I talk to a human operator?",
+  "Expected": [
+   "auto-RemoteAssistant"
+  ]
+ },
+ {
+  "N": 35,
+  "Q": "There's an ambulance behind us.",
+  "Expected": [
+   "auto-PriorityVehicle"
+  ]
+ },
+ {
+  "N": 36,
+  "Q": "Watch out for that cyclist!",
+  "Expected": [
+   "auto-Cyclist"
+  ]
+ },
+ {
+  "N": 37,
+  "Q": "Did you see the person crossing?",
+  "Expected": [
+   "auto-Pedestrian",
+   "auto-PedestrianCrossing"
+  ]
+ },
+ {
+  "N": 38,
+  "Q": "There's a pothole ahead.",
+  "Expected": [
+   "env-pothole"
+  ]
+ },
+ {
+  "N": 39,
+  "Q": "Is that a dog on the road?",
+  "Expected": [
+   "auto-AnimalOnRoad",
+   "auto-Hazard"
+  ]
+ },
+ {
+  "N": 40,
+  "Q": "The road is flooded over there.",
+  "Expected": [
+   "env-water"
+  ]
+ },
+ {
+  "N": 41,
+  "Q": "Are there road works on this street?",
+  "Expected": [
+   "auto-RoadWorks"
+  ]
+ },
+ {
+  "N": 42,
+  "Q": "Can we take a different way?",
+  "Expected": [
+   "cmd-change",
+   "auto-Detour"
+  ]
+ },
+ {
+  "N": 43,
+  "Q": "Stop at the bus stop.",
+  "Expected": [
+   "auto-BusStop"
+  ]
+ },
+ {
+  "N": 44,
+  "Q": "Can you wait for me while I get some cash?",
+  "Expected": [
+   "cmd-suspend"
+  ]
+ },
+ {
+  "N": 45,
+  "Q": "Go on, we can continue now.",
+  "Expected": [
+   "cmd-resume"
+  ]
+ },
+ {
+  "N": 46,
+  "Q": "Let's go!",
+  "Expected": [
+   "cmd-execute"
+  ]
+ },
+ {
+  "N": 47,
+  "Q": "Take me to the station.",
+  "Expected": [
+   "ask-routes"
+  ]
+ },
+ {
+  "N": 48,
+  "Q": "I'd like to make a stop on the way.",
+  "Expected": [
+   "auto-Stop"
+  ]
+ },
+ {
+  "N": 49,
+  "Q": "Where are we now?",
+  "Expected": [
+   "point-of-view"
+  ]
+ },
+ {
+  "N": 50,
+  "Q": "Which road is this?",
+  "Expected": [
+   "auto-Road"
+  ]
+ },
+ {
+  "N": 51,
+  "Q": "Why aren't you overtaking?",
+  "Expected": [
+   "traffic-rules"
+  ]
+ },
+ {
+  "N": 52,
+  "Q": "Are we allowed to park here?",
+  "Expected": [
+   "auto-NoParkingSign",
+   "auto-Parking"
+  ]
+ },
+ {
+  "N": 53,
+  "Q": "Is this a one-way street?",
+  "Expected": [
+   "auto-OneWaySign"
+  ]
+ },
+ {
+  "N": 54,
+  "Q": "Why are you indicating?",
+  "Expected": [
+   "auto-DirectionIndicator"
+  ]
+ },
+ {
+  "N": 55,
+  "Q": "Turn on the headlights.",
+  "Expected": [
+   "auto-VehicleLight"
+  ]
+ },
+ {
+  "N": 56,
+  "Q": "Put the hazards on.",
+  "Expected": [
+   "auto-HazardLights"
+  ]
+ },
+ {
+  "N": 57,
+  "Q": "Don't honk at them.",
+  "Expected": [
+   "auto-Horn"
+  ]
+ },
+ {
+  "N": 58,
+  "Q": "Do I need to wear my seat belt?",
+  "Expected": [
+   "auto-SeatBelt"
+  ]
+ },
+ {
+  "N": 59,
+  "Q": "Can you move my seat back?",
+  "Expected": [
+   "auto-Seat"
+  ]
+ },
+ {
+  "N": 60,
+  "Q": "Switch on the wipers.",
+  "Expected": [
+   "auto-Wiper"
+  ]
+ },
+ {
+  "N": 61,
+  "Q": "What time will we arrive?",
+  "Expected": [
+   "auto-ArrivalTime"
+  ]
+ },
+ {
+  "N": 62,
+  "Q": "Are we there yet?",
+  "Expected": [
+   "status-arrived"
+  ]
+ },
+ {
+  "N": 63,
+  "Q": "Is there a taxi rank near the hotel?",
+  "Expected": [
+   "auto-TaxiRank"
+  ]
+ },
+ {
+  "N": 64,
+  "Q": "Is there a railway crossing ahead?",
+  "Expected": [
+   "auto-LevelCrossing"
+  ]
+ },
+ {
+  "N": 65,
+  "Q": "Why are you waiting at the white line?",
+  "Expected": [
+   "auto-StopLine"
+  ]
+ },
+ {
+  "N": 66,
+  "Q": "The policeman is waving us through.",
+  "Expected": [
+   "auto-AuthorizedOfficial"
+  ]
+ },
+ {
+  "N": 67,
+  "Q": "How windy is it?",
+  "Expected": [
+   "env-wind"
+  ]
+ },
+ {
+  "N": 68,
+  "Q": "It's getting dark, can you still see?",
+  "Expected": [
+   "auto-Illumination",
+   "auto-Sensor"
+  ]
+ },
+ {
+  "N": 69,
+  "Q": "Who has the right of way here?",
+  "Expected": [
+   "auto-GiveWay"
+  ]
+ },
+ {
+  "N": 70,
+  "Q": "Can you go through the tunnel?",
+  "Expected": [
+   "auto-Tunnel"
+  ]
+ },
+ {
+  "N": 71,
+  "Q": "Is it a long ride?",
+  "Expected": [
+   "auto-Distance",
+   "auto-ArrivalTime"
+  ]
+ },
+ {
+  "N": 72,
+  "Q": "Which lane are we in?",
+  "Expected": [
+   "auto-Lane"
+  ]
+ }
+]

@@ -1,0 +1,6 @@
+# N-54: the 12.9 MB WordNet download is fetched again from its URL (SOURCES.md has its SHA-256); our index of it and build outputs of the console
+sources/oewn-2024/*.gz
+tools/oewn.index.pickle
+tools/__pycache__/
+measure/console/bin/
+measure/console/obj/

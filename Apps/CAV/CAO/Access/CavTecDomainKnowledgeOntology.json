@@ -1,0 +1,1753 @@
+{
+ "Header": "MMC-DKN-V2.5",
+ "DomainKnowledgeID": "CAV-TEC-V2.0+AUTO-ONTOLOGY-2026-11-29",
+ "Domain": "Connected Autonomous Vehicle (CAV): an autonomous car that drives its passengers to a destination, as CAV-TEC V2.0 specifies it - what a passenger can ask of it and what it tells, and the terms of the domain. With the terms of automobile driving of the Domain Ontology for Automobiles (M3332): road network, traffic control, the vehicle, the trip, the roles, conditions and automation.",
+ "DescrMetadata": "The Domain Type layer of the Domain Knowledge of a CAV: the 36 items of CavTecDomainKnowledge.json (none lost; 25 joined with the ontology element that is the same thing, their synonyms added) and 96 items made from the Domain Ontology for Automobiles (Access\\CAV\\Ontology\\automobile.ttl, N-54, M3332): names, synonyms (from the sources and Open English WordNet 2024, CC BY 4.0), lay words, definitions, the MPAI Data Type that holds each, and its source.",
+ "Items": [
+  {
+   "ItemID": "ask-routes",
+   "Name": "take me to",
+   "Synonyms": [
+    "drive me to",
+    "bring me to",
+    "get me to",
+    "go to",
+    "I want to go to",
+    "I need to get to",
+    "I'd like to go to",
+    "can you take me",
+    "how do I get to",
+    "route to",
+    "destination",
+    "trip to",
+    "ride to",
+    "head to",
+    "where to",
+    "drop me at",
+    "drop-off",
+    "I'm going to"
+   ],
+   "Reference": "HCIMessage.RequestedRoutes",
+   "Text": "The passenger can ask the CAV to be taken to a destination. The CAV asks its Autonomous Motion Subsystem for the Routes to that destination, possibly through intermediate stops, and proposes them to the passenger, each with the time the CAV is expected to arrive; if the destination cannot be reached, it says so. The place designated as the end of a trip.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/ ; Open English WordNet 2024 (synset destination); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Destination"
+  },
+  {
+   "ItemID": "select-route",
+   "Name": "select a route",
+   "Synonyms": [
+    "choose",
+    "the first one",
+    "the second one",
+    "the third one",
+    "that one",
+    "take the shorter",
+    "the fastest",
+    "the quickest",
+    "the most comfortable",
+    "I'll take",
+    "I prefer",
+    "the other one"
+   ],
+   "Reference": "HCIMessage.SelectedRouteID",
+   "Text": "When the CAV has proposed more than one Route, the passenger selects one of them, e.g. the shorter, the faster or the more comfortable.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "cmd-execute",
+   "Name": "start",
+   "Synonyms": [
+    "let's go",
+    "go ahead",
+    "drive",
+    "off we go",
+    "start driving",
+    "begin",
+    "depart",
+    "set off",
+    "Route Command Execute"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Execute",
+   "Text": "The passenger tells the CAV to start driving the selected Route (Route Command Execute). The Route Command Execute the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Execute); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandExecute"
+  },
+  {
+   "ItemID": "cmd-suspend",
+   "Name": "wait",
+   "Synonyms": [
+    "wait here",
+    "pull over",
+    "hold on",
+    "pause",
+    "stop for a moment",
+    "stop here for a minute",
+    "just a minute",
+    "halt",
+    "let me out for a moment",
+    "wait for me",
+    "suspend",
+    "Route Command Suspend"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Suspend",
+   "Text": "The passenger asks the CAV to halt for a while and then go on along the same Route (Route Command Suspend): the Route is kept and can be resumed. The Route Command Suspend the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Suspend); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandSuspend"
+  },
+  {
+   "ItemID": "cmd-resume",
+   "Name": "go on",
+   "Synonyms": [
+    "continue",
+    "carry on",
+    "keep going",
+    "move on",
+    "let's go again",
+    "drive on",
+    "resume",
+    "we can go now",
+    "Route Command Resume"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Resume",
+   "Text": "The passenger asks the CAV to go on along the Route it had suspended (Route Command Resume). The Route Command Resume the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Resume); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandResume"
+  },
+  {
+   "ItemID": "cmd-change",
+   "Name": "change the route",
+   "Synonyms": [
+    "change destination",
+    "go somewhere else",
+    "another way",
+    "a different route",
+    "take another road",
+    "change of plan",
+    "reroute",
+    "instead",
+    "Route Command Change",
+    "go another way"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Change",
+   "Text": "The passenger asks the CAV to change the Route, e.g. for another destination or another way (Route Command Change). The Route Command Change the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Change); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandChange"
+  },
+  {
+   "ItemID": "cmd-stop",
+   "Name": "stop",
+   "Synonyms": [
+    "stop the car",
+    "cancel the trip",
+    "end the trip",
+    "abandon",
+    "forget it",
+    "I want to get out",
+    "that's enough",
+    "we are done",
+    "stop driving",
+    "Route Command Stop"
+   ],
+   "Reference": "HCIMessage.RouteCommand:Stop",
+   "Text": "The passenger asks the CAV to stop and abandon the Route (Route Command Stop): the trip ends there. To halt and go on later, the passenger asks to wait. The Route Command Stop the HCI gives the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RouteCommandIDs.json Stop); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RouteCommandStop"
+  },
+  {
+   "ItemID": "ask-view",
+   "Name": "show me",
+   "Synonyms": [
+    "let me see",
+    "what do you see",
+    "what's outside",
+    "show me the view from",
+    "what is around us",
+    "look at",
+    "camera"
+   ],
+   "Reference": "HCIMessage.StreamPointOfView",
+   "Text": "The passenger can ask to see what the CAV perceives outside, or the view from a place the passenger names; the CAV renders it from the Point of View of that place.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "route-list",
+   "Name": "proposed routes",
+   "Synonyms": [
+    "options",
+    "which routes",
+    "how long will it take",
+    "how far",
+    "arrival time",
+    "when will we arrive",
+    "ETA"
+   ],
+   "Reference": "AMSMessage.RouteList",
+   "Text": "The CAV proposes the Routes to the destination, each a sequence of Way Points with the time the CAV is expected at the end of each segment.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "status-executing",
+   "Name": "driving",
+   "Synonyms": [
+    "on the way",
+    "en route",
+    "are we moving",
+    "where are we going"
+   ],
+   "Reference": "AMSMessage.RouteStatus:Executing",
+   "Text": "Route Status Executing: the CAV is driving the Route it was commanded to drive.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "status-suspended",
+   "Name": "suspended",
+   "Synonyms": [
+    "waiting",
+    "paused",
+    "why are we stopped",
+    "why did we stop"
+   ],
+   "Reference": "AMSMessage.RouteStatus:Suspended",
+   "Text": "Route Status Suspended: the CAV has halted and the Route can be resumed.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "status-stopped",
+   "Name": "stopped",
+   "Synonyms": [
+    "cancelled",
+    "trip ended",
+    "abandoned"
+   ],
+   "Reference": "AMSMessage.RouteStatus:Stopped",
+   "Text": "Route Status Stopped: the CAV has halted and the Route is abandoned.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"
+  },
+  {
+   "ItemID": "status-arrived",
+   "Name": "arrived",
+   "Synonyms": [
+    "are we there yet",
+    "we are here",
+    "destination reached",
+    "have we arrived",
+    "is this the place",
+    "Arrival"
+   ],
+   "Reference": "AMSMessage.RouteStatus:Arrived",
+   "Text": "Route Status Arrived: the CAV has stopped at the destination of the Route. The CAV reaching the destination of the Route; the estimated arrival time is known for each Way Point.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/ ; MPAI CAV-TEC V2.0 - Data Type schemas (AMSHCIMessage RouteStatus 'Arrived'; Route EstimatedArrDepSpaceTime); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Arrival"
+  },
+  {
+   "ItemID": "failure",
+   "Name": "failure",
+   "Synonyms": [
+    "breakdown",
+    "battery low",
+    "something wrong",
+    "problem with the car",
+    "malfunction",
+    "is the car ok"
+   ],
+   "Reference": "AMSMessage.FailureID",
+   "Text": "The CAV tells the passenger of a failure of its equipment, e.g. a low battery or a mechanical failure. An equipment failure of the CAV the AMS tells the HCI: battery low or mechanics.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/ ; MPAI CAV-TEC V2.0 - Data Type schemas (FailureIDs.json; AMSHCIMessage AMSMessage.FailureID); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Failure"
+  },
+  {
+   "ItemID": "env-ice",
+   "Name": "ice",
+   "Synonyms": [
+    "icy",
+    "black ice",
+    "frozen",
+    "slippery",
+    "frost",
+    "water ice",
+    "frozen road"
+   ],
+   "Reference": "Ice",
+   "Text": "A condition of the environment along a Route: ice on the road. Water frozen in the solid state (Open English WordNet).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Ice); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Ice"
+  },
+  {
+   "ItemID": "env-wind",
+   "Name": "wind",
+   "Synonyms": [
+    "windy",
+    "gusts",
+    "storm",
+    "air current",
+    "current of air",
+    "gust"
+   ],
+   "Reference": "Wind",
+   "Text": "A condition of the environment along a Route: strong wind. Air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure (Open English WordNet).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.WindConditions); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Wind"
+  },
+  {
+   "ItemID": "env-water",
+   "Name": "water",
+   "Synonyms": [
+    "flooded",
+    "flood",
+    "puddle",
+    "wet road",
+    "rain",
+    "submerged",
+    "Flooding",
+    "deluge",
+    "inundation",
+    "water on the road"
+   ],
+   "Reference": "Water",
+   "Text": "A condition of the environment along a Route: water on the road. The rising of a body of water and its overflowing onto normally dry land (Open English WordNet).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType 'flooding'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Flooding"
+  },
+  {
+   "ItemID": "env-pothole",
+   "Name": "pothole",
+   "Synonyms": [
+    "hole in the road",
+    "bump",
+    "damaged road",
+    "roadwork",
+    "chuckhole",
+    "bumpy"
+   ],
+   "Reference": "Pothole",
+   "Text": "A condition of the environment along a Route: a pothole. A pit or hole produced by wear or weathering (especially in a road surface) (Open English WordNet).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/ ; MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType 'pothole'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pothole"
+  },
+  {
+   "ItemID": "cav",
+   "Name": "CAV",
+   "Synonyms": [
+    "connected autonomous vehicle",
+    "self-driving car",
+    "autonomous car",
+    "driverless car",
+    "robotaxi",
+    "this car"
+   ],
+   "Text": "A Connected Autonomous Vehicle (CAV) is a land-based vehicle that reaches a destination on its own: it interacts with humans and services, senses the environment, exchanges information with other CAVs and CAV-aware entities, and drives itself in compliance with the applicable traffic laws. The information technology components of a land-based vehicle enabling it to autonomously reach a specified Point of View, interacting with humans, sensing the environment, communicating with other CAVs and issuing instructions to its Brakes, Motors and Wheels in compliance with traffic laws.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Connected Autonomous Vehicle'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#CAV"
+  },
+  {
+   "ItemID": "hci",
+   "Name": "Human-CAV Interaction",
+   "Synonyms": [
+    "HCI",
+    "talk to the car",
+    "who are you",
+    "what can you do",
+    "who am I talking to",
+    "avatar"
+   ],
+   "Text": "Human-CAV Interaction (HCI) is the part of the CAV that talks with humans: it recognises a human as a legitimate user, understands the request to be taken to a destination and conducts the dialogue with the Autonomous Motion Subsystem to satisfy it, recognises the identities of several humans and the objects they point at, converses with the passengers, understanding their emotional state, and can present itself as an avatar. The CAV Subsystem that converses with the humans in and around the CAV.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Remote - HCI'; HCI Subsystem); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Human"
+  },
+  {
+   "ItemID": "ams",
+   "Name": "Autonomous Motion Subsystem",
+   "Synonyms": [
+    "AMS",
+    "who drives",
+    "how do you drive",
+    "planning",
+    "who decides"
+   ],
+   "Text": "The Autonomous Motion Subsystem (AMS) is the central intelligence of the CAV: it plans the Routes, decides how to move and instructs the Motion Actuation Subsystem, using what the Environment Sensing Subsystem perceives and what other CAVs in range tell.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/"
+  },
+  {
+   "ItemID": "ess",
+   "Name": "Environment Sensing Subsystem",
+   "Synonyms": [
+    "ESS",
+    "sensors",
+    "how do you see",
+    "cameras",
+    "LiDAR",
+    "RADAR"
+   ],
+   "Text": "The Environment Sensing Subsystem (ESS) perceives the environment of the CAV with its sensors - cameras, LiDAR, RADAR, ultrasound, microphones - and the Offline Map, and describes it to the AMS.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/"
+  },
+  {
+   "ItemID": "mas",
+   "Name": "Motion Actuation Subsystem",
+   "Synonyms": [
+    "MAS",
+    "brakes",
+    "motor",
+    "steering",
+    "accelerate",
+    "slow down"
+   ],
+   "Text": "The Motion Actuation Subsystem (MAS) carries out the movements the AMS decides, commanding the Motors (to accelerate), the Brakes (to slow down) and the Wheels (to steer).",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/"
+  },
+  {
+   "ItemID": "dialogue-amsroutes",
+   "Name": "during the trip",
+   "Synonyms": [
+    "while driving",
+    "preferences",
+    "comfortable",
+    "scenic"
+   ],
+   "Text": "While the CAV moves, the passenger can converse with it, ask what it perceives, ask about the state of the CAV and of the road, and ask to change, suspend, resume or stop the Route. The AMS may offer alternatives to satisfy the passenger's preferences, e.g. a longer but more comfortable Route or a shorter but bumpier one.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/"
+  },
+  {
+   "ItemID": "route",
+   "Name": "Route",
+   "Synonyms": [
+    "itinerary",
+    "way",
+    "path",
+    "road to take",
+    "journey",
+    "which way",
+    "the way",
+    "another way"
+   ],
+   "Text": "A Route is a sequence of Way Points on an Offline Map, each with the time the CAV is expected to arrive and to leave; it is the plan the CAV follows and records where it actually stopped or slowed down.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Route'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Route"
+  },
+  {
+   "ItemID": "waypoint",
+   "Name": "Way Point",
+   "Synonyms": [
+    "waypoint",
+    "place on the map"
+   ],
+   "Text": "A Way Point is a point on an Offline Map; a Route is a sequence of them. A destination the passenger names is a Way Point. The coordinates of a point on an Offline Map.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Waypoint'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Waypoint"
+  },
+  {
+   "ItemID": "offline-map",
+   "Name": "Offline Map",
+   "Synonyms": [
+    "map",
+    "the map",
+    "where can you go",
+    "places you know",
+    "road map"
+   ],
+   "Text": "An Offline Map is a previously created digital map of an environment, with its metadata: the CAV uses it to know the places and plan the Routes.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Offline Map'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#OfflineMap"
+  },
+  {
+   "ItemID": "point-of-view",
+   "Name": "Point of View",
+   "Synonyms": [
+    "position",
+    "where are we",
+    "where am I",
+    "location",
+    "heading",
+    "our location"
+   ],
+   "Text": "A Point of View is a Position and an Orientation: where the CAV is and where it faces. A trip goes from the Point of View where the CAV is to the destination Point of View. A Position and an Orientation.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/architecture/ ; MPAI OSD V1.5 - Data Type schemas (PointOfView.json); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PointOfView"
+  },
+  {
+   "ItemID": "road-state",
+   "Name": "Road State",
+   "Synonyms": [
+    "road conditions",
+    "how is the road",
+    "state of the road",
+    "is the road ok"
+   ],
+   "Reference": "AMSMessage.RoadState",
+   "Text": "The Road State describes the state of the road the CAV is traversing: weather, water, damage, potholes, roadworks.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/"
+  },
+  {
+   "ItemID": "cav-state",
+   "Name": "CAV State",
+   "Synonyms": [
+    "state of the car",
+    "how is the car",
+    "car status",
+    "battery",
+    "speed"
+   ],
+   "Reference": "AMSMessage.CAVState",
+   "Text": "The CAV State describes the state of the CAV, as the AMS assesses it from what it knows and from what other CAVs and roadside units tell. The state of the CAV as its AMS assesses it: battery, brake, motor and wheel responsiveness.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('CAV - State'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#VehicleState"
+  },
+  {
+   "ItemID": "traffic",
+   "Name": "Traffic",
+   "Synonyms": [
+    "traffic jam",
+    "congestion",
+    "cars around",
+    "busy road"
+   ],
+   "Text": "Traffic is the set of CAVs, other vehicles, humans and objects moving in or near a road. The set of CAVs, CAV-Aware entities, humans and objects moving in or near a Road.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Traffic'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Traffic"
+  },
+  {
+   "ItemID": "traffic-rules",
+   "Name": "Traffic Rules",
+   "Synonyms": [
+    "rules of the road",
+    "highway code",
+    "speed limit",
+    "laws",
+    "is it allowed",
+    "is that allowed",
+    "is it legal",
+    "the rules",
+    "the law"
+   ],
+   "Text": "Traffic Rules are the digital representation of the traffic rules applying to an environment: the CAV drives in compliance with them. The rules of the road applying where the CAV drives: Chapter II of the Vienna Convention on Road Traffic (1968) with the parameters of the Contracting Party.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Traffic - Rules'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficRule"
+  },
+  {
+   "ItemID": "traffic-signals",
+   "Name": "Traffic Signals",
+   "Synonyms": [
+    "traffic light",
+    "traffic lights",
+    "red light",
+    "green light",
+    "road sign",
+    "signs",
+    "signals",
+    "road signs and lights"
+   ],
+   "Text": "Traffic Signals are the signals on and around a road - signs, traffic lights - with their positions and meaning. The signs, light signals and markings on a road and around it, with their positions and what they mean to road users.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Traffic - Signals'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficSignal"
+  },
+  {
+   "ItemID": "weather",
+   "Name": "Weather",
+   "Synonyms": [
+    "rain",
+    "fog",
+    "snow",
+    "temperature",
+    "is it cold",
+    "is it raining",
+    "atmospheric condition",
+    "weather condition",
+    "what's the weather",
+    "how cold is it outside",
+    "outside temperature"
+   ],
+   "Text": "Weather data are temperature, humidity, air pressure, ice, wind and water in its various states: the CAV takes them into account.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Data - Weather'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Weather"
+  },
+  {
+   "ItemID": "remote-cav",
+   "Name": "Remote CAV",
+   "Synonyms": [
+    "other cars",
+    "other vehicles",
+    "car in front",
+    "message to another car"
+   ],
+   "Text": "A Remote CAV is another CAV in range: the CAV exchanges information with it, and its passengers can exchange messages with the passengers of the Remote CAV through their HCIs. A CAV in range, outside the Ego CAV, reachable through a wireless link.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Remote'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RemoteCAV"
+  },
+  {
+   "ItemID": "cav-aware",
+   "Name": "CAV-aware",
+   "Synonyms": [
+    "roadside unit",
+    "smart traffic light",
+    "infrastructure",
+    "CAV-Aware entity"
+   ],
+   "Text": "A CAV-aware entity has some of the sensing and communication capabilities of a CAV without being one, e.g. a Roadside Unit or a Traffic Light that tells the CAV what it knows. Equipment with some of the sensing and communication capabilities of a CAV without being one, e.g. Roadside Units and Traffic Lights.",
+   "Source": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/ ; MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('CAV - Aware'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#CAVAware"
+  },
+  {
+   "ItemID": "auto-Road",
+   "Name": "Road",
+   "Synonyms": [
+    "street",
+    "the road",
+    "this street",
+    "which road",
+    "what road is this"
+   ],
+   "Text": "Road: The entire surface of any way or street open to public traffic; for a CAV, a portion of the Environment typically used by CAVs for their movements. In MPAI: CAV-TEC V2.0 Road (RoadID); CAV-TEC V2.0 Road (RoadCategory); CAV-TEC V2.0 Road Attributes (Types).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (d); CAV-TEC Definitions 'Road'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Road"
+  },
+  {
+   "ItemID": "auto-Carriageway",
+   "Name": "Carriageway",
+   "Synonyms": [
+    "roadway",
+    "the other side of the road",
+    "the roadway"
+   ],
+   "Text": "Carriageway: The part of a road normally used by vehicular traffic; a road may comprise several carriageways clearly separated from one another. In MPAI: CAV-TEC V2.0 Road (Segments). Not in CAV-TEC V2.0: No Carriageway in Road (CAV-ROA).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (e)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Carriageway"
+  },
+  {
+   "ItemID": "auto-Lane",
+   "Name": "Lane",
+   "Synonyms": [
+    "traffic lane",
+    "change lanes",
+    "the left lane",
+    "the right lane",
+    "the fast lane",
+    "the bus lane",
+    "move over"
+   ],
+   "Text": "Lane: Any one of the longitudinal strips into which the carriageway is divisible, whether or not marked, wide enough for one moving line of motor vehicles. In MPAI: CAV-TEC V2.0 Road (Segments); CAV-TEC V2.0 Road Attributes (NumberOfLanes); CAV-TEC V2.0 Full Environment Descriptors (EgoPlacement.Lane).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (g)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Lane"
+  },
+  {
+   "ItemID": "auto-Intersection",
+   "Name": "Intersection",
+   "Synonyms": [
+    "junction",
+    "crossroads",
+    "fork",
+    "crossroad",
+    "crossway",
+    "the crossing",
+    "the corner",
+    "next junction",
+    "turn at the junction"
+   ],
+   "Text": "Intersection: Any level crossroad, junction or fork, including the open areas formed by them. Not in CAV-TEC V2.0: No Junction element in Road (CAV-ROA) or the Offline Map Data Types.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (h)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Intersection"
+  },
+  {
+   "ItemID": "auto-Roundabout",
+   "Name": "Roundabout",
+   "Synonyms": [
+    "circle",
+    "rotary",
+    "traffic circle",
+    "the roundabout",
+    "go round",
+    "second exit",
+    "take the exit"
+   ],
+   "Text": "Roundabout: An intersection at which traffic moves round a central island in one direction (OEWN: a road junction at which traffic streams circularly around a central island). Not in CAV-TEC V2.0: No Roundabout in Road (CAV-ROA); only its signs.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (signs A 'Roundabout ahead', D 'Compulsory roundabout'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Roundabout"
+  },
+  {
+   "ItemID": "auto-LevelCrossing",
+   "Name": "Level-crossing",
+   "Synonyms": [
+    "grade crossing",
+    "level crossing",
+    "railway crossing",
+    "train crossing",
+    "the barrier is down"
+   ],
+   "Text": "Level-crossing: Any level intersection between a road and a railway or tramway track with its own track formation.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (i)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LevelCrossing"
+  },
+  {
+   "ItemID": "auto-Motorway",
+   "Name": "Motorway",
+   "Synonyms": [
+    "expressway",
+    "freeway",
+    "state highway",
+    "superhighway",
+    "throughway",
+    "thruway",
+    "highway",
+    "main road",
+    "the motorway",
+    "take the highway",
+    "avoid the motorway"
+   ],
+   "Text": "Motorway: A road specially designed and built for motor traffic, not serving bordering properties, with separate carriageways and no level crossings, sign-posted as a motorway. In MPAI: CAV-TEC V2.0 Road (RoadCategory); CAV-TEC V2.0 Road Attributes (Types).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (j)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Motorway"
+  },
+  {
+   "ItemID": "auto-BuiltUpArea",
+   "Name": "Built-up area",
+   "Synonyms": [
+    "urban area",
+    "populated area",
+    "in town",
+    "the city centre",
+    "downtown",
+    "out of town"
+   ],
+   "Text": "Built-up area: An area with entries and exits specially sign-posted as such, or otherwise defined in domestic legislation. In MPAI: CAV-TEC V2.0 Road (RoadCategory).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (c)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#BuiltUpArea"
+  },
+  {
+   "ItemID": "auto-RoadSegment",
+   "Name": "Road Segment",
+   "Synonyms": [
+    "this stretch",
+    "this part of the road"
+   ],
+   "Text": "Road Segment: A part of a road between two Way Points, identified by its Road, Section and Segment Number, with the lanes in it. In MPAI: CAV-TEC V2.0 Road (Segments); CAV-TEC V2.0 Route (RouteSegments).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (Road.json $defs SegmentID; Route.json RouteSegments); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadSegment"
+  },
+  {
+   "ItemID": "auto-PedestrianCrossing",
+   "Name": "Pedestrian crossing",
+   "Synonyms": [
+    "zebra crossing",
+    "crossing",
+    "crossover",
+    "crosswalk",
+    "zebra",
+    "people crossing"
+   ],
+   "Text": "Pedestrian crossing: A place on the carriageway marked or signed for pedestrians to cross, where drivers let pedestrians pass (VC68 Article 21).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Pedestrian crossing'; markings 'Parallel stripes'; VC68 Article 21); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PedestrianCrossing"
+  },
+  {
+   "ItemID": "auto-Pavement",
+   "Name": "Pavement",
+   "Synonyms": [
+    "sidewalk",
+    "the sidewalk",
+    "the footpath",
+    "by the kerb",
+    "at the curb"
+   ],
+   "Text": "Pavement: The part of a road reserved for pedestrians, beside the carriageway (OEWN: walk consisting of a paved area for pedestrians; usually beside a street or roadway). Not in CAV-TEC V2.0: No Pavement (sidewalk) or kerb in Road (CAV-ROA).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 20 (2) (VC68-20-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pavement"
+  },
+  {
+   "ItemID": "auto-StopLine",
+   "Name": "Stop line",
+   "Synonyms": [
+    "the line",
+    "the white line",
+    "stop at the line"
+   ],
+   "Text": "Stop line: A transverse line on the carriageway marking where a vehicle stops when a sign or signal requires it to stop. In MPAI: CAV-TEC V2.0 Road Signs And Signals (RoadMarkings). Not in CAV-TEC V2.0: Road Signs and Signals (CAV-RSS) says only that Road Markings are present.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (road markings 'Stop line'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#StopLine"
+  },
+  {
+   "ItemID": "auto-Tunnel",
+   "Name": "Tunnel",
+   "Synonyms": [
+    "the tunnel"
+   ],
+   "Text": "Tunnel: A passage of the road under ground or through a hill, where lights are used (VC68 Article 32).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Tunnel'; VC68 Article 32); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Tunnel"
+  },
+  {
+   "ItemID": "auto-BusStop",
+   "Name": "Bus stop",
+   "Synonyms": [
+    "the bus stop"
+   ],
+   "Text": "Bus stop: A place on a bus route where buses stop to set down and take on passengers (OEWN).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Bus stop'; VC68 Article 21 (2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#BusStop"
+  },
+  {
+   "ItemID": "auto-ParkingPlace",
+   "Name": "Parking place",
+   "Synonyms": [
+    "car park",
+    "parking area",
+    "parking lot",
+    "parking space",
+    "find a parking",
+    "park here"
+   ],
+   "Text": "Parking place: A place where vehicles may be parked. Not in CAV-TEC V2.0: No parking place in the Offline Map Data Types or Road; only the sign.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Parking'; VC68 Article 1 (k)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ParkingPlace"
+  },
+  {
+   "ItemID": "auto-TaxiRank",
+   "Name": "Taxi rank",
+   "Synonyms": [
+    "cabstand",
+    "taxistand",
+    "taxi stand",
+    "where taxis wait"
+   ],
+   "Text": "Taxi rank: A place where taxis wait to be hired (OEWN: a place where taxis park while awaiting customers). Not in CAV-TEC V2.0: No taxi rank in CAV-TEC; for an MMM taxi it is a Way Point of the Offline Map (Domain Instance layer).",
+   "Source": "Open English WordNet 2024 (synset of 'taxistand'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TaxiRank"
+  },
+  {
+   "ItemID": "auto-EmergencyStoppingPlace",
+   "Name": "Emergency stopping place",
+   "Synonyms": [
+    "lay-by",
+    "hard shoulder",
+    "somewhere safe to stop"
+   ],
+   "Text": "Emergency stopping place: A place beside the carriageway where a vehicle may stop in an emergency.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'Emergency stopping place'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#EmergencyStoppingPlace"
+  },
+  {
+   "ItemID": "auto-RoadWorks",
+   "Name": "Road works",
+   "Synonyms": [
+    "road construction",
+    "roadworks",
+    "construction",
+    "road closed",
+    "lane closed"
+   ],
+   "Text": "Road works: Work on the road that narrows, closes or changes it for a time. In MPAI: CAV-TEC V2.0 Road State (DynamicRoadGeometry.LaneClosures).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign A 'Road works'; CAV-TEC Definitions 'Road State' (roadwork position)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadWorks"
+  },
+  {
+   "ItemID": "auto-RoadSign",
+   "Name": "Road sign",
+   "Synonyms": [
+    "traffic sign",
+    "sign",
+    "that sign",
+    "what does the sign say",
+    "what's that sign"
+   ],
+   "Text": "Road sign: A sign beside or above a road conveying a warning, priority, prohibition, obligation, regulation or information to road users. In MPAI: CAV-TEC V2.0 Traffic Sign Objects (TrafficSignObject.TrafficObjects.RecognisedRoadSign); CAV-TEC V2.0 Traffic Rules (Signs).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (categories A to H); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadSign"
+  },
+  {
+   "ItemID": "auto-StopSign",
+   "Name": "STOP sign",
+   "Synonyms": [],
+   "Text": "STOP sign: A priority sign requiring the driver to stop at the line and give way.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign B 'STOP'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#StopSign"
+  },
+  {
+   "ItemID": "auto-GiveWaySign",
+   "Name": "GIVE WAY sign",
+   "Synonyms": [
+    "yield sign",
+    "yield",
+    "give way"
+   ],
+   "Text": "GIVE WAY sign: A priority sign requiring the driver to give way to the vehicles on the road approached.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign B 'GIVE WAY'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWaySign"
+  },
+  {
+   "ItemID": "auto-SpeedLimitSign",
+   "Name": "Maximum speed sign",
+   "Synonyms": [
+    "speed sign",
+    "the limit sign"
+   ],
+   "Text": "Maximum speed sign: A prohibitory sign limiting the speed to the figure it shows.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign C 'Maximum speed limited to the figure indicated'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SpeedLimitSign"
+  },
+  {
+   "ItemID": "auto-NoEntrySign",
+   "Name": "NO ENTRY sign",
+   "Synonyms": [
+    "no entry",
+    "wrong way",
+    "can't go in there"
+   ],
+   "Text": "NO ENTRY sign: A prohibitory sign forbidding entry to all vehicles.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign C 'No entry'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#NoEntrySign"
+  },
+  {
+   "ItemID": "auto-NoParkingSign",
+   "Name": "PARKING PROHIBITED sign",
+   "Synonyms": [
+    "no parking",
+    "can't park here",
+    "can you stop here"
+   ],
+   "Text": "PARKING PROHIBITED sign: A prohibitory sign forbidding parking.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign C 'Parking prohibited'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#NoParkingSign"
+  },
+  {
+   "ItemID": "auto-OneWaySign",
+   "Name": "ONE-WAY sign",
+   "Synonyms": [
+    "one-way street",
+    "one way street"
+   ],
+   "Text": "ONE-WAY sign: A special regulation sign showing that traffic moves in one direction only.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) (sign E 'One-way'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#OneWaySign"
+  },
+  {
+   "ItemID": "auto-TrafficLight",
+   "Name": "Traffic light signal",
+   "Synonyms": [
+    "traffic signal",
+    "stoplight",
+    "traffic light",
+    "the lights",
+    "the traffic lights",
+    "the light",
+    "the signal",
+    "red light",
+    "green light"
+   ],
+   "Text": "Traffic light signal: A light signal regulating traffic by colour (red, amber, green), position or flashing; a traffic light that communicates is CAV-Aware. In MPAI: CAV-TEC V2.0 Road Signs And Signals (TrafficLightSignals). Not in CAV-TEC V2.0: Road Signs and Signals (CAV-RSS) says only that a Traffic Light Signal is present.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' (traffic light signals); CAV-TEC Definitions 'CAV - Aware' (Traffic Lights)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficLight"
+  },
+  {
+   "ItemID": "auto-TrafficLightState",
+   "Name": "Traffic light state",
+   "Synonyms": [
+    "is it red",
+    "is it green",
+    "what colour is the light"
+   ],
+   "Text": "Traffic light state: The aspect a traffic light shows at a time, each with its meaning to the driver. Not in CAV-TEC V2.0: No Traffic Light State Data Type in CAV-TEC (see Traffic light signal).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights': Green, Amber, Red, Arrows, flashing lights); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficLightState"
+  },
+  {
+   "ItemID": "auto-LightRed",
+   "Name": "Red",
+   "Synonyms": [
+    "red light",
+    "it's red",
+    "stop at the red"
+   ],
+   "Text": "Red: The red aspect of a traffic light signal; its effect on the driver: Stop.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Red; effect Stop (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightRed"
+  },
+  {
+   "ItemID": "auto-LightAmber",
+   "Name": "Amber",
+   "Synonyms": [
+    "yellow light",
+    "orange light",
+    "amber light"
+   ],
+   "Text": "Amber: The amber aspect of a traffic light signal; its effect on the driver: StopUnlessUnsafe.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Amber; effect StopUnlessUnsafe (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightAmber"
+  },
+  {
+   "ItemID": "auto-LightGreen",
+   "Name": "Green",
+   "Synonyms": [
+    "go-ahead",
+    "green light",
+    "it's green",
+    "go on green"
+   ],
+   "Text": "Green: The green aspect of a traffic light signal; its effect on the driver: Proceed.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Green; effect Proceed (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightGreen"
+  },
+  {
+   "ItemID": "auto-LightAmberFlashing",
+   "Name": "Amber flashing",
+   "Synonyms": [
+    "flashing yellow",
+    "blinking amber"
+   ],
+   "Text": "Amber flashing: The amber flashing aspect of a traffic light signal; its effect on the driver: ProceedWithCaution.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Amber-Flashing-Light-Or-Two-Amber-Lights-Flashing-Alternately; effect ProceedWithCaution (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightAmberFlashing"
+  },
+  {
+   "ItemID": "auto-LightArrow",
+   "Name": "Arrow",
+   "Synonyms": [
+    "green arrow",
+    "filter arrow"
+   ],
+   "Text": "Arrow: The arrow aspect of a traffic light signal; its effect on the driver: ProceedInDirection.",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Lights' sign Lights-Arrows; effect ProceedInDirection (VC68-5-2)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightArrow"
+  },
+  {
+   "ItemID": "auto-RoadMarking",
+   "Name": "Road marking",
+   "Synonyms": [
+    "the lines on the road",
+    "white lines",
+    "double line"
+   ],
+   "Text": "Road marking: A line, arrow or inscription on the road surface conveying a regulation, warning or guidance. In MPAI: CAV-TEC V2.0 Road Signs And Signals (RoadMarkings).",
+   "Source": "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430) ('Markings'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadMarking"
+  },
+  {
+   "ItemID": "auto-GiveWay",
+   "Name": "Give way",
+   "Synonyms": [
+    "yield",
+    "let them pass",
+    "who goes first",
+    "right of way",
+    "priority"
+   ],
+   "Text": "Give way: To give way to other vehicles is not to continue or resume an advance or manoeuvre that might compel their drivers to change direction or speed abruptly.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (aa)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay"
+  },
+  {
+   "ItemID": "auto-SpeedLimit",
+   "Name": "Speed limit",
+   "Synonyms": [
+    "how fast can we go",
+    "what's the limit",
+    "are we speeding",
+    "too fast",
+    "speed limit here"
+   ],
+   "Text": "Speed limit: The maximum speed allowed on a road, set by the Contracting Party generally or locally and shown by signs. In MPAI: CAV-TEC V2.0 Road Attributes (MaxSpeed); CAV-TEC V2.0 Road Attributes (MinSpeed).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 13 (5) (VC68-13-5); Road Attributes MaxSpeed); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SpeedLimit"
+  },
+  {
+   "ItemID": "auto-AuthorizedOfficial",
+   "Name": "Authorized official",
+   "Synonyms": [
+    "traffic police",
+    "traffic cop",
+    "the policeman",
+    "the officer waving",
+    "police directing traffic"
+   ],
+   "Text": "Authorized official: A person authorized to direct traffic, whose instructions take precedence over signs, lights and rules. Not in CAV-TEC V2.0: No way in CAV-TEC to describe an official's instruction (perceived gestures) to the AMS; Traffic Sign Objects has only PriorityInformation Police.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 6 (2), (4) (VC68-6-2, VC68-6-4)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#AuthorizedOfficial"
+  },
+  {
+   "ItemID": "auto-Vehicle",
+   "Name": "Power-driven vehicle",
+   "Synonyms": [
+    "motor vehicle",
+    "automotive vehicle",
+    "vehicle"
+   ],
+   "Text": "Power-driven vehicle: Any self-propelled road vehicle other than a rail-borne one; a motor vehicle is one normally used for carrying persons or goods. In MPAI: CAV-TEC V2.0 Vehicle Types; CAV-TEC V2.0 C A V Identifier (CAVIdentifier).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (o), (p)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Vehicle"
+  },
+  {
+   "ItemID": "auto-Car",
+   "Name": "Car",
+   "Synonyms": [
+    "auto",
+    "automobile",
+    "motorcar",
+    "this car",
+    "the car"
+   ],
+   "Text": "Car: A motor vehicle with four wheels; usually propelled by an internal combustion engine (Open English WordNet). In MPAI: CAV-TEC V2.0 Vehicle Types.",
+   "Source": "Open English WordNet 2024 (synset car); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Car"
+  },
+  {
+   "ItemID": "auto-Taxi",
+   "Name": "Taxi",
+   "Synonyms": [
+    "cab",
+    "taxicab",
+    "robotaxi",
+    "the cab",
+    "this taxi",
+    "ride"
+   ],
+   "Text": "Taxi: A car that takes passengers where they want to go for a fare; a robotaxi is a taxi driven by a CAV. In MPAI: CAV-TEC V2.0 Vehicle Types. Not in CAV-TEC V2.0: No vehicle use (taxi, private, bus) in CAV-TEC; Vehicle Types has 'Car' only.",
+   "Source": "Open English WordNet 2024 (synset taxi); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Taxi"
+  },
+  {
+   "ItemID": "auto-EgoCAV",
+   "Name": "Ego CAV",
+   "Synonyms": [
+    "this vehicle",
+    "yourself"
+   ],
+   "Text": "Ego CAV: The object in the Environment that the CAV recognises as being itself. In MPAI: CAV-TEC V2.0 Full Environment Descriptors (EgoSpatialAttitude).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('CAV - Ego'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#EgoCAV"
+  },
+  {
+   "ItemID": "auto-RoadsideUnit",
+   "Name": "Roadside Unit",
+   "Synonyms": [
+    "RSU"
+   ],
+   "Text": "Roadside Unit: A wireless communicating device on the roadside giving information to CAVs in range. Not in CAV-TEC V2.0: No Roadside Unit message Data Type distinct from the Remote AMS/HCI messages.",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Roadside Unit'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadsideUnit"
+  },
+  {
+   "ItemID": "auto-Door",
+   "Name": "Door",
+   "Synonyms": [
+    "car door",
+    "open the door",
+    "unlock the door",
+    "let me out",
+    "the door won't open",
+    "close the door"
+   ],
+   "Text": "Door: A door of the cabin, open or closed, locked or unlocked, with a child lock; VC68 Article 24 forbids opening a door without danger being excluded. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for doors.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.Door.Row1.PassengerSide.IsOpen / IsLocked / IsChildLockActive); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Door"
+  },
+  {
+   "ItemID": "auto-Window",
+   "Name": "Window",
+   "Synonyms": [
+    "car window",
+    "open the window",
+    "close the window",
+    "window down",
+    "window up"
+   ],
+   "Text": "Window: A window of a door, with its position (open, closed, partly open). Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for windows.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.Door.*.Window); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Window"
+  },
+  {
+   "ItemID": "auto-Seat",
+   "Name": "Seat",
+   "Synonyms": [
+    "car seat",
+    "move the seat",
+    "my seat"
+   ],
+   "Text": "Seat: A seat of the cabin with its position; CAV-TEC Personal Preferences has the preferred seat position. In MPAI: CAV-TEC V2.0 Personal Preferences (PersonalPreferenceData.SeatPosition).",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.Seat.Row1.PassengerSide.Position); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Seat"
+  },
+  {
+   "ItemID": "auto-SeatBelt",
+   "Name": "Seat belt",
+   "Synonyms": [
+    "seatbelt",
+    "buckle up",
+    "fasten your seatbelt",
+    "my belt"
+   ],
+   "Text": "Seat belt: The belt of a seat, engaged or not. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for seat belts.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.Seat.*.IsBelted); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SeatBelt"
+  },
+  {
+   "ItemID": "auto-VehicleLight",
+   "Name": "Vehicle lights",
+   "Synonyms": [
+    "headlight",
+    "headlamp",
+    "lights on",
+    "turn on the lights",
+    "full beam",
+    "dipped lights"
+   ],
+   "Text": "Vehicle lights: The exterior lights of the vehicle: driving (high) and passing (low) beams, fog lights, direction indicators, brake lights and hazard lights. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for lights.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Articles 32, 33 (VC68-32, VC68-33); VSS Vehicle.Body.Lights); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#VehicleLight"
+  },
+  {
+   "ItemID": "auto-DirectionIndicator",
+   "Name": "Direction indicator",
+   "Synonyms": [
+    "turn signal",
+    "blinker",
+    "trafficator",
+    "turn indicator",
+    "indicate",
+    "signal left",
+    "signal right"
+   ],
+   "Text": "Direction indicator: The flashing light by which a driver warns before turning or moving laterally. In MPAI: CAV-TEC V2.0 Basic Environment Descriptors (BasicEnvironmentObjects).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 14 (3) (VC68-14-3); VSS Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DirectionIndicator"
+  },
+  {
+   "ItemID": "auto-HazardLights",
+   "Name": "Hazard warning lights",
+   "Synonyms": [
+    "hazards",
+    "flashers",
+    "emergency lights"
+   ],
+   "Text": "Hazard warning lights: All direction indicators flashing together, warning that the vehicle is a hazard; VC68 Article 23 (5) requires a warning when stationary. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for hazard lights.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Body.Lights.Hazard.IsSignaling); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#HazardLights"
+  },
+  {
+   "ItemID": "auto-Horn",
+   "Name": "Horn",
+   "Synonyms": [
+    "honk",
+    "beep",
+    "sound the horn"
+   ],
+   "Text": "Horn: The audible warning device of the vehicle, used only to avoid an accident or, outside built-up areas, to warn a driver of overtaking.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 28 (VC68-28); VSS Vehicle.Body.Horn.IsActive); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Horn"
+  },
+  {
+   "ItemID": "auto-Wiper",
+   "Name": "Windscreen wiper",
+   "Synonyms": [
+    "windshield wiper",
+    "wiper",
+    "wiper blade",
+    "wipers on",
+    "the wipers"
+   ],
+   "Text": "Windscreen wiper: The wiper of the windscreen, with its mode (off, slow, medium, fast, interval, rain sensor). Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for wipers.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Body.Windshield.Front.Wiping.Mode); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Wiper"
+  },
+  {
+   "ItemID": "auto-ClimateControl",
+   "Name": "Climate control",
+   "Synonyms": [
+    "HVAC",
+    "air conditioning",
+    "air conditioner",
+    "it's hot",
+    "it's cold",
+    "turn up the heat",
+    "AC on",
+    "too warm in here",
+    "temperature"
+   ],
+   "Text": "Climate control: Heating, ventilation and air conditioning of the cabin, with the cabin air temperature. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for climate.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Cabin.HVAC.IsAirConditioningActive, AmbientAirTemperature); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ClimateControl"
+  },
+  {
+   "ItemID": "auto-Trunk",
+   "Name": "Trunk",
+   "Synonyms": [
+    "automobile trunk",
+    "boot",
+    "luggage compartment",
+    "the boot",
+    "my luggage",
+    "my bags",
+    "open the trunk"
+   ],
+   "Text": "Trunk: The luggage compartment of the vehicle, open or closed. Not in CAV-TEC V2.0: No HCI-to-vehicle command in CAV-TEC for the trunk.",
+   "Source": "COVESA Vehicle Signal Specification (Vehicle.Body.Trunk.Rear.IsOpen); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Trunk"
+  },
+  {
+   "ItemID": "auto-Battery",
+   "Name": "Traction battery",
+   "Synonyms": [
+    "electric battery",
+    "charge",
+    "battery level",
+    "will the battery last",
+    "do we have enough charge"
+   ],
+   "Text": "Traction battery: The battery that powers the vehicle, with its remaining capacity (percentage) and the range it allows. In MPAI: CAV-TEC V2.0 C A V State (CAVState.BatteryState.Percentage); CAV-TEC V2.0 Failure I Ds. Not in CAV-TEC V2.0: No remaining range (VSS Vehicle.Powertrain.TractionBattery.Range) in CAV State.",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (CAVState.json CAVState.BatteryState; FailureIDs BatteryLow; VSS TractionBattery.StateOfCharge.Displayed); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Battery"
+  },
+  {
+   "ItemID": "auto-Brake",
+   "Name": "Brake",
+   "Synonyms": [
+    "slow down"
+   ],
+   "Text": "Brake: A system activated by the Motion Actuation Subsystem to decelerate a CAV. In MPAI: CAV-TEC V2.0 Brake Command (BrakeCommand); CAV-TEC V2.0 C A V State (CAVState.BrakeResponsiveness).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Brake'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Brake"
+  },
+  {
+   "ItemID": "auto-Motor",
+   "Name": "Motor",
+   "Synonyms": [
+    "engine",
+    "accelerate",
+    "faster"
+   ],
+   "Text": "Motor: A system activated by the Motion Actuation Subsystem to accelerate a CAV. In MPAI: CAV-TEC V2.0 Motor Command (MotorCommand).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Motor'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Motor"
+  },
+  {
+   "ItemID": "auto-Wheel",
+   "Name": "Wheel",
+   "Synonyms": [
+    "steering",
+    "steering wheel",
+    "steer",
+    "turn"
+   ],
+   "Text": "Wheel: A system activated by the Motion Actuation Subsystem to steer a CAV. In MPAI: CAV-TEC V2.0 Wheel Command (WheelCommand).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Wheel'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Wheel"
+  },
+  {
+   "ItemID": "auto-Sensor",
+   "Name": "Environment Sensing Technology",
+   "Synonyms": [
+    "LiDAR",
+    "RADAR",
+    "camera",
+    "ultrasound",
+    "GNSS",
+    "detector",
+    "sensing element",
+    "sensor",
+    "how do you see",
+    "your sensors",
+    "can you see it"
+   ],
+   "Text": "Environment Sensing Technology: One of the technologies by which the Environment Sensing Subsystem senses the environment: audio, LiDAR, RADAR, ultrasound, visual, Offline Map. In MPAI: CAV-TEC V2.0 E S S Scene Descriptors (ESSSceneDescriptors).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Environment Sensing Technology'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Sensor"
+  },
+  {
+   "ItemID": "auto-Speed",
+   "Name": "Speed",
+   "Synonyms": [
+    "velocity",
+    "how fast are we going",
+    "what speed",
+    "slow down",
+    "speed up",
+    "go faster",
+    "drive slower"
+   ],
+   "Text": "Speed: How fast the vehicle moves, as measured by the speedometer. In MPAI: CAV-TEC V2.0 Spatial Data (SpatialData); CAV-TEC V2.0 Motor Response (AchievedVelocity). Not in CAV-TEC V2.0: The AMS-HCI Message carries no speed for the passenger and no request to drive slower or faster (Personal Preferences has only PreferredDrivingStyle).",
+   "Source": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions) ('Data - Speedometer'; VSS Vehicle.Speed); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Speed"
+  },
+  {
+   "ItemID": "auto-Trip",
+   "Name": "Trip",
+   "Synonyms": [
+    "journey",
+    "journeying",
+    "the ride",
+    "our trip",
+    "the journey",
+    "how long is the ride"
+   ],
+   "Text": "Trip: A passenger's journey in the CAV from an origin to a destination along a Route, with its stops, arrival and fare. In MPAI: CAV-TEC V2.0 A M S H C I Message (HCIMessage.RequestedRoutes); CAV-TEC V2.0 A M S H C I Message (AMSMessage.RouteStatus). Not in CAV-TEC V2.0: No Trip in CAV-TEC.",
+   "Source": "Open English WordNet 2024 (synset trip / journey); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Trip"
+  },
+  {
+   "ItemID": "auto-Origin",
+   "Name": "Origin",
+   "Synonyms": [
+    "where we started",
+    "pick me up",
+    "pick-up point",
+    "from here"
+   ],
+   "Text": "Origin: The place where a trip begins. In MPAI: CAV-TEC V2.0 Route (RouteSegments.WayPoint1ID); OSD V1.5 Point Of View (PointOfViewID).",
+   "Source": "Open English WordNet 2024 (synset point of departure); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Origin"
+  },
+  {
+   "ItemID": "auto-Stop",
+   "Name": "Stop",
+   "Synonyms": [
+    "layover",
+    "stopover",
+    "stop on the way",
+    "make a stop",
+    "via",
+    "on the way",
+    "drop my friend first"
+   ],
+   "Text": "Stop: An intermediate place where the CAV halts on a trip before its destination (OEWN: a brief stay in the course of a journey). In MPAI: CAV-TEC V2.0 A M S H C I Message (HCIMessage.RequestedRoutes).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (AMSHCIMessage HCIMessage.RequestedRoutes 'List of requested Routes with Stops'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Stop"
+  },
+  {
+   "ItemID": "auto-ArrivalTime",
+   "Name": "Estimated arrival time",
+   "Synonyms": [
+    "ETA",
+    "when do we get there",
+    "how long",
+    "are we nearly there",
+    "how much longer",
+    "what time will we arrive",
+    "will I be late"
+   ],
+   "Text": "Estimated arrival time: The time the CAV is expected to arrive at a Way Point, and so at the destination. In MPAI: CAV-TEC V2.0 Route (RouteSegments.EstimatedArrDepSpaceTime).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (Route.json RouteSegments.EstimatedArrDepSpaceTime); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ArrivalTime"
+  },
+  {
+   "ItemID": "auto-Distance",
+   "Name": "Distance",
+   "Synonyms": [
+    "length",
+    "is it far",
+    "how far",
+    "how many kilometres",
+    "how far is it"
+   ],
+   "Text": "Distance: The length of the way between two places; for a passenger, how far the destination still is. In MPAI: CAV-TEC V2.0 Road Attributes (Length). Not in CAV-TEC V2.0: No length or remaining distance in Route (CAV-RTE).",
+   "Source": "Open English WordNet 2024 (synset distance); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Distance"
+  },
+  {
+   "ItemID": "auto-Fare",
+   "Name": "Fare",
+   "Synonyms": [
+    "how much",
+    "what's the fare",
+    "the price",
+    "pay",
+    "can I pay by card",
+    "receipt",
+    "how much does it cost"
+   ],
+   "Text": "Fare: The sum charged for riding in a public conveyance (OEWN). Not in CAV-TEC V2.0: No fare, payment or receipt in CAV-TEC; a taxi CAV needs them (the MMM taxi of N-52 has its own).",
+   "Source": "Open English WordNet 2024 (synset fare); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Fare"
+  },
+  {
+   "ItemID": "auto-PickUpSetDown",
+   "Name": "Standing (pick up or set down)",
+   "Synonyms": [
+    "pull over",
+    "let me out here",
+    "drop me here",
+    "stop here",
+    "pick up",
+    "stop over there"
+   ],
+   "Text": "Standing (pick up or set down): A vehicle is standing when it is stationary for the time needed to pick up or set down persons or to load or unload goods. In MPAI: CAV-TEC V2.0 Route Command I Ds. Not in CAV-TEC V2.0: No 'stop here to set down' command.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (k) (i)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PickUpSetDown"
+  },
+  {
+   "ItemID": "auto-Parking",
+   "Name": "Parking",
+   "Synonyms": [
+    "park",
+    "wait here",
+    "park the car"
+   ],
+   "Text": "Parking: A vehicle is parked when it is stationary beyond the time needed to pick up or set down persons or goods.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (k) (ii)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Parking"
+  },
+  {
+   "ItemID": "auto-TrafficJam",
+   "Name": "Traffic jam",
+   "Synonyms": [
+    "congestion",
+    "snarl-up",
+    "traffic",
+    "why are we stuck",
+    "is there traffic",
+    "delay",
+    "jam"
+   ],
+   "Text": "Traffic jam: A queue of slow or stopped traffic, with its length, severity and the delay it causes. In MPAI: CAV-TEC V2.0 Road State (TrafficJam.EstimatedDelay).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json TrafficJam (Length, Severity, EstimatedDelay)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficJam"
+  },
+  {
+   "ItemID": "auto-Detour",
+   "Name": "Detour",
+   "Synonyms": [
+    "roundabout way",
+    "another way",
+    "avoid",
+    "go round it",
+    "a shortcut",
+    "diversion"
+   ],
+   "Text": "Detour: A different way taken because the planned one is blocked or slow. In MPAI: CAV-TEC V2.0 Route Command I Ds; CAV-TEC V2.0 Road State (Hazard.RecommendedAction).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.RecommendedAction 'reroute'; RouteCommandIDs Change); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Detour"
+  },
+  {
+   "ItemID": "auto-RoadUserRole",
+   "Name": "Road user",
+   "Synonyms": [
+    "other cars",
+    "people on the road"
+   ],
+   "Text": "Road user: Anyone using a road: drivers, passengers, pedestrians, cyclists and the persons who guide animals. In MPAI: CAV-TEC V2.0 Traffic Rules (Rules).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Chapter II, Article 7 (VC68-7-1)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadUserRole"
+  },
+  {
+   "ItemID": "auto-Driver",
+   "Name": "Driver",
+   "Synonyms": [
+    "who is driving",
+    "is anyone driving",
+    "no driver"
+   ],
+   "Text": "Driver: Any person who drives a vehicle (including a cycle) or guides animals on a road; the requirement of a driver is deemed satisfied by a compliant automated driving system (Article 34 bis).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (v); Article 34 bis); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Driver"
+  },
+  {
+   "ItemID": "auto-Passenger",
+   "Name": "Passenger",
+   "Synonyms": [
+    "rider",
+    "my friend"
+   ],
+   "Text": "Passenger: A traveller riding in a vehicle who is not operating it (OEWN). In MPAI: CAV-TEC V2.0 Personal Profile (PersonalProfileData); CAV-TEC V2.0 Personal Preferences (PersonalPreferenceData).",
+   "Source": "Open English WordNet 2024 (synset passenger; VC68 TrafficRules AppliesTo 'Passenger'; J3016 passenger (no driving role)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Passenger"
+  },
+  {
+   "ItemID": "auto-Pedestrian",
+   "Name": "Pedestrian",
+   "Synonyms": [
+    "walker",
+    "people",
+    "someone crossing",
+    "a man walking",
+    "that person"
+   ],
+   "Text": "Pedestrian: A person going on foot (OEWN), using pavements or verges and crossing at crossings. In MPAI: CAV-TEC V2.0 Basic Environment Descriptors (BasicEnvironmentObjects); OSD V1.5 Instance Identifier (InstanceIdentifierData.Taxonomy.TaxonomyDataURI). Not in CAV-TEC V2.0: CAV-TEC fixes no Taxonomy for the Instance Identifier (OSD-IID) of an Environment Object, so 'pedestrian', 'cyclist', 'car' are free labels; this ontology could be it (TaxonomyDataURI = automobile.ttl, TaxonomyLevelIDs = RoadUserRole, Pedestrian).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 20 (VC68-20-2, VC68-20-6)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pedestrian"
+  },
+  {
+   "ItemID": "auto-Cyclist",
+   "Name": "Cyclist",
+   "Synonyms": [
+    "bicyclist",
+    "bicycler",
+    "biker",
+    "a bike",
+    "the cyclist",
+    "bicycle"
+   ],
+   "Text": "Cyclist: A person riding a cycle, a vehicle of at least two wheels propelled solely by muscular energy. In MPAI: CAV-TEC V2.0 Vehicle Types; OSD V1.5 Instance Identifier (InstanceIdentifierData.InstanceLabel).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (l); Article 27 (VC68-27)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Cyclist"
+  },
+  {
+   "ItemID": "auto-Motorcyclist",
+   "Name": "Motor cyclist",
+   "Synonyms": [
+    "motorcyclist",
+    "motorbike",
+    "scooter"
+   ],
+   "Text": "Motor cyclist: A person riding a motor cycle. In MPAI: CAV-TEC V2.0 Vehicle Types.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 1 (n); Article 27); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Motorcyclist"
+  },
+  {
+   "ItemID": "auto-PriorityVehicle",
+   "Name": "Priority vehicle",
+   "Synonyms": [
+    "ambulance",
+    "police car",
+    "fire engine",
+    "siren",
+    "emergency vehicle"
+   ],
+   "Text": "Priority vehicle: A vehicle with special luminous and audible warnings (ambulance, police, fire service) to which other road users make room. In MPAI: CAV-TEC V2.0 A M S Alert Message I Ds; CAV-TEC V2.0 Traffic Sign Objects (TrafficSignObject.TrafficObjects.PriorityInformation).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 34 (1) (VC68-34-1); AMSAlertMessageIDs Ambulance, Authority); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PriorityVehicle"
+  },
+  {
+   "ItemID": "auto-RemoteAssistant",
+   "Name": "Remote assistant",
+   "Synonyms": [
+    "can I talk to a person",
+    "call someone",
+    "help",
+    "operator"
+   ],
+   "Text": "Remote assistant: A person outside the vehicle who gives an automated driving system advice or information, without driving it in real time. Not in CAV-TEC V2.0: No remote assistance or human operator in CAV-TEC.",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 (remote assistance); EDMC AUTO RemoteAssistant); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RemoteAssistant"
+  },
+  {
+   "ItemID": "auto-Rain",
+   "Name": "Rain",
+   "Synonyms": [
+    "rainfall",
+    "raining",
+    "wet",
+    "downpour"
+   ],
+   "Text": "Rain: Water falling in drops from vapor condensed in the atmosphere (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Rain).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Rain); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Rain"
+  },
+  {
+   "ItemID": "auto-Snow",
+   "Name": "Snow",
+   "Synonyms": [
+    "snowfall",
+    "snowing",
+    "snowy"
+   ],
+   "Text": "Snow: Precipitation falling from clouds in the form of ice crystals (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Snow).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Snow); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Snow"
+  },
+  {
+   "ItemID": "auto-Fog",
+   "Name": "Fog",
+   "Synonyms": [
+    "foggy",
+    "mist",
+    "can't see"
+   ],
+   "Text": "Fog: Droplets of water vapor suspended in the air near the ground (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Fog).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Fog); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Fog"
+  },
+  {
+   "ItemID": "auto-Hail",
+   "Name": "Hail",
+   "Synonyms": [
+    "hailing"
+   ],
+   "Text": "Hail: Precipitation of ice pellets when there are strong rising air currents (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Hail).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Hail); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Hail"
+  },
+  {
+   "ItemID": "auto-OutsideTemperature",
+   "Name": "Air temperature",
+   "Synonyms": [
+    "temperature",
+    "hot outside",
+    "cold outside",
+    "degrees"
+   ],
+   "Text": "Air temperature: The degree of hotness or coldness of a body or environment (corresponding to its molecular activity) (Open English WordNet). In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Temperature).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (WeatherData.json WeatherData.Temperature); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#OutsideTemperature"
+  },
+  {
+   "ItemID": "auto-Illumination",
+   "Name": "Illumination",
+   "Synonyms": [
+    "daylight",
+    "night",
+    "darkness",
+    "it's dark",
+    "at night",
+    "sun in the eyes",
+    "is it light"
+   ],
+   "Text": "Illumination: The light in which the CAV drives: day, night (between nightfall and dawn), dusk, low sun, artificial lighting; lights are used at night and when visibility is inadequate. Not in CAV-TEC V2.0: No illumination (day/night, low sun) in Weather Data (CAV-WDT) or Road State (CAV-RDS), though VC68-32 depends on it.",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 32 (VC68-32); ISO 34503 / PAS 1883 environmental conditions: illumination); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Illumination"
+  },
+  {
+   "ItemID": "auto-Visibility",
+   "Name": "Visibility",
+   "Synonyms": [
+    "visibleness",
+    "can you see",
+    "poor visibility"
+   ],
+   "Text": "Visibility: How far one can see; inadequate in fog, snowfall or heavy rain. In MPAI: CAV-TEC V2.0 Weather Data (WeatherData.Fog).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 32 (VC68-32); WeatherData Fog 'Fog density / visibility'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Visibility"
+  },
+  {
+   "ItemID": "auto-RoadSurfaceCondition",
+   "Name": "Road surface condition",
+   "Synonyms": [
+    "slippery",
+    "is the road wet",
+    "is it safe"
+   ],
+   "Text": "Road surface condition: The state of the road surface: wetness, snow depth, ice, oil, and the friction it gives. In MPAI: CAV-TEC V2.0 Road State (SurfaceCondition).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json SurfaceCondition); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadSurfaceCondition"
+  },
+  {
+   "ItemID": "auto-Grip",
+   "Name": "Grip",
+   "Synonyms": [
+    "friction",
+    "traction",
+    "adhesive friction",
+    "slipping",
+    "skid",
+    "skidding"
+   ],
+   "Text": "Grip: The friction between tyres and road, estimated as a coefficient. In MPAI: CAV-TEC V2.0 Road State (SurfaceCondition.FrictionCoefficientEstimate).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json SurfaceCondition.FrictionCoefficientEstimate; VehicleResponseVocabulary Surface.Friction); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Grip"
+  },
+  {
+   "ItemID": "auto-Hazard",
+   "Name": "Hazard",
+   "Synonyms": [
+    "endangerment",
+    "jeopardy",
+    "peril",
+    "risk",
+    "what's that on the road",
+    "danger",
+    "obstacle",
+    "something in the road"
+   ],
+   "Text": "Hazard: Something on the road that endangers driving: pothole, debris, animal, fallen tree, flooding, obstruction, ice patch. In MPAI: CAV-TEC V2.0 Road State (Hazard.HazardType).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Hazard"
+  },
+  {
+   "ItemID": "auto-Debris",
+   "Name": "Debris",
+   "Synonyms": [
+    "detritus",
+    "rubble",
+    "rubbish on the road"
+   ],
+   "Text": "Debris: The remains of something that has been destroyed or broken up (Open English WordNet). In MPAI: CAV-TEC V2.0 Road State (Hazard.HazardType).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType 'debris'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Debris"
+  },
+  {
+   "ItemID": "auto-AnimalOnRoad",
+   "Name": "Animal on the road",
+   "Synonyms": [
+    "animal",
+    "creature",
+    "a dog",
+    "a cat",
+    "deer"
+   ],
+   "Text": "Animal on the road: A living organism characterized by voluntary movement (Open English WordNet). In MPAI: CAV-TEC V2.0 Road State (Hazard.HazardType).",
+   "Source": "MPAI CAV-TEC V2.0 - Data Type schemas (RoadState.json Hazard.HazardType 'animal'); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#AnimalOnRoad"
+  },
+  {
+   "ItemID": "auto-ODD",
+   "Name": "Operational design domain",
+   "Synonyms": [
+    "ODD",
+    "can you drive in this",
+    "is it safe to drive",
+    "why can't you go there"
+   ],
+   "Text": "Operational design domain: The conditions (scenery, environment, traffic) under which an automated driving system is designed to operate; outside them it performs a fallback. Not in CAV-TEC V2.0: No Operational Design Domain in CAV-TEC.",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 (ODD); ISO 34503:2023 taxonomy: scenery, environmental conditions, dynamic elements); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ODD"
+  },
+  {
+   "ItemID": "auto-DrivingAutomationLevel",
+   "Name": "Level of driving automation",
+   "Synonyms": [
+    "SAE level",
+    "automation level",
+    "are you self-driving",
+    "is this autonomous",
+    "what level are you",
+    "do you need a driver"
+   ],
+   "Text": "Level of driving automation: One of six levels (0 to 5) by which J3016 classifies how much of the driving a system performs. Not in CAV-TEC V2.0: No level of driving automation in CAV-TEC (CAV Identifier has no field for it).",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 levels 0 to 5; EDMC AUTO DrivingAutomation); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DrivingAutomationLevel"
+  },
+  {
+   "ItemID": "auto-ConditionalDrivingAutomation",
+   "Name": "Level 3 - Conditional driving automation",
+   "Synonyms": [
+    "level 3"
+   ],
+   "Text": "Level 3 - Conditional driving automation: The system drives within its ODD; a fallback-ready user takes over when asked. (MPAI wording of SAE J3016.)",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 level 3; EDMC AUTO ConditionalDrivingAutomation); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ConditionalDrivingAutomation"
+  },
+  {
+   "ItemID": "auto-HighDrivingAutomation",
+   "Name": "Level 4 - High driving automation",
+   "Synonyms": [
+    "level 4"
+   ],
+   "Text": "Level 4 - High driving automation: The system drives and performs its own fallback within its ODD; no driver needed there. (MPAI wording of SAE J3016.)",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 level 4; EDMC AUTO HighDrivingAutomation); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#HighDrivingAutomation"
+  },
+  {
+   "ItemID": "auto-FullDrivingAutomation",
+   "Name": "Level 5 - Full driving automation",
+   "Synonyms": [
+    "level 5"
+   ],
+   "Text": "Level 5 - Full driving automation: As level 4, with no ODD limits. (MPAI wording of SAE J3016.)",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 level 5; EDMC AUTO FullDrivingAutomation); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#FullDrivingAutomation"
+  },
+  {
+   "ItemID": "auto-ADS",
+   "Name": "Automated driving system",
+   "Synonyms": [
+    "ADS",
+    "self-driving system",
+    "autopilot",
+    "self-driving",
+    "autonomous",
+    "who's driving",
+    "the computer drives"
+   ],
+   "Text": "Automated driving system: The hardware and software that perform the whole dynamic driving task on a sustained basis; when it complies with the regulations, the requirement of a driver is deemed satisfied (VC68 Article 34 bis).",
+   "Source": "Convention on Road Traffic, Vienna, 8 November 1968 (United Nations Treaty Series, Chapter XI.B.19), English text (Article 34 bis (ECE/TRANS/WP.1/2020/1/Rev.1); J3016 ADS (levels 3-5)); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ADS"
+  },
+  {
+   "ItemID": "auto-DDTFallback",
+   "Name": "Fallback",
+   "Synonyms": [
+    "what if something goes wrong",
+    "what if you break down",
+    "emergency"
+   ],
+   "Text": "Fallback: The response, by the system or a user, to a system failure or to leaving the ODD, that ends in a minimal risk condition. In MPAI: CAV-TEC V2.0 A M S H C I Message (AMSMessage.FailureID). Not in CAV-TEC V2.0: No fallback or minimal risk manoeuvre in the AMS-HCI Message.",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 (DDT fallback); EDMC AUTO DynamicDrivingTaskFallback); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DDTFallback"
+  },
+  {
+   "ItemID": "auto-MinimalRiskCondition",
+   "Name": "Minimal risk condition",
+   "Synonyms": [
+    "safe stop",
+    "stopped safely",
+    "why did we stop"
+   ],
+   "Text": "Minimal risk condition: A stable, stopped condition the vehicle is brought to, to reduce the risk of a crash when a trip cannot go on. In MPAI: CAV-TEC V2.0 A M S H C I Message.",
+   "Source": "SAE J3016 Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (J3016_202104 (minimal risk condition); EDMC AUTO MinimalRiskCondition); ontology https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#MinimalRiskCondition"
+  }
+ ]
+}
