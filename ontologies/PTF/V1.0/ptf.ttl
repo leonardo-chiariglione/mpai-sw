@@ -1,0 +1,572 @@
+@prefix ptf: <https://ontologies.mpai.community/PTF/V1.0/ptf#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/PTF/V1.0/ptf> a owl:Ontology ; rdfs:label "Ontology of MPAI-PTF V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/PTF/V1.0/ptf> ; owl:versionInfo "1.0" ; owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ;
+    dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/> ; rdfs:comment "Specified by MPAI-PTF V1.0, chapter Ontology. It imports the ontology of MPAI-AIF V3.0 and uses its elements of security. Every element has its source; elements marked MPAI choice say why."@en .
+
+ptf:ProcessInstance a owl:Class ; rdfs:label "Process Instance"@en ; skos:definition "An executable entity performing data processing or AI-based functions whose identity, credentials, and evidence can be verified according to MPAI-PTF; it identifies either an AIM Instance or a Process."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    skos:notation "PTF-PRI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/ProcessInstance.json> ;
+    skos:relatedMatch aif:AIMImplementation .
+ptf:Credential a owl:Class ; rdfs:label "Credential"@en ; skos:definition "A signed object a Trust Operation validates: a Cryptographic Instance Identity, an Instance Credential or a Process Lifecycle Credential."@en ; dcterms:source "MPAI choice: the common class of the three credentials the Trust Operation Taxonomy names (\"ValidateCredential: a credential such as CII, InstanceCredential, or PLC\")"@en .
+ptf:CryptographicInstanceIdentity a owl:Class ; rdfs:label "Cryptographic Instance Identity"@en ; skos:definition "A structured representation of the cryptographic identity of a Process Instance, including its public key and associated metadata."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:subClassOf ptf:Credential ;
+    skos:notation "PTF-CII" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceIdentity.json> .
+ptf:InstanceCredential a owl:Class ; rdfs:label "Instance Credential"@en ; skos:definition "A signed object binding a Process Instance's Cryptographic Instance Identity to a Trust Anchor, asserting identity and validity for a defined time period."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:subClassOf ptf:Credential ;
+    skos:notation "PTF-ICD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/InstanceCredential.json> .
+ptf:ProcessLifecycleCredential a owl:Class ; rdfs:label "Process Lifecycle Credential"@en ; skos:definition "A credential that records and attests to the lifecycle state of a specific Process Instance (e.g., Created, Running, Terminated), with issuer, validity, optional supporting evidence, and a digital signature."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/process-lifecycle-credential/> ;
+    rdfs:subClassOf ptf:Credential ;
+    skos:notation "PTF-PLC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/ProcessLifecycleCredential.json> .
+ptf:TrustAnchor a owl:Class ; rdfs:label "Trust Anchor"@en ; skos:definition "An entity whose public key is trusted to issue or validate Instance Credentials. Trust Anchors form the root of trust in MPAI-PTF."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    skos:notation "PTF-TRA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustAnchor.json> ;
+    skos:closeMatch aif:TrustAuthority .
+ptf:AttestationEvidence a owl:Class ; rdfs:label "Attestation Evidence"@en ; skos:definition "Information describing the state, configuration, or behaviour of a Process Instance, used to support trust decisions; a typed collection of Evidence Items."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    skos:notation "PTF-AEV" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json> ;
+    skos:relatedMatch aif:AttestationService .
+ptf:EvidenceItem a owl:Class ; rdfs:label "Evidence Item"@en ; skos:definition "A single element of Attestation Evidence, identified by a type defined in the Security Evidence Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json> .
+ptf:PolicyBinding a owl:Class ; rdfs:label "Policy Binding"@en ; skos:definition "A structured set of requirements defining the trust conditions that a Process Instance must satisfy, including required algorithms, evidence types, attributes, and trust anchors."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    skos:notation "PTF-PBD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json> .
+ptf:Profile a owl:Class ; rdfs:label "Profile"@en ; skos:definition "A subset of MPAI-PTF functionality defining specific requirements for trust establishment in particular environments."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    skos:notation "PTF-PRO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Profile.json> .
+ptf:BasicProfile a owl:Class ; rdfs:label "Basic Profile"@en ; skos:definition "A Profile of MPAI-PTF specifying the minimum set of identity, credential, and evidence structures required for interoperable trust establishment."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:subClassOf ptf:Profile ;
+    skos:closeMatch aif:Basic .
+ptf:SecurityProfile a owl:Class ; rdfs:label "Security Profile"@en ; skos:definition "A Profile extending the Basic Profile with additional requirements for attestation, evidence freshness, and policy-driven verification."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:subClassOf ptf:Profile ;
+    skos:closeMatch aif:Secure .
+ptf:ProfileType a owl:Class ; rdfs:label "Profile Type"@en ; skos:definition "The kind of a Profile: Deployment, Capability, Verification or Policy Profile."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Profile.json> .
+ptf:InteroperabilityLevel a owl:Class ; rdfs:label "Interoperability Level"@en ; skos:definition "A level indicating the degree to which a Process Instance or trust component conforms to MPAI-PTF and, where applicable, to MPAI Application Standards."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:MutualAuthentication a owl:Class ; rdfs:label "Mutual Authentication"@en ; skos:definition "A trust establishment process in which two Process Instances independently verify each other's identity, credentials, and evidence."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    skos:relatedMatch aif:AuthenticationService .
+ptf:TrustProtocol a owl:Class ; rdfs:label "Trust Protocol"@en ; skos:definition "The set of messages and procedures enabling Process Instances to exchange identity, credentials, evidence, and trust decisions."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:TrustMessage a owl:Class ; rdfs:label "Trust Message"@en ; skos:definition "A signed, structured communication exchanged between entities participating in the MPAI-PTF Trust Framework: a Trust Request or a Trust Response."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-message/> ;
+    skos:notation "PTF-MSG" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json> .
+ptf:TrustRequest a owl:Class ; rdfs:label "Trust Request"@en ; skos:definition "A message sent by a Process Instance containing its identity, credentials, and evidence for evaluation by another Process Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:subClassOf ptf:TrustMessage ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json> .
+ptf:TrustResponse a owl:Class ; rdfs:label "Trust Response"@en ; skos:definition "A message containing the result of evaluating a Trust Request, including acceptance, rejection, or conditional trust, and optionally the responder's identity and credentials."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:subClassOf ptf:TrustMessage ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json> .
+ptf:VerificationPipeline a owl:Class ; rdfs:label "Verification Pipeline"@en ; skos:definition "The ordered set of procedures used to validate identity, credentials, evidence, and policy compliance to derive a Trust Decision."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:TrustDecision a owl:Class ; rdfs:label "Trust Decision"@en ; skos:definition "The outcome of the Verification Pipeline applied to a Trust Request, indicating whether the requester satisfies the responder's Policy Binding."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:TrustOperation a owl:Class ; rdfs:label "Trust Operation"@en ; skos:definition "A structured description of an action performed within the MPAI-PTF Trust Framework that affects trust establishment, verification, or lifecycle management: what occurred, who performed it, when, on what object, and with what outcome."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation/> ;
+    skos:notation "PTF-TRO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperation.json> .
+ptf:FullTrustEnvironment a owl:Class ; rdfs:label "Full-Trust Environment"@en ; skos:definition "An environment in which no Process Instance is implicitly trusted; all trust must be established out-of-band through verification of identity, credentials, evidence, and policy."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    skos:closeMatch aif:ZeroTrust .
+ptf:FullTrustOperation a owl:Class ; rdfs:label "Full-Trust Operation"@en ; skos:definition "Operation happening in a Full-Trust Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:Security a owl:Class ; rdfs:label "Security"@en ; skos:definition "A set of metadata and cryptographic parameters that ensure the identity, secure transmission, integrity, encryption and timestamps of Data exchanged between AIF components."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security/> ;
+    skos:notation "PTF-SEC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Security.json> ;
+    skos:relatedMatch aif:SecurityAbstractionLayer .
+ptf:DataExchangeMetadata a owl:Class ; rdfs:label "Data Exchange Metadata"@en ; skos:definition "Information related to a data instance - provenance, annotations, authorisations, legal status, security - associated with data exchanged between Process Instances after trust has been established; it does not participate in trust establishment."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/data-exchange-metadata/> ;
+    skos:notation "PTF-DEM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json> .
+ptf:ErrorCode a owl:Class ; rdfs:label "Error Code"@en ; skos:definition "An error condition occurring during the execution of PTF components, including trust establishment, verification, and data processing."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/error-code/> ;
+    skos:notation "PTF-ERR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/ErrorCode.json> .
+ptf:SecurityAlgorithm a owl:Class ; rdfs:label "Security Algorithm"@en ; skos:definition "A cryptographic algorithm permitted for use in MPAI-PTF, referenced by a stable identifier of the Security Algorithm Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    skos:notation "PTF-SAT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json> .
+ptf:HashAlgorithm a owl:Class ; rdfs:label "Hash Algorithm"@en ; skos:definition "An allowed hash algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityAlgorithm ;
+    rdfs:subClassOf aif:Hashing ;
+    skos:notation "Hash" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash> .
+ptf:SignatureAlgorithm a owl:Class ; rdfs:label "Signature Algorithm"@en ; skos:definition "An allowed digital signature algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityAlgorithm ;
+    skos:notation "Signature" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature> .
+ptf:MACAlgorithm a owl:Class ; rdfs:label "MAC Algorithm"@en ; skos:definition "An allowed message authentication code algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityAlgorithm ;
+    skos:notation "MAC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC> .
+ptf:EncryptionAlgorithm a owl:Class ; rdfs:label "Encryption Algorithm"@en ; skos:definition "An allowed symmetric encryption algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityAlgorithm ;
+    rdfs:subClassOf aif:SymmetricEncryption ;
+    skos:notation "Encryption" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption> .
+ptf:AEADAlgorithm a owl:Class ; rdfs:label "AEAD Algorithm"@en ; skos:definition "An allowed authenticated-encryption-with-associated-data algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityAlgorithm ;
+    rdfs:subClassOf aif:SymmetricEncryption ;
+    skos:notation "AEAD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD> .
+ptf:KeyExchangeAlgorithm a owl:Class ; rdfs:label "Key Exchange Algorithm"@en ; skos:definition "An allowed key-exchange or key-agreement algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityAlgorithm ;
+    rdfs:subClassOf aif:KeyManagement ;
+    skos:notation "KeyExchange" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange> .
+ptf:HybridAlgorithm a owl:Class ; rdfs:label "Hybrid Algorithm"@en ; skos:definition "An allowed hybrid classical + post-quantum algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityAlgorithm ;
+    skos:notation "Hybrid" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid> .
+ptf:SecurityTechnology a owl:Class ; rdfs:label "Security Technology"@en ; skos:definition "A class of security technology used within the MPAI-PTF Trust Framework, independent of specific algorithms or implementations; the parent classification layer of the Security Algorithms."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    skos:notation "PTF-STT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json> .
+ptf:EvidenceType a owl:Class ; rdfs:label "Evidence Type"@en ; skos:definition "A type of evidence supplied by AIMs and Processes during trust establishment and verification, identified by the Security Evidence Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/> ;
+    skos:notation "PTF-SET" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json> .
+ptf:CryptographicInstanceRole a owl:Class ; rdfs:label "Cryptographic Instance Role"@en ; skos:definition "A role that a Cryptographic Instance Identity may perform within the MPAI-PTF Trust Framework."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    skos:notation "PTF-CIR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json> .
+ptf:TrustOperationType a owl:Class ; rdfs:label "Trust Operation Type"@en ; skos:definition "A trust-related operation that may be performed within the MPAI-PTF Trust Framework."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    skos:notation "PTF-TOT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> .
+ptf:IdentityTechnology a owl:Class ; rdfs:label "Identity Technology"@en ; skos:definition "Technologies used to establish or verify identity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityTechnology ;
+    skos:notation "Identity" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:AuthenticationTechnology a owl:Class ; rdfs:label "Authentication Technology"@en ; skos:definition "Technologies used to authenticate an entity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityTechnology ;
+    skos:notation "Authentication" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> .
+ptf:AuthorizationTechnology a owl:Class ; rdfs:label "Authorization Technology"@en ; skos:definition "Technologies used to express or enforce authorization."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityTechnology ;
+    skos:notation "Authorization" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:IntegrityTechnology a owl:Class ; rdfs:label "Integrity Technology"@en ; skos:definition "Technologies providing data or message integrity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityTechnology ;
+    skos:notation "Integrity" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> .
+ptf:ConfidentialityTechnology a owl:Class ; rdfs:label "Confidentiality Technology"@en ; skos:definition "Technologies providing confidentiality protection."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityTechnology ;
+    skos:notation "Confidentiality" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> .
+ptf:FreshnessReplayProtectionTechnology a owl:Class ; rdfs:label "Freshness and Replay Protection Technology"@en ; skos:definition "Technologies preventing replay attacks and ensuring freshness."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityTechnology ;
+    skos:notation "FreshnessReplayProtection" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection> .
+ptf:AttestationTechnology a owl:Class ; rdfs:label "Attestation Technology"@en ; skos:definition "Technologies providing attestation of execution environment or system state."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityTechnology ;
+    skos:notation "Attestation" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation> .
+ptf:AuditabilityTechnology a owl:Class ; rdfs:label "Auditability Technology"@en ; skos:definition "Technologies supporting tamper-evident auditability."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityTechnology ;
+    skos:notation "Auditability" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability> .
+ptf:InfrastructureAbstractionTechnology a owl:Class ; rdfs:label "Infrastructure Abstraction Technology"@en ; skos:definition "Technologies abstracting or isolating infrastructure environments."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:subClassOf ptf:SecurityTechnology ;
+    skos:notation "InfrastructureAbstraction" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction> .
+
+ptf:hasIdentity a owl:ObjectProperty ; rdfs:label "has identity"@en ; rdfs:domain ptf:ProcessInstance ; rdfs:range ptf:CryptographicInstanceIdentity ; skos:definition "A Process Instance has a Cryptographic Instance Identity: its public key and associated metadata."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceIdentity.json> .
+ptf:bindsIdentity a owl:ObjectProperty ; rdfs:label "binds"@en ; rdfs:domain ptf:InstanceCredential ; rdfs:range ptf:CryptographicInstanceIdentity ; skos:definition "An Instance Credential binds a Process Instance's Cryptographic Instance Identity to a Trust Anchor."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/InstanceCredential.json> .
+ptf:issuedBy a owl:ObjectProperty ; rdfs:label "is issued by"@en ; rdfs:domain ptf:InstanceCredential ; rdfs:range ptf:TrustAnchor ; skos:definition "An Instance Credential is issued by a Trust Anchor, whose public key is trusted to issue it."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/InstanceCredential.json> .
+ptf:recordsLifecycleOf a owl:ObjectProperty ; rdfs:label "records the lifecycle of"@en ; rdfs:domain ptf:ProcessLifecycleCredential ; rdfs:range ptf:ProcessInstance ; skos:definition "A Process Lifecycle Credential records the lifecycle state of a Process Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/process-lifecycle-credential/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/ProcessLifecycleCredential.json> .
+ptf:describesInstance a owl:ObjectProperty ; rdfs:label "describes"@en ; rdfs:domain ptf:AttestationEvidence ; rdfs:range ptf:ProcessInstance ; skos:definition "Attestation Evidence describes the state, configuration, or behaviour of a Process Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json> .
+ptf:hasItem a owl:ObjectProperty ; rdfs:label "has Evidence Item"@en ; rdfs:domain ptf:AttestationEvidence ; rdfs:range ptf:EvidenceItem ; skos:definition "Attestation Evidence is a collection of Evidence Items."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/attestation-evidence/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json> .
+ptf:ofEvidenceType a owl:ObjectProperty ; rdfs:label "is of type"@en ; rdfs:domain ptf:EvidenceItem ; rdfs:range ptf:EvidenceType ; skos:definition "An Evidence Item is identified by a type of the Security Evidence Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json> .
+ptf:hasRole a owl:ObjectProperty ; rdfs:label "has role"@en ; rdfs:domain ptf:CryptographicInstanceIdentity ; rdfs:range ptf:CryptographicInstanceRole ; skos:definition "A Cryptographic Instance Identity performs roles in trust, security and attestation operations."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceIdentity.json> .
+ptf:usesAlgorithm a owl:ObjectProperty ; rdfs:label "uses algorithm"@en ; rdfs:domain ptf:CryptographicInstanceIdentity ; rdfs:range ptf:SecurityAlgorithm ; skos:definition "A Cryptographic Instance Identity, an Instance Credential or Attestation Evidence declares the algorithms it uses."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceIdentity.json> .
+ptf:requiresAlgorithm a owl:ObjectProperty ; rdfs:label "requires algorithm"@en ; rdfs:domain ptf:PolicyBinding ; rdfs:range ptf:SecurityAlgorithm ; skos:definition "A Policy Binding (and a Profile) declares the algorithms it requires."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json> .
+ptf:requiresEvidence a owl:ObjectProperty ; rdfs:label "requires evidence"@en ; rdfs:domain ptf:PolicyBinding ; rdfs:range ptf:EvidenceType ; skos:definition "A Policy Binding (and a Profile) declares the evidence types it requires."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json> .
+ptf:requiresAnchor a owl:ObjectProperty ; rdfs:label "requires Trust Anchor"@en ; rdfs:domain ptf:PolicyBinding ; rdfs:range ptf:TrustAnchor ; skos:definition "A Policy Binding names the Trust Anchors it accepts."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json> .
+ptf:bindsPolicyTo a owl:ObjectProperty ; rdfs:label "binds a policy to"@en ; rdfs:domain ptf:PolicyBinding ; rdfs:range ptf:ProcessInstance ; skos:definition "A Policy Binding binds a policy to an AIM Instance, a Process Instance or an Instance Credential."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/policy-binding/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json> .
+ptf:hasProfileType a owl:ObjectProperty ; rdfs:label "is of type"@en ; rdfs:domain ptf:Profile ; rdfs:range ptf:ProfileType ; skos:definition "A Profile is a Deployment, Capability, Verification or Policy Profile."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Profile.json> .
+ptf:extendsProfile a owl:ObjectProperty ; rdfs:label "extends"@en ; rdfs:domain ptf:SecurityProfile ; rdfs:range ptf:BasicProfile ; skos:definition "The Security Profile extends the Basic Profile."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:carries a owl:ObjectProperty ; rdfs:label "carries"@en ; rdfs:domain ptf:TrustRequest ; rdfs:range ptf:Credential ; skos:definition "A Trust Request contains the identity, credentials, and evidence of the requester."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json> .
+ptf:carriesEvidence a owl:ObjectProperty ; rdfs:label "carries evidence"@en ; rdfs:domain ptf:TrustRequest ; rdfs:range ptf:AttestationEvidence ; skos:definition "A Trust Request contains the evidence of the requester."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json> .
+ptf:answers a owl:ObjectProperty ; rdfs:label "answers"@en ; rdfs:domain ptf:TrustResponse ; rdfs:range ptf:TrustRequest ; skos:definition "A Trust Response contains the result of evaluating a Trust Request."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json> .
+ptf:derives a owl:ObjectProperty ; rdfs:label "derives"@en ; rdfs:domain ptf:VerificationPipeline ; rdfs:range ptf:TrustDecision ; skos:definition "The Verification Pipeline validates identity, credentials, evidence, and policy compliance to derive a Trust Decision."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:against a owl:ObjectProperty ; rdfs:label "is taken against"@en ; rdfs:domain ptf:TrustDecision ; rdfs:range ptf:PolicyBinding ; skos:definition "A Trust Decision says whether the requester satisfies the responder's Policy Binding."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:ofOperationType a owl:ObjectProperty ; rdfs:label "is of type"@en ; rdfs:domain ptf:TrustOperation ; rdfs:range ptf:TrustOperationType ; skos:definition "A Trust Operation is of one of the types of the Trust Operation Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperation.json> .
+ptf:groupsAlgorithm a owl:ObjectProperty ; rdfs:label "groups"@en ; rdfs:domain ptf:SecurityTechnology ; rdfs:range ptf:SecurityAlgorithm ; skos:definition "A Security Technology is the parent class of the Security Algorithms that implement it."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json> .
+ptf:protects a owl:ObjectProperty ; rdfs:label "protects"@en ; rdfs:domain ptf:Security ; rdfs:range ptf:DataExchangeMetadata ; skos:definition "Security ensures the identity, secure transmission, integrity, encryption and timestamps of Data exchanged after trust is established."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Security.json> .
+ptf:inEnvironment a owl:ObjectProperty ; rdfs:label "happens in"@en ; rdfs:domain ptf:FullTrustOperation ; rdfs:range ptf:FullTrustEnvironment ; skos:definition "A Full-Trust Operation happens in a Full-Trust Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:protectsBout a owl:ObjectProperty ; rdfs:label "is protected by the Verification Pipeline"@en ; rdfs:domain aif:Bout ; rdfs:range ptf:VerificationPipeline ; skos:definition "A Bout is a Data Exchange, protected as the Verification Pipeline specifies; it may be given by the holder of an Instance Credential issued by the receiving Controller."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> .
+ptf:combines a owl:ObjectProperty ; rdfs:label "combines"@en ; rdfs:domain ptf:HybridAlgorithm ; rdfs:range ptf:SecurityAlgorithm ; skos:definition "A hybrid algorithm combines a classical and a post-quantum algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid> .
+
+ptf:HashSha256 a owl:NamedIndividual, ptf:HashAlgorithm ; rdfs:label "PTF-ALGO-HASH-SHA256"@en ; skos:notation "PTF-ALGO-HASH-SHA256" ; skos:definition "SHA-256 hash algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash> .
+ptf:HashSha384 a owl:NamedIndividual, ptf:HashAlgorithm ; rdfs:label "PTF-ALGO-HASH-SHA384"@en ; skos:notation "PTF-ALGO-HASH-SHA384" ; skos:definition "SHA-384 hash algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash> .
+ptf:HashSha512 a owl:NamedIndividual, ptf:HashAlgorithm ; rdfs:label "PTF-ALGO-HASH-SHA512"@en ; skos:notation "PTF-ALGO-HASH-SHA512" ; skos:definition "SHA-512 hash algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash> .
+ptf:HashSha3256 a owl:NamedIndividual, ptf:HashAlgorithm ; rdfs:label "PTF-ALGO-HASH-SHA3-256"@en ; skos:notation "PTF-ALGO-HASH-SHA3-256" ; skos:definition "SHA-3-256 hash algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash> .
+ptf:HashSha3512 a owl:NamedIndividual, ptf:HashAlgorithm ; rdfs:label "PTF-ALGO-HASH-SHA3-512"@en ; skos:notation "PTF-ALGO-HASH-SHA3-512" ; skos:definition "SHA-3-512 hash algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash> .
+ptf:HashBlake3 a owl:NamedIndividual, ptf:HashAlgorithm ; rdfs:label "PTF-ALGO-HASH-BLAKE3"@en ; skos:notation "PTF-ALGO-HASH-BLAKE3" ; skos:definition "BLAKE3 hash algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash> .
+ptf:HashCustom a owl:NamedIndividual, ptf:HashAlgorithm ; rdfs:label "PTF-ALGO-HASH-CUSTOM"@en ; skos:notation "PTF-ALGO-HASH-CUSTOM" ; skos:definition "Implementation-specific hash algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash> .
+ptf:SigEd25519 a owl:NamedIndividual, ptf:SignatureAlgorithm ; rdfs:label "PTF-ALGO-SIG-ED25519"@en ; skos:notation "PTF-ALGO-SIG-ED25519" ; skos:definition "Ed25519 signature algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature> .
+ptf:SigEcdsaP256Sha256 a owl:NamedIndividual, ptf:SignatureAlgorithm ; rdfs:label "PTF-ALGO-SIG-ECDSA-P256-SHA256"@en ; skos:notation "PTF-ALGO-SIG-ECDSA-P256-SHA256" ; skos:definition "ECDSA P-256 with SHA-256."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature> .
+ptf:SigEcdsaP384Sha384 a owl:NamedIndividual, ptf:SignatureAlgorithm ; rdfs:label "PTF-ALGO-SIG-ECDSA-P384-SHA384"@en ; skos:notation "PTF-ALGO-SIG-ECDSA-P384-SHA384" ; skos:definition "ECDSA P-384 with SHA-384."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature> .
+ptf:SigRsaPssSha256 a owl:NamedIndividual, ptf:SignatureAlgorithm ; rdfs:label "PTF-ALGO-SIG-RSA-PSS-SHA256"@en ; skos:notation "PTF-ALGO-SIG-RSA-PSS-SHA256" ; skos:definition "RSA-PSS using SHA-256."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature> .
+ptf:SigRsaPssSha384 a owl:NamedIndividual, ptf:SignatureAlgorithm ; rdfs:label "PTF-ALGO-SIG-RSA-PSS-SHA384"@en ; skos:notation "PTF-ALGO-SIG-RSA-PSS-SHA384" ; skos:definition "RSA-PSS using SHA-384."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature> .
+ptf:SigDilithium2 a owl:NamedIndividual, ptf:SignatureAlgorithm ; rdfs:label "PTF-ALGO-SIG-DILITHIUM2"@en ; skos:notation "PTF-ALGO-SIG-DILITHIUM2" ; skos:definition "Dilithium-2 post-quantum signature algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature> .
+ptf:SigFalcon512 a owl:NamedIndividual, ptf:SignatureAlgorithm ; rdfs:label "PTF-ALGO-SIG-FALCON512"@en ; skos:notation "PTF-ALGO-SIG-FALCON512" ; skos:definition "Falcon-512 post-quantum signature algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature> .
+ptf:SigCustom a owl:NamedIndividual, ptf:SignatureAlgorithm ; rdfs:label "PTF-ALGO-SIG-CUSTOM"@en ; skos:notation "PTF-ALGO-SIG-CUSTOM" ; skos:definition "Implementation-specific signature algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature> .
+ptf:MacHmacSha256 a owl:NamedIndividual, ptf:MACAlgorithm ; rdfs:label "PTF-ALGO-MAC-HMAC-SHA256"@en ; skos:notation "PTF-ALGO-MAC-HMAC-SHA256" ; skos:definition "HMAC using SHA-256."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC> .
+ptf:MacHmacSha384 a owl:NamedIndividual, ptf:MACAlgorithm ; rdfs:label "PTF-ALGO-MAC-HMAC-SHA384"@en ; skos:notation "PTF-ALGO-MAC-HMAC-SHA384" ; skos:definition "HMAC using SHA-384."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC> .
+ptf:MacCmacAes a owl:NamedIndividual, ptf:MACAlgorithm ; rdfs:label "PTF-ALGO-MAC-CMAC-AES"@en ; skos:notation "PTF-ALGO-MAC-CMAC-AES" ; skos:definition "CMAC using AES."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC> .
+ptf:MacCustom a owl:NamedIndividual, ptf:MACAlgorithm ; rdfs:label "PTF-ALGO-MAC-CUSTOM"@en ; skos:notation "PTF-ALGO-MAC-CUSTOM" ; skos:definition "Implementation-specific MAC algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC> .
+ptf:EncAes256Cbc a owl:NamedIndividual, ptf:EncryptionAlgorithm ; rdfs:label "PTF-ALGO-ENC-AES-256-CBC"@en ; skos:notation "PTF-ALGO-ENC-AES-256-CBC" ; skos:definition "AES-256-CBC encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption> .
+ptf:EncAes256Ctr a owl:NamedIndividual, ptf:EncryptionAlgorithm ; rdfs:label "PTF-ALGO-ENC-AES-256-CTR"@en ; skos:notation "PTF-ALGO-ENC-AES-256-CTR" ; skos:definition "AES-256-CTR encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption> .
+ptf:EncChacha20 a owl:NamedIndividual, ptf:EncryptionAlgorithm ; rdfs:label "PTF-ALGO-ENC-CHACHA20"@en ; skos:notation "PTF-ALGO-ENC-CHACHA20" ; skos:definition "ChaCha20 encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption> .
+ptf:EncCustom a owl:NamedIndividual, ptf:EncryptionAlgorithm ; rdfs:label "PTF-ALGO-ENC-CUSTOM"@en ; skos:notation "PTF-ALGO-ENC-CUSTOM" ; skos:definition "Implementation-specific encryption algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption> .
+ptf:AeadAes256Gcm a owl:NamedIndividual, ptf:AEADAlgorithm ; rdfs:label "PTF-ALGO-AEAD-AES-256-GCM"@en ; skos:notation "PTF-ALGO-AEAD-AES-256-GCM" ; skos:definition "AES-256-GCM authenticated encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD> .
+ptf:AeadChacha20Poly1305 a owl:NamedIndividual, ptf:AEADAlgorithm ; rdfs:label "PTF-ALGO-AEAD-CHACHA20-POLY1305"@en ; skos:notation "PTF-ALGO-AEAD-CHACHA20-POLY1305" ; skos:definition "ChaCha20-Poly1305 authenticated encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD> .
+ptf:AeadCustom a owl:NamedIndividual, ptf:AEADAlgorithm ; rdfs:label "PTF-ALGO-AEAD-CUSTOM"@en ; skos:notation "PTF-ALGO-AEAD-CUSTOM" ; skos:definition "Implementation-specific AEAD algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD> .
+ptf:KxX25519 a owl:NamedIndividual, ptf:KeyExchangeAlgorithm ; rdfs:label "PTF-ALGO-KX-X25519"@en ; skos:notation "PTF-ALGO-KX-X25519" ; skos:definition "X25519 key exchange."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange> .
+ptf:KxEcdhP256 a owl:NamedIndividual, ptf:KeyExchangeAlgorithm ; rdfs:label "PTF-ALGO-KX-ECDH-P256"@en ; skos:notation "PTF-ALGO-KX-ECDH-P256" ; skos:definition "ECDH using P-256."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange> .
+ptf:KxEcdhP384 a owl:NamedIndividual, ptf:KeyExchangeAlgorithm ; rdfs:label "PTF-ALGO-KX-ECDH-P384"@en ; skos:notation "PTF-ALGO-KX-ECDH-P384" ; skos:definition "ECDH using P-384."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange> .
+ptf:KxKyber512 a owl:NamedIndividual, ptf:KeyExchangeAlgorithm ; rdfs:label "PTF-ALGO-KX-KYBER512"@en ; skos:notation "PTF-ALGO-KX-KYBER512" ; skos:definition "Kyber-512 post-quantum key encapsulation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange> .
+ptf:KxCustom a owl:NamedIndividual, ptf:KeyExchangeAlgorithm ; rdfs:label "PTF-ALGO-KX-CUSTOM"@en ; skos:notation "PTF-ALGO-KX-CUSTOM" ; skos:definition "Implementation-specific key-exchange algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange> .
+ptf:HybridX25519Kyber512 a owl:NamedIndividual, ptf:HybridAlgorithm ; rdfs:label "PTF-ALGO-HYBRID-X25519-KYBER512"@en ; skos:notation "PTF-ALGO-HYBRID-X25519-KYBER512" ; skos:definition "Hybrid X25519 + Kyber-512."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid> ;
+    ptf:combines ptf:KxX25519 ;
+    ptf:combines ptf:KxKyber512 .
+ptf:HybridEcdhP256Dilithium2 a owl:NamedIndividual, ptf:HybridAlgorithm ; rdfs:label "PTF-ALGO-HYBRID-ECDH-P256-DILITHIUM2"@en ; skos:notation "PTF-ALGO-HYBRID-ECDH-P256-DILITHIUM2" ; skos:definition "Hybrid ECDH-P256 + Dilithium-2."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid> ;
+    ptf:combines ptf:KxEcdhP256 ;
+    ptf:combines ptf:SigDilithium2 .
+ptf:HybridCustom a owl:NamedIndividual, ptf:HybridAlgorithm ; rdfs:label "PTF-ALGO-HYBRID-CUSTOM"@en ; skos:notation "PTF-ALGO-HYBRID-CUSTOM" ; skos:definition "Implementation-specific hybrid algorithm."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid> .
+ptf:TechPkiX509 a owl:NamedIndividual, ptf:IdentityTechnology ; rdfs:label "PKI-X509"@en ; skos:notation "PKI-X509" ; skos:definition "X.509 Public Key Infrastructure identity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:TechDidW3c a owl:NamedIndividual, ptf:IdentityTechnology ; rdfs:label "DID-W3C"@en ; skos:notation "DID-W3C" ; skos:definition "W3C Decentralized Identifier identity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:TechVerifiableCredentials a owl:NamedIndividual, ptf:IdentityTechnology ; rdfs:label "VerifiableCredentials"@en ; skos:notation "VerifiableCredentials" ; skos:definition "W3C Verifiable Credentials for identity claims."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:TechSpiffe a owl:NamedIndividual, ptf:IdentityTechnology ; rdfs:label "SPIFFE"@en ; skos:notation "SPIFFE" ; skos:definition "SPIFFE identity framework."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:TechTpmIdentity a owl:NamedIndividual, ptf:IdentityTechnology ; rdfs:label "TPM-Identity"@en ; skos:notation "TPM-Identity" ; skos:definition "TPM-backed hardware identity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:TechSecureEnclaveIdentity a owl:NamedIndividual, ptf:IdentityTechnology ; rdfs:label "SecureEnclave-Identity"@en ; skos:notation "SecureEnclave-Identity" ; skos:definition "Identity derived from hardware secure enclave."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:TechWebAuthnFido2 a owl:NamedIndividual, ptf:IdentityTechnology ; rdfs:label "WebAuthn-FIDO2"@en ; skos:notation "WebAuthn-FIDO2" ; skos:definition "WebAuthn/FIDO2 identity authentication."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:TechPskIdentity a owl:NamedIndividual, ptf:IdentityTechnology ; rdfs:label "PSK-Identity"@en ; skos:notation "PSK-Identity" ; skos:definition "Pre-shared key identity method."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:TechIdentityCustom a owl:NamedIndividual, ptf:IdentityTechnology ; rdfs:label "Custom"@en ; skos:notation "Custom" ; skos:definition "Implementation-specific identity technology."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity> .
+ptf:TechMtls a owl:NamedIndividual, ptf:AuthenticationTechnology, ptf:ConfidentialityTechnology ; rdfs:label "mTLS"@en ; skos:notation "mTLS" ; skos:definition "Mutual TLS authentication. Mutual TLS with confidentiality."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> ;
+    skos:relatedMatch aif:CertificateBasedAuthentication .
+ptf:TechOAuth2 a owl:NamedIndividual, ptf:AuthenticationTechnology ; rdfs:label "OAuth2"@en ; skos:notation "OAuth2" ; skos:definition "OAuth 2.0 authentication."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> ;
+    skos:relatedMatch aif:TokenAuthentication .
+ptf:TechOpenIDConnect a owl:NamedIndividual, ptf:AuthenticationTechnology ; rdfs:label "OpenID-Connect"@en ; skos:notation "OpenID-Connect" ; skos:definition "OpenID Connect authentication."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> ;
+    skos:relatedMatch aif:TokenAuthentication .
+ptf:TechJwtJws a owl:NamedIndividual, ptf:AuthenticationTechnology ; rdfs:label "JWT-JWS"@en ; skos:notation "JWT-JWS" ; skos:definition "Authentication via signed JWT/JWS tokens."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> ;
+    skos:relatedMatch aif:TokenAuthentication .
+ptf:TechKerberos a owl:NamedIndividual, ptf:AuthenticationTechnology ; rdfs:label "Kerberos"@en ; skos:notation "Kerberos" ; skos:definition "Kerberos ticket-based authentication."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> ;
+    skos:relatedMatch aif:TokenAuthentication .
+ptf:TechSasl a owl:NamedIndividual, ptf:AuthenticationTechnology ; rdfs:label "SASL"@en ; skos:notation "SASL" ; skos:definition "SASL authentication mechanisms."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> .
+ptf:TechHardwareSecurityKeys a owl:NamedIndividual, ptf:AuthenticationTechnology ; rdfs:label "HardwareSecurityKeys"@en ; skos:notation "HardwareSecurityKeys" ; skos:definition "Hardware key-based authentication (e.g., FIDO/U2F keys)."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> .
+ptf:TechTpmAttestation a owl:NamedIndividual, ptf:AuthenticationTechnology ; rdfs:label "TPM-Attestation"@en ; skos:notation "TPM-Attestation" ; skos:definition "TPM-based authentication via attestation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> .
+ptf:TechTeeAttestation a owl:NamedIndividual, ptf:AuthenticationTechnology ; rdfs:label "TEE-Attestation"@en ; skos:notation "TEE-Attestation" ; skos:definition "Trusted Execution Environment attestation authentication."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> .
+ptf:TechAuthenticationCustom a owl:NamedIndividual, ptf:AuthenticationTechnology ; rdfs:label "Custom"@en ; skos:notation "Custom" ; skos:definition "Implementation-specific authentication technology."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication> .
+ptf:TechOAuth2Scopes a owl:NamedIndividual, ptf:AuthorizationTechnology ; rdfs:label "OAuth2-Scopes"@en ; skos:notation "OAuth2-Scopes" ; skos:definition "OAuth 2.0 scope-based authorization."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:TechOpaRego a owl:NamedIndividual, ptf:AuthorizationTechnology ; rdfs:label "OPA-Rego"@en ; skos:notation "OPA-Rego" ; skos:definition "Authorization policies defined in OPA Rego."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:TechXacml a owl:NamedIndividual, ptf:AuthorizationTechnology ; rdfs:label "XACML"@en ; skos:notation "XACML" ; skos:definition "XACML authorization framework."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:TechRbac a owl:NamedIndividual, ptf:AuthorizationTechnology ; rdfs:label "RBAC"@en ; skos:notation "RBAC" ; skos:definition "Role-Based Access Control."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:TechAbac a owl:NamedIndividual, ptf:AuthorizationTechnology ; rdfs:label "ABAC"@en ; skos:notation "ABAC" ; skos:definition "Attribute-Based Access Control."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:TechPbac a owl:NamedIndividual, ptf:AuthorizationTechnology ; rdfs:label "PBAC"@en ; skos:notation "PBAC" ; skos:definition "Policy-Based Access Control."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:TechMicrosegmentation a owl:NamedIndividual, ptf:AuthorizationTechnology ; rdfs:label "Microsegmentation"@en ; skos:notation "Microsegmentation" ; skos:definition "Authorization via microsegmented network boundaries."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:TechServiceMeshAuthorization a owl:NamedIndividual, ptf:AuthorizationTechnology ; rdfs:label "ServiceMesh-Authorization"@en ; skos:notation "ServiceMesh-Authorization" ; skos:definition "Service mesh-enforced authorization."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:TechAuthorizationCustom a owl:NamedIndividual, ptf:AuthorizationTechnology ; rdfs:label "Custom"@en ; skos:notation "Custom" ; skos:definition "Implementation-specific authorization technology."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization> .
+ptf:TechSha256 a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "SHA-256"@en ; skos:notation "SHA-256" ; skos:definition "SHA-256 hashing for integrity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> ;
+    ptf:groupsAlgorithm ptf:HashSha256 .
+ptf:TechSha384 a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "SHA-384"@en ; skos:notation "SHA-384" ; skos:definition "SHA-384 hashing for integrity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> ;
+    ptf:groupsAlgorithm ptf:HashSha384 .
+ptf:TechSha512 a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "SHA-512"@en ; skos:notation "SHA-512" ; skos:definition "SHA-512 hashing for integrity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> ;
+    ptf:groupsAlgorithm ptf:HashSha512 .
+ptf:TechBlake3 a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "BLAKE3"@en ; skos:notation "BLAKE3" ; skos:definition "BLAKE3 hashing for integrity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> ;
+    ptf:groupsAlgorithm ptf:HashBlake3 .
+ptf:TechHmac a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "HMAC"@en ; skos:notation "HMAC" ; skos:definition "Hash-based Message Authentication Code."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> ;
+    ptf:groupsAlgorithm ptf:MacHmacSha256 ;
+    ptf:groupsAlgorithm ptf:MacHmacSha384 .
+ptf:TechRsaPss a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "RSA-PSS"@en ; skos:notation "RSA-PSS" ; skos:definition "RSA-PSS signature for integrity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> ;
+    ptf:groupsAlgorithm ptf:SigRsaPssSha256 ;
+    ptf:groupsAlgorithm ptf:SigRsaPssSha384 .
+ptf:TechEcdsaP256 a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "ECDSA-P256"@en ; skos:notation "ECDSA-P256" ; skos:definition "ECDSA P-256 signature for integrity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> ;
+    ptf:groupsAlgorithm ptf:SigEcdsaP256Sha256 .
+ptf:TechEd25519 a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "Ed25519"@en ; skos:notation "Ed25519" ; skos:definition "Ed25519 signature for integrity."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> ;
+    ptf:groupsAlgorithm ptf:SigEd25519 .
+ptf:TechMerkleTree a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "MerkleTree"@en ; skos:notation "MerkleTree" ; skos:definition "Merkle tree-based integrity checking."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> .
+ptf:TechAeadIntegrity a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "AEAD-Integrity"@en ; skos:notation "AEAD-Integrity" ; skos:definition "Integrity from AEAD authenticated encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> ;
+    ptf:groupsAlgorithm ptf:AeadAes256Gcm ;
+    ptf:groupsAlgorithm ptf:AeadChacha20Poly1305 .
+ptf:TechIntegrityCustom a owl:NamedIndividual, ptf:IntegrityTechnology ; rdfs:label "Custom"@en ; skos:notation "Custom" ; skos:definition "Implementation-specific integrity method."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity> .
+ptf:TechTls13 a owl:NamedIndividual, ptf:ConfidentialityTechnology ; rdfs:label "TLS-1.3"@en ; skos:notation "TLS-1.3" ; skos:definition "TLS 1.3 protocol for confidentiality."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> .
+ptf:TechAes256Gcm a owl:NamedIndividual, ptf:ConfidentialityTechnology ; rdfs:label "AES-256-GCM"@en ; skos:notation "AES-256-GCM" ; skos:definition "AES-256-GCM authenticated encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> ;
+    ptf:groupsAlgorithm ptf:AeadAes256Gcm .
+ptf:TechChaCha20Poly1305 a owl:NamedIndividual, ptf:ConfidentialityTechnology ; rdfs:label "ChaCha20-Poly1305"@en ; skos:notation "ChaCha20-Poly1305" ; skos:definition "ChaCha20-Poly1305 authenticated encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> ;
+    ptf:groupsAlgorithm ptf:AeadChacha20Poly1305 .
+ptf:TechRsaOaep a owl:NamedIndividual, ptf:ConfidentialityTechnology ; rdfs:label "RSA-OAEP"@en ; skos:notation "RSA-OAEP" ; skos:definition "RSA-OAEP encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> ;
+    skos:relatedMatch aif:AsymmetricEncryption .
+ptf:TechEndToEndEncryption a owl:NamedIndividual, ptf:ConfidentialityTechnology ; rdfs:label "EndToEndEncryption"@en ; skos:notation "EndToEndEncryption" ; skos:definition "End-to-end encrypted communication."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> .
+ptf:TechTeeConfidentialCompute a owl:NamedIndividual, ptf:ConfidentialityTechnology ; rdfs:label "TEE-ConfidentialCompute"@en ; skos:notation "TEE-ConfidentialCompute" ; skos:definition "Confidential computing inside a TEE."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> .
+ptf:TechHomomorphicEncryption a owl:NamedIndividual, ptf:ConfidentialityTechnology ; rdfs:label "HomomorphicEncryption"@en ; skos:notation "HomomorphicEncryption" ; skos:definition "Confidential computation via homomorphic encryption."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> .
+ptf:TechSmpc a owl:NamedIndividual, ptf:ConfidentialityTechnology ; rdfs:label "SMPC"@en ; skos:notation "SMPC" ; skos:definition "Secure multiparty computation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> .
+ptf:TechConfidentialityCustom a owl:NamedIndividual, ptf:ConfidentialityTechnology ; rdfs:label "Custom"@en ; skos:notation "Custom" ; skos:definition "Implementation-specific confidentiality mechanism."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality> .
+ptf:TechNonces a owl:NamedIndividual, ptf:FreshnessReplayProtectionTechnology ; rdfs:label "Nonces"@en ; skos:notation "Nonces" ; skos:definition "Replay protection via nonces."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection> .
+ptf:TechTimestamps a owl:NamedIndividual, ptf:FreshnessReplayProtectionTechnology ; rdfs:label "Timestamps"@en ; skos:notation "Timestamps" ; skos:definition "Replay protection via timestamps."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection> .
+ptf:TechMonotonicCounters a owl:NamedIndividual, ptf:FreshnessReplayProtectionTechnology ; rdfs:label "MonotonicCounters"@en ; skos:notation "MonotonicCounters" ; skos:definition "Replay protection with monotonic counters."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection> .
+ptf:TechSequenceNumbers a owl:NamedIndividual, ptf:FreshnessReplayProtectionTechnology ; rdfs:label "SequenceNumbers"@en ; skos:notation "SequenceNumbers" ; skos:definition "Replay protection via sequence numbers."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection> .
+ptf:TechAntiReplayWindows a owl:NamedIndividual, ptf:FreshnessReplayProtectionTechnology ; rdfs:label "AntiReplayWindows"@en ; skos:notation "AntiReplayWindows" ; skos:definition "Replay protection via sliding windows."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection> .
+ptf:TechChannelBinding a owl:NamedIndividual, ptf:FreshnessReplayProtectionTechnology ; rdfs:label "ChannelBinding"@en ; skos:notation "ChannelBinding" ; skos:definition "Replay protection via binding data to the channel."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection> .
+ptf:TechFreshnessReplayProtectionCustom a owl:NamedIndividual, ptf:FreshnessReplayProtectionTechnology ; rdfs:label "Custom"@en ; skos:notation "Custom" ; skos:definition "Implementation-specific replay protection technology."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection> .
+ptf:TechTpmRemoteAttestation a owl:NamedIndividual, ptf:AttestationTechnology ; rdfs:label "TPM-RemoteAttestation"@en ; skos:notation "TPM-RemoteAttestation" ; skos:definition "TPM remote attestation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation> ;
+    skos:relatedMatch aif:AttestationService .
+ptf:TechTeeSgxAttestation a owl:NamedIndividual, ptf:AttestationTechnology ; rdfs:label "TEE-SGX-Attestation"@en ; skos:notation "TEE-SGX-Attestation" ; skos:definition "Intel SGX attestation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation> ;
+    skos:relatedMatch aif:AttestationService .
+ptf:TechTeeSevAttestation a owl:NamedIndividual, ptf:AttestationTechnology ; rdfs:label "TEE-SEV-Attestation"@en ; skos:notation "TEE-SEV-Attestation" ; skos:definition "AMD SEV attestation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation> ;
+    skos:relatedMatch aif:AttestationService .
+ptf:TechTeeTrustZoneAttestation a owl:NamedIndividual, ptf:AttestationTechnology ; rdfs:label "TEE-TrustZone-Attestation"@en ; skos:notation "TEE-TrustZone-Attestation" ; skos:definition "ARM TrustZone attestation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation> ;
+    skos:relatedMatch aif:AttestationService .
+ptf:TechRuntimeIntegrityChecks a owl:NamedIndividual, ptf:AttestationTechnology ; rdfs:label "RuntimeIntegrityChecks"@en ; skos:notation "RuntimeIntegrityChecks" ; skos:definition "Runtime integrity verification mechanisms."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation> .
+ptf:TechRemoteMeasurementProtocols a owl:NamedIndividual, ptf:AttestationTechnology ; rdfs:label "RemoteMeasurementProtocols"@en ; skos:notation "RemoteMeasurementProtocols" ; skos:definition "Remote measurement-based integrity and attestation protocols."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation> .
+ptf:TechAttestationCustom a owl:NamedIndividual, ptf:AttestationTechnology ; rdfs:label "Custom"@en ; skos:notation "Custom" ; skos:definition "Implementation-specific attestation technology."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation> .
+ptf:TechTamperEvidentLogs a owl:NamedIndividual, ptf:AuditabilityTechnology ; rdfs:label "TamperEvidentLogs"@en ; skos:notation "TamperEvidentLogs" ; skos:definition "Logs designed to show tampering."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability> .
+ptf:TechWormStorage a owl:NamedIndividual, ptf:AuditabilityTechnology ; rdfs:label "WORM-Storage"@en ; skos:notation "WORM-Storage" ; skos:definition "Write-Once-Read-Many immutable storage."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability> .
+ptf:TechSignedLoggingRfc5848 a owl:NamedIndividual, ptf:AuditabilityTechnology ; rdfs:label "SignedLogging-RFC5848"@en ; skos:notation "SignedLogging-RFC5848" ; skos:definition "Signed syslog messages (RFC 5848)."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability> .
+ptf:TechBlockchainLogging a owl:NamedIndividual, ptf:AuditabilityTechnology ; rdfs:label "BlockchainLogging"@en ; skos:notation "BlockchainLogging" ; skos:definition "Audit logging anchored in blockchains."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability> .
+ptf:TechHashChainedLogs a owl:NamedIndividual, ptf:AuditabilityTechnology ; rdfs:label "HashChainedLogs"@en ; skos:notation "HashChainedLogs" ; skos:definition "Audit logs linked by cryptographic hashes."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability> .
+ptf:TechSiem a owl:NamedIndividual, ptf:AuditabilityTechnology ; rdfs:label "SIEM"@en ; skos:notation "SIEM" ; skos:definition "Security Information and Event Management systems."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability> .
+ptf:TechForensicTimestamping a owl:NamedIndividual, ptf:AuditabilityTechnology ; rdfs:label "ForensicTimestamping"@en ; skos:notation "ForensicTimestamping" ; skos:definition "Trusted forensic timestamping."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability> .
+ptf:TechAuditabilityCustom a owl:NamedIndividual, ptf:AuditabilityTechnology ; rdfs:label "Custom"@en ; skos:notation "Custom" ; skos:definition "Implementation-specific auditability technology."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability> .
+ptf:TechVmIsolation a owl:NamedIndividual, ptf:InfrastructureAbstractionTechnology ; rdfs:label "VM-Isolation"@en ; skos:notation "VM-Isolation" ; skos:definition "Virtual machine isolation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction> .
+ptf:TechContainerIsolation a owl:NamedIndividual, ptf:InfrastructureAbstractionTechnology ; rdfs:label "ContainerIsolation"@en ; skos:notation "ContainerIsolation" ; skos:definition "Container-level isolation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction> .
+ptf:TechServiceMesh a owl:NamedIndividual, ptf:InfrastructureAbstractionTechnology ; rdfs:label "ServiceMesh"@en ; skos:notation "ServiceMesh" ; skos:definition "Service mesh network abstraction."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction> .
+ptf:TechMicroVM a owl:NamedIndividual, ptf:InfrastructureAbstractionTechnology ; rdfs:label "MicroVM"@en ; skos:notation "MicroVM" ; skos:definition "Lightweight micro-virtual machines."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction> .
+ptf:TechTee a owl:NamedIndividual, ptf:InfrastructureAbstractionTechnology ; rdfs:label "TEE"@en ; skos:notation "TEE" ; skos:definition "Trusted Execution Environments."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction> .
+ptf:TechHypervisorIsolation a owl:NamedIndividual, ptf:InfrastructureAbstractionTechnology ; rdfs:label "HypervisorIsolation"@en ; skos:notation "HypervisorIsolation" ; skos:definition "Hypervisor isolation."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction> .
+ptf:TechInfrastructureAbstractionCustom a owl:NamedIndividual, ptf:InfrastructureAbstractionTechnology ; rdfs:label "Custom"@en ; skos:notation "Custom" ; skos:definition "Implementation-specific infrastructure abstraction technology."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction> .
+ptf:EvidTEEReport a owl:NamedIndividual, ptf:EvidenceType ; rdfs:label "AIF-EVID-TEE-REPORT"@en ; skos:notation "AIF-EVID-TEE-REPORT" ; skos:definition "Report of a trusted execution environment."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json> .
+ptf:EvidTPMQuote a owl:NamedIndividual, ptf:EvidenceType ; rdfs:label "AIF-EVID-TPM-QUOTE"@en ; skos:notation "AIF-EVID-TPM-QUOTE" ; skos:definition "A quote of a TPM 2.0: the TPMS_ATTEST of TPM2_Quote over a nonce the verifier chose, its signature by the attestation key, and the certificate of that key by the TPM's manufacturer; the measurements it covers are given as Runtime Measurement items."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json> .
+ptf:EvidCodeHash a owl:NamedIndividual, ptf:EvidenceType ; rdfs:label "AIF-EVID-CODE-HASH"@en ; skos:notation "AIF-EVID-CODE-HASH" ; skos:definition "Hash of the code (the Implementation) that runs."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json> ;
+    skos:relatedMatch aif:Hashing .
+ptf:EvidConfigHash a owl:NamedIndividual, ptf:EvidenceType ; rdfs:label "AIF-EVID-CONFIG-HASH"@en ; skos:notation "AIF-EVID-CONFIG-HASH" ; skos:definition "Hash of the configuration, or of a model, the code uses."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json> ;
+    skos:relatedMatch aif:Hashing .
+ptf:EvidRuntimeMeasurement a owl:NamedIndividual, ptf:EvidenceType ; rdfs:label "AIF-EVID-RUNTIME-MEASUREMENT"@en ; skos:notation "AIF-EVID-RUNTIME-MEASUREMENT" ; skos:definition "A measurement taken while the code runs."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json> .
+ptf:EvidEnvironment a owl:NamedIndividual, ptf:EvidenceType ; rdfs:label "AIF-EVID-ENVIRONMENT"@en ; skos:notation "AIF-EVID-ENVIRONMENT" ; skos:definition "Description of the environment the code runs in."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json> .
+ptf:EvidCustom a owl:NamedIndividual, ptf:EvidenceType ; rdfs:label "AIF-EVID-CUSTOM"@en ; skos:notation "AIF-EVID-CUSTOM" ; skos:definition "Deployment-specific evidence."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json> .
+ptf:RoleKeyHolder a owl:NamedIndividual, ptf:CryptographicInstanceRole ; rdfs:label "AIF-CII-ROLE-KEY-HOLDER"@en ; skos:notation "AIF-CII-ROLE-KEY-HOLDER" ; skos:definition "Entity that securely holds a cryptographic key."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json> ;
+    skos:relatedMatch aif:KeyManagement .
+ptf:RoleSigner a owl:NamedIndividual, ptf:CryptographicInstanceRole ; rdfs:label "AIF-CII-ROLE-SIGNER"@en ; skos:notation "AIF-CII-ROLE-SIGNER" ; skos:definition "Entity authorized to generate digital signatures."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json> .
+ptf:RoleVerifier a owl:NamedIndividual, ptf:CryptographicInstanceRole ; rdfs:label "AIF-CII-ROLE-VERIFIER"@en ; skos:notation "AIF-CII-ROLE-VERIFIER" ; skos:definition "Entity authorized to verify digital signatures."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json> .
+ptf:RoleEncryptor a owl:NamedIndividual, ptf:CryptographicInstanceRole ; rdfs:label "AIF-CII-ROLE-ENCRYPTOR"@en ; skos:notation "AIF-CII-ROLE-ENCRYPTOR" ; skos:definition "Entity authorized to encrypt data."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json> ;
+    skos:relatedMatch aif:Encryption .
+ptf:RoleDecryptor a owl:NamedIndividual, ptf:CryptographicInstanceRole ; rdfs:label "AIF-CII-ROLE-DECRYPTOR"@en ; skos:notation "AIF-CII-ROLE-DECRYPTOR" ; skos:definition "Entity authorized to decrypt data."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json> ;
+    skos:relatedMatch aif:Encryption .
+ptf:RoleKeyAgreementParty a owl:NamedIndividual, ptf:CryptographicInstanceRole ; rdfs:label "AIF-CII-ROLE-KEY-AGREEMENT-PARTY"@en ; skos:notation "AIF-CII-ROLE-KEY-AGREEMENT-PARTY" ; skos:definition "Entity participating in a key agreement protocol."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json> ;
+    skos:relatedMatch aif:KeyManagement .
+ptf:RoleAttestationSource a owl:NamedIndividual, ptf:CryptographicInstanceRole ; rdfs:label "AIF-CII-ROLE-ATTESTATION-SOURCE"@en ; skos:notation "AIF-CII-ROLE-ATTESTATION-SOURCE" ; skos:definition "Entity that produces attestation evidence."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json> ;
+    skos:relatedMatch aif:AttestationService .
+ptf:RoleRootOfTrust a owl:NamedIndividual, ptf:CryptographicInstanceRole ; rdfs:label "AIF-CII-ROLE-ROOT-OF-TRUST"@en ; skos:notation "AIF-CII-ROLE-ROOT-OF-TRUST" ; skos:definition "Entity serving as a foundational trust anchor."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json> ;
+    skos:relatedMatch ptf:TrustAnchor .
+ptf:OpVerifySignature a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "VerifySignature"@en ; skos:notation "VerifySignature" ; skos:definition "Verification of a digital signature on a PTF object."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> .
+ptf:OpVerifyHash a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "VerifyHash"@en ; skos:notation "VerifyHash" ; skos:definition "Verification of a hash value for integrity checking."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related aif:Hashing .
+ptf:OpValidateCredential a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "ValidateCredential"@en ; skos:notation "ValidateCredential" ; skos:definition "Validation of a credential such as CII, InstanceCredential, or PLC."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:Credential .
+ptf:OpValidateEvidence a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "ValidateEvidence"@en ; skos:notation "ValidateEvidence" ; skos:definition "Validation of attestation evidence items."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:AttestationEvidence .
+ptf:OpEvaluatePolicy a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "EvaluatePolicy"@en ; skos:notation "EvaluatePolicy" ; skos:definition "Evaluation of a policy or policy rule."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:PolicyBinding .
+ptf:OpBindPolicy a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "BindPolicy"@en ; skos:notation "BindPolicy" ; skos:definition "Binding a policy to a target object (e.g., instance, credential)."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:PolicyBinding .
+ptf:OpIssueCredential a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "IssueCredential"@en ; skos:notation "IssueCredential" ; skos:definition "Issuance of a new credential by an authority."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:Credential .
+ptf:OpRevokeCredential a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "RevokeCredential"@en ; skos:notation "RevokeCredential" ; skos:definition "Revocation of a previously issued credential."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:Credential .
+ptf:OpUpdateLifecycleState a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "UpdateLifecycleState"@en ; skos:notation "UpdateLifecycleState" ; skos:definition "Update of a Process Instance's lifecycle state."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:ProcessLifecycleCredential .
+ptf:OpVerifyCredential a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "VerifyCredential"@en ; skos:notation "VerifyCredential" ; skos:definition "Check that the credential of the party at the other end of a link, and the anchor that issued it, are valid - when the link is made and while it is open."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:Credential ;
+    skos:related ptf:TrustAnchor .
+ptf:OpVerifyMessage a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "VerifyMessage"@en ; skos:notation "VerifyMessage" ; skos:definition "Verification of a signed Message received from another party: its signature, that it is bound to the Port and the stamp it arrived with, that it is fresh and that it was not received before."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:TrustMessage .
+ptf:OpServePayload a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "ServePayload"@en ; skos:notation "ServePayload" ; skos:definition "Giving a payload that travels apart from its Message to the party that asked for it; refused if the Message that offered it does not concern that party."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> .
+ptf:OpVerifyPayload a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "VerifyPayload"@en ; skos:notation "VerifyPayload" ; skos:definition "Check of a payload received apart from its Message against the length and the hash that the signed Message states."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related aif:Hashing .
+ptf:OpAcceptLink a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "AcceptLink"@en ; skos:notation "AcceptLink" ; skos:definition "Acceptance of a link opened by another party, under the identity it was admitted for."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> .
+ptf:OpCloseLink a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "CloseLink"@en ; skos:notation "CloseLink" ; skos:definition "Closing of a link because the credential at its other end, or the anchor that issued it, is no longer valid."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related ptf:Credential .
+ptf:OpAcceptBout a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "AcceptBout"@en ; skos:notation "AcceptBout" ; skos:definition "Acceptance of a Bout on a Port, after the checks of the Verification Pipeline, from which time the Bout is in force on the Port."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related aif:Bout ;
+    skos:related aif:Port ;
+    skos:related ptf:VerificationPipeline .
+ptf:OpCloseBout a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "CloseBout"@en ; skos:notation "CloseBout" ; skos:definition "Closing of a Bout by the party that gave it, stating its last Sequence and, in a Chain, its last chain value; later instances of the Bout are refused."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related aif:Bout .
+ptf:OpVerifyChain a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "VerifyChain"@en ; skos:notation "VerifyChain" ; skos:definition "Verification of the signed instance that ends a segment of a Chain Bout, and of the chain values of the instances of the segment."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related aif:Bout .
+ptf:OpAdmitController a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "AdmitController"@en ; skos:notation "AdmitController" ; skos:definition "Admission by a Trust Authority of a Controller to the Controllers of its service, in a role, with a credential."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related aif:TrustAuthority ;
+    skos:related aif:Controller .
+ptf:OpRefuseController a owl:NamedIndividual, ptf:TrustOperationType ; rdfs:label "RefuseController"@en ; skos:notation "RefuseController" ; skos:definition "Refusal by a Trust Authority to admit a Controller to the Controllers of its service, with the reason."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json> ;
+    skos:related aif:TrustAuthority ;
+    skos:related aif:Controller .
+ptf:TypeDeploymentProfile a owl:NamedIndividual, ptf:ProfileType ; rdfs:label "DeploymentProfile"@en ; skos:notation "DeploymentProfile" ; skos:definition "A Profile of the requirements of a deployment: required identities, credentials, evidence, algorithms, policies and freshness."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Profile.json> .
+ptf:TypeCapabilityProfile a owl:NamedIndividual, ptf:ProfileType ; rdfs:label "CapabilityProfile"@en ; skos:notation "CapabilityProfile" ; skos:definition "A Profile of the capabilities an implementation supports: identities, credentials, evidence and algorithms."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Profile.json> .
+ptf:TypeVerificationProfile a owl:NamedIndividual, ptf:ProfileType ; rdfs:label "VerificationProfile"@en ; skos:notation "VerificationProfile" ; skos:definition "A Profile of verification behaviour."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Profile.json> .
+ptf:TypePolicyProfile a owl:NamedIndividual, ptf:ProfileType ; rdfs:label "PolicyProfile"@en ; skos:notation "PolicyProfile" ; skos:definition "A Profile of policy constraints."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PTF/V1.0/data/Profile.json> .
