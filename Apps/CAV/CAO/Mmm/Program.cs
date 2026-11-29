@@ -148,6 +148,14 @@ else
 // THE PASSENGER ON BOARD (2026-11-28, the author: "make my persona get in"): its Persona sits in the taxi, and this Process - with the Right its User gave it for the ride - moves the
 // Persona with the taxi, at the seat, each time it moves the taxi.
 var ride = new Ride();
+// An announcement to the passenger on board: its words, and its speech when the TTS gives it.
+async Task Announce(string text)
+{
+    if (ride.Passenger is not { } to || ride.Out) return;
+    var say = new JsonObject { ["Say"] = text };
+    if (await Task.Run(() => Announcement(root, text)) is { } pcm) say["Speech"] = Convert.ToBase64String(pcm);
+    Console.WriteLine($"  announced to {to}: '{text}' ({await ride.Tell(process, to, say)})");
+}
 (double X, double Y, double Yaw) SeatOf((double X, double Y, double Yaw) taxi) { var s = Taxis.Beside(taxi.X, taxi.Y, taxi.Yaw, Taxis.Seat); return (s.X, s.Y, taxi.Yaw); }
 var moving = new CancellationTokenSource();
 var mover = Task.Run(async () =>
@@ -173,10 +181,39 @@ var mover = Task.Run(async () =>
         await Task.Delay(100);
     }
 });
-// ---- the conditions of the Proving Ground, read from the M-Instance each second: the grip of the road and the weather the vehicle's sensors report
+// ---- THE TRAFFIC LIGHTS ON THE ROUTE (2026-11-29, the author: "it crossed a street with a red light"): each junction of the Proving Ground with lights (world.json "signals",
+// one Item for each direction, Signal Red/Amber/Green, changed by the Proving Ground Service) that the Route goes through; the light the vehicle faces is the one of the direction
+// it comes from (north-south or east-west), its stop line StopBack metres before the middle of the junction. While that light is red - or amber with room to stop - the stop line is
+// across the vehicle's lane (Simulation.StopLines): the camera sees it and the CAV stops there; green, it goes on.
+const double StopBack = 9, Comfort = 3;
+var stops = new List<(string Signal, double S)>();
+foreach (var sig in env["signals"]!.AsArray().OfType<JsonObject>())
+{
+    var j = sig["junction"]!.AsArray(); var (jx, jy) = ((double)j[0]!, (double)j[1]!);
+    var ns = ((string)sig["id"]!).EndsWith("-NS", StringComparison.Ordinal);
+    double? best = null; var bestD = 6.0;
+    for (var s = 0.0; s <= sim.Path.Length; s += 0.5)
+    {
+        var (e, n, h, _) = sim.Path.At(s);
+        var d = Math.Sqrt((e - jx) * (e - jx) + (n - jy) * (n - jy));
+        if (d < bestD) { bestD = d; best = s; }
+        else if (best is { } b && s > b + 20)
+        {
+            var heading = sim.Path.At(Math.Max(0, b - StopBack)).Heading;                       // the direction it comes from: north-south when it heads mostly along y
+            if (Math.Abs(Math.Sin(heading)) > Math.Abs(Math.Cos(heading)) == ns && b - StopBack > 0) stops.Add(((string)sig["id"]!, b - StopBack));
+            best = null; bestD = 6.0;
+        }
+    }
+    if (best is { } last && Math.Abs(Math.Sin(sim.Path.At(Math.Max(0, last - StopBack)).Heading)) > Math.Abs(Math.Cos(sim.Path.At(Math.Max(0, last - StopBack)).Heading)) == ns && last - StopBack > 0)
+        stops.Add(((string)sig["id"]!, last - StopBack));
+}
+Console.WriteLine($"Traffic lights on the Route: {(stops.Count == 0 ? "none" : string.Join(", ", stops.OrderBy(x => x.S).Select(x => $"{x.Signal} at {x.S:0} m")))}.");
+
+// ---- the conditions of the Proving Ground, read from the M-Instance every half second: the grip of the road and the weather the vehicle's sensors report, and its traffic lights
 var reading = Task.Run(async () =>
 {
     string? told = null;
+    var shown = new Dictionary<string, string>();
     while (!moving.IsCancellationRequested)
     {
         var r = await process.PerformAsync("MM-Capture", Uc2.C(at: ProvingGround.ID, with: new JsonObject
@@ -196,7 +233,36 @@ var reading = Task.Run(async () =>
             var now = $"{weather}, grip {friction:0.00}";
             if (now != told) Console.WriteLine($"The Proving Ground: {now}."); told = now;
         }
-        await Task.Delay(1000);
+        var things = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().ToList() ?? [];
+        foreach (var (signal, s) in stops)
+        {
+            var key = $"{signal}@{s:0}";
+            var colour = (string?)things.FirstOrDefault(x => (string?)x["ID"] == signal)?["Properties"]?["Signal"] ?? "Green";
+            double ego, speed; lock (sim) { ego = sim.EgoS; speed = sim.EgoSpeed; }
+            var toLine = s - ego - Simulation.VehicleLength / 2;
+            var stop = toLine > -1 && (colour == "Red" || colour == "Amber" && toLine > speed * speed / (2 * Comfort) + 2);
+            if (stop) sim.StopLines[key] = s; else sim.StopLines.TryRemove(key, out _);
+            var state = toLine < -1 ? "passed" : stop ? "stop" : "go";
+            if (shown.GetValueOrDefault(key) != state && toLine < 120)
+            {
+                Console.WriteLine($"  {signal} {colour}, {toLine:0} m ahead: {state}");
+                if (state == "stop" && toLine < 60) _ = Announce(colour == "Red" ? "Red light ahead: we stop at the line." : "The light is turning red: we stop at the line.");
+                else if (state == "go" && shown.GetValueOrDefault(key) == "stop") _ = Announce("Green light: off we go.");
+                shown[key] = state;
+            }
+        }
+        await Task.Delay(500);
+    }
+});
+
+// ---- the moment the taxi sets off with the passenger on board, said as it happens
+var setOff = Task.Run(async () =>
+{
+    while (!moving.IsCancellationRequested)
+    {
+        double speed; lock (sim) speed = sim.EgoSpeed;
+        if (ride.Persona is not null && speed > 1.0) { await Announce($"We are on our way to the {to}."); return; }
+        await Task.Delay(300);
     }
 });
 
@@ -276,6 +342,22 @@ static string Root()
     for (var dir = AppContext.BaseDirectory; dir is not null; dir = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar)))
         if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "schemas"))) return dir;
     throw new DirectoryNotFoundException("the repository (AIMs\\AMDs, schemas) is not above this program");
+}
+
+// THE CAV'S OWN WORDS FOR WHAT THE VEHICLE DOES (2026-11-29, the author: "there was no synchronism between what the taxi did and what the lady's voice meant"): said at the
+// moment it happens, in the voice of the CAV's speech (the en-US voice of the TTS the L3 declares), as 16 kHz, 16-bit mono PCM.
+static byte[]? Announcement(string root, string text)
+{
+    try
+    {
+        var all = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AIMs", "aim-settings.json")))!;
+        var plain = (all["1MMC-TTS-V2.5-I01"] as JsonObject ?? new JsonObject()).ToDictionary(p => p.Key, p => (string)p.Value!);
+        var settings = new Dictionary<string, string>(ModelFiles.SettingsOf(root, "1MMC-TTS-V2.5-I01", plain));
+        settings["VoiceModel"] = settings["Voice:en-US"]; settings["VoiceConfig"] = settings["VoiceConfig:en-US"];
+        foreach (var k in settings.Keys.Where(k => k.StartsWith("Voice:") || k.StartsWith("VoiceConfig:")).ToList()) settings.Remove(k);
+        return Pcm16k(Mpai.Aims.Tts.TtsFactory.Create(settings).ProcessAsync(BasicTextObject.FromText(text)).GetAwaiter().GetResult().Data);
+    }
+    catch (Exception e) { Console.WriteLine($"  announcement '{text}': no speech ({e.Message})"); return null; }
 }
 
 // What the human says in the cabin, as its microphone gives it: the words spoken by a Piper voice the L3 of TTS declares, as a Basic Audio Object of PCM samples.

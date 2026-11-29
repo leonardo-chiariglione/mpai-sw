@@ -40,6 +40,12 @@ public sealed class Simulation
     public double EgoSpeed { get; private set; }
     public double EgoAcceleration { get; private set; }
     public bool Collided { get; private set; }
+    // STOP LINES (2026-11-29, the author: "it crossed a street with a red light"): where a traffic light on the Route shows red (or amber with room to stop), a line across the
+    // ego's lane at that distance along the Route, which the camera sees as an object standing there - so that the CAV stops at it as it stops behind a vehicle. Set from
+    // outside (the MMM's Proving Ground: the Signals of its traffic lights) at any time; a line is not an obstacle that can be hit (no collision is counted).
+    public System.Collections.Concurrent.ConcurrentDictionary<string, double> StopLines { get; } = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, ScenarioVehicle> lineLooks = new();
+    private static ScenarioVehicle LineLook(string id) => lineLooks.GetOrAdd(id, i => new ScenarioVehicle(i, 0, 0, [(0, 0)], (200, 30, 30)));
 
     // WITH ITS MECHANICAL SUBSYSTEMS (M3237 3.1): the ego is the vehicle the MAS's
     // commands move, not the model of Phase 8. Its place on the Route is its
@@ -137,7 +143,8 @@ public sealed class Simulation
         // Positions are of each vehicle's centre; the camera is at the ego's front, so
         // it sees another's rear at the distance between centres less a length -
         // for a vehicle in the ego's lane, the gap between them.
-        var inView = others.Select(o => (o.Spec, Ahead: o.S - EgoS - VehicleLength)).Where(o => o.Ahead > 2 && o.Ahead < 90).ToList();
+        var inView = others.Select(o => (o.Spec, Ahead: o.S - EgoS - VehicleLength)).Where(o => o.Ahead > 2 && o.Ahead < 90)
+                           .Concat(StopLines.Select(l => (Spec: LineLook(l.Key), Ahead: l.Value - EgoS - VehicleLength / 2)).Where(o => o.Ahead > 0.3 && o.Ahead < 90)).ToList();
         var boxes = new (int X, int Y, int W, int H)[inView.Count];
         if (camera)
         {
@@ -162,7 +169,7 @@ public sealed class Simulation
             vehicles.Add(new JsonObject
             {
                 ["Id"] = inView[i].Spec.Id, ["Lane"] = inView[i].Spec.LaneAt(Time), ["Distance"] = Math.Round(inView[i].Ahead, 3),
-                ["Speed"] = Math.Round(others.First(o => o.Spec == inView[i].Spec).Speed, 3),
+                ["Speed"] = Math.Round(others.FirstOrDefault(o => o.Spec == inView[i].Spec).Speed, 3),
                 ["Box"] = new JsonArray(boxes[i].X, boxes[i].Y, boxes[i].W, boxes[i].H)
             });
         var truth = new JsonObject
