@@ -1,0 +1,991 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:aif="https://ontologies.mpai.community/AIF/V3.0/aif#">
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif">
+    <rdfs:label xml:lang="en">Ontology of MPAI-AIF V3.0</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <owl:versionInfo>3.0</owl:versionInfo>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/"/>
+    <rdfs:comment xml:lang="en">Specified by MPAI-AIF V3.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Component">
+    <rdfs:label xml:lang="en">Component</rdfs:label>
+    <skos:definition xml:lang="en">One of the 9 elements of the AIF Reference Model: User Agent, Module, Controller, Communication, Private Storage, Shared Storage, Access, MPAI Store and Trust.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AIF">
+    <rdfs:label xml:lang="en">AI Framework</rdfs:label>
+    <skos:definition xml:lang="en">The environment where Modules are executed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIFMetadata.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AIM">
+    <rdfs:label xml:lang="en">AI Module</rdfs:label>
+    <skos:definition xml:lang="en">A processing element receiving AIM-specific Inputs and producing AIM-specific Outputs according to its Function.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM">
+    <rdfs:label xml:lang="en">Basic AIM</rdfs:label>
+    <skos:definition xml:lang="en">An AIM that does not aggregate other AIMs.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the AIM Metadata says "An AIM is Basic or Composite"</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/AIMType"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM">
+    <rdfs:label xml:lang="en">Composite AIM</rdfs:label>
+    <skos:definition xml:lang="en">An AIM aggregating more than one AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/SubAIMs"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Module">
+    <rdfs:label xml:lang="en">Module</rdfs:label>
+    <skos:definition xml:lang="en">The AIM a Controller runs at the top of the AIM hierarchy, Basic or Composite.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Controller">
+    <rdfs:label xml:lang="en">Controller</rdfs:label>
+    <skos:definition xml:lang="en">A Component that runs a Module and controls its AIMs, so that they execute in the correct order and at the time when they are needed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Component"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#UserAgent">
+    <rdfs:label xml:lang="en">User Agent</rdfs:label>
+    <skos:definition xml:lang="en">The Component interfacing the user with an AIF through the Controller.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Component"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Communication">
+    <rdfs:label xml:lang="en">Communication</rdfs:label>
+    <skos:definition xml:lang="en">The infrastructure that implements message passing between AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Component"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#PrivateStorage">
+    <rdfs:label xml:lang="en">Private Storage</rdfs:label>
+    <skos:definition xml:lang="en">A Component storing the data of an AIM or of a Module. Only that AIM, or the AIMs of that Module, may access it.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Component"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#SharedStorage">
+    <rdfs:label xml:lang="en">Shared Storage</rdfs:label>
+    <skos:definition xml:lang="en">A Component to store data shared among AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Component"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#SecureStorage">
+    <rdfs:label xml:lang="en">Secure Storage</rdfs:label>
+    <skos:definition xml:lang="en">A Component to store data securely.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Component"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Access">
+    <rdfs:label xml:lang="en">Access</rdfs:label>
+    <skos:definition xml:lang="en">Static or slowly changing data that the AIMs of a Module read and do not write, organised in Sources written by the Controller.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/AccessSources"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Component"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#MPAIStore">
+    <rdfs:label xml:lang="en">MPAI Store</rdfs:label>
+    <skos:definition xml:lang="en">The repository of AIM Metadata, AIM Instance Metadata and approved AIM Implementations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Component"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Trust">
+    <rdfs:label xml:lang="en">Trust</rdfs:label>
+    <skos:definition xml:lang="en">The Component of the Reference Model that establishes trust among Controllers and AIMs.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: named among the 9 Components in the definition of Component, not defined on its own</dcterms:source>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Component"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Port">
+    <rdfs:label xml:lang="en">Port</rdfs:label>
+    <skos:definition xml:lang="en">A physical or logical communication interface of an AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/ExternalPorts"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#ExternalPort">
+    <rdfs:label xml:lang="en">External Port</rdfs:label>
+    <skos:definition xml:lang="en">An input or output Port of a Module through which it exchanges Messages with the Modules of other Controllers admitted by the same Trust Authority.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#RemotePort">
+    <rdfs:label xml:lang="en">Remote Port</rdfs:label>
+    <skos:definition xml:lang="en">A Port associated with a specific remote AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Channel">
+    <rdfs:label xml:lang="en">Channel</rdfs:label>
+    <skos:definition xml:lang="en">A physical or logical connection between an output Port of an AIM and an input Port of an AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Topology"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Topology">
+    <rdfs:label xml:lang="en">Topology</rdfs:label>
+    <skos:definition xml:lang="en">The set of Channels connecting the AIMs of a Composite AIM or of a Module.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Topology"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#DataType">
+    <rdfs:label xml:lang="en">Data Type</rdfs:label>
+    <skos:definition xml:lang="en">The type of the data an AIM receives or produces at a Port, specified by the Standard that specifies the AIM.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the Definitions say "An instance of the Data Types defined by 6.1.1", a clause this version no longer has</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Metadata">
+    <rdfs:label xml:lang="en">Metadata</rdfs:label>
+    <skos:definition xml:lang="en">Data associated to Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AIFMetadata">
+    <rdfs:label xml:lang="en">AIF Metadata</rdfs:label>
+    <skos:definition xml:lang="en">The data set describing the capabilities of an AIF as set by the AIF Implementer.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIFMetadata.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Metadata"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AIMMetadata">
+    <rdfs:label xml:lang="en">AIM Metadata</rdfs:label>
+    <skos:definition xml:lang="en">The description of an AIM as a Standard specifies it.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Metadata"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AIMInstanceMetadata">
+    <rdfs:label xml:lang="en">AIM Instance Metadata</rdfs:label>
+    <skos:definition xml:lang="en">The description of an AIM as an Implementation implements it.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMInstance.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Metadata"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation">
+    <rdfs:label xml:lang="en">AIM Implementation</rdfs:label>
+    <skos:definition xml:lang="en">An implementation of an AIM, described by its AIM Instance Metadata.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: used by the Definitions of AIM Metadata and MPAI Store, not defined on its own</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AIMLicence">
+    <rdfs:label xml:lang="en">AIM Licence</rdfs:label>
+    <skos:definition xml:lang="en">The licence an Implementer offers for an AIM Implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/data-types/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMLicence.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Trace">
+    <rdfs:label xml:lang="en">Trace</rdfs:label>
+    <skos:definition xml:lang="en">The record of what a Controller and the AIMs of its Module did.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/data-types/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/Trace.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Message">
+    <rdfs:label xml:lang="en">Message</rdfs:label>
+    <skos:definition xml:lang="en">A sequence of Records.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Record">
+    <rdfs:label xml:lang="en">Record</rdfs:label>
+    <skos:definition xml:lang="en">Data with a specified Format.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Structure">
+    <rdfs:label xml:lang="en">Structure</rdfs:label>
+    <skos:definition xml:lang="en">A composition of Records.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Bout">
+    <rdfs:label xml:lang="en">Bout</rdfs:label>
+    <skos:definition xml:lang="en">What the instances of a flow of one Data Type on one Port have in common, given once by a Controller as a Zstandard dictionary.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/Bout.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#BoutInstance">
+    <rdfs:label xml:lang="en">Bout Instance</rdfs:label>
+    <skos:definition xml:lang="en">An instance of the Data Type of a Bout, compressed with the Dictionary of the Bout into one Zstandard frame.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Dictionary">
+    <rdfs:label xml:lang="en">Dictionary</rdfs:label>
+    <skos:definition xml:lang="en">The Zstandard dictionary of a Bout: its Dictionary_ID is the BoutID, its content the canonical form of an instance of the Data Type of the Bout.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Source">
+    <rdfs:label xml:lang="en">Source</rdfs:label>
+    <skos:definition xml:lang="en">A set of items of Access, each identified by a Key, with a Version and one Writer.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/AccessSources"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Setting">
+    <rdfs:label xml:lang="en">Setting</rdfs:label>
+    <skos:definition xml:lang="en">A name by which the Controller gives an Implementation what it needs to run.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/AccessSources"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Provider">
+    <rdfs:label xml:lang="en">Provider</rdfs:label>
+    <skos:definition xml:lang="en">A third party holding the rights to data, which it publishes at a URI that the Metadata of an AIM names, for the Controller to obtain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#KnowledgeBase">
+    <rdfs:label xml:lang="en">Knowledge Base</rdfs:label>
+    <skos:definition xml:lang="en">Structured and/or unstructured information made accessible to AIMs via MPAI-specified interfaces.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#TrustAuthority">
+    <rdfs:label xml:lang="en">Trust Authority</rdfs:label>
+    <skos:definition xml:lang="en">The party that admits Controllers into a set of Controllers exchanging Messages, issuing to each a credential that names it, its role and the time for which it is valid.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#TrustedZone">
+    <rdfs:label xml:lang="en">Trusted Zone</rdfs:label>
+    <skos:definition xml:lang="en">An environment that contains only trusted objects, i.e., objects that do not require further authentication.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Device">
+    <rdfs:label xml:lang="en">Device</rdfs:label>
+    <skos:definition xml:lang="en">A hardware and/or software entity running at least one instance of an AIF.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#GroupElement">
+    <rdfs:label xml:lang="en">Group Element</rdfs:label>
+    <skos:definition xml:lang="en">An AIF in a proximity-based scenario.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIF"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#TimeBase">
+    <rdfs:label xml:lang="en">Time Base</rdfs:label>
+    <skos:definition xml:lang="en">The protocol specifying how Components can access timing information.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Status">
+    <rdfs:label xml:lang="en">Status</rdfs:label>
+    <skos:definition xml:lang="en">The set of parameters characterising a Component.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Profile">
+    <rdfs:label xml:lang="en">Profile</rdfs:label>
+    <skos:definition xml:lang="en">The set of requirements a Controller meets and an AIM requires: Basic or Secure.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/zero-trust-and-profiles/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/APIProfile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#ZeroTrust">
+    <rdfs:label xml:lang="en">Zero Trust</rdfs:label>
+    <skos:definition xml:lang="en">A cybersecurity model primarily focused on data and service protection that assumes no implicit trust.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#SecurityAbstractionLayer">
+    <rdfs:label xml:lang="en">Security Abstraction Layer</rdfs:label>
+    <skos:definition xml:lang="en">The set of Trusted Services that provide security functionalities to AIF.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AttestationService">
+    <rdfs:label xml:lang="en">Attestation Service</rdfs:label>
+    <skos:definition xml:lang="en">A capability provided by an AIF Implementation to provide digitally signed Security tokens.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AuthenticationService">
+    <rdfs:label xml:lang="en">Authentication Service</rdfs:label>
+    <skos:definition xml:lang="en">A capability provided by an AIF Implementation to verify the identity of a user, device, or application.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Encryption">
+    <rdfs:label xml:lang="en">Encryption</rdfs:label>
+    <skos:definition xml:lang="en">The conversion of data to a format that is intelligible only if appropriate keys are known.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AsymmetricEncryption">
+    <rdfs:label xml:lang="en">Asymmetric Encryption</rdfs:label>
+    <skos:definition xml:lang="en">An encryption method that uses two different keys - public key and private key - for data encryption and decryption, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Encryption"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#SymmetricEncryption">
+    <rdfs:label xml:lang="en">Symmetric Encryption</rdfs:label>
+    <skos:definition xml:lang="en">An encryption method where data encryption and decryption use the same key.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Encryption"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Cypher">
+    <rdfs:label xml:lang="en">Cypher</rdfs:label>
+    <skos:definition xml:lang="en">A system for encrypting and decrypting data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Hashing">
+    <rdfs:label xml:lang="en">Hashing</rdfs:label>
+    <skos:definition xml:lang="en">The conversion of data of any size into a usually fixed-length string of characters for data authentication, security, etc.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#KeyManagement">
+    <rdfs:label xml:lang="en">Key Management</rdfs:label>
+    <skos:definition xml:lang="en">Operations on cryptographic keys, such as generation, exchange, and storage, to ensure the security of encrypted data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Signature">
+    <rdfs:label xml:lang="en">Signature</rdfs:label>
+    <skos:definition xml:lang="en">A specific pattern added to data, enabling cybersecurity technologies to recognise threats.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#ResourcePolicy">
+    <rdfs:label xml:lang="en">Resource Policy</rdfs:label>
+    <skos:definition xml:lang="en">The set of conditions under which specific actions may be applied; in the AIM Metadata, the Minimum, Maximum and Request of a Resource an AIM needs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Resource">
+    <rdfs:label xml:lang="en">Resource</rdfs:label>
+    <skos:definition xml:lang="en">What a Resource Policy is about: memory, storage, processing units and their properties.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#AuthenticationMethod">
+    <rdfs:label xml:lang="en">Authentication Method</rdfs:label>
+    <skos:definition xml:lang="en">The way an AIF authenticates.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIFMetadata.json#/properties/Authentication"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Protocol">
+    <rdfs:label xml:lang="en">Protocol</rdfs:label>
+    <skos:definition xml:lang="en">The protocol a Port uses to exchange data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#TransportProtocol">
+    <rdfs:label xml:lang="en">Transport Protocol</rdfs:label>
+    <skos:definition xml:lang="en">A protocol carrying data between end points (UDP, TCP).</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: grouping by layer, so that a requirement on a kind of protocol can be stated</dcterms:source>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Protocol"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#ApplicationProtocol">
+    <rdfs:label xml:lang="en">Application Protocol</rdfs:label>
+    <skos:definition xml:lang="en">A protocol of the application layer (HTTP, HTTPS, CoAP, CoAPS, RPC, OCCI).</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: grouping by layer</dcterms:source>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Protocol"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#MediaProtocol">
+    <rdfs:label xml:lang="en">Media Protocol</rdfs:label>
+    <skos:definition xml:lang="en">A protocol carrying real-time media and its control (RTP, RTCP).</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: grouping by layer</dcterms:source>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Protocol"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#BluetoothProtocol">
+    <rdfs:label xml:lang="en">Bluetooth Protocol</rdfs:label>
+    <skos:definition xml:lang="en">A protocol of the Bluetooth stack (L2CAP, BNEP, RFCOMM, SDP).</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: grouping by layer</dcterms:source>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Protocol"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#ProcessorArchitecture">
+    <rdfs:label xml:lang="en">Processor Architecture</rdfs:label>
+    <skos:definition xml:lang="en">The architecture of the processor an AIM Implementation is built for.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem">
+    <rdfs:label xml:lang="en">Operating System</rdfs:label>
+    <skos:definition xml:lang="en">The operating system an AIM Implementation runs on.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#LinuxDistribution">
+    <rdfs:label xml:lang="en">Linux Distribution</rdfs:label>
+    <skos:definition xml:lang="en">An operating system built on the Linux kernel (Debian, Ubuntu, Red Hat).</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the vocabulary lists Linux beside its distributions; an AIM that requires Linux runs on them</dcterms:source>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#RealTimeOperatingSystem">
+    <rdfs:label xml:lang="en">Real-Time Operating System</rdfs:label>
+    <skos:definition xml:lang="en">An operating system that guarantees the timing of its tasks (RTOS; Zephyr is one).</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the vocabulary lists RTOS beside Zephyr</dcterms:source>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#runs">
+    <rdfs:label xml:lang="en">runs</rdfs:label>
+    <skos:definition xml:lang="en">A Controller runs a Module.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Controller"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Module"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#controls">
+    <rdfs:label xml:lang="en">controls</rdfs:label>
+    <skos:definition xml:lang="en">A Controller controls the AIMs of the Module it runs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Controller"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#interfacesThrough">
+    <rdfs:label xml:lang="en">interfaces the user through</rdfs:label>
+    <skos:definition xml:lang="en">A User Agent interfaces the user with an AIF through the Controller.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#UserAgent"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Controller"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM">
+    <rdfs:label xml:lang="en">has Sub-AIM</rdfs:label>
+    <skos:definition xml:lang="en">A Composite AIM aggregates AIMs, its Sub-AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/SubAIMs"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#hasPort">
+    <rdfs:label xml:lang="en">has Port</rdfs:label>
+    <skos:definition xml:lang="en">An AIM has Ports, its interfaces.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/ExternalPorts"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#portDataType">
+    <rdfs:label xml:lang="en">has Data Type</rdfs:label>
+    <skos:definition xml:lang="en">A Port is addressed by its Data Type and Port Number.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#portProtocol">
+    <rdfs:label xml:lang="en">uses Protocol</rdfs:label>
+    <skos:definition xml:lang="en">A Port uses a Protocol, where one applies.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Protocol"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#hasTopology">
+    <rdfs:label xml:lang="en">has Topology</rdfs:label>
+    <skos:definition xml:lang="en">A Composite AIM or a Module has the Topology of its Channels.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Topology"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Topology"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#hasChannel">
+    <rdfs:label xml:lang="en">has Channel</rdfs:label>
+    <skos:definition xml:lang="en">A Topology is a set of Channels.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Topology"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Topology"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Channel"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#fromPort">
+    <rdfs:label xml:lang="en">from Port</rdfs:label>
+    <skos:definition xml:lang="en">A Channel leaves an output Port.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortID"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Channel"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#toPort">
+    <rdfs:label xml:lang="en">to Port</rdfs:label>
+    <skos:definition xml:lang="en">A Channel enters an input Port.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortID"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Channel"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#describedBy">
+    <rdfs:label xml:lang="en">is described by</rdfs:label>
+    <skos:definition xml:lang="en">An AIM is described by its AIM Metadata.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMMetadata"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#implements">
+    <rdfs:label xml:lang="en">implements</rdfs:label>
+    <skos:definition xml:lang="en">An AIM Implementation implements an AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#instanceDescribedBy">
+    <rdfs:label xml:lang="en">is described by</rdfs:label>
+    <skos:definition xml:lang="en">An AIM Implementation is described by its AIM Instance Metadata.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMInstance.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMInstanceMetadata"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#licensedBy">
+    <rdfs:label xml:lang="en">is offered under</rdfs:label>
+    <skos:definition xml:lang="en">An AIM Implementation is offered under an AIM Licence.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Licence"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMLicence"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#keeps">
+    <rdfs:label xml:lang="en">keeps</rdfs:label>
+    <skos:definition xml:lang="en">The MPAI Store keeps AIM Metadata, AIM Instance Metadata and approved AIM Implementations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#MPAIStore"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#hasSource">
+    <rdfs:label xml:lang="en">has Source</rdfs:label>
+    <skos:definition xml:lang="en">Access is organised in Sources.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/AccessSources"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Access"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Source"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#givenAs">
+    <rdfs:label xml:lang="en">is given as</rdfs:label>
+    <skos:definition xml:lang="en">The Controller gives an Implementation an item of Access under a Setting.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/AccessSources"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Source"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Setting"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#publishedBy">
+    <rdfs:label xml:lang="en">is published by</rdfs:label>
+    <skos:definition xml:lang="en">A Provider publishes data at a URI that the Metadata of an AIM names.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/AccessSources"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Source"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Provider"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#admits">
+    <rdfs:label xml:lang="en">admits</rdfs:label>
+    <skos:definition xml:lang="en">A Trust Authority admits Controllers into a set of Controllers exchanging Messages.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TrustAuthority"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Controller"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#requiresProfile">
+    <rdfs:label xml:lang="en">requires Profile</rdfs:label>
+    <skos:definition xml:lang="en">The AIM Metadata of an AIM declares the Profile it requires.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/conformance/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/APIProfile"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Profile"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#conformsToProfile">
+    <rdfs:label xml:lang="en">conforms to Profile</rdfs:label>
+    <skos:definition xml:lang="en">A Controller conforms to a Profile if it meets its requirements.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/conformance/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIFMetadata.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Controller"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Profile"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#hasResourcePolicy">
+    <rdfs:label xml:lang="en">has Resource Policy</rdfs:label>
+    <skos:definition xml:lang="en">An AIM states the Resources it needs as Resource Policies.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/ResourcePolicies"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ResourcePolicy"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#aboutResource">
+    <rdfs:label xml:lang="en">is about</rdfs:label>
+    <skos:definition xml:lang="en">A Resource Policy is about one Resource (its Name).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ResourcePolicy"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#builtFor">
+    <rdfs:label xml:lang="en">is built for</rdfs:label>
+    <skos:definition xml:lang="en">An AIM Implementation is built for a Processor Architecture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ProcessorArchitecture"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#runsOn">
+    <rdfs:label xml:lang="en">runs on</rdfs:label>
+    <skos:definition xml:lang="en">An AIM Implementation runs on an Operating System, from a minimum version (MinimumOSver).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#authenticatesBy">
+    <rdfs:label xml:lang="en">authenticates by</rdfs:label>
+    <skos:definition xml:lang="en">An AIF authenticates by an Authentication Method.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIFMetadata.json#/properties/Authentication"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIF"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AuthenticationMethod"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#securedVersionOf">
+    <rdfs:label xml:lang="en">is the secured version of</rdfs:label>
+    <skos:definition xml:lang="en">A protocol that is another carried over a secure transport (HTTPS of HTTP, CoAPS of CoAP).</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: relation between values of the vocabulary</dcterms:source>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Protocol"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Protocol"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#distributionOf">
+    <rdfs:label xml:lang="en">is a distribution of</rdfs:label>
+    <skos:definition xml:lang="en">An operating system that is a distribution of another (Ubuntu, Debian, Red Hat of Linux).</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: relation between values of the vocabulary</dcterms:source>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Memory">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>Memory</skos:notation>
+    <rdfs:label xml:lang="en">Memory</rdfs:label>
+    <skos:definition xml:lang="en">Main memory; Minimum, Maximum and Request in bytes (the vocabulary) - in the AIM Metadata a number, a space and the unit, in GB.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Storage">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>Storage</skos:notation>
+    <rdfs:label xml:lang="en">Storage</rdfs:label>
+    <skos:definition xml:lang="en">Storage space an AIM needs.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#StorageType">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>Storage Type</skos:notation>
+    <rdfs:label xml:lang="en">Storage Type</rdfs:label>
+    <skos:definition xml:lang="en">The kind of storage an AIM needs.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#CPUNumber">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>CPU:Number</skos:notation>
+    <rdfs:label xml:lang="en">CPU:Number</rdfs:label>
+    <skos:definition xml:lang="en">The number of CPUs (0 means all).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#CPUClass">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>CPU:Class</skos:notation>
+    <rdfs:label xml:lang="en">CPU:Class</rdfs:label>
+    <skos:definition xml:lang="en">The class of the CPU: Low, Medium or High.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#GPUNumber">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>GPU:Number</skos:notation>
+    <rdfs:label xml:lang="en">GPU:Number</rdfs:label>
+    <skos:definition xml:lang="en">The number of GPUs (0 means all).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#GPUCUDAClass">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>GPU:CUDA:Class</skos:notation>
+    <rdfs:label xml:lang="en">GPU:CUDA:Class</rdfs:label>
+    <skos:definition xml:lang="en">The compute capability of a CUDA GPU, from SM10 to SM90.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#GPUCUDAFrameBuffer">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>GPU:CUDA:FrameBuffer</skos:notation>
+    <rdfs:label xml:lang="en">GPU:CUDA:FrameBuffer</rdfs:label>
+    <skos:definition xml:lang="en">The frame buffer of a CUDA GPU: its size in GB and its memory type (GDDR to GDDR6X).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#GPUCUDAMemorySpeed">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>GPU:CUDA:MemorySpeed</skos:notation>
+    <rdfs:label xml:lang="en">GPU:CUDA:MemorySpeed</rdfs:label>
+    <skos:definition xml:lang="en">The memory speed of a CUDA GPU, in GHz.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#TokenAuthentication">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AuthenticationMethod"/>
+    <skos:notation>Token Authentication</skos:notation>
+    <rdfs:label xml:lang="en">Token Authentication</rdfs:label>
+    <skos:definition xml:lang="en">Authentication by a token.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIFMetadata.json#/properties/Authentication"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#CertificateBasedAuthentication">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AuthenticationMethod"/>
+    <skos:notation>Certificate-based Authentication</skos:notation>
+    <rdfs:label xml:lang="en">Certificate-based Authentication</rdfs:label>
+    <skos:definition xml:lang="en">Authentication by a certificate.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIFMetadata.json#/properties/Authentication"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#PasswordBasedAuthentication">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AuthenticationMethod"/>
+    <skos:notation>Password-based Authentication</skos:notation>
+    <rdfs:label xml:lang="en">Password-based Authentication</rdfs:label>
+    <skos:definition xml:lang="en">Authentication by a password.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIFMetadata.json#/properties/Authentication"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#UDP">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TransportProtocol"/>
+    <skos:notation>UDP</skos:notation>
+    <rdfs:label xml:lang="en">UDP</rdfs:label>
+    <skos:definition xml:lang="en">User Datagram Protocol.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#TCP">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TransportProtocol"/>
+    <skos:notation>TCP</skos:notation>
+    <rdfs:label xml:lang="en">TCP</rdfs:label>
+    <skos:definition xml:lang="en">Transmission Control Protocol.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#HTTP">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ApplicationProtocol"/>
+    <skos:notation>HTTP</skos:notation>
+    <rdfs:label xml:lang="en">HTTP</rdfs:label>
+    <skos:definition xml:lang="en">Hypertext Transfer Protocol.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#HTTPS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ApplicationProtocol"/>
+    <skos:notation>HTTPS</skos:notation>
+    <rdfs:label xml:lang="en">HTTPS</rdfs:label>
+    <skos:definition xml:lang="en">HTTP over a secure transport.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+    <aif:securedVersionOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#HTTP"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#CoAP">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ApplicationProtocol"/>
+    <skos:notation>CoAP</skos:notation>
+    <rdfs:label xml:lang="en">CoAP</rdfs:label>
+    <skos:definition xml:lang="en">Constrained Application Protocol.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#CoAPS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ApplicationProtocol"/>
+    <skos:notation>CoAPS</skos:notation>
+    <rdfs:label xml:lang="en">CoAPS</rdfs:label>
+    <skos:definition xml:lang="en">CoAP over a secure transport.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+    <aif:securedVersionOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CoAP"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#RPC">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ApplicationProtocol"/>
+    <skos:notation>RPC</skos:notation>
+    <rdfs:label xml:lang="en">RPC</rdfs:label>
+    <skos:definition xml:lang="en">Remote Procedure Call.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#OCCI">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ApplicationProtocol"/>
+    <skos:notation>OCCI</skos:notation>
+    <rdfs:label xml:lang="en">OCCI</rdfs:label>
+    <skos:definition xml:lang="en">Open Cloud Computing Interface.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#RTP">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#MediaProtocol"/>
+    <skos:notation>RTP</skos:notation>
+    <rdfs:label xml:lang="en">RTP</rdfs:label>
+    <skos:definition xml:lang="en">Real-time Transport Protocol.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#RTCP">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#MediaProtocol"/>
+    <skos:notation>RTCP</skos:notation>
+    <rdfs:label xml:lang="en">RTCP</rdfs:label>
+    <skos:definition xml:lang="en">RTP Control Protocol.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#L2CAP">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BluetoothProtocol"/>
+    <skos:notation>L2CAP</skos:notation>
+    <rdfs:label xml:lang="en">L2CAP</rdfs:label>
+    <skos:definition xml:lang="en">Logical Link Control and Adaptation Protocol of Bluetooth.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#BNEP">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BluetoothProtocol"/>
+    <skos:notation>BNEP</skos:notation>
+    <rdfs:label xml:lang="en">BNEP</rdfs:label>
+    <skos:definition xml:lang="en">Bluetooth Network Encapsulation Protocol.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#RFCOMM">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BluetoothProtocol"/>
+    <skos:notation>RFCOMM</skos:notation>
+    <rdfs:label xml:lang="en">RFCOMM</rdfs:label>
+    <skos:definition xml:lang="en">Serial port emulation over Bluetooth.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#SDP">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BluetoothProtocol"/>
+    <skos:notation>SDP</skos:notation>
+    <rdfs:label xml:lang="en">SDP</rdfs:label>
+    <skos:definition xml:lang="en">Service Discovery Protocol of Bluetooth.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/$defs/PortOptions"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#x86">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ProcessorArchitecture"/>
+    <skos:notation>x86</skos:notation>
+    <rdfs:label xml:lang="en">x86</rdfs:label>
+    <skos:definition xml:lang="en">The 32-bit x86 architecture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#x86_64">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ProcessorArchitecture"/>
+    <skos:notation>x86-64</skos:notation>
+    <rdfs:label xml:lang="en">x86-64</rdfs:label>
+    <skos:definition xml:lang="en">The 64-bit x86 architecture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#ARM">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ProcessorArchitecture"/>
+    <skos:notation>ARM</skos:notation>
+    <rdfs:label xml:lang="en">ARM</rdfs:label>
+    <skos:definition xml:lang="en">The 32-bit ARM architecture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#ARM64">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ProcessorArchitecture"/>
+    <skos:notation>ARM64</skos:notation>
+    <rdfs:label xml:lang="en">ARM64</rdfs:label>
+    <skos:definition xml:lang="en">The 64-bit ARM architecture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#MIPS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ProcessorArchitecture"/>
+    <skos:notation>MIPS</skos:notation>
+    <rdfs:label xml:lang="en">MIPS</rdfs:label>
+    <skos:definition xml:lang="en">The MIPS architecture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#RISC_V">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ProcessorArchitecture"/>
+    <skos:notation>RISC-V</skos:notation>
+    <rdfs:label xml:lang="en">RISC-V</rdfs:label>
+    <skos:definition xml:lang="en">The RISC-V architecture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Windows">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+    <skos:notation>Windows</skos:notation>
+    <rdfs:label xml:lang="en">Windows</rdfs:label>
+    <skos:definition xml:lang="en">Microsoft Windows.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Linux">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+    <skos:notation>Linux</skos:notation>
+    <rdfs:label xml:lang="en">Linux</rdfs:label>
+    <skos:definition xml:lang="en">An operating system on the Linux kernel.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#MacOS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+    <skos:notation>MacOS</skos:notation>
+    <rdfs:label xml:lang="en">MacOS</rdfs:label>
+    <skos:definition xml:lang="en">Apple macOS.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Debian">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#LinuxDistribution"/>
+    <skos:notation>Debian</skos:notation>
+    <rdfs:label xml:lang="en">Debian</rdfs:label>
+    <skos:definition xml:lang="en">The Debian distribution of Linux.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+    <aif:distributionOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Linux"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Ubuntu">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#LinuxDistribution"/>
+    <skos:notation>Ubuntu</skos:notation>
+    <rdfs:label xml:lang="en">Ubuntu</rdfs:label>
+    <skos:definition xml:lang="en">The Ubuntu distribution of Linux.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+    <aif:distributionOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Linux"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#RedHat">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#LinuxDistribution"/>
+    <skos:notation>RedHat</skos:notation>
+    <rdfs:label xml:lang="en">RedHat</rdfs:label>
+    <skos:definition xml:lang="en">The Red Hat distribution of Linux.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+    <aif:distributionOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Linux"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Android">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+    <skos:notation>Android</skos:notation>
+    <rdfs:label xml:lang="en">Android</rdfs:label>
+    <skos:definition xml:lang="en">Google Android.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Zephyr">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#RealTimeOperatingSystem"/>
+    <skos:notation>Zephyr</skos:notation>
+    <rdfs:label xml:lang="en">Zephyr</rdfs:label>
+    <skos:definition xml:lang="en">The Zephyr real-time operating system.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#RTOS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#RealTimeOperatingSystem"/>
+    <skos:notation>RTOS</skos:notation>
+    <rdfs:label xml:lang="en">RTOS</rdfs:label>
+    <skos:definition xml:lang="en">A real-time operating system, not named.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Oniro">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+    <skos:notation>Oniro</skos:notation>
+    <rdfs:label xml:lang="en">Oniro</rdfs:label>
+    <skos:definition xml:lang="en">The Oniro operating system.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#iOS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#OperatingSystem"/>
+    <skos:notation>iOS</skos:notation>
+    <rdfs:label xml:lang="en">iOS</rdfs:label>
+    <skos:definition xml:lang="en">Apple iOS.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/Implementations"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Basic">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Profile"/>
+    <skos:notation>Basic</skos:notation>
+    <rdfs:label xml:lang="en">Basic</rdfs:label>
+    <skos:definition xml:lang="en">The Profile whose requirements of Zero Trust are met with the secure transports of the platform and the fingerprints of the MPAI Store, and the Basic API.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/conformance/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/APIProfile"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Secure">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Profile"/>
+    <skos:notation>Secure</skos:notation>
+    <rdfs:label xml:lang="en">Secure</rdfs:label>
+    <skos:definition xml:lang="en">The Basic Profile and, in addition, roots of trust in hardware, attestation, Secure Storage and the Security API.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/v3-0/conformance/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json#/properties/APIProfile"/>
+  </owl:NamedIndividual>
+</rdf:RDF>
