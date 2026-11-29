@@ -1,0 +1,872 @@
+@prefix mmc: <https://ontologies.mpai.community/MMC/V2.5/mmc#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
+@prefix paf: <https://ontologies.mpai.community/PAF/V1.6/paf#> .
+@prefix onyx: <http://www.gsi.upm.es/ontologies/onyx/ns#> .
+@prefix eml: <http://www.gsi.upm.es/ontologies/onyx/vocabularies/emotionml/ns#> .
+@prefix nif: <http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#> .
+@prefix lvont: <http://lexvo.org/ontology#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix pmo: <http://premon.fbk.eu/ontology/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/MMC/V2.5/mmc> a owl:Ontology ; rdfs:label "Ontology of MPAI-MMC V2.5"@en ; owl:versionIRI <https://ontologies.mpai.community/MMC/V2.5/mmc> ; owl:versionInfo "2.5" ;
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ; owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:imports <https://ontologies.mpai.community/PAF/V1.6/paf> ;
+    dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/> ; rdfs:comment "Specified by MPAI-MMC V2.5, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5 and MPAI-PAF V1.6; terms of W3C EmotionML (as the Onyx ontology), NIF, Lexvo, W3C OWL-Time, PreMOn and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .
+
+mmc:SocialAttitude a owl:Class ; rdfs:label "Social Attitude"@en ; skos:definition "The coded representation of the internal state related to the way a human or avatar intends to position vis-à-vis the Environment or subsets of it, e.g., “Respectful”, “Confrontational”, “Soothing”."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:subClassOf mmc:Factor ;
+    skos:notation "MMC-ESA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json> .
+mmc:CognitiveState a owl:Class ; rdfs:label "Cognitive State"@en ; skos:definition "The coded representation of the internal state reflecting the way a human or avatar understands the Environment, such as “Confused”, “Dubious”, “Convinced”."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:subClassOf mmc:Factor ;
+    skos:notation "MMC-ECS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json> .
+mmc:ColourOfSpeech a owl:Class ; rdfs:label "Colour of Speech"@en ; skos:definition "The timber of an identifiable voice independent of a current Personal Status and language."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:Context a owl:Class ; rdfs:label "Context"@en ; skos:definition "Additional information about a communication emitted by an Entity, such as language, culture etc.."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:DigitalRepresentation a owl:Class ; rdfs:label "Digital Representation"@en ; skos:definition "Data corresponding to and representing a real entity."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:Emotion a owl:Class ; rdfs:label "Emotion"@en ; skos:definition "The coded representation of the internal state resulting from the interaction of a human or avatar with the Environment or subsets of it, such as “Angry”, “Sad”, “Determined”."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:subClassOf mmc:Factor ;
+    skos:notation "MMC-EEM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Emotion.json> ;
+    skos:closeMatch onyx:Emotion .
+mmc:Entity a owl:Class ; rdfs:label "Entity"@en ; skos:definition "A real or Digital Human"@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    skos:relatedMatch osd:DigitalHuman .
+mmc:Factor a owl:Class ; rdfs:label "Factor"@en ; skos:definition "One of Emotion, Cognitive State and Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    skos:relatedMatch onyx:EmotionCategory .
+mmc:Grade a owl:Class ; rdfs:label "Grade"@en ; skos:definition "The intensity of a Factor."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    skos:relatedMatch eml:intensity-dimension .
+mmc:Instance a owl:Class ; rdfs:label "Instance"@en ; skos:definition "An element of a set of entities – Objects, users etc. – belonging to some levels in a hierarchical classification (taxonomy)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:Intention a owl:Class ; rdfs:label "Intention"@en ; skos:definition "The result of analysis of the goal of an input question."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    skos:notation "MMC-INT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Intention.json> ;
+    skos:relatedMatch schema:Question .
+mmc:Manifestation a owl:Class ; rdfs:label "Manifestation"@en ; skos:definition "The manner of showing the Personal Status, or a subset of it, in any one of Speech, Face, and Body."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    skos:relatedMatch onyx:EmotionAnalysis .
+mmc:Modality a owl:Class ; rdfs:label "Modality"@en ; skos:definition "One of Text, Speech, Face, or Body."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:ObjectDescriptors a owl:Class ; rdfs:label "Object Descriptors"@en ; skos:definition "Attribute of the coded representation of an object in a Scene, including its Spatial Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:PersonalStatus a owl:Class ; rdfs:label "Personal Status"@en ; skos:definition "The ensemble of information internal to a person, including Emotion, Cognitive State, and Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    skos:notation "MMC-EPS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json> ;
+    skos:relatedMatch onyx:EmotionSet ;
+    skos:exactMatch paf:PersonalStatus .
+mmc:Pitch a owl:Class ; rdfs:label "Pitch"@en ; skos:definition "The fundamental frequency of Speech. Pitch is the attribute that makes it possible to judge sounds as “higher” and “lower.”"@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:RefinedText a owl:Class ; rdfs:label "Refined Text"@en ; skos:definition "The Text resulting from the analysis of the Text produced by Automatic Speech Recognition made by Natural Language Understanding."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:SpeechFeatures a owl:Class ; rdfs:label "Speech Features"@en ; skos:definition "Aspects of a speech segment that enable its description and reproduction, e.g., degree of vocal tension, Pitch, etc., and that can be automatically recognised and extracted for speech synthesis or other related purposes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:SpeechRate a owl:Class ; rdfs:label "Speech Rate"@en ; skos:definition "The number of Speech Units per second."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:SpeechUnit a owl:Class ; rdfs:label "Speech Unit"@en ; skos:definition "Phoneme, syllable, or word as a segment of Speech."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:Summary a owl:Class ; rdfs:label "Summary"@en ; skos:definition "An abridged outline of the content of the utterance(s) of one or more Users possibly including their Personal Statuses."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    skos:notation "MMC-SUM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Summary.json> ;
+    skos:relatedMatch schema:CreativeWork .
+mmc:VocalGesture a owl:Class ; rdfs:label "Vocal Gesture"@en ; skos:definition "Utterance, such as cough, laugh, hesitation, etc. Lexical elements are excluded."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> .
+mmc:HCIMemoryData a owl:Class ; rdfs:label "HCI Memory Data"@en ; skos:definition "A Data Type representing a turn of a dialogue between a user and a machine, as Entity Dialogue Processing (MMC-EDP) gives it to be recorded: in a Connected Autonomous Vehicle, the HCI Data that HCI Memory (CAV-HMM) keeps."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/hci-memory-data/> ;
+    skos:notation "MMC-HMD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/HCIMemoryData.json> ;
+    skos:relatedMatch schema:Message ;
+    skos:relatedMatch schema:Conversation .
+mmc:DomainKnowledge a owl:Class ; rdfs:label "Domain Knowledge"@en ; skos:definition "A Data Type representing what is known of a domain, as items of text: the knowledge that extends the general knowledge of the language model of a machine to the domain in which it operates. It is given by who knows the domain (for a Connected Autonomous Vehicle, the Autonomous Motion Subsystem, from its Offline Map) or is data of the Access of an implementation, and is what Domain Knowledge Retrieval (MMC-DKR) searches and gives."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/domain-knowledge/> ;
+    skos:notation "MMC-DKN" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/DomainKnowledge.json> .
+mmc:SpeechOverlap a owl:Class ; rdfs:label "Speech Overlap"@en ; skos:definition "A Data Type representing information of a Speech Object overlapping utterances and their duration."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-overlap/> ;
+    skos:notation "MMC-SOL" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/SpeechOverlap.json> .
+mmc:TextWord a owl:Class ; rdfs:label "Text Word"@en ; skos:definition "Text Word (MMC-TXW) is a Data Type: A word of a Text, with the time it spans and the confidence with which it was recognised."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-word/> ;
+    skos:notation "MMC-TXW" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/TextWord.json> ;
+    skos:closeMatch nif:Word .
+mmc:TextSegment a owl:Class ; rdfs:label "Text Segment"@en ; skos:definition "Text Segment (MMC-TXS) is a Data Type: A segment of a Text, made of Text Words, with the time it spans and the confidence with which it was recognised."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-segment/> ;
+    skos:notation "MMC-TXS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/TextSegment.json> ;
+    skos:relatedMatch nif:Sentence ;
+    skos:relatedMatch nif:Phrase .
+mmc:TextPersonalStatus a owl:Class ; rdfs:label "Text Personal Status"@en ; skos:definition "Text Personal Status (MMC-TPS) is a Data Type: Personal Status of the Text modality: the Cognitive State, Emotion, and Social Attitude Factors carried by the text. None is required; at least one shall be present."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-personal-status/> ;
+    rdfs:subClassOf mmc:PersonalStatus ;
+    skos:notation "MMC-TPS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/TextPersonalStatus.json> .
+mmc:FacePersonalStatus a owl:Class ; rdfs:label "Face Personal Status"@en ; skos:definition "Face Personal Status is a Data Type including the three Factors: Emotion (such as “angry” or “sad”). Cognitive State (such as “surprised” or “interested”). Social Attitude (such as “polite” or “arrogant”). of an Entity’s Face Modality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/face-personal-status/> ;
+    rdfs:subClassOf mmc:PersonalStatus ;
+    skos:notation "MMC-FPS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/FacePersonalStatus.json> .
+mmc:TextDescriptorsObject a owl:Class ; rdfs:label "Text Descriptors Object"@en ; skos:definition "Text Descriptors Object (MMC-TDO) is a Data Type of MPAI-MMC V2.5."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-descriptors/> ;
+    skos:notation "MMC-TDO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/TextDescriptorsObject.json> ;
+    skos:relatedMatch nif:Annotation .
+mmc:SpeechDescriptorsObject a owl:Class ; rdfs:label "Speech Descriptors Object"@en ; skos:definition "Speech Descriptors Object (MMC-SDO) is a Data Type of MPAI-MMC V2.5."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-descriptors-object/> ;
+    skos:notation "MMC-SDO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/SpeechDescriptorsObject.json> .
+mmc:SpeechPersonalStatus a owl:Class ; rdfs:label "Speech Personal Status"@en ; skos:definition "Speech Personal Status (MMC-SPS) is a Data Type: Personal Status of the Speech modality: the Cognitive State, Emotion, and Social Attitude Factors carried by the speech. None is required; at least one shall be present."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-personal-status/> ;
+    rdfs:subClassOf mmc:PersonalStatus ;
+    skos:notation "MMC-SPS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/SpeechPersonalStatus.json> .
+mmc:BodyPersonalStatus a owl:Class ; rdfs:label "Body Personal Status"@en ; skos:definition "Body Personal Status is a Data Type including the three Factors: Emotion (such as “angry” or “sad”). Cognitive State (such as “surprised” or “interested”). Social Attitude (such as “polite” or “arrogant”). of an Entity’s Body Modality. Gesture, in all its forms, is part of the Body: the Personal Status of a gesture is carried by a Body Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/body-personal-status/> ;
+    rdfs:subClassOf mmc:PersonalStatus ;
+    skos:notation "MMC-BPS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/BodyPersonalStatus.json> .
+mmc:IDRecognitionContext a owl:Class ; rdfs:label "ID Recognition Context"@en ; skos:definition "ID Recognition Context specifies the set of formally identified conditions under which identity recognition evidence (e.g. face, speech, voiceprint) is observed, interpreted, and reconciled. ID Recognition Context is used to constrain identity association and reconciliation decisions by explicitly delimiting where, when, and under which recognition-relevant conditions identity hypotheses are considered applicable."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/id-recognition-context/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/IDRecognitionContext.json> .
+mmc:SemanticRelationsInDiscourse a owl:Class ; rdfs:label "Semantic Relations In Discourse"@en ; skos:definition "The digital representation of discourse relations and their arguments — semantic links between situations such as events, states, and propositions — designed to enable structured interpretation of discourse and explicit specification of relation types and argument roles across modalities (according to ISO 24617-8:2016)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/semantic-relations-in-discourse/> ;
+    skos:notation "MMC-SRD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/SemanticRelationsInDiscourse.json> .
+mmc:DiscourseStructureRepresentation a owl:Class ; rdfs:label "Discourse Structure Representation"@en ; skos:definition "The digital representation of discourse segments and their associated content structures —semantic and pragmatic entities and their interrelations — designed to enable structured interpretation of discourse and explicit mapping between presentation of discourse and abstract meaning across modalities (according to ISO/TS 24617-5:2014)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/discourse-structure-representation/> ;
+    skos:notation "MMC-DSR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/DiscourseStructureRepresentation.json> .
+mmc:PredicateRoleMapping a owl:Class ; rdfs:label "Predicate Role Mapping"@en ; skos:definition "The digital representation of predicates and their associated semantic roles – covering participants, contextual parameters, and relationships – designed to enable consistent interpretation of events and states, and to support precise, extensible binding of roles (according to ISO 24617-4:2014)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/predicate-role-mapping/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/PredicateRoleMapping.json> ;
+    skos:relatedMatch pmo:SemanticRole .
+mmc:TimeEventExpression a owl:Class ; rdfs:label "Time Event Expression"@en ; skos:definition "The digital representation of temporal entities, events, and their relations – observable realisations of events – designed to support semantic annotation of dialogue, text, and multimodal content (according to ISO 24617-2:202)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/time-event-expression/> ;
+    skos:notation "MMC-TEE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/TimeEventExpression.json> ;
+    skos:relatedMatch time:TemporalEntity .
+mmc:TimeEventRelation a owl:Class ; rdfs:label "Time Event Relation"@en ; skos:definition "The digital representation of temporal entities, events, and their relations – semantic links between two or more entities (events or times) that specify how they are connected – designed to support semantic annotation of multimodal and linguistic content (according to ISO 24617-1:2012)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/time-event-relation/> ;
+    skos:notation "MMC-TER" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/TimeEventRelation.json> .
+mmc:PersonalityProfile a owl:Class ; rdfs:label "Personality Profile"@en ; skos:definition "The digital representation of an Entity’s psychological trait configuration, expressed through a standardised framework (Big Five, HEXACO, extended models). It encapsulates both stable dispositions (traits and facets) and contextual overlays (dynamic states, situational modifiers), enabling adaptive interpretation and behavioural prediction."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/personality-profile/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/PersonalityProfile.json> .
+mmc:Knowledge a owl:Class ; rdfs:label "Knowledge"@en ; skos:definition "Knowledge – in the context of Theory of Mind (ToM) – is the digital representation of the epistemic state of what an Entity knows, believes, or is aware of regarding a Proposition, along with supporting evidence, confidence, and temporal validity. Knowledge can be inferred or assigned. Knowledge enables: Attribution of mental states (knowledge, belief, false-belief, uncertainty) to Entities. Reason about perspective (who knows what, and who thinks others know what). Support compliance and governance by tracking provenance, justification, and validity intervals."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/knowledge/> ;
+    rdfs:subClassOf mmc:MentalState ;
+    skos:notation "MMC-EKN" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json> .
+mmc:Goal a owl:Class ; rdfs:label "Goal"@en ; skos:definition "The digital representation of a mental state expressing what an Entity wants to bring about in the world per the Theory of Mind where desires are motivational constructs representing preferred outcomes guiding the formation of intentions. A Desire is a component of BDI – Belief (what the Entity considers true)–Desire–Intent (what the Entity plans to do) reflecting what the Entity values, forming the basis for autonomous decision-making and adaptive behaviour."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/goal/> ;
+    rdfs:subClassOf mmc:MentalState ;
+    skos:notation "MMC-GOA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Desire.json> .
+mmc:Belief a owl:Class ; rdfs:label "Belief"@en ; skos:definition "The digital representation of what an Entity considers true about the world, itself, or other entities."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/belief/> ;
+    rdfs:subClassOf mmc:MentalState ;
+    skos:notation "MMC-EBL" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Belief.json> .
+mmc:Proposition a owl:Class ; rdfs:label "Proposition"@en ; skos:definition "Proposition is the digital representation of the content of a belief or knowledge statement. It encodes the semantic components of “who/what, does/is/has what, under which conditions” in a machine-readable form. Proposition may include the following: Subject The entity or concept the belief refers to (e.g., “Alice”, “Car”, “Trust”). SubjectType Classification of the subject: PhysicalObject, Entity, or Concept. PredicateCategory High-level category of the relation between subject and object: State, Action, Property, Ownership, Capability. PredicateClass Specific relation type within the category: is, has, can, located_in, performs. Object The value or entity linked to the subject via the predicate (e.g., “blue”, “Room42”). ObjectType Classification of the object: Value, Entity, or Concept. Domain Contextual domain of the proposition: PhysicalWorld, SocialContext, Self, OtherEntity, Task. TemporalContext Time reference for the proposition (e.g., now, past, future). SpatialContext Spatial attitude or location reference (linked to SpatialAttitude.json). Modality Modal qualifier expressing necessity or possibility: must, may, possible, necessary."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/proposition/> ;
+    skos:notation "MMC-PRP" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Proposition.json> .
+mmc:Motivation a owl:Class ; rdfs:label "Motivation"@en ; skos:definition "The digital representation of goal orientation and behavioural drive that energises and directs an Entity’s behaviour toward achieving goals or fulfilling needs, for example, hunger, fear, sexual attraction, curiosity, pain, etc."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/motivation/> ;
+    rdfs:subClassOf mmc:MentalState ;
+    skos:notation "MMC-MOT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Motivation.json> .
+mmc:Intent a owl:Class ; rdfs:label "Intent"@en ; skos:definition "The digital representation of an Entity’s goal-directed purpose to perform an action or to achieve a state. The Intent can be expressed by an utterance. An Intent can be enriched by modifiers like urgency or confidence, and can be either inferred from observation of an Entity or assigned to a virtual Entity."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/intent/> ;
+    rdfs:subClassOf mmc:MentalState ;
+    skos:notation "MMC-EIT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Intent.json> .
+mmc:EntityState a owl:Class ; rdfs:label "Entity State"@en ; skos:definition "A digital representation of the mental state of an Entity based on the Theory of Mind principle. It models Beliefs, Intentions, Goals, and Knowledge. An Entity State can be Assigned (by a human or another Entity if the Entity is artificial). Inferred (regardless of the human/artificial distinction, for both the inferrer and the inferee). Entity is one of: A Process rendered as a Virtual Human. A Human or a rendered Digital Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/entity-state/> ;
+    skos:notation "MMC-EST" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/EntityState.json> ;
+    skos:exactMatch paf:EntityState .
+mmc:MentalState a owl:Class ; rdfs:label "Mental State"@en ; skos:definition "A state of an Entity modelled by the Theory of Mind: a Belief, a Goal, an Intent, Knowledge or a Motivation."@en ; dcterms:source "MPAI choice: the common class of the Theory-of-Mind Data Types (Entity State page)"@en .
+mmc:EntityPersonalStatus a owl:Class ; rdfs:label "Entity Personal Status"@en ; skos:definition "The Personal Status of an Entity, with its four Modalities."@en ; dcterms:source "MPAI choice: the schema EntityPersonalStatus.json has no page"@en ;
+    rdfs:subClassOf mmc:PersonalStatus ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/EntityPersonalStatus.json> .
+mmc:PersonalStatusExtraction a owl:Class ; rdfs:label "Personal Status Extraction"@en ; skos:definition "The Personal Status Extraction (MMC-PSE) AIM receives the four components of the Personal Status – Text, Speech, Face, and Body – or their descriptors and produces the Personal Status. The input selector informs the MMC-PSE whether it should use as input Text, Speech, Face, and Body or their descriptors: Receives Text Object or Text Descriptors Object Text Selector Indicating whether Text or Text Descriptors Object should be used. Speech Object or Speech Descriptors Object Speech Selector Indicating whether Speech or Speech Descriptors Object should be used."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/personal-status-extraction/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-PSE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/PersonalStatusExtraction.json> .
+mmc:DomainKnowledgeRetrieval a owl:Class ; rdfs:label "Domain Knowledge Retrieval"@en ; skos:definition "The Domain Knowledge Retrieval (MMC-DKR) AIM gives, of the Domain Knowledge of a domain, the items relevant to a request: what the dialogue of a machine is told of the domain, so that its language model extends its general knowledge to that domain (retrieval-augmented generation). It is the same for every domain: the domain is known to it only by the Domain Knowledge it is given."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/domain-knowledge-retrieval/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-DKR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/DomainKnowledgeRetrieval.json> .
+mmc:JSONInterface a owl:Class ; rdfs:label "JSON Interface"@en ; skos:definition "The JSON Interface (MMC-JSI) AIM stands between what a person says, as text, and an application that is driven by commands (User Commands). It is the JSON Interface of the Voice Command Interface, a Composite AIM that enables a person to issue vocal commands to an application. It is the same for every application: the application is known to it by data of its Access: the schema of the commands, the schema of the responses and the rest of what the two schemas do not say. The AIM does not decide what is said to the person: the Response Hint goes to the dialogue AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/json-interface/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-JSI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/JSONInterface.json> .
+mmc:VoiceCommandInterface a owl:Class ; rdfs:label "Voice Command Interface"@en ; skos:definition "The Voice Command Interface (MMC-VCI) is a Composite AIM that enables a person to issue vocal commands to an application Module and to hear its answers. The first application it serves is Audio Scene Management (CAE-ASM); others may follow. The AIM contains nothing specific to an application."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/voice-command-interface/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-VCI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/VoiceCommandInterface.json> .
+mmc:SpeechSceneEditing a owl:Class ; rdfs:label "Speech Scene Editing"@en ; skos:definition "The Speech Scene Editing (MMC-SSE) AIM composes and edits Speech Scenes at the request of a User Command. It is used by Audio Scene Management (CAE-ASM). One Speech Scene is open at a time: a Speech Scene arriving at the Input Port is opened, and the first Speech Object added when no Scene is open creates one. Objects and Scenes are identified by the name the User gave them. Every amount in a User Command is a number it carries, and a User Command is absolute: it places an Object at a position and orientation, it moves an Object to a new position and orientation."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-scene-editing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-SSE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechSceneEditing.json> .
+mmc:SpeechObjectEditing a owl:Class ; rdfs:label "Speech Object Editing"@en ; skos:definition "The Speech Object Editing (MMC-SOE) AIM edits Speech Objects at the request of a User Command. It is used by Audio Scene Management (CAE-ASM). One Speech Object is open at a time: the Speech Object that the User Command gives, in full or by its identifier (AcquiredObject), is opened or kept. Speech Objects are identified by the name the User gave them, and every amount in a User Command is a number it carries."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-object-editing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-SOE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechObjectEditing.json> .
+mmc:OpticalCharacterRecognition a owl:Class ; rdfs:label "Optical Character Recognition"@en ; skos:definition "The Optical Character Recognition (MMC-OCR) AIM receives the image of a page as a Basic Visual Object and, optionally, a Point on it, and produces a Text Object: the lines of text found on a band of the page about the Point (at the top of the page when there is no Point), in the full width of the page and in reading order, each a Basic Text Object with its box on the page and its confidence."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/optical-character-recognition/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-OCR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/OpticalCharacterRecognition.json> .
+mmc:GenerativeTextDescription a owl:Class ; rdfs:label "Generative Text Description"@en ; skos:definition "The Generative Text Description (MMC-GTD) AIM produces the Machine Text Descriptors from the Text, the subject of what the machine is to say, and, optionally, from a Text Personal Status that gives the text its expression. When the Text Personal Status is absent the text is neutral."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/generative-text-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-GTD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/GenerativeTextDescription.json> .
+mmc:GenerativeSpeechDescription a owl:Class ; rdfs:label "Generative Speech Description"@en ; skos:definition "The Generative Speech Description (MMC-GSD) AIM produces the Machine Speech Descriptors Object from the Text and, optionally, from a Speech Personal Status that gives the speech its expression. The Descriptors drive the synthesis of the Machine Speech. When the Speech Personal Status is absent the speech is neutral."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/generative-speech-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-GSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/GenerativeSpeechDescription.json> .
+mmc:ColumnTextSelection a owl:Class ; rdfs:label "Column Text Selection"@en ; skos:definition "The Column Text Selection (MMC-CTS) AIM selects the text of one column of a page. It receives the lines of the page as a Text Object, each line a Basic Text Object with its box in the pixels of the page, and, when the person has pointed, the Point at the top of a column. It produces the text of that column as a Basic Text Object: the lines under the Point that overlap it horizontally, down to the end of the column (a wide gap, a much taller line, or no line left), a word hyphenated across lines being joined. With no Point, the first column under the headline is selected."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/column-text-selection/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-CTS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/ColumnTextSelection.json> .
+mmc:NewspaperReading a owl:Class ; rdfs:label "Newspaper Reading"@en ; skos:definition "The Newspaper Reader (MMC-NPR) AIM reads a column of a newspaper to a person. It receives the image of a newspaper page and, when the person has pointed at the top of a column, the Point; it returns the text of that column as a Portable Avatar that reads it."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/newspaper-reading/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-NPR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/NewspaperReading.json> ;
+    skos:relatedMatch schema:Newspaper .
+mmc:AffectiveMultimodalConversation a owl:Class ; rdfs:label "Affective Multimodal Conversation"@en ; skos:definition "The Affective Multimodal Conversation (MMC-AMC) AIM conducts a conversation in which the machine is aware both of what the human says and of how the human feels. It recognises the speech, understands the text, extracts the Personal Status from speech and, if provided, from the face, combines it with the Personal Status of the text, produces the machine’s response and the machine’s own Personal Status, and presents them as a Portable Avatar."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/affective-multimodal-conversation/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-AMC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/AffectiveMultimodalConversation.json> .
+mmc:MultimodalTranslationService a owl:Class ; rdfs:label "Multimodal Translation Service"@en ; skos:definition "The Multimodal Translation Service (MMC-MTS) AIM translates what a human says or types into the language named by a Language Selector and presents the translation through a Portable Avatar that speaks it. The translated text is also provided. The service is not affective: no Personal Status is supplied, and the human is anonymous."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-translation-service/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-MTS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/MultimodalTranslationService.json> .
+mmc:MultimodalConversationAvatar a owl:Class ; rdfs:label "Multimodal Conversation Avatar"@en ; skos:definition "The Multimodal Conversation Avatar (MMC-MCA) AIM conducts a conversation between a human and a machine represented by a Portable Avatar. The human’s turn is spoken (Speech Object) or typed (Text Object); the machine’s answer is given as a Portable Avatar that speaks it, with lip-synchronised Face Descriptors. The conversation is anonymous: the human has no identity, no ID Reconciliation takes place, and no Personal Status is used."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-conversation-avatar/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-MCA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/MultimodalConversationAvatar.json> .
+mmc:SpeechObjectDelivery a owl:Class ; rdfs:label "Speech Object Delivery"@en ; skos:definition "The Speech Object Delivery (MMC-SOD) AIM renders Speech Objects and Speech Scenes: it plays a Speech Object and the Speech Scene Descriptors, and passes what is played to a transport or rendering device. It is the AIM that renders what Speech Object Editing and Speech Scene Editing produce."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-object-delivery/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-SOD" .
+mmc:SpeechObjectAcquisition a owl:Class ; rdfs:label "Speech Object Acquisition"@en ; skos:definition "The Speech Object Acquisition (MMC-SOA) AIM: Receives User Command From User. Speech Object From a storage device or a sensor. Sensor Output E.g., a microphone. Produces Speech Object Resulting from the acquisition process."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-object-acquisition/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-SOA" .
+mmc:VideoLipAnimation a owl:Class ; rdfs:label "Video Lip Animation"@en ; skos:definition "The Video Lip Animation (MMC-VLA) AIM receives an input Speech and an Emotion, queries a video from a KB and produces a Video moving lips in sync with the Speech and displaying the input Emotion: Receives Speech Object E.g., from upstream AIM. Machine Emotion From upstream AIM. Video From the KB of Videos of Faces. Produces Face Object Displaying lips animated by Speech on a face with Emotion."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/video-lip-animation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-VLA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/VideoLipAnimation.json> .
+mmc:TextToTextTranslation a owl:Class ; rdfs:label "Text-to-Text Translation"@en ; skos:definition "The Text-to-Text Translation (MMC-TTT) AIM receives an input text and produces a text in a different language. The MMC-TTT AIM may also receive the Text Descriptors of the input text (its Meaning): Receives Selector Determining the input and target language. Text Object Text to be translated. Text Descriptors Descriptors of the input Text (its Meaning). Produces Translated Text Output Translated Text."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-to-text-translation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-TTT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/TextToTextTranslation.json> ;
+    skos:relatedMatch nif:Translation .
+mmc:TextToSpeechWithDescriptors a owl:Class ; rdfs:label "Text-to-Speech with Descriptors"@en ; skos:definition "The Text-to-Speech with Descriptors (MMC-TSD) AIM receives an input text, a Speech Descriptors Object and, optionally, a Selector and produces an output speech that is a synthetic version of the text uttered with the input Speech Descriptors Object: Receives Text Object To be synthesised as Speech with the colour of the input Speech Descriptors Object. Speech Descriptors Object To be used to produce synthetic Speech. Selector Tells whether the output Speech retains the input Speech Descriptors. Produces Synthesised Speech Object Having the Descriptors of the input Speech Descriptors Object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-to-speech-with-descriptors/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-TSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/TextToSpeechWithDescriptors.json> .
+mmc:TextAndSpeechTranslation a owl:Class ; rdfs:label "Text and Speech Translation"@en ; skos:definition "The Text and Speech Translation (MMC-TST) AIM receives an input text or an input speech and language preferences informing about the language of the input text or speech and the target language of the output text or speech, and produces — independently of whether the input is text or speech — a text or speech in the language indicated in the language preferences. The different selections are signalled by the input selector: Receives Selector To choose between: Whether the AIM output should be Text or Speech. Whether the output Speech should retain the input Speech Features."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-and-speech-translation/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-TST" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/TextAndSpeechTranslation.json> .
+mmc:SummaryCreationModule a owl:Class ; rdfs:label "Summary Creation Module"@en ; skos:definition "The Summary Creation Module (MMC-SCM) AIM receives an input text and produces a Summary of that text. The MMC-SCM AIM may also receive as input the identifier of the Entity producing the input text, the space-time information and the Personal Status of that Entity: Receives Entity ID ID of Entity of which a report is made. Text Object Text Object whose Data is reported Text. Space-Time Entity’s space-time information. Personal Status Entity’s Personal Status. Edited Summary Summary revised by the Dialogue Processing. Produces Summary Summary produced for the meeting."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/summary-creation-module/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-SCM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/SummaryCreationModule.json> .
+mmc:SpeechTranslationWithDescriptors a owl:Class ; rdfs:label "Speech Translation with Descriptors"@en ; skos:definition "The Speech Translation with Descriptors (MMC-STD) AIM receives an utterance (input speech) and a code identifying a language and produces the translated text and an output speech which is a translation of the input speech in that language, uttered with the voice (the Speech Descriptors) of the input speech: Receives Speech Object Input Speech to be translated. Language Selector Provides codes of the input and output languages. Text Object Optional input text, to be translated instead of the recognised text. Text/Speech Selector Chooses between the input text and the recognised text."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-translation-with-descriptors/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-STD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechTranslationWithDescriptors.json> .
+mmc:SpeechPersonalStatusExtraction a owl:Class ; rdfs:label "Speech Personal Status Extraction"@en ; skos:definition "The Speech Personal Status Extraction (MMC-SPE) AIM receives an utterance (input speech) or its Speech Descriptors Object and produces the Speech Personal Status using the input speech or its descriptors based on the value of input selector: Receives Input Selector signaling whether a Speech Object or Speech Descriptors Object are provided. Speech Object from which the Personal Status should be extracted. Speech Descriptors Object from which the Personal Status should be extracted. SPD are externally computed Produces Speech Personal Status. Entity’s Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-personal-status-extraction/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-SPE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechPersonalStatusExtraction.json> .
+mmc:QuestionAnalysisModule a owl:Class ; rdfs:label "Question Analysis Module"@en ; skos:definition "The Question Analysis Module (MMC-QAM) AIM receives the Meaning of an input text and produces the Intention of the input text: Receives Text Descriptors Object (Meaning) of the Question Produces Intention Of Question"@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/question-analysis-module/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-QAM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/QuestionAnalysisModule.json> .
+mmc:PSTextInterpretation a owl:Class ; rdfs:label "PS-Text Interpretation"@en ; skos:definition "The PS-Text Interpretation (MMC-PTI) AIM uses input text descriptors to extract the Personal Status from it: Receives Text Descriptors Object Either from Entity Text Description or as a direct input to PS-Text Interpretation. Produces PS-Text the Personal Status of the Text Modality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/ps-text-interpretation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-PTI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/PSTextInterpretation.json> .
+mmc:PSSpeechInterpretation a owl:Class ; rdfs:label "PS-Speech Interpretation"@en ; skos:definition "The PS-Speech Interpretation (MMC-PSI) AIM uses input speech descriptors to extract the Personal Status from it: Receives Speech Descriptors Object to be interpreted. Produces PS-Speech The Personal Status of the Speech Modality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/ps-speech-interpretation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-PSI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/PSSpeechInterpretation.json> .
+mmc:PersonalStatusMultiplexing a owl:Class ; rdfs:label "Personal Status Multiplexing"@en ; skos:definition "The Personal Status Multiplexing (MMC-PSM) AIM multiplexes the components elements of a Personal Status instance – Text Personal Status, Speech Personal Status, Face Personal Status, and Body Personal Status – into a Personal Status: Receives PS-Text Personal Status of Text PS-Speech Personal Status of Speech PS-Face Personal Status of Face PS-Body Personal Status of Body Produces Personal Status Multiplexed Personal Status"@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/personal-status-multiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-PMX" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/PersonalStatusMultiplexing.json> .
+mmc:PersonalStatusDemultiplexing a owl:Class ; rdfs:label "Personal Status Demultiplexing"@en ; skos:definition "The Personal Status Demultiplexing (MMC-PDX) AIM receives an instance of the Personal Status data type and demultiplexes its components elements: Text Personal Status, Speech Personal Status, Face Personal Status, and Body Personal Status: Receives Personal Status An instance of the Personal Status Data Type. Produces PS-Text Personal Status of Text Object. PS-Speech Personal Status of Speech Object. PS-Face Personal Status of Face Object. PS-Body Personal Status of Body conveyed by Body Object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/personal-status-demultiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-PDX" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/PersonalStatusDemultiplexing.json> .
+mmc:MultimodalQuestionAnswering a owl:Class ; rdfs:label "Multimodal Question Answering"@en ; skos:definition "In a Question Answering (QA) System, a machine provides answers to a user’s question presented in natural language. Multimodal Question Answering improves current QA systems that are only able to deal with text or speech inputs by offering the requesting human the ability to present both speech or text and images. For example, users might ask “Where can I buy this tool?” while showing the picture of the tool, even without showing their faces. In the Multimodal Question Answering (MMC-MQA) Use Case, a machine responds to a question expressed by a user in text or speech while showing an object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-question-answering/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-MQA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/MultimodalQuestionAnswering.json> .
+mmc:MultimodalEmotionFusion a owl:Class ; rdfs:label "Multimodal Emotion Fusion"@en ; skos:definition "The Multimodal Emotion Fusion (MMC-MEF) AIM receives the emotion of text, the emotion of speech, and the emotion of face and produces the total emotion: Receives Entity’s Emotion (Text) Emotion in Text Entity’s Emotion (Speech) Emotion in Speech Entity’s Emotion (Face) Emotion in Face Produces Entity’s Emotion Emotion"@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-emotion-fusion/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-MEF" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/MultimodalEmotionFusion.json> .
+mmc:EntityTextDescription a owl:Class ; rdfs:label "Entity Text Description"@en ; skos:definition "The Entity Text Description (MMC-ETD) AIM receives an input text and produces the descriptors of the input text: Receives Text Object Text Object from an entity. Produces Text Descriptors Object Descriptors of Text Object’s Text Data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-text-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-ETD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/EntityTextDescription.json> .
+mmc:ConversationWithPersonalStatus a owl:Class ; rdfs:label "Conversation with Personal Status"@en ; skos:definition "When humans have a conversation with other humans, they use speech and, in constrained cases, text. Their interlocutors perceive speech and/or text supplemented by visual information related to the speaker’s face and body of a conversing human. Text, speech, face, and Body may convey information about the internal state of the speaker that MPAI calls Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/conversation-with-personal-status/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-CPS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/ConversationWithPersonalStatus.json> .
+mmc:ConversationWithEmotion a owl:Class ; rdfs:label "Conversation with Emotion"@en ; skos:definition "In the Conversation with Emotion (MMC-CWE) Use Case, a machine responds to a human’s textual and/or vocal utterance in a manner consistent with the human’s utterance and emotional state, as detected from the human’s text, speech, or face. The machine responds using text, synthetic speech, and a face whose lip movements are synchronised with the synthetic speech and the synthetic machine emotion."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/conversation-with-emotion/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-CWE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/ConversationWithEmotion.json> .
+mmc:ConversationAboutAScene a owl:Class ; rdfs:label "Conversation About a Scene"@en ; skos:definition "This Use Case addresses the case of a human holding a conversation with a Machine: The human converses with the Machine indicating the object in the Environment s/he wishes to talk to or ask questions about it using Speech, Face, and Body. The Machine Sees and hears an Environment containing a speaking human and some scattered objects. Recognises the human’s Speech and obtains the human’s Personal Status by capturing Speech, Face, and Body."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/conversation-about-a-scene/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-CAS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/ConversationAboutAScene.json> .
+mmc:AnswerToQuestionModule a owl:Class ; rdfs:label "Answer to Question Module"@en ; skos:definition "The Answer to Question Module (MMC-AQM) AIM provides a text in response to an input text accompanied by the Meaning and Intention of the input text: Receives Text Object Text of query Meaning Meaning of query Text Intention Intention of query Text Produces Text Object of AIM’s answer"@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/answer-to-question-module/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-AQM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/AnswerToQuestionModule.json> ;
+    skos:relatedMatch schema:Answer .
+mmc:TextToSpeech a owl:Class ; rdfs:label "Text-To-Speech"@en ; skos:definition "The Text-To-Speech (MMC-TTS) AIM receives an input text and produces a synthetic speech version of it. The MMC-TTS AIM may also receive the Personal Status of the Speech Modality or an Emotion to be used in the synthetic speech, and a Speech Model: Receives Text Object Input Text. Personal Status or Emotion To be contained in the Synthesised Speech Object. Speech Model Used by AIM depending on Profile. Feeds Text Object and Personal Status To Speech Model. Produces Synthesised Speech Object Output of AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-to-speech/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-TTS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/TextToSpeech.json> .
+mmc:AnswerToMultimodalQuestion a owl:Class ; rdfs:label "Answer to Multimodal Question"@en ; skos:definition "The Answer to Multimodal Question (MMC-AMQ) AIM answers a question that a human asks about an image. The human provides the image and asks the question by speech or by text. The machine answers with a Portable Avatar that utters the answer, and returns the image."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/answer-to-multimodal-question/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "MMC-AMQ" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/AnswerToMultimodalQuestion.json> .
+mmc:TextAndImageQuery a owl:Class ; rdfs:label "Text and Image Query"@en ; skos:definition "The Text and Image Query (MMC-TIQ) AIM receives an input text and an input image and produces an output text that is a response to the inputs: Receives Text Object Textual part of query. Visual Object Image part of query. Produces Text Object In response to Text and Image provided as input."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-and-image-query/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-TIQ" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/TextAndImageQuery.json> .
+mmc:IdentityReconciliation a owl:Class ; rdfs:label "Identity Reconciliation"@en ; skos:definition "The Identity Reconciliation (MMC-IDR) AIM resolves identity inconsistencies arising when multiple perception AIMs (e.g. Speech Recognition, Face Recognition) produce different identifiers for what may be the same Entity. The MMC-IDR AIM performs identity hypothesis alignment, fusion, and resolution across modalities, time, and confidence levels, producing a Reconciled Identity suitable for downstream AIMs (e.g. dialogue management, decision making, logging)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/identity-reconciliation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-IDR" .
+mmc:SpeakerIdentityRecognition a owl:Class ; rdfs:label "Speaker Identity Recognition"@en ; skos:definition "The Speaker Identity Recognition (MMC-SIR) AIM receives an input speech and produces the identifier of the Entity producing the input speech. The MMC-SIR AIM may also receive auxiliary text connected with the input speech, the start and end time during which the identifier of the speaker Entity is requested, the Speech Overlap data type signalling if more than one speaker has produced the input speech, and the Geometry of the Speech Scene: Receives Auxiliary Text Text related to the Speech. Speech Object Speech of which the Speaker is requested."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speaker-identity-recognition/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-SIR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/SpeakerIdentityRecognition.json> .
+mmc:NaturalLanguageUnderstanding a owl:Class ; rdfs:label "Natural Language Understanding"@en ; skos:definition "The Natural Language Understanding (MMC-NLU) AIM receives an input text that might have been generated by a keyboard or by an MMC-ASR AIM and produces a refined text (if the input text was produced by an MMC-ASR AIM) and the Text Descriptors Object (Meaning) of the input text. The MMC-NLU AIM may also receive the descriptors of an audio-visual scene and the ID of an object: Receives Text Object directly input by the Entity. Recognised Text from an Automatic Speech Recognition AIM. The ID of an Instance. The Audio-Visual Scene Descriptors containing the Instance ID."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/natural-language-understanding/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-NLU" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/NaturalLanguageUnderstanding.json> .
+mmc:EntityDialogueProcessing a owl:Class ; rdfs:label "Entity Dialogue Processing"@en ; skos:definition "The Entity Dialogue Processing (MMC-EDP) AIM provides a text in response to an input text. It carries nothing that belongs to one application: whatever an application needs to say is given to it as text."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-dialogue-processing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-EDP" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/EntityDialogueProcessing.json> .
+mmc:AudioSegmentation a owl:Class ; rdfs:label "Audio Segmentation"@en ; skos:definition "The Audio Segmentation (MMC-AUS) AIM provides the speech segments that corresponds to different speaker in an input utterance, the corresponding start and end times of the speech segments, and the Speech Overlap data type of each speech segment: Receives Audio Object Audio to be segmented including speech and audio. Identifies Speech Time Time of audio segmentation. Extracts Target Speech Objects Speech Object to be extracted. Detects Speech Overlap Data Type about speech overlap. Produces Speech Time Duration of speech segment. Speech Overlap Data Type about speech overlap."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/audio-segmentation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-AUS" .
+mmc:AutomaticSpeechRecognition a owl:Class ; rdfs:label "Automatic Speech Recognition"@en ; skos:definition "The Automatic Speech Recognition (MMC-ASR) AIM extracts the text conveyed by an utterance and derives the paralinguistic features of the speech signal. The input speech may be accompanied by an auxiliary text, the identifier of the speaker, the Speech Overlap data type, and the time indicating the portion of the input speech that should be recognised."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/automatic-speech-recognition/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-ASR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/AutomaticSpeechRecognition.json> .
+mmc:EntitySpeechDescription a owl:Class ; rdfs:label "Entity Speech Description"@en ; skos:definition "The Entity Speech Description (MMC-ESD) AIM receives an utterance (input speech) and produces the descriptors of the utterance: Receives Speech Object From an AIM or Entity. Produces Speech Descriptors Object Of the input Speech Object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-speech-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "MMC-ESD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/AIMs/EntitySpeechDescription.json> .
+mmc:EmotionCategory a owl:Class ; rdfs:label "Emotion Category"@en ; skos:definition "A category of Emotion, with its general and specific adjectival labels."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/Emotion.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Emotion.json> .
+mmc:EmotionTerm a owl:Class ; rdfs:label "Emotion Label"@en ; skos:definition "A general or specific adjectival label of a Emotion Category."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/Emotion.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Emotion.json> .
+mmc:CognitiveStateCategory a owl:Class ; rdfs:label "Cognitive State Category"@en ; skos:definition "A category of Cognitive State, with its general and specific adjectival labels."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json> .
+mmc:CognitiveStateTerm a owl:Class ; rdfs:label "Cognitive State Label"@en ; skos:definition "A general or specific adjectival label of a Cognitive State Category."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json> .
+mmc:SocialAttitudeCategory a owl:Class ; rdfs:label "Social Attitude Category"@en ; skos:definition "A category of Social Attitude, with its general and specific adjectival labels."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json> .
+mmc:SocialAttitudeTerm a owl:Class ; rdfs:label "Social Attitude Label"@en ; skos:definition "A general or specific adjectival label of a Social Attitude Category."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json> .
+mmc:IntentCategory a owl:Class ; rdfs:label "Intent Category"@en ; skos:definition "The category of an Intent."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/Intent.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Intent.json> .
+mmc:MotivationType a owl:Class ; rdfs:label "Motivation Type"@en ; skos:definition "The type of a Motivation."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/Motivation.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Motivation.json> .
+mmc:EpistemicStatus a owl:Class ; rdfs:label "Epistemic Status"@en ; skos:definition "The epistemic status of a piece of Knowledge."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json> .
+mmc:Justification a owl:Class ; rdfs:label "Justification"@en ; skos:definition "How a piece of Knowledge is justified."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json> .
+mmc:PredicateCategory a owl:Class ; rdfs:label "Predicate Category"@en ; skos:definition "The category of the predicate of a Proposition."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/Proposition.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Proposition.json> .
+mmc:PropositionModality a owl:Class ; rdfs:label "Proposition Modality"@en ; skos:definition "The modality of a Proposition."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/Proposition.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Proposition.json> .
+mmc:GoalActionType a owl:Class ; rdfs:label "Goal Action Type"@en ; skos:definition "The type of action of the Objective of a Goal."@en ; dcterms:source <https://schemas.mpai.community/MMC/V2.5/data/Goal.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/Goal.json> .
+
+mmc:hasFactor a owl:ObjectProperty ; rdfs:label "has Factor"@en ; skos:definition "Personal Status is the ensemble of information internal to a person, including Emotion, Cognitive State and Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:domain mmc:PersonalStatus ;
+    rdfs:range mmc:Factor .
+mmc:hasGrade a owl:ObjectProperty ; rdfs:label "has Grade"@en ; skos:definition "The Grade is the intensity of a Factor."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:domain mmc:Factor .
+mmc:inModality a owl:ObjectProperty ; rdfs:label "is shown in"@en ; skos:definition "The manner of showing the Personal Status, or a subset of it, in any one of Speech, Face and Body."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:domain mmc:Manifestation ;
+    rdfs:range mmc:Modality .
+mmc:ofModality a owl:ObjectProperty ; rdfs:label "has Modality"@en ; skos:definition "A Personal Status is carried by Text, Speech, Face and Body: the Text, Speech, Face and Body Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/personal-status/> ;
+    rdfs:domain mmc:PersonalStatus ;
+    rdfs:range mmc:Modality .
+mmc:hasCategory a owl:ObjectProperty ; rdfs:label "has category"@en ; skos:definition "A Factor has a Category and adjectival labels (Emotion, Cognitive State, Social Attitude)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/emotion/> .
+mmc:ofEntity a owl:ObjectProperty ; rdfs:label "is of"@en ; skos:definition "The Personal Status is internal to an Entity: a real or Digital Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:domain mmc:PersonalStatus ;
+    rdfs:range mmc:Entity .
+mmc:statusOf a owl:ObjectProperty ; rdfs:label "is the state of"@en ; skos:definition "The Entity State is a digital representation of the mental state of an Entity based on the Theory of Mind."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/entity-state/> ;
+    rdfs:domain mmc:EntityState ;
+    rdfs:range mmc:Entity .
+mmc:hasMentalState a owl:ObjectProperty ; rdfs:label "models"@en ; skos:definition "The Entity State models Beliefs, Intentions, Goals and Knowledge."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/entity-state/> ;
+    rdfs:domain mmc:EntityState ;
+    rdfs:range mmc:MentalState .
+mmc:hasContent a owl:ObjectProperty ; rdfs:label "has content"@en ; skos:definition "A Proposition is the content of a belief or knowledge statement."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/proposition/> ;
+    rdfs:domain mmc:Belief ;
+    rdfs:range mmc:Proposition .
+mmc:knowledgeContent a owl:ObjectProperty ; rdfs:label "has content"@en ; skos:definition "A Proposition is the content of a belief or knowledge statement."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/proposition/> ;
+    rdfs:domain mmc:Knowledge ;
+    rdfs:range mmc:Proposition .
+mmc:drives a owl:ObjectProperty ; rdfs:label "drives"@en ; skos:definition "Motivation energises and directs an Entity's behaviour toward achieving goals."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/motivation/> ;
+    rdfs:domain mmc:Motivation ;
+    rdfs:range mmc:Goal .
+mmc:madeOfWords a owl:ObjectProperty ; rdfs:label "is made of"@en ; skos:definition "A Text Segment is made of Text Words."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-segment/> ;
+    rdfs:domain mmc:TextSegment ;
+    rdfs:range mmc:TextWord .
+mmc:describesText a owl:ObjectProperty ; rdfs:label "describes"@en ; skos:definition "The Text Descriptors Object carries what is extracted from a Text: syntactic and semantic information, Personal Status and other information."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-descriptors/> ;
+    rdfs:domain mmc:TextDescriptorsObject ;
+    rdfs:range osd:Text .
+mmc:describesSpeech a owl:ObjectProperty ; rdfs:label "describes"@en ; skos:definition "The Speech Descriptors Object describes an utterance, enabling its reproduction with its Colour."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-descriptors-object/> ;
+    rdfs:domain mmc:SpeechDescriptorsObject ;
+    rdfs:range osd:Speech .
+mmc:hasColour a owl:ObjectProperty ; rdfs:label "has colour"@en ; skos:definition "The Speech Descriptors give the Colour of the voice, independent of the Personal Status and language."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:domain mmc:SpeechDescriptorsObject ;
+    rdfs:range mmc:ColourOfSpeech .
+mmc:overlapsIn a owl:ObjectProperty ; rdfs:label "overlaps in"@en ; skos:definition "Speech Overlap represents the overlapping utterances of a Speech Object and their duration."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-overlap/> ;
+    rdfs:domain mmc:SpeechOverlap ;
+    rdfs:range osd:SpeechObject .
+mmc:analysesQuestion a owl:ObjectProperty ; rdfs:label "is the goal of"@en ; skos:definition "The Intention is the result of analysis of the goal of an input question."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:domain mmc:Intention ;
+    rdfs:range osd:Text .
+mmc:summarises a owl:ObjectProperty ; rdfs:label "summarises"@en ; skos:definition "A Summary is an abridged outline of the utterance(s) of one or more Users possibly including their Personal Statuses."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:domain mmc:Summary ;
+    rdfs:range osd:Text .
+mmc:turnOf a owl:ObjectProperty ; rdfs:label "is a turn of"@en ; skos:definition "HCI Memory Data is a turn of a dialogue between a user and a machine, as Entity Dialogue Processing gives it."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/hci-memory-data/> ;
+    rdfs:domain mmc:HCIMemoryData ;
+    rdfs:range mmc:EntityDialogueProcessing .
+mmc:extends a owl:ObjectProperty ; rdfs:label "extends"@en ; skos:definition "Domain Knowledge extends the general knowledge of the language model of a machine to the domain in which it operates."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/domain-knowledge/> ;
+    rdfs:domain mmc:DomainKnowledge .
+mmc:translatesInto a owl:ObjectProperty ; rdfs:label "translates into"@en ; skos:definition "A translation AIM gives a Text or a Speech in the language a Language Selector names."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-and-speech-translation/> ;
+    rdfs:range lvont:Language .
+mmc:rendersAs a owl:ObjectProperty ; rdfs:label "answers with"@en ; skos:definition "The machine of a conversation answers with a Portable Avatar that speaks, with its Personal Status in speech, face and body."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-conversation-avatar/> ;
+    rdfs:range paf:PortableAvatar .
+mmc:representsEntity a owl:ObjectProperty ; rdfs:label "represents"@en ; skos:definition "An Entity is a real or Digital Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/definitions/> ;
+    rdfs:domain mmc:Entity ;
+    rdfs:range osd:Human .
+mmc:timeRelation a owl:ObjectProperty ; rdfs:label "relates in time"@en ; skos:definition "A Time Event Relation is a semantic link between two or more events or times that specifies how they are connected."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/data-types/time-event-relation/> ;
+    rdfs:domain mmc:TimeEventRelation ;
+    rdfs:range mmc:TimeEventExpression .
+mmc:hasSubAIM a owl:ObjectProperty ; rdfs:label "has Sub-AIM"@en ; skos:definition "A Composite AIM - a Use Case - is made of AIMs."@en ; dcterms:source <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/> ;
+    rdfs:domain aif:CompositeAIM ;
+    rdfs:range aif:AIM .
+
+mmc:EmotionCategoryAnger a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "ANGER"@en ; skos:notation "ANGER" ;
+    skos:closeMatch eml:big6_anger .
+mmc:EmotionTermAngry a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "angry"@en ; skos:notation "angry" ;
+    skos:broader mmc:EmotionCategoryAnger ;
+    skos:closeMatch eml:everyday-categories_angry .
+mmc:EmotionTermFurious a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "furious"@en ; skos:notation "furious" ;
+    skos:broader mmc:EmotionTermAngry .
+mmc:EmotionTermIrritated a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "irritated"@en ; skos:notation "irritated" ;
+    skos:broader mmc:EmotionTermAngry .
+mmc:EmotionTermFrustrated a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "frustrated"@en ; skos:notation "frustrated" ;
+    skos:broader mmc:EmotionTermAngry .
+mmc:EmotionCategoryCalmness a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "CALMNESS"@en ; skos:notation "CALMNESS" .
+mmc:EmotionTermCalm a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "calm"@en ; skos:notation "calm" ;
+    skos:broader mmc:EmotionCategoryCalmness .
+mmc:EmotionTermPeacefulSerene a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "peaceful/serene"@en ; skos:notation "peaceful/serene" ;
+    skos:broader mmc:EmotionTermCalm .
+mmc:EmotionTermResigned a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "resigned"@en ; skos:notation "resigned" ;
+    skos:broader mmc:EmotionTermCalm .
+mmc:EmotionCategoryDisgust a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "DISGUST"@en ; skos:notation "DISGUST" ;
+    skos:closeMatch eml:big6_disgust .
+mmc:EmotionTermDisgusted a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "disgusted"@en ; skos:notation "disgusted" ;
+    skos:broader mmc:EmotionCategoryDisgust .
+mmc:EmotionTermRepulsed a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "repulsed"@en ; skos:notation "repulsed" ;
+    skos:broader mmc:EmotionTermDisgusted .
+mmc:EmotionCategoryFear a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "FEAR"@en ; skos:notation "FEAR" ;
+    skos:closeMatch eml:big6_fear .
+mmc:EmotionTermFearfulScared a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "fearful/scared"@en ; skos:notation "fearful/scared" ;
+    skos:broader mmc:EmotionCategoryFear .
+mmc:EmotionTermTerrified a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "terrified"@en ; skos:notation "terrified" ;
+    skos:broader mmc:EmotionTermFearfulScared .
+mmc:EmotionTermAnxiousUneasy a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "anxious/uneasy"@en ; skos:notation "anxious/uneasy" ;
+    skos:broader mmc:EmotionTermFearfulScared .
+mmc:EmotionCategoryHappiness a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "HAPPINESS"@en ; skos:notation "HAPPINESS" ;
+    skos:closeMatch eml:big6_happiness .
+mmc:EmotionTermHappy a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "happy"@en ; skos:notation "happy" ;
+    skos:broader mmc:EmotionCategoryHappiness ;
+    skos:closeMatch eml:everyday-categories_happy .
+mmc:EmotionTermJoyful a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "joyful"@en ; skos:notation "joyful" ;
+    skos:broader mmc:EmotionTermHappy .
+mmc:EmotionTermContent a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "content"@en ; skos:notation "content" ;
+    skos:broader mmc:EmotionTermHappy ;
+    skos:closeMatch eml:everyday-categories_content .
+mmc:EmotionTermDelighted a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "delighted"@en ; skos:notation "delighted" ;
+    skos:broader mmc:EmotionTermHappy .
+mmc:EmotionTermAmused a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "amused"@en ; skos:notation "amused" ;
+    skos:broader mmc:EmotionTermHappy ;
+    skos:closeMatch eml:everyday-categories_amused .
+mmc:EmotionCategoryHurt a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "HURT"@en ; skos:notation "HURT" .
+mmc:EmotionTermHurt a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "hurt"@en ; skos:notation "hurt" ;
+    skos:broader mmc:EmotionCategoryHurt .
+mmc:EmotionTermInsultedOffended a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "insulted/offended"@en ; skos:notation "insulted/offended" ;
+    skos:broader mmc:EmotionTermHurt .
+mmc:EmotionTermResentfulDisgruntled a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "resentful/disgruntled"@en ; skos:notation "resentful/disgruntled" ;
+    skos:broader mmc:EmotionTermHurt .
+mmc:EmotionTermBitter a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "bitter"@en ; skos:notation "bitter" ;
+    skos:broader mmc:EmotionTermHurt .
+mmc:EmotionTermJealous a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "jealous"@en ; skos:notation "jealous" ;
+    skos:broader mmc:EmotionCategoryHurt .
+mmc:EmotionCategoryPrideShame a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "PRIDE/SHAME"@en ; skos:notation "PRIDE/SHAME" .
+mmc:EmotionTermProud a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "proud"@en ; skos:notation "proud" ;
+    skos:broader mmc:EmotionCategoryPrideShame .
+mmc:EmotionTermAshamed a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "ashamed"@en ; skos:notation "ashamed" ;
+    skos:broader mmc:EmotionTermProud .
+mmc:EmotionTermGuiltyRemorsefulSorry a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "guilty/remorseful/sorry"@en ; skos:notation "guilty/remorseful/sorry" ;
+    skos:broader mmc:EmotionTermProud .
+mmc:EmotionTermEmbarrassed a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "embarrassed"@en ; skos:notation "embarrassed" ;
+    skos:broader mmc:EmotionTermProud .
+mmc:EmotionCategoryRetrospection a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "RETROSPECTION"@en ; skos:notation "RETROSPECTION" .
+mmc:EmotionTermNostalgic a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "nostalgic"@en ; skos:notation "nostalgic" ;
+    skos:broader mmc:EmotionCategoryRetrospection .
+mmc:EmotionTermHomesick a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "homesick"@en ; skos:notation "homesick" ;
+    skos:broader mmc:EmotionTermNostalgic .
+mmc:EmotionCategorySadness a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "SADNESS"@en ; skos:notation "SADNESS" ;
+    skos:closeMatch eml:big6_sadness .
+mmc:EmotionTermSad a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "sad"@en ; skos:notation "sad" ;
+    skos:broader mmc:EmotionCategorySadness ;
+    skos:closeMatch eml:everyday-categories_sad .
+mmc:EmotionTermLonely a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "lonely"@en ; skos:notation "lonely" ;
+    skos:broader mmc:EmotionTermSad .
+mmc:EmotionTermGriefStricken a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "grief-stricken"@en ; skos:notation "grief-stricken" ;
+    skos:broader mmc:EmotionTermSad .
+mmc:EmotionTermDepressedGloomy a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "depressed/gloomy"@en ; skos:notation "depressed/gloomy" ;
+    skos:broader mmc:EmotionTermSad .
+mmc:EmotionTermDisappointed a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "disappointed"@en ; skos:notation "disappointed" ;
+    skos:broader mmc:EmotionTermSad ;
+    skos:closeMatch eml:everyday-categories_disappointed .
+mmc:CognitiveStateCategoryArousal a owl:NamedIndividual, mmc:CognitiveStateCategory ; rdfs:label "AROUSAL"@en ; skos:notation "AROUSAL" .
+mmc:CognitiveStateTermArousedExcitedEnergetic a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "aroused/excited/energetic"@en ; skos:notation "aroused/excited/energetic" ;
+    skos:broader mmc:CognitiveStateCategoryArousal .
+mmc:CognitiveStateTermCheerful a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "cheerful"@en ; skos:notation "cheerful" ;
+    skos:broader mmc:CognitiveStateTermArousedExcitedEnergetic .
+mmc:CognitiveStateTermPlayful a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "playful"@en ; skos:notation "playful" ;
+    skos:broader mmc:CognitiveStateTermArousedExcitedEnergetic .
+mmc:CognitiveStateTermLethargic a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "lethargic"@en ; skos:notation "lethargic" ;
+    skos:broader mmc:CognitiveStateTermArousedExcitedEnergetic .
+mmc:CognitiveStateTermSleepy a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "sleepy"@en ; skos:notation "sleepy" ;
+    skos:broader mmc:CognitiveStateTermArousedExcitedEnergetic .
+mmc:CognitiveStateCategoryAttention a owl:NamedIndividual, mmc:CognitiveStateCategory ; rdfs:label "ATTENTION"@en ; skos:notation "ATTENTION" .
+mmc:CognitiveStateTermAttentive a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "attentive"@en ; skos:notation "attentive" ;
+    skos:broader mmc:CognitiveStateCategoryAttention .
+mmc:CognitiveStateTermExpectantAnticipating a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "expectant/anticipating"@en ; skos:notation "expectant/anticipating" ;
+    skos:broader mmc:CognitiveStateTermAttentive .
+mmc:CognitiveStateTermThoughtful a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "thoughtful"@en ; skos:notation "thoughtful" ;
+    skos:broader mmc:CognitiveStateTermAttentive .
+mmc:CognitiveStateTermDistractedAbsentMinded a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "distracted/absent-minded"@en ; skos:notation "distracted/absent-minded" ;
+    skos:broader mmc:CognitiveStateTermAttentive .
+mmc:CognitiveStateTermVigilant a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "vigilant"@en ; skos:notation "vigilant" ;
+    skos:broader mmc:CognitiveStateTermAttentive .
+mmc:CognitiveStateTermHopefulOptimistic a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "hopeful/optimistic"@en ; skos:notation "hopeful/optimistic" ;
+    skos:broader mmc:CognitiveStateTermAttentive .
+mmc:CognitiveStateCategoryBelief a owl:NamedIndividual, mmc:CognitiveStateCategory ; rdfs:label "BELIEF"@en ; skos:notation "BELIEF" .
+mmc:CognitiveStateTermCredulous a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "credulous"@en ; skos:notation "credulous" ;
+    skos:broader mmc:CognitiveStateCategoryBelief .
+mmc:CognitiveStateTermSkeptical a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "skeptical"@en ; skos:notation "skeptical" ;
+    skos:broader mmc:CognitiveStateCategoryBelief .
+mmc:CognitiveStateCategoryInterest a owl:NamedIndividual, mmc:CognitiveStateCategory ; rdfs:label "INTEREST"@en ; skos:notation "INTEREST" .
+mmc:CognitiveStateTermInterested a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "interested"@en ; skos:notation "interested" ;
+    skos:broader mmc:CognitiveStateCategoryInterest ;
+    skos:closeMatch eml:everyday-categories_interested .
+mmc:CognitiveStateTermFascinated a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "fascinated"@en ; skos:notation "fascinated" ;
+    skos:broader mmc:CognitiveStateTermInterested .
+mmc:CognitiveStateTermCurious a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "curious"@en ; skos:notation "curious" ;
+    skos:broader mmc:CognitiveStateTermInterested .
+mmc:CognitiveStateTermBored a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "bored"@en ; skos:notation "bored" ;
+    skos:broader mmc:CognitiveStateTermInterested ;
+    skos:closeMatch eml:everyday-categories_bored .
+mmc:CognitiveStateCategorySurprise a owl:NamedIndividual, mmc:CognitiveStateCategory ; rdfs:label "SURPRISE"@en ; skos:notation "SURPRISE" ;
+    skos:closeMatch eml:big6_surprise .
+mmc:CognitiveStateTermSurprised a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "surprised"@en ; skos:notation "surprised" ;
+    skos:broader mmc:CognitiveStateCategorySurprise .
+mmc:CognitiveStateTermAstounded a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "astounded"@en ; skos:notation "astounded" ;
+    skos:broader mmc:CognitiveStateTermSurprised .
+mmc:CognitiveStateTermStartled a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "startled"@en ; skos:notation "startled" ;
+    skos:broader mmc:CognitiveStateTermSurprised .
+mmc:CognitiveStateCategoryUnderstanding a owl:NamedIndividual, mmc:CognitiveStateCategory ; rdfs:label "UNDERSTANDING"@en ; skos:notation "UNDERSTANDING" .
+mmc:CognitiveStateTermComprehending a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "comprehending"@en ; skos:notation "comprehending" ;
+    skos:broader mmc:CognitiveStateCategoryUnderstanding .
+mmc:CognitiveStateTermUncomprehending a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "uncomprehending"@en ; skos:notation "uncomprehending" ;
+    skos:broader mmc:CognitiveStateTermComprehending .
+mmc:CognitiveStateTermBewilderedPuzzled a owl:NamedIndividual, mmc:CognitiveStateTerm ; rdfs:label "bewildered/puzzled"@en ; skos:notation "bewildered/puzzled" ;
+    skos:broader mmc:CognitiveStateTermComprehending .
+mmc:SocialAttitudeCategoryAcceptance a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "ACCEPTANCE"@en ; skos:notation "ACCEPTANCE" .
+mmc:SocialAttitudeTermAccepting a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "accepting"@en ; skos:notation "accepting" ;
+    skos:broader mmc:SocialAttitudeCategoryAcceptance .
+mmc:SocialAttitudeTermFriendly a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "friendly"@en ; skos:notation "friendly" ;
+    skos:broader mmc:SocialAttitudeTermAccepting .
+mmc:SocialAttitudeTermWelcomingInviting a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "welcoming/inviting"@en ; skos:notation "welcoming/inviting" ;
+    skos:broader mmc:SocialAttitudeTermAccepting .
+mmc:SocialAttitudeTermExclusiveCliquish a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "exclusive/cliquish"@en ; skos:notation "exclusive/cliquish" ;
+    skos:broader mmc:SocialAttitudeCategoryAcceptance .
+mmc:SocialAttitudeTermUnfriendlyHostile a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "unfriendly/hostile"@en ; skos:notation "unfriendly/hostile" ;
+    skos:broader mmc:SocialAttitudeTermExclusiveCliquish .
+mmc:SocialAttitudeCategoryAgreementDisagreement a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "AGREEMENT/DISAGREEMENT"@en ; skos:notation "AGREEMENT/DISAGREEMENT" .
+mmc:SocialAttitudeTermLikeMinded a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "like-minded"@en ; skos:notation "like-minded" ;
+    skos:broader mmc:SocialAttitudeCategoryAgreementDisagreement .
+mmc:SocialAttitudeTermArgumentativeDisputatious a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "argumentative/disputatious"@en ; skos:notation "argumentative/disputatious" ;
+    skos:broader mmc:SocialAttitudeCategoryAgreementDisagreement .
+mmc:SocialAttitudeTermSarcastic a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "sarcastic"@en ; skos:notation "sarcastic" ;
+    skos:broader mmc:SocialAttitudeTermArgumentativeDisputatious .
+mmc:SocialAttitudeCategoryAggression a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "AGGRESSION"@en ; skos:notation "AGGRESSION" .
+mmc:SocialAttitudeTermAggressive a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "aggressive"@en ; skos:notation "aggressive" ;
+    skos:broader mmc:SocialAttitudeCategoryAggression .
+mmc:SocialAttitudeTermCombativeBelligerent a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "combative/belligerent"@en ; skos:notation "combative/belligerent" ;
+    skos:broader mmc:SocialAttitudeTermAggressive .
+mmc:SocialAttitudeTermPassiveAggressive a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "passive-aggressive"@en ; skos:notation "passive-aggressive" ;
+    skos:broader mmc:SocialAttitudeTermAggressive .
+mmc:SocialAttitudeTermMocking a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "mocking"@en ; skos:notation "mocking" ;
+    skos:broader mmc:SocialAttitudeTermAggressive .
+mmc:SocialAttitudeTermPeaceful a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "peaceful"@en ; skos:notation "peaceful" ;
+    skos:broader mmc:SocialAttitudeCategoryAggression .
+mmc:SocialAttitudeTermSubmissive a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "submissive"@en ; skos:notation "submissive" ;
+    skos:broader mmc:SocialAttitudeCategoryAggression .
+mmc:SocialAttitudeCategoryApprovalDisapproval a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "APPROVAL/DISAPPROVAL"@en ; skos:notation "APPROVAL/DISAPPROVAL" .
+mmc:SocialAttitudeTermAdmiringApproving a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "admiring/approving"@en ; skos:notation "admiring/approving" ;
+    skos:broader mmc:SocialAttitudeCategoryApprovalDisapproval .
+mmc:SocialAttitudeTermAwed a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "awed"@en ; skos:notation "awed" ;
+    skos:broader mmc:SocialAttitudeTermAdmiringApproving .
+mmc:SocialAttitudeTermFlattering a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "flattering"@en ; skos:notation "flattering" ;
+    skos:broader mmc:SocialAttitudeTermAdmiringApproving .
+mmc:SocialAttitudeTermLaudatory a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "laudatory"@en ; skos:notation "laudatory" ;
+    skos:broader mmc:SocialAttitudeTermAdmiringApproving .
+mmc:SocialAttitudeTermCongratulatory a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "congratulatory"@en ; skos:notation "congratulatory" ;
+    skos:broader mmc:SocialAttitudeTermAdmiringApproving .
+mmc:SocialAttitudeTermDisapproving a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "disapproving"@en ; skos:notation "disapproving" ;
+    skos:broader mmc:SocialAttitudeCategoryApprovalDisapproval .
+mmc:SocialAttitudeTermContemptuous a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "contemptuous"@en ; skos:notation "contemptuous" ;
+    skos:broader mmc:SocialAttitudeTermDisapproving .
+mmc:SocialAttitudeTermCritical a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "critical"@en ; skos:notation "critical" ;
+    skos:broader mmc:SocialAttitudeTermDisapproving .
+mmc:SocialAttitudeTermBelittling a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "belittling"@en ; skos:notation "belittling" ;
+    skos:broader mmc:SocialAttitudeTermDisapproving .
+mmc:SocialAttitudeTermIndifferent a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "indifferent"@en ; skos:notation "indifferent" ;
+    skos:broader mmc:SocialAttitudeCategoryApprovalDisapproval .
+mmc:SocialAttitudeCategoryActivityPassivity a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "ACTIVITY/PASSIVITY"@en ; skos:notation "ACTIVITY/PASSIVITY" .
+mmc:SocialAttitudeTermAssertive a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "assertive"@en ; skos:notation "assertive" ;
+    skos:broader mmc:SocialAttitudeCategoryActivityPassivity .
+mmc:SocialAttitudeTermControlling a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "controlling"@en ; skos:notation "controlling" ;
+    skos:broader mmc:SocialAttitudeTermAssertive .
+mmc:SocialAttitudeTermPassive a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "passive"@en ; skos:notation "passive" ;
+    skos:broader mmc:SocialAttitudeCategoryActivityPassivity .
+mmc:SocialAttitudeTermPermissiveLenient a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "permissive/lenient"@en ; skos:notation "permissive/lenient" ;
+    skos:broader mmc:SocialAttitudeTermPassive .
+mmc:SocialAttitudeCategoryCooperation a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "COOPERATION"@en ; skos:notation "COOPERATION" .
+mmc:SocialAttitudeTermCooperativeAgreeable a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "cooperative/agreeable"@en ; skos:notation "cooperative/agreeable" ;
+    skos:broader mmc:SocialAttitudeCategoryCooperation .
+mmc:SocialAttitudeTermFlexible a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "flexible"@en ; skos:notation "flexible" ;
+    skos:broader mmc:SocialAttitudeTermCooperativeAgreeable .
+mmc:SocialAttitudeTermSupportive a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "supportive"@en ; skos:notation "supportive" ;
+    skos:broader mmc:SocialAttitudeTermCooperativeAgreeable .
+mmc:SocialAttitudeTermReasonable a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "reasonable"@en ; skos:notation "reasonable" ;
+    skos:broader mmc:SocialAttitudeTermCooperativeAgreeable .
+mmc:SocialAttitudeTermCommunicative a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "communicative"@en ; skos:notation "communicative" ;
+    skos:broader mmc:SocialAttitudeTermCooperativeAgreeable .
+mmc:SocialAttitudeTermUncooperative a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "uncooperative"@en ; skos:notation "uncooperative" ;
+    skos:broader mmc:SocialAttitudeCategoryCooperation .
+mmc:SocialAttitudeTermStubborn a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "stubborn"@en ; skos:notation "stubborn" ;
+    skos:broader mmc:SocialAttitudeTermUncooperative .
+mmc:SocialAttitudeTermDisagreeable a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "disagreeable"@en ; skos:notation "disagreeable" ;
+    skos:broader mmc:SocialAttitudeTermUncooperative .
+mmc:SocialAttitudeTermSubversiveUndermining a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "subversive/undermining"@en ; skos:notation "subversive/undermining" ;
+    skos:broader mmc:SocialAttitudeTermUncooperative .
+mmc:SocialAttitudeTermUncommunicative a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "uncommunicative"@en ; skos:notation "uncommunicative" ;
+    skos:broader mmc:SocialAttitudeTermUncooperative .
+mmc:SocialAttitudeCategoryEmpathy a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "EMPATHY"@en ; skos:notation "EMPATHY" .
+mmc:SocialAttitudeTermEmpatheticCaring a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "empathetic/caring"@en ; skos:notation "empathetic/caring" ;
+    skos:broader mmc:SocialAttitudeCategoryEmpathy .
+mmc:SocialAttitudeTermKind a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "kind"@en ; skos:notation "kind" ;
+    skos:broader mmc:SocialAttitudeTermEmpatheticCaring .
+mmc:SocialAttitudeTermSympathetic a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "sympathetic"@en ; skos:notation "sympathetic" ;
+    skos:broader mmc:SocialAttitudeTermEmpatheticCaring .
+mmc:SocialAttitudeTermMerciful a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "merciful"@en ; skos:notation "merciful" ;
+    skos:broader mmc:SocialAttitudeTermEmpatheticCaring .
+mmc:SocialAttitudeTermSelflessAltruistic a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "selfless/altruistic"@en ; skos:notation "selfless/altruistic" ;
+    skos:broader mmc:SocialAttitudeTermEmpatheticCaring .
+mmc:SocialAttitudeTermGenerous a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "generous"@en ; skos:notation "generous" ;
+    skos:broader mmc:SocialAttitudeTermEmpatheticCaring .
+mmc:SocialAttitudeTermUnderstanding a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "understanding"@en ; skos:notation "understanding" ;
+    skos:broader mmc:SocialAttitudeTermEmpatheticCaring .
+mmc:SocialAttitudeTermUncaringCallous a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "uncaring/callous"@en ; skos:notation "uncaring/callous" ;
+    skos:broader mmc:SocialAttitudeCategoryEmpathy .
+mmc:SocialAttitudeTermSelfAbsorbed a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "self-absorbed"@en ; skos:notation "self-absorbed" ;
+    skos:broader mmc:SocialAttitudeTermUncaringCallous .
+mmc:SocialAttitudeTermSelfishSelfServing a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "selfish/self-serving"@en ; skos:notation "selfish/self-serving" ;
+    skos:broader mmc:SocialAttitudeTermUncaringCallous .
+mmc:SocialAttitudeTermMercilessRuthless a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "merciless/ruthless"@en ; skos:notation "merciless/ruthless" ;
+    skos:broader mmc:SocialAttitudeTermUncaringCallous .
+mmc:SocialAttitudeCategoryExpectation a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "EXPECTATION"@en ; skos:notation "EXPECTATION" .
+mmc:SocialAttitudeTermOptimistic a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "optimistic"@en ; skos:notation "optimistic" ;
+    skos:broader mmc:SocialAttitudeCategoryExpectation .
+mmc:SocialAttitudeTermPositive a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "positive"@en ; skos:notation "positive" ;
+    skos:broader mmc:SocialAttitudeTermOptimistic .
+mmc:SocialAttitudeTermSanguine a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "sanguine"@en ; skos:notation "sanguine" ;
+    skos:broader mmc:SocialAttitudeTermOptimistic .
+mmc:SocialAttitudeTermPessimistic a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "pessimistic"@en ; skos:notation "pessimistic" ;
+    skos:broader mmc:SocialAttitudeCategoryExpectation .
+mmc:SocialAttitudeTermNegativeDefeatist a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "negative/defeatist"@en ; skos:notation "negative/defeatist" ;
+    skos:broader mmc:SocialAttitudeTermPessimistic .
+mmc:SocialAttitudeTermCynical a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "cynical"@en ; skos:notation "cynical" ;
+    skos:broader mmc:SocialAttitudeTermPessimistic .
+mmc:SocialAttitudeCategoryExtroversionIntroversion a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "EXTROVERSION/INTROVERSION"@en ; skos:notation "EXTROVERSION/INTROVERSION" .
+mmc:SocialAttitudeTermOutgoingExtroverted a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "outgoing/extroverted"@en ; skos:notation "outgoing/extroverted" ;
+    skos:broader mmc:SocialAttitudeCategoryExtroversionIntroversion .
+mmc:SocialAttitudeTermUninhibitedUnreserved a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "uninhibited/unreserved"@en ; skos:notation "uninhibited/unreserved" ;
+    skos:broader mmc:SocialAttitudeTermOutgoingExtroverted .
+mmc:SocialAttitudeTermSociable a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "sociable"@en ; skos:notation "sociable" ;
+    skos:broader mmc:SocialAttitudeTermOutgoingExtroverted .
+mmc:SocialAttitudeTermApproachable a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "approachable"@en ; skos:notation "approachable" ;
+    skos:broader mmc:SocialAttitudeTermOutgoingExtroverted .
+mmc:SocialAttitudeCategoryDependence a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "DEPENDENCE"@en ; skos:notation "DEPENDENCE" .
+mmc:SocialAttitudeTermDependent a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "dependent"@en ; skos:notation "dependent" ;
+    skos:broader mmc:SocialAttitudeCategoryDependence .
+mmc:SocialAttitudeTermHelpless a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "helpless"@en ; skos:notation "helpless" ;
+    skos:broader mmc:SocialAttitudeTermDependent .
+mmc:SocialAttitudeTermObedient a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "obedient"@en ; skos:notation "obedient" ;
+    skos:broader mmc:SocialAttitudeTermDependent .
+mmc:SocialAttitudeTermServileObsequious a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "servile/obsequious"@en ; skos:notation "servile/obsequious" ;
+    skos:broader mmc:SocialAttitudeTermDependent .
+mmc:SocialAttitudeTermIndependent a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "independent"@en ; skos:notation "independent" ;
+    skos:broader mmc:SocialAttitudeCategoryDependence .
+mmc:SocialAttitudeTermConfident a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "confident"@en ; skos:notation "confident" ;
+    skos:broader mmc:SocialAttitudeTermIndependent ;
+    skos:closeMatch eml:everyday-categories_confident .
+mmc:SocialAttitudeTermResponsibleTrustworthyDependable a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "responsible/trustworthy/dependable"@en ; skos:notation "responsible/trustworthy/dependable" ;
+    skos:broader mmc:SocialAttitudeTermIndependent .
+mmc:SocialAttitudeCategoryMotivation a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "MOTIVATION"@en ; skos:notation "MOTIVATION" .
+mmc:SocialAttitudeTermMotivated a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "motivated"@en ; skos:notation "motivated" ;
+    skos:broader mmc:SocialAttitudeCategoryMotivation .
+mmc:SocialAttitudeTermInspired a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "inspired"@en ; skos:notation "inspired" ;
+    skos:broader mmc:SocialAttitudeTermMotivated .
+mmc:SocialAttitudeTermExcitedStimulated a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "excited/stimulated"@en ; skos:notation "excited/stimulated" ;
+    skos:broader mmc:SocialAttitudeTermMotivated ;
+    skos:closeMatch eml:everyday-categories_excited .
+mmc:SocialAttitudeTermApatheticIndifferent a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "apathetic/indifferent"@en ; skos:notation "apathetic/indifferent" ;
+    skos:broader mmc:SocialAttitudeCategoryMotivation .
+mmc:SocialAttitudeTermDismissive a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "dismissive"@en ; skos:notation "dismissive" ;
+    skos:broader mmc:SocialAttitudeTermApatheticIndifferent .
+mmc:SocialAttitudeTermDiscouragedDejected a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "discouraged/dejected"@en ; skos:notation "discouraged/dejected" ;
+    skos:broader mmc:SocialAttitudeTermApatheticIndifferent .
+mmc:SocialAttitudeCategoryOpennessTrust a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "OPENNESS/TRUST"@en ; skos:notation "OPENNESS/TRUST" .
+mmc:SocialAttitudeTermOpen a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "open"@en ; skos:notation "open" ;
+    skos:broader mmc:SocialAttitudeCategoryOpennessTrust .
+mmc:SocialAttitudeTermHonestSincere a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "honest/sincere"@en ; skos:notation "honest/sincere" ;
+    skos:broader mmc:SocialAttitudeTermOpen .
+mmc:SocialAttitudeTermCandidFrank a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "candid/frank"@en ; skos:notation "candid/frank" ;
+    skos:broader mmc:SocialAttitudeTermOpen .
+mmc:SocialAttitudeTermTrusting a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "trusting"@en ; skos:notation "trusting" ;
+    skos:broader mmc:SocialAttitudeTermOpen .
+mmc:SocialAttitudeTermTrustworthyResponsibleDependable a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "trustworthy/responsible/dependable"@en ; skos:notation "trustworthy/responsible/dependable" ;
+    skos:broader mmc:SocialAttitudeCategoryOpennessTrust .
+mmc:SocialAttitudeTermFaithfulLoyal a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "faithful/loyal"@en ; skos:notation "faithful/loyal" ;
+    skos:broader mmc:SocialAttitudeTermTrustworthyResponsibleDependable .
+mmc:SocialAttitudeTermClosedDistant a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "closed/distant"@en ; skos:notation "closed/distant" ;
+    skos:broader mmc:SocialAttitudeCategoryOpennessTrust .
+mmc:SocialAttitudeTermDistrustful a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "distrustful"@en ; skos:notation "distrustful" ;
+    skos:broader mmc:SocialAttitudeTermClosedDistant .
+mmc:SocialAttitudeTermDishonestDeceitful a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "dishonest/deceitful"@en ; skos:notation "dishonest/deceitful" ;
+    skos:broader mmc:SocialAttitudeTermClosedDistant .
+mmc:SocialAttitudeCategoryPraisingCriticism a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "PRAISING/CRITICISM"@en ; skos:notation "PRAISING/CRITICISM" .
+mmc:SocialAttitudeTermBelittlingContemptuous a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "belittling/contemptuous"@en ; skos:notation "belittling/contemptuous" ;
+    skos:broader mmc:SocialAttitudeTermCritical .
+mmc:SocialAttitudeCategoryResentmentForgiveness a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "RESENTMENT/FORGIVENESS"@en ; skos:notation "RESENTMENT/FORGIVENESS" .
+mmc:SocialAttitudeTermForgiving a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "forgiving"@en ; skos:notation "forgiving" ;
+    skos:broader mmc:SocialAttitudeCategoryResentmentForgiveness .
+mmc:SocialAttitudeTermUnforgivingVindictiveSpitefulVengeful a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "unforgiving/vindictive/spiteful/vengeful"@en ; skos:notation "unforgiving/vindictive/spiteful/vengeful" ;
+    skos:broader mmc:SocialAttitudeCategoryResentmentForgiveness .
+mmc:SocialAttitudeTermPetty a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "petty"@en ; skos:notation "petty" ;
+    skos:broader mmc:SocialAttitudeTermUnforgivingVindictiveSpitefulVengeful .
+mmc:SocialAttitudeCategoryResponsiveness a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "RESPONSIVENESS"@en ; skos:notation "RESPONSIVENESS" .
+mmc:SocialAttitudeTermResponsiveDemonstrative a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "responsive/demonstrative"@en ; skos:notation "responsive/demonstrative" ;
+    skos:broader mmc:SocialAttitudeCategoryResponsiveness .
+mmc:SocialAttitudeTermEnthusiastic a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "enthusiastic"@en ; skos:notation "enthusiastic" ;
+    skos:broader mmc:SocialAttitudeTermResponsiveDemonstrative .
+mmc:SocialAttitudeTermEmotionalPassionate a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "emotional/passionate"@en ; skos:notation "emotional/passionate" ;
+    skos:broader mmc:SocialAttitudeTermResponsiveDemonstrative .
+mmc:SocialAttitudeTermUnresponsiveUndemonstrative a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "unresponsive/undemonstrative"@en ; skos:notation "unresponsive/undemonstrative" ;
+    skos:broader mmc:SocialAttitudeCategoryResponsiveness .
+mmc:SocialAttitudeTermUnenthusiastic a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "unenthusiastic"@en ; skos:notation "unenthusiastic" ;
+    skos:broader mmc:SocialAttitudeTermUnresponsiveUndemonstrative .
+mmc:SocialAttitudeTermUnemotionalDetached a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "unemotional/detached"@en ; skos:notation "unemotional/detached" ;
+    skos:broader mmc:SocialAttitudeTermUnresponsiveUndemonstrative .
+mmc:SocialAttitudeTermDispassionate a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "dispassionate"@en ; skos:notation "dispassionate" ;
+    skos:broader mmc:SocialAttitudeTermUnresponsiveUndemonstrative .
+mmc:SocialAttitudeCategorySelfPromotion a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "SELF-PROMOTION"@en ; skos:notation "SELF-PROMOTION" .
+mmc:SocialAttitudeTermBoastful a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "boastful"@en ; skos:notation "boastful" ;
+    skos:broader mmc:SocialAttitudeCategorySelfPromotion .
+mmc:SocialAttitudeTermPompousPretentious a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "pompous/pretentious"@en ; skos:notation "pompous/pretentious" ;
+    skos:broader mmc:SocialAttitudeTermBoastful .
+mmc:SocialAttitudeTermModestHumbleUnassuming a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "modest/humble/unassuming"@en ; skos:notation "modest/humble/unassuming" ;
+    skos:broader mmc:SocialAttitudeCategorySelfPromotion .
+mmc:SocialAttitudeTermSelfDeprecatingSelfEffacing a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "self-deprecating/self-effacing"@en ; skos:notation "self-deprecating/self-effacing" ;
+    skos:broader mmc:SocialAttitudeTermModestHumbleUnassuming .
+mmc:SocialAttitudeCategorySelfEsteem a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "SELF-ESTEEM"@en ; skos:notation "SELF-ESTEEM" .
+mmc:SocialAttitudeTermConceitedVain a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "conceited/vain"@en ; skos:notation "conceited/vain" ;
+    skos:broader mmc:SocialAttitudeCategorySelfEsteem .
+mmc:SocialAttitudeTermSmug a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "smug"@en ; skos:notation "smug" ;
+    skos:broader mmc:SocialAttitudeTermConceitedVain .
+mmc:SocialAttitudeCategorySexuality a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "SEXUALITY"@en ; skos:notation "SEXUALITY" .
+mmc:SocialAttitudeTermSeductive a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "seductive"@en ; skos:notation "seductive" ;
+    skos:broader mmc:SocialAttitudeCategorySexuality .
+mmc:SocialAttitudeTermSuggestiveRisquNaughty a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "suggestive/risqué/naughty"@en ; skos:notation "suggestive/risqué/naughty" ;
+    skos:broader mmc:SocialAttitudeTermSeductive .
+mmc:SocialAttitudeTermLewdBawdyIndecent a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "lewd/bawdy/indecent"@en ; skos:notation "lewd/bawdy/indecent" ;
+    skos:broader mmc:SocialAttitudeCategorySexuality .
+mmc:SocialAttitudeTermPrudishPriggish a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "prudish/priggish"@en ; skos:notation "prudish/priggish" ;
+    skos:broader mmc:SocialAttitudeCategorySexuality .
+mmc:SocialAttitudeCategorySocialDominanceConfidence a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "SOCIAL DOMINANCE/CONFIDENCE"@en ; skos:notation "SOCIAL DOMINANCE/CONFIDENCE" .
+mmc:SocialAttitudeTermArrogant a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "arrogant"@en ; skos:notation "arrogant" ;
+    skos:broader mmc:SocialAttitudeCategorySocialDominanceConfidence .
+mmc:SocialAttitudeTermForwardPresumptuous a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "forward/presumptuous"@en ; skos:notation "forward/presumptuous" ;
+    skos:broader mmc:SocialAttitudeTermArrogant .
+mmc:SocialAttitudeTermBrazen a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "brazen"@en ; skos:notation "brazen" ;
+    skos:broader mmc:SocialAttitudeTermArrogant .
+mmc:SocialAttitudeTermCommandingDomineering a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "commanding/domineering"@en ; skos:notation "commanding/domineering" ;
+    skos:broader mmc:SocialAttitudeTermArrogant .
+mmc:SocialAttitudeTermCondescendingPatronizingSnobbish a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "condescending/patronizing/snobbish"@en ; skos:notation "condescending/patronizing/snobbish" ;
+    skos:broader mmc:SocialAttitudeTermArrogant .
+mmc:SocialAttitudeTermPedantic a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "pedantic"@en ; skos:notation "pedantic" ;
+    skos:broader mmc:SocialAttitudeTermArrogant .
+mmc:SocialAttitudeTermCool a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "cool"@en ; skos:notation "cool" ;
+    skos:broader mmc:SocialAttitudeTermConfident .
+mmc:SocialAttitudeTermRebelliousDefiant a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "rebellious/defiant"@en ; skos:notation "rebellious/defiant" ;
+    skos:broader mmc:SocialAttitudeCategorySocialDominanceConfidence .
+mmc:SocialAttitudeCategorySocialRank a owl:NamedIndividual, mmc:SocialAttitudeCategory ; rdfs:label "SOCIAL RANK"@en ; skos:notation "SOCIAL RANK" .
+mmc:SocialAttitudeTermPolite a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "polite"@en ; skos:notation "polite" ;
+    skos:broader mmc:SocialAttitudeCategorySocialRank .
+mmc:SocialAttitudeTermUnaffected a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "unaffected"@en ; skos:notation "unaffected" ;
+    skos:broader mmc:SocialAttitudeTermPolite .
+mmc:SocialAttitudeTermCourteous a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "courteous"@en ; skos:notation "courteous" ;
+    skos:broader mmc:SocialAttitudeCategorySocialRank .
+mmc:SocialAttitudeTermRespectful a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "respectful"@en ; skos:notation "respectful" ;
+    skos:broader mmc:SocialAttitudeCategorySocialRank .
+mmc:SocialAttitudeTermRudeDisrespectful a owl:NamedIndividual, mmc:SocialAttitudeTerm ; rdfs:label "rude/disrespectful"@en ; skos:notation "rude/disrespectful" ;
+    skos:broader mmc:SocialAttitudeCategorySocialRank .
+mmc:IntentCategoryInformational a owl:NamedIndividual, mmc:IntentCategory ; rdfs:label "Informational"@en ; skos:notation "Informational" .
+mmc:IntentCategoryProcedural a owl:NamedIndividual, mmc:IntentCategory ; rdfs:label "Procedural"@en ; skos:notation "Procedural" .
+mmc:IntentCategoryConfirmational a owl:NamedIndividual, mmc:IntentCategory ; rdfs:label "Confirmational"@en ; skos:notation "Confirmational" .
+mmc:IntentCategoryExpressive a owl:NamedIndividual, mmc:IntentCategory ; rdfs:label "Expressive"@en ; skos:notation "Expressive" .
+mmc:IntentCategorySpatial a owl:NamedIndividual, mmc:IntentCategory ; rdfs:label "Spatial"@en ; skos:notation "Spatial" .
+mmc:IntentCategoryMetaInteraction a owl:NamedIndividual, mmc:IntentCategory ; rdfs:label "Meta-Interaction"@en ; skos:notation "Meta-Interaction" .
+mmc:MotivationTypeGoalSeeking a owl:NamedIndividual, mmc:MotivationType ; rdfs:label "goal-seeking"@en ; skos:notation "goal-seeking" .
+mmc:MotivationTypeAvoidance a owl:NamedIndividual, mmc:MotivationType ; rdfs:label "avoidance"@en ; skos:notation "avoidance" .
+mmc:MotivationTypeAffiliation a owl:NamedIndividual, mmc:MotivationType ; rdfs:label "affiliation"@en ; skos:notation "affiliation" .
+mmc:MotivationTypeCuriosity a owl:NamedIndividual, mmc:MotivationType ; rdfs:label "curiosity"@en ; skos:notation "curiosity" .
+mmc:MotivationTypeControl a owl:NamedIndividual, mmc:MotivationType ; rdfs:label "control"@en ; skos:notation "control" .
+mmc:MotivationTypeValidation a owl:NamedIndividual, mmc:MotivationType ; rdfs:label "validation"@en ; skos:notation "validation" .
+mmc:EpistemicStatusKnown a owl:NamedIndividual, mmc:EpistemicStatus ; rdfs:label "known"@en ; skos:notation "known" .
+mmc:EpistemicStatusBelieved a owl:NamedIndividual, mmc:EpistemicStatus ; rdfs:label "believed"@en ; skos:notation "believed" .
+mmc:EpistemicStatusFalseBelief a owl:NamedIndividual, mmc:EpistemicStatus ; rdfs:label "false-belief"@en ; skos:notation "false-belief" .
+mmc:EpistemicStatusUncertain a owl:NamedIndividual, mmc:EpistemicStatus ; rdfs:label "uncertain"@en ; skos:notation "uncertain" .
+mmc:EpistemicStatusUnknown a owl:NamedIndividual, mmc:EpistemicStatus ; rdfs:label "unknown"@en ; skos:notation "unknown" .
+mmc:JustificationPerception a owl:NamedIndividual, mmc:Justification ; rdfs:label "perception"@en ; skos:notation "perception" .
+mmc:JustificationTestimony a owl:NamedIndividual, mmc:Justification ; rdfs:label "testimony"@en ; skos:notation "testimony" .
+mmc:JustificationMemory a owl:NamedIndividual, mmc:Justification ; rdfs:label "memory"@en ; skos:notation "memory" .
+mmc:JustificationInference a owl:NamedIndividual, mmc:Justification ; rdfs:label "inference"@en ; skos:notation "inference" .
+mmc:JustificationDocument a owl:NamedIndividual, mmc:Justification ; rdfs:label "document"@en ; skos:notation "document" .
+mmc:JustificationSensor a owl:NamedIndividual, mmc:Justification ; rdfs:label "sensor"@en ; skos:notation "sensor" .
+mmc:JustificationOther a owl:NamedIndividual, mmc:Justification ; rdfs:label "other"@en ; skos:notation "other" .
+mmc:PredicateCategoryState a owl:NamedIndividual, mmc:PredicateCategory ; rdfs:label "State"@en ; skos:notation "State" .
+mmc:PredicateCategoryAction a owl:NamedIndividual, mmc:PredicateCategory ; rdfs:label "Action"@en ; skos:notation "Action" .
+mmc:PredicateCategoryProperty a owl:NamedIndividual, mmc:PredicateCategory ; rdfs:label "Property"@en ; skos:notation "Property" .
+mmc:PredicateCategoryOwnership a owl:NamedIndividual, mmc:PredicateCategory ; rdfs:label "Ownership"@en ; skos:notation "Ownership" .
+mmc:PredicateCategoryCapability a owl:NamedIndividual, mmc:PredicateCategory ; rdfs:label "Capability"@en ; skos:notation "Capability" .
+mmc:PropositionModalityMust a owl:NamedIndividual, mmc:PropositionModality ; rdfs:label "must"@en ; skos:notation "must" .
+mmc:PropositionModalityMay a owl:NamedIndividual, mmc:PropositionModality ; rdfs:label "may"@en ; skos:notation "may" .
+mmc:PropositionModalityPossible a owl:NamedIndividual, mmc:PropositionModality ; rdfs:label "possible"@en ; skos:notation "possible" .
+mmc:PropositionModalityNecessary a owl:NamedIndividual, mmc:PropositionModality ; rdfs:label "necessary"@en ; skos:notation "necessary" .
+mmc:GoalActionTypeInform a owl:NamedIndividual, mmc:GoalActionType ; rdfs:label "inform"@en ; skos:notation "inform" .
+mmc:GoalActionTypeWatch a owl:NamedIndividual, mmc:GoalActionType ; rdfs:label "watch"@en ; skos:notation "watch" .
+mmc:GoalActionTypeFetch a owl:NamedIndividual, mmc:GoalActionType ; rdfs:label "fetch"@en ; skos:notation "fetch" .
+mmc:GoalActionTypeGreet a owl:NamedIndividual, mmc:GoalActionType ; rdfs:label "greet"@en ; skos:notation "greet" .
+mmc:GoalActionTypeAct a owl:NamedIndividual, mmc:GoalActionType ; rdfs:label "act"@en ; skos:notation "act" .
+mmc:GoalActionTypeQuery a owl:NamedIndividual, mmc:GoalActionType ; rdfs:label "query"@en ; skos:notation "query" .
+mmc:ModalityText a owl:NamedIndividual, mmc:Modality ; rdfs:label "Text"@en ; skos:notation "Text" .
+mmc:ModalitySpeech a owl:NamedIndividual, mmc:Modality ; rdfs:label "Speech"@en ; skos:notation "Speech" .
+mmc:ModalityFace a owl:NamedIndividual, mmc:Modality ; rdfs:label "Face"@en ; skos:notation "Face" .
+mmc:ModalityBody a owl:NamedIndividual, mmc:Modality ; rdfs:label "Body"@en ; skos:notation "Body" .
