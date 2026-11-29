@@ -1,0 +1,1389 @@
+@prefix cav: <https://ontologies.mpai.community/CAV2/V2.0/cav#> .
+@prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
+@prefix paf: <https://ontologies.mpai.community/PAF/V1.6/paf#> .
+@prefix ptf: <https://ontologies.mpai.community/PTF/V1.0/ptf#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/CAV2/V2.0/cav> a owl:Ontology ; rdfs:label "Ontology of CAV-TEC V2.0"@en ; owl:versionIRI <https://ontologies.mpai.community/CAV2/V2.0/cav> ; owl:versionInfo "2.0" ;
+    owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:imports <https://ontologies.mpai.community/PAF/V1.6/paf> ; owl:imports <https://ontologies.mpai.community/PTF/V1.0/ptf> ; owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ;
+    dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/> ; rdfs:comment "Specified by CAV-TEC V2.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5, MPAI-PAF V1.6 and MPAI-PTF V1.0. Every element has its source; elements marked MPAI choice say why. Contains synonyms from Open English WordNet 2024 (CC BY 4.0, Princeton WordNet and the Open English WordNet team)."@en .
+
+cav:CAV a owl:Class ; rdfs:label "Connected Autonomous Vehicle"@en ; skos:definition "The information technology components of a land-based vehicle enabling it to autonomously reach a specified Point of View from its current Point of View by interacting with humans and services, sensing the environment, exchanging information with other CAVs and CAV-Aware entities, and issuing control instructions to its Brakes, Motors, and Wheels in compliance with applicable traffic laws."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:notation "CAV" ;
+    skos:altLabel "CAV"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Vehicle> .
+cav:EgoCAV a owl:Class ; rdfs:label "Ego CAV"@en ; skos:definition "The Object in the Environment that the CAV recognises as being itself."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf osd:Object ;
+    rdfs:subClassOf cav:CAV ;
+    skos:hiddenLabel "this vehicle"@en ;
+    skos:hiddenLabel "yourself"@en .
+cav:CAVEnvironment a owl:Class ; rdfs:label "CAV Environment"@en ; skos:definition "The Digital Representation of the portion of the external environment of current interest to a CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf osd:DigitalRepresentation .
+cav:CAVCentre a owl:Class ; rdfs:label "CAV Centre"@en ; skos:definition "The point in a CAV selected to have coordinates (0,0,0)."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf osd:CentrePoint .
+cav:Subsystem a owl:Class ; rdfs:label "Subsystem"@en ; skos:definition "One of HCI, ESS, AMS, and MAS. Each is an AIM of the CAV Module."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf aif:AIM .
+cav:MotionActuationSubsystem a owl:Class ; rdfs:label "Motion Actuation Subsystem"@en ; skos:definition "The CAV Subsystem interpreting AMS-MAS Messages from the AMS; issuing commands and receiving responses from Brakes, Wheels, and Motors; and responding with AMS-MAS Messages to the AMS."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:Subsystem ;
+    skos:notation "MAS" .
+cav:HumanCAVInteraction a owl:Class ; rdfs:label "Human-CAV Interaction"@en ; skos:definition "The CAV Subsystem that is the CAV's interface with the humans: it hears what they say and sees them, answers them, and speaks for the CAV with a Portable Avatar."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/human-cav-interaction/> ;
+    rdfs:subClassOf cav:Subsystem ;
+    skos:notation "HCI" .
+cav:EnvironmentSensingSubsystem a owl:Class ; rdfs:label "Environment Sensing Subsystem"@en ; skos:definition "The CAV Subsystem that senses the environment with the Environment Sensing Technologies and produces the Basic Environment Descriptors."@en ; dcterms:source "MPAI choice: named by the Definitions (Environment Sensing Technology, Subsystem), described on its AIM page"@en ;
+    rdfs:subClassOf cav:Subsystem ;
+    skos:notation "ESS" .
+cav:AutonomousMotionSubsystem a owl:Class ; rdfs:label "Autonomous Motion Subsystem"@en ; skos:definition "The CAV Subsystem that plans the Route, Path and Trajectory of the CAV from the Full Environment Descriptors and instructs the Motion Actuation Subsystem."@en ; dcterms:source "MPAI choice: named by the Definitions (AMS-HCI and AMS-MAS Message, Remote AMS), described on its AIM page"@en ;
+    rdfs:subClassOf cav:Subsystem ;
+    skos:notation "AMS" .
+cav:RemoteSubsystem a owl:Class ; rdfs:label "Remote Subsystem"@en ; skos:definition "An attribute of a CAV subsystem or CAV-Aware entity located outside the Ego CAV and reachable through a wireless communication link. (Remote AMS, Remote HCI)."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:Subsystem .
+cav:Brake a owl:Class ; rdfs:label "Brake"@en ; skos:definition "A system activated by the Motion Actuation Subsystem having the function to decelerate a CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:VehiclePart ;
+    skos:hiddenLabel "brake"@en ;
+    skos:hiddenLabel "slow down"@en .
+cav:Motor a owl:Class ; rdfs:label "Motor"@en ; skos:definition "A system activated by the Motion Actuation Subsystem having the function to accelerate a CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:VehiclePart ;
+    skos:altLabel "engine"@en ;
+    skos:hiddenLabel "accelerate"@en ;
+    skos:hiddenLabel "faster"@en .
+cav:Wheel a owl:Class ; rdfs:label "Wheel"@en ; skos:definition "A wheel of the CAV, steered by a command of the Motion Actuation Subsystem."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-command/> ;
+    rdfs:subClassOf cav:VehiclePart ;
+    skos:altLabel "steering"@en ;
+    skos:altLabel "steering wheel"@en ;
+    skos:hiddenLabel "steer"@en ;
+    skos:hiddenLabel "turn"@en .
+cav:EnvironmentSensingTechnology a owl:Class ; rdfs:label "Environment Sensing Technology"@en ; skos:definition "One of the technologies used to sense the environment by the Environment Sensing Subsystem, e.g., Audio, LiDAR, RADAR, Ultrasound, Visual, and Offline Map."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:notation "EST" .
+cav:InertialMeasurementUnit a owl:Class ; rdfs:label "Inertial Measurement Unit"@en ; skos:definition "An inertial positioning device, e.g., odometer, accelerometer, speedometer, inclinometer, etc."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:notation "IMU" .
+cav:DecisionHorizon a owl:Class ; rdfs:label "Decision Horizon"@en ; skos:definition "The time interval within which a decision is planned to be implemented."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
+cav:Goal a owl:Class ; rdfs:label "Goal"@en ; skos:definition "The Spatial Attitude planned to be reached at the end of a Decision Horizon."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf osd:SpatialAttitude .
+cav:Pose a owl:Class ; rdfs:label "Pose"@en ; skos:definition "A Data Type representing the Point of View of the CAV as obtained by processing the data from the CAV sensors."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf osd:PointOfView .
+cav:Shape a owl:Class ; rdfs:label "Shape"@en ; skos:definition "A Data Type representing the volume occupied by a CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
+cav:Acceleration a owl:Class ; rdfs:label "Acceleration"@en ; skos:definition "The 2nd order time derivative of a Position or Orientation."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
+cav:CoordinateAcceleration a owl:Class ; rdfs:label "Coordinate Acceleration"@en ; skos:definition "The acceleration measured in a coordinate system."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:Acceleration .
+cav:ProperAcceleration a owl:Class ; rdfs:label "Proper Acceleration"@en ; skos:definition "The physical acceleration, i.e., measured by an accelerometer experienced by an object."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:Acceleration .
+cav:Latitude a owl:Class ; rdfs:label "Latitude"@en ; skos:definition "A Data Type representing the angular distance of a point on the surface of the Earth placed North or South of the equator, measured in degrees."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
+cav:Longitude a owl:Class ; rdfs:label "Longitude"@en ; skos:definition "A Data Type representing the angular distance of a point west of the Greenwich meridian, measured in degrees."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
+cav:Traffic a owl:Class ; rdfs:label "Traffic"@en ; skos:definition "The set of CAVs, CAV-Aware entities, humans, and objects moving in or near a Road."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
+cav:CAVAware a owl:Class ; rdfs:label "CAV-Aware Entity"@en ; skos:definition "An attribute of equipment possessing some of the sensing and communication capabilities of a CAV without being a CAV, e.g., Roadside Units and Traffic Lights."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
+cav:RoadsideUnit a owl:Class ; rdfs:label "Roadside Unit"@en ; skos:definition "A wireless communicating device located on the roadside providing information to CAVs in range."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:CAVAware ;
+    skos:altLabel "RSU"@en .
+cav:DataAttribute a owl:Class ; rdfs:label "Data Attribute"@en ; skos:definition "An attribute of a Data instance: Accuracy, Authorisation, Legality, Privacy, Reliability, Representativity or Security."@en ; dcterms:source "MPAI choice: the common class of the attributes of Data instances the Definitions define"@en .
+cav:AttributeAccuracy a owl:Class ; rdfs:label "Accuracy"@en ; skos:definition "An estimate of how well the measurement of a physical entity corresponds to the actual value of that entity."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:DataAttribute .
+cav:AttributeAuthorisation a owl:Class ; rdfs:label "Authorisation"@en ; skos:definition "An attribute of a Data instance specifying which AIM can process which input Data and produce which output Data from the input Data."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:DataAttribute .
+cav:AttributeLegality a owl:Class ; rdfs:label "Legality"@en ; skos:definition "An attribute of a Data instance specifying the legal state of the Data instance."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:DataAttribute .
+cav:AttributePrivacy a owl:Class ; rdfs:label "Privacy"@en ; skos:definition "The attribute of a Data instance specifying which use can be made of the Data instance."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:DataAttribute .
+cav:AttributeReliability a owl:Class ; rdfs:label "Reliability"@en ; skos:definition "The attribute of a Data instance specifying whether the Data can be reliably used for the specific purpose of the receiving AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:DataAttribute .
+cav:AttributeRepresentativity a owl:Class ; rdfs:label "Representativity"@en ; skos:definition "The attribute of a Data instance specifying whether it is known that the Data represents what it says it does."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:DataAttribute .
+cav:AttributeSecurity a owl:Class ; rdfs:label "Security"@en ; skos:definition "The attribute of a Data instance of which are known: (1) the identity of the AIW/AIM that sent the Data; (2) the security technologies used to transmit the Data."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:DataAttribute .
+cav:EnvironmentDescriptors a owl:Class ; rdfs:label "Environment Descriptors"@en ; skos:definition "A Data Type representing the combination of EST-specific Scene Descriptors used by an EST Scene Description AIM in an EST-specific time window."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
+cav:Alert a owl:Class ; rdfs:label "Alert"@en ; skos:definition "Data sent by a specific Environment Sensing Technology Scene Description AIM to the AMS's Traffic Obstacle Avoidance AIM because it is considered to hold information to be processed urgently, hence before the full Basic Scene Descriptors Data is computed."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/alert/> ;
+    skos:notation "CAV-ALT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/Alert.json> ;
+    dcterms:requires osd:AudioObject ;
+    dcterms:requires osd:BasicAudioObject ;
+    dcterms:requires osd:BasicLiDARObject ;
+    dcterms:requires osd:BasicRADARObject ;
+    dcterms:requires osd:BasicUltrasoundObject ;
+    dcterms:requires osd:BasicVisualObject ;
+    dcterms:requires osd:LiDARObject ;
+    dcterms:requires osd:RADARObject ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpeechObject ;
+    dcterms:requires osd:TextObject ;
+    dcterms:requires osd:UltrasoundObject ;
+    dcterms:requires osd:VisualObject ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:AMSAlertMessageIDs a owl:Class ; rdfs:label "AMS Alert Message IDs"@en ; skos:definition "AMS Alert Message IDs is the Data Type identifying the type of alert that the Autonomous Motion Subsystem of a CAV sends to the Autonomous Motion Subsystems of other CAVs in an AMS Alert Message of the Ego-Remote AMS Message."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json> ;
+    skos:related cav:PriorityVehicle .
+cav:AMSData a owl:Class ; rdfs:label "AMS Data"@en ; skos:definition "AMS Data is the Data Type representing the information stored by the AMS Memory (CAV-AMM) AIM and made available to authorised external applications requiring access to the AMS recorded operational context."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-data/> ;
+    skos:notation "CAV-AMD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/AMSData.json> ;
+    dcterms:requires osd:Path ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:AMSHCIMessage a owl:Class ; rdfs:label "AMS-HCI Message"@en ; skos:definition "A Message exchanged between the Human-CAV Interaction (HCI) subsystem and the Autonomous Motion Subsystem (AMS) of the same CAV. The same Data Type serves both directions: HCI sends it as a Request, the AMS answers with it as a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/> ;
+    skos:notation "CAV-AHM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/AMSHCIMessage.json> ;
+    skos:related cav:Failure ;
+    skos:related cav:Trip ;
+    skos:related cav:Destination ;
+    skos:related cav:Stop ;
+    skos:related cav:Arrival ;
+    skos:related cav:RouteCommand ;
+    skos:related cav:RouteStatus ;
+    skos:related cav:DDTFallback ;
+    skos:related cav:MinimalRiskCondition ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:AMSMASMessage a owl:Class ; rdfs:label "AMS-MAS Message"@en ; skos:definition "A Message sent by:The AMS to the MAS requesting it to move the CAV along the specified Trajectory.The MAS to the AMS informing it about the execution of the last AMS-MAS Message."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-mas-message/> ;
+    skos:notation "CAV-AMM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/AMSMASMessage.json> ;
+    skos:related cav:DDT ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:BasicEnvironmentDescriptors a owl:Class ; rdfs:label "Basic Environment Descriptors"@en ; skos:definition "Basic Environment Descriptors (BED) digitally represent the environment traversed by a CAV at a time. BED results from the integration of a subset of CAV-sensed data:Spatial Attitude derived from GNSS and Spatial Data.Audio-Visual Scene Descriptors obtained from the fusion of the Scene Descriptors of available Environment Sensing Technologies (EST). The Visual component of the Audio-Visual Scene Descriptors integrates Visual-LiDAR-RADAR-Ultrasound-Offline Map into a scene that is represented by the Visual Scene Format."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/basic-environment-descriptors/> ;
+    rdfs:subClassOf cav:EnvironmentDescriptors ;
+    skos:notation "CAV-BED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BasicEnvironmentDescriptors.json> ;
+    skos:related cav:DirectionIndicator ;
+    skos:related cav:Pedestrian ;
+    dcterms:requires osd:BasicMultimodalSceneDescriptors ;
+    dcterms:requires osd:BoundingBox ;
+    dcterms:requires osd:InstanceIdentifier ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:BrakeCommand a owl:Class ; rdfs:label "Brake Command"@en ; skos:definition "A Brake Command is issued by the Motion Actuation Subsystem (MAS) to a Brake of the physical vehicle. It expresses:The desired target velocity after a specified time, as defined by the MPAI-CAV standard.Additional actuator-level command parameters needed by autonomous-vehicle braking systems, such as brake pressure targets, brake force/torque targets, ABS-related constraints, and emergency-braking flags."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-command/> ;
+    skos:notation "CAV-BRC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeCommand.json> ;
+    skos:related cav:Brake ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:BrakeResponse a owl:Class ; rdfs:label "Brake Response"@en ; skos:definition "Brake Response is the information produced by a physical Brake and transmitted to the Motion Actuation Subsystem (MAS) of a Connected Autonomous Vehicle (CAV). In autonomous-vehicle operation, Brake Response carries not only the result of executing a Brake Command but also additional physical-system measurements required for:motion-prediction and route replanning,safety monitoring and hazard response,diagnostic and maintenance scheduling,subsystem explainability."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-response/> ;
+    skos:notation "CAV-BRR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeResponse.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:BrakeStates a owl:Class ; rdfs:label "Brake States"@en ; skos:definition "Brake States define the set of operational conditions that a Brake may report to the Motion Actuation Subsystem (MAS). They describe real, physical brake behaviour that the MAS needs to interpret braking performance, diagnose issues, and ensure safe autonomous-vehicle operation."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:CAVIdentifier a owl:Class ; rdfs:label "CAV Identifier"@en ; skos:definition "A CAV Identifier is a Data Type uniquely identifying a CAV instance. The CAV Identifier may be permanent or temporary, depending on the policies of the governing authority."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/cav-identifier/> ;
+    skos:notation "CAV-CID" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/CAVIdentifier.json> ;
+    skos:related cav:CAV ;
+    skos:related cav:Vehicle ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:CAVState a owl:Class ; rdfs:label "CAV State"@en ; skos:definition "CAV State is a Data Type generated by the Autonomous Motion Subsystem (AMS) that describes the operational condition of the CAV at a specific Time and Position. It is derived from measurements, estimations, and assessments performed inside the CAV using onboard sensing, diagnostics, and monitoring functions."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/cav-state/> ;
+    skos:notation "CAV-CST" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/CAVState.json> ;
+    skos:related cav:Brake ;
+    skos:related cav:Battery ;
+    skos:related cav:VehicleState ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:EgoRemoteAMSMessage a owl:Class ; rdfs:label "Ego-Remote AMS Message"@en ; skos:definition "An Ego-Remote AMS Message is a Message exchanged between the AMS of an Ego CAV and the AMS of a Remote CAV. It enables the Ego CAV to obtain the Remote CAV's interpretation of a portion of its Environment corresponding to the Ego CAV's intended U-Location. The Message may contain:A Request/Response relating to the M-Location corresponding to the intended U-Location.The Trajectory the Ego CAV intends to adopt."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ego-remote-ams-message/> ;
+    skos:notation "CAV-ERA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/EgoRemoteAMSMessage.json> ;
+    skos:related cav:RemoteCAV ;
+    dcterms:requires osd:LocationObject ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:EgoRemoteHCIMessage a owl:Class ; rdfs:label "Ego-Remote HCI Message"@en ; skos:definition "A Message exchanged between the Human-CAV Interaction subsystem of an Ego CAV and that of a Remote CAV in range, carrying what their passengers exchange - a Request or a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ego-remote-hci-message/> ;
+    skos:notation "CAV-ERH" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/EgoRemoteHCIMessage.json> ;
+    dcterms:requires osd:LocationObject ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:ESSSceneDescriptors a owl:Class ; rdfs:label "ESS Scene Descriptors"@en ; skos:definition "ESS Scene Descriptors collect the Scene Descriptors produced within the Environment Sensing Subsystem."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ess-scene-descriptors/> ;
+    skos:notation "CAV-ESD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/ESSSceneDescriptors.json> ;
+    skos:related cav:Sensor ;
+    dcterms:requires osd:AudioSceneDescriptors ;
+    dcterms:requires osd:LiDARSceneDescriptors ;
+    dcterms:requires osd:OfflineMapSceneDescriptors ;
+    dcterms:requires osd:RADARSceneDescriptors ;
+    dcterms:requires osd:UltrasoundSceneDescriptors ;
+    dcterms:requires osd:VisualSceneDescriptors ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:FailureIDs a owl:Class ; rdfs:label "Failure IDs"@en ; skos:definition "Failure IDs is the Data Type identifying a CAV equipment failure condition (e.g. battery low, mechanical failure), as reported in the FailureID of the AMS-HCI Message."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/failure-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/FailureIDs.json> ;
+    skos:related cav:Battery ;
+    skos:related cav:Failure .
+cav:FullEnvironmentDescriptors a owl:Class ; rdfs:label "Full Environment Descriptors"@en ; skos:definition "Full Environment Descriptors (FED) is the Data Type with which the Autonomous Motion Subsystem describes the environment of the Ego CAV at one instant, on the frame of the Offline Map. It is produced by Full Environment Description from:The Basic Environment Descriptors (BED) produced by the Ego CAV's Environment Sensing Subsystem.The Offline Map.The Full Environment Descriptors sent by Remote CAVs in range."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/full-environment-descriptors/> ;
+    rdfs:subClassOf cav:EnvironmentDescriptors ;
+    skos:notation "CAV-FED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/FullEnvironmentDescriptors.json> ;
+    skos:related cav:EgoCAV ;
+    skos:related cav:Lane ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:GNSSObject a owl:Class ; rdfs:label "GNSS Object"@en ; skos:definition "GNSS Object is a Data Type comprising:GNSS Data from a Global Navigation Satellite System (GNSS) obtained from an integration of a constellation of satellites that transmit position and timing data to GNSS receivers and enable them to determine the receivers' location.GNSS Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats, and Attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/gnss-object/> ;
+    rdfs:subClassOf osd:DataObject ;
+    skos:notation "CAV-NSO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/GNSSObject.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:Interaction a owl:Class ; rdfs:label "Interaction"@en ; skos:definition "An Interaction is a message exchanged between functional components to request or convey Route, Path, or Trajectory information. It includes contextual identifiers and one element representing either a request or a response associated with routing operations."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/interaction/> ;
+    skos:notation "CAV-INT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/Interaction.json> ;
+    dcterms:requires osd:Path ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:MotorCommand a owl:Class ; rdfs:label "Motor Command"@en ; skos:definition "A Motor Command is a directive issued by the Motion Actuation Subsystem to a traction or steering motor of a Connected Autonomous Vehicle (CAV). It defines what the motor shall achieve – typically expressed as target velocity, torque, or position – together with when and how to apply the command.MPAI-CAV deployments increasingly rely on motors requiring richer descriptions:Precise torque envelopes.State-dependent limits.Health and temperature awareness.Actuator-side feedback expectations.Safety overrides."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-command/> ;
+    skos:notation "CAV-MRC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorCommand.json> ;
+    skos:related cav:Motor ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:MotorResponse a owl:Class ; rdfs:label "Motor Response"@en ; skos:definition "A Motor Response is the signal produced by a Motor in a Connected Autonomous Vehicle (CAV) after receiving a Motor Command from the Motion Actuation Subsystem. It indicates actual motor behaviour, including achieved velocity, torque, position, operational state, health indicators, thermal status, and anomalies."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-response/> ;
+    skos:notation "CAV-MRP" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorResponse.json> ;
+    skos:related cav:Speed ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:MotorStates a owl:Class ; rdfs:label "Motor States"@en ; skos:definition "Motor States define the set of operational and fault-related conditions that a Motor may report to the Motion Actuation Subsystem (MAS). They describe the real, physical and control-level behaviour of traction and drive motors used for propulsion and, where applicable, regenerative braking. These states enable the MAS to interpret torque delivery, detect degradation or faults, coordinate traction control, and enforce safety-critical reactions such as derating or emergency stop."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:PersonalPreferences a owl:Class ; rdfs:label "Personal Preferences"@en ; skos:definition "Personal Preferences is a Data Type that includes passenger-specific preferences that enable a Human-CAV Interaction (HCI) Subsystem to access information that facilitates human-HCI interaction. This is particularly useful when the passenger uses a rented CAV, so that the human preferences can be easily communicated to a new CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/personal-preferences/> ;
+    skos:notation "CAV-PPR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/PersonalPreferences.json> ;
+    skos:related cav:Seat ;
+    skos:related cav:Passenger ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:PersonalProfile a owl:Class ; rdfs:label "Personal Profile"@en ; skos:definition "Data identifying and describing a human passenger."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/personal-profile/> ;
+    skos:notation "CAV-PPF" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/PersonalProfile.json> ;
+    skos:related cav:Passenger ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:RoadDataType a owl:Class ; rdfs:label "Road"@en ; skos:definition "Road is a Data Type identifying a road of an Offline Map and the segments composing it. A Road Segment ID - a Road ID and a Segment Number in it - is the way other Data Types, e.g., Road State, refer to a piece of road."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/road/> ;
+    skos:notation "CAV-ROA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/Road.json> ;
+    skos:related cav:Road ;
+    skos:related cav:Carriageway ;
+    skos:related cav:Lane ;
+    skos:related cav:Motorway ;
+    skos:related cav:BuiltUpArea ;
+    skos:related cav:RoadSegment ;
+    dcterms:requires osd:PointOfView ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:RoadAttributes a owl:Class ; rdfs:label "Road Attributes"@en ; skos:definition "Road Attributes is a Data Type describing the structural, regulatory, and usage-related characteristics of a Road Segment as required by the Autonomous Motion Subsystem (AMS) for Motion Planning, Risk Assessment, and Trajectory Feasibility analysis."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/road-attributes/> ;
+    skos:notation "CAV-RDA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/RoadAttributes.json> ;
+    skos:related cav:Road ;
+    skos:related cav:Lane ;
+    skos:related cav:Motorway ;
+    skos:related cav:SpeedLimit ;
+    skos:related cav:Distance ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:RoadSignsAndSignals a owl:Class ; rdfs:label "Road Signs and Signals"@en ; skos:definition "Road Signs and Signals is a Data Type representing road signs, signals, and markings as defined by the Vienna Convention on Road Signs and Signals. It classifies the eight categories of road communication present on or near a road segment."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/road-signs-and-signals/> ;
+    skos:notation "CAV-RSS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/RoadSignsAndSignals.json> ;
+    skos:related cav:StopLine ;
+    skos:related cav:TrafficSignal ;
+    skos:related cav:DangerWarningSign ;
+    skos:related cav:PrioritySign ;
+    skos:related cav:ProhibitorySign ;
+    skos:related cav:MandatorySign ;
+    skos:related cav:SpecialRegulationSign ;
+    skos:related cav:InformationSign ;
+    skos:related cav:TrafficLight ;
+    skos:related cav:RoadMarking ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:RoadState a owl:Class ; rdfs:label "Road State"@en ; skos:definition "Road State is a Data Type describing the current physical, environmental, geometric, and traffic-related conditions of a specific road segment. It provides the information required by MPAI-CAV components to assess the state of the infrastructure relevant to perception, prediction, and decision-making."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/road-state/> ;
+    skos:notation "CAV-RDS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/RoadState.json> ;
+    skos:related cav:Traffic ;
+    skos:related cav:RoadWorks ;
+    skos:related cav:TrafficJam ;
+    skos:related cav:Detour ;
+    skos:related cav:RoadSurfaceCondition ;
+    skos:related cav:Grip ;
+    skos:related cav:Hazard ;
+    dcterms:requires osd:PointOfView ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:RouteDataType a owl:Class ; rdfs:label "Route"@en ; skos:definition "A Route is a sequence of Way Points on an Offline Map, each associated with an Estimated Start Time and an Estimated Arrival Time. A Route may also record the Actual Arrival and Departure Times and the corresponding Places where the CAV has stopped or slowed down. The Route serves as a high-level representation of the plan followed by the CAV and the actual progression of the CAV across the Offline Map."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route/> ;
+    skos:notation "CAV-RTE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/Route.json> ;
+    skos:related cav:RoadSegment ;
+    skos:related cav:Origin ;
+    skos:related cav:Destination ;
+    skos:related cav:Route ;
+    skos:related cav:Waypoint ;
+    skos:related cav:ArrivalTime ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:RouteCommandIDs a owl:Class ; rdfs:label "Route Command IDs"@en ; skos:definition "Route Command IDs is the Data Type identifying the command to apply to the current Route, as in the RouteCommand of the AMS-HCI Message."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/RouteCommandIDs.json> ;
+    skos:related cav:PickUpSetDown ;
+    skos:related cav:Detour .
+cav:RouteEnvironmentIDs a owl:Class ; rdfs:label "Route Environment IDs"@en ; skos:definition "Route Environment IDs is the Data Type identifying a condition of the environment along a Route."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json> .
+cav:SpatialData a owl:Class ; rdfs:label "Spatial Data"@en ; skos:definition "Spatial Data is a Data Type produced by the Motion Actuation Subsystem that describes the Spatial Attitude of the Connected Autonomous Vehicle (CAV). It captures positional evolution, motion intensity, and inclination of the CAV in relation to its environment, enabling downstream AIMs to interpret movement, acceleration, and orientation consistently."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/spatial-data/> ;
+    skos:notation "CAV-SPD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/SpatialData.json> ;
+    skos:related cav:Speed ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:TrafficRules a owl:Class ; rdfs:label "Traffic Rules"@en ; skos:definition "Traffic Rules is a Data Type representing the traffic rules that apply in a U-Environment: the rules of the road of Chapter II of the Convention on Road Traffic (Vienna, 1968), the parameters the Convention leaves to the Contracting Party where the CAV drives, and the road signs and signals (Convention on Road Signs and Signals, Vienna, 1968) with what they require."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/traffic-rules/> ;
+    skos:notation "CAV-TRR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/TrafficRules.json> ;
+    skos:related cav:RoadSign ;
+    skos:related cav:DangerWarningSign ;
+    skos:related cav:PrioritySign ;
+    skos:related cav:ProhibitorySign ;
+    skos:related cav:MandatorySign ;
+    skos:related cav:SpecialRegulationSign ;
+    skos:related cav:InformationSign ;
+    skos:related cav:DirectionSign ;
+    skos:related cav:AdditionalPanel ;
+    skos:related cav:TrafficRule ;
+    skos:related cav:TrafficBehaviour ;
+    skos:related cav:RoadUserRole ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:TrafficSignObjects a owl:Class ; rdfs:label "Traffic Sign Objects"@en ; skos:definition "Traffic Sign Objects is a Data Type describing the traffic signs found at one or more Locations: each sign as a Perceptible Entity, optionally with the road sign it was recognised as, the Text Objects on it, and priority information."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/traffic-sign-objects/> ;
+    skos:notation "CAV-TSO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/TrafficSignObjects.json> ;
+    skos:related cav:TrafficSignal ;
+    skos:related cav:RoadSign ;
+    skos:related cav:PriorityVehicle ;
+    dcterms:requires osd:LocationObject ;
+    dcterms:requires osd:PerceptibleEntity ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires osd:TextObject ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:Trajectory a owl:Class ; rdfs:label "Trajectory"@en ; skos:definition "The sequence of start and end Spatial Attitudes and corresponding Times, expected and actual, of a series of segments, with the mass of the vehicle. CAV Trajectory is the MPAI-OSD Trajectory with the Mass added."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/trajectory/> ;
+    rdfs:subClassOf osd:Trajectory ;
+    skos:notation "CAV-TRJ" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/Trajectory.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpaceTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:VehicleTypes a owl:Class ; rdfs:label "Vehicle Types"@en ; skos:definition "Vehicle Types is the Data Type identifying the type of a vehicle."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> ;
+    skos:related cav:Vehicle ;
+    skos:related cav:Car ;
+    skos:related cav:Taxi ;
+    skos:related cav:Cyclist ;
+    skos:related cav:Motorcyclist .
+cav:WeatherData a owl:Class ; rdfs:label "Weather Data"@en ; skos:definition "Weather Data is a Data Type representing the meteorological conditions relevant to the operation of a Connected Autonomous Vehicle, including temperature, humidity, pressure, precipitation, wind, fog, and ice."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/weather-data/> ;
+    skos:notation "CAV-WDT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WeatherData.json> ;
+    skos:related cav:Weather ;
+    skos:related cav:Rain ;
+    skos:related cav:Snow ;
+    skos:related cav:Fog ;
+    skos:related cav:Ice ;
+    skos:related cav:Wind ;
+    skos:related cav:Hail ;
+    skos:related cav:OutsideTemperature ;
+    skos:related cav:Visibility ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:WheelCommand a owl:Class ; rdfs:label "Wheel Command"@en ; skos:definition "Wheel Command is a Data Type representing a steering command directed to a specific wheel of the Connected Autonomous Vehicle, including the desired angle, steering mode, rate limits, control profile, safety limits, and health awareness information."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-command/> ;
+    skos:notation "CAV-WHC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelCommand.json> ;
+    skos:related cav:Wheel ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:WheelResponse a owl:Class ; rdfs:label "Wheel Response"@en ; skos:definition "Wheel Response is a Data Type representing the measured state and condition of a specific wheel of the Connected Autonomous Vehicle in response to a steering command, including angle, steering rate, actuator load, temperature, and anomaly flags."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-response/> ;
+    skos:notation "CAV-WHR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelResponse.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:WheelStates a owl:Class ; rdfs:label "Wheel States"@en ; skos:definition "Wheel States is a Data Type enumerating the operational states of a wheel steering actuator of the Connected Autonomous Vehicle."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:VehicleResponseVocabulary a owl:Class ; rdfs:label "Vehicle Response Vocabulary"@en ; skos:definition "What a vehicle does when it is commanded - dead time, rise time, the value it settles at, for each surface and speed - as its schema describes it."@en ; dcterms:source "MPAI choice: a schema with no page"@en ;
+    skos:notation "CAV-VRV" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleResponseVocabulary.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+cav:Road a owl:Class ; rdfs:label "Road"@en ; skos:definition "The entire surface of any way or street open to public traffic; for a CAV, a portion of the Environment typically used by CAVs for their movements."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "street"@en ;
+    skos:hiddenLabel "the road"@en ;
+    skos:hiddenLabel "this street"@en ;
+    skos:hiddenLabel "what road is this"@en ;
+    skos:hiddenLabel "which road"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Carriageway> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pavement> ;
+    skos:scopeNote "Article 1 (d); CAV-TEC Definitions 'Road': \"Road\" means the entire surface of any way or street open to public traffic"@en .
+cav:Carriageway a owl:Class ; rdfs:label "Carriageway"@en ; skos:definition "The part of a road normally used by vehicular traffic; a road may comprise several carriageways clearly separated from one another."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "roadway"@en ;
+    skos:hiddenLabel "the other side of the road"@en ;
+    skos:hiddenLabel "the roadway"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Lane> ;
+    skos:scopeNote "Article 1 (e): the part of a road normally used by vehicular traffic"@en .
+cav:Lane a owl:Class ; rdfs:label "Lane"@en ; skos:definition "Any one of the longitudinal strips into which the carriageway is divisible, whether or not marked, wide enough for one moving line of motor vehicles."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "traffic lane"@en ;
+    skos:hiddenLabel "change lanes"@en ;
+    skos:hiddenLabel "move over"@en ;
+    skos:hiddenLabel "the bus lane"@en ;
+    skos:hiddenLabel "the fast lane"@en ;
+    skos:hiddenLabel "the left lane"@en ;
+    skos:hiddenLabel "the right lane"@en ;
+    skos:scopeNote "Article 1 (g): any one of the longitudinal strips into which the carriageway is divisible"@en .
+cav:Intersection a owl:Class ; rdfs:label "Intersection"@en ; skos:definition "Any level crossroad, junction or fork, including the open areas formed by them."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "crossroad"@en ;
+    skos:altLabel "crossroads"@en ;
+    skos:altLabel "crossway"@en ;
+    skos:altLabel "fork"@en ;
+    skos:altLabel "junction"@en ;
+    skos:hiddenLabel "next junction"@en ;
+    skos:hiddenLabel "the corner"@en ;
+    skos:hiddenLabel "the crossing"@en ;
+    skos:hiddenLabel "turn at the junction"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Road> ;
+    skos:scopeNote "Article 1 (h): any level crossroad, junction or fork"@en .
+cav:Roundabout a owl:Class ; rdfs:label "Roundabout"@en ; skos:definition "An intersection at which traffic moves round a central island in one direction (OEWN: a road junction at which traffic streams circularly around a central island)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:Intersection ;
+    skos:altLabel "circle"@en ;
+    skos:altLabel "rotary"@en ;
+    skos:altLabel "traffic circle"@en ;
+    skos:hiddenLabel "go round"@en ;
+    skos:hiddenLabel "second exit"@en ;
+    skos:hiddenLabel "take the exit"@en ;
+    skos:hiddenLabel "the roundabout"@en ;
+    skos:scopeNote "signs A 'Roundabout ahead', D 'Compulsory roundabout': Roundabout ahead"@en .
+cav:LevelCrossing a owl:Class ; rdfs:label "Level-crossing"@en ; skos:definition "Any level intersection between a road and a railway or tramway track with its own track formation."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:Intersection ;
+    skos:altLabel "grade crossing"@en ;
+    skos:altLabel "level crossing"@en ;
+    skos:hiddenLabel "railway crossing"@en ;
+    skos:hiddenLabel "the barrier is down"@en ;
+    skos:hiddenLabel "train crossing"@en ;
+    skos:scopeNote "Article 1 (i): any level intersection between a road and a railway or tramway track"@en .
+cav:Motorway a owl:Class ; rdfs:label "Motorway"@en ; skos:definition "A road specially designed and built for motor traffic, not serving bordering properties, with separate carriageways and no level crossings, sign-posted as a motorway."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:Road ;
+    skos:altLabel "expressway"@en ;
+    skos:altLabel "freeway"@en ;
+    skos:altLabel "highway"@en ;
+    skos:altLabel "main road"@en ;
+    skos:altLabel "state highway"@en ;
+    skos:altLabel "superhighway"@en ;
+    skos:altLabel "throughway"@en ;
+    skos:altLabel "thruway"@en ;
+    skos:hiddenLabel "avoid the motorway"@en ;
+    skos:hiddenLabel "take the highway"@en ;
+    skos:hiddenLabel "the motorway"@en ;
+    skos:scopeNote "Article 1 (j): a road specially designed and built for motor traffic"@en .
+cav:BuiltUpArea a owl:Class ; rdfs:label "Built-up area"@en ; skos:definition "An area with entries and exits specially sign-posted as such, or otherwise defined in domestic legislation."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "populated area"@en ;
+    skos:altLabel "urban area"@en ;
+    skos:hiddenLabel "downtown"@en ;
+    skos:hiddenLabel "in town"@en ;
+    skos:hiddenLabel "out of town"@en ;
+    skos:hiddenLabel "the city centre"@en ;
+    skos:scopeNote "Article 1 (c): an area with entries and exits specially sign-posted as such"@en .
+cav:RoadSegment a owl:Class ; rdfs:label "Road Segment"@en ; skos:definition "A part of a road between two Way Points, identified by its Road, Section and Segment Number, with the lanes in it."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "this part of the road"@en ;
+    skos:hiddenLabel "this stretch"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadSurfaceCondition> ;
+    skos:scopeNote "Road.json $defs SegmentID; Route.json RouteSegments: Ordered sequence of route segments, each defined by two Way Points"@en .
+cav:PedestrianCrossing a owl:Class ; rdfs:label "Pedestrian crossing"@en ; skos:definition "A place on the carriageway marked or signed for pedestrians to cross, where drivers let pedestrians pass (VC68 Article 21)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:altLabel "crossing"@en ;
+    skos:altLabel "crossover"@en ;
+    skos:altLabel "crosswalk"@en ;
+    skos:altLabel "zebra crossing"@en ;
+    skos:hiddenLabel "crosswalk"@en ;
+    skos:hiddenLabel "people crossing"@en ;
+    skos:hiddenLabel "zebra"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay> ;
+    skos:scopeNote "sign E 'Pedestrian crossing'; markings 'Parallel stripes'; VC68 Article 21: PEDESTRIAN CROSSING"@en .
+cav:Pavement a owl:Class ; rdfs:label "Pavement"@en ; skos:definition "The part of a road reserved for pedestrians, beside the carriageway (OEWN: walk consisting of a paved area for pedestrians; usually beside a street or roadway)."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "sidewalk"@en ;
+    skos:hiddenLabel "at the curb"@en ;
+    skos:hiddenLabel "by the kerb"@en ;
+    skos:hiddenLabel "the footpath"@en ;
+    skos:hiddenLabel "the sidewalk"@en ;
+    skos:scopeNote "Article 20 (2) (VC68-20-2): Pedestrians use pavements or verges"@en .
+cav:StopLine a owl:Class ; rdfs:label "Stop line"@en ; skos:definition "A transverse line on the carriageway marking where a vehicle stops when a sign or signal requires it to stop."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:RoadMarking ;
+    skos:hiddenLabel "stop at the line"@en ;
+    skos:hiddenLabel "the line"@en ;
+    skos:hiddenLabel "the white line"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Intersection> ;
+    skos:scopeNote "road markings 'Stop line': Stop line"@en .
+cav:Tunnel a owl:Class ; rdfs:label "Tunnel"@en ; skos:definition "A passage of the road under ground or through a hill, where lights are used (VC68 Article 32)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "the tunnel"@en ;
+    skos:scopeNote "sign E 'Tunnel'; VC68 Article 32: TUNNEL"@en .
+cav:BusStop a owl:Class ; rdfs:label "Bus stop"@en ; skos:definition "A place on a bus route where buses stop to set down and take on passengers (OEWN)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "the bus stop"@en ;
+    skos:scopeNote "sign E 'Bus stop'; VC68 Article 21 (2): BUS STOP"@en .
+cav:ParkingPlace a owl:Class ; rdfs:label "Parking place"@en ; skos:definition "A place where vehicles may be parked."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:altLabel "car park"@en ;
+    skos:altLabel "parking area"@en ;
+    skos:altLabel "parking lot"@en ;
+    skos:hiddenLabel "car park"@en ;
+    skos:hiddenLabel "find a parking"@en ;
+    skos:hiddenLabel "park here"@en ;
+    skos:hiddenLabel "parking space"@en ;
+    skos:scopeNote "sign E 'Parking'; VC68 Article 1 (k): PARKING"@en .
+cav:EmergencyStoppingPlace a owl:Class ; rdfs:label "Emergency stopping place"@en ; skos:definition "A place beside the carriageway where a vehicle may stop in an emergency."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "hard shoulder"@en ;
+    skos:hiddenLabel "lay-by"@en ;
+    skos:hiddenLabel "somewhere safe to stop"@en ;
+    skos:scopeNote "sign E 'Emergency stopping place': EMERGENCY STOPPING PLACE"@en .
+cav:RoadWorks a owl:Class ; rdfs:label "Road works"@en ; skos:definition "Work on the road that narrows, closes or changes it for a time."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:altLabel "road construction"@en ;
+    skos:hiddenLabel "construction"@en ;
+    skos:hiddenLabel "lane closed"@en ;
+    skos:hiddenLabel "road closed"@en ;
+    skos:hiddenLabel "roadworks"@en ;
+    skos:scopeNote "sign A 'Road works'; CAV-TEC Definitions 'Road State' (roadwork position): Road works"@en .
+cav:TrafficSignal a owl:Class ; rdfs:label "Traffic Signals"@en ; skos:definition "The signs, light signals and markings on a road and around it, with their positions and what they mean to road users."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:hiddenLabel "road signs and lights"@en ;
+    skos:hiddenLabel "signals"@en ;
+    skos:scopeNote "'Traffic - Signals': the traffic signals on a road and around it, their Spatial Attributes, and the semantics"@en .
+cav:RoadSign a owl:Class ; rdfs:label "Road sign"@en ; skos:definition "A sign beside or above a road conveying a warning, priority, prohibition, obligation, regulation or information to road users."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:TrafficSignal ;
+    skos:altLabel "sign"@en ;
+    skos:altLabel "traffic sign"@en ;
+    skos:hiddenLabel "that sign"@en ;
+    skos:hiddenLabel "what does the sign say"@en ;
+    skos:hiddenLabel "what's that sign"@en ;
+    skos:scopeNote "categories A to H: Danger warning signs ... Additional panels"@en .
+cav:DangerWarningSign a owl:Class ; rdfs:label "Danger warning sign"@en ; skos:definition "A road sign of category A of the Convention on Road Signs and Signals (danger warning signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:RoadSign ;
+    skos:scopeNote "category A: Danger warning signs"@en .
+cav:PrioritySign a owl:Class ; rdfs:label "Priority sign"@en ; skos:definition "A road sign of category B of the Convention on Road Signs and Signals (priority signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:RoadSign ;
+    skos:scopeNote "category B: Priority signs"@en .
+cav:ProhibitorySign a owl:Class ; rdfs:label "Prohibitory or restrictive sign"@en ; skos:definition "A road sign of category C of the Convention on Road Signs and Signals (prohibitory or restrictive signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:RoadSign ;
+    skos:scopeNote "category C: Prohibitory or restrictive signs"@en .
+cav:MandatorySign a owl:Class ; rdfs:label "Mandatory sign"@en ; skos:definition "A road sign of category D of the Convention on Road Signs and Signals (mandatory signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:RoadSign ;
+    skos:scopeNote "category D: Mandatory signs"@en .
+cav:SpecialRegulationSign a owl:Class ; rdfs:label "Special regulation sign"@en ; skos:definition "A road sign of category E of the Convention on Road Signs and Signals (special regulation signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:RoadSign ;
+    skos:scopeNote "category E: Special regulation signs"@en .
+cav:InformationSign a owl:Class ; rdfs:label "Information, facilities or service sign"@en ; skos:definition "A road sign of category F of the Convention on Road Signs and Signals (information, facilities or service signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:RoadSign ;
+    skos:scopeNote "category F: Information, facilities or service signs"@en .
+cav:DirectionSign a owl:Class ; rdfs:label "Direction, position or indication sign"@en ; skos:definition "A road sign of category G of the Convention on Road Signs and Signals (direction, position or indication signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:RoadSign ;
+    skos:scopeNote "category G: Direction, position or indication signs"@en .
+cav:AdditionalPanel a owl:Class ; rdfs:label "Additional panel"@en ; skos:definition "A road sign of category H of the Convention on Road Signs and Signals (additional panels)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:RoadSign ;
+    skos:scopeNote "category H: Additional panels"@en .
+cav:StopSign a owl:Class ; rdfs:label "STOP sign"@en ; skos:definition "A priority sign requiring the driver to stop at the line and give way."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:PrioritySign ;
+    skos:hiddenLabel "stop sign"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay> ;
+    skos:scopeNote "sign B 'STOP': STOP"@en .
+cav:GiveWaySign a owl:Class ; rdfs:label "GIVE WAY sign"@en ; skos:definition "A priority sign requiring the driver to give way to the vehicles on the road approached."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:PrioritySign ;
+    skos:altLabel "yield sign"@en ;
+    skos:hiddenLabel "give way"@en ;
+    skos:hiddenLabel "yield"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay> ;
+    skos:scopeNote "sign B 'GIVE WAY': GIVE WAY"@en .
+cav:SpeedLimitSign a owl:Class ; rdfs:label "Maximum speed sign"@en ; skos:definition "A prohibitory sign limiting the speed to the figure it shows."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:ProhibitorySign ;
+    skos:hiddenLabel "speed sign"@en ;
+    skos:hiddenLabel "the limit sign"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SpeedLimit> ;
+    skos:scopeNote "sign C 'Maximum speed limited to the figure indicated': MAXIMUM SPEED LIMITED TO THE FIGURE INDICATED"@en .
+cav:NoEntrySign a owl:Class ; rdfs:label "NO ENTRY sign"@en ; skos:definition "A prohibitory sign forbidding entry to all vehicles."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:ProhibitorySign ;
+    skos:hiddenLabel "can't go in there"@en ;
+    skos:hiddenLabel "no entry"@en ;
+    skos:hiddenLabel "wrong way"@en ;
+    skos:scopeNote "sign C 'No entry': NO ENTRY"@en .
+cav:NoParkingSign a owl:Class ; rdfs:label "PARKING PROHIBITED sign"@en ; skos:definition "A prohibitory sign forbidding parking."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:ProhibitorySign ;
+    skos:hiddenLabel "can you stop here"@en ;
+    skos:hiddenLabel "can't park here"@en ;
+    skos:hiddenLabel "no parking"@en ;
+    skos:scopeNote "sign C 'Parking prohibited': PARKING PROHIBITED"@en .
+cav:OneWaySign a owl:Class ; rdfs:label "ONE-WAY sign"@en ; skos:definition "A special regulation sign showing that traffic moves in one direction only."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:SpecialRegulationSign ;
+    skos:altLabel "one-way street"@en ;
+    skos:hiddenLabel "one way street"@en ;
+    skos:scopeNote "sign E 'One-way': ONE-WAY"@en .
+cav:TrafficLight a owl:Class ; rdfs:label "Traffic light signal"@en ; skos:definition "A light signal regulating traffic by colour (red, amber, green), position or flashing; a traffic light that communicates is CAV-Aware."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:TrafficSignal ;
+    skos:altLabel "stoplight"@en ;
+    skos:altLabel "traffic light"@en ;
+    skos:altLabel "traffic signal"@en ;
+    skos:hiddenLabel "green light"@en ;
+    skos:hiddenLabel "red light"@en ;
+    skos:hiddenLabel "the light"@en ;
+    skos:hiddenLabel "the lights"@en ;
+    skos:hiddenLabel "the signal"@en ;
+    skos:hiddenLabel "the traffic lights"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Intersection> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightAmber> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightAmberFlashing> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightArrow> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightGreen> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightRed> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficRule> ;
+    skos:scopeNote "'Lights' (traffic light signals); CAV-TEC Definitions 'CAV - Aware' (Traffic Lights): Traffic light signals"@en .
+cav:TrafficLightState a owl:Class ; rdfs:label "Traffic light state"@en ; skos:definition "The aspect a traffic light shows at a time, each with its meaning to the driver."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "is it green"@en ;
+    skos:hiddenLabel "is it red"@en ;
+    skos:hiddenLabel "what colour is the light"@en ;
+    skos:scopeNote "'Lights': Green, Amber, Red, Arrows, flashing lights: Green ... Amber ... Red"@en .
+cav:RoadMarking a owl:Class ; rdfs:label "Road marking"@en ; skos:definition "A line, arrow or inscription on the road surface conveying a regulation, warning or guidance."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:subClassOf cav:TrafficSignal ;
+    skos:hiddenLabel "double line"@en ;
+    skos:hiddenLabel "the lines on the road"@en ;
+    skos:hiddenLabel "white lines"@en ;
+    skos:scopeNote "'Markings': Road markings"@en .
+cav:TrafficRule a owl:Class ; rdfs:label "Traffic Rules"@en ; skos:definition "The rules of the road applying where the CAV drives: Chapter II of the Vienna Convention on Road Traffic (1968) with the parameters of the Contracting Party."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:altLabel "Highway Code"@en ;
+    skos:altLabel "rules of the road"@en ;
+    skos:hiddenLabel "is it legal"@en ;
+    skos:hiddenLabel "is that allowed"@en ;
+    skos:hiddenLabel "the law"@en ;
+    skos:hiddenLabel "the rules"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Driver> ;
+    skos:scopeNote "'Traffic - Rules': The Digital Representation of the traffic rules applying to an Environment"@en .
+cav:TrafficBehaviour a owl:Class ; rdfs:label "Required behaviour"@en ; skos:definition "What a sign, a light or a rule requires a road user to do (stop, give way, proceed, no entry ...)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:scopeNote "Signs-1968.json Effect.Behaviour (as made for CAV-TRR, 2026): Behaviour"@en .
+cav:GiveWay a owl:Class ; rdfs:label "Give way"@en ; skos:definition "To give way to other vehicles is not to continue or resume an advance or manoeuvre that might compel their drivers to change direction or speed abruptly."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:TrafficBehaviour ;
+    skos:altLabel "yield"@en ;
+    skos:hiddenLabel "let them pass"@en ;
+    skos:hiddenLabel "priority"@en ;
+    skos:hiddenLabel "right of way"@en ;
+    skos:hiddenLabel "who goes first"@en ;
+    skos:scopeNote "Article 1 (aa): must not continue or resume his advance or manoeuvre"@en .
+cav:SpeedLimit a owl:Class ; rdfs:label "Speed limit"@en ; skos:definition "The maximum speed allowed on a road, set by the Contracting Party generally or locally and shown by signs."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:hiddenLabel "are we speeding"@en ;
+    skos:hiddenLabel "how fast can we go"@en ;
+    skos:hiddenLabel "speed limit here"@en ;
+    skos:hiddenLabel "too fast"@en ;
+    skos:hiddenLabel "what's the limit"@en ;
+    skos:scopeNote "Article 13 (5) (VC68-13-5); Road Attributes MaxSpeed: general or local speed limits"@en .
+cav:AuthorizedOfficial a owl:Class ; rdfs:label "Authorized official"@en ; skos:definition "A person authorized to direct traffic, whose instructions take precedence over signs, lights and rules."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:RoadUserRole ;
+    skos:altLabel "traffic cop"@en ;
+    skos:altLabel "traffic police"@en ;
+    skos:hiddenLabel "police directing traffic"@en ;
+    skos:hiddenLabel "the officer waving"@en ;
+    skos:hiddenLabel "the policeman"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficRule> ;
+    skos:scopeNote "Article 6 (2), (4) (VC68-6-2, VC68-6-4): authorized officials directing traffic"@en .
+cav:Vehicle a owl:Class ; rdfs:label "Power-driven vehicle"@en ; skos:definition "Any self-propelled road vehicle other than a rail-borne one; a motor vehicle is one normally used for carrying persons or goods."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "automotive vehicle"@en ;
+    skos:altLabel "motor vehicle"@en ;
+    skos:hiddenLabel "vehicle"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Battery> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Door> ;
+    rdfs:seeAlso <https://schema.org/Vehicle> ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/MotorVehicle> ;
+    skos:scopeNote "Article 1 (o), (p): any self-propelled road vehicle"@en .
+cav:Car a owl:Class ; rdfs:label "Car"@en ; skos:definition "A motor vehicle with four wheels; usually propelled by an internal combustion engine (Open English WordNet)."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    rdfs:subClassOf cav:Vehicle ;
+    skos:altLabel "auto"@en ;
+    skos:altLabel "automobile"@en ;
+    skos:altLabel "motorcar"@en ;
+    skos:hiddenLabel "the car"@en ;
+    skos:hiddenLabel "this car"@en ;
+    rdfs:seeAlso <https://schema.org/Car> .
+cav:Taxi a owl:Class ; rdfs:label "Taxi"@en ; skos:definition "A car that takes passengers where they want to go for a fare; a robotaxi is a taxi driven by a CAV."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    rdfs:subClassOf cav:Car ;
+    skos:altLabel "cab"@en ;
+    skos:altLabel "taxicab"@en ;
+    skos:hiddenLabel "ride"@en ;
+    skos:hiddenLabel "robotaxi"@en ;
+    skos:hiddenLabel "the cab"@en ;
+    skos:hiddenLabel "this taxi"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Passenger> ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/AutomatedDrivingSystemDedicatedVehicle> .
+cav:RemoteCAV a owl:Class ; rdfs:label "Remote CAV"@en ; skos:definition "A CAV in range, outside the Ego CAV, reachable through a wireless link."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:CAV ;
+    skos:scopeNote "'Remote': located outside the Ego CAV and reachable through a wireless communication link"@en .
+cav:VehiclePart a owl:Class ; rdfs:label "Vehicle part"@en ; skos:definition "A part of the vehicle that a passenger or the CAV names: doors, windows, seats, lights, wipers, climate, horn."@en ; dcterms:source <https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.json> ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/VehiclePart> ;
+    skos:scopeNote "Vehicle.Body, Vehicle.Cabin branches: Exterior lights; Light that is part of the Cabin"@en .
+cav:Door a owl:Class ; rdfs:label "Door"@en ; skos:definition "A door of the cabin, open or closed, locked or unlocked, with a child lock; VC68 Article 24 forbids opening a door without danger being excluded."@en ; dcterms:source <https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.json> ;
+    rdfs:subClassOf cav:VehiclePart ;
+    skos:altLabel "car door"@en ;
+    skos:hiddenLabel "close the door"@en ;
+    skos:hiddenLabel "let me out"@en ;
+    skos:hiddenLabel "open the door"@en ;
+    skos:hiddenLabel "the door won't open"@en ;
+    skos:hiddenLabel "unlock the door"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficRule> ;
+    skos:scopeNote "Vehicle.Cabin.Door.Row1.PassengerSide.IsOpen / IsLocked / IsChildLockActive: Is item open or closed?"@en .
+cav:Seat a owl:Class ; rdfs:label "Seat"@en ; skos:definition "A seat of the cabin with its position; CAV-TEC Personal Preferences has the preferred seat position."@en ; dcterms:source <https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.json> ;
+    rdfs:subClassOf cav:VehiclePart ;
+    skos:altLabel "car seat"@en ;
+    skos:hiddenLabel "move the seat"@en ;
+    skos:hiddenLabel "my seat"@en ;
+    skos:scopeNote "Vehicle.Cabin.Seat.Row1.PassengerSide.Position: Seat position on vehicle x-axis"@en .
+cav:VehicleLight a owl:Class ; rdfs:label "Vehicle lights"@en ; skos:definition "The exterior lights of the vehicle: driving (high) and passing (low) beams, fog lights, direction indicators, brake lights and hazard lights."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:VehiclePart ;
+    skos:altLabel "headlamp"@en ;
+    skos:altLabel "headlight"@en ;
+    skos:hiddenLabel "dipped lights"@en ;
+    skos:hiddenLabel "full beam"@en ;
+    skos:hiddenLabel "lights on"@en ;
+    skos:hiddenLabel "turn on the lights"@en ;
+    skos:scopeNote "Articles 32, 33 (VC68-32, VC68-33); VSS Vehicle.Body.Lights: Between nightfall and dawn"@en .
+cav:DirectionIndicator a owl:Class ; rdfs:label "Direction indicator"@en ; skos:definition "The flashing light by which a driver warns before turning or moving laterally."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:VehicleLight ;
+    skos:altLabel "blinker"@en ;
+    skos:altLabel "trafficator"@en ;
+    skos:altLabel "turn indicator"@en ;
+    skos:altLabel "turn signal"@en ;
+    skos:hiddenLabel "indicate"@en ;
+    skos:hiddenLabel "signal left"@en ;
+    skos:hiddenLabel "signal right"@en ;
+    skos:scopeNote "Article 14 (3) (VC68-14-3); VSS Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling: give clear and sufficient warning"@en .
+cav:HazardLights a owl:Class ; rdfs:label "Hazard warning lights"@en ; skos:definition "All direction indicators flashing together, warning that the vehicle is a hazard; VC68 Article 23 (5) requires a warning when stationary."@en ; dcterms:source <https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.json> ;
+    rdfs:subClassOf cav:VehicleLight ;
+    skos:hiddenLabel "emergency lights"@en ;
+    skos:hiddenLabel "flashers"@en ;
+    skos:hiddenLabel "hazards"@en ;
+    skos:scopeNote "Vehicle.Body.Lights.Hazard.IsSignaling: Indicates if light is signaling or off"@en .
+cav:Horn a owl:Class ; rdfs:label "Horn"@en ; skos:definition "The audible warning device of the vehicle, used only to avoid an accident or, outside built-up areas, to warn a driver of overtaking."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:VehiclePart ;
+    skos:hiddenLabel "beep"@en ;
+    skos:hiddenLabel "honk"@en ;
+    skos:hiddenLabel "sound the horn"@en ;
+    skos:scopeNote "Article 28 (VC68-28); VSS Vehicle.Body.Horn.IsActive: Audible warnings only to avoid an accident"@en .
+cav:Battery a owl:Class ; rdfs:label "Traction battery"@en ; skos:definition "The battery that powers the vehicle, with its remaining capacity (percentage) and the range it allows."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:subClassOf cav:VehiclePart ;
+    skos:altLabel "electric battery"@en ;
+    skos:hiddenLabel "battery level"@en ;
+    skos:hiddenLabel "charge"@en ;
+    skos:hiddenLabel "do we have enough charge"@en ;
+    skos:hiddenLabel "will the battery last"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Failure> ;
+    skos:scopeNote "CAVState.json CAVState.BatteryState; FailureIDs BatteryLow; VSS TractionBattery.StateOfCharge.Displayed: Battery condition"@en .
+cav:Sensor a owl:Class ; rdfs:label "Environment Sensing Technology"@en ; skos:definition "One of the technologies by which the Environment Sensing Subsystem senses the environment: audio, LiDAR, RADAR, ultrasound, visual, Offline Map."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:subClassOf cav:VehiclePart ;
+    skos:altLabel "GNSS"@en ;
+    skos:altLabel "LiDAR"@en ;
+    skos:altLabel "RADAR"@en ;
+    skos:altLabel "camera"@en ;
+    skos:altLabel "detector"@en ;
+    skos:altLabel "sensing element"@en ;
+    skos:altLabel "sensor"@en ;
+    skos:altLabel "ultrasound"@en ;
+    skos:hiddenLabel "can you see it"@en ;
+    skos:hiddenLabel "how do you see"@en ;
+    skos:hiddenLabel "your sensors"@en ;
+    skos:scopeNote "'Environment Sensing Technology': Audio, LiDAR, RADAR, Ultrasound, Visual, and Offline Map"@en .
+cav:VehicleState a owl:Class ; rdfs:label "CAV State"@en ; skos:definition "The state of the CAV as its AMS assesses it: battery, brake, motor and wheel responsiveness."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:scopeNote "'CAV - State': A description of the state of the CAV generated by the CAV's AMS"@en .
+cav:Speed a owl:Class ; rdfs:label "Speed"@en ; skos:definition "How fast the vehicle moves, as measured by the speedometer."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:altLabel "velocity"@en ;
+    skos:hiddenLabel "drive slower"@en ;
+    skos:hiddenLabel "go faster"@en ;
+    skos:hiddenLabel "how fast are we going"@en ;
+    skos:hiddenLabel "slow down"@en ;
+    skos:hiddenLabel "speed up"@en ;
+    skos:hiddenLabel "what speed"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SpeedLimit> ;
+    skos:scopeNote "'Data - Speedometer'; VSS Vehicle.Speed: the speed of a CAV as measured by the sensor"@en .
+cav:Failure a owl:Class ; rdfs:label "Failure"@en ; skos:definition "An equipment failure of the CAV the AMS tells the HCI: battery low or mechanics."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DDTFallback> ;
+    skos:scopeNote "FailureIDs.json; AMSHCIMessage AMSMessage.FailureID: Identifier of a CAV equipment failure condition"@en .
+cav:Trip a owl:Class ; rdfs:label "Trip"@en ; skos:definition "A passenger's journey in the CAV from an origin to a destination along a Route, with its stops, arrival and fare."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    skos:altLabel "journey"@en ;
+    skos:altLabel "journeying"@en ;
+    skos:hiddenLabel "how long is the ride"@en ;
+    skos:hiddenLabel "our trip"@en ;
+    skos:hiddenLabel "the journey"@en ;
+    skos:hiddenLabel "the ride"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Destination> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Fare> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Origin> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Route> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Stop> ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/Trip> .
+cav:Origin a owl:Class ; rdfs:label "Origin"@en ; skos:definition "The place where a trip begins."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    skos:hiddenLabel "from here"@en ;
+    skos:hiddenLabel "pick me up"@en ;
+    skos:hiddenLabel "pick-up point"@en ;
+    skos:hiddenLabel "where we started"@en .
+cav:Destination a owl:Class ; rdfs:label "Destination"@en ; skos:definition "The place designated as the end of a trip."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    skos:hiddenLabel "I'm going to"@en ;
+    skos:hiddenLabel "drop me at"@en ;
+    skos:hiddenLabel "drop-off"@en ;
+    skos:hiddenLabel "take me to"@en ;
+    skos:hiddenLabel "where to"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ArrivalTime> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Distance> .
+cav:Route a owl:Class ; rdfs:label "Route"@en ; skos:definition "A sequence of Way Points on an Offline Map, each with the expected time of arrival."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:altLabel "itinerary"@en ;
+    skos:altLabel "path"@en ;
+    skos:hiddenLabel "another way"@en ;
+    skos:hiddenLabel "the way"@en ;
+    skos:hiddenLabel "which way"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Waypoint> ;
+    skos:scopeNote "'Route': A Data Type representing a sequence of Waypoints"@en .
+cav:Waypoint a owl:Class ; rdfs:label "Waypoint"@en ; skos:definition "The coordinates of a point on an Offline Map."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:scopeNote "'Waypoint': The coordinates of a point on an Offline Map"@en .
+cav:Stop a owl:Class ; rdfs:label "Stop"@en ; skos:definition "An intermediate place where the CAV halts on a trip before its destination (OEWN: a brief stay in the course of a journey)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:altLabel "layover"@en ;
+    skos:altLabel "stopover"@en ;
+    skos:hiddenLabel "drop my friend first"@en ;
+    skos:hiddenLabel "make a stop"@en ;
+    skos:hiddenLabel "on the way"@en ;
+    skos:hiddenLabel "stop on the way"@en ;
+    skos:hiddenLabel "via"@en ;
+    skos:scopeNote "AMSHCIMessage HCIMessage.RequestedRoutes 'List of requested Routes with Stops': List of requested Routes with Stops"@en .
+cav:Arrival a owl:Class ; rdfs:label "Arrival"@en ; skos:definition "The CAV reaching the destination of the Route; the estimated arrival time is known for each Way Point."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:scopeNote "AMSHCIMessage RouteStatus 'Arrived'; Route EstimatedArrDepSpaceTime: Arrived: stopped at the Route's destination"@en .
+cav:ArrivalTime a owl:Class ; rdfs:label "Estimated arrival time"@en ; skos:definition "The time the CAV is expected to arrive at a Way Point, and so at the destination."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:altLabel "ETA"@en ;
+    skos:hiddenLabel "are we nearly there"@en ;
+    skos:hiddenLabel "how long"@en ;
+    skos:hiddenLabel "how much longer"@en ;
+    skos:hiddenLabel "what time will we arrive"@en ;
+    skos:hiddenLabel "when do we get there"@en ;
+    skos:hiddenLabel "will I be late"@en ;
+    skos:scopeNote "Route.json RouteSegments.EstimatedArrDepSpaceTime: Estimated arrival and departure Space/Time at WayPoint2ID"@en .
+cav:Distance a owl:Class ; rdfs:label "Distance"@en ; skos:definition "The length of the way between two places; for a passenger, how far the destination still is."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    skos:altLabel "length"@en ;
+    skos:hiddenLabel "how far"@en ;
+    skos:hiddenLabel "how far is it"@en ;
+    skos:hiddenLabel "how many kilometres"@en ;
+    skos:hiddenLabel "is it far"@en .
+cav:PickUpSetDown a owl:Class ; rdfs:label "Standing (pick up or set down)"@en ; skos:definition "A vehicle is standing when it is stationary for the time needed to pick up or set down persons or to load or unload goods."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "pull over"@en ;
+    skos:hiddenLabel "drop me here"@en ;
+    skos:hiddenLabel "let me out here"@en ;
+    skos:hiddenLabel "pick up"@en ;
+    skos:hiddenLabel "pull over"@en ;
+    skos:hiddenLabel "stop here"@en ;
+    skos:hiddenLabel "stop over there"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pavement> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficRule> ;
+    skos:scopeNote "Article 1 (k) (i): stationary for the time needed to pick up or set down persons"@en .
+cav:Parking a owl:Class ; rdfs:label "Parking"@en ; skos:definition "A vehicle is parked when it is stationary beyond the time needed to pick up or set down persons or goods."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:hiddenLabel "park"@en ;
+    skos:hiddenLabel "park the car"@en ;
+    skos:hiddenLabel "wait here"@en ;
+    skos:scopeNote "Article 1 (k) (ii): stationary for any reason other than"@en .
+cav:RouteCommand a owl:Class ; rdfs:label "Route Command"@en ; skos:definition "A command of the HCI to the AMS on the current Route: Execute, Suspend, Resume, Change, Stop."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:scopeNote "RouteCommandIDs.json: Command to apply to the current Route"@en .
+cav:RouteStatus a owl:Class ; rdfs:label "Route Status"@en ; skos:definition "The state of the Route the CAV drives: Executing, Suspended, Stopped, Arrived."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:scopeNote "AMSHCIMessage AMSMessage.RouteStatus: State of the Route the CAV was commanded to drive"@en .
+cav:TrafficJam a owl:Class ; rdfs:label "Traffic jam"@en ; skos:definition "A queue of slow or stopped traffic, with its length, severity and the delay it causes."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:altLabel "congestion"@en ;
+    skos:altLabel "snarl-up"@en ;
+    skos:hiddenLabel "delay"@en ;
+    skos:hiddenLabel "is there traffic"@en ;
+    skos:hiddenLabel "jam"@en ;
+    skos:hiddenLabel "traffic"@en ;
+    skos:hiddenLabel "why are we stuck"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ArrivalTime> ;
+    skos:scopeNote "RoadState.json TrafficJam (Length, Severity, EstimatedDelay): EstimatedDelay"@en .
+cav:Detour a owl:Class ; rdfs:label "Detour"@en ; skos:definition "A different way taken because the planned one is blocked or slow."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:altLabel "roundabout way"@en ;
+    skos:hiddenLabel "a shortcut"@en ;
+    skos:hiddenLabel "another way"@en ;
+    skos:hiddenLabel "avoid"@en ;
+    skos:hiddenLabel "diversion"@en ;
+    skos:hiddenLabel "go round it"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Route> ;
+    skos:scopeNote "RoadState.json Hazard.RecommendedAction 'reroute'; RouteCommandIDs Change: reroute"@en .
+cav:RoadUserRole a owl:Class ; rdfs:label "Road user"@en ; skos:definition "Anyone using a road: drivers, passengers, pedestrians, cyclists and the persons who guide animals."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:hiddenLabel "other cars"@en ;
+    skos:hiddenLabel "people on the road"@en ;
+    skos:scopeNote "Chapter II, Article 7 (VC68-7-1): Road-users shall avoid any behaviour likely to endanger"@en .
+cav:Driver a owl:Class ; rdfs:label "Driver"@en ; skos:definition "Any person who drives a vehicle (including a cycle) or guides animals on a road; the requirement of a driver is deemed satisfied by a compliant automated driving system (Article 34 bis)."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:RoadUserRole ;
+    skos:hiddenLabel "is anyone driving"@en ;
+    skos:hiddenLabel "no driver"@en ;
+    skos:hiddenLabel "who is driving"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ADS> ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/HumanDriver> ;
+    skos:scopeNote "Article 1 (v); Article 34 bis: any person who drives a motor vehicle or other vehicle"@en .
+cav:Passenger a owl:Class ; rdfs:label "Passenger"@en ; skos:definition "A traveller riding in a vehicle who is not operating it (OEWN)."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    rdfs:subClassOf cav:RoadUserRole ;
+    skos:altLabel "rider"@en ;
+    skos:hiddenLabel "my friend"@en ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/Passenger> .
+cav:Pedestrian a owl:Class ; rdfs:label "Pedestrian"@en ; skos:definition "A person going on foot (OEWN), using pavements or verges and crossing at crossings."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:RoadUserRole ;
+    skos:altLabel "walker"@en ;
+    skos:hiddenLabel "a man walking"@en ;
+    skos:hiddenLabel "people"@en ;
+    skos:hiddenLabel "someone crossing"@en ;
+    skos:hiddenLabel "that person"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pavement> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PedestrianCrossing> ;
+    skos:scopeNote "Article 20 (VC68-20-2, VC68-20-6): Pedestrians use pavements or verges"@en .
+cav:Cyclist a owl:Class ; rdfs:label "Cyclist"@en ; skos:definition "A person riding a cycle, a vehicle of at least two wheels propelled solely by muscular energy."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:RoadUserRole ;
+    skos:altLabel "bicycler"@en ;
+    skos:altLabel "bicyclist"@en ;
+    skos:altLabel "biker"@en ;
+    skos:hiddenLabel "a bike"@en ;
+    skos:hiddenLabel "bicycle"@en ;
+    skos:hiddenLabel "the cyclist"@en ;
+    skos:scopeNote "Article 1 (l); Article 27 (VC68-27): propelled solely by the muscular energy of the persons on that vehicle"@en .
+cav:Motorcyclist a owl:Class ; rdfs:label "Motor cyclist"@en ; skos:definition "A person riding a motor cycle."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:RoadUserRole ;
+    skos:altLabel "motorcyclist"@en ;
+    skos:hiddenLabel "motorbike"@en ;
+    skos:hiddenLabel "scooter"@en ;
+    skos:scopeNote "Article 1 (n); Article 27: any two-wheeled vehicle, with or without a side-car, which is equipped with a propelling engine"@en .
+cav:PriorityVehicle a owl:Class ; rdfs:label "Priority vehicle"@en ; skos:definition "A vehicle with special luminous and audible warnings (ambulance, police, fire service) to which other road users make room."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:subClassOf cav:RoadUserRole ;
+    skos:altLabel "ambulance"@en ;
+    skos:hiddenLabel "ambulance"@en ;
+    skos:hiddenLabel "emergency vehicle"@en ;
+    skos:hiddenLabel "fire engine"@en ;
+    skos:hiddenLabel "police car"@en ;
+    skos:hiddenLabel "siren"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay> ;
+    skos:scopeNote "Article 34 (1) (VC68-34-1); AMSAlertMessageIDs Ambulance, Authority: special luminous and audible warnings"@en .
+cav:Weather a owl:Class ; rdfs:label "Weather"@en ; skos:definition "Temperature, humidity, air pressure, ice, wind and water in its various states, as the CAV measures them."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:altLabel "atmospheric condition"@en ;
+    skos:altLabel "weather condition"@en ;
+    skos:hiddenLabel "how cold is it outside"@en ;
+    skos:hiddenLabel "is it raining"@en ;
+    skos:hiddenLabel "outside temperature"@en ;
+    skos:hiddenLabel "what's the weather"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ODD> ;
+    skos:scopeNote "'Data - Weather': Temperature, Humidity, Air Pressure, Ice conditions, Wind conditions"@en .
+cav:Rain a owl:Class ; rdfs:label "Rain"@en ; skos:definition "Water falling in drops from vapor condensed in the atmosphere (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:subClassOf cav:Weather ;
+    skos:altLabel "rainfall"@en ;
+    skos:hiddenLabel "downpour"@en ;
+    skos:hiddenLabel "raining"@en ;
+    skos:hiddenLabel "wet"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Grip> ;
+    skos:scopeNote "WeatherData.json WeatherData.Rain: Rain"@en .
+cav:Snow a owl:Class ; rdfs:label "Snow"@en ; skos:definition "Precipitation falling from clouds in the form of ice crystals (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:subClassOf cav:Weather ;
+    skos:altLabel "snowfall"@en ;
+    skos:hiddenLabel "snowing"@en ;
+    skos:hiddenLabel "snowy"@en ;
+    skos:scopeNote "WeatherData.json WeatherData.Snow: Snow"@en .
+cav:Fog a owl:Class ; rdfs:label "Fog"@en ; skos:definition "Droplets of water vapor suspended in the air near the ground (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:subClassOf cav:Weather ;
+    skos:hiddenLabel "can't see"@en ;
+    skos:hiddenLabel "foggy"@en ;
+    skos:hiddenLabel "mist"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Visibility> ;
+    skos:scopeNote "WeatherData.json WeatherData.Fog: Fog"@en .
+cav:Ice a owl:Class ; rdfs:label "Ice"@en ; skos:definition "Water frozen in the solid state (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:subClassOf cav:Weather ;
+    skos:altLabel "water ice"@en ;
+    skos:hiddenLabel "black ice"@en ;
+    skos:hiddenLabel "frozen road"@en ;
+    skos:hiddenLabel "icy"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Grip> ;
+    skos:scopeNote "WeatherData.json WeatherData.Ice: Ice"@en .
+cav:Wind a owl:Class ; rdfs:label "Wind"@en ; skos:definition "Air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:subClassOf cav:Weather ;
+    skos:altLabel "air current"@en ;
+    skos:altLabel "current of air"@en ;
+    skos:hiddenLabel "gust"@en ;
+    skos:hiddenLabel "storm"@en ;
+    skos:hiddenLabel "windy"@en ;
+    skos:scopeNote "WeatherData.json WeatherData.WindConditions: WindConditions"@en .
+cav:Hail a owl:Class ; rdfs:label "Hail"@en ; skos:definition "Precipitation of ice pellets when there are strong rising air currents (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:subClassOf cav:Weather ;
+    skos:hiddenLabel "hailing"@en ;
+    skos:scopeNote "WeatherData.json WeatherData.Hail: Hail"@en .
+cav:OutsideTemperature a owl:Class ; rdfs:label "Air temperature"@en ; skos:definition "The degree of hotness or coldness of a body or environment (corresponding to its molecular activity) (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:subClassOf cav:Weather ;
+    skos:altLabel "temperature"@en ;
+    skos:hiddenLabel "cold outside"@en ;
+    skos:hiddenLabel "degrees"@en ;
+    skos:hiddenLabel "hot outside"@en ;
+    skos:scopeNote "WeatherData.json WeatherData.Temperature: Temperature"@en .
+cav:Illumination a owl:Class ; rdfs:label "Illumination"@en ; skos:definition "The light in which the CAV drives: day, night (between nightfall and dawn), dusk, low sun, artificial lighting; lights are used at night and when visibility is inadequate."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "darkness"@en ;
+    skos:altLabel "daylight"@en ;
+    skos:altLabel "night"@en ;
+    skos:hiddenLabel "at night"@en ;
+    skos:hiddenLabel "is it light"@en ;
+    skos:hiddenLabel "it's dark"@en ;
+    skos:hiddenLabel "sun in the eyes"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ODD> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#VehicleLight> ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/Daylight> ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/Nighttime> ;
+    skos:scopeNote "Article 32 (VC68-32); ISO 34503 / PAS 1883 environmental conditions: illumination: Between nightfall and dawn, and when visibility is inadequate"@en .
+cav:Visibility a owl:Class ; rdfs:label "Visibility"@en ; skos:definition "How far one can see; inadequate in fog, snowfall or heavy rain."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "visibleness"@en ;
+    skos:hiddenLabel "can you see"@en ;
+    skos:hiddenLabel "poor visibility"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#VehicleLight> ;
+    skos:scopeNote "Article 32 (VC68-32); WeatherData Fog 'Fog density / visibility': when visibility is inadequate"@en .
+cav:RoadSurfaceCondition a owl:Class ; rdfs:label "Road surface condition"@en ; skos:definition "The state of the road surface: wetness, snow depth, ice, oil, and the friction it gives."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "is it safe"@en ;
+    skos:hiddenLabel "is the road wet"@en ;
+    skos:hiddenLabel "slippery"@en ;
+    skos:scopeNote "RoadState.json SurfaceCondition: WetnessLevel, SnowDepth, IcePresence, FrictionCoefficientEstimate"@en .
+cav:Grip a owl:Class ; rdfs:label "Grip"@en ; skos:definition "The friction between tyres and road, estimated as a coefficient."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:subClassOf cav:RoadSurfaceCondition ;
+    skos:altLabel "adhesive friction"@en ;
+    skos:altLabel "friction"@en ;
+    skos:altLabel "traction"@en ;
+    skos:hiddenLabel "skid"@en ;
+    skos:hiddenLabel "skidding"@en ;
+    skos:hiddenLabel "slipping"@en ;
+    skos:scopeNote "RoadState.json SurfaceCondition.FrictionCoefficientEstimate; VehicleResponseVocabulary Surface.Friction: FrictionCoefficientEstimate"@en .
+cav:Hazard a owl:Class ; rdfs:label "Hazard"@en ; skos:definition "Something on the road that endangers driving: pothole, debris, animal, fallen tree, flooding, obstruction, ice patch."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:altLabel "endangerment"@en ;
+    skos:altLabel "jeopardy"@en ;
+    skos:altLabel "peril"@en ;
+    skos:altLabel "risk"@en ;
+    skos:hiddenLabel "danger"@en ;
+    skos:hiddenLabel "obstacle"@en ;
+    skos:hiddenLabel "something in the road"@en ;
+    skos:hiddenLabel "what's that on the road"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ArrivalTime> ;
+    skos:scopeNote "RoadState.json Hazard.HazardType: pothole/debris/animal/fallen_tree/flooding/obstruction/ice_patch"@en .
+cav:ADS a owl:Class ; rdfs:label "Automated driving system"@en ; skos:definition "The hardware and software that perform the whole dynamic driving task on a sustained basis; when it complies with the regulations, the requirement of a driver is deemed satisfied (VC68 Article 34 bis)."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:altLabel "ADS"@en ;
+    skos:altLabel "autopilot"@en ;
+    skos:altLabel "self-driving system"@en ;
+    skos:hiddenLabel "autonomous"@en ;
+    skos:hiddenLabel "self-driving"@en ;
+    skos:hiddenLabel "the computer drives"@en ;
+    skos:hiddenLabel "who's driving"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DrivingAutomationLevel> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ODD> ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/AutomatedDrivingSystem> ;
+    skos:scopeNote "Article 34 bis (ECE/TRANS/WP.1/2020/1/Rev.1); J3016 ADS (levels 3-5): while the vehicle is using an automated driving system"@en .
+cav:DDT a owl:Class ; rdfs:label "Dynamic driving task"@en ; skos:definition "All the real-time operational and tactical functions of driving (steering, speed, monitoring and responding to objects and events), excluding trip planning."@en ; dcterms:source <https://www.sae.org/standards/content/j3016_202104/> ;
+    skos:altLabel "DDT"@en .
+cav:DDTFallback a owl:Class ; rdfs:label "Fallback"@en ; skos:definition "The response, by the system or a user, to a system failure or to leaving the ODD, that ends in a minimal risk condition."@en ; dcterms:source <https://www.sae.org/standards/content/j3016_202104/> ;
+    skos:hiddenLabel "emergency"@en ;
+    skos:hiddenLabel "what if something goes wrong"@en ;
+    skos:hiddenLabel "what if you break down"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#MinimalRiskCondition> ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/DynamicDrivingTaskFallback> .
+cav:MinimalRiskCondition a owl:Class ; rdfs:label "Minimal risk condition"@en ; skos:definition "A stable, stopped condition the vehicle is brought to, to reduce the risk of a crash when a trip cannot go on."@en ; dcterms:source <https://www.sae.org/standards/content/j3016_202104/> ;
+    skos:hiddenLabel "safe stop"@en ;
+    skos:hiddenLabel "stopped safely"@en ;
+    skos:hiddenLabel "why did we stop"@en ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/MinimalRiskCondition> .
+
+cav:hasSubsystem a owl:ObjectProperty ; rdfs:label "has Subsystem"@en ; skos:definition "A CAV is made of its Subsystems: HCI, ESS, AMS and MAS."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:domain cav:CAV ;
+    rdfs:range cav:Subsystem .
+cav:answersWith a owl:ObjectProperty ; rdfs:label "answers with"@en ; skos:definition "The Human-CAV Interaction renders what the CAV says as speech, text and a face: a Portable Avatar, to the passengers."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/human-cav-interaction/> ;
+    rdfs:domain cav:HumanCAVInteraction ;
+    rdfs:range paf:PortableAvatar .
+cav:senses a owl:ObjectProperty ; rdfs:label "senses with"@en ; skos:definition "The Environment Sensing Subsystem senses the environment with Environment Sensing Technologies: Audio, LiDAR, RADAR, Ultrasound, Visual, Offline Map."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:domain cav:EnvironmentSensingSubsystem ;
+    rdfs:range cav:EnvironmentSensingTechnology .
+cav:recognisesItselfAs a owl:ObjectProperty ; rdfs:label "recognises itself as"@en ; skos:definition "The Ego CAV is the Object in the Environment that the CAV recognises as being itself."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:domain cav:CAV ;
+    rdfs:range cav:EgoCAV .
+cav:extendsDescriptors a owl:ObjectProperty ; rdfs:label "extends"@en ; skos:definition "The Full Environment Descriptors extend the Basic Environment Descriptors of the Ego CAV with elements provided by other CAVs in range and CAV-Aware entities, the CAV State, and the Road State."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:domain cav:FullEnvironmentDescriptors ;
+    rdfs:range cav:BasicEnvironmentDescriptors .
+cav:includesState a owl:ObjectProperty ; rdfs:label "includes"@en ; skos:definition "The Full Environment Descriptors include the CAV State and the Road State."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:domain cav:FullEnvironmentDescriptors .
+cav:goalOf a owl:ObjectProperty ; rdfs:label "is planned for the end of"@en ; skos:definition "A Goal is the Spatial Attitude planned to be reached at the end of a Decision Horizon."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:domain cav:Goal ;
+    rdfs:range cav:DecisionHorizon .
+cav:hasAttribute a owl:ObjectProperty ; rdfs:label "has attribute"@en ; skos:definition "A Data instance has the attributes the Definitions define."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:range cav:DataAttribute .
+cav:representsConcept a owl:ObjectProperty ; rdfs:label "represents"@en ; skos:definition "A Data Type of CAV-TEC holds a concept of the domain (a field or a value of its schema)."@en ; dcterms:source "MPAI choice: from the holders of the domain elements of M3332"@en .
+cav:hasPart a owl:ObjectProperty ; rdfs:label "has part"@en ; skos:definition "A whole has a part (a road its carriageways, a carriageway its lanes, a vehicle its parts)."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> .
+cav:connects a owl:ObjectProperty ; rdfs:label "connects"@en ; skos:definition "An intersection joins two or more roads."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    rdfs:domain cav:Intersection ;
+    rdfs:range cav:Road .
+cav:locatedOn a owl:ObjectProperty ; rdfs:label "is located on"@en ; skos:definition "A sign, light or marking is placed on or beside a segment of road."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:domain cav:TrafficSignal ;
+    rdfs:range cav:RoadSegment .
+cav:hasState a owl:ObjectProperty ; rdfs:label "has state"@en ; skos:definition "A traffic light shows one aspect at a time."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:domain cav:TrafficLight ;
+    rdfs:range cav:TrafficLightState .
+cav:requiresBehaviour a owl:ObjectProperty ; rdfs:label "requires"@en ; skos:definition "A sign, light aspect or rule requires a behaviour of road users."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:range cav:TrafficBehaviour .
+cav:governedBy a owl:ObjectProperty ; rdfs:label "is governed by"@en ; skos:definition "A sign's meaning is given by a rule of the road."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    rdfs:domain cav:TrafficSignal ;
+    rdfs:range cav:TrafficRule .
+cav:appliesTo a owl:ObjectProperty ; rdfs:label "applies to"@en ; skos:definition "A rule binds a kind of road user."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:domain cav:TrafficRule ;
+    rdfs:range cav:RoadUserRole .
+cav:hasOrigin a owl:ObjectProperty ; rdfs:label "has origin"@en ; skos:definition "A trip starts at an origin."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:domain cav:Trip ;
+    rdfs:range cav:Origin .
+cav:hasDestination a owl:ObjectProperty ; rdfs:label "has destination"@en ; skos:definition "A trip ends at a destination."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:domain cav:Trip ;
+    rdfs:range cav:Destination .
+cav:hasStop a owl:ObjectProperty ; rdfs:label "has stop"@en ; skos:definition "A trip may have intermediate stops."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:domain cav:Trip ;
+    rdfs:range cav:Stop .
+cav:follows a owl:ObjectProperty ; rdfs:label "follows"@en ; skos:definition "A trip is driven along a Route selected by the passenger."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:domain cav:Trip ;
+    rdfs:range cav:Route .
+cav:hasWaypoint a owl:ObjectProperty ; rdfs:label "has Waypoint"@en ; skos:definition "A Route is a sequence of Way Points."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:domain cav:Route ;
+    rdfs:range cav:Waypoint .
+cav:carries a owl:ObjectProperty ; rdfs:label "carries"@en ; skos:definition "A vehicle carries passengers who do not operate it."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    rdfs:domain cav:Vehicle ;
+    rdfs:range cav:Passenger .
+cav:operates a owl:ObjectProperty ; rdfs:label "operates"@en ; skos:definition "A CAV issues the control instructions to the Brakes, Motors and Wheels of its vehicle."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    rdfs:domain cav:CAV ;
+    rdfs:range cav:Vehicle .
+cav:hasCondition a owl:ObjectProperty ; rdfs:label "has condition"@en ; skos:definition "A road segment has a surface condition, weather and hazards at a time."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:domain cav:RoadSegment .
+cav:respondsWith a owl:ObjectProperty ; rdfs:label "responds with"@en ; skos:definition "A failure is responded to with a fallback."@en ; dcterms:source <https://www.sae.org/standards/content/j3016_202104/> ;
+    rdfs:domain cav:Failure ;
+    rdfs:range cav:DDTFallback .
+cav:achieves a owl:ObjectProperty ; rdfs:label "achieves"@en ; skos:definition "A fallback ends in a minimal risk condition."@en ; dcterms:source <https://www.sae.org/standards/content/j3016_202104/> ;
+    rdfs:domain cav:DDTFallback ;
+    rdfs:range cav:MinimalRiskCondition .
+cav:commands a owl:ObjectProperty ; rdfs:label "is commanded by"@en ; skos:definition "The passenger commands the Route of the trip."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:domain cav:Trip ;
+    rdfs:range cav:RouteCommand .
+cav:delays a owl:ObjectProperty ; rdfs:label "delays"@en ; skos:definition "A traffic jam or hazard delays the arrival."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    rdfs:range cav:ArrivalTime .
+cav:isPartOf a owl:ObjectProperty ; rdfs:label "is part of"@en ; skos:definition ""@en ; dcterms:source "MPAI choice"@en .
+
+cav:AMSAlertMessageIDAuthority a owl:NamedIndividual, cav:AMSAlertMessageIDs ; rdfs:label "Authority"@en ; skos:notation "Authority" ; skos:definition "The value \"Authority\" of AMSAlertMessageIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json> .
+cav:AMSAlertMessageIDHealth a owl:NamedIndividual, cav:AMSAlertMessageIDs ; rdfs:label "Health"@en ; skos:notation "Health" ; skos:definition "The value \"Health\" of AMSAlertMessageIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json> .
+cav:AMSAlertMessageIDEvacuation a owl:NamedIndividual, cav:AMSAlertMessageIDs ; rdfs:label "Evacuation"@en ; skos:notation "Evacuation" ; skos:definition "The value \"Evacuation\" of AMSAlertMessageIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json> .
+cav:BrakeStateNormal a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "Normal"@en ; skos:notation "Normal" ; skos:definition "The value \"Normal\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateWheelstopped a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "WheelStopped"@en ; skos:notation "WheelStopped" ; skos:definition "The value \"WheelStopped\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateBraking a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "Braking"@en ; skos:notation "Braking" ; skos:definition "The value \"Braking\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateReleased a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "Released"@en ; skos:notation "Released" ; skos:definition "The value \"Released\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateHold a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "Hold"@en ; skos:notation "Hold" ; skos:definition "The value \"Hold\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateEmergencybraking a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "EmergencyBraking"@en ; skos:notation "EmergencyBraking" ; skos:definition "The value \"EmergencyBraking\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateAbsactive a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "ABSActive"@en ; skos:notation "ABSActive" ; skos:definition "The value \"ABSActive\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateTractioncontrolactive a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "TractionControlActive"@en ; skos:notation "TractionControlActive" ; skos:definition "The value \"TractionControlActive\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateRegenerativebraking a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "RegenerativeBraking"@en ; skos:notation "RegenerativeBraking" ; skos:definition "The value \"RegenerativeBraking\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateOverheated a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "Overheated"@en ; skos:notation "Overheated" ; skos:definition "The value \"Overheated\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateDegraded a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "Degraded"@en ; skos:notation "Degraded" ; skos:definition "The value \"Degraded\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateFault a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "Fault"@en ; skos:notation "Fault" ; skos:definition "The value \"Fault\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateUnavailable a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "Unavailable"@en ; skos:notation "Unavailable" ; skos:definition "The value \"Unavailable\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStatePrecharge a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "PreCharge"@en ; skos:notation "PreCharge" ; skos:definition "The value \"PreCharge\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStatePressurebuildup a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "PressureBuildUp"@en ; skos:notation "PressureBuildUp" ; skos:definition "The value \"PressureBuildUp\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStatePressuredecay a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "PressureDecay"@en ; skos:notation "PressureDecay" ; skos:definition "The value \"PressureDecay\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateHydraulicsaturation a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "HydraulicSaturation"@en ; skos:notation "HydraulicSaturation" ; skos:definition "The value \"HydraulicSaturation\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateLowbrakefluid a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "LowBrakeFluid"@en ; skos:notation "LowBrakeFluid" ; skos:definition "The value \"LowBrakeFluid\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStatePadwearlimit a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "PadWearLimit"@en ; skos:notation "PadWearLimit" ; skos:definition "The value \"PadWearLimit\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateCaliperstuck a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "CaliperStuck"@en ; skos:notation "CaliperStuck" ; skos:definition "The value \"CaliperStuck\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateLinepressureanomaly a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "LinePressureAnomaly"@en ; skos:notation "LinePressureAnomaly" ; skos:definition "The value \"LinePressureAnomaly\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateElectronicactuatorfault a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "ElectronicActuatorFault"@en ; skos:notation "ElectronicActuatorFault" ; skos:definition "The value \"ElectronicActuatorFault\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateSelftest a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "SelfTest"@en ; skos:notation "SelfTest" ; skos:definition "The value \"SelfTest\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:BrakeStateServicemode a owl:NamedIndividual, cav:BrakeStates ; rdfs:label "ServiceMode"@en ; skos:notation "ServiceMode" ; skos:definition "The value \"ServiceMode\" of BrakeStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json> .
+cav:MotorStateNormal a owl:NamedIndividual, cav:MotorStates ; rdfs:label "Normal"@en ; skos:notation "Normal" ; skos:definition "The value \"Normal\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateLossoftraction a owl:NamedIndividual, cav:MotorStates ; rdfs:label "LossOfTraction"@en ; skos:notation "LossOfTraction" ; skos:definition "The value \"LossOfTraction\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateIdle a owl:NamedIndividual, cav:MotorStates ; rdfs:label "Idle"@en ; skos:notation "Idle" ; skos:definition "The value \"Idle\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateActive a owl:NamedIndividual, cav:MotorStates ; rdfs:label "Active"@en ; skos:notation "Active" ; skos:definition "The value \"Active\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateStarting a owl:NamedIndividual, cav:MotorStates ; rdfs:label "Starting"@en ; skos:notation "Starting" ; skos:definition "The value \"Starting\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateStopping a owl:NamedIndividual, cav:MotorStates ; rdfs:label "Stopping"@en ; skos:notation "Stopping" ; skos:definition "The value \"Stopping\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateDeratedthermal a owl:NamedIndividual, cav:MotorStates ; rdfs:label "DeratedThermal"@en ; skos:notation "DeratedThermal" ; skos:definition "The value \"DeratedThermal\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateDeratedvoltage a owl:NamedIndividual, cav:MotorStates ; rdfs:label "DeratedVoltage"@en ; skos:notation "DeratedVoltage" ; skos:definition "The value \"DeratedVoltage\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateDeratedcurrent a owl:NamedIndividual, cav:MotorStates ; rdfs:label "DeratedCurrent"@en ; skos:notation "DeratedCurrent" ; skos:definition "The value \"DeratedCurrent\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateSaturated a owl:NamedIndividual, cav:MotorStates ; rdfs:label "Saturated"@en ; skos:notation "Saturated" ; skos:definition "The value \"Saturated\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateOvertemperaturefault a owl:NamedIndividual, cav:MotorStates ; rdfs:label "OvertemperatureFault"@en ; skos:notation "OvertemperatureFault" ; skos:definition "The value \"OvertemperatureFault\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateOvercurrentfault a owl:NamedIndividual, cav:MotorStates ; rdfs:label "OvercurrentFault"@en ; skos:notation "OvercurrentFault" ; skos:definition "The value \"OvercurrentFault\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateUndervoltagefault a owl:NamedIndividual, cav:MotorStates ; rdfs:label "UndervoltageFault"@en ; skos:notation "UndervoltageFault" ; skos:definition "The value \"UndervoltageFault\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateSensorfault a owl:NamedIndividual, cav:MotorStates ; rdfs:label "SensorFault"@en ; skos:notation "SensorFault" ; skos:definition "The value \"SensorFault\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateCommunicationfault a owl:NamedIndividual, cav:MotorStates ; rdfs:label "CommunicationFault"@en ; skos:notation "CommunicationFault" ; skos:definition "The value \"CommunicationFault\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateCalibration a owl:NamedIndividual, cav:MotorStates ; rdfs:label "Calibration"@en ; skos:notation "Calibration" ; skos:definition "The value \"Calibration\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateOffline a owl:NamedIndividual, cav:MotorStates ; rdfs:label "Offline"@en ; skos:notation "Offline" ; skos:definition "The value \"Offline\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:MotorStateEmergencystop a owl:NamedIndividual, cav:MotorStates ; rdfs:label "EmergencyStop"@en ; skos:notation "EmergencyStop" ; skos:definition "The value \"EmergencyStop\" of MotorStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json> .
+cav:RouteEnvironmentIDIce a owl:NamedIndividual, cav:RouteEnvironmentIDs ; rdfs:label "Ice"@en ; skos:notation "Ice" ; skos:definition "The value \"Ice\" of RouteEnvironmentIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json> .
+cav:RouteEnvironmentIDWind a owl:NamedIndividual, cav:RouteEnvironmentIDs ; rdfs:label "Wind"@en ; skos:notation "Wind" ; skos:definition "The value \"Wind\" of RouteEnvironmentIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json> .
+cav:RouteEnvironmentIDWater a owl:NamedIndividual, cav:RouteEnvironmentIDs ; rdfs:label "Water"@en ; skos:notation "Water" ; skos:definition "The value \"Water\" of RouteEnvironmentIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json> .
+cav:RouteEnvironmentIDPothole a owl:NamedIndividual, cav:RouteEnvironmentIDs ; rdfs:label "Pothole"@en ; skos:notation "Pothole" ; skos:definition "The value \"Pothole\" of RouteEnvironmentIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json> .
+cav:VehicleTypeAgriculturalvehicle a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "AgriculturalVehicle"@en ; skos:notation "AgriculturalVehicle" ; skos:definition "The value \"AgriculturalVehicle\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeBus a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Bus"@en ; skos:notation "Bus" ; skos:definition "The value \"Bus\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeCaravan a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Caravan"@en ; skos:notation "Caravan" ; skos:definition "The value \"Caravan\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeCarwithcaravan a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Carwithcaravan"@en ; skos:notation "Carwithcaravan" ; skos:definition "The value \"Carwithcaravan\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeCarwithtrailer a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Carwithtrailer"@en ; skos:notation "Carwithtrailer" ; skos:definition "The value \"Carwithtrailer\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeConstructionormaintenancevehicle a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Constructionormaintenancevehicle"@en ; skos:notation "Constructionormaintenancevehicle" ; skos:definition "The value \"Constructionormaintenancevehicle\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeLorry a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Lorry"@en ; skos:notation "Lorry" ; skos:definition "The value \"Lorry\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeMoped a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Moped"@en ; skos:notation "Moped" ; skos:definition "The value \"Moped\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeMotorcyclewithsidecar a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Motorcyclewithsidecar"@en ; skos:notation "Motorcyclewithsidecar" ; skos:definition "The value \"Motorcyclewithsidecar\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeMotorscooter a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Motorscooter"@en ; skos:notation "Motorscooter" ; skos:definition "The value \"Motorscooter\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeTanker a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Tanker"@en ; skos:notation "Tanker" ; skos:definition "The value \"Tanker\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeTrailer a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Trailer"@en ; skos:notation "Trailer" ; skos:definition "The value \"Trailer\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeVan a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Van"@en ; skos:notation "Van" ; skos:definition "The value \"Van\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeAnyvehicle a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Anyvehicle"@en ; skos:notation "Anyvehicle" ; skos:definition "The value \"Anyvehicle\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:WheelStateNormal a owl:NamedIndividual, cav:WheelStates ; rdfs:label "Normal"@en ; skos:notation "Normal" ; skos:definition "The value \"Normal\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateHold a owl:NamedIndividual, cav:WheelStates ; rdfs:label "Hold"@en ; skos:notation "Hold" ; skos:definition "The value \"Hold\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateActivesteering a owl:NamedIndividual, cav:WheelStates ; rdfs:label "ActiveSteering"@en ; skos:notation "ActiveSteering" ; skos:definition "The value \"ActiveSteering\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateReleased a owl:NamedIndividual, cav:WheelStates ; rdfs:label "Released"@en ; skos:notation "Released" ; skos:definition "The value \"Released\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateStuck a owl:NamedIndividual, cav:WheelStates ; rdfs:label "Stuck"@en ; skos:notation "Stuck" ; skos:definition "The value \"Stuck\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateMechanicalstopreached a owl:NamedIndividual, cav:WheelStates ; rdfs:label "MechanicalStopReached"@en ; skos:notation "MechanicalStopReached" ; skos:definition "The value \"MechanicalStopReached\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateOverheated a owl:NamedIndividual, cav:WheelStates ; rdfs:label "Overheated"@en ; skos:notation "Overheated" ; skos:definition "The value \"Overheated\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateDegraded a owl:NamedIndividual, cav:WheelStates ; rdfs:label "Degraded"@en ; skos:notation "Degraded" ; skos:definition "The value \"Degraded\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateFault a owl:NamedIndividual, cav:WheelStates ; rdfs:label "Fault"@en ; skos:notation "Fault" ; skos:definition "The value \"Fault\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateUnavailable a owl:NamedIndividual, cav:WheelStates ; rdfs:label "Unavailable"@en ; skos:notation "Unavailable" ; skos:definition "The value \"Unavailable\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateCalibration a owl:NamedIndividual, cav:WheelStates ; rdfs:label "Calibration"@en ; skos:notation "Calibration" ; skos:definition "The value \"Calibration\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateSelftest a owl:NamedIndividual, cav:WheelStates ; rdfs:label "SelfTest"@en ; skos:notation "SelfTest" ; skos:definition "The value \"SelfTest\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateDeratedthermal a owl:NamedIndividual, cav:WheelStates ; rdfs:label "DeratedThermal"@en ; skos:notation "DeratedThermal" ; skos:definition "The value \"DeratedThermal\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateDeratedload a owl:NamedIndividual, cav:WheelStates ; rdfs:label "DeratedLoad"@en ; skos:notation "DeratedLoad" ; skos:definition "The value \"DeratedLoad\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateSensorfault a owl:NamedIndividual, cav:WheelStates ; rdfs:label "SensorFault"@en ; skos:notation "SensorFault" ; skos:definition "The value \"SensorFault\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateCommunicationfault a owl:NamedIndividual, cav:WheelStates ; rdfs:label "CommunicationFault"@en ; skos:notation "CommunicationFault" ; skos:definition "The value \"CommunicationFault\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateLowpower a owl:NamedIndividual, cav:WheelStates ; rdfs:label "LowPower"@en ; skos:notation "LowPower" ; skos:definition "The value \"LowPower\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:WheelStateEmergencyoverride a owl:NamedIndividual, cav:WheelStates ; rdfs:label "EmergencyOverride"@en ; skos:notation "EmergencyOverride" ; skos:definition "The value \"EmergencyOverride\" of WheelStates."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json> .
+cav:LightRed a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Red"@en ; skos:notation "Red" ; skos:definition "The red aspect of a traffic light signal; its effect on the driver: Stop."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:altLabel "red light"@en ;
+    skos:hiddenLabel "it's red"@en ;
+    skos:hiddenLabel "red light"@en ;
+    skos:hiddenLabel "stop at the red"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#StopLine> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_Stop> ;
+    skos:scopeNote "'Lights' sign Lights-Red; effect Stop (VC68-5-2): Red"@en .
+cav:LightAmber a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Amber"@en ; skos:notation "Amber" ; skos:definition "The amber aspect of a traffic light signal; its effect on the driver: StopUnlessUnsafe."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "amber light"@en ;
+    skos:hiddenLabel "orange light"@en ;
+    skos:hiddenLabel "yellow light"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_StopUnlessUnsafe> ;
+    skos:scopeNote "'Lights' sign Lights-Amber; effect StopUnlessUnsafe (VC68-5-2): Amber"@en .
+cav:LightGreen a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Green"@en ; skos:notation "Green" ; skos:definition "The green aspect of a traffic light signal; its effect on the driver: Proceed."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:altLabel "go-ahead"@en ;
+    skos:altLabel "green light"@en ;
+    skos:hiddenLabel "go on green"@en ;
+    skos:hiddenLabel "green light"@en ;
+    skos:hiddenLabel "it's green"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_Proceed> ;
+    skos:scopeNote "'Lights' sign Lights-Green; effect Proceed (VC68-5-2): Green"@en .
+cav:LightAmberFlashing a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Amber flashing"@en ; skos:notation "Amber flashing" ; skos:definition "The amber flashing aspect of a traffic light signal; its effect on the driver: ProceedWithCaution."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "blinking amber"@en ;
+    skos:hiddenLabel "flashing yellow"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_ProceedWithCaution> ;
+    skos:scopeNote "'Lights' sign Lights-Amber-Flashing-Light-Or-Two-Amber-Lights-Flashing-Alternately; effect ProceedWithCaution (VC68-5-2): Amber flashing"@en .
+cav:LightArrow a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Arrow"@en ; skos:notation "Arrow" ; skos:definition "The arrow aspect of a traffic light signal; its effect on the driver: ProceedInDirection."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "filter arrow"@en ;
+    skos:hiddenLabel "green arrow"@en ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_ProceedInDirection> ;
+    skos:scopeNote "'Lights' sign Lights-Arrows; effect ProceedInDirection (VC68-5-2): Arrow"@en .
+cav:RouteCommandExecute a owl:NamedIndividual, cav:RouteCommand, cav:RouteCommandIDs ; rdfs:label "Route Command Execute"@en ; skos:notation "Route Command Execute" ; skos:definition "The Route Command Execute the HCI gives the AMS."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "let's go"@en ;
+    skos:hiddenLabel "start"@en ;
+    skos:scopeNote "RouteCommandIDs.json Execute: Execute"@en .
+cav:RouteCommandSuspend a owl:NamedIndividual, cav:RouteCommand ; rdfs:label "Route Command Suspend"@en ; skos:notation "Route Command Suspend" ; skos:definition "The Route Command Suspend the HCI gives the AMS."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "pause"@en ;
+    skos:hiddenLabel "wait here"@en ;
+    skos:scopeNote "RouteCommandIDs.json Suspend: Suspend"@en .
+cav:RouteCommandResume a owl:NamedIndividual, cav:RouteCommand, cav:RouteCommandIDs ; rdfs:label "Route Command Resume"@en ; skos:notation "Route Command Resume" ; skos:definition "The Route Command Resume the HCI gives the AMS."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "continue"@en ;
+    skos:hiddenLabel "go on"@en ;
+    skos:scopeNote "RouteCommandIDs.json Resume: Resume"@en .
+cav:RouteCommandChange a owl:NamedIndividual, cav:RouteCommand, cav:RouteCommandIDs ; rdfs:label "Route Command Change"@en ; skos:notation "Route Command Change" ; skos:definition "The Route Command Change the HCI gives the AMS."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "change the route"@en ;
+    skos:hiddenLabel "go another way"@en ;
+    skos:scopeNote "RouteCommandIDs.json Change: Change"@en .
+cav:RouteCommandStop a owl:NamedIndividual, cav:RouteCommand, cav:RouteCommandIDs ; rdfs:label "Route Command Stop"@en ; skos:notation "Route Command Stop" ; skos:definition "The Route Command Stop the HCI gives the AMS."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "end the trip"@en ;
+    skos:hiddenLabel "stop"@en ;
+    skos:scopeNote "RouteCommandIDs.json Stop: Stop"@en .
+cav:Pothole a owl:NamedIndividual, cav:Hazard ; rdfs:label "Pothole"@en ; skos:notation "Pothole" ; skos:definition "A pit or hole produced by wear or weathering (especially in a road surface) (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:altLabel "chuckhole"@en ;
+    skos:hiddenLabel "bumpy"@en ;
+    skos:hiddenLabel "hole in the road"@en ;
+    skos:scopeNote "RoadState.json Hazard.HazardType 'pothole': pothole"@en .
+cav:Debris a owl:NamedIndividual, cav:Hazard ; rdfs:label "Debris"@en ; skos:notation "Debris" ; skos:definition "The remains of something that has been destroyed or broken up (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:altLabel "detritus"@en ;
+    skos:altLabel "rubble"@en ;
+    skos:hiddenLabel "rubbish on the road"@en ;
+    skos:scopeNote "RoadState.json Hazard.HazardType 'debris': debris"@en .
+cav:AnimalOnRoad a owl:NamedIndividual, cav:Hazard ; rdfs:label "Animal on the road"@en ; skos:notation "Animal on the road" ; skos:definition "A living organism characterized by voluntary movement (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:altLabel "animal"@en ;
+    skos:altLabel "creature"@en ;
+    skos:hiddenLabel "a cat"@en ;
+    skos:hiddenLabel "a dog"@en ;
+    skos:hiddenLabel "deer"@en ;
+    skos:scopeNote "RoadState.json Hazard.HazardType 'animal': animal"@en .
+cav:Flooding a owl:NamedIndividual, cav:Hazard ; rdfs:label "Flooding"@en ; skos:notation "Flooding" ; skos:definition "The rising of a body of water and its overflowing onto normally dry land (Open English WordNet)."@en ; dcterms:source <https://schemas.mpai.community/CAV2/V2.0/data/> ;
+    skos:altLabel "deluge"@en ;
+    skos:altLabel "flood"@en ;
+    skos:altLabel "inundation"@en ;
+    skos:hiddenLabel "flood"@en ;
+    skos:hiddenLabel "flooded"@en ;
+    skos:hiddenLabel "water on the road"@en ;
+    skos:scopeNote "RoadState.json Hazard.HazardType 'flooding': flooding"@en .
