@@ -171,6 +171,11 @@ app.MapGet("/viewer/auser/log", (HttpContext ctx, int? since) => AUserOfCaller(c
 app.MapGet("/viewer/auser/speech/{id}", (HttpContext ctx, string id) => AUserOfCaller(ctx)?.SpeechOf(id) is { } wav ? Results.Bytes(wav, "audio/wav") : Results.NotFound());
 // A TAXI, CALLED BY A HUMAN AT THE RANK (2026-11-28, M3329): the taxi operator's Service starts a CAV Process when none drives a taxi (TaxiDrivers).
 TaxiDrivers? drivers = null;
+// THE CAVS OF THE PROVING GROUND, CALLED BY A HUMAN THERE (2026-11-29): its operator brings Alpha, Beta and Gamma to their bays on the Entrance Plaza when they are not there (GroundCavs).
+GroundCavs? groundCavs = null;
+app.MapPost("/viewer/ground/cavs", (HttpContext ctx) =>
+    !(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null) ? Results.Unauthorized()
+    : groundCavs is null ? Results.Json(new { state = "none", text = "This M-Instance has no Proving Ground." }) : Results.Json(groundCavs.Call()));
 app.MapPost("/viewer/taxi/call", (HttpContext ctx) =>
     !(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null) ? Results.Unauthorized()
     : drivers is null ? Results.Json(new { state = "none", text = "This M-Instance has no taxis." }) : Results.Json(drivers.Call()));
@@ -243,6 +248,7 @@ if (m.Get(ProvingGround.ID) is not null)        // the CAV Proving Ground: its S
     var provingGround = new ProvingGroundService(inside, m);
     _ = Task.Run(async () => { while (true) { try { await provingGround.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("proving ground: " + e.Message); } await Task.Delay(500); } });
     Console.WriteLine("CAV Proving Ground: at the east end of Street y=-66 of the city.");
+    groundCavs = new GroundCavs(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
 }
 if (m.Get("Taxi-1") is not null)                // the taxis of the Square: their Service hires them to the CAV Processes that ask, and takes them back (M3329)
 {

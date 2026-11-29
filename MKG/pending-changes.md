@@ -2317,3 +2317,10 @@ Found reading the pages for the person managing their own User from Thalia; noth
 
 ## 2026-11-29 N-53: MMM-API.json rebuilt with the Service Access Token (whole test run after MMM-TEC V3.0)
 - SCHEMA (published copy of the API) MMM4/V3.0/api/MMM-API.json and AllApps\MMM\Api\MMM-API.json: build_openapi.py run again; the component MMM4_V30_ServiceAccessToken added (schemas\MMM4\V3.0\data\ServiceAccessToken.json, a9fe8409, came after the API was built); 380 -> 381 components, nothing else changed. Upload set: Downloads\Upload-2026-11-29-schemas\MMM4\V3.0\api\MMM-API.json - NOT uploaded.
+
+## 2026-11-29 The CAVs of the Proving Ground (Thalia-on-CAV) and the kept entry of a User
+- No web page or schema changed.
+- Use case: a human's Persona arrives by taxi at the Proving Ground (the taxi's arrival is now its Entrance Plaza) and chooses one of three CAVs - Alpha, Beta, Gamma - and a test (red lights; red lights on ice, grip 0.15; corners). The three are the same CAV (1CAV-CAO-V2.0-I01) with a different setting of Motion Selection Planning (1CAV-MSP-V2.0-I01): Alpha the Intelligent Driver Model, Beta the same with its motion checked against the grip (Constraints), Gamma the general planner (SpaceTime). First results in a test world: on ice Alpha crossed the stop line on red, Beta stopped before it.
+- Observed for MMM-TEC: the vocabulary of Item Properties (MMM-IPR-V3.0) has no Name for what a vehicle is (its features or its state): the CAVs put their name and features in the Item's DescrMetadata. To consider if Items are to show such Properties.
+- M-Instance: a User's entry (its token) is now kept across restarts with the rest of the state (the author: "whatever the state of MMM I should be marked as REGISTERED").
+- Open: the corners test - the CAV's dialogue proposes no Route to the North-West Corner.

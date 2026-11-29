@@ -42,7 +42,18 @@ var mmm = new Uri(Arg(args, "--mmm", "http://127.0.0.1:7198"));
 var who = Arg(args, "--who");
 var asTaxi = args.Contains("--taxi");
 var listen = args.Contains("--listen");
-var (from, to) = (Arg(args, "--from", asTaxi ? "Taxi Rank" : "Entrance Plaza"), Arg(args, "--to", "Roundabout"));
+// A taxi goes to the Proving Ground: its arrival is the Entrance Plaza, where the street from the city comes in (2026-11-29, the author: "make the Entrance Plaza the
+// arrival"; the use case: Thalia rides from the taxi rank to the Proving Ground to see CAVs tested there - the Roundabout was a default of this program, not the use case).
+var (from, to) = (Arg(args, "--from", asTaxi ? "Taxi Rank" : "Entrance Plaza"), Arg(args, "--to", asTaxi ? "Entrance Plaza" : "Roundabout"));
+// THE CAVS OF THE PROVING GROUND (2026-11-29, Ground.cs): --wait - the CAV waits at its bay on the Entrance Plaza for a User's "test <name>"; for each, a drive of this program
+// with --token (the same Process, not registered again), --parked (its Vehicle Item is at its bay), --profile (its Motion Selection Planning), --test and --report (the User told).
+var waiting = args.Contains("--wait");
+var parked = args.Contains("--parked");
+var profileName = Arg(args, "--profile", "");
+var report = Arg(args, "--report", "");
+var test = Arg(args, "--test", "") is { Length: > 0 } testId ? Ground.TestOf(testId) ?? throw new ArgumentException($"no test {testId}: {string.Join(", ", Ground.Tests.Select(t => t.Id))}") : null;
+if (test is not null) (from, to) = ("Entrance Plaza", test.To);
+var record = test is not null ? new TestRecord() : null;
 
 // ---- the city and the Proving Ground, as the CAV's Offline Map, in the world's frame
 var world = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AllApps", "MMM", "Viewer", "world", "world.json")))!.AsObject();
@@ -73,8 +84,14 @@ var profile = new JsonObject
         ["Processes"] = new JsonArray(new JsonObject { ["ProcessIDOrProcess"] = new JsonArray(new JsonObject { ["ProcessID"] = cav }) })
     }
 };
-var reg = await new MmmClient(http, $"{who}-human").PerformAsync("Register", new Complements { With = [profile] });
-if (!reg.Tokens.TryGetValue(cav, out var token)) { Console.WriteLine($"Register: {reg.Http} {reg.Response.PaStatus?.Detail}"); return 1; }
+string token;
+if (Arg(args, "--token", "") is { Length: > 0 } given) token = given;          // a test drive of a waiting CAV: the same Process (entering again would give it a new token)
+else
+{
+    var reg = await new MmmClient(http, $"{who}-human").PerformAsync("Register", new Complements { With = [profile] });
+    if (!reg.Tokens.TryGetValue(cav, out var registered)) { Console.WriteLine($"Register: {reg.Http} {reg.Response.PaStatus?.Detail}"); return 1; }
+    token = registered;
+}
 var process = new MmmClient(http, cav, token);
 var vehicle = $"{cav}-Vehicle";
 // The Spatial Attitude of the vehicle in the M-Location it is in: on that M-Location's frame.
@@ -135,6 +152,14 @@ if (asTaxi)
         return 1;
     }
     Console.WriteLine(listen ? $"{cav} hired {vehicle} from the Taxi Service: it waits at its bay for the passenger." : $"{cav} hired {vehicle} from the Taxi Service and pulled out of the rank.");
+}
+else if (waiting) return await Wait();
+else if (parked)
+{
+    // a waiting CAV's test drive: its vehicle leaves its bay for the start of the test
+    var moved = await process.PerformAsync("MM-Move", Uc2.C(vehicle, to: loc, with: Attitude(Pose(sim))));
+    if (moved.Http != 200) { Console.WriteLine($"MM-Move of {vehicle} from its bay: {moved.Http} {moved.Response.PaStatus?.Detail}"); return 1; }
+    Console.WriteLine($"{cav} drove {vehicle} from its bay to the start of the test.");
 }
 else
 {
@@ -226,6 +251,7 @@ var reading = Task.Run(async () =>
     var halted = new HashSet<string>(); var stood = new HashSet<string>(); var greenTold = new HashSet<string>();   // the lights it said it stops at, stood still at, and set off from
     var holding = new HashSet<string>(); var committed = new HashSet<string>();      // the lights it stops for until green; those it goes through on amber or red
     var pace = 0.0; var clock = System.Diagnostics.Stopwatch.StartNew(); double? lastS = null; var lastT = 0.0;   // metres of the Route per second of the clock
+    double? lastHeading = null; var lastSimT = 0.0;
     while (!moving.IsCancellationRequested)
     {
         { double egoNow; lock (sim) egoNow = sim.EgoS; var t = clock.Elapsed.TotalSeconds;
@@ -276,7 +302,21 @@ var reading = Task.Run(async () =>
             }
             if (state == "stop" && toLine < 60 && halted.Add(key)) _ = Announce(colour == "Red" ? "Red light ahead: we stop at the line." : "The light is turning red: we stop at the line.");
             if (halted.Contains(key) && speed < 0.3 && toLine > -1 && toLine < 15) stood.Add(key);      // stood at this light's line, not at another one further on
+            // what the test finds at this light: where the vehicle stood still once it had to stop (before the line: positive), or that it crossed the line on red
+            if (record is not null && holding.Contains(key))
+            {
+                if (speed < 0.3 && toLine > -10 && toLine < 40) record.Stood(key, signal, toLine);      // a CAV that keeps its distance on ice stops further back (Beta: 18 m)
+                else if (toLine < -1 && colour == "Red") record.CrossedOnRed(key, signal);
+            }
             if (stood.Contains(key) && state != "stop" && speed > 1.0 && greenTold.Add(key)) _ = Announce("Green light: off we go.");
+        }
+        // the sideways acceleration (speed times the rate of turn), from the vehicle's heading on the simulation's clock
+        if (record is not null)
+        {
+            double h, st, v; lock (sim) { h = sim.Mechanics!.Heading; st = sim.Time; v = sim.EgoSpeed; }
+            if (lastHeading is { } lh && st - lastSimT > 0.05)
+                record.MaxLateral = Math.Max(record.MaxLateral, Math.Abs(v * Math.IEEERemainder(h - lh, 2 * Math.PI) / (st - lastSimT)));
+            lastHeading = h; lastSimT = st;
         }
         await Task.Delay(500);
     }
@@ -301,6 +341,15 @@ all[MasProvider.Msa] = new JsonObject { ["InitialHeading"] = (sim.Path.At(0).Hea
 // up to the line (CameraRenderer.StopLine) and there are no other vehicles: an unseen object close ahead is kept 2 s.
 all[EssProvider.Bed] = all[EssProvider.Bed] is JsonObject bed ? bed : new JsonObject();
 all[EssProvider.Bed]!["KeepFor"] = "2000";
+if (profileName.Length > 0) { all[AmsProvider.Msp] = Ground.Profile(profileName).Msp.DeepClone(); Console.WriteLine($"{cav}: Motion Selection Planning {all[AmsProvider.Msp]!.ToJsonString()}"); }
+// the grip of the test (ice): set on the Proving Ground for the drive (the CAV's User has the Right to change its conditions), and set back after it
+double? gripBefore = null;
+if (test?.Friction is { } grip)
+{
+    gripBefore = await GroundFriction();
+    var set = await process.PerformAsync("Property Change", Uc2.C(ProvingGround.ID, with: [Property(ProvingGround.ID, "Friction", grip)]));
+    Console.WriteLine($"The grip of the Proving Ground set to {grip} for the test: {set.Http}.");
+}
 var settings = Path.Combine(Path.GetTempPath(), "mpai-cav-mmm-" + Guid.NewGuid().ToString("N") + ".json");
 var storage = Path.Combine(Path.GetTempPath(), "mpai-cav-mmm-" + Guid.NewGuid().ToString("N"));
 File.WriteAllText(settings, all.ToJsonString());
@@ -404,9 +453,106 @@ finally
         var back = await process.PerformAsync("MM-Send", Uc2.C($"Msg-{cav}-release-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: Taxis.Service, with: [Taxis.Message($"Msg-{cav}-release", $"release {vehicle}")]));
         Console.WriteLine($"{vehicle} given back to the Taxi Service: {back.Http}.");
     }
+    if (gripBefore is { } before)
+    {
+        var back = await process.PerformAsync("Property Change", Uc2.C(ProvingGround.ID, with: [Property(ProvingGround.ID, "Friction", before)]));
+        Console.WriteLine($"The grip of the Proving Ground set back to {before}: {back.Http}.");
+    }
+    if (test is not null && record is not null)
+    {
+        double left; bool collided; lock (sim) { left = sim.Path.Length - sim.EgoS; collided = sim.Collided; }
+        var say = record.Say(who, test, left <= 15, collided, left);
+        Console.WriteLine(say);
+        if (report.Length > 0)
+        {
+            var told = new JsonObject { ["Say"] = say, ["CAV"] = who, ["Test"] = test.Id, ["Done"] = true };
+            if (Announcement(root, say) is { } pcm) told["Speech"] = Convert.ToBase64String(pcm);
+            var id = Ground.MessageId(report, who);
+            Console.WriteLine($"Told {report}: {(await process.PerformAsync("MM-Send", Uc2.C(id, to: report, with: [Taxis.Message(id, told.ToJsonString())]))).Http}.");
+        }
+    }
+    if (parked)
+    {
+        var bay = Ground.Bay(who);
+        var r = await process.PerformAsync("MM-Move", Uc2.C(vehicle, to: ProvingGround.ID, with: Attitude((bay.X + ex, bay.Y + ey, bay.Yaw))));
+        Console.WriteLine($"{vehicle} back at its bay: {r.Http}.");
+    }
     try { File.Delete(settings); Directory.Delete(storage, recursive: true); } catch { }
 }
 return 0;
+
+// The grip of the Proving Ground's road as its M-Location says it now.
+async Task<double> GroundFriction()
+{
+    var r = await process.PerformAsync("MM-Capture", Uc2.C(at: ProvingGround.ID, with: new JsonObject
+    {
+        ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}", ["CartPosition"] = new JsonArray(0.0, 0.0, 1.2), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0)
+    }));
+    var place = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == ProvingGround.ID)?["Properties"];
+    return place?["Friction"]?.GetValue<double>() ?? Simulation.DryFriction;
+}
+
+// WAITING AT ITS BAY (--wait): the CAV's vehicle on the Entrance Plaza with its name and features (in the Item's description, which the User's page shows); a User's "test <name>" starts a test
+// drive - this program again, as the same Process - and is answered at once with what will be done; a request while a test runs is answered "busy". One test at a time.
+async Task<int> Wait()
+{
+    var bay = Ground.Bay(who); var at = (bay.X + ex, bay.Y + ey, bay.Yaw);
+    var (features, _) = Ground.Profile(who);
+    // its name and features in the description of its Vehicle Item (the vocabulary of Item Properties, MMM-IPR-V3.0, has no Name for them): the User's page reads it
+    model["DescrMetadata"] = $"{who}: {features}";
+    var put = await process.PerformAsync("MM-Add", Uc2.C(vehicle, at: ProvingGround.ID, with: [model, Attitude(at)]));
+    if (put.Http != 200) put = await process.PerformAsync("MM-Move", Uc2.C(vehicle, to: ProvingGround.ID, with: Attitude(at)));     // there from before (a kept world)
+    if (put.Http != 200) { Console.WriteLine($"{vehicle} could not be put at its bay: {put.Http} {put.Response.PaStatus?.Detail}"); return 1; }
+    Console.WriteLine($"{cav} waits at its bay on the Entrance Plaza ({put.Http}): {features}");
+    var seen = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
+    System.Diagnostics.Process? drive = null; string? driveFor = null;
+    async Task Tell(string user, string text)
+    {
+        var id = Ground.MessageId(user, who);
+        var told = new JsonObject { ["Say"] = text, ["CAV"] = who };
+        await process.PerformAsync("MM-Send", Uc2.C(id, to: user, with: [Taxis.Message(id, told.ToJsonString())]));
+    }
+    while (true)
+    {
+        if (drive is { HasExited: true }) { drive = null; driveFor = null; }
+        foreach (var (id, sender) in await process.InboxAsync())
+        {
+            if (!seen.Add(id) || (await process.ReadAsync(id)).Item is not { } item) continue;
+            var words = (MessageText(item) ?? "").Trim();
+            if (!words.StartsWith("test ", StringComparison.OrdinalIgnoreCase)) continue;
+            var asked = words[5..].Trim();
+            if (drive is not null) { await Tell(sender, $"{who} is running a test for {driveFor}: ask again when it is back at its bay."); continue; }
+            if (Ground.TestOf(asked) is not { } t) { await Tell(sender, $"{who} has no test called {asked}: {string.Join(", ", Ground.Tests.Select(x => x.Id))}."); continue; }
+            await Tell(sender, $"{who} starts the test {t.Title} from the Entrance Plaza to the {t.To}. Expected: {t.Expected}.");
+            drive = StartDrive(t.Id, sender); driveFor = sender;
+        }
+        await Task.Delay(500);
+    }
+}
+
+// A test drive: this program again, with the arguments it was given (but --wait) and the test's.
+System.Diagnostics.Process StartDrive(string testName, string user)
+{
+    var self = Environment.ProcessPath!;
+    var info = new System.Diagnostics.ProcessStartInfo(self) { WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
+    if (Path.GetFileNameWithoutExtension(self).Equals("dotnet", StringComparison.OrdinalIgnoreCase)) info.ArgumentList.Add(typeof(Ground).Assembly.Location);
+    foreach (var a in args.Where(a => a != "--wait")) info.ArgumentList.Add(a);
+    foreach (var a in new[] { "--token", token, "--parked", "--profile", who, "--test", testName, "--report", user }) info.ArgumentList.Add(a);
+    var log = Path.Combine(Path.GetTempPath(), "MMM", $"ground-{who}-{testName}-{DateTime.Now:yyyyMMdd-HHmmss}.log");
+    Directory.CreateDirectory(Path.GetDirectoryName(log)!);
+    var p = System.Diagnostics.Process.Start(info)!;
+    var writer = new StreamWriter(log) { AutoFlush = true };
+    p.OutputDataReceived += (_, e) => { if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
+    p.ErrorDataReceived += (_, e) => { if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
+    p.BeginOutputReadLine(); p.BeginErrorReadLine();
+    Console.WriteLine($"{cav}: the test {testName} for {user} (its log: {log}).");
+    return p;
+}
+
+static JsonObject Property(string item, string name, JsonNode? value) => new()
+{
+    ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = item, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = name, ["Value"] = value })
+};
 
 // The Route through the way points a Path goes through, in its order (the Path runs along the centre lines of the map; a way point within 5 m of it is on it - a turn may be rounded; the junctions are 70 m apart or more), from the start of
 // the Route the simulation has. Null if the way points found are not joined by road segments.
@@ -438,7 +584,11 @@ IReadOnlyList<RoadSegment>? RouteAlong(JsonArray points)
 }
 
 // A place of the map named in what the passenger said (the longest name that fits, so that "North-West Corner" is not taken for something shorter), not where the taxi stands.
-string? SaidPlace(string words) => map.WayPoints.Where(w => w.Name is { } n && !string.Equals(n, from, StringComparison.OrdinalIgnoreCase) && words.Contains(n, StringComparison.OrdinalIgnoreCase))
+// "the Proving Ground" is said for its Entrance Plaza, where a taxi arrives.
+string? SaidPlace(string words) => words.Contains("Proving Ground", StringComparison.OrdinalIgnoreCase) && !words.Contains("Entrance Plaza", StringComparison.OrdinalIgnoreCase)
+                                   && new[] { "Roundabout", "Park", "North-West Corner", "South-East Corner" }.All(n => !words.Contains(n, StringComparison.OrdinalIgnoreCase)) && !string.Equals(from, "Entrance Plaza", StringComparison.OrdinalIgnoreCase)
+                                   ? "Entrance Plaza" : SaidPlaceNamed(words);
+string? SaidPlaceNamed(string words) => map.WayPoints.Where(w => w.Name is { } n && !string.Equals(n, from, StringComparison.OrdinalIgnoreCase) && words.Contains(n, StringComparison.OrdinalIgnoreCase))
                                        .Select(w => w.Name!).OrderByDescending(n => n.Length).FirstOrDefault();
 
 // The repository: the folder with AIMs\AMDs and schemas, from where this program runs.

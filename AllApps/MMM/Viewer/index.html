@@ -777,7 +777,16 @@ async function enterWithAccount() {
   if (fromThalia) {                                                           // Thalia entered for the person: its token
     nameTo(fromThalia.user); client.token = fromThalia.token;
     info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-    if (!info) { client.token = null; client.status = 'The entry Thalia gave has expired: enter here.'; }
+    // AN ENTRY OF THALIA THAT NO LONGER HOLDS (2026-11-29, the author: "I SHOULD NOT be asked to register"; the M-Instance had been restarted): Thalia has the person's Account
+    // and enters for it - this page never asks a Thalia user to register or to enter. It says to enter again from Thalia, and stops.
+    if (!info) {
+      client.token = null;
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:#14181d;color:#e8e8e8;font:17px system-ui,Arial;text-align:center;padding:24px';
+      box.innerHTML = '<div style="max-width:520px;line-height:1.5"><h2 style="margin:0 0 12px">Enter again from Thalia</h2>The M-Instance was restarted, so the entry Thalia made for you is no longer valid. Close this window and open the M-Instance again from Thalia: it enters for you with your Account.</div>';
+      document.body.appendChild(box);
+      return new Promise(() => { });                                           // nothing more here: the person goes back to Thalia
+    }
   }
   for (let note = ''; !info;) {
     const f = await accountForm(note);
@@ -1554,6 +1563,7 @@ async function capture() {   // MM-Capture: the Things of the M-Location that th
   const r = await act('locate/mm-capture', client.name, { At: client.at, With: [pov] });
   const scene = r.body?.complements?.With?.[0]?.ItemValueOrRef?.[0];
   if (r.http === 200 && scene && W?.city?.taxiRank && !client.taxiStarted) startTaxi();
+  if (r.http === 200 && scene && envs.has('ProvingGround') && !client.groundStarted) startGround();
   if (r.http === 200 && scene && client.aboard) {
     const me = scene.Things.find(t => t.ID === client.persona);
     if (me) { const o = origin[client.at] ?? [0, 0]; Object.assign(client, { x: me.X, y: me.Y, yaw: ((me.Yaw ?? 0) + 360) % 360, loc: client.at, ox: o[0], oy: o[1] }); }
@@ -1774,6 +1784,90 @@ function startTaxi() {
     client.notice = `You are in ${taxi.ID}.`;
     await listenTo(taxi.ID, driver);
   })();
+}
+
+// THE CAVS OF THE PROVING GROUND (2026-11-29, the author: "the CAVs should be marked as Alpha, Beta, Gamma and Thalia's Persona will choose one"; "it could choose CAVs with different
+// features and for each of them it should also choose the test"). At the Proving Ground, the CAVs button shows the three CAVs waiting at their bays on the Entrance Plaza - each with
+// the features the description of its Vehicle Item says - and the tests; the human chooses one of each, and the page sends that CAV's Process a Message
+// "test <name>". What the CAV says back - that it starts, and what the test found - comes as Messages "Ground-<User>-<CAV>-<ms>", shown and played. If the CAVs are not there, the
+// Proving Ground's operator is asked to bring them.
+const GROUND_CAVS = ['Alpha', 'Beta', 'Gamma'];
+const GROUND_TESTS = [            // as Apps\CAV\CAO\Mmm\Ground.cs: the CAV runs what it is sent
+  { id: 'lights', title: 'Red lights in the Town', what: 'From the Entrance Plaza to the Roundabout through the junctions with traffic lights: does it stop before the stop line?' },
+  { id: 'ice', title: 'Red lights on ice', what: 'The same drive with the grip of the road set to 0.15 (ice) for the test: does it still stop before the line?' },
+  { id: 'corners', title: 'Corners', what: 'From the Entrance Plaza to the North-West Corner: how hard does it turn (sideways acceleration)?' },
+];
+function startGround() {
+  client.groundStarted = true;
+  const b = barAdd(document.createElement('button'), 9);
+  b.textContent = 'CAVs'; b.title = 'At the Proving Ground: choose one of the CAVs Alpha, Beta, Gamma and a test for it to run.';
+  let listening = false;
+  const vehicles = () => (client.things ?? []).filter(t => /^CAV-(Alpha|Beta|Gamma)-Vehicle$/.test(t.ID));
+  b.onclick = async () => {
+    if (client.loc !== 'ProvingGround') { client.notice = 'The CAVs are at the Proving Ground: go there first (a taxi from the rank takes you).'; return; }
+    const there = vehicles();
+    if (there.length < GROUND_CAVS.length) {
+      const r = await fetch('/viewer/ground/cavs', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
+      client.notice = r?.text ?? 'The Proving Ground does not answer.';
+      return;
+    }
+    // what each one is: the description of its Vehicle Item ("<name>: <features>")
+    const described = {};
+    for (const v of there) { const r = await fetch(`/api/v3.0/items/${encodeURIComponent(v.ID)}`, { headers: { Authorization: 'Bearer ' + client.token } }).catch(() => null);
+      const d = r?.ok ? (await r.json()).ItemValueOrRef?.[0]?.DescrMetadata ?? '' : ''; described[v.ID] = d.replace(/^\w+:\s*/, ''); }
+    const chosen = await groundCard(described);
+    if (!chosen) return;
+    if (!listening) { listening = true; listen(); }
+    const sent = await sendTo(`CAV-${chosen.cav}`, `Ground-Test-${client.name}-${Date.now()}`, `test ${chosen.test}`);
+    client.notice = sent.http === 200 ? `You asked ${chosen.cav} for the test "${GROUND_TESTS.find(t => t.id === chosen.test).title}".` : `${chosen.cav} could not be asked (${sent.http}).`;
+  };
+  // WHAT THE CAVS SAY: their Messages to this User, as they arrive (those already in the inbox are not shown again)
+  async function listen() {
+    const inbox = async () => { const r = await fetch(`/api/v3.0/processes/${encodeURIComponent(client.name)}/inbox`, { headers: { Authorization: 'Bearer ' + client.token } }).catch(() => null); return r?.ok ? await r.json() : []; };
+    const heard = new Set((await inbox()).map(m => m.itemID)); let busy = false;
+    setInterval(async () => {
+      if (busy) return; busy = true;
+      try {
+        for (const m of await inbox()) {
+          if (heard.has(m.itemID) || !/^CAV-(Alpha|Beta|Gamma)$/.test(m.from) || !m.itemID.startsWith(`Ground-${client.name}-`)) continue;
+          heard.add(m.itemID);
+          let reply = null; try { reply = JSON.parse(await readMessage(m.itemID)); } catch { }
+          if (!reply) continue;
+          document.getElementById('summaryTitle').textContent = `${reply.CAV ?? m.from}${reply.Done ? ': the result' : ''}`;
+          document.getElementById('summaryText').textContent = reply.Say ?? ''; document.getElementById('summary').hidden = false;
+          if (reply.Speech) pcmSource(reply.Speech).start();
+        }
+      } finally { busy = false; }
+    }, 1000);
+  }
+}
+// The choice, on a card of the page: a CAV (with its features and what it is doing) and a test. Answers { cav, test } or null.
+function groundCard(described) {
+  return new Promise(done => {
+    const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const row = (name, input, title, text, extra = '') => `<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid #39424e;border-radius:9px;margin-bottom:8px;cursor:pointer">
+        <input type="radio" name="${name}" value="${input}" style="margin-top:4px"><span><b>${esc(title)}</b>${extra}<br><span style="color:#aab3bf">${esc(text)}</span></span></label>`;
+    const cavs = GROUND_CAVS.map(n => row('cav', n, n, described[`CAV-${n}-Vehicle`] ?? '')).join('');
+    const tests = GROUND_TESTS.map(t => row('test', t.id, t.title, t.what)).join('');
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)';
+    box.innerHTML = `<div style="background:#1b2027;border:1px solid #39424e;border-radius:14px;padding:20px 24px;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:560px;width:calc(100% - 32px);max-height:calc(100% - 40px);overflow:auto;font:15px system-ui,Arial;color:#e8e8e8">
+      <h2 style="margin:0 0 4px;font-size:21px">The CAVs of the Proving Ground</h2>
+      <p style="margin:0 0 12px;color:#aab3bf">Choose a CAV and the test it runs. It drives from the Entrance Plaza and tells you what happened.</p>
+      <div style="font-weight:600;margin:6px 0">CAV</div>${cavs}
+      <div style="font-weight:600;margin:10px 0 6px">Test</div>${tests}
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px"><button data-a="no" style="font:15px system-ui,Arial;padding:8px 20px;border-radius:8px;cursor:pointer;background:#252b34;color:#e8e8e8;border:1px solid #4a5462">Not now</button>
+      <button data-a="run" style="font:15px system-ui,Arial;padding:8px 20px;border-radius:8px;cursor:pointer;background:#2f7a5b;color:#fff;border:1px solid #5a8">Run the test</button></div></div>`;
+    for (const el of box.querySelectorAll('input')) el.addEventListener('keydown', ev => ev.stopPropagation());
+    box.addEventListener('click', e => {
+      const a = e.target?.dataset?.a; if (!a) return;
+      if (a === 'no') { box.remove(); done(null); return; }
+      const cav = box.querySelector('input[name=cav]:checked')?.value, test = box.querySelector('input[name=test]:checked')?.value;
+      if (!cav || !test) { box.querySelector('p').textContent = 'Choose a CAV and a test first.'; box.querySelector('p').style.color = '#f2c94c'; return; }
+      box.remove(); done({ cav, test });
+    });
+    document.body.appendChild(box);
+  });
 }
 
 // THE FARE, ASKED ON A CARD OF THE PAGE (2026-11-28, the author: "I pressed taxi but no box appears"): the browser's own question box (confirm) did not show in the window Thalia

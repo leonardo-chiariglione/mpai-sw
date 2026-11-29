@@ -7,7 +7,7 @@ using Mpai.Mmm.Server;
 namespace Mpai.Aif.Tests;
 
 // THE WORLD GOES ON FROM ITS LAST RUN (2026-11-26): an M-Instance of the MMM world closes and starts again from the state it had - the Users that registered, where their Personae
-// are, their Rights - and not from what was momentary (a speech on its way). The User comes back with a new token and acts as before.
+// are, their Rights - and not from what was momentary (a speech on its way). The User comes back still entered (its token kept, 2026-11-29) and acts as before.
 [Trait("Group", "Fast")]
 [Collection("MmmMeeting")]
 public class MmmKeptStateTests
@@ -46,10 +46,12 @@ public class MmmKeptStateTests
         {
             // FIRST RUN: Anna registers, her Persona arrives at the Square and walks into the atrium (public); a speech of hers is on its way.
             var (m1, app1, http1) = await WorldAsync();
+            string? entered = null;
             try
             {
                 var reg = await new MmmClient(http1, "Anna-human").PerformAsync("Register", new Complements { With = [Profile("Anna")] });
                 var anna = new MmmClient(http1, "Anna", reg.Tokens["Anna"]);
+                entered = reg.Tokens["Anna"];
                 Assert.Equal(200, (await anna.PerformAsync("MM-Add", Uc2.C("Anna-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-Anna", 3, 0)))).Http);
                 Assert.Equal(200, (await anna.PerformAsync("MM-Move", Uc2.C("Anna-Persona", from: "MVS", to: "Atrium", with: Uc2.SpatialAttitude("SA-Anna-Atrium", 1.5, -2)))).Http);
                 Assert.Equal(200, (await anna.PerformAsync("MM-Add", Uc2.C("Speech-Anna-1", at: "Atrium", with: new JsonObject
@@ -70,7 +72,9 @@ public class MmmKeptStateTests
             {
                 var said = new KeptState(m2, folder).Restore(fresh: false);
                 Assert.Contains("goes on from its last run", said);
-                Assert.Null(m2.TokenOf("Anna"));                                         // no token kept: she is given one when she comes back
+                // HER ENTRY IS KEPT (2026-11-29, the author: "whatever the state of MMM I should be marked as REGISTERED"): the token she entered with still works after the restart
+                Assert.Equal(entered, m2.TokenOf("Anna"));
+                Assert.Equal("Anna", m2.ProcessOf(entered!));
                 var persona = m2.Get("Anna-Persona");
                 Assert.NotNull(persona);
                 Assert.Equal("Atrium", persona!.Location);

@@ -11,7 +11,7 @@ using Mpai.Mmm.Client;
 // MM-Send of the Speech Object to that Process, and the speech's data over its stream. What the taxi answers - Messages "Taxi-<User>-<n>" with its words and its speech - is printed, and
 // its speech saved as WAV files in Downloads\MMM taxi dialogue.
 //
-//   dotnet run --project Test\MmmPassenger -- --mmm http://127.0.0.1:7198 --who Anna --taxi Taxi-1 "Please take me to the Roundabout." "Yes, let's go."
+//   dotnet run --project Test\MmmPassenger -- --mmm http://127.0.0.1:7198 --who Anna --taxi Taxi-1 "Please take me to the Proving Ground." "Yes, let's go."
 static string Arg(string[] args, string name, string fallback) { var i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : fallback; }
 var root = Root();
 var mmm = new Uri(Arg(args, "--mmm", "http://127.0.0.1:7198"));
@@ -21,7 +21,7 @@ string[] valued = ["--mmm", "--who", "--taxi", "--credential", "--persona", "--l
 // --linger <s>: a pause at the open door, in the seat before saying "aboard", and at the arrival before getting out - time to look at it in a viewer
 var linger = TimeSpan.FromSeconds(double.Parse(Arg(args, "--linger", "0"), System.Globalization.CultureInfo.InvariantCulture));          // the options that take a value (--call, --no-fare do not)
 var lines = args.Where((a, i) => !a.StartsWith("--", StringComparison.Ordinal) && (i == 0 || !valued.Contains(args[i - 1]))).ToList();
-if (lines.Count == 0) lines = ["Please take me to the Roundabout.", "Yes, let's go."];
+if (lines.Count == 0) lines = ["Please take me to the Proving Ground.", "Yes, let's go."];
 var outDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "MMM taxi dialogue");
 Directory.CreateDirectory(outDir);
 
@@ -39,6 +39,52 @@ var profile = new JsonObject
 var reg = await new MmmClient(http, $"{who}-human").PerformAsync("Register", new Complements { With = [profile] });
 if (!reg.Tokens.TryGetValue(who, out var token)) { Console.WriteLine($"Register: {reg.Http} {reg.Response.PaStatus?.Detail}"); return 1; }
 var user = new MmmClient(http, who, token);
+
+// --ground <CAV> <test> (2026-11-29): a visitor of the Proving Ground - its Persona on the Entrance Plaza - asks the Proving Ground's operator for the CAVs (as the viewer's CAVs button
+// does), sends the CAV chosen "test <test>" and prints what it says until it tells the result.
+var groundAt = Array.IndexOf(args, "--ground");
+if (groundAt >= 0 && groundAt + 2 < args.Length)
+{
+    var (cavName, testName) = (args[groundAt + 1], args[groundAt + 2]);
+    var onPlaza = await user.PerformAsync("MM-Add", Uc2.C($"{who}-Persona", at: ProvingGround.ID, with: Uc2.SpatialAttitude($"SA-{who}", -290, -10)));
+    Console.WriteLine($"{who}: Persona on the Entrance Plaza of the Proving Ground ({onPlaza.Http}).");
+    // what the Persona sees on the Proving Ground (MM-Capture, as the viewer does): the CAVs' vehicles, when they are there
+    async Task<HashSet<string>> SeenAsync()
+    {
+        var r = await user.PerformAsync("MM-Capture", Uc2.C(at: ProvingGround.ID, with: new JsonObject
+        {
+            ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{who}", ["CartPosition"] = new JsonArray(-290.0, -10.0, 1.6), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0)
+        }));
+        return ((r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().Select(t => (string?)t["ID"]).OfType<string>() ?? []).ToHashSet();
+    }
+    for (var i = 0; i < 60; i++)
+    {
+        var onGround = await SeenAsync();
+        if (new[] { "Alpha", "Beta", "Gamma" }.All(n => onGround.Contains($"CAV-{n}-Vehicle"))) { Console.WriteLine("Alpha, Beta and Gamma are on the Entrance Plaza."); break; }
+        if (i % 10 == 0)
+        {
+            using var call = new HttpRequestMessage(HttpMethod.Post, "/viewer/ground/cavs"); call.Headers.Authorization = new("Bearer", token);
+            Console.WriteLine($"The CAVs: {await (await http.SendAsync(call)).Content.ReadAsStringAsync()}");
+        }
+        await Task.Delay(3000);
+    }
+    var seenGround = (await user.InboxAsync()).Select(m => m.ID).ToHashSet();
+    var asked = $"Ground-Test-{who}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
+    var sent = await user.PerformAsync("MM-Send", Uc2.C(asked, to: $"CAV-{cavName}", with: [Taxis.Message(asked, $"test {testName}")]));
+    Console.WriteLine($"{who} asks CAV-{cavName} for the test {testName}: {sent.Http} {sent.Response.PaStatus?.Detail}");
+    for (var i = 0; i < 1200; i++)           // 20 minutes at most
+    {
+        foreach (var (id, from) in await user.InboxAsync())
+        {
+            if (!seenGround.Add(id) || !id.StartsWith($"Ground-{who}-", StringComparison.Ordinal) || (await user.ReadAsync(id)).Item is not { } item) continue;
+            var said = JsonNode.Parse(Taxis.TextOf(item["ItemValueOrRef"]?[0] as JsonObject ?? item));
+            Console.WriteLine($"{DateTime.Now:HH:mm:ss} {from}: {said?["Say"]}");
+            if (said?["Done"]?.GetValue<bool>() == true) return 0;
+        }
+        await Task.Delay(1000);
+    }
+    Console.WriteLine("No result in 20 minutes."); return 1;
+}
 
 // the Persona, next to the taxi
 var t = (await user.ReadAsync(taxi)).Item;

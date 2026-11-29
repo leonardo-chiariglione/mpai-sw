@@ -1640,8 +1640,10 @@ public sealed class MInstance
     // An M-Instance starts once; when it closes and starts again it goes on from where it was: the Users that registered (their Accounts, Account Levels and Personae), where
     // each Persona is, the Items the Processes placed and their Item Properties, the Rights, the Messages to the Users, the Process Actions the Rights name, the log of the activity.
     // What is not kept: what was momentary (speech and sound on their way, a shared screen, Data captured and not identified, a walk or an animation in progress: the Item is where
-    // it was going), the tokens (a User that comes back is given a new one), and what the Services were handling (their inboxes: a request is not handled twice). The Locations
+    // it was going) and what the Services were handling (their inboxes: a request is not handled twice). The Locations
     // are those of the world the M-Instance starts with: a new building is seen at once.
+    // THE ENTRY OF A USER IS KEPT TOO (2026-11-29, the author: "whatever the state of MMM I should be marked as REGISTERED"): the token a User entered with - the one Thalia holds for
+    // its person - goes on after a restart, so that a page Thalia opened is not asked to register or to enter again. Before, a User that came back was given a new token.
     private static readonly HashSet<string> Momentary = new(StringComparer.Ordinal) { "OSD-BSO-V1.5", "OSD-AUO-V1.5", "OSD-BAO-V1.5", ScreenHeader, "PAF-AMO-V1.6", "MMM-DAT", "OSD-STM-V1.5" };
     private static readonly System.Text.Json.JsonSerializerOptions StateJson = new()
     {
@@ -1658,7 +1660,7 @@ public sealed class MInstance
             {
                 ["Kept"] = "The state of an M-Instance between its runs", ["Version"] = 1, ["MInstanceID"] = ID, ["Saved"] = DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"),
                 ["Items"] = System.Text.Json.JsonSerializer.SerializeToNode(kept, StateJson),
-                ["Processes"] = new JsonArray(processes.Values.Where(p => p.Kind != "Service").Select(p => (JsonNode)new JsonObject { ["ID"] = p.ID, ["Kind"] = p.Kind, ["HumanID"] = p.HumanID, ["Autonomous"] = p.Autonomous ? true : null }).ToArray()),
+                ["Processes"] = new JsonArray(processes.Values.Where(p => p.Kind != "Service").Select(p => (JsonNode)new JsonObject { ["ID"] = p.ID, ["Kind"] = p.Kind, ["HumanID"] = p.HumanID, ["Autonomous"] = p.Autonomous ? true : null, ["Token"] = p.Token }).ToArray()),
                 ["Holdings"] = System.Text.Json.JsonSerializer.SerializeToNode(holdings),
                 ["Inboxes"] = System.Text.Json.JsonSerializer.SerializeToNode(inboxes.Where(kv => processes.GetValueOrDefault(kv.Key)?.Kind != "Service").ToDictionary(kv => kv.Key, kv => kv.Value)),
                 ["Models"] = System.Text.Json.JsonSerializer.SerializeToNode(models),
@@ -1692,7 +1694,7 @@ public sealed class MInstance
             var users = 0;
             foreach (var p in (state["Processes"] as JsonArray ?? []).OfType<JsonObject>())
                 if ((string?)p["ID"] is { } id && !processes.ContainsKey(id))
-                { processes[id] = new Process { ID = id, Kind = (string?)p["Kind"] ?? "User", HumanID = (string?)p["HumanID"], Autonomous = (bool?)p["Autonomous"] ?? false }; users++; }
+                { processes[id] = new Process { ID = id, Kind = (string?)p["Kind"] ?? "User", HumanID = (string?)p["HumanID"], Autonomous = (bool?)p["Autonomous"] ?? false, Token = (string?)p["Token"] }; users++; }
             foreach (var (k, v) in state["Holdings"]?.Deserialize<Dictionary<string, List<string>>>() ?? []) holdings[k] = v;
             foreach (var (k, v) in state["Inboxes"]?.Deserialize<Dictionary<string, List<string>>>() ?? [])
                 if (processes.GetValueOrDefault(k)?.Kind != "Service") inboxes[k] = v.Where(items.ContainsKey).ToList();
