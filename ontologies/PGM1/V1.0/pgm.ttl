@@ -1,0 +1,684 @@
+@prefix pgm: <https://ontologies.mpai.community/PGM1/V1.0/pgm#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix mmm: <https://ontologies.mpai.community/MMM4/V3.0/mmm#> .
+@prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
+@prefix paf: <https://ontologies.mpai.community/PAF/V1.6/paf#> .
+@prefix mmc: <https://ontologies.mpai.community/MMC/V2.5/mmc#> .
+@prefix cae: <https://ontologies.mpai.community/CAE3/V1.0/cae#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/PGM1/V1.0/pgm> a owl:Ontology ; rdfs:label "Ontology of PGM-AUA V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/PGM1/V1.0/pgm> ; owl:versionInfo "1.0" ;
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ; owl:imports <https://ontologies.mpai.community/MMM4/V3.0/mmm> ;
+    dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/> ; rdfs:comment "Specified by PGM-AUA V1.0, chapter Ontology. It imports the ontologies of MMM-TEC V3.0 (with MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-MMC V2.5 and CAE-ASM V1.0) and MPAI-AIF V3.0, and specifies the A-User. Every element has its source; elements marked MPAI choice say why."@en .
+
+pgm:Affordance a owl:Class ; rdfs:label "Affordance"@en ; skos:definition "Action possibilities offered by a scene or its objects."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    skos:relatedMatch osd:ObjectAffordance .
+pgm:AUser a owl:Class ; rdfs:label "A-User"@en ; skos:definition "A User with a significant degree of autonomous operation specified by PGM-AUA and having a conversation with another User."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:subClassOf mmm:User .
+pgm:BodyAnimationObject a owl:Class ; rdfs:label "Body Animation Object"@en ; skos:definition "An Animation Object that animates the body of the Portable Avatar of the A-User, generated from an Action. Its Animation Qualifier names the content format of the animation."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:subClassOf paf:AnimationObject .
+pgm:Canvas a owl:Class ; rdfs:label "Canvas"@en ; skos:definition "The geometric container that contains the AV Scene providing the coordinate system, the dimensions, and Audio-Visual Scene used by the Geometry Parser and the Spatial Reasoning Engine rely on."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
+pgm:Constraints a owl:Class ; rdfs:label "Constraints"@en ; skos:definition "Geometric, Topological, Space-Time, Intent-driven rules or limitations that govern spatial relationships and interactions."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
+pgm:Context a owl:Class ; rdfs:label "Context"@en ; skos:definition "The part of the metaverse of interest to the A-User in a given Time Cue."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    skos:relatedMatch mmc:Context .
+pgm:FaceAnimationObject a owl:Class ; rdfs:label "Face Animation Object"@en ; skos:definition "An Animation Object that animates the face of the Portable Avatar of the A-User, generated from an Action. Its Animation Qualifier names the content format of the animation."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:subClassOf paf:AnimationObject .
+pgm:HUser a owl:Class ; rdfs:label "H-User"@en ; skos:definition "A User directly operated by a human. It is the typical – but not exclusive – type of conversational partner of the A-User specified by PGM-AUA."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:subClassOf mmm:User .
+pgm:Modulation a owl:Class ; rdfs:label "Modulation"@en ; skos:definition "The process of adapting and aligning a response to the User’s Personal Status and to the A-User’s Personality Profile, respectively."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
+pgm:Personality a owl:Class ; rdfs:label "Personality"@en ; skos:definition "The expressive identity of the A-User system – defined by a coherent set of traits, communicative preferences, and behavioural tendencies that shape how responses are produced and adapted."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    skos:notation "PGM-PRS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/Personality.json> ;
+    skos:relatedMatch mmc:PersonalityProfile .
+pgm:Referent a owl:Class ; rdfs:label "Referent"@en ; skos:definition "Any entity – physical, conceptual, or contextual – that is semantically pointed to or implied by the User’s input, gesture, gaze, or interaction."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
+pgm:ResponseScaffolding a owl:Class ; rdfs:label "Response scaffolding"@en ; skos:definition "The structured, layered approach an AI agent uses to provide a response reflecting its reasoning."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
+pgm:SalienceScore a owl:Class ; rdfs:label "Salience score"@en ; skos:definition "A value between 0 and 1 – computed based on Loudness, Spatial Proximity, Frequency uniqueness, Temporal Onset, and Semantic Role – that quantifies the perceptual prominence of an Audio Object within a given time window and, therefore reflects how likely the A-User is to attend to or prioritise that sound."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> .
+pgm:UserOfTheAUser a owl:Class ; rdfs:label "User (of the A-User)"@en ; skos:definition "The conversational partner of the A-User."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:subClassOf mmm:User .
+pgm:ResponsibleHuman a owl:Class ; rdfs:label "Responsible Human"@en ; skos:definition "The human under whose responsibility the A-User - as every Process - works; it lives in the universe, issues Human Commands through the User Agent and is asked when the A-User cannot decide by itself."@en ; dcterms:source "MPAI choice: named by the Architecture (\"Every Process works under the responsibility of a human\")"@en ;
+    rdfs:subClassOf osd:Human .
+pgm:AUserModule a owl:Class ; rdfs:label "A-User Module"@en ; skos:definition "The A-User as a Module of MPAI-AIF: AIMs connected by Channels, run by a Controller; it contains neither the Controller nor the User Agent."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/architecture/> ;
+    rdfs:subClassOf aif:Module .
+pgm:Instruction a owl:Class ; rdfs:label "Instruction"@en ; skos:definition "One of the eight Instructions under which A-User Control exercises its activity and issues its Requests."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-control/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> .
+pgm:AUCExchange a owl:Class ; rdfs:label "A-User Control Exchange"@en ; skos:definition "A typed Request (RQ) of A-User Control to one of the AIMs it orchestrates, or that AIM's Response (RS): one Data Type per AIM, exactly one of the two present."@en ; dcterms:source "MPAI choice: the common class of the AUC-XXX Data Types (A-User Control page)"@en .
+pgm:BKNExchange a owl:Class ; rdfs:label "Basic Knowledge Exchange"@en ; skos:definition "A Request of Basic Knowledge to another AIM in the course of its deliberation, or that AIM's Response: the loops internal to deliberation, not reported to A-User Control."@en ; dcterms:source "MPAI choice: the common class of the BKN-XXX Data Types (Architecture, Interaction Paradigms)"@en .
+pgm:AudioObjectTypes a owl:Class ; rdfs:label "Audio Object Types"@en ; skos:definition "The semantic object-type labels assigned to the Audio Objects of the scene by Audio Instance Identification."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/audio-object-types/> ;
+    skos:notation "PGM-AOT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AudioObjectTypes.json> .
+pgm:AssociationCandidates a owl:Class ; rdfs:label "Association Candidates"@en ; skos:definition "The admissible pairings of Audio Entities with Visual Entities proposed by Cross-Modal Candidate Association, each with its association score and the contribution of each kind of evidence. The association is many-to-many: no pairing is committed."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/association-candidates/> ;
+    skos:notation "PGM-ASC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AssociationCandidates.json> .
+pgm:BehaviouralAndExpressiveIndicators a owl:Class ; rdfs:label "Behavioural and Expressive Indicators"@en ; skos:definition "The indicators provided by the conduct of an Entity and by the expression of its body, produced by Behavioural and Expressive Analysis, including their agreement with the Linguistic-Paralinguistic Evidence. An indicator derived while the Entity was imperfectly observed is qualified."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/behavioural-and-expressive-indicators/> ;
+    skos:notation "PGM-BEE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/BehaviouralExpressiveIndicators.json> .
+pgm:CommunicativeFunctions a owl:Class ; rdfs:label "Communicative Functions"@en ; skos:definition "What the A-User means to do with its body while it utters the Text of a Final Response: for each function, towards whom or what, with which words, how markedly and, at Level 2, with which behaviour. Basic Knowledge gives the functions in the Final Response (Level 1 or 2); Final Response Demultiplexing gives them to Behaviour Planning, which gives them to Animation Object Generation with a behaviour and its times for every function. The Function and the Behaviour are taken from closed lists, and a Behaviour shall be one of those allowed for its Function."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/communicative-functions/> ;
+    skos:notation "PGM-CFN" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json> .
+pgm:CrossModalInterpretativeEvidence a owl:Class ; rdfs:label "Cross-Modal Interpretative Evidence"@en ; skos:definition "The readings supported by the evidence of all modalities, in order of confidence, with the established reference bindings and the identified disagreements, produced by Cross-Modal Interpretation. Discounted readings are not discarded."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/cross-modal-interpretative-evidence/> ;
+    skos:notation "PGM-CMI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/CrossModalInterpretativeEvidence.json> .
+pgm:ContextDescriptors a owl:Class ; rdfs:label "Context Descriptors"@en ; skos:definition "The aggregated result of Context Description, delivered to Prompt Creation: the Enhanced Audio Scene Descriptors, the Enhanced Visual Scene Descriptors and the User State."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/context-descriptors/> ;
+    skos:notation "PGM-CXD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/ContextDescriptors.json> .
+pgm:Domain a owl:Class ; rdfs:label "Domain"@en ; skos:definition "The Data Type exchanged between any AIM of the A-User and Domain Access. It has two modes, told apart by Mode: Request (RQ), that supplies the evidence and the candidate interpretations to be checked together with the operations requested, and Response (RS), that returns the outcome, the validated interpretations with updated confidences and an explanation. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. A Response carries the QueryID of its Request."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/domain/> ;
+    skos:notation "PGM-DOM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/Domain.json> .
+pgm:EntityCorrespondences a owl:Class ; rdfs:label "Entity Correspondences"@en ; skos:definition "The correspondences established by Correspondence Resolution between Audio Entities and Visual Entities, each with its cardinality, confidence, aligned identifier and close alternatives."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/entity-correspondences/> ;
+    skos:notation "PGM-ECO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/EntityCorrespondences.json> .
+pgm:EngagementMetrics a owl:Class ; rdfs:label "Engagement Metrics"@en ; skos:definition "The engagement of the User, its level and its mode, computed by Engagement Recalibration (User State Refinement) from the baseline User State, the cadence history and the AUC-USR Request."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/engagement-metrics/> ;
+    skos:notation "PGM-ENM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/EngagementMetrics.json> .
+pgm:FinalResponse a owl:Class ; rdfs:label "Final Response"@en ; skos:definition "The deliberated content produced by Basic Knowledge: the text to be uttered, the Communicative Functions that go with the text (what the A-User means to do with its body, towards whom or what and with which words), the Actions that go with the text (for instance moving the Persona in the M-Instance) and the Process Actions that carry out the response, which may be more remote from the text. It is the only output of Basic Knowledge, apart from the AUC-BKN Response and the exchanges with its partners, and it is sent to A-User Formation."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/final-response/> ;
+    skos:notation "PGM-FRS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/FinalResponse.json> .
+pgm:FilteredSalientAudioObjects a owl:Class ; rdfs:label "Filtered Salient Audio Objects"@en ; skos:definition "The subset of the Audio Objects retained by Audio Salience Mapping after adaptive salience thresholding."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/filtered-salient-audio-objects/> ;
+    skos:notation "PGM-FSA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/FilteredSalientAudioObjects.json> .
+pgm:HumanCommand a owl:Class ; rdfs:label "Human Command"@en ; skos:definition "The Data Type with which the human responsible for the A-User influences its behaviour, state or decision-making, and with which A-User Control reports the outcome. It has two modes, told apart by Mode: Request (RQ), the Human Command, an authenticated instruction, structured or expressed with audio, text or visual media, that may trigger the execution of an action, override logic, escalation or the reconfiguration of an AIM; and Response (RS), the Human Command Status, produced by A-User Control after processing a Human Command, that reports the outcome (accepted, rejected, escalated or ignored), the lifecycle transition, the AIMs affected and the override report. A Response carries the identifier of the Request it answers."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/human-command/> ;
+    skos:notation "PGM-HCM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json> .
+pgm:InteractionHistory a owl:Class ; rdfs:label "Interaction History"@en ; skos:definition "The Data Type exchanged between any AIM of the A-User and Private Storage, through the Controller, for the content of earlier captures and turns of the session. It has two modes, told apart by Mode: Request (RQ), that states what is to be read and what is to be written, and Response (RS), that returns the content read and the outcome of the writes. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. All access is under the rules set by A-User Control."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/interaction-history/> ;
+    skos:notation "PGM-IHI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/InteractionHistory.json> .
+pgm:JointSalience a owl:Class ; rdfs:label "Joint Salience"@en ; skos:definition "The ranking of the AV Entities by joint salience produced by Audio-Visual Salience Reconciliation, each rank with its ground and confidence. A divergence between the modalities is recorded, not removed."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/joint-salience/> ;
+    skos:notation "PGM-JSL" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/JointSalience.json> .
+pgm:BKNDAC a owl:Class ; rdfs:label "BKN-DAC"@en ; skos:definition "The Data Type exchanged between Basic Knowledge and Domain Access (Deliberative Domain Access) through the Dialogic Semantic Query Interface, implemented with the Model Context Protocol. It has two modes, told apart by Mode: Request (RQ), sent by Basic Knowledge, that asks for domain knowledge (grounding of terms, affordances, constraints, behavioural expectations), for the validation of the feasibility of Process Actions that Basic Knowledge is considering, or for the retention of semantic commitments; and Response (RS), sent by Domain Access. The exchanges of one dialogue are told apart by TurnIndex within the DialogID; Domain Access retains the commitments for the duration of the dialogue."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-dac/> ;
+    rdfs:subClassOf pgm:BKNExchange ;
+    skos:notation "PGM-KDA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json> .
+pgm:BKNPAL a owl:Class ; rdfs:label "BKN-PAL"@en ; skos:definition "The Data Type exchanged between Basic Knowledge and Personality Alignment (Deliberation Exchange) through the Model Context Protocol. It has two modes, told apart by Mode: Request (RQ), sent by Basic Knowledge, that asks for the personality-aligned stance, and Response (RS), sent by Personality Alignment, that supplies the selected stance. The exchanges of one dialogue are told apart by TurnIndex within the DialogID."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-pal/> ;
+    rdfs:subClassOf pgm:BKNExchange ;
+    skos:notation "PGM-KPA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/BKNPAL.json> .
+pgm:BKNPRC a owl:Class ; rdfs:label "BKN-PRC"@en ; skos:definition "The Data Type exchanged between Basic Knowledge and Prompt Creation through the Model Context Protocol, during the dialogue that the PC Prompt opens. It has two modes, told apart by Mode: Request (RQ), sent by Basic Knowledge, that asks for additional context or a clarification, and Response (RS), sent by Prompt Creation, that returns a more complete or different representation of the understanding of the context. The exchanges of one dialogue are told apart by TurnIndex within the DialogID."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-prc/> ;
+    rdfs:subClassOf pgm:BKNExchange ;
+    skos:notation "PGM-KPR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/BKNPRC.json> .
+pgm:BKNUSR a owl:Class ; rdfs:label "BKN-USR"@en ; skos:definition "The Data Type exchanged between Basic Knowledge and User State Refinement through the Model Context Protocol. It has two modes, told apart by Mode: Request (RQ), sent by Basic Knowledge, that carries the deliberation feedback, and Response (RS), sent by User State Refinement, that returns the refined User State for the next deliberation cycle. The exchanges of one dialogue are told apart by TurnIndex within the DialogID."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-usr/> ;
+    rdfs:subClassOf pgm:BKNExchange ;
+    skos:notation "PGM-KUS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/BKNUSR.json> .
+pgm:LinguisticParalinguisticEvidence a owl:Class ; rdfs:label "Linguistic-Paralinguistic Evidence"@en ; skos:definition "The evidence borne by the content of the utterances of an Entity and by the manner of their delivery, with the agreement between the two, produced by Linguistic-Paralinguistic Analysis. Evidence that cannot be attributed to an Entity is reported but not asserted of any Entity."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/linguistic-paralinguistic-evidence/> ;
+    skos:notation "PGM-LPE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json> .
+pgm:HarmonisedMultimodalContext a owl:Class ; rdfs:label "Harmonised Multimodal Context"@en ; skos:definition "The audio, visual, textual and paralinguistic evidence of the scene placed on a common time base and attributed to harmonised Entities by Multimodal Input Harmonisation, with a record of the evidence that could not be harmonised. It states what was observed, when and by whom, without interpreting it."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/harmonised-multimodal-context/> ;
+    skos:notation "PGM-MIH" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/HarmonisedMultimodalContext.json> .
+pgm:PCPrompt a owl:Class ; rdfs:label "PC Prompt"@en ; skos:definition "The structured prompt that Prompt Creation submits to Basic Knowledge to open the Model Context Protocol session. It carries the representation of the scene context, of the Intent of the User, of the resolved referents, of the constraints of the Goal and of the expressive configuration of the A-User and, when A-User Control so requires, the Action context that Basic Knowledge needs to produce Actions and Process Actions."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/pc-prompt/> ;
+    skos:notation "PGM-PCP" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/PCPrompt.json> .
+pgm:Proposition a owl:Class ; rdfs:label "Proposition"@en ; skos:definition "Propositions produced by Prompt Creation. A Proposition links a subject to an object through a predicate, with spatial and temporal context where applicable. Intent and Referent Analysis uses Propositions to express the resolution of the referring expressions (pronouns, definite descriptions, demonstratives, deictic gestures); Prompt Contextualisation adds Propositions that represent contextual facts, timing guidance and phrasing constraints."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/proposition/> ;
+    skos:notation "PGM-PRP" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/Proposition.json> ;
+    skos:relatedMatch mmc:Proposition .
+pgm:RankedAudioObjects a owl:Class ; rdfs:label "Ranked Audio Objects"@en ; skos:definition "The Audio Objects of the scene ordered by the salience score computed by Audio Salience Mapping."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/ranked-audio-objects/> ;
+    skos:notation "PGM-RAO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/RankedAudioObjects.json> .
+pgm:ResolvedContext a owl:Class ; rdfs:label "Resolved Context"@en ; skos:definition "The interaction context obtained by Context Resolution (Personality Alignment) and reconciled with the User State, so that the selection of the stance is context-aware."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/resolved-context/> ;
+    skos:notation "PGM-RCX" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/ResolvedContext.json> .
+pgm:SalienceResults a owl:Class ; rdfs:label "Salience Results"@en ; skos:definition "The Ranked Audio Objects and the Filtered Salient Audio Objects produced by Audio Salience Mapping, as received by Enhanced Audio Multiplexing."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/salience-results/> ;
+    skos:notation "PGM-SAR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/SalienceResults.json> .
+pgm:SalientObjectMatrix a owl:Class ; rdfs:label "Salient Object Matrix"@en ; skos:definition "The Visual Objects ranked by perceptual importance and interaction relevance by Visual Salience Mapping. Each row is a Visual Object and each column a salience criterion."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/salient-object-matrix/> ;
+    skos:notation "PGM-SOM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/SalientObjectMatrix.json> .
+pgm:SelectedStance a owl:Class ; rdfs:label "Selected Stance"@en ; skos:definition "The personality stance selected for the A-User by Stance Selection (Personality Alignment), with its role and locale constraints. The stance is not necessarily a mirror of the User State."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/selected-stance/> ;
+    skos:notation "PGM-STN" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/SelectedStance.json> .
+pgm:AUCCXT a owl:Class ; rdfs:label "AUC-CXT"@en ; skos:definition "The Data Type exchanged between A-User Control (AUC) and Context Description (CXT). It has two modes, told apart by Mode: Request (RQ), sent by AUC to CXT (previously CXT Directive), and Response (RS), sent by CXT to AUC (previously CXT Status). Context Description is an executor AIM: A-User Control drives the capture and the processing of each medium (Audio, Visual, Text, Speech) and of the User, at property level, whether Context Description is Basic or Composite, and the Response reports the outcome per medium and per property and, where a goal could not be met, the world condition that prevented it. Every Request is answered by a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-cxt/> ;
+    rdfs:subClassOf pgm:AUCExchange ;
+    skos:notation "PGM-UCC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCCXT.json> .
+pgm:AUCDAC a owl:Class ; rdfs:label "AUC-DAC"@en ; skos:definition "The Data Type exchanged between A-User Control (AUC) and Domain Access (DAC). It has two modes, told apart by Mode: Request (RQ), sent by AUC to DAC (previously DAC Directive), and Response (RS), sent by DAC to AUC (previously DAC Status). Domain Access provides domain semantics for capture-level grounding and for reasoning, without perception or reasoning of its own. A-User Control drives it at operation level and may ask it to validate the feasibility of an intended behaviour. A failure of an external source is reported so that AUC can decide. Every Request is answered by a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-dac/> ;
+    rdfs:subClassOf pgm:AUCExchange ;
+    skos:notation "PGM-UCD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCDAC.json> .
+pgm:AUCAUF a owl:Class ; rdfs:label "AUC-AUF"@en ; skos:definition "The Data Type exchanged between A-User Control (AUC) and A-User Formation (AUF). It has two modes, told apart by Mode: Request (RQ), sent by AUC to AUF, and Response (RS), sent by AUF to AUC. A-User Formation receives the Final Response of Basic Knowledge, which holds all the outputs of Basic Knowledge: the Text, the Actions and the Process Actions. It gives the Process Actions to AUC unchanged and generates, from the Actions, the Animation Objects for the rendering of the Portable Avatar. A-User Formation also forms the Portable Avatar and gives it to AUC. The Request controls the formation and each animation; the Response reports the outcome of each step and the progress of the animations. A-User Formation sends nothing to the M-Instance and the Portable Avatar leaves the A-User only if AUC authorises it. Every Request is answered by a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-auf/> ;
+    rdfs:subClassOf pgm:AUCExchange ;
+    skos:notation "PGM-UCF" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCAUF.json> .
+pgm:AUCBKN a owl:Class ; rdfs:label "AUC-BKN"@en ; skos:definition "The Data Type exchanged between A-User Control (AUC) and Basic Knowledge (BKN). It has two modes, told apart by Mode: Request (RQ), sent by AUC to BKN (previously BKN Directive), and Response (RS), sent by BKN to AUC (previously BKN Status). Basic Knowledge is a reasoning AIM and is not Composite: it decides its own conclusion, and says whether it adopted the correction proposed by AUC. AUC may ask it to propose Process Actions in addition to the Final Response; the Final Response and the Process Actions are sent on its output Ports and the Response only reports them. Every Request is answered by a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-bkn/> ;
+    rdfs:subClassOf pgm:AUCExchange ;
+    skos:notation "PGM-UCK" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> .
+pgm:AUCPAL a owl:Class ; rdfs:label "AUC-PAL"@en ; skos:definition "The Data Type exchanged between A-User Control (AUC) and Personality Alignment (PAL). It has two modes, told apart by Mode: Request (RQ), sent by AUC to PAL (previously PAL Directive), and Response (RS), sent by PAL to AUC (previously PAL Status). Personality Alignment is a reasoning AIM: it decides the stance of the A-User and says whether, and how far, it adopted the correction proposed by AUC according to its Weight. A-User Control directs the constraints and the evidence it may use, whether it is Basic or Composite. Every Request is answered by a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-pal/> ;
+    rdfs:subClassOf pgm:AUCExchange ;
+    skos:notation "PGM-UCP" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCPAL.json> .
+pgm:AUCPRC a owl:Class ; rdfs:label "AUC-PRC"@en ; skos:definition "The Data Type exchanged between A-User Control (AUC) and Prompt Creation (PRC). It has two modes, told apart by Mode: Request (RQ), sent by AUC to PRC (previously PRC Directive), and Response (RS), sent by PRC to AUC (previously PRC Status). Prompt Creation assembles the PC Prompt from Intent, Propositions, Goal and Personality, and does not perform perception, interpretation or reasoning. A-User Control drives each element at property level, whether Prompt Creation is Basic or Composite. Every Request is answered by a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-prc/> ;
+    rdfs:subClassOf pgm:AUCExchange ;
+    skos:notation "PGM-UCR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCPRC.json> .
+pgm:AUCAUS a owl:Class ; rdfs:label "AUC-AUS"@en ; skos:definition "The Data Type exchanged between A-User Control (AUC) and the Private Storage of the Module, through the Controller. It has two modes, told apart by Mode: Request (RQ), sent by AUC, which establishes for an A-User session the storage scopes, the retention and life cycle policy and the access rights that Private Storage enforces; and Response (RS), sent by Private Storage, which reports the outcome of the life cycle command, the operations served, the enforcement of the access rights and retention, and the integrity and capacity of the storage. Every Request is answered by a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-aus/> ;
+    rdfs:subClassOf pgm:AUCExchange ;
+    skos:notation "PGM-UCS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCAUS.json> .
+pgm:AUCUSR a owl:Class ; rdfs:label "AUC-USR"@en ; skos:definition "The Data Type exchanged between A-User Control (AUC) and User State Refinement (USR). It has two modes, told apart by Mode: Request (RQ), sent by AUC to USR (previously USR Directive), and Response (RS), sent by USR to AUC (previously USR Status). User State Refinement is a reasoning AIM: it decides its own conclusion, and says whether it adopted the correction proposed by AUC. A-User Control directs the evidence it may use and the properties it produces, whether it is Basic or Composite. Every Request is answered by a Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-usr/> ;
+    rdfs:subClassOf pgm:AUCExchange ;
+    skos:notation "PGM-UCU" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCUSR.json> .
+pgm:UnmatchedEntities a owl:Class ; rdfs:label "Unmatched Entities"@en ; skos:definition "The Audio Entities and the Visual Entities left without counterpart in the other modality by Correspondence Resolution, each with the reason. An Unmatched Entity is an ordinary state of a Space, not a failure."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/unmatched-entities/> ;
+    skos:notation "PGM-UME" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/UnmatchedEntities.json> .
+pgm:VisualObjectTypes a owl:Class ; rdfs:label "Visual Object Types"@en ; skos:definition "The semantic object-type labels assigned to the Visual Objects of the scene by Visual Instance Identification. They travel as identifiers of the types (Visual Object Type IDs)."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/visual-object-types/> ;
+    skos:notation "PGM-VOT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/VisualObjectTypes.json> .
+pgm:AcousticEnvironmentAnalysis a owl:Class ; rdfs:label "Acoustic Environment Analysis"@en ; skos:definition "The Acoustic Environment Analysis (PGM-AEA) AI Module derives a structured Acoustic Profile describing the environmental acoustic characteristics of an audio scene from an Audio Scene Description by Inferring reflectivity and reverberation characteristics of the environment Estimating diffusion and absorption properties Determining environmental acoustic conditions affecting sound propagation Producing a new Acoustic Profile representation of the scene The module is analytical and generative, producing environmental descriptors rather than modifying existing ones."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/acoustic-environment-analysis/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-AEA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AcousticEnvironmentAnalysis.json> .
+pgm:AudioInstanceIdentification a owl:Class ; rdfs:label "Audio Instance Identification"@en ; skos:definition "The Audio Instance Identification (PGM-AII) AIM is a Sub-AIM of Audio Scene Enhancement (PGM-ASE). It identifies the Audio Objects of the scene and assigns them Audio Object Types, using classification models, domain knowledge, and Interaction History. It is the PGM-AUA counterpart of Audio Object Identification (CAE-AOI) of CAE-USC V2.5, which receives Audio Objects and their Audio Scene Geometry and produces the Audio Instance Identifiers. Each Sub-AIM of Audio Scene Enhancement independently generates a Audio CXT Response, a Audio Domain Request and a Audio Interaction History Request."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-instance-identification/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-AII" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioInstanceIdentification.json> .
+pgm:AudioMotionAndProximity a owl:Class ; rdfs:label "Audio Motion and Proximity"@en ; skos:definition "The Audio Motion and Proximity (PGM-AMP) AI Module analyses the temporal and spatial dynamics of Audio Objects in an audio scene by Determining relative motion between source and listener Detecting motion cues such as frequency variation and intensity changes Estimating proximity from acoustic cues (loudness, spectral attenuation, reverberation) Producing Motion Flags and a Proximity Class characterising each Audio Object’s dynamics The AMP AI Module operates as follows: Receives the Audio Scene Descriptors Extracts motion cues (frequency variation, intensity changes) Estimates proximity using ..."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-motion-and-proximity/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-AMP" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioMotionandProximity.json> .
+pgm:AnimationObjectGeneration a owl:Class ; rdfs:label "Animation Object Generation"@en ; skos:definition "The Animation Object Generation (PGM-AOG) AIM is a Sub-AIM of A-User Formation (PGM-AUF). It generates the animation of the Persona of the A-User, a 3D Model: from the Communicative Functions planned by Behaviour Planning, each with its Behaviour and its times, and from an Action of MMM-TEC V2.2 that goes with the text (for instance MM-Animate, which moves the Persona in the M-Instance), it produces a Face Animation Object (the Behaviours of the eyes and the face) or a Body Animation Object (those of the head, the hands and the torso), Animation Objects whose Animation Qualifier names the cont ..."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/animation-object-generation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-AOG" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AnimationObjectGeneration.json> .
+pgm:AUserStateComposition a owl:Class ; rdfs:label "A-User State Composition"@en ; skos:definition "The A-User State Composition (PGM-ASC) AIM is a Sub-AIM of Personality Alignment (PGM-PAL). It composes the A-User State, the Entity State the A-User should adopt. PGM-ASC: Receives the Selected Stance and the AUC-PAL Request. Composes the A-User State from the selected stance, incorporating any proposed correction carried by the directive according to its Weight. Reports the adopted stance and the treatment of the proposed correction with an AUC-PAL Response. The A-User State is sent to A-User Formation; Personality Alignment is its sole producer."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-state-composition/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-ASC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AUserStateComposition.json> .
+pgm:AudioSceneDescription a owl:Class ; rdfs:label "Audio Scene Description"@en ; skos:definition "The Audio Scene Description (PGM-ASD) AIM receives an Audio Object and produces the Audio Scene Descriptors describing it. In the PGM-AUA context, the AIM operates under the control of an Audio CXT Request issued by A-User Control (through the CXT-AUS Interface) and reports an Audio CXT Response on completion. The AIM references the Input and Output Data Types by name; their structure is specified by the respective Data Type definitions. Receives Audio Object Audio Objects in the Audio Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-ASD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioSceneDescription.json> .
+pgm:AudioSceneEnhancement a owl:Class ; rdfs:label "Audio Scene Enhancement"@en ; skos:definition "The Audio Scene Enhancement (PGM-ASE) AIM interacts with three external entities through two distinct patterns. A-User Control issues the Audio CXT Request and receives the Audio CXT Response reporting the goal understood and the outcome reached."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-scene-enhancement/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-ASE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioSceneEnhancement.json> .
+pgm:AudioSalienceMapping a owl:Class ; rdfs:label "Audio Salience Mapping"@en ; skos:definition "The Audio Salience Mapping (PGM-ASM) AI Module determines the perceptual importance of audio objects within a scene by Computing salience scores based on perceptual features Identifying dominant or attention-relevant audio components Supporting prioritisation in rendering and enhancement The ASM AI Module operates as follows: Receives the Audio Scene Descriptors (carrying the Motion Flags and Proximity Class of each Audio Object) and the per-object enrichment signals — Acoustic Profile and Audio Object Type — together with the Audio CXT Request and the Audio Domain Response Associates the inco ..."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-salience-mapping/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-ASM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioSalienceMapping.json> .
+pgm:AutomaticSpeechRecognition a owl:Class ; rdfs:label "Automatic Speech Recognition"@en ; skos:definition "The Automatic Speech Recognition (PGM-ASR) AIM extracts the text conveyed by an utterance and derives the paralinguistic features of the speech signal. The input speech may be accompanied by an auxiliary text, the identifier of the speaker, the Speech Overlap data type, and the time indicating the portion of the input speech that should be recognised. Operation is governed by the User CXT Request, which specifies scope, depth, and policy constraints. Processing outcome is reported via the User CXT Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/automatic-speech-recognition/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-ASR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AutomaticSpeechRecognition.json> .
+pgm:AutonomousUser a owl:Class ; rdfs:label "Autonomous User"@en ; skos:definition "The A-User is a Module of the AI Framework (MPAI-AIF V3.0): its AIMs are listed in this specification. The Module does not contain the Controller, which builds and runs it, nor the User Agent, which is its interface with the worlds it lives between: the universe of the responsible human and the metaverse in which the A-User acts. The User Agent speaks only to the Controller."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/autonomous-user/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-ATU" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AutonomousUser.json> ;
+    skos:relatedMatch pgm:AUserModule .
+pgm:AUserControl a owl:Class ; rdfs:label "A-User Control"@en ; skos:definition "The A-User Control (PGM-AUC) AIM serves as the central coordinator for Action execution, AIM orchestration, and system traceability. It governs the lifecycle of the A-User and orchestrates its interactions with the responsible human, the M-Instance, and the Processes and Items with which the A-User interacts. A-User Control holds goal authority but not necessarily epistemic capability: it carries the objectives given to it by the responsible human or by specification, and it asserts those objectives authoritatively."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-control/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-AUC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AUserControl.json> .
+pgm:AUserFormation a owl:Class ; rdfs:label "A-User Formation"@en ; skos:definition "The A-User Formation (PGM-AUF) AIM forms the Portable Avatar that utters the A-User’s response. It combines the deliberated communicative content with the A-User State produced by the Personality Alignment AIM: the Final Response produced by the Basic Knowledge AIM: the text, the Actions that the A-User Persona will perform, and the Process Actions that will be performed by the M-Instance. The Portable Avatar expresses the A-User’s Entity across speech, face, and body. The A-User Formation AIM is driven by the AUC-AUF Request of the A-User Control AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-formation/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-AUF" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AUserFormation.json> .
+pgm:AudioVisualAlignment a owl:Class ; rdfs:label "Audio-Visual Alignment"@en ; skos:definition "The Audio-Visual Alignment (PGM-AVA) AIM establishes which Audio Entities and which Visual Entities of a captured Space are the same Entity, describes the resulting Entities in a single spatial frame, and, when the Request so requires, reconciles the salience each modality assigned to them into a joint ranking over the aligned Entities."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-visual-alignment/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-AVA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioVisualAlignment.json> .
+pgm:AudioVisualSceneDescriptorsMultiplexing a owl:Class ; rdfs:label "Audio-Visual Scene Descriptors Multiplexing"@en ; skos:definition "The Audio-Visual Scene Descriptors Multiplexing (PGM-AVM) AIM is the output boundary of the Audio-Visual Alignment (PGM-AVA) Composite AIM. It joins the Joint Salience, when produced, to the Audio-Visual Scene Descriptors, and multiplexes the Response and Request signals of the other Sub-AIMs of Audio-Visual Alignment into the corresponding external output signals."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-visual-scene-descriptors-multiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-AVM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioVisualSceneDescriptorsMultiplexing.json> .
+pgm:AudioVisualSalienceReconciliation a owl:Class ; rdfs:label "Audio-Visual Salience Reconciliation"@en ; skos:definition "The Audio-Visual Salience Reconciliation (PGM-AVR) AIM reconciles the salience that Audio Salience Mapping and Visual Salience Mapping determined separately into a single ranking, the Joint Salience, over the AV Entities of the captured Space."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-visual-salience-reconciliation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-AVR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioVisualSalienceReconciliation.json> .
+pgm:BehaviouralAndExpressiveAnalysis a owl:Class ; rdfs:label "Behavioural and Expressive Analysis"@en ; skos:definition "The Behavioural and Expressive Analysis (PGM-BEA) AI Module derives the indicators carried by Entity actions and bodily expressions. For this purpose, it uses the bodily evidence of the Harmonised Multimodal Context. It produces the Behavioural and Expressive Indicators by Deriving the expressive indicators carried by the face, the gaze, and the head. Deriving the behavioural indicators carried by posture, gesture, and movement in the Space. Determining what the Entity attends to and its attitude towards the A-User."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/behavioural-and-expressive-analysis/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-BEA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/BehaviouralandExpressiveAnalysis.json> .
+pgm:BasicKnowledge a owl:Class ; rdfs:label "Basic Knowledge"@en ; skos:definition "The Basic Knowledge (PGM-BKN) AIM is the deliberative core of the A-User. It Receives the PC Prompt, the BKN-compatible representation of the A-User’s understanding of the environment (Context) and the User in it, as produced by the Prompt Creation AIM. Reasons about the PC Prompt and produces the Final Response, the deliberated content that the A-User will communicate, and perform related Actions and Process Actions. These include: The text to be uttered."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/basic-knowledge/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-BKN" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/BasicKnowledge.json> .
+pgm:BehaviourPlanning a owl:Class ; rdfs:label "Behaviour Planning"@en ; skos:definition "The Behaviour Planning (PGM-BPL) AIM is a Sub-AIM of A-User Formation (PGM-AUF). It turns the Communicative Functions of the Final Response (what the A-User means to do with its body, towards whom or what and with which words) into Behaviours of the Persona of the A-User, timed on the Machine Speech. PGM-BPL: Receives the Communicative Functions from Final Response Demultiplexing, the Text of the Final Response, the Machine Speech from Text-To-Speech, the Avatar Model and the AUC-AUF Request."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/behaviour-planning/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-BPL" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/BehaviourPlanning.json> .
+pgm:CrossModalCandidateAssociation a owl:Class ; rdfs:label "Cross-Modal Candidate Association"@en ; skos:definition "The Cross-Modal Candidate Association (PGM-CCA) AIM proposes the pairings of the Audio Entities and the Visual Entities of a captured Space that the evidence admits as possibly referring to the same Entity, without committing to any of them."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/cross-modal-candidate-association/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-CCA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/CrossModalCandidateAssociation.json> .
+pgm:ContextDescriptionDemultiplexing a owl:Class ; rdfs:label "Context Description Demultiplexing"@en ; skos:definition "The Context Description Demultiplexing (PGM-CDD) AIM is a Sub-AIM of Context Description. It demultiplexes the AUC-CXT Request, Domain Response and Interaction History Response into their Audio, Visual and User components, and routes the Audio and Visual Objects to the enhancement Sub-AIMs. [Template: to be completed.] The Context Description Demultiplexing AIM: Receives AUC-CXT Request To be completed. Domain Response To be completed. CXT Interaction History Response To be completed. Audio Object To be completed. Visual Object To be completed. Produces Audio Object To be completed."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-description-demultiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-CDD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/ContextDescriptionDemultiplexing.json> .
+pgm:ContextDescriptionMultiplexing a owl:Class ; rdfs:label "Context Description Multiplexing"@en ; skos:definition "The Context Description Multiplexing (PGM-CDM) AIM is a Sub-AIM of Context Description. It multiplexes the per-modality results into the aggregated Context Descriptors (to be delivered to Prompt Creation), Domain Request, Interaction History Request and AUC-CXT Response. [Template: to be completed.] The Context Description Multiplexing AIM: Receives Enhanced Audio Scene Descriptors To be completed. Audio CXT Response To be completed. Audio CXT Interaction History Request To be completed. Audio Domain Request To be completed. Enhanced Visual Scene Descriptors To be completed."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-description-multiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-CDM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/ContextDescriptionMultiplexing.json> .
+pgm:CrossModalInterpretation a owl:Class ; rdfs:label "Cross-Modal Interpretation"@en ; skos:definition "The Cross-Modal Interpretation (PGM-CMI) AI Module integrates the evidence derived separately from the words, the delivery, and the conduct of an Entity. It composes a single reading supported by that evidence, taken together. It does so by: Resolving the references that no single modality resolves alone. Weighing concurring and conflicting evidence according to the Cross-Modal Interpretation AIM’s confidence and to the quality of the observation that produced it. Integrating the evidence over the capture interval, separating momentary effects from persistent ones."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/cross-modal-interpretation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-CMI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/CrossModalInterpretation.json> .
+pgm:CorrespondenceResolution a owl:Class ; rdfs:label "Correspondence Resolution"@en ; skos:definition "The Correspondence Resolution (PGM-CRE) AIM turns the candidate pairings of Audio Entities and Visual Entities into a consistent assignment, establishing which Audio Entities and which Visual Entities of a captured Space are the same Entity and which have no counterpart in the other modality."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/correspondence-resolution/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-CRE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/CorrespondenceResolution.json> .
+pgm:ContextResolution a owl:Class ; rdfs:label "Context Resolution"@en ; skos:definition "The Context Resolution (PGM-CXR) AIM is a Sub-AIM of Personality Alignment (PGM-PAL). It obtains the interaction context and reconciles it with the User State, so that the stance decision is context-aware. PGM-CXR: Receives the User State and the PAL Interaction History Response. Obtains the interaction context from Private Storage as needed, with a PAL Interaction History Request. Reconciles the context with the User State and produces the Resolved Context. PGM-CXR does not select the stance."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-resolution/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-CXR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/ContextResolution.json> .
+pgm:ContextDescription a owl:Class ; rdfs:label "Context Description"@en ; skos:definition "The Context Description (PGM-CXT) AIM is the A-User’s perceptual front end to the spatial environment, integrating in a single Composite AIM the active capture of a multimodal scene and its interpretative enrichment."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-description/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-CXT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/ContextDescription.json> .
+pgm:DomainAccess a owl:Class ; rdfs:label "Domain Access"@en ; skos:definition "The Domain Access (PGM-DAC) AIM provides authoritative domain-level semantics to two distinct classes of consumers within the A-User Architecture: the Context Description AIM, which requires situational, single-turn semantic grounding during perceptual processing; and the Basic Knowledge AIM (an LLM), which requires goal-directed, multi-turn semantic support during reasoning. These two uses are logically distinct. Context Description-level domain access is situational and not goal-directed. By contrast, reasoning-level domain access is goal-directed and deliberative."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/domain-access/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-DAC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/DomainAccess.json> .
+pgm:DeliberativeDomainAccess a owl:Class ; rdfs:label "Deliberative Domain Access"@en ; skos:definition "The Deliberative Domain Access (PGM-DDA) AIM is a Sub-AIM of Domain Access (PGM-DAC). It serves the Basic Knowledge AIM (an LLM), which requires goal-directed, multi-turn semantic support during reasoning. PGM-DDA: Receives the AUC-DAC Request from A-User Control and the BKN-DAC Requests from the Basic Knowledge AIM via the Dialogic Semantic Query Interface, implemented using the Model Context Protocol (MCP). Maintains session continuity: semantic commitments may be preserved across successive exchanges within the same session."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/deliberative-domain-access/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-DDA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/DeliberativeDomainAccess.json> .
+pgm:DeliberationExchange a owl:Class ; rdfs:label "Deliberation Exchange"@en ; skos:definition "The Deliberation Exchange (PGM-DEX) AIM is a Sub-AIM of Personality Alignment (PGM-PAL). It conducts the MCP exchange with Basic Knowledge. PGM-DEX: Receives the BKN-PAL Request from Basic Knowledge via MCP and the Selected Stance. Supplies the selected stance to Basic Knowledge in the BKN-PAL Response. PGM-DEX does not decide the stance."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/deliberation-exchange/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-DEX" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/DeliberationExchange.json> .
+pgm:EnhancedAudioMultiplexing a owl:Class ; rdfs:label "Enhanced Audio Multiplexing"@en ; skos:definition "The Enhanced Audio Multiplexing (PGM-EAM) AI Module consolidates the perceptual and enriched per-object evidence of an audio scene into a single Enhanced Audio Scene Descriptors representation by Aligning each derived attribute (motion, proximity, acoustic environment, object type, salience) with the corresponding Audio Object Consolidating the aligned evidence into the Enhanced Audio Scene Descriptors Preserving consistency across motion, proximity, acoustic, identity, and salience information Emitting the execution status The EAM AI Module operates as follows: Receives the Audio Objects toge ..."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/enhanced-audio-multiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-EAM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/EnhancedAudioMultiplexing.json> .
+pgm:EntityBodyDescription a owl:Class ; rdfs:label "Entity Body Description"@en ; skos:definition "The Entity Body Description (PGM-EBD) AIM is a Sub-AIM of A-User Formation (PGM-AUF). It produces the description of the body of the Portable Avatar that utters the response. It uses the Body Animation Objects produced by Animation Object Generation, with the text and the Body Personal Status, to produce the Body Descriptors. PGM-EBD: Receives the AUC-AUF Request, the Final Response, the Body Animation Objects and the Body Personal Status. Describes the body behaviour (posture, gestures) that accompanies the response, in accordance with the Body Personal Status. Produces the Body Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/entity-body-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-EBD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/EntityBodyDescription.json> .
+pgm:EntityFaceDescription a owl:Class ; rdfs:label "Entity Face Description"@en ; skos:definition "The Entity Face Description (PGM-EFD) AIM is a Sub-AIM of A-User Formation (PGM-AUF). It produces the description of the face of the Portable Avatar that utters the response. It produces the Face Descriptors mainly from the speech, with the text and the Face Personal Status. It also uses the Face Animation Objects produced by Animation Object Generation, if any, for the facial actions that the speech does not carry. PGM-EFD: Receives the AUC-AUF Request, the Final Response, the Machine Speech, the Face Animation Objects and the Face Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/entity-face-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-EFD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/EntityFaceDescription.json> .
+pgm:EngagementRecalibration a owl:Class ; rdfs:label "Engagement Recalibration"@en ; skos:definition "The Engagement Recalibration (PGM-ENG) AIM is a Sub-AIM of User State Refinement (PGM-USR). It computes the Engagement of the User, its level and its mode, from the baseline User State, the cadence history read from Private Storage, and the AUC-USR Request. PGM-ENG: Receives the AUC-USR Request, the baseline User State, and the USR Interaction History Response. Computes the Engagement Metrics (engagement level and mode) from the baseline User State, the cadence history and the AUC-USR Request. Requests the cadence history from Private Storage with a USR Interaction History Request."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/engagement-recalibration/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-ENG" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/EngagementRecalibration.json> .
+pgm:EntityStateRefinement a owl:Class ; rdfs:label "Entity State Refinement"@en ; skos:definition "The Entity State Refinement (PGM-ESR) AIM is a Sub-AIM of User State Refinement (PGM-USR). It refines the Entity State of the User, incorporating the deliberation feedback received from the Basic Knowledge AIM. PGM-ESR: Receives the AUC-USR Request, the baseline User State, the Engagement Metrics and the BKN-USR Request (deliberation feedback) fromthe Basic Knowledge AIM via MCP. Refines the Entity State of the User into the Refined Entity State. Returns the Refined Entity State to the Basic Knowledge AIM in the BKN-USR Response, for the next deliberation cycle."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/entity-state-refinement/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-ESR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/EntityStateRefinement.json> .
+pgm:FinalResponseDemultiplexing a owl:Class ; rdfs:label "Final Response Demultiplexing"@en ; skos:definition "The Final Response Demultiplexing (PGM-FRD) AIM is a Sub-AIM of A-User Formation (PGM-AUF). It takes apart the Final Response produced by Basic Knowledge into its Text, its Communicative Functions, its Actions and its Process Actions. PGM-FRD: Receives the Final Response and the AUC-AUF Request. Demultiplexes the Final Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/final-response-demultiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-FRD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/FinalResponseDemultiplexing.json> .
+pgm:AUFStatusMultiplexing a owl:Class ; rdfs:label "AUF Status Multiplexing"@en ; skos:definition "The AUF Status Multiplexing (PGM-FSM) AIM is a Sub-AIM of A-User Formation (PGM-AUF). It combines the AUC-AUF Response of the Sub-AIMs that report on their processing into the single AUC-AUF Response of A-User Formation. PGM-FSM: Receives the AUC-AUF Response of Personal Status Demultiplexing (PGM-PSD), Entity Face Description (PGM-EFD) and Entity Body Description (PGM-EBD). Combines the three reports into one. Produces the AUC-AUF Response sent to A-User Control."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/auf-status-multiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-FSM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/AUFStatusMultiplexing.json> .
+pgm:InputPromptDemultiplexing a owl:Class ; rdfs:label "Input Prompt Demultiplexing"@en ; skos:definition "The Input Prompt Demultiplexing (PGM-IPD) AIM is a Sub-AIM of Prompt Creation (PGM-PRC). It receives the input components of Prompt Creation and dispatches each of them to the Sub-AIMs that use it, so that every Sub-AIM receives only the data it needs. PGM-IPD: Receives the Context Descriptors produced by the Context Description AIM (they include the Text Object, if any), the AUC-PRC Request from the A-User Control AIM, the PRC Interaction History Response resulting from queries made to Private Storage, and the BKN-PRC Request received from the Basic Knowledge AIM during an active session."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/input-prompt-demultiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-IPD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/InputPromptDemultiplexing.json> .
+pgm:IntentAndReferentAnalysis a owl:Class ; rdfs:label "Intent and Referent Analysis"@en ; skos:definition "The Intent and Referent Analysis (PGM-IRA) AIM derives the goal-directed purpose of the utterance of the relevant User from the Meaning (Text Descriptors Object) produced by the Prompt Token Analysis AIM. It also resolves the expressions, contained in the Meaning or in the Interaction History, that refer to other Users in the scene. PGM-IRA: Infers the User’s Intent from the Meaning, determining its category (Informational, Procedural, Confirmational, Expressive, Spatial, or Meta-Interaction), specific action type, urgency, confidence level, temporal cues, and spatial anchors."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/intent-and-referent-analysis/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-IRA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/IntentandReferentAnalysis.json> .
+pgm:LinguisticParalinguisticAnalysis a owl:Class ; rdfs:label "Linguistic-Paralinguistic Analysis"@en ; skos:definition "The Linguistic-Paralinguistic Analysis (PGM-LPA) AI Module derives, from the utterances of the Harmonised Multimodal Context, the evidence carried by the utterance and by the manner in which it was said, by Segmenting the attributed utterances into units of analysis. Deriving the linguistic evidence carried by the words: their content, the speech act each utterance performs, and the entities they refer to. Deriving the paralinguistic evidence carried by the audio delivery: prosody, voice quality, rate, and disfluency."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/linguistic-paralinguistic-analysis/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-LPA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/LinguisticParalinguisticAnalysis.json> .
+pgm:MultimodalInputHarmonisation a owl:Class ; rdfs:label "Multimodal Input Harmonisation"@en ; skos:definition "The Multimodal Input Harmonisation (PGM-MIH) AI Module assembles the audio, visual, textual, and paralinguistic evidence available about a scene into a single Harmonised Multimodal Context, in which each item of evidence is placed on a common time base and attributed to the User that produced it, by Establishing a common time base across the modality streams. Attributing the Text Descriptors and the Speech Descriptors to the User that uttered them, using the Audio-Visual Scene Descriptors to carry the attribution across modalities."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/multimodal-input-harmonisation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-MIH" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/MultimodalInputHarmonisation.json> .
+pgm:PersonalityAlignment a owl:Class ; rdfs:label "Personality Alignment"@en ; skos:definition "The Personality Alignment (PGM-PAL) AIM decides the stance the A-User should adopt and produces the A-User State that the A-User Formation AIM renders. It is a reasoning AIM: knowing how the User feels and the context of the interaction, it judges what stance is appropriate for the A-User, which is not the same as mirroring the User. If the User laughs, the A-User laughing may be appropriate in a pub but improper in a church; the Personality Alignment AIM makes that judgement. To make it, the Personality Alignment AIM needs two things only: the User’s internal state and the context."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/personality-alignment/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-PAL" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/PersonalityAlignment.json> .
+pgm:PromptContextualisation a owl:Class ; rdfs:label "Prompt Contextualisation"@en ; skos:definition "The Prompt Contextualisation (PGM-PCX) AIM enriches the Intent and the Propositions produced by the Intent and Referent Analysis AIM with Goal constraints, scene context and User State, producing the planning inputs required by the Prompt Planning and Formatting AIM to assemble the PC Prompt. PGM-PCX: Derives a Goal from the Intent, specifying the objectives, action types, priorities, target Entities, predicate conditions, and constraints that govern how the Basic Knowledge AIM should respond."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-contextualisation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-PCX" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/PromptContextualisation.json> .
+pgm:PerceptualDomainAccess a owl:Class ; rdfs:label "Perceptual Domain Access"@en ; skos:definition "The Perceptual Domain Access (PGM-PDA) AIM is a Sub-AIM of Domain Access (PGM-DAC). It serves the Context Description AIM, which requires situational, single-turn semantic grounding during perceptual processing. PGM-PDA: Receives the AUC-DAC Request from A-User Control and the Domain Requests from Context Description via the Directed Semantic Query Interface. Resolves each Domain Request with reference to the relevant external domain knowledge source."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/perceptual-domain-access/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-PDA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/PerceptualDomainAccess.json> .
+pgm:PromptPlanningAndFormatting a owl:Class ; rdfs:label "Prompt Planning and Formatting"@en ; skos:definition "The Prompt Planning and Formatting (PGM-PPF) AIM assembles all evidence produced by the upstream Sub-AIMs of the Prompt Creation AIM, forming a structured PC Prompt and managing the multi-turn MCP session with the Basic Knowledge AIM. PGM-PPF: Assembles the Intent, Propositions, Goal, and User Personality received from the upstream Sub-AIMs into a PC Prompt and submits it to the Basic Knowledge AIM. Manages the multi-turn MCP session with the Basic Knowledge AIM, receiving BKN-PRC Requests and issuing BKN-PRC Responses as needed throughout the session."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-planning-and-formatting/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-PPF" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/PromptPlanningandFormatting.json> .
+pgm:PromptCreation a owl:Class ; rdfs:label "Prompt Creation"@en ; skos:definition "The Prompt Creation (PGM-PRC) AIM constructs a structured prompt suitable for submission to the Basic Knowledge (BKN, an LLM) AIM by analysing the contextual descriptors of the current interaction at the A-User front end, inferring the User’s Intent, resolving referents, contextualising the prompt with scene and Goal constraints, and formatting the result into a PC Prompt that opens a multi-turn MCP session with Basic Knowledge."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-creation/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-PRC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/PromptCreation.json> .
+pgm:PersonalStatusDemultiplexing a owl:Class ; rdfs:label "Personal Status Demultiplexing"@en ; skos:definition "The Personal Status Demultiplexing (PGM-PSD) AIM is a Sub-AIM of A-User Formation (PGM-AUF). It demultiplexes the A-User State into the Speech, Face and Body Personal Status that drive the expressive delivery of the response. PGM-PSD: Receives the A-User State from Personality Alignment and the AUC-AUF Request. Demultiplexes the Entity State carried by the A-User State into the Personal Status components relevant to speech, face and body, applying the expressive-delivery guidance of the directive. Produces the Speech Personal Status, Face Personal Status and Body Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/personal-status-demultiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-PSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/PersonalStatusDemultiplexing.json> .
+pgm:PromptTokenAnalysis a owl:Class ; rdfs:label "Prompt Token Analysis"@en ; skos:definition "The Prompt Token Analysis (PGM-PTA) AIM derives the Meaning, expressed as Text Descriptors Object (MMC-TDO), from the Context Descriptors produced by the Context Description AIM. The Context Descriptors carry the Text Object, if any. PGM-PTA: Receives the Context Descriptors, the AUC-PRC Request from the A-User Control AIM and the PRC Interaction History Response resulting from queries made to Private Storage. Parses the Text Object carried by the Context Descriptors and produces the Meaning, establishing what was said and how it was structured."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-token-analysis/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-PTA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/PromptTokenAnalysis.json> .
+pgm:SceneGeometryConstruction a owl:Class ; rdfs:label "Scene Geometry Construction"@en ; skos:definition "The Scene Geometry Construction (PGM-SGC) AIM constructs the Audio-Visual Scene Descriptors: a single description of the captured Space in which each Entity appears once, whether it was perceived by both modalities or by one, placed in a single spatial frame and related to the other Entities of the Space."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/scene-geometry-construction/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-SGC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/SceneGeometryConstruction.json> .
+pgm:StanceSelection a owl:Class ; rdfs:label "Stance Selection"@en ; skos:definition "The Stance Selection (PGM-STS) AIM is a Sub-AIM of Personality Alignment (PGM-PAL). It selects the personality stance appropriate to the User State and the context. PGM-STS: Receives the User State, the Resolved Context and the AUC-PAL Request. Selects the personality stance appropriate to the User State and the resolved context, applying role and locale constraints. The stance is not necessarily a mirror of the User State. Produces the Selected Stance. PGM-STS does not compose the A-User State."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/stance-selection/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-STS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/StanceSelection.json> .
+pgm:UserStateCreation a owl:Class ; rdfs:label "User State Creation"@en ; skos:definition "The User State Creation (PGM-USC) AIM aggregates the evidential outputs of the upstream Sub-AIMs — Multimodal Input Harmonisation, Linguistic-Paralinguistic Analysis, Behavioural and Expressive Analysis, and Cross-Modal Interpretation — into a single, consistent User State instance. It also assembles the multiplexed statuses and request signals produced by those Sub-AIMs into the corresponding composite output data types. Specifically, PGM-USC: Consumes structured evidence produced by upstream Sub-AIMs. Produces a User State instance conforming to the User State data type."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/user-state-creation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-USC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/UserStateCreation.json> .
+pgm:UserStateDescription a owl:Class ; rdfs:label "User State Description"@en ; skos:definition "The User State Description (PGM-USD) AIM derives a structured representation of the User State from multimodal perceptual and enhanced contextual inputs. User State Description: Operates on the Enhanced Audio Scene Descriptors produced by Audio Scene Enhancement, the Enhanced Visual Scene Descriptors produced by Visual Scene Enhancement, the User CXT Request received from A-User Control, the User Domain Response resulting from queries made to Domain Access, and the User Interaction History Response resulting from queries made, through the Controller, to Private Storage."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/user-state-description/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-USD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/UserStateDescription.json> .
+pgm:UserStateRefinement a owl:Class ; rdfs:label "User State Refinement"@en ; skos:definition "The User State Refinement (PGM-USR) AIM improves the A-User’s understanding of the evolving User State. It refines the baseline User State produced by Context Description into an authoritative, up-to-date User State (represented by an Entity State) that it passes to the Personality Alignment AIM. It refines the Engagement (level and mode) and the Entity State. The User State Refinement AIM operates through one operative interface and one semantic interface: Operative Interface — receives an AUC-USR Request from the A-User Control AIM and returns the AUC-USR Response."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/user-state-refinement/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-USR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/UserStateRefinement.json> .
+pgm:UserStateSynthesis a owl:Class ; rdfs:label "User State Synthesis"@en ; skos:definition "The User State Synthesis (PGM-USY) AIM is a Sub-AIM of User State Refinement (PGM-USR). It consolidates the baseline User State, the Engagement Metrics and the Refined Entity State into the authoritative refined User State and the AUC-USR Response. PGM-USY: Receives the AUC-USR Request, the baseline User State, the Engagement Metrics, the Refined Entity State and the USR Interaction History Response. Consolidates the baseline User State, the engagement and the Refined Entity State into the refined User State and the AUC-USR Response, resolving overrides and recording provenance."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/user-state-synthesis/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-USY" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/UserStateSynthesis.json> .
+pgm:VisualEnvironmentAnalysis a owl:Class ; rdfs:label "Visual Environment Analysis"@en ; skos:definition "The Visual Environment Analysis (PGM-VEA) AI Module derives a Visual Profile, the MPAI-CVE Data Type that says how the Visual Objects and the scene look, from Visual Scene Descriptors, and infers the possible interactions offered by the Visual Objects the scene contains, by Estimating depth and the spatial layout of the scene (Data Types specified by OSD) Determining occlusion relations and visibility between Visual Objects (Data Types specified by OSD) Characterising illumination and shadowing, which the Visual Profile carries, and the contrast conditions affecting visual interpretation (spec ..."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-environment-analysis/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-VEA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualEnvironmentAnalysis.json> .
+pgm:VisualEnhancementMultiplexing a owl:Class ; rdfs:label "Visual Enhancement Multiplexing"@en ; skos:definition "The Visual Enhancement Multiplexing (PGM-VEM) AIM is a Sub-AIM of Visual Scene Enhancement (PGM-VSE). It collects the outputs of all Sub-AIMs and assembles the Enhanced Visual Scene Descriptors and the multiplexed Visual CXT Response, Visual Domain Request, and Visual Interaction History Request. Each Sub-AIM of Visual Scene Enhancement independently generates a Visual CXT Response, a Visual Domain Request and a Visual Interaction History Request. Visual Enhancement Multiplexing multiplexes them into the corresponding external output signals of Visual Scene Enhancement."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-enhancement-multiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-VEM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualEnhancementMultiplexing.json> .
+pgm:VisualInstanceIdentification a owl:Class ; rdfs:label "Visual Instance Identification"@en ; skos:definition "The Visual Instance Identification (PGM-VII) AIM is a Sub-AIM of Visual Scene Enhancement (PGM-VSE). It assigns semantic object-type labels to Visual Objects using classification models, domain knowledge, and Interaction History. Each Sub-AIM of Visual Scene Enhancement independently generates a Visual CXT Response, a Visual Domain Request and a Visual Interaction History Request. Visual Enhancement Multiplexing multiplexes them into the corresponding external output signals of Visual Scene Enhancement. [High-level specification derived from the Visual Scene Enhancement page."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-instance-identification/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-VII" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualInstanceIdentification.json> .
+pgm:VisualSceneDescription a owl:Class ; rdfs:label "Visual Scene Description"@en ; skos:definition "The Visual Scene Description (PGM-VSD) AIM receives a Visual Object and produces the Visual Scene Descriptors describing it. In the PGM-AUA context, the AIM operates under the control of a Visual CXT Request issued by A-User Control (through the CXT-AUS Interface) and reports a Visual CXT Response on completion. The AIM references the Input and Output Data Types by name; their structure is specified by the respective Data Type definitions. Receives Visual Object Visual Objects in the Visual Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-VSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualSceneDescription.json> .
+pgm:VisualSceneEnhancement a owl:Class ; rdfs:label "Visual Scene Enhancement"@en ; skos:definition "The Visual Scene Enhancement (PGM-VSE) AIM derives the Visual Scene Descriptors from the Visual Object captured according to the Visual CXT Request and refines them using contextual directives, domain knowledge, and interaction history, producing the Enhanced Visual Scene Descriptors. The derivation of the initial Visual Scene Descriptors is performed by the Visual Scene Description (PGM-VSD) Sub-AIM, which Visual Scene Enhancement contains."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-scene-enhancement/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "PGM-VSE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualSceneEnhancement.json> .
+pgm:VisualSalienceMapping a owl:Class ; rdfs:label "Visual Salience Mapping"@en ; skos:definition "The Visual Salience Mapping (PGM-VSM) AIM is a Sub-AIM of Visual Scene Enhancement (PGM-VSE). It determines the relative perceptual importance of Visual Objects with respect to user interaction and context, and produces the Salient Object Matrix. Each Sub-AIM of Visual Scene Enhancement independently generates a Visual CXT Response, a Visual Domain Request and a Visual Interaction History Request. Visual Enhancement Multiplexing multiplexes them into the corresponding external output signals of Visual Scene Enhancement. [High-level specification derived from the Visual Scene Enhancement page."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-salience-mapping/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "PGM-VSM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualSalienceMapping.json> .
+pgm:ExchangeMode a owl:Class ; rdfs:label "Exchange Mode"@en ; skos:definition "Whether an exchange Data Type is a Request or a Response."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> .
+pgm:ExchangePhase a owl:Class ; rdfs:label "Exchange Phase"@en ; skos:definition "Whether a Request opens a new exchange or continues one."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> .
+pgm:Outcome a owl:Class ; rdfs:label "Outcome"@en ; skos:definition "How an AIM answered a Request of A-User Control."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> .
+pgm:ReasonCode a owl:Class ; rdfs:label "Reason Code"@en ; skos:definition "Why a Request of A-User Control was not achieved."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> .
+pgm:StorageTime a owl:Class ; rdfs:label "Storage Time"@en ; skos:definition "How long what an AIM writes to the Private Storage of the Module lasts."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json> .
+pgm:DomainAccessKind a owl:Class ; rdfs:label "Domain Access Kind"@en ; skos:definition "What Basic Knowledge asks of Domain Access."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json> .
+pgm:Feasibility a owl:Class ; rdfs:label "Feasibility"@en ; skos:definition "Whether a plan of Process Actions is feasible."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json> .
+pgm:PromptCreationKind a owl:Class ; rdfs:label "Prompt Creation Kind"@en ; skos:definition "What Basic Knowledge asks of Prompt Creation."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/BKNPRC.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/BKNPRC.json> .
+pgm:CommunicativeFunctionName a owl:Class ; rdfs:label "Communicative Function"@en ; skos:definition "A function the Final Response may express by the face and body of the A-User."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json> .
+pgm:BehaviourName a owl:Class ; rdfs:label "Behaviour"@en ; skos:definition "A behaviour of face or body that realises a Communicative Function."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json> .
+pgm:BodyPart a owl:Class ; rdfs:label "Body Part"@en ; skos:definition "The part of the body a behaviour engages."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json> .
+pgm:SpeechAct a owl:Class ; rdfs:label "Speech Act"@en ; skos:definition "The act an utterance of the User performs."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json> .
+pgm:DiscourseRole a owl:Class ; rdfs:label "Discourse Role"@en ; skos:definition "The role of an utterance in the discourse."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json> .
+pgm:NonVerbalSound a owl:Class ; rdfs:label "Non-verbal Sound"@en ; skos:definition "A paralinguistic sound of the User."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json> .
+pgm:HumanCommandType a owl:Class ; rdfs:label "Human Command Type"@en ; skos:definition "What the responsible human commands the A-User."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json> .
+pgm:Urgency a owl:Class ; rdfs:label "Urgency"@en ; skos:definition "The urgency of a Human Command."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json> .
+pgm:LifecycleTransition a owl:Class ; rdfs:label "Lifecycle Transition"@en ; skos:definition "The change of the life of the A-User a Human Command causes."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json> .
+pgm:DomainSubject a owl:Class ; rdfs:label "Domain Subject"@en ; skos:definition "What a Domain or Interaction History request is about."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/Domain.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/Domain.json> .
+pgm:ModalityStream a owl:Class ; rdfs:label "Stream"@en ; skos:definition "A stream of the Harmonised Multimodal Context."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/HarmonisedMultimodalContext.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/HarmonisedMultimodalContext.json> .
+pgm:PropositionKind a owl:Class ; rdfs:label "Proposition Kind"@en ; skos:definition "The kind of a Proposition given to the Final Response."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/Proposition.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/Proposition.json> .
+pgm:PAStatus a owl:Class ; rdfs:label "Process Action Status"@en ; skos:definition "The status of a step of a plan of Process Actions, as Domain Access assesses its feasibility: Ack or an error of the Process Action Response of MMM-TEC."@en ; dcterms:source <https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json> .
+
+pgm:conversesWith a owl:ObjectProperty ; rdfs:label "converses with"@en ; skos:definition "An A-User has a conversation with another User - an A-User or an H-User - in the same or in another M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:AUser ;
+    rdfs:range pgm:UserOfTheAUser .
+pgm:operatedBy a owl:ObjectProperty ; rdfs:label "is operated by"@en ; skos:definition "An H-User is a User directly operated by a human."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:HUser ;
+    rdfs:range osd:Human .
+pgm:responsibleHuman a owl:ObjectProperty ; rdfs:label "works under the responsibility of"@en ; skos:definition "Every Process works under the responsibility of a human; the A-User asks it when it cannot decide by itself."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/architecture/> ;
+    rdfs:domain pgm:AUser ;
+    rdfs:range pgm:ResponsibleHuman .
+pgm:commands a owl:ObjectProperty ; rdfs:label "commands"@en ; skos:definition "The responsible human issues Human Commands, which the User Agent acquires and the Controller passes to A-User Control."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-control/> ;
+    rdfs:domain pgm:ResponsibleHuman ;
+    rdfs:range pgm:HumanCommand .
+pgm:actsIn a owl:ObjectProperty ; rdfs:label "acts in"@en ; skos:definition "An A-User acts in the M-Instance, its real world."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/architecture/> ;
+    rdfs:domain pgm:AUser ;
+    rdfs:range mmm:MInstance .
+pgm:performs a owl:ObjectProperty ; rdfs:label "performs"@en ; skos:definition "An A-User performs Process Actions in the M-Instance within the Rights it holds and the Rules of the M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/scope/> ;
+    rdfs:domain pgm:AUser ;
+    rdfs:range mmm:ProcessAction .
+pgm:holdsRights a owl:ObjectProperty ; rdfs:label "holds"@en ; skos:definition "The Process Actions of the A-User are limited by the Rights it holds."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/scope/> ;
+    rdfs:domain pgm:AUser ;
+    rdfs:range mmm:Rights .
+pgm:rendersAs a owl:ObjectProperty ; rdfs:label "renders its response as"@en ; skos:definition "The A-User renders its response as a Portable Avatar that speaks, moves its face and body and expresses a state congruent with the User State."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/scope/> ;
+    rdfs:domain pgm:AUser ;
+    rdfs:range paf:PortableAvatar .
+pgm:isModule a owl:ObjectProperty ; rdfs:label "is"@en ; skos:definition "The A-User is a Module composed of AIMs."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/scope/> ;
+    rdfs:domain pgm:AUser ;
+    rdfs:range pgm:AUserModule .
+pgm:governs a owl:ObjectProperty ; rdfs:label "governs"@en ; skos:definition "A-User Control governs the other AIMs and is the only interface between the A-User and the M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/scope/> ;
+    rdfs:domain pgm:AUserControl ;
+    rdfs:range aif:AIM .
+pgm:issuesUnder a owl:ObjectProperty ; rdfs:label "issues under"@en ; skos:definition "A Request states the Instruction under which A-User Control issues it."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-bkn/> ;
+    rdfs:domain pgm:AUCExchange ;
+    rdfs:range pgm:Instruction .
+pgm:hasOutcome a owl:ObjectProperty ; rdfs:label "has Outcome"@en ; skos:definition "A Response states the goal as it was understood and the Outcome; when not achieved, a Reason."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-bkn/> ;
+    rdfs:domain pgm:AUCExchange ;
+    rdfs:range pgm:Outcome .
+pgm:hasReason a owl:ObjectProperty ; rdfs:label "has Reason"@en ; skos:definition "When the Outcome is not achieved, the Response carries a Reason."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-bkn/> ;
+    rdfs:domain pgm:AUCExchange ;
+    rdfs:range pgm:ReasonCode .
+pgm:proposes a owl:ObjectProperty ; rdfs:label "proposes"@en ; skos:definition "Basic Knowledge proposes Process Actions conforming with the grammar of MMM-TEC; A-User Control validates and executes them."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-bkn/> ;
+    rdfs:domain pgm:BasicKnowledge ;
+    rdfs:range mmm:ProcessAction .
+pgm:finalResponseOf a owl:ObjectProperty ; rdfs:label "gives"@en ; skos:definition "The Final Response - text, Action Objects and Process Actions - goes from Basic Knowledge to A-User Formation only."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/architecture/> ;
+    rdfs:domain pgm:BasicKnowledge ;
+    rdfs:range pgm:FinalResponse .
+pgm:expresses a owl:ObjectProperty ; rdfs:label "expresses"@en ; skos:definition "A Final Response may express Communicative Functions at a Level (0, 1 or 2) that Basic Knowledge declares."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-bkn/> ;
+    rdfs:domain pgm:FinalResponse ;
+    rdfs:range pgm:CommunicativeFunctionName .
+pgm:animates a owl:ObjectProperty ; rdfs:label "animates"@en ; skos:definition "A Body Animation Object animates the body, a Face Animation Object the face, of the Portable Avatar of the A-User, generated from an Action."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:BodyAnimationObject ;
+    rdfs:range paf:PortableAvatar .
+pgm:generatedFrom a owl:ObjectProperty ; rdfs:label "is generated from"@en ; skos:definition "A Face Animation Object is generated from an Action."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:FaceAnimationObject ;
+    rdfs:range mmm:Action .
+pgm:modulates a owl:ObjectProperty ; rdfs:label "modulates"@en ; skos:definition "Modulation adapts and aligns a response to the User's Personal Status and to the A-User's Personality."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:Modulation ;
+    rdfs:range pgm:Personality .
+pgm:adaptsTo a owl:ObjectProperty ; rdfs:label "adapts to"@en ; skos:definition "Modulation adapts a response to the User's Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:Modulation ;
+    rdfs:range mmc:PersonalStatus .
+pgm:contextOf a owl:ObjectProperty ; rdfs:label "is part of"@en ; skos:definition "The Context is the part of the metaverse of interest to the A-User in a given Time Cue."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:Context ;
+    rdfs:range mmm:MInstance .
+pgm:pointsTo a owl:ObjectProperty ; rdfs:label "is pointed to by"@en ; skos:definition "A Referent is semantically pointed to or implied by the User's input, gesture, gaze or interaction."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:Referent ;
+    rdfs:range pgm:UserOfTheAUser .
+pgm:measures a owl:ObjectProperty ; rdfs:label "quantifies"@en ; skos:definition "A Salience score quantifies the perceptual prominence of an Audio Object within a given time window."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:SalienceScore ;
+    rdfs:range osd:AudioObject .
+pgm:offeredBy a owl:ObjectProperty ; rdfs:label "is offered by"@en ; skos:definition "Affordances are action possibilities offered by a scene or its objects."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:Affordance ;
+    rdfs:range osd:Scene .
+pgm:governsSpace a owl:ObjectProperty ; rdfs:label "govern"@en ; skos:definition "Constraints govern spatial relationships and interactions."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:Constraints .
+pgm:containsScene a owl:ObjectProperty ; rdfs:label "contains"@en ; skos:definition "The Canvas is the geometric container of the AV Scene, giving its coordinate system and dimensions."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/definitions/> ;
+    rdfs:domain pgm:Canvas ;
+    rdfs:range osd:Scene .
+pgm:hasSubAIM a owl:ObjectProperty ; rdfs:label "has Sub-AIM"@en ; skos:definition "A Composite AIM is made of AIMs; control is by element or property, never by Sub-AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/> ;
+    rdfs:domain aif:CompositeAIM ;
+    rdfs:range aif:AIM .
+
+pgm:InstructionPED a owl:NamedIndividual, pgm:Instruction ; rdfs:label "PED"@en ; skos:notation "PED" ; skos:definition "Perception and Environment Description: Configure perceptual subsystems to sense the responsible human in the Universe, the User in the M-Instance, or the contents of the relevant M-Location."@en .
+pgm:InstructionGLA a owl:NamedIndividual, pgm:Instruction ; rdfs:label "GLA"@en ; skos:notation "GLA" ; skos:definition "Goal and Language Acquisition: Capture and segment multimodal expressions of the responsible human and/or the User. This corresponds to giving identity and spatial relationship to the objects in the scene and to understanding the User."@en .
+pgm:InstructionPKQ a owl:NamedIndividual, pgm:Instruction ; rdfs:label "PKQ"@en ; skos:notation "PKQ" ; skos:definition "Prompting and Knowledge Query: Enable structured contextual representation and semantic grounding of perceptual and state information. The A-User is now in a position to make sense of what it perceives and interprets."@en .
+pgm:InstructionGII a owl:NamedIndividual, pgm:Instruction ; rdfs:label "GII"@en ; skos:notation "GII" ; skos:definition "Goal and Intent Interpretation: Based upon the results of the previous Instruction, trigger deliberative processing to determine the appropriate communicative behaviour of the A-User. The A-User Control is now able to decide the stance it should take."@en .
+pgm:InstructionPRF a owl:NamedIndividual, pgm:Instruction ; rdfs:label "PRF"@en ; skos:notation "PRF" ; skos:definition "Policy, Rights, and Feasibility: Establish the constraints that the intended behaviour must satisfy with respect to governance Rules, User Entity State constraints, human commands, and domain feasibility conditions, and convey them in the Requests, in particular in the Actions property of the AUC-BKN Request. This includes establishing the Private Storage access rights enforced for the session. The A-User Control knows that the A-User actions must comply with a variety of constraints."@en .
+pgm:InstructionPCE a owl:NamedIndividual, pgm:Instruction ; rdfs:label "PCE"@en ; skos:notation "PCE" ; skos:definition "Plan Construction and Execution: Orchestrate execution of the behaviour based on Responses reported by the AIMs, including speech and actions. The A-User Control is now able to execute the actions after taking constraints into account."@en .
+pgm:InstructionCME a owl:NamedIndividual, pgm:Instruction ; rdfs:label "CME"@en ; skos:notation "CME" ; skos:definition "Conflict Management and Escalation: Detect unresolved inconsistencies or conflicts and escalate to the responsible human when required. Various impediments may be encountered and modifications to the action decided."@en .
+pgm:InstructionAFR a owl:NamedIndividual, pgm:Instruction ; rdfs:label "AFR"@en ; skos:notation "AFR" ; skos:definition "Avatar Formation and Rendering: Enable synthesis and rendering of the Portable Avatar. The A-User’s Portable Avatar is formed and can be rendered."@en .
+pgm:ExchangeModeRQ a owl:NamedIndividual, pgm:ExchangeMode ; rdfs:label "RQ"@en ; skos:notation "RQ" ; skos:definition "The value \"RQ\" of Exchange Mode."@en .
+pgm:ExchangeModeRS a owl:NamedIndividual, pgm:ExchangeMode ; rdfs:label "RS"@en ; skos:notation "RS" ; skos:definition "The value \"RS\" of Exchange Mode."@en .
+pgm:ExchangePhaseNew a owl:NamedIndividual, pgm:ExchangePhase ; rdfs:label "new"@en ; skos:notation "new" ; skos:definition "The value \"new\" of Exchange Phase."@en .
+pgm:ExchangePhaseContinuation a owl:NamedIndividual, pgm:ExchangePhase ; rdfs:label "continuation"@en ; skos:notation "continuation" ; skos:definition "The value \"continuation\" of Exchange Phase."@en .
+pgm:OutcomeAchieved a owl:NamedIndividual, pgm:Outcome ; rdfs:label "achieved"@en ; skos:notation "achieved" ; skos:definition "The value \"achieved\" of Outcome."@en .
+pgm:OutcomeAchievedDifferently a owl:NamedIndividual, pgm:Outcome ; rdfs:label "achieved_differently"@en ; skos:notation "achieved_differently" ; skos:definition "The value \"achieved_differently\" of Outcome."@en .
+pgm:OutcomeNotAchieved a owl:NamedIndividual, pgm:Outcome ; rdfs:label "not_achieved"@en ; skos:notation "not_achieved" ; skos:definition "The value \"not_achieved\" of Outcome."@en .
+pgm:ReasonCodeAmbiguityUnresolved a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "ambiguity_unresolved"@en ; skos:notation "ambiguity_unresolved" ; skos:definition "The value \"ambiguity_unresolved\" of Reason Code."@en .
+pgm:ReasonCodeConstraintConflict a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "constraint_conflict"@en ; skos:notation "constraint_conflict" ; skos:definition "The value \"constraint_conflict\" of Reason Code."@en .
+pgm:ReasonCodeDeadlineExceeded a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "deadline_exceeded"@en ; skos:notation "deadline_exceeded" ; skos:definition "The value \"deadline_exceeded\" of Reason Code."@en .
+pgm:ReasonCodeInsufficientContext a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "insufficient_context"@en ; skos:notation "insufficient_context" ; skos:definition "The value \"insufficient_context\" of Reason Code."@en .
+pgm:ReasonCodeInsufficientData a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "insufficient_data"@en ; skos:notation "insufficient_data" ; skos:definition "The value \"insufficient_data\" of Reason Code."@en .
+pgm:ReasonCodeNoSignal a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "no_signal"@en ; skos:notation "no_signal" ; skos:definition "The value \"no_signal\" of Reason Code."@en .
+pgm:ReasonCodeNone a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "none"@en ; skos:notation "none" ; skos:definition "The value \"none\" of Reason Code."@en .
+pgm:ReasonCodeNotPermitted a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "not_permitted"@en ; skos:notation "not_permitted" ; skos:definition "The value \"not_permitted\" of Reason Code."@en .
+pgm:ReasonCodeOccluded a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "occluded"@en ; skos:notation "occluded" ; skos:definition "The value \"occluded\" of Reason Code."@en .
+pgm:ReasonCodeOutOfRange a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "out_of_range"@en ; skos:notation "out_of_range" ; skos:definition "The value \"out_of_range\" of Reason Code."@en .
+pgm:ReasonCodePartnerUnavailable a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "partner_unavailable"@en ; skos:notation "partner_unavailable" ; skos:definition "The value \"partner_unavailable\" of Reason Code."@en .
+pgm:ReasonCodeServiceUnavailable a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "service_unavailable"@en ; skos:notation "service_unavailable" ; skos:definition "The value \"service_unavailable\" of Reason Code."@en .
+pgm:ReasonCodeTargetLost a owl:NamedIndividual, pgm:ReasonCode ; rdfs:label "target_lost"@en ; skos:notation "target_lost" ; skos:definition "The value \"target_lost\" of Reason Code."@en .
+pgm:StorageTimeModule a owl:NamedIndividual, pgm:StorageTime ; rdfs:label "module"@en ; skos:notation "module" ; skos:definition "The value \"module\" of Storage Time."@en .
+pgm:StorageTimeSession a owl:NamedIndividual, pgm:StorageTime ; rdfs:label "session"@en ; skos:notation "session" ; skos:definition "The value \"session\" of Storage Time."@en .
+pgm:StorageTimePersistent a owl:NamedIndividual, pgm:StorageTime ; rdfs:label "persistent"@en ; skos:notation "persistent" ; skos:definition "The value \"persistent\" of Storage Time."@en .
+pgm:DomainAccessKindSemanticGrounding a owl:NamedIndividual, pgm:DomainAccessKind ; rdfs:label "semantic_grounding"@en ; skos:notation "semantic_grounding" ; skos:definition "The value \"semantic_grounding\" of Domain Access Kind."@en .
+pgm:DomainAccessKindAffordances a owl:NamedIndividual, pgm:DomainAccessKind ; rdfs:label "affordances"@en ; skos:notation "affordances" ; skos:definition "The value \"affordances\" of Domain Access Kind."@en .
+pgm:DomainAccessKindConstraints a owl:NamedIndividual, pgm:DomainAccessKind ; rdfs:label "constraints"@en ; skos:notation "constraints" ; skos:definition "The value \"constraints\" of Domain Access Kind."@en .
+pgm:DomainAccessKindBehaviouralExpectations a owl:NamedIndividual, pgm:DomainAccessKind ; rdfs:label "behavioural_expectations"@en ; skos:notation "behavioural_expectations" ; skos:definition "The value \"behavioural_expectations\" of Domain Access Kind."@en .
+pgm:DomainAccessKindFeasibility a owl:NamedIndividual, pgm:DomainAccessKind ; rdfs:label "feasibility"@en ; skos:notation "feasibility" ; skos:definition "The value \"feasibility\" of Domain Access Kind."@en .
+pgm:DomainAccessKindClarification a owl:NamedIndividual, pgm:DomainAccessKind ; rdfs:label "clarification"@en ; skos:notation "clarification" ; skos:definition "The value \"clarification\" of Domain Access Kind."@en .
+pgm:DomainAccessKindCommitment a owl:NamedIndividual, pgm:DomainAccessKind ; rdfs:label "commitment"@en ; skos:notation "commitment" ; skos:definition "The value \"commitment\" of Domain Access Kind."@en .
+pgm:FeasibilityFeasible a owl:NamedIndividual, pgm:Feasibility ; rdfs:label "feasible"@en ; skos:notation "feasible" ; skos:definition "The value \"feasible\" of Feasibility."@en .
+pgm:FeasibilityPartiallyFeasible a owl:NamedIndividual, pgm:Feasibility ; rdfs:label "partially_feasible"@en ; skos:notation "partially_feasible" ; skos:definition "The value \"partially_feasible\" of Feasibility."@en .
+pgm:FeasibilityInfeasible a owl:NamedIndividual, pgm:Feasibility ; rdfs:label "infeasible"@en ; skos:notation "infeasible" ; skos:definition "The value \"infeasible\" of Feasibility."@en .
+pgm:PromptCreationKindMoreContext a owl:NamedIndividual, pgm:PromptCreationKind ; rdfs:label "more_context"@en ; skos:notation "more_context" ; skos:definition "The value \"more_context\" of Prompt Creation Kind."@en .
+pgm:PromptCreationKindClarification a owl:NamedIndividual, pgm:PromptCreationKind ; rdfs:label "clarification"@en ; skos:notation "clarification" ; skos:definition "The value \"clarification\" of Prompt Creation Kind."@en .
+pgm:PromptCreationKindReferents a owl:NamedIndividual, pgm:PromptCreationKind ; rdfs:label "referents"@en ; skos:notation "referents" ; skos:definition "The value \"referents\" of Prompt Creation Kind."@en .
+pgm:PromptCreationKindIntent a owl:NamedIndividual, pgm:PromptCreationKind ; rdfs:label "intent"@en ; skos:notation "intent" ; skos:definition "The value \"intent\" of Prompt Creation Kind."@en .
+pgm:PromptCreationKindPropositions a owl:NamedIndividual, pgm:PromptCreationKind ; rdfs:label "propositions"@en ; skos:notation "propositions" ; skos:definition "The value \"propositions\" of Prompt Creation Kind."@en .
+pgm:PromptCreationKindGoalConstraints a owl:NamedIndividual, pgm:PromptCreationKind ; rdfs:label "goal_constraints"@en ; skos:notation "goal_constraints" ; skos:definition "The value \"goal_constraints\" of Prompt Creation Kind."@en .
+pgm:PromptCreationKindActionContext a owl:NamedIndividual, pgm:PromptCreationKind ; rdfs:label "action_context"@en ; skos:notation "action_context" ; skos:definition "The value \"action_context\" of Prompt Creation Kind."@en .
+pgm:CommunicativeFunctionNameGaze a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Gaze"@en ; skos:notation "Gaze" ; skos:definition "The value \"Gaze\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameDeictic a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Deictic"@en ; skos:notation "Deictic" ; skos:definition "The value \"Deictic\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameGreeting a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Greeting"@en ; skos:notation "Greeting" ; skos:definition "The value \"Greeting\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameAffirmation a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Affirmation"@en ; skos:notation "Affirmation" ; skos:definition "The value \"Affirmation\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameNegation a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Negation"@en ; skos:notation "Negation" ; skos:definition "The value \"Negation\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameBeat a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Beat"@en ; skos:notation "Beat" ; skos:definition "The value \"Beat\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameIconic a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Iconic"@en ; skos:notation "Iconic" ; skos:definition "The value \"Iconic\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameMetaphoric a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Metaphoric"@en ; skos:notation "Metaphoric" ; skos:definition "The value \"Metaphoric\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameUncertainty a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Uncertainty"@en ; skos:notation "Uncertainty" ; skos:definition "The value \"Uncertainty\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameAttention a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Attention"@en ; skos:notation "Attention" ; skos:definition "The value \"Attention\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameInvitation a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Invitation"@en ; skos:notation "Invitation" ; skos:definition "The value \"Invitation\" of Communicative Function."@en .
+pgm:CommunicativeFunctionNameStop a owl:NamedIndividual, pgm:CommunicativeFunctionName ; rdfs:label "Stop"@en ; skos:notation "Stop" ; skos:definition "The value \"Stop\" of Communicative Function."@en .
+pgm:BehaviourNameLookAt a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "LookAt"@en ; skos:notation "LookAt" ; skos:definition "The value \"LookAt\" of Behaviour."@en .
+pgm:BehaviourNameTurnTowards a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "TurnTowards"@en ; skos:notation "TurnTowards" ; skos:definition "The value \"TurnTowards\" of Behaviour."@en .
+pgm:BehaviourNamePoint a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Point"@en ; skos:notation "Point" ; skos:definition "The value \"Point\" of Behaviour."@en .
+pgm:BehaviourNameHeadPoint a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "HeadPoint"@en ; skos:notation "HeadPoint" ; skos:definition "The value \"HeadPoint\" of Behaviour."@en .
+pgm:BehaviourNameNod a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Nod"@en ; skos:notation "Nod" ; skos:definition "The value \"Nod\" of Behaviour."@en .
+pgm:BehaviourNameHeadShake a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "HeadShake"@en ; skos:notation "HeadShake" ; skos:definition "The value \"HeadShake\" of Behaviour."@en .
+pgm:BehaviourNameHeadTilt a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "HeadTilt"@en ; skos:notation "HeadTilt" ; skos:definition "The value \"HeadTilt\" of Behaviour."@en .
+pgm:BehaviourNameWave a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Wave"@en ; skos:notation "Wave" ; skos:definition "The value \"Wave\" of Behaviour."@en .
+pgm:BehaviourNameBow a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Bow"@en ; skos:notation "Bow" ; skos:definition "The value \"Bow\" of Behaviour."@en .
+pgm:BehaviourNameSmile a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Smile"@en ; skos:notation "Smile" ; skos:definition "The value \"Smile\" of Behaviour."@en .
+pgm:BehaviourNameRaiseEyebrows a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "RaiseEyebrows"@en ; skos:notation "RaiseEyebrows" ; skos:definition "The value \"RaiseEyebrows\" of Behaviour."@en .
+pgm:BehaviourNameFrown a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Frown"@en ; skos:notation "Frown" ; skos:definition "The value \"Frown\" of Behaviour."@en .
+pgm:BehaviourNameShrug a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Shrug"@en ; skos:notation "Shrug" ; skos:definition "The value \"Shrug\" of Behaviour."@en .
+pgm:BehaviourNamePalmUp a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "PalmUp"@en ; skos:notation "PalmUp" ; skos:definition "The value \"PalmUp\" of Behaviour."@en .
+pgm:BehaviourNameHoldOut a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "HoldOut"@en ; skos:notation "HoldOut" ; skos:definition "The value \"HoldOut\" of Behaviour."@en .
+pgm:BehaviourNameStopPalm a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "StopPalm"@en ; skos:notation "StopPalm" ; skos:definition "The value \"StopPalm\" of Behaviour."@en .
+pgm:BehaviourNameStroke a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Stroke"@en ; skos:notation "Stroke" ; skos:definition "The value \"Stroke\" of Behaviour."@en .
+pgm:BehaviourNameTrace a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Trace"@en ; skos:notation "Trace" ; skos:definition "The value \"Trace\" of Behaviour."@en .
+pgm:BehaviourNameFrame a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "Frame"@en ; skos:notation "Frame" ; skos:definition "The value \"Frame\" of Behaviour."@en .
+pgm:BehaviourNameLeanForward a owl:NamedIndividual, pgm:BehaviourName ; rdfs:label "LeanForward"@en ; skos:notation "LeanForward" ; skos:definition "The value \"LeanForward\" of Behaviour."@en .
+pgm:BodyPartEyes a owl:NamedIndividual, pgm:BodyPart ; rdfs:label "Eyes"@en ; skos:notation "Eyes" ; skos:definition "The value \"Eyes\" of Body Part."@en .
+pgm:BodyPartHead a owl:NamedIndividual, pgm:BodyPart ; rdfs:label "Head"@en ; skos:notation "Head" ; skos:definition "The value \"Head\" of Body Part."@en .
+pgm:BodyPartFace a owl:NamedIndividual, pgm:BodyPart ; rdfs:label "Face"@en ; skos:notation "Face" ; skos:definition "The value \"Face\" of Body Part."@en .
+pgm:BodyPartShoulders a owl:NamedIndividual, pgm:BodyPart ; rdfs:label "Shoulders"@en ; skos:notation "Shoulders" ; skos:definition "The value \"Shoulders\" of Body Part."@en .
+pgm:BodyPartLeftHand a owl:NamedIndividual, pgm:BodyPart ; rdfs:label "LeftHand"@en ; skos:notation "LeftHand" ; skos:definition "The value \"LeftHand\" of Body Part."@en .
+pgm:BodyPartRightHand a owl:NamedIndividual, pgm:BodyPart ; rdfs:label "RightHand"@en ; skos:notation "RightHand" ; skos:definition "The value \"RightHand\" of Body Part."@en .
+pgm:BodyPartBothHands a owl:NamedIndividual, pgm:BodyPart ; rdfs:label "BothHands"@en ; skos:notation "BothHands" ; skos:definition "The value \"BothHands\" of Body Part."@en .
+pgm:BodyPartTorso a owl:NamedIndividual, pgm:BodyPart ; rdfs:label "Torso"@en ; skos:notation "Torso" ; skos:definition "The value \"Torso\" of Body Part."@en .
+pgm:BodyPartWholeBody a owl:NamedIndividual, pgm:BodyPart ; rdfs:label "WholeBody"@en ; skos:notation "WholeBody" ; skos:definition "The value \"WholeBody\" of Body Part."@en .
+pgm:SpeechActAsserting a owl:NamedIndividual, pgm:SpeechAct ; rdfs:label "asserting"@en ; skos:notation "asserting" ; skos:definition "The value \"asserting\" of Speech Act."@en .
+pgm:SpeechActAsking a owl:NamedIndividual, pgm:SpeechAct ; rdfs:label "asking"@en ; skos:notation "asking" ; skos:definition "The value \"asking\" of Speech Act."@en .
+pgm:SpeechActRequesting a owl:NamedIndividual, pgm:SpeechAct ; rdfs:label "requesting"@en ; skos:notation "requesting" ; skos:definition "The value \"requesting\" of Speech Act."@en .
+pgm:SpeechActPromising a owl:NamedIndividual, pgm:SpeechAct ; rdfs:label "promising"@en ; skos:notation "promising" ; skos:definition "The value \"promising\" of Speech Act."@en .
+pgm:SpeechActDeclining a owl:NamedIndividual, pgm:SpeechAct ; rdfs:label "declining"@en ; skos:notation "declining" ; skos:definition "The value \"declining\" of Speech Act."@en .
+pgm:SpeechActAcknowledging a owl:NamedIndividual, pgm:SpeechAct ; rdfs:label "acknowledging"@en ; skos:notation "acknowledging" ; skos:definition "The value \"acknowledging\" of Speech Act."@en .
+pgm:SpeechActOther a owl:NamedIndividual, pgm:SpeechAct ; rdfs:label "other"@en ; skos:notation "other" ; skos:definition "The value \"other\" of Speech Act."@en .
+pgm:DiscourseRoleOpening a owl:NamedIndividual, pgm:DiscourseRole ; rdfs:label "opening"@en ; skos:notation "opening" ; skos:definition "The value \"opening\" of Discourse Role."@en .
+pgm:DiscourseRoleResponding a owl:NamedIndividual, pgm:DiscourseRole ; rdfs:label "responding"@en ; skos:notation "responding" ; skos:definition "The value \"responding\" of Discourse Role."@en .
+pgm:DiscourseRoleContinuing a owl:NamedIndividual, pgm:DiscourseRole ; rdfs:label "continuing"@en ; skos:notation "continuing" ; skos:definition "The value \"continuing\" of Discourse Role."@en .
+pgm:DiscourseRoleClosing a owl:NamedIndividual, pgm:DiscourseRole ; rdfs:label "closing"@en ; skos:notation "closing" ; skos:definition "The value \"closing\" of Discourse Role."@en .
+pgm:DiscourseRoleInterrupting a owl:NamedIndividual, pgm:DiscourseRole ; rdfs:label "interrupting"@en ; skos:notation "interrupting" ; skos:definition "The value \"interrupting\" of Discourse Role."@en .
+pgm:NonVerbalSoundLaughter a owl:NamedIndividual, pgm:NonVerbalSound ; rdfs:label "laughter"@en ; skos:notation "laughter" ; skos:definition "The value \"laughter\" of Non-verbal Sound."@en .
+pgm:NonVerbalSoundSigh a owl:NamedIndividual, pgm:NonVerbalSound ; rdfs:label "sigh"@en ; skos:notation "sigh" ; skos:definition "The value \"sigh\" of Non-verbal Sound."@en .
+pgm:NonVerbalSoundThroatClearing a owl:NamedIndividual, pgm:NonVerbalSound ; rdfs:label "throat_clearing"@en ; skos:notation "throat_clearing" ; skos:definition "The value \"throat_clearing\" of Non-verbal Sound."@en .
+pgm:NonVerbalSoundOther a owl:NamedIndividual, pgm:NonVerbalSound ; rdfs:label "other"@en ; skos:notation "other" ; skos:definition "The value \"other\" of Non-verbal Sound."@en .
+pgm:HumanCommandTypeOverride a owl:NamedIndividual, pgm:HumanCommandType ; rdfs:label "override"@en ; skos:notation "override" ; skos:definition "The value \"override\" of Human Command Type."@en .
+pgm:HumanCommandTypeConfirm a owl:NamedIndividual, pgm:HumanCommandType ; rdfs:label "confirm"@en ; skos:notation "confirm" ; skos:definition "The value \"confirm\" of Human Command Type."@en .
+pgm:HumanCommandTypeEscalate a owl:NamedIndividual, pgm:HumanCommandType ; rdfs:label "escalate"@en ; skos:notation "escalate" ; skos:definition "The value \"escalate\" of Human Command Type."@en .
+pgm:HumanCommandTypePause a owl:NamedIndividual, pgm:HumanCommandType ; rdfs:label "pause"@en ; skos:notation "pause" ; skos:definition "The value \"pause\" of Human Command Type."@en .
+pgm:HumanCommandTypeResume a owl:NamedIndividual, pgm:HumanCommandType ; rdfs:label "resume"@en ; skos:notation "resume" ; skos:definition "The value \"resume\" of Human Command Type."@en .
+pgm:HumanCommandTypeTerminate a owl:NamedIndividual, pgm:HumanCommandType ; rdfs:label "terminate"@en ; skos:notation "terminate" ; skos:definition "The value \"terminate\" of Human Command Type."@en .
+pgm:HumanCommandTypeInstruct a owl:NamedIndividual, pgm:HumanCommandType ; rdfs:label "instruct"@en ; skos:notation "instruct" ; skos:definition "The value \"instruct\" of Human Command Type."@en .
+pgm:UrgencyLow a owl:NamedIndividual, pgm:Urgency ; rdfs:label "low"@en ; skos:notation "low" ; skos:definition "The value \"low\" of Urgency."@en .
+pgm:UrgencyNormal a owl:NamedIndividual, pgm:Urgency ; rdfs:label "normal"@en ; skos:notation "normal" ; skos:definition "The value \"normal\" of Urgency."@en .
+pgm:UrgencyHigh a owl:NamedIndividual, pgm:Urgency ; rdfs:label "high"@en ; skos:notation "high" ; skos:definition "The value \"high\" of Urgency."@en .
+pgm:UrgencyCritical a owl:NamedIndividual, pgm:Urgency ; rdfs:label "critical"@en ; skos:notation "critical" ; skos:definition "The value \"critical\" of Urgency."@en .
+pgm:LifecycleTransitionNone a owl:NamedIndividual, pgm:LifecycleTransition ; rdfs:label "none"@en ; skos:notation "none" ; skos:definition "The value \"none\" of Lifecycle Transition."@en .
+pgm:LifecycleTransitionPaused a owl:NamedIndividual, pgm:LifecycleTransition ; rdfs:label "paused"@en ; skos:notation "paused" ; skos:definition "The value \"paused\" of Lifecycle Transition."@en .
+pgm:LifecycleTransitionResumed a owl:NamedIndividual, pgm:LifecycleTransition ; rdfs:label "resumed"@en ; skos:notation "resumed" ; skos:definition "The value \"resumed\" of Lifecycle Transition."@en .
+pgm:LifecycleTransitionTerminated a owl:NamedIndividual, pgm:LifecycleTransition ; rdfs:label "terminated"@en ; skos:notation "terminated" ; skos:definition "The value \"terminated\" of Lifecycle Transition."@en .
+pgm:DomainSubjectAudio a owl:NamedIndividual, pgm:DomainSubject ; rdfs:label "audio"@en ; skos:notation "audio" ; skos:definition "The value \"audio\" of Domain Subject."@en .
+pgm:DomainSubjectVisual a owl:NamedIndividual, pgm:DomainSubject ; rdfs:label "visual"@en ; skos:notation "visual" ; skos:definition "The value \"visual\" of Domain Subject."@en .
+pgm:DomainSubjectUser a owl:NamedIndividual, pgm:DomainSubject ; rdfs:label "user"@en ; skos:notation "user" ; skos:definition "The value \"user\" of Domain Subject."@en .
+pgm:DomainSubjectAva a owl:NamedIndividual, pgm:DomainSubject ; rdfs:label "ava"@en ; skos:notation "ava" ; skos:definition "The value \"ava\" of Domain Subject."@en .
+pgm:DomainSubjectContext a owl:NamedIndividual, pgm:DomainSubject ; rdfs:label "context"@en ; skos:notation "context" ; skos:definition "The value \"context\" of Domain Subject."@en .
+pgm:DomainSubjectPrompt a owl:NamedIndividual, pgm:DomainSubject ; rdfs:label "prompt"@en ; skos:notation "prompt" ; skos:definition "The value \"prompt\" of Domain Subject."@en .
+pgm:DomainSubjectPersonality a owl:NamedIndividual, pgm:DomainSubject ; rdfs:label "personality"@en ; skos:notation "personality" ; skos:definition "The value \"personality\" of Domain Subject."@en .
+pgm:DomainSubjectDeliberation a owl:NamedIndividual, pgm:DomainSubject ; rdfs:label "deliberation"@en ; skos:notation "deliberation" ; skos:definition "The value \"deliberation\" of Domain Subject."@en .
+pgm:ModalityStreamAudio a owl:NamedIndividual, pgm:ModalityStream ; rdfs:label "audio"@en ; skos:notation "audio" ; skos:definition "The value \"audio\" of Stream."@en .
+pgm:ModalityStreamVisual a owl:NamedIndividual, pgm:ModalityStream ; rdfs:label "visual"@en ; skos:notation "visual" ; skos:definition "The value \"visual\" of Stream."@en .
+pgm:ModalityStreamText a owl:NamedIndividual, pgm:ModalityStream ; rdfs:label "text"@en ; skos:notation "text" ; skos:definition "The value \"text\" of Stream."@en .
+pgm:ModalityStreamSpeech a owl:NamedIndividual, pgm:ModalityStream ; rdfs:label "speech"@en ; skos:notation "speech" ; skos:definition "The value \"speech\" of Stream."@en .
+pgm:PropositionKindReferentResolution a owl:NamedIndividual, pgm:PropositionKind ; rdfs:label "referent_resolution"@en ; skos:notation "referent_resolution" ; skos:definition "The value \"referent_resolution\" of Proposition Kind."@en .
+pgm:PropositionKindContextualFact a owl:NamedIndividual, pgm:PropositionKind ; rdfs:label "contextual_fact"@en ; skos:notation "contextual_fact" ; skos:definition "The value \"contextual_fact\" of Proposition Kind."@en .
+pgm:PropositionKindTimingGuidance a owl:NamedIndividual, pgm:PropositionKind ; rdfs:label "timing_guidance"@en ; skos:notation "timing_guidance" ; skos:definition "The value \"timing_guidance\" of Proposition Kind."@en .
+pgm:PropositionKindPhrasingConstraint a owl:NamedIndividual, pgm:PropositionKind ; rdfs:label "phrasing_constraint"@en ; skos:notation "phrasing_constraint" ; skos:definition "The value \"phrasing_constraint\" of Proposition Kind."@en .
+pgm:PAStatusAck a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "Ack"@en ; skos:notation "Ack" ; skos:definition "The value \"Ack\" of Process Action Status."@en .
+pgm:PAStatusClash a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "Clash"@en ; skos:notation "Clash" ; skos:definition "The value \"Clash\" of Process Action Status."@en ;
+    skos:closeMatch mmm:ProcessActionErrorClash .
+pgm:PAStatusFaultyReq a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "FaultyReq"@en ; skos:notation "FaultyReq" ; skos:definition "The value \"FaultyReq\" of Process Action Status."@en ;
+    skos:closeMatch mmm:ProcessActionErrorFaultyReq .
+pgm:PAStatusIncID a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "IncID"@en ; skos:notation "IncID" ; skos:definition "The value \"IncID\" of Process Action Status."@en ;
+    skos:closeMatch mmm:ProcessActionErrorIncID .
+pgm:PAStatusIncDQ a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "IncDQ"@en ; skos:notation "IncDQ" ; skos:definition "The value \"IncDQ\" of Process Action Status."@en ;
+    skos:closeMatch mmm:ProcessActionErrorIncDQ .
+pgm:PAStatusInsRights a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "InsRights"@en ; skos:notation "InsRights" ; skos:definition "The value \"InsRights\" of Process Action Status."@en ;
+    skos:closeMatch mmm:ProcessActionErrorInsRights .
+pgm:PAStatusInsValue a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "InsValue"@en ; skos:notation "InsValue" ; skos:definition "The value \"InsValue\" of Process Action Status."@en ;
+    skos:closeMatch mmm:ProcessActionErrorInsValue .
+pgm:PAStatusLocOOR a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "LocOOR"@en ; skos:notation "LocOOR" ; skos:definition "The value \"LocOOR\" of Process Action Status."@en ;
+    skos:closeMatch mmm:ProcessActionErrorLocOOR .
+pgm:PAStatusPostRef a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "PostRef"@en ; skos:notation "PostRef" ; skos:definition "The value \"PostRef\" of Process Action Status."@en ;
+    skos:closeMatch mmm:ProcessActionErrorPostRef .
+pgm:PAStatusQualNS a owl:NamedIndividual, pgm:PAStatus ; rdfs:label "QualNS"@en ; skos:notation "QualNS" ; skos:definition "The value \"QualNS\" of Process Action Status."@en ;
+    skos:closeMatch mmm:ProcessActionErrorQualNS .
