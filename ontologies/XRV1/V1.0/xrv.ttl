@@ -1,0 +1,526 @@
+@prefix xrv: <https://ontologies.mpai.community/XRV1/V1.0/xrv#> .
+@prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
+@prefix paf: <https://ontologies.mpai.community/PAF/V1.6/paf#> .
+@prefix ptf: <https://ontologies.mpai.community/PTF/V1.0/ptf#> .
+@prefix lrmoo: <http://iflastandards.info/ns/lrm/lrmoo/> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix schema: <https://schema.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/XRV1/V1.0/xrv> a owl:Ontology ; rdfs:label "Ontology of XRV-LTP V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/XRV1/V1.0/xrv> ; owl:versionInfo "1.0" ;
+    owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:imports <https://ontologies.mpai.community/PAF/V1.6/paf> ; owl:imports <https://ontologies.mpai.community/PTF/V1.0/ptf> ;
+    dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/> ; rdfs:comment "Specified by XRV-LTP V1.0, chapter Ontology: the live Performance. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6 and MPAI-PTF V1.0; LRMoo, CIDOC CRM and schema.org terms are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .
+
+xrv:Show a owl:Class ; rdfs:label "Show"@en ; skos:definition "The live theatrical performance in both the Real and Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    skos:closeMatch lrmoo:F31_Performance ;
+    skos:closeMatch schema:TheaterEvent ;
+    skos:relatedMatch schema:PerformingArtsEvent .
+xrv:Performance a owl:Class ; rdfs:label "Performance"@en ; skos:definition "The set of Performers and Objects (set pieces, staging, etc.) that are functional to theatrical production per the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Performer a owl:Class ; rdfs:label "Performer"@en ; skos:definition "A live actor performing on the Real Environment stage or represented by an avatar in the Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    skos:relatedMatch crm:E39_Actor ;
+    skos:relatedMatch schema:PerformanceRole .
+xrv:Participant a owl:Class ; rdfs:label "Participant"@en ; skos:definition "An attendee to the live theatrical performance within the Real and Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    skos:relatedMatch schema:Audience .
+xrv:Operator a owl:Class ; rdfs:label "Operator"@en ; skos:definition "A real or virtual human operating manual control consoles, including audio, lighting, video, and show control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    skos:relatedMatch crm:E39_Actor .
+xrv:Cue a owl:Class ; rdfs:label "Cue"@en ; skos:definition "A Data Type that consists of specific Cue Conditions and resulting Cue Actions that are triggered when these Cue Conditions are met."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:CueAction a owl:Class ; rdfs:label "Cue Action"@en ; skos:definition "Actions in the Real or Virtual Environment that are triggered when Cue Conditions are met including the next Cue Point."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:CueCondition a owl:Class ; rdfs:label "Cue Condition"@en ; skos:definition "One or more conditions, as defined by the Performance, Participant, and Operator Descriptors and Statuses upon which the associated Cue Action is executed."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:CuePoint a owl:Class ; rdfs:label "Cue Point"@en ; skos:definition "A pointer to the current (Real, Virtual, or Mixed) Cue ID in the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Act a owl:Class ; rdfs:label "Act"@en ; skos:definition "A part of the Cue List: the Cues of a Script are organised into Acts, the Acts into Scenes."@en ; dcterms:source "MPAI choice: named by the definition of Cue List"@en .
+xrv:ScriptScene a owl:Class ; rdfs:label "Scene (of a Script)"@en ; skos:definition "A part of an Act of the Cue List, organised into Scene Elements that are chronological and inseparable."@en ; dcterms:source "MPAI choice: named by the definition of Cue List; not the Scene of MPAI-OSD"@en .
+xrv:SceneElement a owl:Class ; rdfs:label "Scene Element"@en ; skos:definition "The chronological and inseparable parts of a Scene of the Cue List."@en ; dcterms:source "MPAI choice: named by the definition of Cue List"@en .
+xrv:Action a owl:Class ; rdfs:label "Action"@en ; skos:definition "A commanded experience in the Real and/or Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Environment a owl:Class ; rdfs:label "Environment"@en ; skos:definition "A portion of a real or a virtual world."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:XRVenue a owl:Class ; rdfs:label "XR Venue"@en ; skos:definition "A combination of Real or Virtual Environments addressed by MPAI-XRV Use Cases."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    skos:closeMatch schema:EventVenue ;
+    skos:relatedMatch crm:E53_Place .
+xrv:RealEnvironment a owl:Class ; rdfs:label "Real Environment"@en ; skos:definition "The real-world space hosting the live theatrical production."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:subClassOf xrv:Environment ;
+    skos:relatedMatch crm:E53_Place .
+xrv:VirtualEnvironment a owl:Class ; rdfs:label "Virtual Environment"@en ; skos:definition "The virtual-world space hosting the live theatrical production."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:subClassOf xrv:Environment ;
+    rdfs:subClassOf osd:VirtualSpace .
+xrv:ExtendedReality a owl:Class ; rdfs:label "Extended Reality"@en ; skos:definition "Any combination of Augmented Reality (AR), Virtual Reality (VR) and Mixed Reality (MR)."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    skos:notation "XR" .
+xrv:DomeDisplay a owl:Class ; rdfs:label "Dome Display"@en ; skos:definition "Wrap-around immersive display surrounding an audience, using a projection screen or LED panels, technically known as Spatial Augmented Reality."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Actuator a owl:Class ; rdfs:label "Actuator"@en ; skos:definition "A mechanism for modulating an experience in a real or virtual world."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Sensor a owl:Class ; rdfs:label "Sensor"@en ; skos:definition "A mechanism capturing data from a Real or Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Controller a owl:Class ; rdfs:label "Controller"@en ; skos:definition "A manual control interface in the Real or Virtual Environment for participants, performers, or operators."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Gesture a owl:Class ; rdfs:label "Gesture"@en ; skos:definition "The movement of the body or part of it, such as the head, arm, hand, and finger, often a complement to a vocal utterance."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Feature a owl:Class ; rdfs:label "Feature"@en ; skos:definition "An attribute of an object or a scene in a Real or Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:PersonalStatus a owl:Class ; rdfs:label "Personal Status"@en ; skos:definition "The combination of Cognitive State, Emotion, and Social Attitude. Specified by MPAI-MMC."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json> .
+xrv:CognitiveState a owl:Class ; rdfs:label "Cognitive State"@en ; skos:definition "An estimation of the internal status of a human or avatar or a group thereof reflecting their understanding of the Environment,."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Emotion a owl:Class ; rdfs:label "Emotion"@en ; skos:definition "An estimation of the internal status of a human or avatar or a group thereof resulting from their interaction with the Environment,."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:SocialAttitude a owl:Class ; rdfs:label "Social Attitude"@en ; skos:definition "An element of the internal status related to the way a human or avatar intends to position vis-à-vis the Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:VolumetricVisualData a owl:Class ; rdfs:label "Volumetric Visual Data"@en ; skos:definition "A set of samples representing the value of visual 3D data represented as textured meshes, points clouds, or UV + depth."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:RealEnvironmentData a owl:Class ; rdfs:label "Real Environment Data"@en ; skos:definition "A Data Type of the Real Environment."@en ; dcterms:source "MPAI choice: the first axis of the Data Types prefixed RE"@en .
+xrv:VirtualEnvironmentData a owl:Class ; rdfs:label "Virtual Environment Data"@en ; skos:definition "A Data Type of the Virtual Environment."@en ; dcterms:source "MPAI choice: the first axis of the Data Types prefixed VE"@en .
+xrv:DataIn a owl:Class ; rdfs:label "Data In"@en ; skos:definition "Commands and Data input from the Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:DataOut a owl:Class ; rdfs:label "Data Out"@en ; skos:definition "Commands and Data output to the Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:OperatorDescriptors a owl:Class ; rdfs:label "Operator Descriptors"@en ; skos:definition "Data pertaining to all manual control consoles within the Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:OperatorStatus a owl:Class ; rdfs:label "Operator Status"@en ; skos:definition "Data interpreting all manual control consoles within the Environment according to the current Cue Point Conditions."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:ParticipantDescriptors a owl:Class ; rdfs:label "Participant Descriptors"@en ; skos:definition "Data pertaining to Participants within the Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:ParticipantStatus a owl:Class ; rdfs:label "Participant Status"@en ; skos:definition "Data interpreting all Participant activities within the Environment relevant to the current Cue Point Conditions."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:PerformanceDescriptors a owl:Class ; rdfs:label "Performance Descriptors"@en ; skos:definition "Data pertaining to the Performance within the Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:PerformanceStatus a owl:Class ; rdfs:label "Performance Status"@en ; skos:definition "Data interpreting all Performer and Object activities within the Environment relevant to the current Cue Point Conditions."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:VenueSpecification a owl:Class ; rdfs:label "Venue Specification"@en ; skos:definition "The specification of the venue and of all its experiential technologies."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> .
+xrv:Console a owl:Class ; rdfs:label "Console"@en ; skos:definition "The commands issued by an Operator from a manual control console: audio, lighting, video or show control."@en ; dcterms:source "MPAI choice: the common class of the four Console Data Types, from the definition of Operator"@en .
+xrv:Behaviour a owl:Class ; rdfs:label "Behaviour"@en ; skos:definition "The ensemble of Data describing the Audio or Visual behaviour of a human or a group of humans in the context of a Show."@en ; dcterms:source "MPAI choice: the common class of Audio and Visual Behaviour"@en .
+xrv:ActionTable a owl:Class ; rdfs:label "Action Table"@en ; skos:definition "The Action Table consists of Venue-specific commands required to achieve a desired Action in the Venue per the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/action-table/> ;
+    skos:notation "XRV-ATB" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ActionTable.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:AudioBehaviour a owl:Class ; rdfs:label "Audio Behaviour"@en ; skos:definition "The ensemble of Data describing the Audio behaviour of a human or a group of humans in the context of a Show."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/audio-behaviour/> ;
+    rdfs:subClassOf xrv:Behaviour ;
+    skos:notation "XRV-ABH" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/AudioBehaviour.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:TextObject ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:AudioConsole a owl:Class ; rdfs:label "Audio Console"@en ; skos:definition "Audio Console contains the commands issued by an Operator on an audio (e.g., DJ) console of the Real or Virtual Environment: the master volume and, for each audio track, its selection, volume, routing, and effects."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/audio-console/> ;
+    rdfs:subClassOf xrv:Console ;
+    skos:notation "XRV-AUC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/AudioConsole.json> ;
+    dcterms:requires osd:PointOfView ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:BiometricSynchrony a owl:Class ; rdfs:label "Biometric Synchrony"@en ; skos:definition "Biometric Synchrony expresses how synchronised the biometric signals of the members of a group of Performers or Participants are."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/biometric-synchrony/> ;
+    skos:notation "XRV-BMS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/BiometricSynchrony.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:ControlObject a owl:Class ; rdfs:label "Control Object"@en ; skos:definition "Control Object refers to Data representing information sent to control or operate a device. ML Model Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats and Attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/control-object/> ;
+    rdfs:subClassOf osd:DataObject ;
+    skos:notation "XRV-CTO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ControlObject.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpaceTime ;
+    dcterms:requires ptf:DataExchangeMetadata ;
+    dcterms:requires <https://schemas.mpai.community/TFA/V1.5/data/ControlQualifier.json> .
+xrv:CueList a owl:Class ; rdfs:label "Cue List"@en ; skos:definition "Cue List is the part of the Script that lists all Cues. Each Cue is Real, Virtual, or Mixed and carries the Cue Conditions that must be met (Performance, Participant, and Operator Descriptors and Status), the Actions to be executed in the Real and Virtual Environments when they are met, and the next Cue."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/cue-list/> ;
+    skos:notation "XRV-CLS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/CueList.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:DanceObject a owl:Class ; rdfs:label "Dance Object"@en ; skos:definition "Data representing information sent about a dancing Entity or a group of Entities together with additional information for use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/dance-object/> ;
+    rdfs:subClassOf osd:DataObject ;
+    skos:notation "XRV-DCO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/DanceObject.json> ;
+    skos:relatedMatch schema:DanceEvent ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata ;
+    dcterms:requires <https://schemas.mpai.community/TFA/V1.5/data/DanceQualifier.json> .
+xrv:Event a owl:Class ; rdfs:label "Event"@en ; skos:definition "An occurrence during a Show that is relevant to the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/event/> ;
+    skos:notation "XRV-EVT" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/Event.json> ;
+    skos:relatedMatch crm:E5_Event ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires osd:MultimodalSceneDescriptors ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires paf:PortableAvatar ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:GestureAttributes a owl:Class ; rdfs:label "Gesture Attributes"@en ; skos:definition "Gesture Attributes (XRV-GSA) is the list of gestures of Performers and Participants that can be reported by Descriptors and Status."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json> .
+xrv:LightingConsole a owl:Class ; rdfs:label "Lighting Console"@en ; skos:definition "Lighting Console contains the commands issued by an Operator on a lighting console of the Real or Virtual Environment: the lighting cue number, the master dimmer and, for each light fixture, its settings."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/lighting-console/> ;
+    rdfs:subClassOf xrv:Console ;
+    skos:notation "XRV-LTC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/LightingConsole.json> ;
+    dcterms:requires <https://schemas.mpai.community/CVE/V1.0/data/LightSource.json> ;
+    dcterms:requires osd:PointOfView ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpaceTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:MetaverseObject a owl:Class ; rdfs:label "Metaverse Object"@en ; skos:definition "Metaverse Object refers to Data representing information obtained from a metaverse. Metaverse Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats and Attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/metaverse-object/> ;
+    rdfs:subClassOf osd:DataObject ;
+    skos:notation "XRV-MVO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/MetaverseObject.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata ;
+    dcterms:requires <https://schemas.mpai.community/TFA/V1.5/data/MetaverseQualifier.json> .
+xrv:ParticipantData a owl:Class ; rdfs:label "Participant Data"@en ; skos:definition "Participant Data contain non-identifying information about each Participant. Participant Data reflecting Participant history is loaded into the system and modified as Performance evolves and is output by the Action Generation AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/participant-data/> ;
+    skos:notation "XRV-PTD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ParticipantData.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:REDataIn a owl:Class ; rdfs:label "RE Data In"@en ; skos:definition "Real Environment Data In (RE Data In) consists of a wide variety of Data Types extracted from the Real Environment (as specified by Qualifiers) including the Performance (Performers and associated objects including stage or performance set), Participants, and Operators and any Control Data issued by them."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-data-in/> ;
+    rdfs:subClassOf xrv:RealEnvironmentData ;
+    rdfs:subClassOf xrv:DataIn ;
+    skos:notation "XRV-RDI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REDataIn.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires osd:ThreeDModelObject ;
+    dcterms:requires osd:AudioObject ;
+    dcterms:requires osd:LiDARObject ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:VisualObject ;
+    dcterms:requires paf:MoCapObject ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:REDataOut a owl:Class ; rdfs:label "RE Data Out"@en ; skos:definition "RE Data Out includes data and commands generated from the Action Generation AIM and formatted per the RE Venue Specification, and includes data and commands as required to create a user experience within the Real Environment per the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-data-out/> ;
+    rdfs:subClassOf xrv:RealEnvironmentData ;
+    rdfs:subClassOf xrv:DataOut ;
+    skos:notation "XRV-RDO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REDataOut.json> ;
+    dcterms:requires osd:ThreeDModelObject ;
+    dcterms:requires osd:AudioObject ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:VisualObject ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:REOperatorDescriptors a owl:Class ; rdfs:label "RE Operator Descriptors"@en ; skos:definition "RE Operator Descriptors include data pertaining to all identified operator consoles or interfaces within the Real Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-descriptors/> ;
+    rdfs:subClassOf xrv:RealEnvironmentData ;
+    rdfs:subClassOf xrv:OperatorDescriptors ;
+    skos:notation "XRV-ROD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REOperatorDescriptors.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:REOperatorStatus a owl:Class ; rdfs:label "RE Operator Status"@en ; skos:definition "The focused status data obtained by observing specific Operator Commands (via Operator Descriptors) from Audio, Video, Show, and Lighting consoles from the Real Environment, as required by the Action Generation AIM to service the current Cue Point."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/> ;
+    rdfs:subClassOf xrv:RealEnvironmentData ;
+    rdfs:subClassOf xrv:OperatorStatus ;
+    skos:notation "XRV-ROS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:REParticipantDescriptors a owl:Class ; rdfs:label "RE Participant Descriptors"@en ; skos:definition "Descriptors that are based on RE Data In from Participants and Controllers in the Real Environment and have a form that is suitable for Interpretation (e.g., Position and Orientation, Face and Gestures, Controller Data). The theatre may be split into two or more sections. Participants may be captured by one or more video cameras and one or more m"@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-participant-descriptors/> ;
+    rdfs:subClassOf xrv:RealEnvironmentData ;
+    rdfs:subClassOf xrv:ParticipantDescriptors ;
+    skos:notation "XRV-RTD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REParticipantDescriptors.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json> ;
+    dcterms:requires osd:MultimodalSceneDescriptors ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires paf:BodyDescriptorsObject ;
+    dcterms:requires paf:FaceDescriptorsObject ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:REParticipantStatus a owl:Class ; rdfs:label "RE Participant Status"@en ; skos:definition "The focused status data obtained by interpreting the individual and collective behaviour of Participants in the Real Environment Descriptors, per the current Cue Point as required by the Action Generation AIM to service the current cue point."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-participant-status/> ;
+    rdfs:subClassOf xrv:RealEnvironmentData ;
+    rdfs:subClassOf xrv:ParticipantStatus ;
+    skos:notation "XRV-RTS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REParticipantStatus.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json> ;
+    dcterms:requires <https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json> ;
+    dcterms:requires osd:MultimodalSceneDescriptors ;
+    dcterms:requires osd:Orientation ;
+    dcterms:requires osd:Position ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:REPerformanceDescriptors a owl:Class ; rdfs:label "RE Performance Descriptors"@en ; skos:definition "Descriptors that are based on RE Data In from the scene, Performers, Objects, Controllers, and Cameras in the Real Environment and have a form that is suitable for Interpretation (e.g., Position and Orientation, Face and Gestures, Controller Data)."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-performance-descriptors/> ;
+    rdfs:subClassOf xrv:RealEnvironmentData ;
+    rdfs:subClassOf xrv:PerformanceDescriptors ;
+    skos:notation "XRV-RFD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REPerformanceDescriptors.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json> ;
+    dcterms:requires osd:AudioObject ;
+    dcterms:requires osd:MultimodalSceneDescriptors ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires osd:SpeechObject ;
+    dcterms:requires osd:VisualObject ;
+    dcterms:requires paf:BodyDescriptorsObject ;
+    dcterms:requires paf:FaceDescriptorsObject ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:REPerformanceStatus a owl:Class ; rdfs:label "RE Performance Status"@en ; skos:definition "The focused status data obtained from the scene and individual and collective behaviour of Performers in the Real Environment by interpreting their Descriptors, per the current Cue Point Conditions, including behaviours as required by the Action Generation AIM to service the current Cue Point."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-performance-status/> ;
+    rdfs:subClassOf xrv:RealEnvironmentData ;
+    rdfs:subClassOf xrv:PerformanceStatus ;
+    skos:notation "XRV-RFS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REPerformanceStatus.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json> ;
+    dcterms:requires <https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json> ;
+    dcterms:requires osd:ThreeDModelObject ;
+    dcterms:requires osd:AudioObject ;
+    dcterms:requires osd:MultimodalSceneDescriptors ;
+    dcterms:requires osd:Orientation ;
+    dcterms:requires osd:Position ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires osd:VisualObject ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:REVenueSpecification a owl:Class ; rdfs:label "RE Venue Specification"@en ; skos:definition "An input to the Environment Description and the Real Experience Generation AIMs expressed as 3D Model Scene Descriptors that define the venue's unique physical structure, position, and orientation of fixed objects plus an inventory of 3D Model Objects which do not have a specific position in the Venue. In addition, each object within the 3D Model"@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-venue-specification/> ;
+    rdfs:subClassOf xrv:RealEnvironmentData ;
+    rdfs:subClassOf xrv:VenueSpecification ;
+    skos:notation "XRV-RVS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REVenueSpecification.json> ;
+    dcterms:requires osd:ThreeDModelObject ;
+    dcterms:requires osd:ThreeDModelSceneDescriptors ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:Script a owl:Class ; rdfs:label "Script"@en ; skos:definition "A machine-readable functional description of the entire show performance and expected participant reactions. It consists of Script Data plus a Cue List with Real, Virtual, and Mixed Cue. Each Cue contains a list of Cue Conditions and an associated Action in the Real and/or Virtual Environment and a Next Cue required for show advancement and branc"@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script/> ;
+    skos:notation "XRV-SCR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/Script.json> ;
+    skos:relatedMatch crm:E29_Design_or_Procedure ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:ScriptVenueAssociations a owl:Class ; rdfs:label "Script-Venue Associations"@en ; skos:definition "Metadata that associates measurable elements of the Script (e.g., characters, objects, participants, operator consoles) with data sources specific to the Real and Virtual Venue, as defined by the Qualifiers in the Venue Specification. (Definitions: Association - Metadata that associates measurable elements of the Script (e.g., characters, objects, participants, operator consoles) with data sources specific to the Real and Virtual Venue, as defined by the Qualifiers in the Venue Specification.)"@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script-venue-associations/> ;
+    skos:notation "XRV-SVA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ScriptVenueAssociations.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:SeatOccupation a owl:Class ; rdfs:label "Seat Occupation"@en ; skos:definition "The digital representation of the spatial arrangements of seats in a theatre."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/seat-occupation/> ;
+    skos:notation "XRV-SOC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/SeatOccupation.json> ;
+    skos:relatedMatch schema:Seat ;
+    dcterms:requires osd:PointOfView ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:ShowConsole a owl:Class ; rdfs:label "Show Console"@en ; skos:definition "Show Console contains the commands issued by an Operator on the show-control console of the Real or Virtual Environment to drive the stage and theatre effects."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/> ;
+    rdfs:subClassOf xrv:Console ;
+    skos:notation "XRV-SHC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json> ;
+    dcterms:requires <https://schemas.mpai.community/CVE/V1.0/data/LightSource.json> ;
+    dcterms:requires osd:PointOfView ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:ShowDescriptors a owl:Class ; rdfs:label "Show Descriptors"@en ; skos:definition "The ensemble of all Performance, Participant, and Operator Descriptors and Status from both the Real and Virtual Environment as required for Real and Virtual Experience Generation AIMs."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-descriptors/> ;
+    skos:notation "XRV-SHD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ShowDescriptors.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VEDataIn a owl:Class ; rdfs:label "VE Data In"@en ; skos:definition "Virtual Environment Data In (VE Data In) consists of a variety of Data Types extracted from the Virtual Environment via the Metaverse API including the Performance (Performers and objects including stage or performance set), Participants, and Operators."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/ve-data-in/> ;
+    rdfs:subClassOf xrv:VirtualEnvironmentData ;
+    rdfs:subClassOf xrv:DataIn ;
+    skos:notation "XRV-VDI" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VEDataIn.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VEDataOut a owl:Class ; rdfs:label "VE Data Out"@en ; skos:definition "VE Data Out includes data and commands generated from the Action Generation AIM and formatted per the VE Venue Specification, and includes data and commands as required to create a user experience within the Virtual Environment per the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/ve-data-out/> ;
+    rdfs:subClassOf xrv:VirtualEnvironmentData ;
+    rdfs:subClassOf xrv:DataOut ;
+    skos:notation "XRV-VDO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VEDataOut.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VEOperatorDescriptors a owl:Class ; rdfs:label "VE Operator Descriptors"@en ; skos:definition "VE Operator Descriptors include data pertaining to all identified operator consoles or interfaces within the Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/ve-operator-descriptors/> ;
+    rdfs:subClassOf xrv:VirtualEnvironmentData ;
+    rdfs:subClassOf xrv:OperatorDescriptors ;
+    skos:notation "XRV-VOD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VEOperatorDescriptors.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VEOperatorStatus a owl:Class ; rdfs:label "VE Operator Status"@en ; skos:definition "The focused status data obtained by observing specific Operator Descriptors from Audio, Video, Show, and Lighting consoles in the Virtual Environment, as required by the Action Generation AIM to service the current Cue Point."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/ve-operator-status/> ;
+    rdfs:subClassOf xrv:VirtualEnvironmentData ;
+    rdfs:subClassOf xrv:OperatorStatus ;
+    skos:notation "XRV-VOS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VEOperatorStatus.json> ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VEParticipantDescriptors a owl:Class ; rdfs:label "VE Participant Descriptors"@en ; skos:definition "Descriptors that are based on VE Data In from avatars, objects and controllers in the Virtual Environment and have a form that is suitable for Interpretation (e.g., Position and Orientation, Avatar Face and Gestures, Controller Data)."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/ve-participant-descriptors/> ;
+    rdfs:subClassOf xrv:VirtualEnvironmentData ;
+    rdfs:subClassOf xrv:ParticipantDescriptors ;
+    skos:notation "XRV-VTD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VEParticipantDescriptors.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json> ;
+    dcterms:requires osd:MultimodalSceneDescriptors ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires paf:PortableAvatar ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VEParticipantStatus a owl:Class ; rdfs:label "VE Participant Status"@en ; skos:definition "The focused status data obtained by observing the individual and collective behaviour of Participants in the Virtual Environment by interpreting the descriptors, per the current Cue Point, including behaviour, Emotion, Cognitive State, and Social Attitude, as needed by the Action Generation AIM to service the current Cue Point. 2. Functional Requ"@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/ve-participant-status/> ;
+    rdfs:subClassOf xrv:VirtualEnvironmentData ;
+    rdfs:subClassOf xrv:ParticipantStatus ;
+    skos:notation "XRV-VTS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VEParticipantStatus.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json> ;
+    dcterms:requires <https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json> ;
+    dcterms:requires osd:MultimodalSceneDescriptors ;
+    dcterms:requires osd:Orientation ;
+    dcterms:requires osd:Position ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VEPerformanceDescriptors a owl:Class ; rdfs:label "VE Performance Descriptors"@en ; skos:definition "Descriptors that are based on VE Data In from the scene, Performers, Objects, Controllers, and Cameras in the Virtual Environment and have a form that is suitable for Interpretation (e.g., avatar Position and Orientation, Face and Gestures, Controller Data)."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/ve-performance-descriptors/> ;
+    rdfs:subClassOf xrv:VirtualEnvironmentData ;
+    rdfs:subClassOf xrv:PerformanceDescriptors ;
+    skos:notation "XRV-VFD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VEPerformanceDescriptors.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json> ;
+    dcterms:requires osd:ThreeDModelObject ;
+    dcterms:requires osd:AudioObject ;
+    dcterms:requires osd:MultimodalSceneDescriptors ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires osd:SpeechObject ;
+    dcterms:requires paf:PortableAvatar ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VEPerformanceStatus a owl:Class ; rdfs:label "VE Performance Status"@en ; skos:definition "The focused status data obtained by observing the individual and collective behaviour of Performers and Objects in the Virtual Environment by interpreting the descriptors, per the current Cue Point. including object and performer Behaviours and Personal Status (Emotion, Cognitive State, and Social Attitude), as needed by .he Action Generation AIM"@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/ve-performance-status/> ;
+    rdfs:subClassOf xrv:VirtualEnvironmentData ;
+    rdfs:subClassOf xrv:PerformanceStatus ;
+    skos:notation "XRV-VFS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VEPerformanceStatus.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json> ;
+    dcterms:requires <https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json> ;
+    dcterms:requires <https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json> ;
+    dcterms:requires osd:ThreeDModelObject ;
+    dcterms:requires osd:AudioObject ;
+    dcterms:requires osd:MultimodalSceneDescriptors ;
+    dcterms:requires osd:Orientation ;
+    dcterms:requires osd:Position ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires paf:PortableAvatar ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VEVenueSpecification a owl:Class ; rdfs:label "VE Venue Specification"@en ; skos:definition "An input to the Environment Description and the Virtual Experience Generation AIMs defining protocols, data, metadata, and command structures for the specific Virtual Environment Venue. An input to the Environment Description and the Real Experience Generation AIMs expressed as 3D Model Scene Descriptors that define the venue’s unique physical st"@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/ve-venue-specification/> ;
+    rdfs:subClassOf xrv:VirtualEnvironmentData ;
+    rdfs:subClassOf xrv:VenueSpecification ;
+    skos:notation "XRV-VVS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VEVenueSpecification.json> ;
+    dcterms:requires osd:ThreeDModelObject ;
+    dcterms:requires osd:ThreeDModelSceneDescriptors ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VideoConsole a owl:Class ; rdfs:label "Video Console"@en ; skos:definition "Video Console contains the commands issued by an Operator on a video (e.g., VJ) console of the Real or Virtual Environment: the global volume and luminance and, for each video clip or source, its selection, volume, routing, camera commands, tonality control, and effects."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/> ;
+    rdfs:subClassOf xrv:Console ;
+    skos:notation "XRV-VIC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json> ;
+    dcterms:requires osd:PointOfView ;
+    dcterms:requires osd:Position ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:VisualBehaviour a owl:Class ; rdfs:label "Visual Behaviour"@en ; skos:definition "The ensemble of Data describing the Visual behaviour of a human or a group of humans in the context of a Show."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/visual-behaviour/> ;
+    rdfs:subClassOf xrv:Behaviour ;
+    skos:notation "XRV-VBH" ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VisualBehaviour.json> ;
+    dcterms:requires osd:PointOfView ;
+    dcterms:requires osd:SimpleTime ;
+    dcterms:requires osd:SpatialAttitude ;
+    dcterms:requires ptf:DataExchangeMetadata .
+xrv:GestureType a owl:Class ; rdfs:label "Gesture Type"@en ; skos:definition "A gesture the Gesture Attributes list."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json> .
+xrv:ShowControl a owl:Class ; rdfs:label "Show Control"@en ; skos:definition "The command of the show control console to the Cue List."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json> .
+xrv:PlaybackControl a owl:Class ; rdfs:label "Playback Control"@en ; skos:definition "The playback command of the video console."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json> .
+xrv:SpecialEffect a owl:Class ; rdfs:label "Special Effect"@en ; skos:definition "An effect the show console fires."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json> .
+xrv:LightingProtocol a owl:Class ; rdfs:label "Lighting Protocol"@en ; skos:definition "The protocol by which the lighting fixtures of the Real Environment are controlled."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-venue-specification/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REVenueSpecification.json> .
+xrv:ScriptObjectType a owl:Class ; rdfs:label "Script Object Type"@en ; skos:definition "Whether an Object of the Script moves by itself or not."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/Script.json> .
+
+xrv:follows a owl:ObjectProperty ; rdfs:label "follows"@en ; skos:definition "A Show follows its Script, the machine-readable functional description of the entire show performance and expected participant reactions."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Show ;
+    rdfs:range xrv:Script .
+xrv:takesPlaceIn a owl:ObjectProperty ; rdfs:label "takes place in"@en ; skos:definition "A Show is the live theatrical performance in both the Real and the Virtual Environment of an XR Venue."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Show ;
+    rdfs:range xrv:XRVenue .
+xrv:combines a owl:ObjectProperty ; rdfs:label "combines"@en ; skos:definition "An XR Venue is a combination of Real or Virtual Environments."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:XRVenue ;
+    rdfs:range xrv:Environment .
+xrv:hasPerformance a owl:ObjectProperty ; rdfs:label "has Performance"@en ; skos:definition "The Performance - Performers and Objects - functional to the Show per the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Show ;
+    rdfs:range xrv:Performance .
+xrv:hasPerformer a owl:ObjectProperty ; rdfs:label "has Performer"@en ; skos:definition "The Performance is the set of Performers and Objects functional to theatrical production per the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Performance ;
+    rdfs:range xrv:Performer .
+xrv:representedBy a owl:ObjectProperty ; rdfs:label "is represented by"@en ; skos:definition "A Performer acts on the Real Environment stage or is represented by an avatar in the Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Performer ;
+    rdfs:range paf:Avatar .
+xrv:attendedBy a owl:ObjectProperty ; rdfs:label "is attended by"@en ; skos:definition "Participants attend the live theatrical performance within the Real and Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Show ;
+    rdfs:range xrv:Participant .
+xrv:operatedBy a owl:ObjectProperty ; rdfs:label "is operated by"@en ; skos:definition "An Operator operates the manual control consoles: audio, lighting, video and show control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Console ;
+    rdfs:range xrv:Operator .
+xrv:hasCueList a owl:ObjectProperty ; rdfs:label "has Cue List"@en ; skos:definition "The Cue List is the part of the Script that lists its Cues."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/cue-list/> ;
+    rdfs:domain xrv:Script ;
+    rdfs:range xrv:CueList .
+xrv:hasAct a owl:ObjectProperty ; rdfs:label "has Act"@en ; skos:definition "The Cues of a Script are typically organised into multiple Acts."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:CueList ;
+    rdfs:range xrv:Act .
+xrv:hasScene a owl:ObjectProperty ; rdfs:label "has Scene"@en ; skos:definition "The Acts are organised into multiple Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Act ;
+    rdfs:range xrv:ScriptScene .
+xrv:hasSceneElement a owl:ObjectProperty ; rdfs:label "has Scene Element"@en ; skos:definition "The Scenes are organised into multiple Scene Elements that are chronological and inseparable."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:ScriptScene ;
+    rdfs:range xrv:SceneElement .
+xrv:hasCue a owl:ObjectProperty ; rdfs:label "has Cue"@en ; skos:definition "A Cue List lists all Cues in a Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:CueList ;
+    rdfs:range xrv:Cue .
+xrv:hasCondition a owl:ObjectProperty ; rdfs:label "has Condition"@en ; skos:definition "A Cue consists of specific Cue Conditions and resulting Cue Actions."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Cue ;
+    rdfs:range xrv:CueCondition .
+xrv:triggers a owl:ObjectProperty ; rdfs:label "triggers"@en ; skos:definition "The Cue Actions are triggered when the Cue Conditions are met, including the next Cue Point."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Cue ;
+    rdfs:range xrv:CueAction .
+xrv:pointsTo a owl:ObjectProperty ; rdfs:label "points to"@en ; skos:definition "A Cue Point is a pointer to the current Cue ID in the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:CuePoint ;
+    rdfs:range xrv:Cue .
+xrv:callsOut a owl:ObjectProperty ; rdfs:label "calls out"@en ; skos:definition "The Script calls out the Real and Virtual Actions."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:Script ;
+    rdfs:range xrv:Action .
+xrv:lists a owl:ObjectProperty ; rdfs:label "lists the commands of"@en ; skos:definition "The Action Table is the list of commands and data needed to execute all Real and Virtual Actions called out in the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:ActionTable ;
+    rdfs:range xrv:Action .
+xrv:conditionedBy a owl:ObjectProperty ; rdfs:label "is conditioned by"@en ; skos:definition "Cue Conditions are defined by the Performance, Participant and Operator Descriptors and Statuses."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:CueCondition .
+xrv:combinesStatus a owl:ObjectProperty ; rdfs:label "combines"@en ; skos:definition "Personal Status is the combination of Cognitive State, Emotion and Social Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:PersonalStatus .
+xrv:associates a owl:ObjectProperty ; rdfs:label "associates"@en ; skos:definition "Associations relate measurable elements of the Script (characters, objects, participants, operator consoles) with data sources of the Real and Virtual Venue."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:ScriptVenueAssociations ;
+    rdfs:range xrv:Script .
+xrv:occursDuring a owl:ObjectProperty ; rdfs:label "occurs during"@en ; skos:definition "An Event is an occurrence during a Show that is relevant to the Script."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/event/> ;
+    rdfs:domain xrv:Event ;
+    rdfs:range xrv:Show .
+xrv:ensembleOf a owl:ObjectProperty ; rdfs:label "is the ensemble of"@en ; skos:definition "Show Descriptors are the ensemble of all Performance, Participant and Operator Descriptors and Status from both the Real and Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:ShowDescriptors .
+xrv:specifies a owl:ObjectProperty ; rdfs:label "specifies"@en ; skos:definition "A Venue Specification specifies the venue and all its experiential technologies."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/definitions/> ;
+    rdfs:domain xrv:VenueSpecification ;
+    rdfs:range xrv:Environment .
+
+xrv:GestureTypeRaisingArms a owl:NamedIndividual, xrv:GestureType ; rdfs:label "Raising arms"@en ; skos:notation "Raising arms" ; skos:definition "The value \"Raising arms\" of Gesture Type."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json> .
+xrv:GestureTypeWaving a owl:NamedIndividual, xrv:GestureType ; rdfs:label "Waving"@en ; skos:notation "Waving" ; skos:definition "The value \"Waving\" of Gesture Type."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json> .
+xrv:GestureTypeJumping a owl:NamedIndividual, xrv:GestureType ; rdfs:label "Jumping"@en ; skos:notation "Jumping" ; skos:definition "The value \"Jumping\" of Gesture Type."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json> .
+xrv:GestureTypePointingToADirection a owl:NamedIndividual, xrv:GestureType ; rdfs:label "Pointing to a direction"@en ; skos:notation "Pointing to a direction" ; skos:definition "The value \"Pointing to a direction\" of Gesture Type."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json> .
+xrv:GestureTypeDancing a owl:NamedIndividual, xrv:GestureType ; rdfs:label "Dancing"@en ; skos:notation "Dancing" ; skos:definition "The value \"Dancing\" of Gesture Type."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json> .
+xrv:ShowControlGo a owl:NamedIndividual, xrv:ShowControl ; rdfs:label "Go"@en ; skos:notation "Go" ; skos:definition "The value \"Go\" of Show Control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json> .
+xrv:ShowControlHold a owl:NamedIndividual, xrv:ShowControl ; rdfs:label "Hold"@en ; skos:notation "Hold" ; skos:definition "The value \"Hold\" of Show Control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json> .
+xrv:ShowControlSkip a owl:NamedIndividual, xrv:ShowControl ; rdfs:label "Skip"@en ; skos:notation "Skip" ; skos:definition "The value \"Skip\" of Show Control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json> .
+xrv:ShowControlBack a owl:NamedIndividual, xrv:ShowControl ; rdfs:label "Back"@en ; skos:notation "Back" ; skos:definition "The value \"Back\" of Show Control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json> .
+xrv:PlaybackControlPlay a owl:NamedIndividual, xrv:PlaybackControl ; rdfs:label "Play"@en ; skos:notation "Play" ; skos:definition "The value \"Play\" of Playback Control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json> .
+xrv:PlaybackControlPause a owl:NamedIndividual, xrv:PlaybackControl ; rdfs:label "Pause"@en ; skos:notation "Pause" ; skos:definition "The value \"Pause\" of Playback Control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json> .
+xrv:PlaybackControlStop a owl:NamedIndividual, xrv:PlaybackControl ; rdfs:label "Stop"@en ; skos:notation "Stop" ; skos:definition "The value \"Stop\" of Playback Control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json> .
+xrv:PlaybackControlLoop a owl:NamedIndividual, xrv:PlaybackControl ; rdfs:label "Loop"@en ; skos:notation "Loop" ; skos:definition "The value \"Loop\" of Playback Control."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json> .
+xrv:SpecialEffectSnow a owl:NamedIndividual, xrv:SpecialEffect ; rdfs:label "Snow"@en ; skos:notation "Snow" ; skos:definition "The value \"Snow\" of Special Effect."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json> .
+xrv:SpecialEffectBubbles a owl:NamedIndividual, xrv:SpecialEffect ; rdfs:label "Bubbles"@en ; skos:notation "Bubbles" ; skos:definition "The value \"Bubbles\" of Special Effect."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json> .
+xrv:SpecialEffectConfetti a owl:NamedIndividual, xrv:SpecialEffect ; rdfs:label "Confetti"@en ; skos:notation "Confetti" ; skos:definition "The value \"Confetti\" of Special Effect."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json> .
+xrv:SpecialEffectCannons a owl:NamedIndividual, xrv:SpecialEffect ; rdfs:label "Cannons"@en ; skos:notation "Cannons" ; skos:definition "The value \"Cannons\" of Special Effect."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json> .
+xrv:LightingProtocolDmx a owl:NamedIndividual, xrv:LightingProtocol ; rdfs:label "DMX"@en ; skos:notation "DMX" ; skos:definition "The value \"DMX\" of Lighting Protocol."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-venue-specification/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REVenueSpecification.json> .
+xrv:LightingProtocolRdm a owl:NamedIndividual, xrv:LightingProtocol ; rdfs:label "RDM"@en ; skos:notation "RDM" ; skos:definition "The value \"RDM\" of Lighting Protocol."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-venue-specification/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/REVenueSpecification.json> .
+xrv:ScriptObjectTypeAutonomous a owl:NamedIndividual, xrv:ScriptObjectType ; rdfs:label "Autonomous"@en ; skos:notation "Autonomous" ; skos:definition "The value \"Autonomous\" of Script Object Type."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/Script.json> .
+xrv:ScriptObjectTypeStatic a owl:NamedIndividual, xrv:ScriptObjectType ; rdfs:label "Static"@en ; skos:notation "Static" ; skos:definition "The value \"Static\" of Script Object Type."@en ; dcterms:source <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/XRV1/V1.0/data/Script.json> .
