@@ -45,9 +45,10 @@ public sealed class CaoInTheLoop : IDisposable
 
     // cavId: the CAV's identity in its city (M3241), which FED sends its Full
     // Environment Descriptors with.
-    public CaoInTheLoop(Simulation sim, string? cavId = null)
+    public CaoInTheLoop(Simulation sim, string? cavId = null, Action<JsonObject>? settingsChange = null)
     {
         var all = JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Root, "AIMs", "aim-settings.json")))!.AsObject();
+        settingsChange?.Invoke(all);
         if (cavId is not null) all[AmsProvider.Fed] = new JsonObject { ["CAVID"] = cavId };
         all[MasProvider.Msa] = new JsonObject { ["InitialHeading"] = (sim.Path.At(0).Heading * 180 / Math.PI).ToString(System.Globalization.CultureInfo.InvariantCulture) };
         File.WriteAllText(settings, all.ToJsonString());

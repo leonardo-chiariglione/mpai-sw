@@ -20,7 +20,8 @@ public class CavStopLineTests
         var map = RoadMap.Grid(3).Named(CavDialogueTests.Places);
         var sim = new Simulation(map, map.FastestRoute("W00", "W21")!, [], seed: 7);
         sim.Mechanical(seed: 9);
-        using var cav = new CaoInTheLoop(sim);
+        // as the CAV of the MMM runs (Apps\CAV\CAO\Mmm): an unseen object close ahead kept 2 s
+        using var cav = new CaoInTheLoop(sim, settingsChange: all => { if (all[Mpai.Cav.Ess.EssProvider.Bed] is not System.Text.Json.Nodes.JsonObject) all[Mpai.Cav.Ess.EssProvider.Bed] = new System.Text.Json.Nodes.JsonObject(); all[Mpai.Cav.Ess.EssProvider.Bed]!["KeepFor"] = "2000"; });
         const string voice = "en_GB-alan-medium";
         var log = new List<string>();
         double? line = null, stoppedAt = null, lineGoneAt = null, goneOnAt = null; var said = 0; var agreed = false; var lastYes = -100.0; var saidLogged = 0;
@@ -37,8 +38,12 @@ public class CavStopLineTests
             // while it waits after the green: every 5 s what the CAV says, sees ahead and decides (the AMS Data of the step)
             if (lineGoneAt is not null && goneOnAt is null && steps % 50 == 0)
             {
-                var fed = cav.Data?.ToJsonString() ?? "";
-                log.Add($"{sim.Time:0.0} s: speed {sim.EgoSpeed:0.0}; said {string.Join(" / ", cav.Said.Skip(saidLogged))}; AMS Data {(fed.Length > 600 ? fed[..600] : fed)}");
+                var data = cav.Data?.DeepClone() as System.Text.Json.Nodes.JsonObject;
+                data?.Remove("Path");
+                if (data?["Trajectory"]?["Trajectory"] is System.Text.Json.Nodes.JsonArray tr && tr.Count > 0)
+                    data["Trajectory"] = string.Join(" ", tr.Select(p => $"{(double?)p?["ExpectedSpaceTime"]?["SpatialAttitude1"]?["Position"]?["CartPosition"]?[0]:0.0}@{(double?)p?["ExpectedSpaceTime"]?["SpatialAttitude1"]?["Position"]?["CartVelocity"]?[0]:0.00}").Take(60));
+                var fed = data?.ToJsonString() ?? "";
+                log.Add($"{sim.Time:0.0} s: speed {sim.EgoSpeed:0.0}; said {string.Join(" / ", cav.Said.Skip(saidLogged))}; AMS Data {(fed.Length > 2500 ? fed[..2500] : fed)}");
                 saidLogged = cav.Said.Count;
             }
             if (line is { } ll && sim.StopLines.ContainsKey("test") && sim.EgoS + Simulation.VehicleLength / 2 > ll) { log.Add($"{sim.Time:0.0} s: CROSSED the line at {sim.EgoSpeed:0.0} m/s"); break; }

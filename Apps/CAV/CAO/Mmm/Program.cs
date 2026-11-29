@@ -214,6 +214,7 @@ var reading = Task.Run(async () =>
 {
     string? told = null;
     var shown = new Dictionary<string, string>();
+    var halted = new HashSet<string>(); var stood = new HashSet<string>(); var greenTold = new HashSet<string>();   // the lights it said it stops at, stood still at, and set off from
     while (!moving.IsCancellationRequested)
     {
         var r = await process.PerformAsync("MM-Capture", Uc2.C(at: ProvingGround.ID, with: new JsonObject
@@ -243,13 +244,16 @@ var reading = Task.Run(async () =>
             var stop = toLine > -1 && (colour == "Red" || colour == "Amber" && toLine > speed * speed / (2 * Comfort) + 2);
             if (stop) sim.StopLines[key] = s; else sim.StopLines.TryRemove(key, out _);
             var state = toLine < -1 ? "passed" : stop ? "stop" : "go";
+            // WHAT IS SAID IS WHAT THE VEHICLE DOES (2026-11-29, N-52: at a light it waited at, the CAV said "Green light: off we go." at each green and "The light is turning red"
+            // at each amber while it stood still at the line): "we stop" is said once while it is moving towards the line, "off we go" once it moves again after a stop
             if (shown.GetValueOrDefault(key) != state && toLine < 120)
             {
-                Console.WriteLine($"  {signal} {colour}, {toLine:0} m ahead: {state}");
-                if (state == "stop" && toLine < 60) _ = Announce(colour == "Red" ? "Red light ahead: we stop at the line." : "The light is turning red: we stop at the line.");
-                else if (state == "go" && shown.GetValueOrDefault(key) == "stop") _ = Announce("Green light: off we go.");
+                Console.WriteLine($"  {signal} {colour}, {toLine:0} m ahead: {state} ({speed:0.0} m/s)");
                 shown[key] = state;
             }
+            if (state == "stop" && toLine < 60 && halted.Add(key)) _ = Announce(colour == "Red" ? "Red light ahead: we stop at the line." : "The light is turning red: we stop at the line.");
+            if (halted.Contains(key) && speed < 0.3) stood.Add(key);
+            if (stood.Contains(key) && state != "stop" && speed > 1.0 && greenTold.Add(key)) _ = Announce("Green light: off we go.");
         }
         await Task.Delay(500);
     }
@@ -269,6 +273,11 @@ var setOff = Task.Run(async () =>
 // ---- the CAV: the workflow over its Module, the devices of its User Agent
 var all = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AIMs", "aim-settings.json")))!.AsObject();
 all[MasProvider.Msa] = new JsonObject { ["InitialHeading"] = (sim.Path.At(0).Heading * 180 / Math.PI).ToString(CultureInfo.InvariantCulture) };
+// THE STOP LINE OF A RED LIGHT, ONCE GREEN (2026-11-29): the CAV's perception keeps an object it can no longer see close ahead in its lane (a detector loses a vehicle a few
+// metres ahead), by default until the CAV reaches it - so the line of a light that turned green stayed "ahead" about 200 s. In this world the line is drawn so that it is seen
+// up to the line (CameraRenderer.StopLine) and there are no other vehicles: an unseen object close ahead is kept 2 s.
+all[EssProvider.Bed] = all[EssProvider.Bed] is JsonObject bed ? bed : new JsonObject();
+all[EssProvider.Bed]!["KeepFor"] = "2000";
 var settings = Path.Combine(Path.GetTempPath(), "mpai-cav-mmm-" + Guid.NewGuid().ToString("N") + ".json");
 var storage = Path.Combine(Path.GetTempPath(), "mpai-cav-mmm-" + Guid.NewGuid().ToString("N"));
 File.WriteAllText(settings, all.ToJsonString());
