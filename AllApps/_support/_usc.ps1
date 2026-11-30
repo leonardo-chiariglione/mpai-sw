@@ -8,8 +8,11 @@ Add-Type -AssemblyName Microsoft.VisualBasic
 . "$PSScriptRoot\_front.ps1"      # its dialogs come up in front of Thalia
 $root = $env:MPAI_ROOT; if (-not $root) { $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path }
 
-function Pick([string]$title, [string]$filter = 'All files (*.*)|*.*', [bool]$multi = $false) {
+# $dir: where the dialog opens - the App's test folder (Test\App\<App>), which holds what the App needs to be tried (2026-11-30)
+function Pick([string]$title, [string]$filter = 'All files (*.*)|*.*', [bool]$multi = $false, [string]$dir = '') {
     $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = $title; $d.Filter = $filter; $d.Multiselect = $multi
+    if (-not $dir) { $dir = Join-Path $root "Test\App\$App" }
+    if (Test-Path $dir) { $d.InitialDirectory = $dir; $d.RestoreDirectory = $true }
     if ($d.ShowDialog($Front) -ne 'OK') { throw 'Cancelled.' }
     if ($multi) { $d.FileNames } else { $d.FileName }
 }
@@ -62,7 +65,7 @@ try {
             }
         }
         'ARP' {
-            $tape = Pick 'The digitised audio of the tape (16-bit WAV)' $wav
+            $tape = Pick 'The digitised audio of the tape (16-bit WAV)' $wav $false (Join-Path $root 'Test\App\ARP')
             $arguments = @('--tape', $tape, '--out', $out)
             if (Yes "Is there a film of the playback head?`n`nYes: you pick its audio and the folder of its frames (grey PNG files)." $title) {
                 $arguments += @('--film-audio', (Pick 'The audio of the film' $wav))

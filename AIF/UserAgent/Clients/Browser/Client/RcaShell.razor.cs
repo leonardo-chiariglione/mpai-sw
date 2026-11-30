@@ -356,7 +356,7 @@ public partial class RcaShell : ComponentBase
             {
                 var tcs = new TaskCompletionSource<(string Name, byte[] Data)?>(TaskCreationOptions.RunContinuationsAsynchronously);
                 speechFile = tcs; choosingSpeechFile = true;
-                Refresh();
+                await StartTestData("audio");
                 var stopFile = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
                 using var s1 = stopFile.Register(() => tcs.TrySetResult(null));
                 using var s2 = abandon.Register(() => tcs.TrySetResult(null));
@@ -541,7 +541,7 @@ public partial class RcaShell : ComponentBase
             Instruct("Choose a picture.");
             var tcs = new TaskCompletionSource<(string Name, byte[] Data)?>(TaskCreationOptions.RunContinuationsAsynchronously);
             picture = tcs; choosingPicture = true;
-            await OpenTestData("");
+            await StartTestData("picture");
 
             // Stop while the person is choosing ends the choosing: nothing chosen.
             var stop = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
@@ -813,12 +813,22 @@ public partial class RcaShell : ComponentBase
     // browser's chooser is shown.
     private sealed record TestDataFolder(string Dir, string[] Folders, string[] Files);
     private TestDataFolder? testData;
+    private string testKind = "picture";      // pictures, or WAV files (speech from a file)
+
+    // 2026-11-30: the choosing starts in Test\App\<the App that runs> (the files to try it with), else in Test\Data
+    private async Task StartTestData(string kind)
+    {
+        testKind = kind;
+        if (runningApp is { Length: > 0 } a) { await OpenTestData("App/" + a); if (testData is not null) return; }
+        await OpenTestData(kind == "audio" ? "Data/Speech" : "Data");
+        if (testData is null) await OpenTestData("Data");
+    }
 
     private async Task OpenTestData(string dir)
     {
         try
         {
-            using var doc = System.Text.Json.JsonDocument.Parse(await Http.GetStringAsync("testdata/list?dir=" + Uri.EscapeDataString(dir)));
+            using var doc = System.Text.Json.JsonDocument.Parse(await Http.GetStringAsync("testdata/list?dir=" + Uri.EscapeDataString(dir) + "&kind=" + testKind));
             var r = doc.RootElement;
             string[] Of(string p) => r.GetProperty(p).EnumerateArray().Select(x => x.GetString() ?? "").ToArray();
             testData = new TestDataFolder(r.GetProperty("dir").GetString() ?? "", Of("folders"), Of("files"));
@@ -830,6 +840,7 @@ public partial class RcaShell : ComponentBase
     private async Task TestDataPictureChosen(string path)
     {
         var data = await Http.GetByteArrayAsync("testdata/file?path=" + Uri.EscapeDataString(path));
+        if (testKind == "audio") { var w = speechFile; speechFile = null; w?.TrySetResult((path[(path.LastIndexOf('/') + 1)..], data)); return; }
         var waiting = picture; picture = null;
         waiting?.TrySetResult((path[(path.LastIndexOf('/') + 1)..], data));
     }

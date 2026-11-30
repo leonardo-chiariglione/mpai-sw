@@ -9,6 +9,7 @@ $title = 'Communicating Entities in Context'
 
 function Pick([string]$caption, [string]$filter) {
     $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = $caption; $d.Filter = $filter
+    $t = Join-Path $root 'Test\App\CEC'; if (Test-Path $t) { $d.InitialDirectory = $t; $d.RestoreDirectory = $true }      # the files to try the App with (2026-11-30)
     if ($d.ShowDialog() -ne 'OK') { throw 'Cancelled.' }
     $d.FileName
 }

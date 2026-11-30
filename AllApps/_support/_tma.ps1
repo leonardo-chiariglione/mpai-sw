@@ -14,6 +14,7 @@ $out = Join-Path (Join-Path $env:USERPROFILE 'Downloads') "MPAI OSD\TMA\$(Get-Da
 
 try {
     $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = 'The video of the programme'; $d.Filter = 'Videos (*.mp4;*.mkv;*.avi;*.mov;*.webm)|*.mp4;*.mkv;*.avi;*.mov;*.webm|All files (*.*)|*.*'
+    $t = Join-Path $root 'Test\App\TMA'; if (Test-Path $t) { $d.InitialDirectory = $t; $d.RestoreDirectory = $true }      # the files to try the App with (2026-11-30)
     if ($d.ShowDialog($Front) -ne 'OK') { throw 'Cancelled.' }
     $seconds = InputBoxFront("How many seconds of the programme, from its start?`n`nThe analysis takes several times as long as the part analysed.", $title, '30')
     if ($seconds -eq '') { throw 'Cancelled.' }

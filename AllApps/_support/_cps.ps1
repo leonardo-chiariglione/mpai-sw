@@ -10,6 +10,7 @@ $title = 'Conversation with Personal Status'
 
 function Pick([string]$caption, [string]$filter) {
     $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = $caption; $d.Filter = $filter
+    $t = Join-Path $root 'Test\App\CPS'; if (Test-Path $t) { $d.InitialDirectory = $t; $d.RestoreDirectory = $true }      # the files to try the App with (2026-11-30)
     if ($d.ShowDialog($Front) -ne 'OK') { throw 'Cancelled.' }
     $d.FileName
 }
