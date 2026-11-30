@@ -1,0 +1,226 @@
+@prefix unt: <https://ontologies.mpai.community/UNT/V1.0/unt#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix cae: <https://ontologies.mpai.community/CAE3/V1.0/cae#> .
+@prefix cve: <https://ontologies.mpai.community/CVE/V1.0/cve#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/UNT/V1.0/unt> a owl:Ontology ; rdfs:label "Ontology of MPAI-UNT V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/UNT/V1.0/unt> ; owl:versionInfo "1.0" ;
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ;
+    dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ; rdfs:comment "Specified by MPAI-UNT V1.0, chapter Ontology. It imports the ontology of MPAI-AIF V3.0; SOSA terms and the Units of CAE-ASM and MPAI-CVE are referenced by their identifiers. Every element has its source."@en .
+
+unt:PhysicalLayer a owl:Class ; rdfs:label "Physical Layer"@en ; skos:definition "The part of a User Agent made of its Units, through which the User Agent acquires data from the real world, delivers data to it and acts on it."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    skos:relatedMatch sosa:Platform .
+unt:Unit a owl:Class ; rdfs:label "Unit"@en ; skos:definition "An element of the Physical Layer of a User Agent (MPAI-AIF V3.0) that acquire data from the real world, deliver data to it and, in the Group Actuation, act on it and answer. A Unit is not an AIM: it belongs to the User Agent, not to a Module, and no Controller is involved."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    skos:exactMatch cae:UAUnit .
+unt:AcquisitionUnit a owl:Class ; rdfs:label "Acquisition Unit"@en ; skos:definition "A Unit of the Group Acquisition: it only takes data from a device, a disk or a network, and gives it to the User Agent."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:subClassOf unt:Unit ;
+    skos:exactMatch cae:AcquisitionUnit ;
+    skos:relatedMatch sosa:Sensor .
+unt:DeliveryUnit a owl:Class ; rdfs:label "Delivery Unit"@en ; skos:definition "A Unit of the Group Delivery: it only gives data to a device, a disk or a network."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:subClassOf unt:Unit ;
+    skos:exactMatch cae:DeliveryUnit .
+unt:ActuationUnit a owl:Class ; rdfs:label "Actuation Unit"@en ; skos:definition "A Unit of the Group Actuation: it delivers commands to a device and acquires what the device did, on one device, in one loop. It acts on the world in a way that cannot be undone, and has a safe state and rules of its own, independent of the Module."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:subClassOf unt:Unit ;
+    skos:relatedMatch sosa:Actuator .
+unt:UnitPort a owl:Class ; rdfs:label "Unit Port"@en ; skos:definition "A Port of a Unit: its Name, Direction, Data Types, Number, whether it is optional, and its Technology - Hardware where it faces a device, Software where it faces the User Agent, a disk or a network."@en ; dcterms:source <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/ExternalPorts> ;
+    skos:closeMatch aif:ExternalPort .
+unt:UnitMetadata a owl:Class ; rdfs:label "Unit Metadata"@en ; skos:definition "The description of a Unit: what it acquires from, or delivers to, the real world, and the Data Types of its Ports."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/#4> ;
+    rdfs:subClassOf aif:Metadata ;
+    skos:notation "UNT Unit Metadata V1.0" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json> .
+unt:ActuationSafetyDeclaration a owl:Class ; rdfs:label "Actuation Safety Declaration"@en ; skos:definition "What the Implementer of an Actuation Unit declares for its vehicle: the safe state it takes the vehicle to, when it does so, and the limits it keeps. The rules are fixed by the Specification, the values are the Implementer's."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    skos:notation "UNT-ASD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json> .
+unt:SafeState a owl:Class ; rdfs:label "Safe State"@en ; skos:definition "The state the Unit takes the vehicle to, without the Module, from any state: a controlled stop, in which the vehicle is brought to a standstill within its limits and held."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json#/properties/SafeState> .
+unt:Limits a owl:Class ; rdfs:label "Limits"@en ; skos:definition "What the vehicle can be asked to do: maximum deceleration, jerk, acceleration, torque, speed, steering angle and steering rate. A command beyond a limit is limited to it, and recorded."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json#/properties/Limits> .
+unt:ReArm a owl:Class ; rdfs:label "Re-Arm"@en ; skos:definition "How the Unit takes commands again after it has been in its safe state: only the User Agent re-arms the Unit, on an act of a person; the Module cannot, and the Unit does not re-arm itself."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json#/properties/ReArm> .
+unt:HumanOverride a owl:Class ; rdfs:label "Human Override"@en ; skos:definition "An act of a person on the vehicle - a pedal, a wheel, a button - that always prevails over the commands, and that the Unit reports."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json#/properties/Override> .
+unt:3DModelObjectDelivery a owl:Class ; rdfs:label "3D Model Object Delivery"@en ; skos:definition "3D Model Object Delivery delivers 3D Model Objects, and the Scene Descriptors where the Data Type exists, to the real world through a 3D renderer, and may write or send them to a disk or a network, objects and scenes, Basic or full. Model and animation are inseparable at render time: the Face Descriptors and the Body Descriptors have each their own Port."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/3d-model-object-delivery-unit/> ;
+    rdfs:subClassOf unt:DeliveryUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-3OD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/3DModelObjectDelivery.json> .
+unt:AudioObjectAcquisition a owl:Class ; rdfs:label "Audio Object Acquisition"@en ; skos:definition "Audio Object Acquisition acquires Audio Objects from the real world and provides them, and the Scene Descriptors of what it acquires where the Data Type exists. A microphone or microphone array gives a Basic Audio Object; a source on a disk or a network may give a Basic or a full Audio Object, and Basic or full Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/audio-object-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-AOA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/AudioObjectAcquisition.json> ;
+    skos:exactMatch cae:AudioObjectAcquisition .
+unt:AudioObjectDelivery a owl:Class ; rdfs:label "Audio Object Delivery"@en ; skos:definition "Audio Object Delivery delivers Audio Objects, and the Scene Descriptors where the Data Type exists, to the real world through a loudspeaker or headphones, and may write or send them to a disk or a network, objects and scenes, Basic or full."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/audio-object-delivery-unit/> ;
+    rdfs:subClassOf unt:DeliveryUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-AOD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/AudioObjectDelivery.json> ;
+    skos:exactMatch cae:AudioObjectDelivery .
+unt:BrakeMotorWheelActuation a owl:Class ; rdfs:label "Brake-Motor-Wheel Actuation"@en ; skos:definition "Brake-Motor-Wheel Actuation acts on the brakes, the motor and the wheels – the steering – of a vehicle as the Brake Commands, Motor Commands and Wheel Commands it is given say, and gives back what they did as Brake Responses, Motor Responses and Wheel Responses. It is the Unit through which the Motion Actuation Subsystem of a CAV moves, turns and slows the vehicle."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:subClassOf unt:ActuationUnit ;
+    rdfs:subClassOf unt:MotionUnit ;
+    skos:notation "UNT-BMA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/BrakeMotorWheelActuation.json> .
+unt:HealthDataAcquisition a owl:Class ; rdfs:label "Health Data Acquisition"@en ; skos:definition "Health Data Acquisition acquires the health data of a person – from an electrocardiograph, an electroencephalograph, medical imaging devices, wearable sensors, and from the systems that hold electronic health records – and provides it as Health Data, its Health Data Qualifier stating which kind each is. It is not one device but a plurality of them, and a Health Data carries the data its devices give: any of them may be missing."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/health-data-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:HealthUnit ;
+    skos:notation "UNT-HDA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/HealthDataAcquisition.json> .
+unt:LiDARObjectAcquisition a owl:Class ; rdfs:label "LiDAR Object Acquisition"@en ; skos:definition "LiDAR Object Acquisition acquires LiDAR Objects from the real world and provides them, and the Scene Descriptors of what it acquires where the Data Type exists. A LiDAR sensor gives a Basic LiDAR Object; a source on a disk or a network may give a Basic or a full LiDAR Object, and Basic or full Scene Descriptors. Its Qualifier states the sensor, its calibration and its mounting pose."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/lidar-object-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-LOA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/LiDARObjectAcquisition.json> .
+unt:MultimodalObjectDelivery a owl:Class ; rdfs:label "Multimodal Object Delivery"@en ; skos:definition "Multimodal Object Delivery delivers Multimodal Objects, and the Scene Descriptors where the Data Type exists, to the real world through a audio-visual rendering device, and may write or send them to a disk or a network, objects and scenes, Basic or full."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/multimodal-object-delivery-unit/> ;
+    rdfs:subClassOf unt:DeliveryUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-MOD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/MultimodalObjectDelivery.json> .
+unt:NavigationSatelliteAcquisition a owl:Class ; rdfs:label "Navigation Satellite Acquisition"@en ; skos:definition "Navigation Satellite Acquisition acquires from a GNSS receiver the position and the time it gives and provides them as a GNSS Object."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/navigation-satellite-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:SpaceUnit ;
+    skos:notation "UNT-NSA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/NavigationSatelliteAcquisition.json> .
+unt:PointingDataAcquisition a owl:Class ; rdfs:label "Pointing Data Acquisition"@en ; skos:definition "Pointing Data Acquisition acquires the pointer events of the pointing devices – a mouse, a pen, a finger on a touch surface – and provides them as a Basic Pointer Object. It is not one device but a plurality of them, and the Basic Pointer Object carries the events its devices give: any of its attributes may be missing."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/pointing-data-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:PointingUnit ;
+    skos:notation "UNT-PDA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/PointingDataAcquisition.json> .
+unt:PositionOrientationAcquisition a owl:Class ; rdfs:label "Position-Orientation Acquisition"@en ; skos:definition "Position-Orientation Acquisition acquires from a pointing or tracking device – a touch surface, a mouse, a 3D controller, a headset – the position and the orientation that a person selects, and provides them as a Point of View. The Point of View it provides carries the Position and the Orientation: its other attributes may be missing. The Unit does not interpret pointer events: the device gives, or the driver of the Unit reads from it, the position and the orientation that the person chose."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/position-orientation-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:PointingUnit ;
+    skos:notation "UNT-POA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/PositionOrientationAcquisition.json> .
+unt:RADARObjectAcquisition a owl:Class ; rdfs:label "RADAR Object Acquisition"@en ; skos:definition "RADAR Object Acquisition acquires RADAR Objects from the real world and provides them, and the Scene Descriptors of what it acquires where the Data Type exists. A RADAR sensor gives a Basic RADAR Object; a source on a disk or a network may give a Basic or a full RADAR Object, and Basic or full Scene Descriptors. Its Qualifier states the sensor, its calibration and its mounting pose."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/radar-object-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-ROA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/RADARObjectAcquisition.json> .
+unt:SpatialDataAcquisition a owl:Class ; rdfs:label "Spatial Data Acquisition"@en ; skos:definition "Spatial Data Acquisition acquires the measures of the devices that measure the motion of a vehicle – odometer, speedometer, accelerometer, inclinometer, gyroscope – and provides them as Spatial Data. It is not one device but a plurality of them, and a Spatial Data carries the measures its devices give: any of them may be missing."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/spatial-data-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:SpaceUnit ;
+    skos:notation "UNT-SDA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/SpatialDataAcquisition.json> .
+unt:SpeechObjectAcquisition a owl:Class ; rdfs:label "Speech Object Acquisition"@en ; skos:definition "Speech Object Acquisition acquires Speech Objects from the real world and provides them, and the Scene Descriptors of what it acquires where the Data Type exists. A microphone gives a Basic Speech Object; a source on a disk or a network may give a Basic or a full Speech Object, and Basic or full Scene Descriptors. The end of the Speech Object is the end of the speech."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/speech-object-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-SOA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/SpeechObjectAcquisition.json> .
+unt:SpeechObjectDelivery a owl:Class ; rdfs:label "Speech Object Delivery"@en ; skos:definition "Speech Object Delivery delivers Speech Objects, and the Scene Descriptors where the Data Type exists, to the real world through a loudspeaker or headphones, and may write or send them to a disk or a network, objects and scenes, Basic or full."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/speech-object-delivery-unit/> ;
+    rdfs:subClassOf unt:DeliveryUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-SOD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/SpeechObjectDelivery.json> .
+unt:TextObjectAcquisition a owl:Class ; rdfs:label "Text Object Acquisition"@en ; skos:definition "Text Object Acquisition acquires Text Objects from the real world and provides them, and the Scene Descriptors of what it acquires where the Data Type exists. A keyboard gives a Basic Text Object; a source on a disk or a network may give a Basic or a full Text Object, and Basic or full Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/text-object-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-TOA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/TextObjectAcquisition.json> .
+unt:TextObjectDelivery a owl:Class ; rdfs:label "Text Object Delivery"@en ; skos:definition "Text Object Delivery delivers Text Objects, and the Scene Descriptors where the Data Type exists, to the real world through a display, and may write or send them to a disk or a network, objects and scenes, Basic or full."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/text-object-delivery-unit/> ;
+    rdfs:subClassOf unt:DeliveryUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-TOD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/TextObjectDelivery.json> .
+unt:UltrasoundObjectAcquisition a owl:Class ; rdfs:label "Ultrasound Object Acquisition"@en ; skos:definition "Ultrasound Object Acquisition acquires Ultrasound Objects from the real world and provides them, and the Scene Descriptors of what it acquires where the Data Type exists. A ultrasound sensor gives a Basic Ultrasound Object; a source on a disk or a network may give a Basic or a full Ultrasound Object, and Basic or full Scene Descriptors. Its Qualifier states the sensor, its calibration and its mounting pose."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/ultrasound-object-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-UOA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/UltrasoundObjectAcquisition.json> .
+unt:VisualObjectAcquisition a owl:Class ; rdfs:label "Visual Object Acquisition"@en ; skos:definition "Visual Object Acquisition acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires where the Data Type exists. A camera gives a Basic Visual Object; a source on a disk or a network may give a Basic or a full Visual Object, and Basic or full Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/visual-object-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-VOA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/VisualObjectAcquisition.json> ;
+    skos:exactMatch cve:VisualObjectAcquisition .
+unt:VisualObjectDelivery a owl:Class ; rdfs:label "Visual Object Delivery"@en ; skos:definition "Visual Object Delivery delivers Visual Objects, and the Scene Descriptors where the Data Type exists, to the real world through a display, and may write or send them to a disk or a network, objects and scenes, Basic or full."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/visual-object-delivery-unit/> ;
+    rdfs:subClassOf unt:DeliveryUnit ;
+    rdfs:subClassOf unt:MediaUnit ;
+    skos:notation "UNT-VOD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/VisualObjectDelivery.json> ;
+    skos:exactMatch cve:VisualObjectDelivery .
+unt:WeatherDataAcquisition a owl:Class ; rdfs:label "Weather Data Acquisition"@en ; skos:definition "Weather Data Acquisition acquires the measures of the devices that measure the weather and provides them as Weather Data. It is not one device but a plurality of them, and a Weather Data carries the measures its devices give: any of them may be missing."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/weather-data-acquisition-unit/> ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
+    rdfs:subClassOf unt:WeatherUnit ;
+    skos:notation "UNT-WDA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/WeatherDataAcquisition.json> .
+unt:MediaUnit a owl:Class ; rdfs:label "Media Unit"@en ; skos:definition "A Unit of the Category Media: objects and scenes - audio, speech, text, visual, LiDAR, RADAR, ultrasound, 3D model, multimodal - Basic or full."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:subClassOf unt:Unit ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category> .
+unt:SpaceUnit a owl:Class ; rdfs:label "Space Unit"@en ; skos:definition "A Unit of the Category Space: the data of the devices that measure the position and the motion."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:subClassOf unt:Unit ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category> .
+unt:PointingUnit a owl:Class ; rdfs:label "Pointing Unit"@en ; skos:definition "A Unit of the Category Pointing: the data of the pointing devices."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:subClassOf unt:Unit ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category> .
+unt:WeatherUnit a owl:Class ; rdfs:label "Weather Unit"@en ; skos:definition "A Unit of the Category Weather: the data of the devices that measure the weather."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:subClassOf unt:Unit ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category> .
+unt:HealthUnit a owl:Class ; rdfs:label "Health Unit"@en ; skos:definition "A Unit of the Category Health: the data of the devices that measure the health of a person."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:subClassOf unt:Unit ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category> .
+unt:MotionUnit a owl:Class ; rdfs:label "Motion Unit"@en ; skos:definition "A Unit of the Category Motion: the commands to the devices that move a vehicle, and what the devices did."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:subClassOf unt:Unit ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category> .
+unt:PortTechnology a owl:Class ; rdfs:label "Port Technology"@en ; skos:definition "What a Port of a Unit faces."@en ; dcterms:source <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json> ;
+    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/ExternalPorts> .
+unt:ActuationSafetyRule a owl:Class ; rdfs:label "Actuation Safety Rule"@en ; skos:definition "A rule of the Unit, independent of the Module, that the Brake-Motor-Wheel Actuation Unit shall meet; the values are the Implementer's."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> .
+
+unt:partOf a owl:ObjectProperty ; rdfs:label "is part of"@en ; skos:definition "A Unit is an element of the Physical Layer of a User Agent."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:domain unt:Unit ;
+    rdfs:range unt:PhysicalLayer .
+unt:physicalLayerOf a owl:ObjectProperty ; rdfs:label "is the Physical Layer of"@en ; skos:definition "The Physical Layer belongs to the User Agent, not to a Module."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:domain unt:PhysicalLayer ;
+    rdfs:range aif:UserAgent .
+unt:usedBy a owl:ObjectProperty ; rdfs:label "is used by"@en ; skos:definition "What a Unit acquires, the User Agent gives to the Ports of the Module through the Controller; what a Unit delivers, the User Agent takes from the Ports of the Module through the Controller. Only the User Agent acts through a Unit."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:domain unt:Unit ;
+    rdfs:range aif:UserAgent .
+unt:facesDevice a owl:ObjectProperty ; rdfs:label "faces"@en ; skos:definition "A Unit acquires data from, delivers data to, or acts on a device; a Media Unit also reads from or writes to a disk or a network."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:domain unt:Unit ;
+    rdfs:range aif:Device .
+unt:describedBy a owl:ObjectProperty ; rdfs:label "is described by"@en ; skos:definition "A Unit has its Unit Metadata."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/#4> ;
+    rdfs:domain unt:Unit ;
+    rdfs:range unt:UnitMetadata .
+unt:hasUnitPort a owl:ObjectProperty ; rdfs:label "has Port"@en ; skos:definition "A Unit has one or more Ports."@en ; dcterms:source <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json> ;
+    rdfs:domain unt:Unit ;
+    rdfs:range unt:UnitPort .
+unt:portTechnology a owl:ObjectProperty ; rdfs:label "has Technology"@en ; skos:definition "A Port is Hardware or Software."@en ; dcterms:source <https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json> ;
+    rdfs:domain unt:UnitPort ;
+    rdfs:range unt:PortTechnology .
+unt:portDataType a owl:ObjectProperty ; rdfs:label "carries"@en ; skos:definition "A Port carries one or more Data Types: where a Port carries an object, the Basic Data Type or the full one; the Header of the Data says which."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
+    rdfs:domain unt:UnitPort ;
+    rdfs:range aif:DataType .
+unt:hasSafetyDeclaration a owl:ObjectProperty ; rdfs:label "has declaration"@en ; skos:definition "An Actuation Unit has an Actuation Safety Declaration."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:domain unt:ActuationUnit ;
+    rdfs:range unt:ActuationSafetyDeclaration .
+unt:hasSafeState a owl:ObjectProperty ; rdfs:label "has safe state"@en ; skos:definition "The declaration states the safe state and the time to reach it."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:domain unt:ActuationSafetyDeclaration ;
+    rdfs:range unt:SafeState .
+unt:hasLimits a owl:ObjectProperty ; rdfs:label "has limits"@en ; skos:definition "The declaration states the limits of the vehicle."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:domain unt:ActuationSafetyDeclaration ;
+    rdfs:range unt:Limits .
+unt:hasReArm a owl:ObjectProperty ; rdfs:label "is re-armed by"@en ; skos:definition "The declaration states how the Unit is re-armed."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:domain unt:ActuationSafetyDeclaration ;
+    rdfs:range unt:ReArm .
+unt:hasOverride a owl:ObjectProperty ; rdfs:label "is overridden by"@en ; skos:definition "The declaration states the sources of a human override."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:domain unt:ActuationSafetyDeclaration ;
+    rdfs:range unt:HumanOverride .
+unt:meetsRule a owl:ObjectProperty ; rdfs:label "meets"@en ; skos:definition "An Actuation Unit meets the safety rules of its page."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
+    rdfs:domain unt:ActuationUnit ;
+    rdfs:range unt:ActuationSafetyRule .
+
+unt:PortTechnologyHardware a owl:NamedIndividual, unt:PortTechnology ; rdfs:label "Hardware"@en ; skos:notation "Hardware" ; skos:definition "A device: a sensor, a display, a loudspeaker, an actuator."@en .
+unt:PortTechnologySoftware a owl:NamedIndividual, unt:PortTechnology ; rdfs:label "Software"@en ; skos:notation "Software" ; skos:definition "The User Agent, a disk or a network."@en .
+unt:ActuationSafetyRuleBMA1 a owl:NamedIndividual, unt:ActuationSafetyRule ; rdfs:label "BMA-1"@en ; skos:notation "BMA-1" ; skos:definition "The Unit shall have a safe state: a controlled stop, in which the vehicle is brought to a standstill within its limits and held. The safe state shall be reachable without the Module, from any state, and a vehicle in motion shall not be left as it was last told."@en .
+unt:ActuationSafetyRuleBMA2 a owl:NamedIndividual, unt:ActuationSafetyRule ; rdfs:label "BMA-2"@en ; skos:notation "BMA-2" ; skos:definition "The Unit shall take the vehicle to its safe state when any of the following occurs: the User Agent asks it to (the Module is stopped or its policy has stopped it, or the Workflow ends); no valid command is received within the Command Timeout; the link between the User Agent and the Unit is lost; the Unit detects a fault of its own; a human override."@en .
+unt:ActuationSafetyRuleBMA3 a owl:NamedIndividual, unt:ActuationSafetyRule ; rdfs:label "BMA-3"@en ; skos:notation "BMA-3" ; skos:definition "The safe state shall be latched: once in it, the Unit shall take no command until the User Agent re-arms it, on an act of a person. The Module cannot re-arm the Unit, and the Unit shall not re-arm itself."@en .
+unt:ActuationSafetyRuleBMA4 a owl:NamedIndividual, unt:ActuationSafetyRule ; rdfs:label "BMA-4"@en ; skos:notation "BMA-4" ; skos:definition "Only the User Agent shall act through the Unit. The Module shall not address the Unit, and the User Agent can interlock the act."@en .
+unt:ActuationSafetyRuleBMA5 a owl:NamedIndividual, unt:ActuationSafetyRule ; rdfs:label "BMA-5"@en ; skos:notation "BMA-5" ; skos:definition "The Unit shall keep the limits of the vehicle. A command beyond a limit shall be limited to it, and the command, the limit and the time shall be recorded; nothing shall be limited silently."@en .
+unt:ActuationSafetyRuleBMA6 a owl:NamedIndividual, unt:ActuationSafetyRule ; rdfs:label "BMA-6"@en ; skos:notation "BMA-6" ; skos:definition "The Unit shall execute only commands that are fresh: a command older than the Max Command Age by its time stamp shall not be executed, and shall be discarded and counted."@en .
+unt:ActuationSafetyRuleBMA7 a owl:NamedIndividual, unt:ActuationSafetyRule ; rdfs:label "BMA-7"@en ; skos:notation "BMA-7" ; skos:definition "The Responses the Unit gives shall be those of the device, as measured, with their time stamps, and not the commands. A Response that is not given within the Response Period is a fault of the Unit (BMA-2)."@en .
+unt:ActuationSafetyRuleBMA8 a owl:NamedIndividual, unt:ActuationSafetyRule ; rdfs:label "BMA-8"@en ; skos:notation "BMA-8" ; skos:definition "A human override of the vehicle shall always prevail over the commands, and the Unit shall report it."@en .
+unt:ActuationSafetyRuleBMA9 a owl:NamedIndividual, unt:ActuationSafetyRule ; rdfs:label "BMA-9"@en ; skos:notation "BMA-9" ; skos:definition "Every entry into the safe state shall be recorded, with its cause and its time."@en .

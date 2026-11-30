@@ -8,7 +8,7 @@
 
   "properties":            {
 
-    "Header":              { "type": "string", "pattern": "^UNT-[A-Z0-9]{3}-V[0-9]+\\.[0-9]+$" },
+    "Header":              { "type": "string", "pattern": "^[A-Z0-9]{3}-[A-Z0-9]{3}-V[0-9]+\\.[0-9]+$" },
     "Group":               { "type": "string", "enum": [ "Acquisition", "Delivery", "Actuation" ] },
     "Category":            { "type": "string", "enum": [ "Media", "Space", "Pointing", "Weather", "Health", "Motion" ] },
     "Description":         { "type": "string" },
