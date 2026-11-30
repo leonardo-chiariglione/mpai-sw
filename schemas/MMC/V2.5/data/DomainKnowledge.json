@@ -1,7 +1,7 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
   "$id":                      "https://schemas.mpai.community/MMC/V2.5/data/DomainKnowledge.json",
   "title":                    "Domain Knowledge V2.5",
-  "description":              "What is known of the domain of an application, as items of text: the knowledge base an application gives (a CAV: the places it can go to and what it can do; an Audio Scene: its instruments and operations), and the items of it that Domain Knowledge Retrieval (MMC-DKR) finds relevant to a request, each with its Relevance. An item may name something the application has: its Name, and the Reference by which the application identifies it.",
+  "description":              "What is known of the domain of an application, as items of text: the knowledge base an application gives (a CAV: the places it can go to and what it can do; an Audio Scene: its instruments and operations), and the items of it that Domain Knowledge Retrieval (MMC-DKR) finds relevant to a request, each with its Relevance. An item may name something the application has: its Name, the Reference by which the application identifies it, and its Type, the class of an ontology it is an instance of.",
   "type":                     "object",
   "additionalProperties":     false,
   "required":                 [ "Header", "DomainKnowledgeID", "Items" ],
@@ -24,5 +24,6 @@
       "Name":                 { "type": "string", "description": "The name of what the item is about, as a person says it (a place, an instrument)." },
       "Synonyms":             { "type": "array", "items": { "type": "string" }, "description": "Other words and phrases by which a person says the same as the Name: the vocabulary of the domain, with its synonyms and variations." },
       "Reference":            { "type": "string", "description": "The identifier by which the application identifies what is named (a Way Point of an Offline Map, an Object of a Scene)." },
+      "Type":                 { "type": "string", "format": "uri", "description": "The identifier of the class, in an ontology, of which what is named is an instance: for an MPAI class, its identifier at ontologies.mpai.community (an Item of an M-Instance: https://ontologies.mpai.community/MMM4/V3.0/mmm#Item)." },
       "Source":               { "type": "string", "description": "Where the item comes from (a document, a Data Type of the application)." },
       "Relevance":            { "type": "number", "minimum": 0, "maximum": 1, "description": "How relevant the item is to the request it was retrieved for, given by Domain Knowledge Retrieval: 1 for an item the request names (its Name or one of its Synonyms), less than 1 for the others." } } } } }
