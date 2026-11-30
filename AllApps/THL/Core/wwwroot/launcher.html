@@ -63,6 +63,15 @@
   .notice { margin:10px 0; padding:9px 14px; border-radius:8px; background:rgba(243,192,106,.2); font-size:13px; }
   h2.sec { font-size:13px; font-weight:600; color:var(--muted); margin:18px 0 8px; text-transform:none; }
   .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+  .picker { display:grid; grid-template-columns:minmax(150px,220px) 1fr; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; backdrop-filter:blur(10px); min-height:120px; }
+  .ptypes { border-right:1px solid var(--line); padding:6px 0; }
+  .ptype { display:flex; justify-content:space-between; gap:10px; padding:7px 14px; cursor:pointer; color:var(--muted); }
+  .ptype .pn { font-size:12px; opacity:.75; }
+  .ptype:hover, .ptype.on { background:rgba(157,185,255,.14); color:var(--ink); }
+  .papps { padding:6px 0; }
+  .papp { padding:7px 14px; cursor:pointer; color:var(--ink); }
+  .papp:hover { background:rgba(255,255,255,.07); } .papp.on { color:var(--accent); font-weight:600; }
+  .pdetail:not(:empty) { margin-top:12px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; backdrop-filter:blur(10px); }
   .head { display:flex; gap:12px; align-items:center; }
   .head img { width:42px; height:42px; }
@@ -312,12 +321,64 @@ function render() {
   const grid = document.createElement('div'); grid.className = 'grid';
   const showStore = view === 'apps' && !isRemote() && (effScope() === 'store' || effScope() === 'both');      // the third place to look: the MPAI Store
   let n = 0;
+  const picking = view === 'apps' && !q, items = [];                       // a place chosen and nothing searched: the Apps by Type (M3337), not one long list
   for (const [id, sides] of byId) {
     const a = sides.local || sides.mas;
     if (!ws.some(w => sides[w])) continue;                                   // an App that is not in the place(s) chosen is not shown
     if (q && !`${a.name} ${id} ${a.description} ${a.module || ''}`.toLowerCase().includes(q)) continue;
     if (view === 'running' && !ws.some(w => { const r = runOf(id, w); return liveRun(r); })) continue;
     if (!ws.length) continue;
+    if (picking) { items.push({ id, name: a.name, card: () => appCard(id, sides, ws) }); n++; continue; }
+    grid.appendChild(appCard(id, sides, ws)); n++;
+  }
+  if (picking && n) { const [p, d] = typePicker(items); view_.append(p, d); }
+  else if (n) view_.appendChild(grid);
+  else if (!showStore) view_.innerHTML = `<p class="empty">${view === 'running' ? 'No App is running here.' : 'No App matches.'}</p>`;
+  if (showStore) {
+    const h = document.createElement('h2'); h.className = 'sec'; h.textContent = 'In the MPAI Store'; view_.appendChild(h);
+    const box = document.createElement('div'); box.className = 'storefind'; view_.appendChild(box);
+    clearTimeout(findTimer); findTimer = setTimeout(() => findInStore(box, $('#q').value.trim()), q ? 250 : 0);
+  }
+}
+
+// THE TYPES OF APPS (M3337, "State of MPAI App Implementation", 2026-11-30): in a place (This machine, MPAI Store, MPAI as a Service) the Apps are found by
+// their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
+const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'CAV', CAO: 'CAV',
+  MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
+  CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', EES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
+const TYPE_ORDER = ['Access', 'Audio', 'CAV', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
+const typeOf = id => APP_TYPES[id] || 'Other';
+let pickedType = null, pickedApp = null;                                     // kept while Thalia redraws (the runs are refreshed)
+function typePicker(items) {
+  const box = document.createElement('div'); box.className = 'picker';
+  const left = document.createElement('div'); left.className = 'ptypes';
+  const right = document.createElement('div'); right.className = 'papps';
+  const detail = document.createElement('div'); detail.className = 'pdetail';
+  const open = (i, b) => { pickedApp = i.id; right.querySelectorAll('.papp').forEach(x => x.classList.toggle('on', x === b)); detail.innerHTML = ''; detail.appendChild(i.card()); };
+  const show = t => {
+    pickedType = t;
+    left.querySelectorAll('.ptype').forEach(d => d.classList.toggle('on', d.dataset.t === t));
+    right.innerHTML = '';
+    for (const i of items.filter(i => typeOf(i.id) === t).sort((x, y) => x.name.localeCompare(y.name))) {
+      const b = document.createElement('div'); b.className = 'papp'; b.textContent = i.name; b.title = i.id;
+      b.classList.toggle('on', i.id === pickedApp); b.onclick = () => open(i, b); right.appendChild(b);
+    }
+  };
+  for (const t of TYPE_ORDER) {
+    const k = items.filter(i => typeOf(i.id) === t).length; if (!k) continue;
+    const d = document.createElement('div'); d.className = 'ptype'; d.dataset.t = t;
+    d.innerHTML = `<span></span><span class="pn">${k}</span>`; d.firstChild.textContent = t;
+    d.onmouseenter = () => show(t); d.onclick = () => show(t); left.appendChild(d);
+  }
+  box.append(left, right);
+  if (pickedType && items.some(i => typeOf(i.id) === pickedType)) show(pickedType);
+  const kept = items.find(i => i.id === pickedApp);
+  if (kept) detail.appendChild(kept.card());
+  return [box, detail];
+}
+
+function appCard(id, sides, ws) {
+    const a = sides.local || sides.mas;
     const card = document.createElement('section'); card.className = 'card';
     card.innerHTML = `<div class="head"><img alt="" src="${a.icon}"><div><h3></h3><div class="id"></div></div></div><p class="desc"></p>`;
     card.querySelector('h3').textContent = a.name;
@@ -328,15 +389,7 @@ function render() {
     for (const where of ws) card.appendChild(row(id, where, sides[where]));
     if (!isRemote()) card.appendChild(needs(sides.local || a));
     if (!isRemote() && sides.local && sides.local.obtained) card.appendChild(obtainedFooter(sides.local));
-    grid.appendChild(card); n++;
-  }
-  if (n) view_.appendChild(grid);
-  else if (!showStore) view_.innerHTML = `<p class="empty">${view === 'running' ? 'No App is running here.' : 'No App matches.'}</p>`;
-  if (showStore) {
-    const h = document.createElement('h2'); h.className = 'sec'; h.textContent = 'In the MPAI Store'; view_.appendChild(h);
-    const box = document.createElement('div'); box.className = 'storefind'; view_.appendChild(box);
-    clearTimeout(findTimer); findTimer = setTimeout(() => findInStore(box, $('#q').value.trim()), q ? 250 : 0);
-  }
+    return card;
 }
 
 // What Thalia offers, and how much of it exists today: what Thalia comes up on (Home). A function that exists opens the place where it is done.
@@ -479,6 +532,7 @@ async function findInStore(box, q) {
   box.innerHTML = '';
   if (r.problem) { const n = document.createElement('div'); n.className = 'notice'; n.textContent = r.problem; box.appendChild(n); return; }
   if (!r.apps.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = q ? `The MPAI Store has no App for "${q}".` : 'The MPAI Store has no App yet.'; box.appendChild(p); return; }
+  if (!q) { const [p, d] = typePicker(r.apps.map(a => ({ id: a.id, name: a.name, card: () => storeCard(a) }))); box.append(p, d); return; }   // by Type, as the other two places
   const grid = document.createElement('div'); grid.className = 'grid';
   for (const a of r.apps) grid.appendChild(storeCard(a));
   box.appendChild(grid);
