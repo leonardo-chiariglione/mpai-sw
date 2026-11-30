@@ -369,7 +369,8 @@ app.MapPost("/api/settings", async (HttpRequest req) =>
     return Results.Json(new JsonObject { ["mas"] = masUrl.ToString(), ["store"] = storeUrl.ToString() });
 });
 
-app.MapGet("/", () => Results.File(Path.Combine(app.Environment.WebRootPath, "launcher.html"), "text/html; charset=utf-8"));
+// The launcher is never taken from the browser's cache (2026-11-30: a window kept an old copy and showed no "What it does" column)
+app.MapGet("/", (HttpContext ctx) => { ctx.Response.Headers.CacheControl = "no-cache, no-store, must-revalidate"; return Results.File(Path.Combine(app.Environment.WebRootPath, "launcher.html"), "text/html; charset=utf-8"); });
 // THE UNITS OF A BROWSER (AIF\UserAgent\PhysicalLayer\Browser\mpai-units.js): one file for every page, served from where it is in the repository, or, in the Remote package, from units\ beside the program.
 app.MapGet("/mpai-units.js", (HttpContext ctx) =>
 {
