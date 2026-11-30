@@ -59,9 +59,8 @@
                           },
     "1MMC-ESD-V2.5-I01":  {
                           },
-    "1PGM-PRC-V1.0-I01":  {
-                              "Space.Items":  "Door",
-                              "Space.MLocations":  "Doorway"
+    "1PGM-DAC-V1.0-I01":  {
+                              "Domain.Knowledge":  "Apps/PGM/AUA/Access/DoorDomainKnowledge.json"
                           },
     "1PGM-BKN-V1.0-I01":  {
                               "Persona.ItemId":  "HostPersona",

@@ -219,9 +219,16 @@ public static class Knowledge
     }
 }
 
-// PGM-DAC-V1.0 - Domain Access. A fixed small domain: the A-User may open doors of the building. It answers Basic Knowledge, A-User Control and the domain requests.
+// PGM-DAC-V1.0 - Domain Access. It answers Basic Knowledge, A-User Control and the domain requests. Its domain is a Domain Knowledge (MMC-DKN-V2.5) of the Access of the
+// implementation (setting Domain.Knowledge, a file): the things of the M-Instance, each with its Name, Synonyms, Reference and Type (the class of an MPAI ontology).
+// GROUNDING (2026-11-30, the author: Domain Access reads the door Domain Knowledge): to a semantic_grounding query of Basic Knowledge, whose Question is what the human said,
+// it answers with the published BKN-DAC Answer: Relations (Reference, rdf:type, Type) and (Reference, rdfs:label, Name) for every item that has a Reference, the items the
+// Question names (by their Name or a Synonym) first, with (Reference, "is named in the request as", the words) for those; Text, what is known of each, one line each.
 public sealed class DacAim : PgmAim
 {
+    public const string KnowledgeSetting = "Domain.Knowledge";
+    public const string RdfType = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", RdfsLabel = "http://www.w3.org/2000/01/rdf-schema#label", NamedAs = "is named in the request as";
+    public JsonObject? Knowledge { get; init; }
     private readonly string _auc, _domainIn, _query, _historyIn, _domainOut, _answer, _historyOut, _response;
 
     public DacAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
@@ -234,7 +241,11 @@ public sealed class DacAim : PgmAim
     {
         var outputs = new List<(string, JsonNode?)>();
         if (Read(message, _query) is { } q && (string?)q["Mode"] == Auc.Request)
-            outputs.Add((_answer, Knowledge.Answer("PGM-KDA-V1.0", q)));
+        {
+            var a = Mpai.Pgm.Knowledge.Answer("PGM-KDA-V1.0", q);
+            if ((string?)q["Kind"] == "semantic_grounding" && Knowledge is not null) Ground(a, (string?)q["Question"] ?? "");
+            outputs.Add((_answer, a));
+        }
         if (Read(message, _auc) is { } rq && Auc.IsRequest(rq))
         {
             var r = Auc.Make(Auc.Dac, Auc.Response, Session.Of(rq), Auc.IdOf(rq));
@@ -251,6 +262,36 @@ public sealed class DacAim : PgmAim
         }
         return Done(Give(message, outputs));
     }
+
+    // The words of a text, lower case, separated by single spaces and with a space at each end, so that a phrase is found only as whole words.
+    private static string Spaced(string s) => " " + string.Join(' ', System.Text.RegularExpressions.Regex.Split(s.ToLowerInvariant(), @"[^\p{L}\p{N}']+").Where(w => w.Length > 0)) + " ";
+
+    private void Ground(JsonObject answer, string question)
+    {
+        var said = Spaced(question);
+        var items = (Knowledge!["Items"] as JsonArray ?? []).OfType<JsonObject>().Where(i => (string?)i["Reference"] is { Length: > 0 }).ToList();
+        string? NamedBy(JsonObject i) => new[] { (string?)i["Name"] }.Concat((i["Synonyms"] as JsonArray ?? []).Select(s => (string?)s))
+            .Where(w => w is { Length: > 0 }).OrderByDescending(w => w!.Length).FirstOrDefault(w => Spaced(w!).Trim().Length > 0 && said.Contains(Spaced(w!)));
+        var ordered = items.Select(i => (Item: i, Named: NamedBy(i))).OrderBy(x => x.Named is null).ToList();
+        var relations = new JsonArray();
+        var text = new List<string>();
+        foreach (var (i, named) in ordered)
+        {
+            var reference = (string)i["Reference"]!;
+            if ((string?)i["Type"] is { Length: > 0 } type) relations.Add(new JsonObject { ["Subject"] = reference, ["Predicate"] = RdfType, ["Object"] = type });
+            if ((string?)i["Name"] is { Length: > 0 } name) relations.Add(new JsonObject { ["Subject"] = reference, ["Predicate"] = RdfsLabel, ["Object"] = name });
+            if (named is not null) relations.Add(new JsonObject { ["Subject"] = reference, ["Predicate"] = NamedAs, ["Object"] = named });
+            if ((string?)i["Text"] is { Length: > 0 } t) text.Add($"{reference}: {t}");
+        }
+        answer["Answer"] = new JsonObject { ["Relations"] = relations, ["Text"] = string.Join("\n", text) };
+        answer["SourcesUsed"] = new JsonArray((string?)Knowledge["DomainKnowledgeID"] ?? "Domain Knowledge");
+        answer["Outcome"] = relations.Count > 0 ? "answered" : "not_answered";
+    }
+
+    // What a grounding Answer says: the References of the things of a Type (Items, M-Locations) and what is known of the domain, for Basic Knowledge.
+    public static string[] OfType(JsonObject? answer, string type) =>
+        (answer?["Answer"]?["Relations"] as JsonArray ?? []).OfType<JsonObject>().Where(r => (string?)r["Predicate"] == RdfType && (string?)r["Object"] == type)
+            .Select(r => (string)r["Subject"]!).Distinct().ToArray();
 }
 
 // PGM-USR-V1.0 - User State Refinement. Passes the User State through (no refinement in this slice) and answers.

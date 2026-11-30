@@ -17,7 +17,7 @@ public class PgmConditionOllamaTests
         catch (Exception e) { Skip.If(true, "Ollama is not available: " + e.Message); }
         var rig = new PgmRig(model, settings: new Dictionary<string, string>
         {
-            [PrcAim.ItemsSetting] = "Door", [PrcAim.MLocationsSetting] = "Doorway", [BknAim.PersonaSetting] = "HostPersona"
+            [DacAim.KnowledgeSetting] = Mpai.Mmm.Server.DoorUseCase.DoorKnowledge, [BknAim.PersonaSetting] = "HostPersona"
         });
         rig.AnswerProcessActions = true;
         var auc = (AucAim)rig.Aims["1PGM-AUC-V1.0-I01"];

@@ -44,7 +44,12 @@ public sealed class PgmProvider : IAimProvider
             "1PGM-ASD-V1.0-I01" => new AsdAim(aimName, Ports(aimName)),
             "1PGM-PRC-V1.0-I01" => new PrcAim(aimName, Ports(aimName)) { Items = List(PrcAim.ItemsSetting) ?? ["doors", "window", "table", "lamp"], MLocations = List(PrcAim.MLocationsSetting) ?? [], PersonaBehaviours = behaviours ?? Communicative.Behaviours },
             "1PGM-BKN-V1.0-I01" => new BknAim(aimName, Ports(aimName), _model ?? OllamaModel.From(settings), persona) { LevelDeclared = Number(BknAim.LevelSetting) ?? 1 },
-            "1PGM-DAC-V1.0-I01" => new DacAim(aimName, Ports(aimName)),
+            "1PGM-DAC-V1.0-I01" => new DacAim(aimName, Ports(aimName))
+            {
+                // The Domain Knowledge of the App (a file; a relative path is of the repository)
+                Knowledge = settings.TryGetValue(DacAim.KnowledgeSetting, out var dk) && dk.Length > 0 && System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, dk) is var dkf && System.IO.File.Exists(dkf)
+                    ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(dkf)) as System.Text.Json.Nodes.JsonObject : null
+            },
             "1PGM-USR-V1.0-I01" => new UsrAim(aimName, Ports(aimName)),
             "1PGM-PAL-V1.0-I01" => new PalAim(aimName, Ports(aimName)),
             "1PGM-PSD-V1.0-I01" => new PsdAim(aimName, Ports(aimName)),

@@ -95,6 +95,8 @@ public sealed class DoorUseCase
         m.SetFootprint(Table, 1.8, 0.7);
     }
     public const string Table = "Table";
+    // The Domain Knowledge of this M-Instance (MMC-DKN-V2.5): its Items and M-Locations with their Names, Synonyms, References and Types.
+    public const string DoorKnowledge = "Apps/PGM/AUA/Access/DoorDomainKnowledge.json";
     private static readonly double[] TableAt = [0.8, -0.4];
 
     // dotnet run --project AllApps/MMM/Server -- [url] --door [--llm llama3.2:3b] [--controller <MPAI as a Service>]: the M-Instance of the door, its page at <url>/viewer/door.html.
@@ -177,7 +179,9 @@ public sealed class DoorUseCase
         foreach (var aim in ModuleAims) File.Copy(Path.Combine(repo, "AIMs", "AMDs", aim + ".json"), Path.Combine(folder, aim + ".json"), overwrite: true);
         var settings = new JsonObject
         {
-            ["1PGM-PRC-V1.0-I01"] = new JsonObject { [PrcAim.ItemsSetting] = Door, [PrcAim.MLocationsSetting] = Doorway },
+            // The domain of the A-User: the Domain Knowledge of the door M-Instance, which Domain Access reads (2026-11-30; it gives Basic Knowledge the Items, the M-Locations and
+            // what is known of them, in place of the two lists Prompt Creation had)
+            ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.KnowledgeSetting] = DoorKnowledge },
             ["1PGM-BKN-V1.0-I01"] = new JsonObject { [BknAim.PersonaSetting] = HostPersona, [BknAim.LevelSetting] = "1" },
             ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = HostPersona },
             ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = HostPersona, [BknAim.PersonaSetting] = HostPersona }

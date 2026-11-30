@@ -72,7 +72,7 @@ public class PgmConditionTests
         var model = new ConditionalModel();
         var rig = new PgmRig(model, settings: new Dictionary<string, string>
         {
-            [PrcAim.ItemsSetting] = "Door", [PrcAim.MLocationsSetting] = "Doorway", [BknAim.PersonaSetting] = "HostPersona"
+            [DacAim.KnowledgeSetting] = Mpai.Mmm.Server.DoorUseCase.DoorKnowledge, [BknAim.PersonaSetting] = "HostPersona"
         });
         var auc = (AucAim)rig.Aims["1PGM-AUC-V1.0-I01"];
 
@@ -108,6 +108,9 @@ public class PgmConditionTests
         Assert.Equal("valid", PgmRig.Check(cxt.LastAudioScene!));
         Assert.Null(auc.PendingGoal);
         Assert.Contains(model.Systems, x => x.Contains("it has happened now"));
+        // The domain came from Domain Access, grounded in the door Domain Knowledge: the places and what is known of them, not lists of Prompt Creation.
+        Assert.Contains(model.Systems, x => x.Contains("The places you can go to are: Doorway") || x.Contains("Doorway, ") || x.Contains(", Doorway"));
+        Assert.Contains(model.Systems, x => x.Contains("Doorway: The place inside the door"));
         var walkAvatar = rig.At("PAF-PAV-V1.6").Last();
         Assert.Null(walkAvatar["SPOOrSPOID"]);
         Assert.Contains("Walk Body to Doorway", ((AufAim)rig.Aims["1PGM-AUF-V1.0-I01"]).LastBodyAnimation!.ToJsonString());

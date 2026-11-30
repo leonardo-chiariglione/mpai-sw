@@ -30,6 +30,9 @@ public sealed class BknAim : PgmAim
     private bool _consulting;
     private string _dialog = "";
     private readonly Dictionary<string, JsonObject> _answers = new();
+    // The last grounding Domain Access gave (its BKN-DAC Answer): the Items and the M-Locations of the domain, and what is known of them; kept for a continuation.
+    private JsonObject? _grounding;
+    public const string MmmItem = "https://ontologies.mpai.community/MMM4/V3.0/mmm#Item", MmmMLocation = "https://ontologies.mpai.community/MMM4/V3.0/mmm#MLocation";
 
     public BknAim(string instanceId, AimPortReader ports, ILanguageModel model, string persona = "a-user-persona") : base(instanceId, ports)
     {
@@ -89,7 +92,8 @@ public sealed class BknAim : PgmAim
             _dialog = (string?)_pendingPrompt["DialogID"] ?? Auc.IdOf(_pendingRequest);
             var q = Knowledge.Query("PGM-KPR-V1.0", session, _dialog, 1); q["Kind"] = "action_context"; q["Question"] = "What may the A-User do, and how many steps?";
             outputs.Add((_prcOut, q));
-            var d = Knowledge.Query("PGM-KDA-V1.0", session, _dialog, 1); d["Kind"] = "feasibility"; d["Question"] = "What can the A-User do in this domain?";
+            // Domain Access grounds what the human said in the domain: the things it names, and those the A-User may act on or go to (2026-11-30).
+            var d = Knowledge.Query("PGM-KDA-V1.0", session, _dialog, 1); d["Kind"] = "semantic_grounding"; d["Question"] = (string?)_pendingPrompt["Prompt"] ?? "";
             outputs.Add((_dacOut, d));
             outputs.Add((_usrOut, Knowledge.Query("PGM-KUS-V1.0", session, _dialog, 1)));
             outputs.Add((_palOut, Knowledge.Query("PGM-KPA-V1.0", session, _dialog, 1)));
@@ -99,6 +103,7 @@ public sealed class BknAim : PgmAim
         if (_consulting && _answers.Count == 4 && _pendingRequest is not null && _pendingPrompt is not null)
         {
             var request = _pendingRequest; var prompt = _pendingPrompt;
+            _grounding = _answers.GetValueOrDefault("PGM-KDA-V1.0");
             _pendingRequest = null; _pendingPrompt = null; _consulting = false; _answers.Clear();
             _lastPrompt = prompt;
             outputs.AddRange(await Conclude(request, prompt));
@@ -131,8 +136,12 @@ public sealed class BknAim : PgmAim
         var functions = personaFunctions.Length > 0 ? functionsAllowed.Intersect(personaFunctions).ToArray() : functionsAllowed;
         var personaBehaviours = Strings(context?["Behaviours"]);
         var referents = (prompt["ResolvedReferents"] as JsonArray)?.Select(r => (string?)r?["EntityID"]).Where(x => x is not null).Select(x => x!) ?? [];
-        var items = Strings(context?["Items"]).Concat(referents).Distinct().ToArray();
-        var places = Strings(context?["MLocations"]);
+        // The Items and the M-Locations: those of the domain when Domain Access grounded the request in a Domain Knowledge (by their Type), else those of the PC Prompt.
+        var groundedItems = DacAim.OfType(_grounding, MmmItem); var groundedPlaces = DacAim.OfType(_grounding, MmmMLocation);
+        var grounded = groundedItems.Length > 0 || groundedPlaces.Length > 0;
+        var items = (grounded ? groundedItems : Strings(context?["Items"])).Concat(referents).Distinct().ToArray();
+        var places = grounded ? groundedPlaces : Strings(context?["MLocations"]);
+        var known = grounded ? (string?)_grounding?["Answer"]?["Text"] : null;
         if (functions.Length == 0) level = 0;
         // The Condition: held (a continuation Request says so in the Constraints of its Goal), or to be found in the command.
         var held = Strings(request["Goal"]?["Constraints"]).FirstOrDefault(c => c.StartsWith(ConditionHeld, StringComparison.Ordinal));
@@ -167,6 +176,7 @@ public sealed class BknAim : PgmAim
                       "and change: what you do to it, one of: " + string.Join(", ", ItemProperties.Changes.Keys) + ". ") +
                 "If you need to go somewhere in the building yourself, put the place in personaMoves (for instance 'doors'). Otherwise leave the lists empty. " +
                 (places.Length > 0 ? "The places you can go to are: " + string.Join(", ", places) + "; to act on an item, first go to the place next to it. " : "") +
+                (known is { Length: > 0 } ? "What is known of the building (name: what it is): " + known.Replace("\n", "; ") + ". " : "") +
                 (conditionEvent is not null
                     ? "The command is to be done only later, when this happens: " + conditionEvent + ". Do nothing now: worldActions and personaMoves stay empty, and 'reply' tells " +
                       "the human, in one sentence, what you will do and that you will do it when " + conditionEvent + " (for instance 'I will open the door when " + conditionEvent + ".'). "
