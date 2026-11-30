@@ -105,6 +105,22 @@ public static class AudioAnalysis
             }
         }
 
+        // CHANGES OF THE SOUND (2026-11-30): where the sound of the 1.5 s after an instant is, on average, ten semitones or more higher or lower than that of the 1.5 s before (the centroid of
+        // its spectrum, in semitones), taken where the jump is greatest. It says only WHERE the sound changes - music does it too: what the change is (a change of the speed of the
+        // tape, ssv, or nothing) Tape Irregularity Classification decides from the Audio File of the instant.
+        var bands = Bands(audio, out var hop); var span = (int)Math.Round(1.5 * rate / hop);
+        if (bands.Length > 2 * span)
+        {
+            var jump = new double[bands.Length];
+            for (var f = span; f + span <= bands.Length; f++) jump[f] = Centroid(bands, f, f + span) - Centroid(bands, f - span, f);
+            for (var f = span; f + span <= bands.Length; f++)
+            {
+                if (Math.Abs(jump[f]) < 10) continue;
+                var peak = f; while (f + 1 + span <= bands.Length && Math.Abs(jump[f + 1]) >= 10) { f++; if (Math.Abs(jump[f]) > Math.Abs(jump[peak])) peak = f; }
+                var t = peak * hop / (double)rate; found.Add((t - 0.01, t + 0.01, "change"));
+            }
+        }
+
         // a dropout (or a click) changes the level of the second around it: the steps it makes at its edges are not steps of the tape
         var causes = found.Where(d => d.Kind != "step").ToList();
         found.RemoveAll(d => d.Kind == "step" && causes.Any(c => d.Start < c.End + 1.0 && d.End > c.Start - 1.0));
@@ -117,5 +133,42 @@ public static class AudioAnalysis
             else merged.Add(d);
         }
         return merged;
+    }
+
+    // THE POWER OF THE SOUND IN SEMITONES, 55 Hz to 7 kHz (84 bands), for frames of 4096 samples (Hann window) every 50 ms.
+    private const int SemitoneBands = 84;
+    private static double[][] Bands(Audio audio, out int hop)
+    {
+        const int n = 4096; hop = Math.Max(1, audio.Rate / 20); var x = audio.Samples;
+        var band = new int[n / 2 + 1];
+        for (var k = 0; k <= n / 2; k++) { var hz = k * (double)audio.Rate / n; band[k] = hz < 55 ? -1 : (int)Math.Floor(12 * Math.Log2(hz / 55)); if (band[k] >= SemitoneBands) band[k] = -1; }
+        var frames = new List<double[]>(); var re = new double[n]; var im = new double[n];
+        for (var s = 0; s + n <= x.Length; s += hop)
+        {
+            for (var i = 0; i < n; i++) { re[i] = x[s + i] * (0.5 - 0.5 * Math.Cos(2 * Math.PI * i / (n - 1))); im[i] = 0; }
+            Fft.Transform(re, im, false);
+            var b = new double[SemitoneBands];
+            for (var k = 0; k <= n / 2; k++) if (band[k] >= 0) b[band[k]] += re[k] * re[k] + im[k] * im[k];
+            frames.Add(b);
+        }
+        return frames.ToArray();
+    }
+
+    // The centroid, in semitones above 55 Hz, of the power of frames [from, to).
+    private static double Centroid(double[][] bands, int from, int to)
+    {
+        double sum = 0, weighted = 0;
+        for (var f = from; f < to; f++) for (var k = 0; k < SemitoneBands; k++) { sum += bands[f][k]; weighted += k * bands[f][k]; }
+        return sum > 0 ? weighted / sum : 0;
+    }
+
+    // HOW MANY OCTAVES THE SOUND MOVES at an instant of a clip: the jump of the centroid of the second after over that of the second before, in whole octaves (-2 to 2; 0 when it is under
+    // half an octave). A tape whose recording speed changes plays, after the instant, 2^octaves times faster: an octave higher for each doubling. A STAND-IN for a measure of the speed.
+    public static int OctaveShift(Audio clip, double at)
+    {
+        var bands = Bands(clip, out var hop); var f = (int)Math.Round(at * clip.Rate / hop); var span = Math.Max(1, clip.Rate / hop);
+        var from = Math.Max(0, f - span); var to = Math.Min(bands.Length, f + span);
+        if (f - from < span / 2 || to - f < span / 2) return 0;
+        return Math.Clamp((int)Math.Round((Centroid(bands, f, to) - Centroid(bands, from, f)) / 12), -2, 2);
     }
 }

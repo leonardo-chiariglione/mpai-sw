@@ -28,7 +28,7 @@ internal static class Program
         var (controller, rest) = ModuleConnection.Take(args); args = rest;          // --controller <url>: the Module on that Controller (Thalia's, or an MPAI as a Service instance)
         try
         {
-            var o = new Options(args, "--tape", "--film-audio", "--film-frames", "--fps", "--out", "--read", "--written");
+            var o = new Options(args, "--tape", "--film-audio", "--film-frames", "--fps", "--out");
             var tape = o.Need("--tape"); var output = o.Need("--out");
             if (!File.Exists(tape)) throw new FileNotFoundException($"There is no file {tape}.");
             if (o.Has("--film-frames") && !o.Has("--film-audio")) throw new ArgumentException("--film-frames needs --film-audio: the audio of the film is what the film is placed on the tape by.");
@@ -42,20 +42,6 @@ internal static class Program
 
             Console.WriteLine("Analysing the tape...");
             var tapeObject = AudioObject.MakeFiles("tape", [(Path.GetFileName(tape), File.ReadAllBytes(tape))]);
-            // THE STANDARDS THE ARCHIVIST STATES (2026-11-30): --read and --written, "<speed in ips>,<equalisation>" (e.g. 15,IEC1 and 7.5,IEC1), in the descriptive metadata of the tape
-            if (o.One("--read") is { } read && o.One("--written") is { } written)
-            {
-                (double Speed, string Eq) Standard(string s, string what)
-                {
-                    var parts = s.Split(',', StringSplitOptions.TrimEntries);
-                    if (parts.Length != 2 || !double.TryParse(parts[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var speed)) throw new ArgumentException($"{what}: <speed in ips>,<equalisation>, e.g. 15,IEC1");
-                    return (speed, parts[1].ToUpperInvariant());
-                }
-                var (rs, re) = Standard(read, "--read"); var (ws, we) = Standard(written, "--written");
-                var meta = new System.Text.Json.Nodes.JsonObject { ["ReadingSpeedStandard"] = rs, ["ReadingEqualisationStandard"] = re, ["WritingSpeedStandard"] = ws, ["WritingEqualisationStandard"] = we };
-                var t = System.Text.Json.Nodes.JsonNode.Parse(tapeObject)!.AsObject(); t["DescrMetadata"] = meta.ToJsonString(); tapeObject = t.ToJsonString();
-                Console.WriteLine($"The tape was read at {rs} ips, {re}; written at {ws} ips, {we}.");
-            }
             ua.Send("TapeIn", tapeObject);
             if (o.One("--film-audio") is { } filmAudio)
             {

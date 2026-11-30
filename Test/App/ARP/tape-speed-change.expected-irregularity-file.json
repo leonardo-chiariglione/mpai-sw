@@ -1,0 +1,40 @@
+{
+  "Header": "CAE-IRR-V2.5",
+  "IrregularityFileID": "irr-expected-ssv",
+  "Irregularities": [
+    {
+      "IrregularityID": "5a1c0f2e-7d3b-4c8e-9f60-0e5b2a7c4d11",
+      "Source": "a",
+      "TimeLabel": {
+        "Header": "OSD-TIM-V1.5",
+        "TimeID": "t-expected",
+        "Data": "5 5",
+        "Qualifier": {
+          "Header": "TFA-TIQ-V1.5",
+          "TimeQualifierID": "tq",
+          "SubTypes": {},
+          "Formats": {
+            "MPAIFormat": {
+              "Header": "OSD-STM-V1.5",
+              "SimpleTimeID": "st",
+              "SimpleTimeData": [
+                {
+                  "FlagsByte": 0,
+                  "StartTime": 5.0,
+                  "EndTime": 5.0,
+                  "AccuracyMode": "single",
+                  "AccuracyPlusMinus": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      "IrregularityType": "ssv",
+      "IrregularityProperties": {
+        "ReadingSpeedStandard": 7.5,
+        "WritingSpeedStandard": 3.75
+      }
+    }
+  ]
+}

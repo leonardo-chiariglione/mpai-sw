@@ -1,0 +1,17 @@
+{
+  "Header": "CAE-ELS-V2.5",
+  "EditingListID": "els-expected-ssv",
+  "OriginalSamplingFrequency": 48000,
+  "Restorations": [
+    {
+      "RestorationID": "8e2d4b6a-1f3c-4a5e-b7d9-2c4e6f8a0b13",
+      "PreservationAudioFileStart": "00:00:05.000",
+      "PreservationAudioFileEnd": "00:00:07.500",
+      "RestoredAudioFileURI": "urn:mpai:cae:tar:restored:8e2d4b6a-1f3c-4a5e-b7d9-2c4e6f8a0b13",
+      "ReadingBackwards": false,
+      "AppliedSamplingFrequency": 24000,
+      "AppliedSpeedStandard": 3.75
+    }
+  ],
+  "OriginalSpeedStandard": 7.5
+}

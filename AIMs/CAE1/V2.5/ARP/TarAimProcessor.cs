@@ -16,6 +16,7 @@ namespace Mpai.Cae.Usc.Arp;
 // (WritingSpeedStandard, WritingEqualisationStandard); the section of the Preservation Audio File the irregularity covers is its TimeLabel (a Simple Time). Where the two differ the
 // AIM corrects the section: the sampling frequency to apply (a tape read at twice the speed it was written at plays at half the rate) and the equalisation (the response it should
 // have had over the one it had). It does not detect the errors: the analysis did. One restored file for each section corrected; the Editing List records what was applied to each.
+// It also repairs clicks (da of 20 ms or less) for the Access Copy - an implementation extra, see THE CLICKS below.
 // The Irregularity File has no field for a tape read backwards, so the AIM does not reverse anything (ReadingBackwards is false in the Editing List).
 // When no irregularity needs a correction the AIM gives nothing.
 public sealed class TarAimProcessor(string instanceId, string irregularityKey, string audioKey, string editingListKey, string restoredKey, double marginSeconds = 1.0) : IAimProcessor
@@ -50,7 +51,22 @@ public sealed class TarAimProcessor(string instanceId, string irregularityKey, s
 
             var restorations = new JsonArray(); var restored = new List<AudioObject.Item>();
             double? originalSpeed = null; string? originalEqualisation = null;
-            foreach (var irregularity in (root["Irregularities"] as JsonArray ?? throw new FormatException("The Irregularity File has no Irregularities.")).OfType<JsonObject>())
+            var all = (root["Irregularities"] as JsonArray ?? throw new FormatException("The Irregularity File has no Irregularities.")).OfType<JsonObject>().ToList();
+            // A VARIATION OF THE SPEED STANDARD (ssv) is an INSTANT (its TimeLabel): the speed changes there and stays changed - the section to correct runs from it to the next ssv or to
+            // the end of the Preservation Audio File (2026-11-30).
+            var changes = all.Where(o => o["IrregularityType"]?.GetValue<string>() == "ssv").Select(o => SectionOf(o, audio).Start).OrderBy(t => t).ToList();
+            // THE CLICKS (2026-11-30, an implementation extra, Clicks.cs): each da of 20 ms or less is repaired in the audio the restorations are made from; one that no other restoration
+            // covers is given as a restoration of its own (a few milliseconds around it, at the sampling frequency of the tape), so the Access Copy has it repaired. The Preservation
+            // Audio File is not changed.
+            var clicks = all.Where(o => o["IrregularityType"]?.GetValue<string>() == "da").Select(o => SectionOf(o, audio)).Where(c => c.End - c.Start <= Clicks.MaxSeconds).ToList();
+            if (clicks.Count > 0)
+            {
+                var samples = (short[])audio.Samples.Clone();
+                foreach (var (cs, ce) in clicks) Clicks.Repair(samples, audio.Rate, (int)Math.Floor((cs - 0.001) * audio.Rate), (int)Math.Ceiling((ce + 0.001) * audio.Rate));
+                audio = new Audio(samples, audio.Rate);
+            }
+            var covered = new List<(double Start, double End)>();
+            foreach (var irregularity in all)
             {
                 var p = irregularity["IrregularityProperties"] as JsonObject; if (p is null) continue;
                 double? readSpeed = Number(p, "ReadingSpeedStandard"), writeSpeed = Number(p, "WritingSpeedStandard");
@@ -61,6 +77,7 @@ public sealed class TarAimProcessor(string instanceId, string irregularityKey, s
                 if (!speedDiffers && !eqDiffers) continue;
 
                 var (start, end) = SectionOf(irregularity, audio);
+                if (irregularity["IrregularityType"]?.GetValue<string>() == "ssv") end = changes.Where(t => t > start).DefaultIfEmpty(audio.Seconds).First();
                 var from = (int)Math.Round(start * audio.Rate); var to = Math.Min((int)Math.Round(end * audio.Rate), audio.Samples.Length);
                 if (to <= from) throw new FormatException("An irregularity covers no sample of the Preservation Audio File.");
                 var section = new Audio(audio.Samples[from..to], audio.Rate);
@@ -83,7 +100,21 @@ public sealed class TarAimProcessor(string instanceId, string irregularityKey, s
                 };
                 if (writeSpeed is not null) restoration["AppliedSpeedStandard"] = writeSpeed;
                 if (writeEq is not null) restoration["AppliedEqualisationStandard"] = writeEq;
-                restorations.Add(restoration); restored.Add(new AudioObject.Item(id, section));
+                restorations.Add(restoration); restored.Add(new AudioObject.Item(id, section)); covered.Add((start, to / (double)audio.Rate));
+            }
+            foreach (var (cs, ce) in clicks)
+            {
+                if (covered.Any(c => cs < c.End && ce > c.Start)) continue;                      // repaired inside a restoration already
+                var start = Math.Max(0, Math.Floor((cs - 0.005) * 1000) / 1000); var end = Math.Min(audio.Seconds, Math.Ceiling((ce + 0.005) * 1000) / 1000);
+                var from = (int)Math.Round(start * audio.Rate); var to = Math.Min((int)Math.Round(end * audio.Rate), audio.Samples.Length);
+                if (to <= from) continue;
+                var id = Guid.NewGuid().ToString();
+                restorations.Add(new JsonObject
+                {
+                    ["RestorationID"] = id, ["PreservationAudioFileStart"] = Clock(start), ["PreservationAudioFileEnd"] = Clock(end),
+                    ["RestoredAudioFileURI"] = "urn:mpai:cae:tar:restored:" + id, ["ReadingBackwards"] = false, ["AppliedSamplingFrequency"] = audio.Rate
+                });
+                restored.Add(new AudioObject.Item(id, new Audio(audio.Samples[from..to], audio.Rate))); covered.Add((start, end));
             }
             if (restorations.Count == 0) return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "EditingList", DataType = "CAE-ELS-V2.5" });
 

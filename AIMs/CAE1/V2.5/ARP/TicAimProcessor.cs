@@ -50,7 +50,7 @@ public sealed class TicAimProcessor(string instanceId, string audioFilesKey, str
             if (Get(message, videoIrregularityKey) is string v) { var (list, offset) = IrregularityFile.Read(v); _video = list; _offset = offset ?? _offset; }
             if (_audio.Count == 0 && _video.Count == 0) return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "IrregularityFile", DataType = "CAE-IRR-V2.5" });
 
-            var selected = IrregularityFile.Union(_audio.Concat(_video)).Select(Classify).Where(i => i.Type is not null).ToList();
+            var selected = IrregularityFile.Union(_audio.Concat(_video)).Select(Classify).Select(Measure).Where(i => i.Type is not null).ToList();
             var signature = IrregularityFile.Signature(selected) + "#" + string.Join(",", selected.Where(i => _images.ContainsKey(i.Id)).Select(i => i.Id));
             if (selected.Count == 0 || signature == _lastSignature) return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "IrregularityFile", DataType = "CAE-IRR-V2.5" });
             _lastSignature = signature;
@@ -65,6 +65,23 @@ public sealed class TicAimProcessor(string instanceId, string audioFilesKey, str
         {
             return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-TIC-V2.5: " + ex.Message));
         }
+    }
+
+    // THE SPEEDS OF A CHANGE OF SPEED (2026-11-30). An irregularity classified ssv is given the properties Tape Audio Restoration corrects with: the speed the tape was read at and the one
+    // it was written at after the instant. What the Audio File says is how many octaves the sound moves there (AudioAnalysis.OctaveShift): the RATIO of the two speeds. The speed of the
+    // reading is not in the audio: the tape is taken as read at 7.5 ips (DigitisationSpeed, the speed it was recorded at before the instant), and the speed of the writing follows from the
+    // ratio - only the ratio changes the audio. An ssv whose shift cannot be measured is not selected (there is nothing to correct it with).
+    public const double DigitisationSpeed = 7.5;
+    private Irregularity Measure(Irregularity i)
+    {
+        if (i.Type != "ssv" || i.Properties is not null) return i;
+        if (!_clips.TryGetValue(i.Id, out var clip)) return i with { Type = null };
+        var clipStart = Math.Max(0, i.Start - AapAimProcessor.Margin);
+        var octaves = AudioAnalysis.OctaveShift(clip, (i.Start + i.End) / 2 - clipStart);
+        if (octaves == 0) return i with { Type = null };
+        var written = DigitisationSpeed / Math.Pow(2, octaves);
+        if (!Tape.Speeds.Contains(written)) return i with { Type = null };
+        return i with { Properties = new System.Text.Json.Nodes.JsonObject { ["ReadingSpeedStandard"] = DigitisationSpeed, ["WritingSpeedStandard"] = written } };
     }
 
     private Irregularity Classify(Irregularity i)

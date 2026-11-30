@@ -1,17 +1,17 @@
 {
     "Name": "Audio Recording Preservation",
     "Description": "Preserve the digitised audio of an open reel tape: find where the tape is irregular, restore the access copy where it needs it, and package the master.",
-    "WhatItDoes": "Audio Recording Preservation works on the digitised audio of an open reel tape: it finds where the tape is irregular, restores an access copy where a speed or an equalisation was wrong, and packages the preservation master. You get the preservation master, which keeps the recording as it is with what was found in it, and an access copy to listen to.",
+    "WhatItDoes": "Audio Recording Preservation works on the digitised audio of an open reel tape: it finds where the tape is irregular, classifies each irregularity, restores an access copy where the speed changed, repairs its clicks, and packages the preservation master. You get the preservation master, which keeps the recording as it is with what was found in it, and an access copy to listen to.",
     "Manual": [
         "Press Run: the App asks its questions in dialog windows of its own, in front of Thalia, and Thalia's stage shows what it is doing.",
-        "Choose the WAV file of the digitised tape; it must be 16-bit PCM WAV. The dialog opens in Test\\App\\ARP: tape-read-too-fast.wav is the case where the restoration is heard.",
-        "Answer Yes if you know how the tape was read and how it was written, and type the speed in inches a second and the equalisation of each (for tape-read-too-fast.wav: read 15,IEC1; written 7.5,IEC1). Where they differ, ARP restores the access copy.",
+        "Choose the WAV file of the digitised tape; it must be 16-bit PCM WAV. The dialog opens in Test\\App\\ARP: tape-speed-change.wav is the case where the restoration is heard.",
+        "ARP asks nothing about the tape: Audio Analysis finds where the sound is irregular, Tape Irregularity Classification says what each irregularity is (for tape-speed-change.wav: a change of the recording speed at 5 s), and Tape Audio Restoration corrects the access copy where the speed changed and repairs its clicks (tape-beethoven-op101.wav: clicks at 6 s and 8 s; repairing clicks is an extra of this implementation).",
         "Answer Yes if you have a film of the playback head: choose its audio (a WAV file), the folder of its frames (grey PNG images of one size, in the order of their names), and type the frames a second (10 is proposed).",
         "Answer No to work on the audio of the tape alone.",
         "The first time, the App is built before it runs, which takes a while; then its Module does the work.",
         "The Module finishes when the preservation master has not changed for 15 seconds, or after 10 minutes at most.",
         "The results are the folder master (every file of the preservation master) and access-copy.wav, in Downloads\\MPAI USC\\ARP, in a folder named by the date and time.",
-        "Listen to both: master\\preservation-audio.wav is the tape exactly as digitised (for tape-read-too-fast.wav: 5 s, twice too fast, an octave too high); access-copy.wav is the music as it was recorded (10 s, at its right speed). master\\irregularities.json says what was found, master\\editing-list.json what was restored.",
+        "Listen to both: master\\preservation-audio.wav is the tape exactly as digitised (for tape-speed-change.wav: 7.5 s, twice too fast and an octave too high after 5 s); access-copy.wav is the music as it was played (10 s, at one speed). master\\irregularities.json says what was found, master\\editing-list.json what was restored; Test\\App\\ARP has the files ARP should give, to compare.",
         "The folder opens in Windows; Show the results on Thalia's stage lists the files, plays the WAV files and reads the JSON files.",
         "Cancelling a dialog ends the App; Stop on Thalia's stage ends it at any time."
     ],
