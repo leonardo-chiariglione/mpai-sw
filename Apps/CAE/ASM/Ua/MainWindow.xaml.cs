@@ -141,11 +141,63 @@ public partial class MainWindow : Window
             _purging = true; _ = PurgeAndOpenAsync();
             WarmUpIfVoice();                       // Text needs no warming up: what is typed is answered at once, and nothing hides its answer: its first spoken request must not be the cold one
             if (App.Script is { } script) _ = RunScriptAsync(script);
-            try { await _running; }
-            catch (OperationCanceledException) { }
-            if (!_closing) SetStatus("Stopped.");
+            // THE MODULE IS KEPT (2026-11-30). When the connection to the Controller is lost - MPAI as a Service was restarted, and the Module with it - the window does not stay open with
+            // nothing behind it: it says so, waits until the Controller answers again, and starts the Module again as the workflow says.
+            while (!_closing)
+            {
+                var current = _running!;
+                try { await current; }
+                catch (OperationCanceledException) { }
+                catch (Exception lost) when (!_closing) { App.Record("workflow", lost); }
+                if (_closing) break;
+                while (_restarting) await Task.Delay(500);              // started again because the recogniser was stuck: the new run is watched
+                if (_running != current) continue;
+                await StartAgainAsync();
+            }
         }
         catch (Exception fatal) { App.Record("workflow", fatal); SetStatus("Stopped: " + fatal.Message); }
+    }
+
+    // THE MODULE STARTED AGAIN after its Controller went away: the window waits for the Controller (as long as it takes, saying so), then runs the workflow again.
+    private async Task StartAgainAsync()
+    {
+        _restarting = true;
+        try
+        {
+            _ready = false;
+            Dispatcher.Invoke(() => LoadButton.IsEnabled = LoadSpeechButton.IsEnabled = HearButton.IsEnabled = RoomButton.IsEnabled = false);
+            App.Log("[window] the connection to the Module was lost: it is started again when the Controller at " + App.ControllerUrl + " answers");
+            SetStatus("The audio scene module was lost: its Controller stopped. Wait: it is started again as soon as the Controller answers.");
+            await Task.Delay(3000);
+            while (!_closing && !await ControllerAnswersAsync()) await Task.Delay(3000);
+            if (_closing) return;
+            SetStatus("Starting the audio scene module again...");
+            var workflow = new WorkflowReader().Read(File.ReadAllText(Path.Combine(MpaiPaths.Root, "Apps", "CAE", "ASM", "ASM-VCI.orch")));
+            _north = new RemoteControllerApi(App.ControllerUrl);
+            _stopping = new CancellationTokenSource();
+            var again = new TaskCompletionSource<bool>();
+            var interpreter = new WorkflowInterpreter(_north.Async(), Devices(), line => { App.Log("[workflow] " + line); if (line.StartsWith("[C] started", StringComparison.Ordinal)) again.TrySetResult(true); });
+            _running = interpreter.RunAsync(workflow, _stopping.Token);
+            if (await Task.WhenAny(again.Task, _running) != again.Task) { App.Log("[window] the Module did not start again: tried once more"); return; }
+            Dispatcher.Invoke(RestoreKeep);
+            _ready = true; Dispatcher.Invoke(() => { LoadButton.IsEnabled = LoadSpeechButton.IsEnabled = HearButton.IsEnabled = RoomButton.IsEnabled = true; ApplyMode(); });
+            SetStatus("Ready.");
+            _ = TellAsync("I am ready again.");
+        }
+        catch (Exception e) { App.Record("start again", e); }
+        finally { _restarting = false; }
+    }
+
+    private static async Task<bool> ControllerAnswersAsync()
+    {
+        try
+        {
+            using var handler = new System.Net.Http.HttpClientHandler { ServerCertificateCustomValidationCallback = System.Net.Http.HttpClientHandler.DangerousAcceptAnyServerCertificateValidator };
+            using var http = new System.Net.Http.HttpClient(handler) { Timeout = TimeSpan.FromSeconds(5) };
+            using var r = await http.GetAsync(App.ControllerUrl);
+            return true;                                                  // any answer: the Controller is there
+        }
+        catch { return false; }
     }
 
     // ---- the devices ----------------------------------------------------------------------------------------------------------------------------

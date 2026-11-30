@@ -412,7 +412,8 @@ async Task StartAsync(Run run)
         if (!remote && run.Where == "local" && OwnClients.Of(run.App, root) is { } own) { await StartOwnAsync(run, own); return; }
         // An App of the MPAI as a Service instance that needs its own window (ASM, CAS, CPS, TMA: the browser client has not the devices they use): the window is started on this machine and told where
         // the instance is. The Controller is the instance's: none is started here.
-        if (!remote && run.Where == "mas" && OwnClients.Of(run.App, root) is { } ownMas && (ownMas.ControllerExe is not null || ownMas.MasArgs is not null)) { await StartOwnAsync(run, ownMas, masUrl.ToString()); return; }
+        // MPAI AS A SERVICE IS STARTED FIRST if it does not answer (2026-11-30: ASM was started while the instance was down and its window had no Module behind it).
+        if (!remote && run.Where == "mas" && OwnClients.Of(run.App, root) is { } ownMas && (ownMas.ControllerExe is not null || ownMas.MasArgs is not null)) { await EnsureMasAsync(run); await StartOwnAsync(run, ownMas, masUrl.ToString()); return; }
         if (!File.Exists(hostDll)) throw new InvalidOperationException($"the App client is not built: {hostDll} (dotnet build {hostProject})");
         // A package with no program of its own (2026-11-26: an antivirus took the unsigned Thalia.exe of the participants' package for a threat): the App client is run by the same
         // dotnet that runs Thalia - the package's own copy of Microsoft's, signed - not by a dotnet the PC may not have.
@@ -439,20 +440,7 @@ async Task StartAsync(Run run)
         }
         else
         {
-            if (!await AnswersAsync(masUrl))
-            {
-                if (!masUrl.IsLoopback) throw new InvalidOperationException(remote
-                    ? $"MPAI as a Service ({masUrl.Host}) does not answer now: it is on during the MPAI meetings"
-                    : $"the MPAI as a Service instance {masUrl} does not answer");
-                run.Phase = "starting the MPAI as a Service instance on this machine (the first time: several minutes)";
-                Shared.Mas ??= run.Spawn("mas-service", "dotnet", $"run --project \"{masProject}\" -- \"{masConfig}\"", root, null, keep: true);
-                var until = DateTime.UtcNow.AddMinutes(10);
-                while (!await AnswersAsync(masUrl))
-                {
-                    if (DateTime.UtcNow > until || run.Cancelled) throw new InvalidOperationException("the MPAI as a Service instance did not come up");
-                    await Task.Delay(2000);
-                }
-            }
+            await EnsureMasAsync(run);
             service = masUrl;
         }
 
@@ -473,6 +461,24 @@ async Task StartAsync(Run run)
     {
         run.Phase = "failed: " + ex.Message;
         run.Stop(null);
+    }
+}
+
+// THE MPAI AS A SERVICE INSTANCE, started on this machine if it does not answer (one for every App that runs on it), waited for until it answers.
+async Task EnsureMasAsync(Run run)
+{
+    if (await AnswersAsync(masUrl)) return;
+    if (!masUrl.IsLoopback) throw new InvalidOperationException(remote
+        ? $"MPAI as a Service ({masUrl.Host}) does not answer now: it is on during the MPAI meetings"
+        : $"the MPAI as a Service instance {masUrl} does not answer");
+    run.Phase = "starting the MPAI as a Service instance on this machine (the first time: several minutes)";
+    if (Shared.Mas is { HasExited: true }) Shared.Mas = null;
+    Shared.Mas ??= run.Spawn("mas-service", "dotnet", $"run --project \"{masProject}\" -- \"{masConfig}\"", root, null, keep: true);
+    var until = DateTime.UtcNow.AddMinutes(10);
+    while (!await AnswersAsync(masUrl))
+    {
+        if (DateTime.UtcNow > until || run.Cancelled) throw new InvalidOperationException("the MPAI as a Service instance did not come up");
+        await Task.Delay(2000);
     }
 }
 
