@@ -32,8 +32,9 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#Qualifier">
     <rdfs:label xml:lang="en">Qualifier</rdfs:label>
     <skos:definition xml:lang="en">Data providing information on the Sub-Types, Formats and Attributes of the Data of an Object; specified by MPAI-TFA.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: named by the Objects of MPAI-OSD, specified by MPAI-TFA, which has no ontology yet</dcterms:source>
+    <dcterms:source xml:lang="en">MPAI choice: named by the Objects of MPAI-OSD, specified by MPAI-TFA (the ontology of MPAI-TFA V1.5, 2026-11-30)</dcterms:source>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-tfa/"/>
+    <skos:exactMatch rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#Qualifier"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#DigitalRepresentation">
     <rdfs:label xml:lang="en">Digital Representation</rdfs:label>

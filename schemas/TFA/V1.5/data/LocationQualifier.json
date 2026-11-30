@@ -1,7 +1,7 @@
 { "$id":                          "https://schemas.mpai.community/TFA/V1.5/data/LocationQualifier.json",
   "$schema":                      "https://json-schema.org/draft/2020-12/schema",
 
-  "title":                        "LocationQualifier V1.5",
+  "title":                        "Location Qualifier V1.5",
                                   "description": "Location categories, formats, and implementation-defined attributes.",
                                   "type": "object",
                                   "required": [ "Header", "LocationQualifierID", "SubTypes", "Formats" ],

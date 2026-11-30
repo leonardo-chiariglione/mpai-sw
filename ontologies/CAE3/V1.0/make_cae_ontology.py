@@ -21,8 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 HOST = 'https://ontologies.mpai.community'
 BASE = HOST + '/CAE3/V1.0/cae#'
-EXT = {'aif': HOST + '/AIF/V3.0/aif#', 'osd': HOST + '/OSD/V1.5/osd#', 'ptf': HOST + '/PTF/V1.0/ptf#', 'omc': 'https://movielabs.com/omc/rdf/schema/v2.8#'}
-IMPORTED = ('aif', 'osd', 'ptf')
+EXT = {'aif': HOST + '/AIF/V3.0/aif#', 'osd': HOST + '/OSD/V1.5/osd#', 'ptf': HOST + '/PTF/V1.0/ptf#', 'unt': HOST + '/UNT/V1.0/unt#', 'omc': 'https://movielabs.com/omc/rdf/schema/v2.8#'}
+IMPORTED = ('aif', 'osd', 'ptf', 'unt')
 WEB = 'https://mpai.community/standards/mpai-cae/asm/v1-0/'
 DEF, DT, AIM, ARCH = WEB + 'definitions/', WEB + 'data-types/', WEB + 'ai-modules/', WEB + 'architecture/'
 SCH = 'https://schemas.mpai.community/CAE3/V1.0/'
@@ -53,9 +53,9 @@ cls('DirectionalPatterns', 'Directional Patterns', [], d('Directional Patterns')
 cls('SpatialRendering', 'Spatial Rendering', [], d('Spatial Rendering'), DEF, None, None, [('relatedMatch', 'omc:AudioMix')])
 cls('UserPointOfView', 'User Point of View', ['osd:PointOfView'], d('User Point of View'), DEF)
 cls('Transport', 'Transport', [], d('Transport'), DEF)
-cls('UAUnit', 'UA Unit', [], d('UA Unit'), DEF)
-cls('AcquisitionUnit', 'Acquisition Unit', ['UAUnit'], d('Acquisition Unit'), DEF)
-cls('DeliveryUnit', 'Delivery Unit', ['UAUnit'], d('Delivery Unit'), DEF)
+cls('UAUnit', 'UA Unit', [], d('UA Unit'), DEF, None, None, [('exactMatch', 'unt:Unit')])   # MPAI-UNT owns the Unit classes (2026-11-30)
+cls('AcquisitionUnit', 'Acquisition Unit', ['UAUnit'], d('Acquisition Unit'), DEF, None, None, [('exactMatch', 'unt:AcquisitionUnit')])
+cls('DeliveryUnit', 'Delivery Unit', ['UAUnit'], d('Delivery Unit'), DEF, None, None, [('exactMatch', 'unt:DeliveryUnit')])
 cls('RemoteClient', 'Remote Client', ['aif:UserAgent'], d('Remote Client'), DEF)
 cls('OpenScene', 'Open Scene', [], 'The one Audio Scene (in Audio Scene Editing) or Audio Object (in Audio Object Editing) that is open at a time, so that a User Command need not name it: what is open is set by the data arriving at an Input Port.',
     CHOICE + ': named by the Architecture ("one ... is open at a time")', None, None, [('relatedMatch', 'omc:AudioSession')])
@@ -89,8 +89,8 @@ cls('AudioObjectEditing', 'Audio Object Editing', ['aif:BasicAIM'], sent(SCOPE, 
 cls('AudioSceneEditing', 'Audio Scene Editing', ['aif:BasicAIM'], sent(SCOPE, 'Audio Scene Editing (CAE-ASE) composes'), WEB + 'scope/', SCH + 'AIMs/AudioSceneEditing.json', 'CAE-ASE', [], [], 'aim')
 cls('AcousticEnvironmentAnalysis', 'Acoustic Environment Analysis', ['aif:BasicAIM'], func('acoustic-environment-analysis'), AIM + 'acoustic-environment-analysis/', SCH + 'AIMs/AcousticEnvironmentAnalysis.json', 'CAE-AEA', [], [], 'aim')
 cls('AudioSegmentation', 'Audio Segmentation', ['aif:BasicAIM'], func('audio-segmentation'), AIM + 'audio-segmentation/', SCH + 'AIMs/AudioSegmentation.json', 'CAE-AUS', [], [], 'aim')
-cls('AudioObjectAcquisition', 'Audio Object Acquisition', ['AcquisitionUnit'], sent(SCOPE, 'Audio Object Acquisition (CAE-AOA) specifies') + ' ' + sent(PAGES['audio-object-acquisition']['text'], 'Audio Object Acquisition captures') + ' ' + sent(PAGES['audio-object-acquisition']['text'], 'A captured sound'), AIM + 'audio-object-acquisition/', None, 'CAE-AOA', [('relatedMatch', 'omc:AudioCapture')], [], 'aim')
-cls('AudioObjectDelivery', 'Audio Object Delivery', ['DeliveryUnit'], 'The UA Unit that delivers Audio Objects and Audio Scene Descriptors (Scope). ' + sent(PAGES['audio-object-delivery']['text'], 'Audio Object Delivery plays:'), AIM + 'audio-object-delivery/', None, 'CAE-AOD', [], [], 'aim')
+cls('AudioObjectAcquisition', 'Audio Object Acquisition', ['AcquisitionUnit'], sent(SCOPE, 'Audio Object Acquisition (CAE-AOA) specifies') + ' ' + sent(PAGES['audio-object-acquisition']['text'], 'Audio Object Acquisition captures') + ' ' + sent(PAGES['audio-object-acquisition']['text'], 'A captured sound'), AIM + 'audio-object-acquisition/', 'https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectAcquisition.json', 'CAE-AOA', [('relatedMatch', 'omc:AudioCapture')], [], 'aim')
+cls('AudioObjectDelivery', 'Audio Object Delivery', ['DeliveryUnit'], 'The UA Unit that delivers Audio Objects and Audio Scene Descriptors (Scope). ' + sent(PAGES['audio-object-delivery']['text'], 'Audio Object Delivery plays:'), AIM + 'audio-object-delivery/', 'https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectDelivery.json', 'CAE-AOD', [], [], 'aim')
 
 # ---- 4 values
 INDIVIDUALS = []
@@ -161,7 +161,7 @@ FINDINGS = [
     ('Data Types', 'The Data Types page says CAE-ASM specifies three Data Types (Acoustic Profile, Audio Scene Reference, User Command); its Table lists a fourth, Audio Source (CAE-AUS), without a JSON link, although AudioSource.json exists. Audio Scene Reference has no page.'),
     ('CAE-AUS', 'The acronym CAE-AUS names both the Data Type Audio Source and the AIM Audio Segmentation.'),
     ('Audio Scene Delivery', 'The page with slug audio-scene-delivery is titled Audio Scene Delivery but holds the text of Audio Scene Editing and links AudioSceneEditing.json; the AI Modules table does not list it.'),
-    ('Audio Object Acquisition, Audio Object Delivery', 'The AI Modules page says they are UA Units, not AIMs; they have AIM pages and AIM acronyms, and their Syntax links (AudioObjectAcquisition.json, AudioObjectDelivery.json) have no schema. In the ontology they are UA Units.'),
+    ('Audio Object Acquisition, Audio Object Delivery', 'The AI Modules page says they are UA Units, not AIMs; they have AIM pages and AIM acronyms. Their Unit Metadata are CAE3/V1.0/Units/AudioObjectAcquisition.json and AudioObjectDelivery.json (2026-11-30: CAE-ASM specifies its Audio Units; MPAI-UNT no longer does). In the ontology they are UA Units, the Unit classes being those of MPAI-UNT (exactMatch).'),
     ('Acoustic Environment Analysis', 'The AI Modules table gives no JSON for it ("X"); AcousticEnvironmentAnalysis.json exists, without a title.'),
     ('AIM schemas without page', 'CAE3/V1.0/AIMs holds 20 AIM schemas that no CAE-ASM page specifies (the 6DF, Sound Field, Plane Wave, Short-Time Fourier Transform AIMs, Audio Rendering Module, Audio Qualifier Conversion ...); AudioSegmentation.json is titled V1.5.'),
     ('Terms of other Standards', 'The Definitions define again, in other words, terms of MPAI-OSD (Audio, Speech and Multimodal Objects and Scene Descriptors, Closed Space, Material), MPAI-TFA (Audio Qualifier) and MPAI-AIF (Port, User Agent); Multimodal Object is defined as "A collection of Multimodal Objects". Acquisition Unit, Delivery Unit and UA Unit are attributed to MPAI-AIF, whose ontology does not have them: they are defined here.'),
@@ -184,7 +184,7 @@ def ttl():
            '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
            f'<{BASE[:-1]}> a owl:Ontology ; rdfs:label "Ontology of CAE-ASM V1.0"@en ; owl:versionIRI <{BASE[:-1]}> ; owl:versionInfo "1.0" ;',
            '    ' + ' ; '.join(f'owl:imports <{EXT[k][:-1]}>' for k in IMPORTED) + ' ;',
-           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by CAE-ASM V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5 and MPAI-PTF V1.0; concepts of the Ontology for Media Creation (OMC) v2.8 of MovieLabs are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
+           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by CAE-ASM V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5, MPAI-PTF V1.0 and MPAI-UNT V1.0; concepts of the Ontology for Media Creation (OMC) v2.8 of MovieLabs are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
     for c in CLASSES:
         L = [f'cae:{c["id"]} a owl:Class ; rdfs:label {q(c["name"])} ; skos:definition {q(c["dfn"])} ; dcterms:source {src(c["src"])}'] + [f'rdfs:subClassOf {t(p)}' for p in c['parents']]
         if c['notation']: L.append(f'skos:notation {lit(c["notation"])}')
@@ -213,7 +213,7 @@ def chapter():
     e = html.escape
     name = {c['id']: c['name'] for c in CLASSES}
     EXTWEB = {'osd': ('MPAI-OSD', 'https://mpai.community/standards/mpai-osd/v1-5/ontology/'), 'aif': ('MPAI-AIF', 'https://mpai.community/standards/mpai-aif/v3-0/ontology/'),
-              'ptf': ('MPAI-PTF', 'https://mpai.community/standards/mpai-ptf/v1-0/ontology/')}
+              'ptf': ('MPAI-PTF', 'https://mpai.community/standards/mpai-ptf/v1-0/ontology/'), 'unt': ('MPAI-UNT', 'https://mpai.community/standards/mpai-unt/v1-0/ontology/')}
     def words(n): return re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', n).replace('Three D', '3D')
     def nm(x):
         if x is None: return 'any'

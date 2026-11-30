@@ -14,15 +14,12 @@
 
 unt:PhysicalLayer a owl:Class ; rdfs:label "Physical Layer"@en ; skos:definition "The part of a User Agent made of its Units, through which the User Agent acquires data from the real world, delivers data to it and acts on it."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
     skos:relatedMatch sosa:Platform .
-unt:Unit a owl:Class ; rdfs:label "Unit"@en ; skos:definition "An element of the Physical Layer of a User Agent (MPAI-AIF V3.0) that acquire data from the real world, deliver data to it and, in the Group Actuation, act on it and answer. A Unit is not an AIM: it belongs to the User Agent, not to a Module, and no Controller is involved."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
-    skos:exactMatch cae:UAUnit .
+unt:Unit a owl:Class ; rdfs:label "Unit"@en ; skos:definition "An element of the Physical Layer of a User Agent (MPAI-AIF V3.0) that acquire data from the real world, deliver data to it and, in the Group Actuation, act on it and answer. A Unit is not an AIM: it belongs to the User Agent, not to a Module, and no Controller is involved."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> .
 unt:AcquisitionUnit a owl:Class ; rdfs:label "Acquisition Unit"@en ; skos:definition "A Unit of the Group Acquisition: it only takes data from a device, a disk or a network, and gives it to the User Agent."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
     rdfs:subClassOf unt:Unit ;
-    skos:exactMatch cae:AcquisitionUnit ;
     skos:relatedMatch sosa:Sensor .
 unt:DeliveryUnit a owl:Class ; rdfs:label "Delivery Unit"@en ; skos:definition "A Unit of the Group Delivery: it only gives data to a device, a disk or a network."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/v1-0/> ;
-    rdfs:subClassOf unt:Unit ;
-    skos:exactMatch cae:DeliveryUnit .
+    rdfs:subClassOf unt:Unit .
 unt:ActuationUnit a owl:Class ; rdfs:label "Actuation Unit"@en ; skos:definition "A Unit of the Group Actuation: it delivers commands to a device and acquires what the device did, on one device, in one loop. It acts on the world in a way that cannot be undone, and has a safe state and rules of its own, independent of the Module."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
     rdfs:subClassOf unt:Unit ;
     skos:relatedMatch sosa:Actuator .
@@ -49,18 +46,6 @@ unt:3DModelObjectDelivery a owl:Class ; rdfs:label "3D Model Object Delivery"@en
     rdfs:subClassOf unt:MediaUnit ;
     skos:notation "UNT-3OD" ;
     rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/3DModelObjectDelivery.json> .
-unt:AudioObjectAcquisition a owl:Class ; rdfs:label "Audio Object Acquisition"@en ; skos:definition "Audio Object Acquisition acquires Audio Objects from the real world and provides them, and the Scene Descriptors of what it acquires where the Data Type exists. A microphone or microphone array gives a Basic Audio Object; a source on a disk or a network may give a Basic or a full Audio Object, and Basic or full Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/audio-object-acquisition-unit/> ;
-    rdfs:subClassOf unt:AcquisitionUnit ;
-    rdfs:subClassOf unt:MediaUnit ;
-    skos:notation "UNT-AOA" ;
-    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/AudioObjectAcquisition.json> ;
-    skos:exactMatch cae:AudioObjectAcquisition .
-unt:AudioObjectDelivery a owl:Class ; rdfs:label "Audio Object Delivery"@en ; skos:definition "Audio Object Delivery delivers Audio Objects, and the Scene Descriptors where the Data Type exists, to the real world through a loudspeaker or headphones, and may write or send them to a disk or a network, objects and scenes, Basic or full."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/audio-object-delivery-unit/> ;
-    rdfs:subClassOf unt:DeliveryUnit ;
-    rdfs:subClassOf unt:MediaUnit ;
-    skos:notation "UNT-AOD" ;
-    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/AudioObjectDelivery.json> ;
-    skos:exactMatch cae:AudioObjectDelivery .
 unt:BrakeMotorWheelActuation a owl:Class ; rdfs:label "Brake-Motor-Wheel Actuation"@en ; skos:definition "Brake-Motor-Wheel Actuation acts on the brakes, the motor and the wheels – the steering – of a vehicle as the Brake Commands, Motor Commands and Wheel Commands it is given say, and gives back what they did as Brake Responses, Motor Responses and Wheel Responses. It is the Unit through which the Motion Actuation Subsystem of a CAV moves, turns and slows the vehicle."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/> ;
     rdfs:subClassOf unt:ActuationUnit ;
     rdfs:subClassOf unt:MotionUnit ;
@@ -131,18 +116,6 @@ unt:UltrasoundObjectAcquisition a owl:Class ; rdfs:label "Ultrasound Object Acqu
     rdfs:subClassOf unt:MediaUnit ;
     skos:notation "UNT-UOA" ;
     rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/UltrasoundObjectAcquisition.json> .
-unt:VisualObjectAcquisition a owl:Class ; rdfs:label "Visual Object Acquisition"@en ; skos:definition "Visual Object Acquisition acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires where the Data Type exists. A camera gives a Basic Visual Object; a source on a disk or a network may give a Basic or a full Visual Object, and Basic or full Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/visual-object-acquisition-unit/> ;
-    rdfs:subClassOf unt:AcquisitionUnit ;
-    rdfs:subClassOf unt:MediaUnit ;
-    skos:notation "UNT-VOA" ;
-    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/VisualObjectAcquisition.json> ;
-    skos:exactMatch cve:VisualObjectAcquisition .
-unt:VisualObjectDelivery a owl:Class ; rdfs:label "Visual Object Delivery"@en ; skos:definition "Visual Object Delivery delivers Visual Objects, and the Scene Descriptors where the Data Type exists, to the real world through a display, and may write or send them to a disk or a network, objects and scenes, Basic or full."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/visual-object-delivery-unit/> ;
-    rdfs:subClassOf unt:DeliveryUnit ;
-    rdfs:subClassOf unt:MediaUnit ;
-    skos:notation "UNT-VOD" ;
-    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/VisualObjectDelivery.json> ;
-    skos:exactMatch cve:VisualObjectDelivery .
 unt:WeatherDataAcquisition a owl:Class ; rdfs:label "Weather Data Acquisition"@en ; skos:definition "Weather Data Acquisition acquires the measures of the devices that measure the weather and provides them as Weather Data. It is not one device but a plurality of them, and a Weather Data carries the measures its devices give: any of them may be missing."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/weather-data-acquisition-unit/> ;
     rdfs:subClassOf unt:AcquisitionUnit ;
     rdfs:subClassOf unt:WeatherUnit ;

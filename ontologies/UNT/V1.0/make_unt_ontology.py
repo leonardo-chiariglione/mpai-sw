@@ -57,10 +57,10 @@ def cls(name, parents=(), dfn='', src=IDX, group='term', cid_=None, notation=Non
 cls('Physical Layer', [], 'The part of a User Agent made of its Units, through which the User Agent acquires data from the real world, delivers data to it and acts on it.', IDX,
     matches=[('relatedMatch', 'sosa:Platform')])
 cls('Unit', [], sent(IDXTEXT, 'MPAI-UNT specifies the Units:').replace('MPAI-UNT specifies the Units: the', 'An') .replace('elements', 'element') + ' A Unit is not an AIM: it belongs to the User Agent, not to a Module, and no Controller is involved.', IDX,
-    matches=[('exactMatch', 'cae:UAUnit')])
+    matches=[])
 cls('Acquisition Unit', ['Unit'], 'A Unit of the Group Acquisition: it only takes data from a device, a disk or a network, and gives it to the User Agent.', IDX,
-    matches=[('exactMatch', 'cae:AcquisitionUnit'), ('relatedMatch', 'sosa:Sensor')])
-cls('Delivery Unit', ['Unit'], 'A Unit of the Group Delivery: it only gives data to a device, a disk or a network.', IDX, matches=[('exactMatch', 'cae:DeliveryUnit')])
+    matches=[('relatedMatch', 'sosa:Sensor')])
+cls('Delivery Unit', ['Unit'], 'A Unit of the Group Delivery: it only gives data to a device, a disk or a network.', IDX)
 cls('Actuation Unit', ['Unit'], 'A Unit of the Group Actuation: it delivers commands to a device and acquires what the device did, on one device, in one loop. It acts on the world in a way that cannot be undone, and has a safe state and rules of its own, independent of the Module.',
     WEB + 'brake-motor-wheel-unit/', matches=[('relatedMatch', 'sosa:Actuator')])
 cls('Unit Port', [], 'A Port of a Unit: its Name, Direction, Data Types, Number, whether it is optional, and its Technology - Hardware where it faces a device, Software where it faces the User Agent, a disk or a network.', SCH + 'data/UnitMetadata.json',
@@ -92,7 +92,10 @@ for f, s in UNITSCH.items():
     onpage = set(re.findall(r'\(([A-Z0-9]{3}-[A-Z0-9]{3}-V[0-9.]+)\)', p['html']))
     inschema = {d for q in s['ExternalPorts'] for d in q['DataType']}
     if onpage != inschema: MISMATCH.append((acr, sorted(onpage - inschema), sorted(inschema - onpage)))
-assert len(BYACR) == len(UNITSCH), (sorted(BYACR), sorted(UNITSCH))
+assert {s['Header'].rsplit('-V', 1)[0] for s in UNITSCH.values()} <= set(BYACR)
+# the Units of the media Standards (the author, 2026-11-30: the Standard of the objects specifies its Units): Units of MPAI-UNT's Groups, specified elsewhere
+OTHER = [('Audio Object Acquisition', 'CAE-AOA', 'cae:AudioObjectAcquisition', 'CAE-ASM V1.0'), ('Audio Object Delivery', 'CAE-AOD', 'cae:AudioObjectDelivery', 'CAE-ASM V1.0'),
+         ('Visual Object Acquisition', 'CVE-VOA', 'cve:VisualObjectAcquisition', 'MPAI-CVE V1.0'), ('Visual Object Delivery', 'CVE-VOD', 'cve:VisualObjectDelivery', 'MPAI-CVE V1.0')]
 
 # ---- 3 values
 INDIVIDUALS = []
@@ -141,9 +144,7 @@ OWNED = [('User Agent', 'aif:UserAgent', 'Its Physical Layer is made of Units.')
 
 FINDINGS = [
     ('Unit Metadata', 'The Header pattern of UnitMetadata.json admitted only UNT- Headers, so the Units that MPAI-CVE V1.0 specifies (CVE-VOA-V1.0, CVE-VOD-V1.0), whose Metadata are of this schema, did not validate. The pattern now admits the Header of any Standard.'),
-    ('Units specified twice', 'Audio Object Acquisition and Delivery are specified by MPAI-UNT (UNT-AOA, UNT-AOD) and by CAE-ASM (CAE-AOA, CAE-AOD, without schemas); Visual Object Acquisition and Delivery by MPAI-UNT (UNT-VOA, UNT-VOD) and by MPAI-CVE (CVE-VOA, CVE-VOD), with the same Ports. This ontology states that each pair is the same Unit (exactMatch).'),
-    ('Unit classes', 'The classes UA Unit, Acquisition Unit and Delivery Unit are defined by the ontology of CAE-ASM, and MPAI-CVE uses them; MPAI-UNT is the Standard of the Units. This ontology defines Unit, Acquisition Unit, Delivery Unit and Actuation Unit and states that the first three are those of CAE-ASM (exactMatch).'),
-    ('Documentation', 'The Documentation URI of every UNT Unit schema is the MPAI-UNT page (https://mpai.community/standards/mpai-unt/), not the page of the Unit.'),
+    ('Units of the media Standards', 'Audio Object Acquisition and Delivery are specified by CAE-ASM (CAE-AOA, CAE-AOD) and Visual Object Acquisition and Delivery by MPAI-CVE (CVE-VOA, CVE-VOD): the Standard of the objects specifies its Units (the author, 2026-11-30); their UNT pages point to them and MPAI-UNT no longer has their schemas. Their classes are kinds of the Acquisition and Delivery Units of this ontology, which owns the Unit classes.'),
     ('Chapters', 'MPAI-UNT V1.0 is one page (Introduction, Basic and full Data Types, The Units, Syntax, Conformance Testing) and the 20 Unit pages; it has no Scope, Definitions or References. A draft page "MPAI-UNT V1.0" (46075) sits under MPAI-UNT.'),
 ] + [('Ports of ' + a, 'The Data Types of the page and of the schema differ: only on the page ' + (', '.join(x) or 'none') + '; only in the schema ' + (', '.join(y) or 'none') + '.') for a, x, y in MISMATCH]
 

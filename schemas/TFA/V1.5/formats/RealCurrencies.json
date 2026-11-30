@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.mpai.community/TFA/V1.5/formats/RealCurrencies.json",
-  "title": "RealCurrencies",
+  "title": "Real Currencies V1.5",
   "type": "string", "enum": [
     "AED","AFN","ALL","AMD","ANG","AOA","ARS","AUD","AWG","AZN",
     "BAM","BBD","BDT","BGN","BHD","BIF","BMD","BND","BOB","BOV","BRL","BSD","BTN","BWP","BYN","BZD",

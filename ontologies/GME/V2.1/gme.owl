@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:gme="https://ontologies.mpai.community/GME/V2.1/gme#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#PerformanceAssessmentMeans">
+    <rdfs:label xml:lang="en">Performance Assessment Means</rdfs:label>
+    <skos:definition xml:lang="en">Procedures, tools, data sets and/or data set characteristics to Assess the Performance of an Implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#assesses">
+    <rdfs:label xml:lang="en">assesses</rdfs:label>
+    <skos:definition xml:lang="en">A Performance Assessor assesses the Performance (the Grade) of an Implementation; not of its own.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#PerformanceAssessor"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Implementation"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#InteroperabilityLevelLevel3">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#InteroperabilityLevel"/>
+    <rdfs:label xml:lang="en">Level 3</rdfs:label>
+    <skos:notation>Level 3</skos:notation>
+    <skos:definition xml:lang="en">A Performance Assessor has notified that the Implementation has a Grade above the minimum level.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#PerformanceData">
+    <rdfs:label xml:lang="en">Performance Data</rdfs:label>
+    <skos:definition xml:lang="en">Data developed or specified by MPAI to assess the Performance of an Implementation, version-controlled by MPAI and possibly accessible from a qualified third party.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemData"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Reputation">
+    <rdfs:label xml:lang="en">Reputation</rdfs:label>
+    <skos:definition xml:lang="en">The collection of reviews of an Implementation made by Users.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#DataFormat">
+    <rdfs:label xml:lang="en">Data Format</rdfs:label>
+    <skos:definition xml:lang="en">The standard digital representation of Data and their semantics.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ReferenceModel">
+    <rdfs:label xml:lang="en">Reference Model</rdfs:label>
+    <skos:definition xml:lang="en">The AIMs and their Connections in an AIW.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Version">
+    <rdfs:label xml:lang="en">Version</rdfs:label>
+    <skos:definition xml:lang="en">A revision or extension of a Standard or of one of its elements.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#licensedBy">
+    <rdfs:label xml:lang="en">is used under</rdfs:label>
+    <skos:definition xml:lang="en">A User uses an Implementation under a Licence.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#User"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Licence"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Ecosystem">
+    <rdfs:label xml:lang="en">Ecosystem</rdfs:label>
+    <skos:definition xml:lang="en">The ensemble of MPAI, MPAI Store, Implementers, Performance Assessors, and Users of Implementations enabling User to ripe the benefits of Interoperable Implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Grade">
+    <rdfs:label xml:lang="en">Grade</rdfs:label>
+    <skos:definition xml:lang="en">The Performance of an Implementation measured against a scale specified in the relevant Performance Assessment Specification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#DataSemantics">
+    <rdfs:label xml:lang="en">Data Semantics</rdfs:label>
+    <skos:definition xml:lang="en">The meaning of Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ReferenceSoftwareSpecification">
+    <rdfs:label xml:lang="en">Reference Software Specification</rdfs:label>
+    <skos:definition xml:lang="en">The Normative document specifying the characteristics of the associated Reference Software Implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Document"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#InteroperabilityLevelLevel2">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#InteroperabilityLevel"/>
+    <rdfs:label xml:lang="en">Level 2</rdfs:label>
+    <skos:notation>Level 2</skos:notation>
+    <skos:definition xml:lang="en">The Implementation has also passed the Conformance with an Application-oriented Technical Specification tests.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/GME/V2.1/gme">
+    <rdfs:label xml:lang="en">Ontology of MPAI-GME V2.1</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme"/>
+    <owl:versionInfo>2.1</owl:versionInfo>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/"/>
+    <rdfs:comment xml:lang="en">Specified by MPAI-GME V2.1, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Profile">
+    <rdfs:label xml:lang="en">Profile</rdfs:label>
+    <skos:definition xml:lang="en">A particular subset of the technologies that are used in AIF, AIW or AIM and, where applicable, the classes, other subsets, options, and parameters relevant to that subset.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Function">
+    <rdfs:label xml:lang="en">Function</rdfs:label>
+    <skos:definition xml:lang="en">The operation of an AIW or an AIM on Input Data as specified by an Application-oriented Specification to produce Output Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Fairness">
+    <rdfs:label xml:lang="en">Fairness</rdfs:label>
+    <skos:definition xml:lang="en">The attribute of an Implementation describing to which extent the Implementation does not produce biased or unanticipated results.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#appoints">
+    <rdfs:label xml:lang="en">appoints</rdfs:label>
+    <skos:definition xml:lang="en">MPAI appoints Performance Assessors for a domain and a Performance category; it may revoke the appointment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#MPAI"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#PerformanceAssessor"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Means">
+    <rdfs:label xml:lang="en">Means</rdfs:label>
+    <skos:definition xml:lang="en">The procedures, tools, data sets and/or the definition of suitable data sets used to Test the Conformance or Assess the Performance of an implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#develops">
+    <rdfs:label xml:lang="en">develops</rdfs:label>
+    <skos:definition xml:lang="en">MPAI develops the four components of an MPAI Standard.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/documents/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#MPAI"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Document"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#distributes">
+    <rdfs:label xml:lang="en">distributes</rdfs:label>
+    <skos:definition xml:lang="en">The MPAI Store posts Implementations for download by Users and Service Providers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#MPAIStore"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Implementation"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Extensibility">
+    <rdfs:label xml:lang="en">Extensibility</rdfs:label>
+    <skos:definition xml:lang="en">The attribute of an Implementation describing to which confidence degree it can cope with data outside of its stated application scope.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ServiceProvider">
+    <rdfs:label xml:lang="en">Service Provider</rdfs:label>
+    <skos:definition xml:lang="en">An entrepreneur who offers an Implementation as a service (e.g., a recommendation service) to Users.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemPlayer"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ConformanceData">
+    <rdfs:label xml:lang="en">Conformance Data</rdfs:label>
+    <skos:definition xml:lang="en">Data developed by MPAI to test the Conformance of an Implementation, version-controlled by MPAI and freely accessible from the MPAI Store.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemData"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ReferenceSoftwareImplementation">
+    <rdfs:label xml:lang="en">Reference Software Implementation</rdfs:label>
+    <skos:definition xml:lang="en">A technically correct software implementation of a Technical Specification containing source code, or source and compiled code.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#obtains">
+    <rdfs:label xml:lang="en">obtains</rdfs:label>
+    <skos:definition xml:lang="en">An Implementer obtains an ImplementerID from the IIDRA.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Implementer"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#ImplementerID"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ConformanceTestingMeans">
+    <rdfs:label xml:lang="en">Conformance Testing Means</rdfs:label>
+    <skos:definition xml:lang="en">Procedures, tools, data sets and/or data set characteristics to Test the Conformance of an Implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#PerformanceAssessmentSpecification">
+    <rdfs:label xml:lang="en">Performance Assessment Specification</rdfs:label>
+    <skos:definition xml:lang="en">The MPAI-produced document that:</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Document"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#UseCase">
+    <rdfs:label xml:lang="en">Use Case</rdfs:label>
+    <skos:definition xml:lang="en">A particular instance of the Application domain targeted by an Application Standard.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Performance">
+    <rdfs:label xml:lang="en">Performance</rdfs:label>
+    <skos:definition xml:lang="en">The attribute of an Implementation to have Replicability, Robustness, Replicability, and Fairness.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#labels">
+    <rdfs:label xml:lang="en">labels with</rdfs:label>
+    <skos:definition xml:lang="en">The MPAI Store labels each Implementation with a Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#MPAIStore"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#InteroperabilityLevel"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Conformance">
+    <rdfs:label xml:lang="en">Conformance</rdfs:label>
+    <skos:definition xml:lang="en">The attribute of an Implementation of being a technically correct reification of a Technical Specification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ConformanceTester">
+    <rdfs:label xml:lang="en">Conformance Tester</rdfs:label>
+    <skos:definition xml:lang="en">An entity authorised by MPAI to Test the Conformance of an Implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemPlayer"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Standard">
+    <rdfs:label xml:lang="en">Standard</rdfs:label>
+    <skos:definition xml:lang="en">The ensemble of Technical Specification, Reference Software, Conformance Testing and Performance Assessment of an MPAI Standard.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Document"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#assigns">
+    <rdfs:label xml:lang="en">assigns</rdfs:label>
+    <skos:definition xml:lang="en">The MPAI Store, as ImplementerID Registration Authority, assigns ImplementerIDs to Implementers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#IIDRA"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#ImplementerID"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#establishes">
+    <rdfs:label xml:lang="en">establishes</rdfs:label>
+    <skos:definition xml:lang="en">MPAI establishes the MPAI Store, to which it assigns the Ecosystem activities.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#MPAI"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#MPAIStore"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#AccessoryTechnicalSpecification">
+    <rdfs:label xml:lang="en">Accessory Technical Specification</rdfs:label>
+    <skos:definition xml:lang="en">A Technical Specification specifying how to assess the impact of functionalities additional to those specified in a Technical Specification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#TechnicalSpecification"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#SecurityValidation">
+    <rdfs:label xml:lang="en">Security Validation</rdfs:label>
+    <skos:definition xml:lang="en">The result of the application of the procedure specified in the MPAI-AIF Conformance Testing on an implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#submits">
+    <rdfs:label xml:lang="en">submits</rdfs:label>
+    <skos:definition xml:lang="en">An Implementer submits Implementations to the MPAI Store and may submit them to Performance Assessors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Implementer"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Implementation"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ApplicationOrientedTechnicalSpecification">
+    <rdfs:label xml:lang="en">Application-oriented Technical Specification</rdfs:label>
+    <skos:definition xml:lang="en">An MPAI Technical Specification designed to enable domain-specific applications.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#TechnicalSpecification"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ConformanceTestingSpecification">
+    <rdfs:label xml:lang="en">Conformance Testing Specification</rdfs:label>
+    <skos:definition xml:lang="en">The Normative document specifying the Means to Test the Conformance of an Implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Document"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#tests">
+    <rdfs:label xml:lang="en">tests</rdfs:label>
+    <skos:definition xml:lang="en">The MPAI Store tests the Implementations submitted for Security Validation and Conformance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#MPAIStore"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Implementation"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Interoperability">
+    <rdfs:label xml:lang="en">Interoperability</rdfs:label>
+    <skos:definition xml:lang="en">The ability to functionally replace an AIM or an AIW with another AIM having the same Interoperability Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Explainability">
+    <rdfs:label xml:lang="en">Explainability</rdfs:label>
+    <skos:definition xml:lang="en">The ability to trace the output of an Implementation back to the inputs that have produced it.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#InteroperabilityLevelLevel1">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#InteroperabilityLevel"/>
+    <rdfs:label xml:lang="en">Level 1</rdfs:label>
+    <skos:notation>Level 1</skos:notation>
+    <skos:definition xml:lang="en">The Implementation has passed the Security Validation and the Conformance with MPAI-AIF tests.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Robustness">
+    <rdfs:label xml:lang="en">Robustness</rdfs:label>
+    <skos:definition xml:lang="en">The attribute of an implementation describing how robust the implementation operates with respect to parameters such as operation time, load scaling</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Implementer">
+    <rdfs:label xml:lang="en">Implementer</rdfs:label>
+    <skos:definition xml:lang="en">A legal entity implementing MPAI Technical Specifications.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemPlayer"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#IIDRA">
+    <rdfs:label xml:lang="en">ImplementerID Registration Authority (IIDRA)</rdfs:label>
+    <skos:definition xml:lang="en">The entity authorised by MPAI to assign ImplementerID’s to Implementers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemPlayer"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Licence">
+    <rdfs:label xml:lang="en">Licence</rdfs:label>
+    <skos:definition xml:lang="en">A token describing the rights of a User to an Implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemData"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMLicence"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Document">
+    <rdfs:label xml:lang="en">Document</rdfs:label>
+    <skos:definition xml:lang="en">What MPAI produces: a Standard and its four components - Technical Specification, Reference Software Specification, Conformance Testing Specification, Performance Assessment Specification.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the chapter Documents, under one name</dcterms:source>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#Implementation">
+    <rdfs:label xml:lang="en">Implementation</rdfs:label>
+    <skos:definition xml:lang="en">1. An embodiment of the MPAI-AIF Technical Specification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemData"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#MPAIStore">
+    <rdfs:label xml:lang="en">MPAI Store</rdfs:label>
+    <skos:definition xml:lang="en">An independent commercial not-for-profit entity mandated by MPAI that assigns ImplementerIDs as IIDRA, tests Implementations for security and Conformance, labels them with a Level, distributes them and manages a reputation system.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemPlayer"/>
+    <skos:exactMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#MPAIStore"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#PerformanceAssessor">
+    <rdfs:label xml:lang="en">Performance Assessor</rdfs:label>
+    <skos:definition xml:lang="en">An entity appointed by MPAI to assess that the Replicability of an Implementation is above Performance of an Implementation is above a Grade specified by a Performance Assessment Specification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemPlayer"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#TechnicalSpecification">
+    <rdfs:label xml:lang="en">Technical Specification</rdfs:label>
+    <skos:definition xml:lang="en">(Framework) the normative specification of the enabling components of the AI Framework.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#Document"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#MPAI">
+    <rdfs:label xml:lang="en">MPAI</rdfs:label>
+    <skos:definition xml:lang="en">The root of trust of the MPAI Ecosystem: it defines the rules of Governance, develops the four components of an MPAI Standard, establishes the MPAI Store and appoints Performance Assessors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemPlayer"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#InteroperabilityLevel">
+    <rdfs:label xml:lang="en">Interoperability Level</rdfs:label>
+    <skos:definition xml:lang="en">The label the MPAI Store gives an Implementation by the tests it has passed and the Grade a Performance Assessor has notified.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/ecosystem/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemData">
+    <rdfs:label xml:lang="en">Ecosystem Data</rdfs:label>
+    <skos:definition xml:lang="en">The data proper of the MPAI Ecosystem (Table 3 of the chapter Ecosystem): Conformance data, Performance data, Implementations, Licences.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the heading of Table 3</dcterms:source>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#ImplementerID">
+    <rdfs:label xml:lang="en">ImplementerID (IID)</rdfs:label>
+    <skos:definition xml:lang="en">A unique name assigned by the ImplementerID Registration Authority to an Implementer.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#User">
+    <rdfs:label xml:lang="en">User</rdfs:label>
+    <skos:definition xml:lang="en">A user of an Implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-gme/v2-1/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemPlayer"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/GME/V2.1/gme#EcosystemPlayer">
+    <rdfs:label xml:lang="en">Ecosystem Player</rdfs:label>
+    <skos:definition xml:lang="en">An entity that cooperates in the MPAI Ecosystem: MPAI, an Implementer, the MPAI Store, a Performance Assessor, a User or a Service Provider.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the heading "Ecosystem Players" of the chapter Ecosystem</dcterms:source>
+  </owl:Class>
+</rdf:RDF>

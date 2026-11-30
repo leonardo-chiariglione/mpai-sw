@@ -3,6 +3,7 @@
 @prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
 @prefix paf: <https://ontologies.mpai.community/PAF/V1.6/paf#> .
 @prefix cae: <https://ontologies.mpai.community/CAE3/V1.0/cae#> .
+@prefix unt: <https://ontologies.mpai.community/UNT/V1.0/unt#> .
 @prefix x3d: <https://www.web3d.org/specifications/X3dOntology4.0#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -10,8 +11,8 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://ontologies.mpai.community/CVE/V1.0/cve> a owl:Ontology ; rdfs:label "Ontology of MPAI-CVE V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/CVE/V1.0/cve> ; owl:versionInfo "1.0" ;
-    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ; owl:imports <https://ontologies.mpai.community/PAF/V1.6/paf> ; owl:imports <https://ontologies.mpai.community/CAE3/V1.0/cae> ;
-    dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/> ; rdfs:comment "Specified by MPAI-CVE V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0 and MPAI-PAF V1.6 (with MPAI-OSD V1.5); X3D Ontology 4.0 terms are referenced by their identifiers. Every element has its source."@en .
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ; owl:imports <https://ontologies.mpai.community/PAF/V1.6/paf> ; owl:imports <https://ontologies.mpai.community/CAE3/V1.0/cae> ; owl:imports <https://ontologies.mpai.community/UNT/V1.0/unt> ;
+    dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/> ; rdfs:comment "Specified by MPAI-CVE V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-PAF V1.6 (with MPAI-OSD V1.5), CAE-ASM V1.0 and MPAI-UNT V1.0 (the Unit classes); X3D Ontology 4.0 terms are referenced by their identifiers. Every element has its source."@en .
 
 cve:VisualProfile a owl:Class ; rdfs:label "Visual Profile"@en ; skos:definition "Visual Profile (CVE-VSP): How an Object or a Scene looks, as the Acoustic Profile says how it sounds. An Object’s: its colour, metalness, roughness, transparency and emission – what it looks like wherever it is (#/$defs/Object). A Scene’s: its light sources, its ambient light and its atmosphere – what the space does to what is seen in it (#/$defs/Scene). A Data Type refers to the one it has. Like the Acoustic Profile, it belongs to Basic Objects and Basic Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/> ;
     skos:notation "CVE-VSP" ;
@@ -48,11 +49,11 @@ cve:Taxonomy a owl:Class ; rdfs:label "Taxonomy"@en ; skos:definition "A hierarc
 cve:VisualInstanceIdentifier a owl:Class ; rdfs:label "Visual Instance Identifier"@en ; skos:definition "The Identifier of a specific Visual Object belonging to a level of a Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/definitions/> ;
     rdfs:subClassOf osd:InstanceIdentifier .
 cve:VisualObjectAcquisition a owl:Class ; rdfs:label "Visual Object Acquisition"@en ; skos:definition "The Unit that acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires: a camera gives a Basic Visual Object, a source on a disk or a network a Basic or a full Visual Object, and Basic or full Scene Descriptors. It is not an AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-acquisition/> ;
-    rdfs:subClassOf cae:AcquisitionUnit ;
+    rdfs:subClassOf unt:AcquisitionUnit ;
     skos:notation "CVE-VOA" ;
     rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/Units/VisualObjectAcquisition.json> .
 cve:VisualObjectDelivery a owl:Class ; rdfs:label "Visual Object Delivery"@en ; skos:definition "The Unit that delivers Visual Objects, and the Scene Descriptors, to the real world through a display, and may write or send them to a disk or a network, Basic or full. It is not an AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-delivery/> ;
-    rdfs:subClassOf cae:DeliveryUnit ;
+    rdfs:subClassOf unt:DeliveryUnit ;
     skos:notation "CVE-VOD" ;
     rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/Units/VisualObjectDelivery.json> .
 cve:DirectVisualIdentification a owl:Class ; rdfs:label "Direct Visual Identification"@en ; skos:definition "The Direct Visual Identification (CVE-DVI) AIM receives a Visual Object and produces a Taxonomy-based identifier of an input Visual Object using the Point of View of a human body pointing to the Visual Object: Receives Visual Object An individual Visual Object or a Visual Object containing individual Visual Objects. Produces Visual Visual ID That identifies the Visual Object or a Visual Object contained in the input Visual Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/direct-visual-identification/> ;

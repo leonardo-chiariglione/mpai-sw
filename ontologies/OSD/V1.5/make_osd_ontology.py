@@ -26,7 +26,7 @@ WEB = 'https://mpai.community/standards/mpai-osd/v1-5/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
 SCH = 'https://schemas.mpai.community/OSD/V1.5/data/'
 TFA = 'https://mpai.community/standards/mpai-tfa/'
-EXT = {'aif': HOST + '/AIF/V3.0/aif#', 'time': 'http://www.w3.org/2006/time#', 'sosa': 'http://www.w3.org/ns/sosa/', 'geo': 'http://www.opengis.net/ont/geosparql#'}
+EXT = {'aif': HOST + '/AIF/V3.0/aif#', 'tfa': HOST + '/TFA/V1.5/tfa#', 'time': 'http://www.w3.org/2006/time#', 'sosa': 'http://www.w3.org/ns/sosa/', 'geo': 'http://www.opengis.net/ont/geosparql#'}
 CHOICE = 'MPAI choice'
 
 PAGES = {p['slug']: p for p in json.load(open(os.path.join(HERE, 'sources', 'osd-pages.json'), encoding='utf-8'))['pages']}
@@ -51,7 +51,7 @@ cls('Data', 'Data', [], 'Information in digital form.', DEF)
 cls('DataFormat', 'Data Format', [], 'A specific digital representation of Data.', DEF)
 cls('MediaData', 'Media Data', ['Data'], 'Data representing Text, Speech, Audio, Visual, 3D Model, LiDAR, RADAR, Ultrasound information.', DEF)
 cls('DataObject', 'Data Object', [], 'A Data Type including Data of a given Data Type and the Qualifier of that Data Type.', DEF)
-cls('Qualifier', 'Qualifier', [], 'Data providing information on the Sub-Types, Formats and Attributes of the Data of an Object; specified by MPAI-TFA.', CHOICE + ': named by the Objects of MPAI-OSD, specified by MPAI-TFA, which has no ontology yet', TFA)
+cls('Qualifier', 'Qualifier', [], 'Data providing information on the Sub-Types, Formats and Attributes of the Data of an Object; specified by MPAI-TFA.', CHOICE + ': named by the Objects of MPAI-OSD, specified by MPAI-TFA (the ontology of MPAI-TFA V1.5, 2026-11-30)', TFA, None, [('exactMatch', 'tfa:Qualifier')])
 cls('DigitalRepresentation', 'Digital Representation', ['Data'], 'Data corresponding to and representing a physical entity.', DEF)
 cls('Descriptor', 'Descriptor', [], 'The Digital Representation of a feature of an Object.', DEF)
 cls('Identifier', 'Identifier', [], 'The label uniquely associated with a human or an Object.', DEF)
@@ -356,7 +356,7 @@ def chapter():
     name = {c[0]: c[1] for c in CLASSES}
     EXTNAME = {'sosa:Observation': 'SOSA Observation', 'geo:Feature': 'GeoSPARQL Feature', 'geo:Geometry': 'GeoSPARQL Geometry',
                'time:TemporalPosition': 'OWL-Time Temporal Position', 'time:TemporalEntity': 'OWL-Time Temporal Entity',
-               'aif:CompositeAIM': 'MPAI-AIF Composite AIM', 'aif:BasicAIM': 'MPAI-AIF Basic AIM'}
+               'aif:CompositeAIM': 'MPAI-AIF Composite AIM', 'aif:BasicAIM': 'MPAI-AIF Basic AIM', 'tfa:Qualifier': 'MPAI-TFA Qualifier'}
     def nm(x):
         if x is None: return 'any'
         return f'<a href="{e(ref(x))}">{e(EXTNAME.get(x, x))}</a>' if ':' in x and x.split(':')[0] in EXT else e(name.get(x, x))

@@ -2,6 +2,7 @@
 @prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
 @prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
 @prefix ptf: <https://ontologies.mpai.community/PTF/V1.0/ptf#> .
+@prefix unt: <https://ontologies.mpai.community/UNT/V1.0/unt#> .
 @prefix omc: <https://movielabs.com/omc/rdf/schema/v2.8#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -9,8 +10,8 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://ontologies.mpai.community/CAE3/V1.0/cae> a owl:Ontology ; rdfs:label "Ontology of CAE-ASM V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/CAE3/V1.0/cae> ; owl:versionInfo "1.0" ;
-    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ; owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:imports <https://ontologies.mpai.community/PTF/V1.0/ptf> ;
-    dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/> ; rdfs:comment "Specified by CAE-ASM V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5 and MPAI-PTF V1.0; concepts of the Ontology for Media Creation (OMC) v2.8 of MovieLabs are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ; owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:imports <https://ontologies.mpai.community/PTF/V1.0/ptf> ; owl:imports <https://ontologies.mpai.community/UNT/V1.0/unt> ;
+    dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/> ; rdfs:comment "Specified by CAE-ASM V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5, MPAI-PTF V1.0 and MPAI-UNT V1.0; concepts of the Ontology for Media Creation (OMC) v2.8 of MovieLabs are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .
 
 cae:AudioScene a owl:Class ; rdfs:label "Audio Scene"@en ; skos:definition "The digital representation of a sound field for a defined region of Space and interval of Time."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
     rdfs:subClassOf osd:Scene ;
@@ -23,11 +24,14 @@ cae:SpatialRendering a owl:Class ; rdfs:label "Spatial Rendering"@en ; skos:defi
 cae:UserPointOfView a owl:Class ; rdfs:label "User Point of View"@en ; skos:definition "Where a Scene, or an Object heard alone, is heard from. A member’s own User Point of View overrides the Scene’s."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
     rdfs:subClassOf osd:PointOfView .
 cae:Transport a owl:Class ; rdfs:label "Transport"@en ; skos:definition "The function of moving an Audio Object from an encoder to a decoder."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> .
-cae:UAUnit a owl:Class ; rdfs:label "UA Unit"@en ; skos:definition "An Acquisition Unit or a Delivery Unit of the Physical Layer of a User Agent. A UA Unit is not an AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> .
+cae:UAUnit a owl:Class ; rdfs:label "UA Unit"@en ; skos:definition "An Acquisition Unit or a Delivery Unit of the Physical Layer of a User Agent. A UA Unit is not an AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
+    skos:exactMatch unt:Unit .
 cae:AcquisitionUnit a owl:Class ; rdfs:label "Acquisition Unit"@en ; skos:definition "A part of the Physical Layer of a User Agent that takes data from a device, a disk or a network and gives it as an Object of a Data Type, with its Qualifier (MPAI-AIF)."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:subClassOf cae:UAUnit .
+    rdfs:subClassOf cae:UAUnit ;
+    skos:exactMatch unt:AcquisitionUnit .
 cae:DeliveryUnit a owl:Class ; rdfs:label "Delivery Unit"@en ; skos:definition "A part of the Physical Layer of a User Agent that takes an Object and delivers it to a device (MPAI-AIF)."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:subClassOf cae:UAUnit .
+    rdfs:subClassOf cae:UAUnit ;
+    skos:exactMatch unt:DeliveryUnit .
 cae:RemoteClient a owl:Class ; rdfs:label "Remote Client"@en ; skos:definition "A User Agent, with its Workflow, its Physical Layer and its Controller API client, that runs on the device of a client of MPAI as a Service (MPAI-MAS)."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
     rdfs:subClassOf aif:UserAgent .
 cae:OpenScene a owl:Class ; rdfs:label "Open Scene"@en ; skos:definition "The one Audio Scene (in Audio Scene Editing) or Audio Object (in Audio Object Editing) that is open at a time, so that a User Command need not name it: what is open is set by the data arriving at an Input Port."@en ; dcterms:source "MPAI choice: named by the Architecture (\"one ... is open at a time\")"@en ;
@@ -114,10 +118,12 @@ cae:AudioSegmentation a owl:Class ; rdfs:label "Audio Segmentation"@en ; skos:de
 cae:AudioObjectAcquisition a owl:Class ; rdfs:label "Audio Object Acquisition"@en ; skos:definition "Audio Object Acquisition (CAE-AOA) specifies the UA Unit that acquires Audio Objects. Audio Object Acquisition captures audio at 48 kHz. A captured sound is a single sound: what it captures is a Basic Audio Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-object-acquisition/> ;
     rdfs:subClassOf cae:AcquisitionUnit ;
     skos:notation "CAE-AOA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectAcquisition.json> ;
     skos:relatedMatch omc:AudioCapture .
 cae:AudioObjectDelivery a owl:Class ; rdfs:label "Audio Object Delivery"@en ; skos:definition "The UA Unit that delivers Audio Objects and Audio Scene Descriptors (Scope). Audio Object Delivery plays: a Basic Audio Object as it is or, when it states a User Point of View, heard from there, its Directional Patterns counting; an Audio Object as a Scene of its Basic Audio Objects, heard from its User Point of View; a Basic Audio Scene Descriptors or an Audio Scene Descriptors by Spatial Rendering from its User Point of View – each member from its own, if it has one: each source attenuated by distance and air, weighted by its Directional Patterns, and placed by direction, binaurally or on a loudspeaker layout."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-object-delivery/> ;
     rdfs:subClassOf cae:DeliveryUnit ;
-    skos:notation "CAE-AOD" .
+    skos:notation "CAE-AOD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectDelivery.json> .
 cae:UserCommandAction a owl:Class ; rdfs:label "User Command Action"@en ; skos:definition "An action of a User Command request, which the response reports."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
     rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
 cae:CommandOutcome a owl:Class ; rdfs:label "Command Outcome"@en ; skos:definition "How a User Command request as a whole was executed."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;

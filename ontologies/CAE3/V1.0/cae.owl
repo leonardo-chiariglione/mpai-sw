@@ -1,17 +1,198 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rdf:RDF
-  xmlns:owl="http://www.w3.org/2002/07/owl#"
-  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
   xmlns:cae="https://ontologies.mpai.community/CAE3/V1.0/cae#"
-  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 >
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#renders">
+    <rdfs:label xml:lang="en">renders</rdfs:label>
+    <skos:definition xml:lang="en">Spatial Rendering produces what a User hears from a Scene, binaurally or on a loudspeaker layout.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SpatialRendering"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Scene"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureDoppler">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
+    <rdfs:label xml:lang="en">Doppler</rdfs:label>
+    <skos:notation>Doppler</skos:notation>
+    <skos:definition xml:lang="en">The value "Doppler" of Acoustic feature of a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceFront">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
+    <rdfs:label xml:lang="en">Front</rdfs:label>
+    <skos:notation>Front</skos:notation>
+    <skos:definition xml:lang="en">The value "Front" of Wall Face.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount8">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount"/>
+    <rdfs:label xml:lang="en">8</rdfs:label>
+    <skos:notation>8</skos:notation>
+    <skos:definition xml:lang="en">The value "8" of Channel Count.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariableAngleCosine">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariable"/>
+    <rdfs:label xml:lang="en">AngleCosine</rdfs:label>
+    <skos:notation>AngleCosine</skos:notation>
+    <skos:definition xml:lang="en">The value "AngleCosine" of Polynomial Variable.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: no page; from the schema</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureReverberation">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
+    <rdfs:label xml:lang="en">Reverberation</rdfs:label>
+    <skos:notation>Reverberation</skos:notation>
+    <skos:definition xml:lang="en">The value "Reverberation" of Acoustic feature of a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindAll">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
     <rdfs:label xml:lang="en">All</rdfs:label>
     <skos:notation>All</skos:notation>
     <skos:definition xml:lang="en">The value "All" of Listed Kind.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae">
+    <rdfs:label xml:lang="en">Ontology of CAE-ASM V1.0</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/"/>
+    <rdfs:comment xml:lang="en">Specified by CAE-ASM V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5, MPAI-PTF V1.0 and MPAI-UNT V1.0; concepts of the Ontology for Media Creation (OMC) v2.8 of MovieLabs are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindAudioObject">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
+    <rdfs:label xml:lang="en">Audio Object</rdfs:label>
+    <skos:notation>Audio Object</skos:notation>
+    <skos:definition xml:lang="en">The value "Audio Object" of Listed Kind.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcomeDone">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcome"/>
+    <rdfs:label xml:lang="en">Done</rdfs:label>
+    <skos:notation>Done</skos:notation>
+    <skos:definition xml:lang="en">The value "Done" of Action Outcome.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceRight">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
+    <rdfs:label xml:lang="en">Right</rdfs:label>
+    <skos:notation>Right</skos:notation>
+    <skos:definition xml:lang="en">The value "Right" of Wall Face.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#edits">
+    <rdfs:label xml:lang="en">edits</rdfs:label>
+    <skos:definition xml:lang="en">An editing AIM acts on what is open in it: one Audio Object in Audio Object Editing, one Audio Scene in Audio Scene Editing.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#OpenScene"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#wallRegion">
+    <rdfs:label xml:lang="en">is the region</rdfs:label>
+    <skos:definition xml:lang="en">A Wall is a face of a Right Parallelepiped of the Closed Space.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Wall"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RightParallelepiped"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionNewScene">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
+    <rdfs:label xml:lang="en">NewScene</rdfs:label>
+    <skos:notation>NewScene</skos:notation>
+    <skos:definition xml:lang="en">The value "NewScene" of User Command Action.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcomeFailed">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcome"/>
+    <rdfs:label xml:lang="en">Failed</rdfs:label>
+    <skos:notation>Failed</skos:notation>
+    <skos:definition xml:lang="en">The value "Failed" of Command Outcome.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcomePartly">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcome"/>
+    <rdfs:label xml:lang="en">Partly</rdfs:label>
+    <skos:notation>Partly</skos:notation>
+    <skos:definition xml:lang="en">The value "Partly" of Command Outcome.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceBack">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
+    <rdfs:label xml:lang="en">Back</rdfs:label>
+    <skos:notation>Back</skos:notation>
+    <skos:definition xml:lang="en">The value "Back" of Wall Face.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionClosedScene">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
+    <rdfs:label xml:lang="en">ClosedScene</rdfs:label>
+    <skos:notation>ClosedScene</skos:notation>
+    <skos:definition xml:lang="en">The value "ClosedScene" of User Command Action.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSpeechObject">
+    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#DialogAudio"/>
+  </rdf:Description>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#hasWall">
+    <rdfs:label xml:lang="en">has Wall</rdfs:label>
+    <skos:definition xml:lang="en">The Acoustic Profile of a Scene gives the Walls of its Closed Space.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticProfile"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Wall"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#composes">
+    <rdfs:label xml:lang="en">composes</rdfs:label>
+    <skos:definition xml:lang="en">Audio Scene Editing composes and edits the open Audio Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSceneEditing"/>
+    <rdfs:range>
+      <rdf:Description rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioSceneDescriptors">
+        <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioComposition"/>
+      </rdf:Description>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioObjectDelivery">
+    <rdfs:label xml:lang="en">Audio Object Delivery</rdfs:label>
+    <skos:definition xml:lang="en">The UA Unit that delivers Audio Objects and Audio Scene Descriptors (Scope). Audio Object Delivery plays: a Basic Audio Object as it is or, when it states a User Point of View, heard from there, its Directional Patterns counting; an Audio Object as a Scene of its Basic Audio Objects, heard from its User Point of View; a Basic Audio Scene Descriptors or an Audio Scene Descriptors by Spatial Rendering from its User Point of View – each member from its own, if it has one: each source attenuated by distance and air, weighted by its Directional Patterns, and placed by direction, binaurally or on a loudspeaker layout.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-object-delivery/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#DeliveryUnit"/>
+    <skos:notation>CAE-AOD</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectDelivery.json"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindSpeechObject">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
+    <rdfs:label xml:lang="en">Speech Object</rdfs:label>
+    <skos:notation>Speech Object</skos:notation>
+    <skos:definition xml:lang="en">The value "Speech Object" of Listed Kind.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionDeliveredObject">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
+    <rdfs:label xml:lang="en">DeliveredObject</rdfs:label>
+    <skos:notation>DeliveredObject</skos:notation>
+    <skos:definition xml:lang="en">The value "DeliveredObject" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
@@ -22,117 +203,151 @@
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Scene"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingMode"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionClosedScene">
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSceneReference">
+    <rdfs:label xml:lang="en">Audio Scene Reference</rdfs:label>
+    <skos:definition xml:lang="en">A polynomial of a variable - the sine or the cosine of an angle - given as an array of terms, each with its coefficient and exponent.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: no page; from the schema ("Polynomial as an array of terms for Model")</dcterms:source>
+    <skos:notation>CAE-ASR</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Time"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#opens">
+    <rdfs:label xml:lang="en">is the open</rdfs:label>
+    <skos:definition xml:lang="en">What is open is an Audio Object or the Audio Scene Descriptors of an Audio Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#OpenScene"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionNamedScene">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">ClosedScene</rdfs:label>
-    <skos:notation>ClosedScene</skos:notation>
-    <skos:definition xml:lang="en">The value "ClosedScene" of User Command Action.</skos:definition>
+    <rdfs:label xml:lang="en">NamedScene</rdfs:label>
+    <skos:notation>NamedScene</skos:notation>
+    <skos:definition xml:lang="en">The value "NamedScene" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeatureLoudness">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature"/>
-    <rdfs:label xml:lang="en">Loudness</rdfs:label>
-    <skos:notation>Loudness</skos:notation>
-    <skos:definition xml:lang="en">The value "Loudness" of Acoustic feature of an Object.</skos:definition>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#derives">
+    <rdfs:label xml:lang="en">derives</rdfs:label>
+    <skos:definition xml:lang="en">Acoustic Environment Analysis derives the Acoustic Profile of a Scene from its Audio Scene Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/acoustic-environment-analysis/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticEnvironmentAnalysis"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticProfile"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureAbsorption">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
+    <rdfs:label xml:lang="en">Absorption</rdfs:label>
+    <skos:notation>Absorption</skos:notation>
+    <skos:definition xml:lang="en">The value "Absorption" of Acoustic feature of a Scene.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#hasPosition">
-    <rdfs:label xml:lang="en">is placed by</rdfs:label>
-    <skos:definition xml:lang="en">An Audio Source has its Space-Time.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/audio-source/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSource"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#hasVersion">
+    <rdfs:label xml:lang="en">has Version</rdfs:label>
+    <skos:definition xml:lang="en">Every edit of an Object or a Scene is a new version, which has the name of the Object or Scene edited.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Version"/>
   </owl:ObjectProperty>
-  <owl:Ontology rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae">
-    <rdfs:label xml:lang="en">Ontology of CAE-ASM V1.0</rdfs:label>
-    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae"/>
-    <owl:versionInfo>1.0</owl:versionInfo>
-    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
-    <owl:imports rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd"/>
-    <owl:imports rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf"/>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/"/>
-    <rdfs:comment xml:lang="en">Specified by CAE-ASM V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5 and MPAI-PTF V1.0; concepts of the Ontology for Media Creation (OMC) v2.8 of MovieLabs are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
-  </owl:Ontology>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionAddedObjects">
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#acquires">
+    <rdfs:label xml:lang="en">acquires</rdfs:label>
+    <skos:definition xml:lang="en">An Acquisition Unit takes data from a device, a disk or a network and gives it as an Object of a Data Type, with its Qualifier.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcquisitionUnit"/>
+    <rdfs:range>
+      <rdf:Description rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicAudioObject">
+        <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#Audio"/>
+      </rdf:Description>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionModifiedObjects">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">AddedObjects</rdfs:label>
-    <skos:notation>AddedObjects</skos:notation>
-    <skos:definition xml:lang="en">The value "AddedObjects" of User Command Action.</skos:definition>
+    <rdfs:label xml:lang="en">ModifiedObjects</rdfs:label>
+    <skos:notation>ModifiedObjects</skos:notation>
+    <skos:definition xml:lang="en">The value "ModifiedObjects" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionTranslatedObjects">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">TranslatedObjects</rdfs:label>
-    <skos:notation>TranslatedObjects</skos:notation>
-    <skos:definition xml:lang="en">The value "TranslatedObjects" of User Command Action.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceLeft">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
-    <rdfs:label xml:lang="en">Left</rdfs:label>
-    <skos:notation>Left</skos:notation>
-    <skos:definition xml:lang="en">The value "Left" of Wall Face.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeatureDirectionalPatterns">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature"/>
+    <rdfs:label xml:lang="en">Directional Patterns</rdfs:label>
+    <skos:notation>Directional Patterns</skos:notation>
+    <skos:definition xml:lang="en">The value "Directional Patterns" of Acoustic feature of an Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionClosedSpace">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionChangedObjects">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">ClosedSpace</rdfs:label>
-    <skos:notation>ClosedSpace</skos:notation>
-    <skos:definition xml:lang="en">The value "ClosedSpace" of User Command Action.</skos:definition>
+    <rdfs:label xml:lang="en">ChangedObjects</rdfs:label>
+    <skos:notation>ChangedObjects</skos:notation>
+    <skos:definition xml:lang="en">The value "ChangedObjects" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceCeiling">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
-    <rdfs:label xml:lang="en">Ceiling</rdfs:label>
-    <skos:notation>Ceiling</skos:notation>
-    <skos:definition xml:lang="en">The value "Ceiling" of Wall Face.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionMovedObjects">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionListedObjects">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">MovedObjects</rdfs:label>
-    <skos:notation>MovedObjects</skos:notation>
-    <skos:definition xml:lang="en">The value "MovedObjects" of User Command Action.</skos:definition>
+    <rdfs:label xml:lang="en">ListedObjects</rdfs:label>
+    <skos:notation>ListedObjects</skos:notation>
+    <skos:definition xml:lang="en">The value "ListedObjects" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindClosedSpace">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionLUFS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
+    <rdfs:label xml:lang="en">LUFS</rdfs:label>
+    <skos:notation>LUFS</skos:notation>
+    <skos:definition xml:lang="en">The value "LUFS" of User Command Action.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#hasLoudness">
+    <rdfs:label xml:lang="en">has Loudness</rdfs:label>
+    <skos:definition xml:lang="en">The loudness of the open Scene, the programme, and of an Object, in LUFS.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Loudness"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#delivers">
+    <rdfs:label xml:lang="en">delivers</rdfs:label>
+    <skos:definition xml:lang="en">A Delivery Unit takes an Object and delivers it to a device, e.g. headphones or loudspeakers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#DeliveryUnit"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicAudioObject"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindBasicAudioObject">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Closed Space</rdfs:label>
-    <skos:notation>Closed Space</skos:notation>
-    <skos:definition xml:lang="en">The value "Closed Space" of Listed Kind.</skos:definition>
+    <rdfs:label xml:lang="en">Basic Audio Object</rdfs:label>
+    <skos:notation>Basic Audio Object</skos:notation>
+    <skos:definition xml:lang="en">The value "Basic Audio Object" of Listed Kind.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioObjectAcquisition">
-    <rdfs:label xml:lang="en">Audio Object Acquisition</rdfs:label>
-    <skos:definition xml:lang="en">Audio Object Acquisition (CAE-AOA) specifies the UA Unit that acquires Audio Objects. Audio Object Acquisition captures audio at 48 kHz. A captured sound is a single sound: what it captures is a Basic Audio Object.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-object-acquisition/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcquisitionUnit"/>
-    <skos:notation>CAE-AOA</skos:notation>
-    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioCapture"/>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariableAngleCosine">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariable"/>
-    <rdfs:label xml:lang="en">AngleCosine</rdfs:label>
-    <skos:notation>AngleCosine</skos:notation>
-    <skos:definition xml:lang="en">The value "AngleCosine" of Polynomial Variable.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: no page; from the schema</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json"/>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindSpeechScene">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
+    <rdfs:label xml:lang="en">Speech Scene</rdfs:label>
+    <skos:notation>Speech Scene</skos:notation>
+    <skos:definition xml:lang="en">The value "Speech Scene" of Listed Kind.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceFloor">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
-    <rdfs:label xml:lang="en">Floor</rdfs:label>
-    <skos:notation>Floor</skos:notation>
-    <skos:definition xml:lang="en">The value "Floor" of Wall Face.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#heardFrom">
+    <rdfs:label xml:lang="en">is heard from</rdfs:label>
+    <skos:definition xml:lang="en">A Scene, or an Object heard alone, is heard from a User Point of View; a member's own User Point of View overrides the Scene's.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserPointOfView"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount6">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount"/>
+    <rdfs:label xml:lang="en">6</rdfs:label>
+    <skos:notation>6</skos:notation>
+    <skos:definition xml:lang="en">The value "6" of Channel Count.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureReflectivity">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
+    <rdfs:label xml:lang="en">Reflectivity</rdfs:label>
+    <skos:notation>Reflectivity</skos:notation>
+    <skos:definition xml:lang="en">The value "Reflectivity" of Acoustic feature of a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSceneManagement">
@@ -150,131 +365,11 @@
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioObjectEditing"/>
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSceneEditing"/>
   </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#wallMaterial">
-    <rdfs:label xml:lang="en">is made of</rdfs:label>
-    <skos:definition xml:lang="en">A Wall has a Material: what it absorbs, scatters and transmits, by frequency band.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Wall"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Material"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureDiffusion">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
-    <rdfs:label xml:lang="en">Diffusion</rdfs:label>
-    <skos:notation>Diffusion</skos:notation>
-    <skos:definition xml:lang="en">The value "Diffusion" of Acoustic feature of a Scene.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionNewScene">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionClosedSpace">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">NewScene</rdfs:label>
-    <skos:notation>NewScene</skos:notation>
-    <skos:definition xml:lang="en">The value "NewScene" of User Command Action.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindSpeechScene">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Speech Scene</rdfs:label>
-    <skos:notation>Speech Scene</skos:notation>
-    <skos:definition xml:lang="en">The value "Speech Scene" of Listed Kind.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcomeDone">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcome"/>
-    <rdfs:label xml:lang="en">Done</rdfs:label>
-    <skos:notation>Done</skos:notation>
-    <skos:definition xml:lang="en">The value "Done" of Command Outcome.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcomeDone">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcome"/>
-    <rdfs:label xml:lang="en">Done</rdfs:label>
-    <skos:notation>Done</skos:notation>
-    <skos:definition xml:lang="en">The value "Done" of Action Outcome.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindAudioObject">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Audio Object</rdfs:label>
-    <skos:notation>Audio Object</skos:notation>
-    <skos:definition xml:lang="en">The value "Audio Object" of Listed Kind.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionRemovedObjects">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">RemovedObjects</rdfs:label>
-    <skos:notation>RemovedObjects</skos:notation>
-    <skos:definition xml:lang="en">The value "RemovedObjects" of User Command Action.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionNamedScene">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">NamedScene</rdfs:label>
-    <skos:notation>NamedScene</skos:notation>
-    <skos:definition xml:lang="en">The value "NamedScene" of User Command Action.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#opens">
-    <rdfs:label xml:lang="en">is the open</rdfs:label>
-    <skos:definition xml:lang="en">What is open is an Audio Object or the Audio Scene Descriptors of an Audio Scene.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#OpenScene"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ReverberationTimeRT30">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ReverberationTime"/>
-    <rdfs:label xml:lang="en">RT30</rdfs:label>
-    <skos:notation>RT30</skos:notation>
-    <skos:definition xml:lang="en">The value "RT30" of Reverberation Time.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#hasWall">
-    <rdfs:label xml:lang="en">has Wall</rdfs:label>
-    <skos:definition xml:lang="en">The Acoustic Profile of a Scene gives the Walls of its Closed Space.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticProfile"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Wall"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureAbsorption">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
-    <rdfs:label xml:lang="en">Absorption</rdfs:label>
-    <skos:notation>Absorption</skos:notation>
-    <skos:definition xml:lang="en">The value "Absorption" of Acoustic feature of a Scene.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#composes">
-    <rdfs:label xml:lang="en">composes</rdfs:label>
-    <skos:definition xml:lang="en">Audio Scene Editing composes and edits the open Audio Scene.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSceneEditing"/>
-    <rdfs:range>
-      <rdf:Description rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioSceneDescriptors">
-        <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioComposition"/>
-      </rdf:Description>
-    </rdfs:range>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindAcousticProfile">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Acoustic Profile</rdfs:label>
-    <skos:notation>Acoustic Profile</skos:notation>
-    <skos:definition xml:lang="en">The value "Acoustic Profile" of Listed Kind.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionLUFS">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">LUFS</rdfs:label>
-    <skos:notation>LUFS</skos:notation>
-    <skos:definition xml:lang="en">The value "LUFS" of User Command Action.</skos:definition>
+    <rdfs:label xml:lang="en">ClosedSpace</rdfs:label>
+    <skos:notation>ClosedSpace</skos:notation>
+    <skos:definition xml:lang="en">The value "ClosedSpace" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
@@ -286,54 +381,38 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#acquires">
-    <rdfs:label xml:lang="en">acquires</rdfs:label>
-    <skos:definition xml:lang="en">An Acquisition Unit takes data from a device, a disk or a network and gives it as an Object of a Data Type, with its Qualifier.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcquisitionUnit"/>
-    <rdfs:range>
-      <rdf:Description rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicAudioObject">
-        <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#Audio"/>
-      </rdf:Description>
-    </rdfs:range>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindListener">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Listener</rdfs:label>
-    <skos:notation>Listener</skos:notation>
-    <skos:definition xml:lang="en">The value "Listener" of Listed Kind.</skos:definition>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#answers">
+    <rdfs:label xml:lang="en">answers</rdfs:label>
+    <skos:definition xml:lang="en">A response carries the UserCommandID of the request it answers.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserPointOfView"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindMultimodalScene">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRS"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRQ"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindAudioScene">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Multimodal Scene</rdfs:label>
-    <skos:notation>Multimodal Scene</skos:notation>
-    <skos:definition xml:lang="en">The value "Multimodal Scene" of Listed Kind.</skos:definition>
+    <rdfs:label xml:lang="en">Audio Scene</rdfs:label>
+    <skos:notation>Audio Scene</skos:notation>
+    <skos:definition xml:lang="en">The value "Audio Scene" of Listed Kind.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#Transport">
-    <rdfs:label xml:lang="en">Transport</rdfs:label>
-    <skos:definition xml:lang="en">The function of moving an Audio Object from an encoder to a decoder.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureDiffusion">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
+    <rdfs:label xml:lang="en">Diffusion</rdfs:label>
+    <skos:notation>Diffusion</skos:notation>
+    <skos:definition xml:lang="en">The value "Diffusion" of Acoustic feature of a Scene.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#represents">
-    <rdfs:label xml:lang="en">represents</rdfs:label>
-    <skos:definition xml:lang="en">An Audio Scene is the digital representation of a sound field for a defined region of Space and interval of Time.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioScene"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SoundField"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceRight">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
-    <rdfs:label xml:lang="en">Right</rdfs:label>
-    <skos:notation>Right</skos:notation>
-    <skos:definition xml:lang="en">The value "Right" of Wall Face.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioObjectAcquisition">
+    <rdfs:label xml:lang="en">Audio Object Acquisition</rdfs:label>
+    <skos:definition xml:lang="en">Audio Object Acquisition (CAE-AOA) specifies the UA Unit that acquires Audio Objects. Audio Object Acquisition captures audio at 48 kHz. A captured sound is a single sound: what it captures is a Basic Audio Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-object-acquisition/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcquisitionUnit"/>
+    <skos:notation>CAE-AOA</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectAcquisition.json"/>
+    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioCapture"/>
+  </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionRevokedUserCommandID">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
     <rdfs:label xml:lang="en">RevokedUserCommandID</rdfs:label>
@@ -342,19 +421,19 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionChangedObjects">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionMovedObjects">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">ChangedObjects</rdfs:label>
-    <skos:notation>ChangedObjects</skos:notation>
-    <skos:definition xml:lang="en">The value "ChangedObjects" of User Command Action.</skos:definition>
+    <rdfs:label xml:lang="en">MovedObjects</rdfs:label>
+    <skos:notation>MovedObjects</skos:notation>
+    <skos:definition xml:lang="en">The value "MovedObjects" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindBasicAudioObject">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Basic Audio Object</rdfs:label>
-    <skos:notation>Basic Audio Object</skos:notation>
-    <skos:definition xml:lang="en">The value "Basic Audio Object" of Listed Kind.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionTranslatedObjects">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
+    <rdfs:label xml:lang="en">TranslatedObjects</rdfs:label>
+    <skos:notation>TranslatedObjects</skos:notation>
+    <skos:definition xml:lang="en">The value "TranslatedObjects" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
@@ -374,66 +453,28 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionModifiedScene">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">ModifiedScene</rdfs:label>
-    <skos:notation>ModifiedScene</skos:notation>
-    <skos:definition xml:lang="en">The value "ModifiedScene" of User Command Action.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#edits">
-    <rdfs:label xml:lang="en">edits</rdfs:label>
-    <skos:definition xml:lang="en">An editing AIM acts on what is open in it: one Audio Object in Audio Object Editing, one Audio Scene in Audio Scene Editing.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#OpenScene"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureDoppler">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
-    <rdfs:label xml:lang="en">Doppler</rdfs:label>
-    <skos:notation>Doppler</skos:notation>
-    <skos:definition xml:lang="en">The value "Doppler" of Acoustic feature of a Scene.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceFloor">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
+    <rdfs:label xml:lang="en">Floor</rdfs:label>
+    <skos:notation>Floor</skos:notation>
+    <skos:definition xml:lang="en">The value "Floor" of Wall Face.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#heardFrom">
-    <rdfs:label xml:lang="en">is heard from</rdfs:label>
-    <skos:definition xml:lang="en">A Scene, or an Object heard alone, is heard from a User Point of View; a member's own User Point of View overrides the Scene's.</skos:definition>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#represents">
+    <rdfs:label xml:lang="en">represents</rdfs:label>
+    <skos:definition xml:lang="en">An Audio Scene is the digital representation of a sound field for a defined region of Space and interval of Time.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserPointOfView"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioScene"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SoundField"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionUserPoV">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">UserPoV</rdfs:label>
-    <skos:notation>UserPoV</skos:notation>
-    <skos:definition xml:lang="en">The value "UserPoV" of User Command Action.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionModifiedObjects">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">ModifiedObjects</rdfs:label>
-    <skos:notation>ModifiedObjects</skos:notation>
-    <skos:definition xml:lang="en">The value "ModifiedObjects" of User Command Action.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeatureFrequencyRange">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature"/>
-    <rdfs:label xml:lang="en">Frequency range</rdfs:label>
-    <skos:notation>Frequency range</skos:notation>
-    <skos:definition xml:lang="en">The value "Frequency range" of Acoustic feature of an Object.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceLeft">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
+    <rdfs:label xml:lang="en">Left</rdfs:label>
+    <skos:notation>Left</skos:notation>
+    <skos:definition xml:lang="en">The value "Left" of Wall Face.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindBasicSpeechObject">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Basic Speech Object</rdfs:label>
-    <skos:notation>Basic Speech Object</skos:notation>
-    <skos:definition xml:lang="en">The value "Basic Speech Object" of Listed Kind.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionAcquiredObject">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
@@ -443,18 +484,11 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticProfile">
-    <rdfs:label xml:lang="en">Acoustic Profile of an Object</rdfs:label>
-    <skos:definition xml:lang="en">The Acoustic Profile of a Basic Object: its frequency range, spectrogram, loudness and Directional Patterns.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticProfile"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcomeIgnored">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcome"/>
-    <rdfs:label xml:lang="en">Ignored</rdfs:label>
-    <skos:notation>Ignored</skos:notation>
-    <skos:definition xml:lang="en">The value "Ignored" of Command Outcome.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionModifiedScene">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
+    <rdfs:label xml:lang="en">ModifiedScene</rdfs:label>
+    <skos:notation>ModifiedScene</skos:notation>
+    <skos:definition xml:lang="en">The value "ModifiedScene" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
@@ -466,138 +500,25 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureReverberation">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
-    <rdfs:label xml:lang="en">Reverberation</rdfs:label>
-    <skos:notation>Reverberation</skos:notation>
-    <skos:definition xml:lang="en">The value "Reverberation" of Acoustic feature of a Scene.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionListedObjects">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">ListedObjects</rdfs:label>
-    <skos:notation>ListedObjects</skos:notation>
-    <skos:definition xml:lang="en">The value "ListedObjects" of User Command Action.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcomeNotSupported">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcome"/>
-    <rdfs:label xml:lang="en">NotSupported</rdfs:label>
-    <skos:notation>NotSupported</skos:notation>
-    <skos:definition xml:lang="en">The value "NotSupported" of Action Outcome.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#answers">
-    <rdfs:label xml:lang="en">answers</rdfs:label>
-    <skos:definition xml:lang="en">A response carries the UserCommandID of the request it answers.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRS"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRQ"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#derives">
-    <rdfs:label xml:lang="en">derives</rdfs:label>
-    <skos:definition xml:lang="en">Acoustic Environment Analysis derives the Acoustic Profile of a Scene from its Audio Scene Descriptors.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/acoustic-environment-analysis/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticEnvironmentAnalysis"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticProfile"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#hasLoudness">
-    <rdfs:label xml:lang="en">has Loudness</rdfs:label>
-    <skos:definition xml:lang="en">The loudness of the open Scene, the programme, and of an Object, in LUFS.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Loudness"/>
-  </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#hasAcousticProfile">
     <rdfs:label xml:lang="en">has Acoustic Profile</rdfs:label>
     <skos:definition xml:lang="en">The acoustics of a Basic Object or of a Basic Scene; as the Qualifier, it belongs to Basic Objects and Basic Scenes only.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticProfile"/>
   </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#renders">
-    <rdfs:label xml:lang="en">renders</rdfs:label>
-    <skos:definition xml:lang="en">Spatial Rendering produces what a User hears from a Scene, binaurally or on a loudspeaker layout.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SpatialRendering"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Scene"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindSpeechObject">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Speech Object</rdfs:label>
-    <skos:notation>Speech Object</skos:notation>
-    <skos:definition xml:lang="en">The value "Speech Object" of Listed Kind.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSegmentation">
-    <rdfs:label xml:lang="en">Audio Segmentation</rdfs:label>
-    <skos:definition xml:lang="en">The Audio Segmentation (CAE-AUS) AIM provides the speech segments that correspond to the different speakers of an input utterance, the start and end times of the segments and the Speech Overlap of each segment: it receives the Speech File, identifies the Speech Time, extracts the target Speech Objects and detects the Speech Overlap. Each Speech Object includes a Speaker Turn, i.e., one or more adjacent utterances from the same Speaker.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-segmentation/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-AUS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/AIMs/AudioSegmentation.json"/>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#delivers">
-    <rdfs:label xml:lang="en">delivers</rdfs:label>
-    <skos:definition xml:lang="en">A Delivery Unit takes an Object and delivers it to a device, e.g. headphones or loudspeakers.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#DeliveryUnit"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicAudioObject"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariableAngleSine">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariable"/>
-    <rdfs:label xml:lang="en">AngleSine</rdfs:label>
-    <skos:notation>AngleSine</skos:notation>
-    <skos:definition xml:lang="en">The value "AngleSine" of Polynomial Variable.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: no page; from the schema</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceBack">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
-    <rdfs:label xml:lang="en">Back</rdfs:label>
-    <skos:notation>Back</skos:notation>
-    <skos:definition xml:lang="en">The value "Back" of Wall Face.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionOpenedScene">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionRemovedObjects">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">OpenedScene</rdfs:label>
-    <skos:notation>OpenedScene</skos:notation>
-    <skos:definition xml:lang="en">The value "OpenedScene" of User Command Action.</skos:definition>
+    <rdfs:label xml:lang="en">RemovedObjects</rdfs:label>
+    <skos:notation>RemovedObjects</skos:notation>
+    <skos:definition xml:lang="en">The value "RemovedObjects" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioObjectDelivery">
-    <rdfs:label xml:lang="en">Audio Object Delivery</rdfs:label>
-    <skos:definition xml:lang="en">The UA Unit that delivers Audio Objects and Audio Scene Descriptors (Scope). Audio Object Delivery plays: a Basic Audio Object as it is or, when it states a User Point of View, heard from there, its Directional Patterns counting; an Audio Object as a Scene of its Basic Audio Objects, heard from its User Point of View; a Basic Audio Scene Descriptors or an Audio Scene Descriptors by Spatial Rendering from its User Point of View – each member from its own, if it has one: each source attenuated by distance and air, weighted by its Directional Patterns, and placed by direction, binaurally or on a loudspeaker layout.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-object-delivery/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#DeliveryUnit"/>
-    <skos:notation>CAE-AOD</skos:notation>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceFront">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
-    <rdfs:label xml:lang="en">Front</rdfs:label>
-    <skos:notation>Front</skos:notation>
-    <skos:definition xml:lang="en">The value "Front" of Wall Face.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionDeliveredObject">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
-    <rdfs:label xml:lang="en">DeliveredObject</rdfs:label>
-    <skos:notation>DeliveredObject</skos:notation>
-    <skos:definition xml:lang="en">The value "DeliveredObject" of User Command Action.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcomePartly">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcomeDone">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcome"/>
-    <rdfs:label xml:lang="en">Partly</rdfs:label>
-    <skos:notation>Partly</skos:notation>
-    <skos:definition xml:lang="en">The value "Partly" of Command Outcome.</skos:definition>
+    <rdfs:label xml:lang="en">Done</rdfs:label>
+    <skos:notation>Done</skos:notation>
+    <skos:definition xml:lang="en">The value "Done" of Command Outcome.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
@@ -607,57 +528,62 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#DirectionalPatterns"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeatureReflectivity">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature"/>
-    <rdfs:label xml:lang="en">Reflectivity</rdfs:label>
-    <skos:notation>Reflectivity</skos:notation>
-    <skos:definition xml:lang="en">The value "Reflectivity" of Acoustic feature of a Scene.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticProfile">
+    <rdfs:label xml:lang="en">Acoustic Profile of an Object</rdfs:label>
+    <skos:definition xml:lang="en">The Acoustic Profile of a Basic Object: its frequency range, spectrogram, loudness and Directional Patterns.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticProfile"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#hasPosition">
+    <rdfs:label xml:lang="en">is placed by</rdfs:label>
+    <skos:definition xml:lang="en">An Audio Source has its Space-Time.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/audio-source/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSource"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ReverberationTimeRT30">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ReverberationTime"/>
+    <rdfs:label xml:lang="en">RT30</rdfs:label>
+    <skos:notation>RT30</skos:notation>
+    <skos:definition xml:lang="en">The value "RT30" of Reverberation Time.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSceneReference">
-    <rdfs:label xml:lang="en">Audio Scene Reference</rdfs:label>
-    <skos:definition xml:lang="en">A polynomial of a variable - the sine or the cosine of an angle - given as an array of terms, each with its coefficient and exponent.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: no page; from the schema ("Polynomial as an array of terms for Model")</dcterms:source>
-    <skos:notation>CAE-ASR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Time"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#unitOf">
-    <rdfs:label xml:lang="en">is a Unit of</rdfs:label>
-    <skos:definition xml:lang="en">A UA Unit is an Acquisition or a Delivery Unit of the Physical Layer of a User Agent; it is not an AIM.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#Transport">
+    <rdfs:label xml:lang="en">Transport</rdfs:label>
+    <skos:definition xml:lang="en">The function of moving an Audio Object from an encoder to a decoder.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UAUnit"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#UserAgent"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#wallRegion">
-    <rdfs:label xml:lang="en">is the region</rdfs:label>
-    <skos:definition xml:lang="en">A Wall is a face of a Right Parallelepiped of the Closed Space.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Wall"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RightParallelepiped"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#revokes">
-    <rdfs:label xml:lang="en">revokes</rdfs:label>
-    <skos:definition xml:lang="en">A request may revoke an earlier User Command, by its UserCommandID.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRQ"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariableAngleSine">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariable"/>
+    <rdfs:label xml:lang="en">AngleSine</rdfs:label>
+    <skos:notation>AngleSine</skos:notation>
+    <skos:definition xml:lang="en">The value "AngleSine" of Polynomial Variable.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: no page; from the schema</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json"/>
+  </owl:NamedIndividual>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingModeMultichannel">
+    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioChannel"/>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#RemoteClient">
+    <rdfs:label xml:lang="en">Remote Client</rdfs:label>
+    <skos:definition xml:lang="en">A User Agent, with its Workflow, its Physical Layer and its Controller API client, that runs on the device of a client of MPAI as a Service (MPAI-MAS).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#UserAgent"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#executes">
+    <rdfs:label xml:lang="en">executes</rdfs:label>
+    <skos:definition xml:lang="en">An editing AIM executes the User Command requests that reach its User Command Port.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRQ"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeatureSpectrogram">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature"/>
-    <rdfs:label xml:lang="en">Spectrogram</rdfs:label>
-    <skos:notation>Spectrogram</skos:notation>
-    <skos:definition xml:lang="en">The value "Spectrogram" of Acoustic feature of an Object.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount6">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount"/>
-    <rdfs:label xml:lang="en">6</rdfs:label>
-    <skos:notation>6</skos:notation>
-    <skos:definition xml:lang="en">The value "6" of Channel Count.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcomeNotSupported">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcome"/>
+    <rdfs:label xml:lang="en">NotSupported</rdfs:label>
+    <skos:notation>NotSupported</skos:notation>
+    <skos:definition xml:lang="en">The value "NotSupported" of Action Outcome.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
@@ -669,66 +595,219 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#executes">
-    <rdfs:label xml:lang="en">executes</rdfs:label>
-    <skos:definition xml:lang="en">An editing AIM executes the User Command requests that reach its User Command Port.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRQ"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#hasVersion">
-    <rdfs:label xml:lang="en">has Version</rdfs:label>
-    <skos:definition xml:lang="en">Every edit of an Object or a Scene is a new version, which has the name of the Object or Scene edited.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/architecture/"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Version"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcomeFailed">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcome"/>
-    <rdfs:label xml:lang="en">Failed</rdfs:label>
-    <skos:notation>Failed</skos:notation>
-    <skos:definition xml:lang="en">The value "Failed" of Command Outcome.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionOpenedScene">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
+    <rdfs:label xml:lang="en">OpenedScene</rdfs:label>
+    <skos:notation>OpenedScene</skos:notation>
+    <skos:definition xml:lang="en">The value "OpenedScene" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionAddedObjects">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
+    <rdfs:label xml:lang="en">AddedObjects</rdfs:label>
+    <skos:notation>AddedObjects</skos:notation>
+    <skos:definition xml:lang="en">The value "AddedObjects" of User Command Action.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindListener">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
+    <rdfs:label xml:lang="en">Listener</rdfs:label>
+    <skos:notation>Listener</skos:notation>
+    <skos:definition xml:lang="en">The value "Listener" of Listed Kind.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserPointOfView"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindAcousticProfile">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
+    <rdfs:label xml:lang="en">Acoustic Profile</rdfs:label>
+    <skos:notation>Acoustic Profile</skos:notation>
+    <skos:definition xml:lang="en">The value "Acoustic Profile" of Listed Kind.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFaceCeiling">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace"/>
+    <rdfs:label xml:lang="en">Ceiling</rdfs:label>
+    <skos:notation>Ceiling</skos:notation>
+    <skos:definition xml:lang="en">The value "Ceiling" of Wall Face.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeatureFrequencyRange">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature"/>
+    <rdfs:label xml:lang="en">Frequency range</rdfs:label>
+    <skos:notation>Frequency range</skos:notation>
+    <skos:definition xml:lang="en">The value "Frequency range" of Acoustic feature of an Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindMultimodalScene">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
+    <rdfs:label xml:lang="en">Multimodal Scene</rdfs:label>
+    <skos:notation>Multimodal Scene</skos:notation>
+    <skos:definition xml:lang="en">The value "Multimodal Scene" of Listed Kind.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#wallMaterial">
+    <rdfs:label xml:lang="en">is made of</rdfs:label>
+    <skos:definition xml:lang="en">A Wall has a Material: what it absorbs, scatters and transmits, by frequency band.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#Wall"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Material"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcomeIgnored">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcome"/>
+    <rdfs:label xml:lang="en">Ignored</rdfs:label>
+    <skos:notation>Ignored</skos:notation>
+    <skos:definition xml:lang="en">The value "Ignored" of Command Outcome.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindClosedSpace">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
+    <rdfs:label xml:lang="en">Closed Space</rdfs:label>
+    <skos:notation>Closed Space</skos:notation>
+    <skos:definition xml:lang="en">The value "Closed Space" of Listed Kind.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#revokes">
+    <rdfs:label xml:lang="en">revokes</rdfs:label>
+    <skos:definition xml:lang="en">A request may revoke an earlier User Command, by its UserCommandID.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRQ"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRQ"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSegmentation">
+    <rdfs:label xml:lang="en">Audio Segmentation</rdfs:label>
+    <skos:definition xml:lang="en">The Audio Segmentation (CAE-AUS) AIM provides the speech segments that correspond to the different speakers of an input utterance, the start and end times of the segments and the Speech Overlap of each segment: it receives the Speech File, identifies the Speech Time, extracts the target Speech Objects and detects the Speech Overlap. Each Speech Object includes a Speaker Turn, i.e., one or more adjacent utterances from the same Speaker.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-segmentation/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-AUS</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/AIMs/AudioSegmentation.json"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeatureLoudness">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature"/>
+    <rdfs:label xml:lang="en">Loudness</rdfs:label>
+    <skos:notation>Loudness</skos:notation>
+    <skos:definition xml:lang="en">The value "Loudness" of Acoustic feature of an Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#unitOf">
+    <rdfs:label xml:lang="en">is a Unit of</rdfs:label>
+    <skos:definition xml:lang="en">A UA Unit is an Acquisition or a Delivery Unit of the Physical Layer of a User Agent; it is not an AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UAUnit"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#UserAgent"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindBasicSpeechObject">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
+    <rdfs:label xml:lang="en">Basic Speech Object</rdfs:label>
+    <skos:notation>Basic Speech Object</skos:notation>
+    <skos:definition xml:lang="en">The value "Basic Speech Object" of Listed Kind.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeatureSpectrogram">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature"/>
+    <rdfs:label xml:lang="en">Spectrogram</rdfs:label>
+    <skos:notation>Spectrogram</skos:notation>
+    <skos:definition xml:lang="en">The value "Spectrogram" of Acoustic feature of an Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:NamedIndividual>
   <rdf:Description rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors">
     <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#Composition"/>
   </rdf:Description>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKindAudioScene">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind"/>
-    <rdfs:label xml:lang="en">Audio Scene</rdfs:label>
-    <skos:notation>Audio Scene</skos:notation>
-    <skos:definition xml:lang="en">The value "Audio Scene" of Listed Kind.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandActionUserPoV">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction"/>
+    <rdfs:label xml:lang="en">UserPoV</rdfs:label>
+    <skos:notation>UserPoV</skos:notation>
+    <skos:definition xml:lang="en">The value "UserPoV" of User Command Action.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeatureDirectionalPatterns">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature"/>
-    <rdfs:label xml:lang="en">Directional Patterns</rdfs:label>
-    <skos:notation>Directional Patterns</skos:notation>
-    <skos:definition xml:lang="en">The value "Directional Patterns" of Acoustic feature of an Object.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SoundField">
+    <rdfs:label xml:lang="en">sound field</rdfs:label>
+    <skos:definition xml:lang="en">The spatial and temporal distribution of sound pressure in a defined region of space and period of time (physical).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#RemoteClient">
-    <rdfs:label xml:lang="en">Remote Client</rdfs:label>
-    <skos:definition xml:lang="en">A User Agent, with its Workflow, its Physical Layer and its Controller API client, that runs on the device of a client of MPAI as a Service (MPAI-MAS).</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#UserAgent"/>
+    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#SoundField"/>
   </owl:Class>
-  <rdf:Description rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#AudioRenderingModeMultichannel">
-    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioChannel"/>
-  </rdf:Description>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount8">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount"/>
-    <rdfs:label xml:lang="en">8</rdfs:label>
-    <skos:notation>8</skos:notation>
-    <skos:definition xml:lang="en">The value "8" of Channel Count.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcome">
+    <rdfs:label xml:lang="en">Command Outcome</rdfs:label>
+    <skos:definition xml:lang="en">How a User Command request as a whole was executed.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:NamedIndividual>
-  <rdf:Description rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#BasicSpeechObject">
-    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#DialogAudio"/>
-  </rdf:Description>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcome">
+    <rdfs:label xml:lang="en">Action Outcome</rdfs:label>
+    <skos:definition xml:lang="en">How one action of a User Command request was executed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticProfile">
+    <rdfs:label xml:lang="en">Acoustic Profile</rdfs:label>
+    <skos:definition xml:lang="en">Acoustic Profile (CAE-ACP) is data describing the acoustic characteristics of an Object or of a Scene. The Acoustic Profile of an Object includes its frequency range, spectrogram, loudness and directional patterns; the Acoustic Profile of a Scene includes its reflectivity, reverberation, diffusion, absorption and Doppler effect. It enables interoperable analysis, rendering, and interpretation of the acoustic properties of Objects and Scenes. A Data Type that refers to an Acoustic Profile refers to the one it has: the Object part or the Scene part.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+    <skos:notation>CAE-ACP</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Plot"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Material"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RightParallelepiped"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRS">
+    <rdfs:label xml:lang="en">User Command response</rdfs:label>
+    <skos:definition xml:lang="en">The response (UserCommandRS) to a request, output by the AIM that executed it under the same UserCommandID: how each action of the request was executed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommand"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#DeliveryUnit">
+    <rdfs:label xml:lang="en">Delivery Unit</rdfs:label>
+    <skos:definition xml:lang="en">A part of the Physical Layer of a User Agent that takes an Object and delivers it to a device (MPAI-AIF).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UAUnit"/>
+    <skos:exactMatch rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#DeliveryUnit"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioScene">
+    <rdfs:label xml:lang="en">Audio Scene</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of a sound field for a defined region of Space and interval of Time.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Scene"/>
+    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioComposition"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRQ">
+    <rdfs:label xml:lang="en">User Command request</rdfs:label>
+    <skos:definition xml:lang="en">A request (UserCommandRQ): input to the AIM that executes it. Every amount in a request is a number the request carries; Objects and Scenes are identified by the name the User gave them.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommand"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSource">
+    <rdfs:label xml:lang="en">Audio Source</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing an audio source and its characteristics.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/audio-source/"/>
+    <skos:notation>CAE-AUS</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSource.json"/>
+    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioObjectMetadata"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Plot"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
+    <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UAUnit">
+    <rdfs:label xml:lang="en">UA Unit</rdfs:label>
+    <skos:definition xml:lang="en">An Acquisition Unit or a Delivery Unit of the Physical Layer of a User Agent. A UA Unit is not an AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <skos:exactMatch rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#Unit"/>
+  </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommand">
     <rdfs:label xml:lang="en">User Command</rdfs:label>
     <skos:definition xml:lang="en">User Command (CAE-UCM) is End User’s data enabling editing and control of an Audio or Visual Scene: a request (UserCommandRQ), input to the AIM that executes it, or the response to it (UserCommandRS), output by that AIM under the same UserCommandID. It is one Data Type: exactly one of the two is present. A request specifies navigation, remixing, spatial positioning, change of the features of Objects, substitution, motion, listing, and acoustic environment modifications of Objects and Scenes. Objects and Scenes are identified by the name the User gave them.</skos:definition>
@@ -753,30 +832,37 @@
     <dcterms:requires rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/AnyQualifier.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticProfile">
-    <rdfs:label xml:lang="en">Acoustic Profile</rdfs:label>
-    <skos:definition xml:lang="en">Acoustic Profile (CAE-ACP) is data describing the acoustic characteristics of an Object or of a Scene. The Acoustic Profile of an Object includes its frequency range, spectrogram, loudness and directional patterns; the Acoustic Profile of a Scene includes its reflectivity, reverberation, diffusion, absorption and Doppler effect. It enables interoperable analysis, rendering, and interpretation of the acoustic properties of Objects and Scenes. A Data Type that refers to an Acoustic Profile refers to the one it has: the Object part or the Scene part.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSceneEditing">
+    <rdfs:label xml:lang="en">Audio Scene Editing</rdfs:label>
+    <skos:definition xml:lang="en">Audio Scene Editing (CAE-ASE) composes and edits the open Audio Scene as a User Command requests, shall add, move, change and remove Audio Objects in it at the positions and orientations the User Command gives as numbers, and shall output the open Audio Scene Descriptors and the response to the User Command.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/scope/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-ASE</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/AIMs/AudioSceneEditing.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace">
+    <rdfs:label xml:lang="en">Wall Face</rdfs:label>
+    <skos:definition xml:lang="en">Which face of a Right Parallelepiped of a Closed Space a Wall is.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <skos:notation>CAE-ACP</skos:notation>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Plot"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Material"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#RightParallelepiped"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#CommandOutcome">
-    <rdfs:label xml:lang="en">Command Outcome</rdfs:label>
-    <skos:definition xml:lang="en">How a User Command request as a whole was executed.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioScene">
-    <rdfs:label xml:lang="en">Audio Scene</rdfs:label>
-    <skos:definition xml:lang="en">The digital representation of a sound field for a defined region of Space and interval of Time.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature">
+    <rdfs:label xml:lang="en">Acoustic feature of a Scene</rdfs:label>
+    <skos:definition xml:lang="en">What the Acoustic Profile of a Scene gives.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Scene"/>
-    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioComposition"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#Wall">
+    <rdfs:label xml:lang="en">Wall</rdfs:label>
+    <skos:definition xml:lang="en">A face of a Right Parallelepiped of a Closed Space - Floor, Ceiling, Front, Back, Left or Right - with its Material, as the Acoustic Profile of a Scene gives it.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: the Wall of the Acoustic Profile schema</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature">
+    <rdfs:label xml:lang="en">Acoustic feature of an Object</rdfs:label>
+    <skos:definition xml:lang="en">What the Acoustic Profile of an Object gives.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioObjectEditing">
     <rdfs:label xml:lang="en">Audio Object Editing</rdfs:label>
@@ -786,11 +872,30 @@
     <skos:notation>CAE-AOE</skos:notation>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/AIMs/AudioObjectEditing.json"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#DeliveryUnit">
-    <rdfs:label xml:lang="en">Delivery Unit</rdfs:label>
-    <skos:definition xml:lang="en">A part of the Physical Layer of a User Agent that takes an Object and delivers it to a device (MPAI-AIF).</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UAUnit"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#OpenScene">
+    <rdfs:label xml:lang="en">Open Scene</rdfs:label>
+    <skos:definition xml:lang="en">The one Audio Scene (in Audio Scene Editing) or Audio Object (in Audio Object Editing) that is open at a time, so that a User Command need not name it: what is open is set by the data arriving at an Input Port.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: named by the Architecture ("one ... is open at a time")</dcterms:source>
+    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioSession"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ReverberationTime">
+    <rdfs:label xml:lang="en">Reverberation Time</rdfs:label>
+    <skos:definition xml:lang="en">The time for the sound energy of a Scene to decay by 60 dB, measured over a decay of 60, 30 or 20 dB.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction">
+    <rdfs:label xml:lang="en">User Command Action</rdfs:label>
+    <skos:definition xml:lang="en">An action of a User Command request, which the response reports.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount">
+    <rdfs:label xml:lang="en">Channel Count</rdfs:label>
+    <skos:definition xml:lang="en">The number of loudspeaker channels of a Multichannel rendering of a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
+    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioChannel"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticProfile">
     <rdfs:label xml:lang="en">Acoustic Profile of a Scene</rdfs:label>
@@ -798,6 +903,12 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticProfile"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserPointOfView">
+    <rdfs:label xml:lang="en">User Point of View</rdfs:label>
+    <skos:definition xml:lang="en">Where a Scene, or an Object heard alone, is heard from. A member’s own User Point of View overrides the Scene’s.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticEnvironmentAnalysis">
     <rdfs:label xml:lang="en">Acoustic Environment Analysis</rdfs:label>
@@ -807,93 +918,11 @@
     <skos:notation>CAE-AEA</skos:notation>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/AIMs/AcousticEnvironmentAnalysis.json"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ActionOutcome">
-    <rdfs:label xml:lang="en">Action Outcome</rdfs:label>
-    <skos:definition xml:lang="en">How one action of a User Command request was executed.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSource">
-    <rdfs:label xml:lang="en">Audio Source</rdfs:label>
-    <skos:definition xml:lang="en">A Data Type representing an audio source and its characteristics.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/audio-source/"/>
-    <skos:notation>CAE-AUS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSource.json"/>
-    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioObjectMetadata"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Plot"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
-    <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRQ">
-    <rdfs:label xml:lang="en">User Command request</rdfs:label>
-    <skos:definition xml:lang="en">A request (UserCommandRQ): input to the AIM that executes it. Every amount in a request is a number the request carries; Objects and Scenes are identified by the name the User gave them.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommand"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SoundField">
-    <rdfs:label xml:lang="en">sound field</rdfs:label>
-    <skos:definition xml:lang="en">The spatial and temporal distribution of sound pressure in a defined region of space and period of time (physical).</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#SoundField"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandRS">
-    <rdfs:label xml:lang="en">User Command response</rdfs:label>
-    <skos:definition xml:lang="en">The response (UserCommandRS) to a request, output by the AIM that executed it under the same UserCommandID: how each action of the request was executed.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommand"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UAUnit">
-    <rdfs:label xml:lang="en">UA Unit</rdfs:label>
-    <skos:definition xml:lang="en">An Acquisition Unit or a Delivery Unit of the Physical Layer of a User Agent. A UA Unit is not an AIM.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AudioSceneEditing">
-    <rdfs:label xml:lang="en">Audio Scene Editing</rdfs:label>
-    <skos:definition xml:lang="en">Audio Scene Editing (CAE-ASE) composes and edits the open Audio Scene as a User Command requests, shall add, move, change and remove Audio Objects in it at the positions and orientations the User Command gives as numbers, and shall output the open Audio Scene Descriptors and the response to the User Command.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/scope/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-ASE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/AIMs/AudioSceneEditing.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserPointOfView">
-    <rdfs:label xml:lang="en">User Point of View</rdfs:label>
-    <skos:definition xml:lang="en">Where a Scene, or an Object heard alone, is heard from. A member’s own User Point of View overrides the Scene’s.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ChannelCount">
-    <rdfs:label xml:lang="en">Channel Count</rdfs:label>
-    <skos:definition xml:lang="en">The number of loudspeaker channels of a Multichannel rendering of a Scene.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioChannel"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#OpenScene">
-    <rdfs:label xml:lang="en">Open Scene</rdfs:label>
-    <skos:definition xml:lang="en">The one Audio Scene (in Audio Scene Editing) or Audio Object (in Audio Object Editing) that is open at a time, so that a User Command need not name it: what is open is set by the data arriving at an Input Port.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: named by the Architecture ("one ... is open at a time")</dcterms:source>
-    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioSession"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ObjectAcousticFeature">
-    <rdfs:label xml:lang="en">Acoustic feature of an Object</rdfs:label>
-    <skos:definition xml:lang="en">What the Acoustic Profile of an Object gives.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#UserCommandAction">
-    <rdfs:label xml:lang="en">User Command Action</rdfs:label>
-    <skos:definition xml:lang="en">An action of a User Command request, which the response reports.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SpatialRendering">
-    <rdfs:label xml:lang="en">Spatial Rendering</rdfs:label>
-    <skos:definition xml:lang="en">Producing what a User hears from a Scene: each source attenuated by distance and air, weighted by its Directional Patterns, and placed by direction, binaurally or on a loudspeaker layout.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioMix"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariable">
+    <rdfs:label xml:lang="en">Polynomial Variable</rdfs:label>
+    <skos:definition xml:lang="en">The variable of the polynomial of an Audio Scene Reference.</skos:definition>
+    <dcterms:source xml:lang="en">MPAI choice: no page; from the schema</dcterms:source>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#Version">
     <rdfs:label xml:lang="en">Version</rdfs:label>
@@ -901,56 +930,33 @@
     <dcterms:source xml:lang="en">MPAI choice: named by the Architecture ("Every edit is a new version")</dcterms:source>
     <skos:closeMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#VersionInfo"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind">
-    <rdfs:label xml:lang="en">Listed Kind</rdfs:label>
-    <skos:definition xml:lang="en">A kind of what a User Command lists.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
-  </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#Loudness">
     <rdfs:label xml:lang="en">Loudness</rdfs:label>
     <skos:definition xml:lang="en">The integrated loudness of a Scene (the programme) or of an Object, in LUFS, as specified by ITU-R BS.1770.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#PolynomialVariable">
-    <rdfs:label xml:lang="en">Polynomial Variable</rdfs:label>
-    <skos:definition xml:lang="en">The variable of the polynomial of an Audio Scene Reference.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: no page; from the schema</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SceneAcousticFeature">
-    <rdfs:label xml:lang="en">Acoustic feature of a Scene</rdfs:label>
-    <skos:definition xml:lang="en">What the Acoustic Profile of a Scene gives.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ReverberationTime">
-    <rdfs:label xml:lang="en">Reverberation Time</rdfs:label>
-    <skos:definition xml:lang="en">The time for the sound energy of a Scene to decay by 60 dB, measured over a decay of 60, 30 or 20 dB.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#WallFace">
-    <rdfs:label xml:lang="en">Wall Face</rdfs:label>
-    <skos:definition xml:lang="en">Which face of a Right Parallelepiped of a Closed Space a Wall is.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#Wall">
-    <rdfs:label xml:lang="en">Wall</rdfs:label>
-    <skos:definition xml:lang="en">A face of a Right Parallelepiped of a Closed Space - Floor, Ceiling, Front, Back, Left or Right - with its Material, as the Acoustic Profile of a Scene gives it.</skos:definition>
-    <dcterms:source xml:lang="en">MPAI choice: the Wall of the Acoustic Profile schema</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#DirectionalPatterns">
     <rdfs:label xml:lang="en">Directional Patterns</rdfs:label>
     <skos:definition xml:lang="en">How a source radiates by direction relative to its orientation: gain by azimuth and elevation, optionally by frequency band.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
   </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#SpatialRendering">
+    <rdfs:label xml:lang="en">Spatial Rendering</rdfs:label>
+    <skos:definition xml:lang="en">Producing what a User hears from a Scene: each source attenuated by distance and air, weighted by its Directional Patterns, and placed by direction, binaurally or on a loudspeaker layout.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://movielabs.com/omc/rdf/schema/v2.8#AudioMix"/>
+  </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#AcquisitionUnit">
     <rdfs:label xml:lang="en">Acquisition Unit</rdfs:label>
     <skos:definition xml:lang="en">A part of the Physical Layer of a User Agent that takes data from a device, a disk or a network and gives it as an Object of a Data Type, with its Qualifier (MPAI-AIF).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#UAUnit"/>
+    <skos:exactMatch rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE3/V1.0/cae#ListedKind">
+    <rdfs:label xml:lang="en">Listed Kind</rdfs:label>
+    <skos:definition xml:lang="en">A kind of what a User Command lists.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json"/>
   </owl:Class>
 </rdf:RDF>

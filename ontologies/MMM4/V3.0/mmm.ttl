@@ -223,7 +223,6 @@ mmm:Device a owl:Class ; rdfs:label "Device"@en ; skos:definition "Equipment ena
 mmm:Duty a owl:Class ; rdfs:label "Duty"@en ; skos:definition "A moral or legal obligation to act or behave."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     skos:closeMatch odrl:Duty .
 mmm:Ecosystem a owl:Class ; rdfs:label "Ecosystem"@en ; skos:definition "The ensemble of entities and rules ensuring that Metaverse Instances operate in the interest of Metaverse Stakeholders."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:Entitlement a owl:Class ; rdfs:label "Entitlement"@en ; skos:definition "The state of a Process having certain Rights in an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:Governance a owl:Class ; rdfs:label "Governance"@en ; skos:definition "The action or manner of directing and controlling actors of the Metaverse Ecosystem."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:InformationAndCommunicationTechnologies a owl:Class ; rdfs:label "Information and Communication Technologies"@en ; skos:definition "Technologies that enable the processing and distribution of information via the network."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     skos:notation "ICT" .
@@ -495,6 +494,7 @@ mmm:InfrastructureLayer a owl:Class ; rdfs:label "Infrastructure Layer"@en ; sko
 mmm:PlatformLayer a owl:Class ; rdfs:label "Platform Layer"@en ; skos:definition "The set of Services, such as content creation, content discovery, and content access functions that enable an M-Instance to operate."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Layer .
 mmm:Level a owl:Class ; rdfs:label "Level (of a Right)"@en ; skos:definition "A type of Right, currently Internal (granted at Registration Time), Acquired (by Process Activity), Granted (by another Process)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Levels.json> .
 mmm:MetaverseInteroperability a owl:Class ; rdfs:label "Metaverse Interoperability"@en ; skos:definition "The ability of an M-Instance to exchange and make use of the data of a user device or another M-Instance as intended by a user device or M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:MetaverseIndustry a owl:Class ; rdfs:label "Metaverse Industry"@en ; skos:definition "The collection of players that support the design, development, deployment, operation, and content and service provisioning to Metaverse Instances."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
@@ -536,13 +536,8 @@ mmm:SenseOfPresence a owl:Class ; rdfs:label "Sense of Presence"@en ; skos:defin
     rdfs:subClassOf mmm:SenseOf .
 mmm:SmartContract a owl:Class ; rdfs:label "Smart Contract"@en ; skos:definition "A Program stored on a Blockchain that runs when activated by an external entity, e.g., a User or another Smart Contract."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:ProgramObject .
-mmm:Stream a owl:Class ; rdfs:label "Stream"@en ; skos:definition "A Item used to effect continuous changes to an Item or to an R-Item via an MM-Anim or MU-Anim Process Action (see Command)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:Token a owl:Class ; rdfs:label "Token"@en ; skos:definition "A representation of an Asset: Fungible or Non-Fungible."@en ; dcterms:source "MPAI choice: the heading of its group in the Definitions"@en .
-mmm:FungibleToken a owl:Class ; rdfs:label "Fungible Token"@en ; skos:definition "A representation of an Asset that is interchangeable with other Assets of the same type."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
-    rdfs:subClassOf mmm:Token .
-mmm:NonFungibleToken a owl:Class ; rdfs:label "Non-Fungible Token"@en ; skos:definition "A unique digital identifier of an Asset that: – Cannot be copied (i.e., a copy is known to be a copy), substituted, or subdivided. – Is recorded in a digital ledger. – Is used to certify Object authenticity and ownership."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
-    rdfs:subClassOf mmm:Token ;
-    skos:notation "NFT" .
+mmm:Stream a owl:Class ; rdfs:label "Stream"@en ; skos:definition "A Item used to effect continuous changes to an Item or to an R-Item via an MM-Anim or MU-Anim Process Action (see Command)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+    rdfs:subClassOf mmm:Item .
 mmm:TrustLessSystem a owl:Class ; rdfs:label "Trust-less system"@en ; skos:definition "A system allowing a User to make reliable Transactions without trusting or knowing the parties the User makes Transactions with."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:Twin a owl:Class ; rdfs:label "Twin"@en ; skos:definition "The replica of an object, scene or Item in the other world: Digital (to the Metaverse) or Analogue (to the Universe)."@en ; dcterms:source "MPAI choice: the heading of its group in the Definitions"@en .
 mmm:AnalogueTwin a owl:Class ; rdfs:label "Analogue Twin"@en ; skos:definition "The replica of an Item to the Universe as an R-Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
@@ -551,7 +546,8 @@ mmm:DigitalTwin a owl:Class ; rdfs:label "Digital Twin"@en ; skos:definition "Th
     rdfs:subClassOf mmm:Twin .
 mmm:Universe a owl:Class ; rdfs:label "Universe"@en ; skos:definition "The physical world."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:UseCase a owl:Class ; rdfs:label "Use Case"@en ; skos:definition "An example of how an application domain can be supported by an M-Instance/Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:UserKeys a owl:Class ; rdfs:label "User Keys"@en ; skos:definition "The pair of public and private keys where the public key is used to encrypt, and the private key is used to both encrypt and decrypt Data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
+mmm:UserKeys a owl:Class ; rdfs:label "User Keys"@en ; skos:definition "The pair of public and private keys where the public key is used to encrypt, and the private key is used to both encrypt and decrypt Data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+    rdfs:subClassOf mmm:Item .
 mmm:UserIdentifier a owl:Class ; rdfs:label "User Identifier"@en ; skos:definition "An Identifier of a User: Decentralised or Self-Sovereign."@en ; dcterms:source "MPAI choice: the heading of its group in the Definitions"@en .
 mmm:DecentralisedUserIdentifier a owl:Class ; rdfs:label "Decentralised User Identifier"@en ; skos:definition "An Identifier that enables the verifiable association with a User without requiring a centralised registry."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:UserIdentifier .
@@ -619,53 +615,80 @@ mmm:ItemProperty a owl:Class ; rdfs:label "Item Property"@en ; skos:definition "
     skos:notation "MMM-IPR" ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json> .
 mmm:DeonticVerb a owl:Class ; rdfs:label "Deontic Verb"@en ; skos:definition "The deontic verb of a Right, a Rule or a Penalty."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/DeontEx.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/DeontEx.json> .
 mmm:LogicOperator a owl:Class ; rdfs:label "Logic Operator"@en ; skos:definition "A logic operator combining Process Actions in an Event."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json> .
 mmm:MarketClass a owl:Class ; rdfs:label "Market Class"@en ; skos:definition "A class of what a market offers."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json> .
 mmm:MarketplacePolicy a owl:Class ; rdfs:label "Marketplace Policy"@en ; skos:definition "A policy applied to listing, transaction or operation of an Asset."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json> .
 mmm:PriceModelID a owl:Class ; rdfs:label "Price Model ID"@en ; skos:definition "An identifier of a Service Pricing Model."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json> .
 mmm:PriceModel a owl:Class ; rdfs:label "Price Model"@en ; skos:definition "A kind of Price Model."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json> .
 mmm:PricingModelType a owl:Class ; rdfs:label "Pricing Model Type"@en ; skos:definition "The type of a Service Pricing Model."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json> .
 mmm:BillingPeriod a owl:Class ; rdfs:label "Billing Period"@en ; skos:definition "A billing period of a Service Pricing Model."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json> .
 mmm:MInstanceProfile a owl:Class ; rdfs:label "M-Instance Profile"@en ; skos:definition "A Profile of an M-Instance (Capabilities)."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/Profiles.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
+    rdfs:subClassOf mmm:Item ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Profiles.json> .
 mmm:ProcessKind a owl:Class ; rdfs:label "Process Kind"@en ; skos:definition "A kind of Process, or the human."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json> .
 mmm:ItemStatus a owl:Class ; rdfs:label "Item Status"@en ; skos:definition "Whether an Item, a Licence, a Contract, a Pricing Model or the Process Action in a Right is a Model or Final."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/Item.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Item.json> .
 mmm:TransactionStatus a owl:Class ; rdfs:label "Transaction Status"@en ; skos:definition "The status of a Transaction."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json> .
 mmm:ProcessActionError a owl:Class ; rdfs:label "Process Action Error"@en ; skos:definition "An error a Process Action response reports."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json> .
 mmm:ProvenanceEventType a owl:Class ; rdfs:label "Provenance Event Type"@en ; skos:definition "The operation an Event of a Provenance records."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json> .
 mmm:RItemType a owl:Class ; rdfs:label "RItem Type"@en ; skos:definition "The type of an R-Item."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/RItem.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/RItem.json> .
 mmm:ItemPropertyName a owl:Class ; rdfs:label "Item Property Name"@en ; skos:definition "A Property of an Item a Process may change with Property Change."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json> .
 mmm:SuspectedCategory a owl:Class ; rdfs:label "Suspected Category"@en ; skos:definition "The category of a suspected behaviour."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json> .
 mmm:Confidentiality a owl:Class ; rdfs:label "Confidentiality"@en ; skos:definition "The confidentiality of a report."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json> .
 mmm:FaultEventType a owl:Class ; rdfs:label "Fault Event Type"@en ; skos:definition "The type of a detected fault."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json> .
 mmm:Severity a owl:Class ; rdfs:label "Severity"@en ; skos:definition "The severity of a detected fault."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json> .
 mmm:TokenFormat a owl:Class ; rdfs:label "Token Format"@en ; skos:definition "The format of a Service Access Token."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json> .
 mmm:TokenSignatureAlgorithm a owl:Class ; rdfs:label "Token Signature Algorithm"@en ; skos:definition "The signature algorithm of a Service Access Token."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json> .
 mmm:ValueMetadataID a owl:Class ; rdfs:label "Value Metadata ID"@en ; skos:definition "An identifier of metadata tagging a Value."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json> ;
+    rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json> .
-mmm:ActionCategory a owl:Class ; rdfs:label "Action Category"@en ; skos:definition "The group of a Process Action in the table of Process Actions."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/> .
-mmm:PAComplement a owl:Class ; rdfs:label "Complement"@en ; skos:definition "A preposition of a Process Action request or response - Nil, At, From, To or With - each followed by what it complements."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/> .
+mmm:ActionCategory a owl:Class ; rdfs:label "Action Category"@en ; skos:definition "The group of a Process Action in the table of Process Actions."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/> ;
+    rdfs:subClassOf mmm:ItemAttribute .
+mmm:PAComplement a owl:Class ; rdfs:label "Complement"@en ; skos:definition "A preposition of a Process Action request or response - Nil, At, From, To or With - each followed by what it complements."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/> ;
+    rdfs:subClassOf mmm:ItemAttribute .
+mmm:ItemAttribute a owl:Class ; rdfs:label "Item Attribute"@en ; skos:definition "A status, a state or an attribute of an Item: the value lists of the schemas give its values."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en .
 
 mmm:performs a owl:ObjectProperty ; rdfs:label "performs"@en ; skos:definition "An Action is a function performed by a Process."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:Process ;
@@ -805,6 +828,33 @@ mmm:hasComplement a owl:ObjectProperty ; rdfs:label "has complement"@en ; skos:d
     rdfs:range mmm:PAComplement .
 mmm:hasStatus a owl:ObjectProperty ; rdfs:label "has status"@en ; skos:definition "An Item, a Licence, a Contract, a Pricing Model is a Model or Final."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/item/> ;
     rdfs:range mmm:ItemStatus .
+mmm:asksToPerform a owl:ObjectProperty ; rdfs:label "asks"@en ; skos:definition "A Process does things itself (it performs Actions) or asks another Process to do the thing for it, with a Process Action."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+    rdfs:domain mmm:Process ;
+    rdfs:range mmm:ProcessAction .
+mmm:askedOf a owl:ObjectProperty ; rdfs:label "is asked of"@en ; skos:definition "The Process that a Process Action asks to perform the Action."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+    rdfs:domain mmm:ProcessAction ;
+    rdfs:range mmm:Process .
+mmm:attributeOf a owl:ObjectProperty ; rdfs:label "is an attribute of"@en ; skos:definition "A status, a state or an attribute is of an Item."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+    rdfs:domain mmm:ItemAttribute ;
+    rdfs:range mmm:Item .
+mmm:holdsKeys a owl:ObjectProperty ; rdfs:label "holds"@en ; skos:definition "User Keys are the keys held by a User."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+    rdfs:domain mmm:User ;
+    rdfs:range mmm:UserKeys .
+mmm:profileOf a owl:ObjectProperty ; rdfs:label "is the Profile of"@en ; skos:definition "An M-Instance Profile is a Profile of an M-Instance."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+    rdfs:domain mmm:MInstanceProfile ;
+    rdfs:range mmm:MInstance .
+mmm:requiresRight a owl:ObjectProperty ; rdfs:label "requires the Right of the requester"@en ; skos:definition "A Process Action is performed only if the requesting Process has the Right to get it performed: a Right it holds (Internal or Granted) or acquires; without it the response is InsRights."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+    rdfs:domain mmm:ProcessAction ;
+    rdfs:range mmm:Rights .
+mmm:acquiredThrough a owl:ObjectProperty ; rdfs:label "is acquired through"@en ; skos:definition "A Process acquires a Right (Level Acquired) by its activity, for instance a Transaction in which it pays a Value to the Process that performs the Action (InsValue when the Value is not enough); a Licence describes the Rights so agreed."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+    rdfs:domain mmm:Rights ;
+    rdfs:range mmm:Transaction .
+mmm:mustBeAllowedBy a owl:ObjectProperty ; rdfs:label "must be allowed by"@en ; skos:definition "The Rules of the M-Instance - the law of the metaverse - may not allow a Process Action to be accepted, whatever the Rights of the requesting Process."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+    rdfs:domain mmm:ProcessAction ;
+    rdfs:range mmm:Rules .
+mmm:rulesOf a owl:ObjectProperty ; rdfs:label "are the Rules of"@en ; skos:definition "The Rules are those of an M-Instance: each M-Instance has its own."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+    rdfs:domain mmm:Rules ;
+    rdfs:range mmm:MInstance .
 
 mmm:LevelInternal a owl:NamedIndividual, mmm:Level ; rdfs:label "Internal"@en ; skos:notation "Internal" ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Levels.json> .

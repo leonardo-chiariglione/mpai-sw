@@ -1,6 +1,6 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.mpai.community/TFA/V1.5/formats/MoCapContentFormats.json",
-  "title": "MoCapContentFormats",
+  "title": "MoCap Content Formats V1.5",
   "type": "string", "oneOf": [
     { "const": "AMC",
       "description": "Acclaim Motion Capture file storing frame-by-frame joint rotations associated with an ASF skeleton." },

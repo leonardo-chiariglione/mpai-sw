@@ -1,5 +1,6 @@
 @prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
 @prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix tfa: <https://ontologies.mpai.community/TFA/V1.5/tfa#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
@@ -17,8 +18,9 @@ osd:DataFormat a owl:Class ; rdfs:label "Data Format"@en ; skos:definition "A sp
 osd:MediaData a owl:Class ; rdfs:label "Media Data"@en ; skos:definition "Data representing Text, Speech, Audio, Visual, 3D Model, LiDAR, RADAR, Ultrasound information."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/definitions/> ;
     rdfs:subClassOf osd:Data .
 osd:DataObject a owl:Class ; rdfs:label "Data Object"@en ; skos:definition "A Data Type including Data of a given Data Type and the Qualifier of that Data Type."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/definitions/> .
-osd:Qualifier a owl:Class ; rdfs:label "Qualifier"@en ; skos:definition "Data providing information on the Sub-Types, Formats and Attributes of the Data of an Object; specified by MPAI-TFA."@en ; dcterms:source "MPAI choice: named by the Objects of MPAI-OSD, specified by MPAI-TFA, which has no ontology yet"@en ;
-    rdfs:seeAlso <https://mpai.community/standards/mpai-tfa/> .
+osd:Qualifier a owl:Class ; rdfs:label "Qualifier"@en ; skos:definition "Data providing information on the Sub-Types, Formats and Attributes of the Data of an Object; specified by MPAI-TFA."@en ; dcterms:source "MPAI choice: named by the Objects of MPAI-OSD, specified by MPAI-TFA (the ontology of MPAI-TFA V1.5, 2026-11-30)"@en ;
+    rdfs:seeAlso <https://mpai.community/standards/mpai-tfa/> ;
+    skos:exactMatch tfa:Qualifier .
 osd:DigitalRepresentation a owl:Class ; rdfs:label "Digital Representation"@en ; skos:definition "Data corresponding to and representing a physical entity."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/definitions/> ;
     rdfs:subClassOf osd:Data .
 osd:Descriptor a owl:Class ; rdfs:label "Descriptor"@en ; skos:definition "The Digital Representation of a feature of an Object."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/definitions/> .

@@ -18,11 +18,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 HOST = 'https://ontologies.mpai.community'
 BASE = HOST + '/CVE/V1.0/cve#'
-EXT = {'aif': HOST + '/AIF/V3.0/aif#', 'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'cae': HOST + '/CAE3/V1.0/cae#',
+EXT = {'aif': HOST + '/AIF/V3.0/aif#', 'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'cae': HOST + '/CAE3/V1.0/cae#', 'unt': HOST + '/UNT/V1.0/unt#',
        'x3d': 'https://www.web3d.org/specifications/X3dOntology4.0#'}
-IMPORTED = ('aif', 'paf', 'cae')
+IMPORTED = ('aif', 'paf', 'cae', 'unt')
 EXTWEB = {'aif': ('MPAI-AIF', 'https://mpai.community/standards/mpai-aif/v3-0/ontology/'), 'osd': ('MPAI-OSD', 'https://mpai.community/standards/mpai-osd/v1-5/ontology/'),
-          'paf': ('MPAI-PAF', 'https://mpai.community/standards/mpai-paf/v1-6/ontology/'), 'cae': ('CAE-ASM', 'https://mpai.community/standards/mpai-cae/asm/v1-0/ontology/'),
+          'paf': ('MPAI-PAF', 'https://mpai.community/standards/mpai-paf/v1-6/ontology/'), 'cae': ('CAE-ASM', 'https://mpai.community/standards/mpai-cae/asm/v1-0/ontology/'), 'unt': ('MPAI-UNT', 'https://mpai.community/standards/mpai-unt/v1-0/ontology/'),
           'x3d': ('X3D', 'https://www.web3d.org/specifications/X3dOntology4.0')}
 WEB = 'https://mpai.community/standards/mpai-cve/v1-0/'
 DT, AIM, DEF = WEB + 'data-types/', WEB + 'ai-modules/', WEB + 'definitions/'
@@ -67,10 +67,10 @@ cls('Emission', [], 'The light an Object itself gives, with its colour and its l
 cls('Scene Change', [], 'The time at which a video frame is sufficiently different from the preceding ones to signal a change of scene.', DEF, 'term')
 cls('Taxonomy', [], 'A hierarchical classification of objects, against which a Visual Instance Identifier identifies a Visual Object.', DEF, 'term')
 cls('Visual Instance Identifier', ['osd:InstanceIdentifier'], 'The Identifier of a specific Visual Object belonging to a level of a Taxonomy.', DEF, 'term')
-# the Units MPAI-CVE specifies (the User Agent uses them in its Physical Layer); the UA Unit classes are CAE-ASM's
-cls('Visual Object Acquisition', ['cae:AcquisitionUnit'], 'The Unit that acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires: a camera gives a Basic Visual Object, a source on a disk or a network a Basic or a full Visual Object, and Basic or full Scene Descriptors. It is not an AIM.',
+# the Units MPAI-CVE specifies (the User Agent uses them in its Physical Layer); the Unit classes are MPAI-UNT's (2026-11-30)
+cls('Visual Object Acquisition', ['unt:AcquisitionUnit'], 'The Unit that acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires: a camera gives a Basic Visual Object, a source on a disk or a network a Basic or a full Visual Object, and Basic or full Scene Descriptors. It is not an AIM.',
     AIM + 'visual-object-acquisition/', 'unit', notation='CVE-VOA', holder=SCH + 'Units/VisualObjectAcquisition.json')
-cls('Visual Object Delivery', ['cae:DeliveryUnit'], 'The Unit that delivers Visual Objects, and the Scene Descriptors, to the real world through a display, and may write or send them to a disk or a network, Basic or full. It is not an AIM.',
+cls('Visual Object Delivery', ['unt:DeliveryUnit'], 'The Unit that delivers Visual Objects, and the Scene Descriptors, to the real world through a display, and may write or send them to a disk or a network, Basic or full. It is not an AIM.',
     AIM + 'visual-object-delivery/', 'unit', notation='CVE-VOD', holder=SCH + 'Units/VisualObjectDelivery.json')
 
 # ---- 2 the AIMs
@@ -146,7 +146,7 @@ def ttl():
            '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
            f'<{BASE[:-1]}> a owl:Ontology ; rdfs:label "Ontology of MPAI-CVE V1.0"@en ; owl:versionIRI <{BASE[:-1]}> ; owl:versionInfo "1.0" ;',
            '    ' + ' ; '.join(f'owl:imports <{EXT[k][:-1]}>' for k in IMPORTED) + ' ;',
-           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MPAI-CVE V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0 and MPAI-PAF V1.6 (with MPAI-OSD V1.5); X3D Ontology 4.0 terms are referenced by their identifiers. Every element has its source."@en .', '']
+           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MPAI-CVE V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-PAF V1.6 (with MPAI-OSD V1.5), CAE-ASM V1.0 and MPAI-UNT V1.0 (the Unit classes); X3D Ontology 4.0 terms are referenced by their identifiers. Every element has its source."@en .', '']
     for c in CLASSES.values():
         L = [f'cve:{c["id"]} a owl:Class ; rdfs:label {q(c["name"])} ; skos:definition {q(c["dfn"])} ; dcterms:source {src(c["src"])}'] + [f'rdfs:subClassOf {t(p)}' for p in c['parents']]
         if c['notation']: L.append(f'skos:notation {lit(c["notation"])}')

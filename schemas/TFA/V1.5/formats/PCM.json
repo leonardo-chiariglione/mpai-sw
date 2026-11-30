@@ -1,6 +1,6 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
   "$id":                    "https://schemas.mpai.community/TFA/V1.5/formats/PCM.json",
-  "title":                  "PCM", "type": "object", "properties": {
+  "title":                  "PCM V1.5", "type": "object", "properties": {
 
     "Header":               { "type": "string", "const": "TFA-PCM-V1.5" },
 

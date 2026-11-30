@@ -1,6 +1,6 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id":     "https://schemas.mpai.community/TFA/V1.5/formats/Visual2DStaticFormats.json",
-  "title":   "Visual2DStaticFormats",
+  "title":   "Visual 2D Static Formats V1.5",
   "type":    "string", "oneOf": [
     { "const": "BMP",
       "description": "Bitmap (BMP) — an uncompressed raster image format storing pixel data directly; widely used for simple, device-independent bitmaps."  },

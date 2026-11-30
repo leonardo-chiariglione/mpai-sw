@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:thl="https://ontologies.mpai.community/THL/V1.0/thl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPP3">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-3</rdfs:label>
+    <skos:notation>APP-3</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the App life cycle: Matching the device</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#runsIn">
+    <rdfs:label xml:lang="en">runs in</rdfs:label>
+    <skos:definition xml:lang="en">An App, and the client of an App, run in Thalia.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#App"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#Thalia"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIM9">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-9</rdfs:label>
+    <skos:notation>AIM-9</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the AIM life cycle: Updating and withdrawing: Thalia shall let the submitter of an AIM update it (for instance with Model_Update) and withdraw it.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEN7">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-7</rdfs:label>
+    <skos:notation>GEN-7</skos:notation>
+    <skos:definition xml:lang="en">Firm, common to both life cycles: One environment for end users and developers: The App life cycle and the AIM life cycle shall be supported in the same environment, with the same catalogue, the same Controller–User Agent API and the same trust.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIM4">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-4</rdfs:label>
+    <skos:notation>AIM-4</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the AIM life cycle: Describing a Composite AIM: A Composite AIM, including a User-made one, shall be described with the AIM Metadata of MPAI-AIF (its Sub-AIMs and their connections); no new language is needed for its topology.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#MPAIAsAServiceInstance">
+    <rdfs:label xml:lang="en">MPAI as a Service instance</rdfs:label>
+    <skos:definition xml:lang="en">One of the services that run MPAI Apps for remote Users (MPAI-MAS).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+    <skos:exactMatch rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#UserConsents">
+    <rdfs:label xml:lang="en">User Consents</rdfs:label>
+    <skos:definition xml:lang="en">The User's identity, preferences and consents, and what of them each App is allowed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/data-types/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#THLDataType"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#performs">
+    <rdfs:label xml:lang="en">performs</rdfs:label>
+    <skos:definition xml:lang="en">A Profile includes the Firm requirements of the Functions of Table 1 of the Profiles chapter.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/profiles/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#Profile"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#FirmRequirement"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEN4">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-4</rdfs:label>
+    <skos:notation>GEN-4</skos:notation>
+    <skos:definition xml:lang="en">Firm, common to both life cycles: Identity, preferences and consents: Thalia shall keep the User’s identity, preferences and consents and give each App only what the User allows.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIM8">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-8</rdfs:label>
+    <skos:notation>AIM-8</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the AIM life cycle: Submitting: Thalia shall let a User submit an AIM, with its AIM Licence, to the AIM repository through the Controller.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPP1">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-1</rdfs:label>
+    <skos:notation>APP-1</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the App life cycle: Choosing MPAI as a Service instances</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPP8">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-8</rdfs:label>
+    <skos:notation>APP-8</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the App life cycle: Updating and removing</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/THL/V1.0/thl">
+    <rdfs:label xml:lang="en">Ontology of MPAI-THL V1.0</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/"/>
+    <rdfs:comment xml:lang="en">Specified by MPAI-THL V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaProfileFull">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaProfile"/>
+    <rdfs:label xml:lang="en">Full</rdfs:label>
+    <skos:notation>Full</skos:notation>
+    <skos:definition xml:lang="en">Thalia runs local and MAS-based Apps. The device has a Controller of its own.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValueObtainingAModuleWithItsSubAIMsAndAIMLicences">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue"/>
+    <rdfs:label xml:lang="en">Obtaining a Module with its Sub-AIMs and AIM Licences</rdfs:label>
+    <skos:notation>Obtaining a Module with its Sub-AIMs and AIM Licences</skos:notation>
+    <skos:definition xml:lang="en">Obtaining a Module with its Sub-AIMs and AIM Licences.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#hasModule">
+    <rdfs:label xml:lang="en">has Module</rdfs:label>
+    <skos:definition xml:lang="en">The Workflow of an App is written against one Module; an AIM has no Workflow.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/workflow-description-language/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#App"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Module"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaService">
+    <rdfs:label xml:lang="en">Thalia Service</rdfs:label>
+    <skos:definition xml:lang="en">A service Thalia gives to the clients of the Apps that run in it; an App uses only those it needs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/api/"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementPRFD1">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">PRF-D1</rdfs:label>
+    <skos:notation>PRF-D1</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the Profiles: The AIM life cycle in the Remote Profile: whether testing (AIM-6), submitting, updating and withdrawing an AIM (AIM-8, AIM-9) are performed through the Controller of an MPAI as a Service instance, when the instance offers it, or are left to the Full Profile.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEND1">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-D1</rdfs:label>
+    <skos:notation>GEN-D1</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, common to both life cycles: Who enforces consents: Thalia can enforce the consents on devices (microphone, camera) itself, since it gives the devices to the clients. Consents on data and on AIMs can only be enforced by the Controller, which would need them through the API.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValuePassingConsentsOnDataAndAIMs">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue"/>
+    <rdfs:label xml:lang="en">Passing consents on data and AIMs</rdfs:label>
+    <skos:notation>Passing consents on data and AIMs</skos:notation>
+    <skos:definition xml:lang="en">Passing consents on data and AIMs.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValueRunningSeveralAppsAtTheSameTime">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue"/>
+    <rdfs:label xml:lang="en">Running several Apps at the same time</rdfs:label>
+    <skos:notation>Running several Apps at the same time</skos:notation>
+    <skos:definition xml:lang="en">Running several Apps at the same time.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValueAskingForTheRemotePlacementOfTheFunctionsOfAnAIM">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue"/>
+    <rdfs:label xml:lang="en">Asking for the remote placement of the functions of an AIM</rdfs:label>
+    <skos:notation>Asking for the remote placement of the functions of an AIM</skos:notation>
+    <skos:definition xml:lang="en">Asking for the remote placement of the functions of an AIM.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValueTheCatalogueWithTheNeedsOfEachAppAndOfItsModule">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue"/>
+    <rdfs:label xml:lang="en">The catalogue with the needs of each App and of its Module</rdfs:label>
+    <skos:notation>The catalogue with the needs of each App and of its Module</skos:notation>
+    <skos:definition xml:lang="en">The catalogue with the needs of each App and of its Module.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ClientOfAnApp">
+    <rdfs:label xml:lang="en">Client of an App</rdfs:label>
+    <skos:definition xml:lang="en">The User Agent (local App) or the Remote Client Application (MAS-based App) that speaks to the Controller for the App.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIM7">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-7</rdfs:label>
+    <skos:notation>AIM-7</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the AIM life cycle: Using it</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIMD2">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-D2</rdfs:label>
+    <skos:notation>AIM-D2</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the AIM life cycle: The Ports of a User-made Composite AIM: Whether its boundary Ports shall be MPAI Data Types. If they are, any App or Composite AIM can use it as a standard one; if they are not, it is usable only by its author.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#MPAITHL">
+    <rdfs:label xml:lang="en">MPAI-THL</rdfs:label>
+    <skos:definition xml:lang="en">The MPAI standard that specifies Thalia.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPP2">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-2</rdfs:label>
+    <skos:notation>APP-2</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the App life cycle: App catalogue</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementPRFD2">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">PRF-D2</rdfs:label>
+    <skos:notation>PRF-D2</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the Profiles: A Remote Thalia using a Full Thalia: whether a device with the Remote Profile can run the local Apps of a Full Thalia of the same User (for instance a phone using the User’s PC), as it runs the Apps of an MPAI as a Service instance.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIM3">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-3</rdfs:label>
+    <skos:notation>AIM-3</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the AIM life cycle: Making a Composite AIM: Thalia shall let a User make a Composite AIM, specified in an MPAI standard or User-made, from Basic AIMs and Composite AIMs available in the AIM repository, used as they are.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPPD6">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-D6</rdfs:label>
+    <skos:notation>APP-D6</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the App life cycle: Obtaining the Module: Which part of APP-5 the AIM repository and the AIM Licences of MPAI-AIF already cover.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIMD4">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-D4</rdfs:label>
+    <skos:notation>AIM-D4</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the AIM life cycle: The repository: Whether User-made Composite AIMs are submitted to the AIM repository like the standard ones; whether their visibility can be limited (to the author, to a group, to all); whether the repository checks conformance on arrival or relies on the check of AIM-5.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPPD7">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-D7</rdfs:label>
+    <skos:notation>APP-D7</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the App life cycle: Updating a Module: A new version of a Module (for instance a new model with Model_Update) changes each App that runs over it. Whether the User is told, or asked, before it happens.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEND2">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-D2</rdfs:label>
+    <skos:notation>GEN-D2</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, common to both life cycles: Trust and the Security API: Which part of GEN-5 the Security API of MPAI-AIF already provides, and which part needs an extension.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaServiceValueStartingPausingResumingAndStoppingAnApp">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaServiceValue"/>
+    <rdfs:label xml:lang="en">Starting, pausing, resuming and stopping an App</rdfs:label>
+    <skos:notation>Starting, pausing, resuming and stopping an App</skos:notation>
+    <skos:definition xml:lang="en">Starting, pausing, resuming and stopping an App.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValueSubmittingUpdatingAndWithdrawingAnAIM">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue"/>
+    <rdfs:label xml:lang="en">Submitting, updating and withdrawing an AIM</rdfs:label>
+    <skos:notation>Submitting, updating and withdrawing an AIM</skos:notation>
+    <skos:definition xml:lang="en">Submitting, updating and withdrawing an AIM.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPPD4">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-D4</rdfs:label>
+    <skos:notation>APP-D4</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the App life cycle: Computing resources: Whether the ResourcePolicies of the AIM Metadata (Memory, CPU, GPU, …) are enough to express what a Module needs, or a further field is needed, for instance the kind of accelerator (CPU, CUDA, …) an implementation uses.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIM6">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-6</rdfs:label>
+    <skos:notation>AIM-6</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the AIM life cycle: Testing</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIM5">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-5</rdfs:label>
+    <skos:notation>AIM-5</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the AIM life cycle: Checking conformance: Thalia shall check that the Metadata of an AIM conform to MPAI-AIF and that its data conform to their Data Types; for a Composite AIM, also that each Sub-AIM conforms, that each connection joins an Output Port and an Input Port of the same Data Type with compatible Qualifiers, and that each Port of the boundary is used and each internal Port is connected.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPPD1">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-D1</rdfs:label>
+    <skos:notation>APP-D1</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the App life cycle: The client of an App: Whether each App brings its own User Agent or Remote Client Application, or Thalia provides a client that executes the App’s WDL description, or both: Thalia’s client for Apps that do not bring one.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPP6">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-6</rdfs:label>
+    <skos:notation>APP-6</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the App life cycle: Running</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaServiceValueGivingTheCaptureAndRenderingDevicesAnAppNeedsWithTheDeviceTheUserChoseAndWhetherItIsWorking">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaServiceValue"/>
+    <rdfs:label xml:lang="en">Giving the capture and rendering devices an App needs, with the device the User chose, and whether it is working</rdfs:label>
+    <skos:notation>Giving the capture and rendering devices an App needs, with the device the User chose, and whether it is working</skos:notation>
+    <skos:definition xml:lang="en">Giving the capture and rendering devices an App needs, with the device the User chose, and whether it is working.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#reaches">
+    <rdfs:label xml:lang="en">reaches</rdfs:label>
+    <skos:definition xml:lang="en">Thalia reaches a Controller only through the Controller–User Agent API, extended by MPAI-THL (GEN-1).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/functions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#Thalia"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Controller"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaServiceValueGivingAnAppTheIdentityPreferencesAndConsentsTheUserAllowsIt">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaServiceValue"/>
+    <rdfs:label xml:lang="en">Giving an App the identity, preferences and consents the User allows it</rdfs:label>
+    <skos:notation>Giving an App the identity, preferences and consents the User allows it</skos:notation>
+    <skos:definition xml:lang="en">Giving an App the identity, preferences and consents the User allows it.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIMD8">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-D8</rdfs:label>
+    <skos:notation>AIM-D8</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the AIM life cycle: Where tests run: Whether the tests of AIM-6 always run under a real Controller, as the AIM will run, or also in a test setting of Thalia.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPPD3">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-D3</rdfs:label>
+    <skos:notation>APP-D3</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the App life cycle: Sharing devices: The rules by which Thalia shares a device between Apps that want it at the same time: priority, the User’s choice, mixing.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaProfileRemote">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaProfile"/>
+    <rdfs:label xml:lang="en">Remote</rdfs:label>
+    <skos:notation>Remote</skos:notation>
+    <skos:definition xml:lang="en">Thalia runs MAS-based Apps only. The device has no Controller of its own; the Modules of the Apps are run by the Controllers of MPAI as a Service instances (for instance phones).</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEN5">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-5</rdfs:label>
+    <skos:notation>GEN-5</skos:notation>
+    <skos:definition xml:lang="en">Firm, common to both life cycles: Trust: Thalia shall check, through the Controller, that an App and the AIMs of its Module are those the User obtained.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEN6">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-6</rdfs:label>
+    <skos:notation>GEN-6</skos:notation>
+    <skos:definition xml:lang="en">Firm, common to both life cycles: A help, not walls: Each service of Thalia shall be available to an App, not imposed on it: an App shall be able to use only the services it needs.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIM2">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-2</rdfs:label>
+    <skos:notation>AIM-2</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the AIM life cycle: Implementing a Basic AIM: Thalia shall let a User describe an implementation of a Basic AIM (its AIM Metadata with the sources of its code and models and its resource needs).</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValueRunningAnAIMForTestAloneOrAsASubAIM">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue"/>
+    <rdfs:label xml:lang="en">Running an AIM for test, alone or as a Sub-AIM</rdfs:label>
+    <skos:notation>Running an AIM for test, alone or as a Sub-AIM</skos:notation>
+    <skos:definition xml:lang="en">Running an AIM for test, alone or as a Sub-AIM.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPP9">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-9</rdfs:label>
+    <skos:notation>APP-9</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the App life cycle: Remote placement</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValueAttestationOfAnAppAndItsAIMs">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue"/>
+    <rdfs:label xml:lang="en">Attestation of an App and its AIMs</rdfs:label>
+    <skos:notation>Attestation of an App and its AIMs</skos:notation>
+    <skos:definition xml:lang="en">Attestation of an App and its AIMs.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#User">
+    <rdfs:label xml:lang="en">User</rdfs:label>
+    <skos:definition xml:lang="en">A human using Thalia: an end user running Apps, or a developer making Apps and AIMs; the same person may be both.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#UserMadeCompositeAIM">
+    <rdfs:label xml:lang="en">User-made Composite AIM</rdfs:label>
+    <skos:definition xml:lang="en">A Composite AIM whose function, Ports and topology are not specified in an MPAI standard but by a User.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValueChoosingAnMPAIAsAServiceInstanceAndRegisteringWithIt">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue"/>
+    <rdfs:label xml:lang="en">Choosing an MPAI as a Service instance and registering with it</rdfs:label>
+    <skos:notation>Choosing an MPAI as a Service instance and registering with it</skos:notation>
+    <skos:definition xml:lang="en">Choosing an MPAI as a Service instance and registering with it.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPPD5">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-D5</rdfs:label>
+    <skos:notation>APP-D5</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the App life cycle: Where remote placement goes: Whether “elsewhere” in APP-9 means an MPAI as a Service instance, another device of the User, or both; and whether it applies to local Apps only, since in a MAS-based App the instance already places the AIMs.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPPD9">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-D9</rdfs:label>
+    <skos:notation>APP-D9</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the App life cycle: Same behaviour in practice: For a MAS-based App the Module is in the instance, so the User never obtains a Module. How GEN-3 applies to a case that has one step less.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#usesMAS">
+    <rdfs:label xml:lang="en">uses</rdfs:label>
+    <skos:definition xml:lang="en">Thalia chooses MPAI as a Service instances and registers with them (APP-1).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/functions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#Thalia"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MAS/V1.1/mas#ServiceControllerInstance"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPP5">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-5</rdfs:label>
+    <skos:notation>APP-5</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the App life cycle: Obtaining the Module</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEN2">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-2</rdfs:label>
+    <skos:notation>GEN-2</skos:notation>
+    <skos:definition xml:lang="en">Firm, common to both life cycles: Any kind of device: Thalia shall be specified independently of the kind of device (for instance PC, Mac, Android, iOS).</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIMD1">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-D1</rdfs:label>
+    <skos:notation>AIM-D1</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the AIM life cycle: Identifying a User-made Composite AIM: An AIM Identifier names an MPAI standard and its version. A User-made Composite AIM needs an identifier that cannot be confused with those of MPAI, for instance in a namespace of its author or of its publisher.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#writtenIn">
+    <rdfs:label xml:lang="en">is written in</rdfs:label>
+    <skos:definition xml:lang="en">The Workflow of an App is written in the WDL.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/data-types/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#AppDescription"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#WorkflowDescriptionLanguage"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPPD8">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-D8</rdfs:label>
+    <skos:notation>APP-D8</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the App life cycle: Terms of an App: AIM Licences belong to the AIMs of the Module. Whether an App can have terms of its own.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPP4">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-4</rdfs:label>
+    <skos:notation>APP-4</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the App life cycle: Obtaining an App</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEN3">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-3</rdfs:label>
+    <skos:notation>GEN-3</skos:notation>
+    <skos:definition xml:lang="en">Firm, common to both life cycles: Same behaviour: Each function of Thalia shall work in the same way for local and MAS-based Apps. This applies to each requirement of Sections 2 and 3.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPPD2">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-D2</rdfs:label>
+    <skos:notation>APP-D2</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the App life cycle: Several Apps at the same time: A Controller runs one Module and one User Agent drives it. Two Apps over different Modules can run together. Two Apps over the same Module need two runs of that Module, each with its own Controller, or one App waits for the other.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEND3">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-D3</rdfs:label>
+    <skos:notation>GEN-D3</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, common to both life cycles: Roles of Users: Whether end users and developers have different rights in Thalia (for instance to submit AIMs), or only use different functions.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIMD5">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-D5</rdfs:label>
+    <skos:notation>AIM-D5</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the AIM life cycle: A path to standardisation: Whether a User-made Composite AIM adopted by many Users can become a Composite AIM specified in an MPAI standard.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIMD6">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-D6</rdfs:label>
+    <skos:notation>AIM-D6</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the AIM life cycle: End users making Composite AIMs: A developer can write AIM Metadata. An end user needs Thalia to choose AIMs from the repository and connect Ports of the same Data Type, with the check of AIM-5 made as the end user goes. Whether this is a function of Thalia or of an App running in Thalia.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIMD7">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-D7</rdfs:label>
+    <skos:notation>AIM-D7</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the AIM life cycle: New functions and new Data Types: Whether AIM-1 extends to an AIM with a function no MPAI standard has, and to Data Types no MPAI standard has.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIM1">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-1</rdfs:label>
+    <skos:notation>AIM-1</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the AIM life cycle: Defining an AIM: Thalia shall let a User define the function and the interfaces of an AIM (Ports by Data Type and Port Number) as AIM Metadata of MPAI-AIF, starting from the Metadata of an existing AIM when it serves.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAPP7">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">APP-7</rdfs:label>
+    <skos:notation>APP-7</skos:notation>
+    <skos:definition xml:lang="en">Firm, of the App life cycle: Devices</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaLauncher">
+    <rdfs:label xml:lang="en">Thalia Launcher</rdfs:label>
+    <skos:definition xml:lang="en">The part of Thalia through which a User finds and starts Apps, local and MAS-based.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#needs">
+    <rdfs:label xml:lang="en">needs</rdfs:label>
+    <skos:definition xml:lang="en">Each extension is needed by the requirements its row names.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/api/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#APIExtension"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#Requirement"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementGEN1">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">GEN-1</rdfs:label>
+    <skos:notation>GEN-1</skos:notation>
+    <skos:definition xml:lang="en">Firm, common to both life cycles: Through the Controller only: Thalia shall reach a Controller only through the Controller–User Agent API, extended by MPAI-THL. It shall not run Modules or AIMs and shall not access their Shared or Private Storage.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#RequirementUnderDiscussion">
+    <rdfs:label xml:lang="en">Requirement Under Discussion</rdfs:label>
+    <skos:definition xml:lang="en">An open point, with the options known today, expected to become Firm, be dropped or be left for a later version.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/functions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#Requirement"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirementAIMD3">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement"/>
+    <rdfs:label xml:lang="en">AIM-D3</rdfs:label>
+    <skos:notation>AIM-D3</skos:notation>
+    <skos:definition xml:lang="en">Under discussion, of the AIM life cycle: Licences: A User-made Composite AIM carries the AIM Licences of its Sub-AIMs. Whether its author can add terms of their own.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#AppLifeCycle">
+    <rdfs:label xml:lang="en">App life cycle</rdfs:label>
+    <skos:definition xml:lang="en">The life of an App for a User: from finding it to obtaining, starting, pausing, resuming, stopping, updating and removing it.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#CatalogueEntry">
+    <rdfs:label xml:lang="en">Catalogue Entry</rdfs:label>
+    <skos:definition xml:lang="en">An App as the catalogue lists it: what the App itself needs (devices) and what its Module needs (AIMs, AIM Licences, computing resources).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/data-types/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#THLDataType"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#AIMLifeCycle">
+    <rdfs:label xml:lang="en">AIM life cycle</rdfs:label>
+    <skos:definition xml:lang="en">The life of an AIM, Basic or Composite, from its definition to its implementation or composition, test, submission, update and withdrawal.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaServiceValue">
+    <rdfs:label xml:lang="en">Service to the clients of Apps</rdfs:label>
+    <skos:definition xml:lang="en">The services of Thalia to the clients of Apps (Table 2 of the API chapter).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/api/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaRequirement">
+    <rdfs:label xml:lang="en">Thalia Requirement</rdfs:label>
+    <skos:definition xml:lang="en">The requirements of the Functions and Profiles of MPAI-THL V1.0, by their numbers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/functions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtension">
+    <rdfs:label xml:lang="en">API Extension</rdfs:label>
+    <skos:definition xml:lang="en">An extension of the Controller–User Agent API of MPAI-AIF that a requirement of Thalia needs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/api/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#AppDescription">
+    <rdfs:label xml:lang="en">App Description</rdfs:label>
+    <skos:definition xml:lang="en">What is obtained when an App is obtained: its Workflow (written in the WDL), the devices it asks for, and its own client, if it has one.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/data-types/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#THLDataType"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#Thalia">
+    <rdfs:label xml:lang="en">Thalia</rdfs:label>
+    <skos:definition xml:lang="en">The environment, designed for MPAI-AIF and MPAI-MAS, in which Users find, obtain, run, make and submit MPAI Apps and AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#WorkflowDescriptionLanguage">
+    <rdfs:label xml:lang="en">Workflow Description Language (WDL)</rdfs:label>
+    <skos:definition xml:lang="en">The language in which the Workflow of an App is written: normative in MPAI-THL.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#FirmRequirement">
+    <rdfs:label xml:lang="en">Firm Requirement</rdfs:label>
+    <skos:definition xml:lang="en">What Thalia shall do.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/functions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/THL/V1.0/thl#Requirement"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#APIExtensionValue">
+    <rdfs:label xml:lang="en">Expected API Extension</rdfs:label>
+    <skos:definition xml:lang="en">The extensions of the Controller–User Agent API expected (Table 1 of the API chapter).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/api/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#App">
+    <rdfs:label xml:lang="en">App</rdfs:label>
+    <skos:definition xml:lang="en">A Workflow written against one Module, with the client that executes it and the devices it uses. Several Apps may run over the same Module.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#ThaliaProfile">
+    <rdfs:label xml:lang="en">Thalia Profile</rdfs:label>
+    <skos:definition xml:lang="en">The two Profiles of MPAI-THL V1.0.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/profiles/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#Profile">
+    <rdfs:label xml:lang="en">Profile</rdfs:label>
+    <skos:definition xml:lang="en">A set of the Functions of Thalia that an implementation performs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/profiles/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#THLDataType">
+    <rdfs:label xml:lang="en">Data Type</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type that the Functions of Thalia need in addition to those of MPAI-AIF; its JSON Schema is to be specified in a later Working Draft.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/data-types/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/THL/V1.0/thl#Requirement">
+    <rdfs:label xml:lang="en">Requirement</rdfs:label>
+    <skos:definition xml:lang="en">A requirement of the Functions of Thalia, Firm (what Thalia shall do) or Under discussion (an open point, with the options known today).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-thl/v1-0/functions/"/>
+  </owl:Class>
+</rdf:RDF>

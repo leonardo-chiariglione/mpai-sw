@@ -346,7 +346,39 @@ for k, v in PERCEPTION.items():
     if k not in {o[0] for o in OWNED}: OWNED.append((k, v, ''))
 OWNED.append(('Human', 'osd:Human', 'A human being in the Universe. The Account references it; a User is a Process representing a Human; a Persona is a 3D Model used to render a User.'))
 
+# ---- the author, 2026-11-30 (on the classes that were neither Items nor Processes): "A Process (e.g., a User) does things (Action) or asks another process to do the
+# thing for it" (a Process Action); the value lists of the schemas are "a status, a state, an attribute of an Item"; "Stream is an Item, a sequence of something";
+# "User Keys are keys held by user"; "M-Instance Profile a Profile of an M-Instance"; Token, Non-Fungible Token, Entitlement are "human language" (not elements).
+AUTHOR = CHOICE + ': the author, 2026-11-30'
+cls('Item Attribute', [], 'A status, a state or an attribute of an Item: the value lists of the schemas give its values.', AUTHOR, 'term', cid_='ItemAttribute')
+for c in list(CLASSES.values()):
+    if c['group'] == 'value' and c['id'] != 'ItemAttribute': P(c['id'], 'ItemAttribute')
+P('Stream', 'Item'); P('UserKeys', 'Item'); P('MInstanceProfile', 'Item')
+HUMAN_LANGUAGE = [CLASSES[k]['name'] for k in ('Token', 'FungibleToken', 'NonFungibleToken', 'Entitlement') if k in CLASSES]
+for k in ('Token', 'FungibleToken', 'NonFungibleToken', 'Entitlement'): CLASSES.pop(k, None)
+rel('asksToPerform', 'asks', 'Process', 'ProcessAction', 'A Process does things itself (it performs Actions) or asks another Process to do the thing for it, with a Process Action.', AUTHOR)
+rel('askedOf', 'is asked of', 'ProcessAction', 'Process', 'The Process that a Process Action asks to perform the Action.', AUTHOR)
+rel('attributeOf', 'is an attribute of', 'ItemAttribute', 'Item', 'A status, a state or an attribute is of an Item.', AUTHOR)
+rel('holdsKeys', 'holds', 'User', 'UserKeys', 'User Keys are the keys held by a User.', AUTHOR)
+rel('profileOf', 'is the Profile of', 'MInstanceProfile', 'MInstance', 'An M-Instance Profile is a Profile of an M-Instance.', AUTHOR)
+# the author, 2026-11-30: "the requesting Process has the Right to get the request performed or acquires the Right to request. but there are Rules (the law of the
+# metaverse) that may not allow the Requesting process to get its request accepted" - as in the real world: you do something for me and I pay you for it.
+rel('requiresRight', 'requires the Right of the requester', 'ProcessAction', 'Rights', 'A Process Action is performed only if the requesting Process has the Right to get it performed: a Right it holds (Internal or Granted) or acquires; without it the response is InsRights.', AUTHOR)
+rel('acquiredThrough', 'is acquired through', 'Rights', 'Transaction', 'A Process acquires a Right (Level Acquired) by its activity, for instance a Transaction in which it pays a Value to the Process that performs the Action (InsValue when the Value is not enough); a Licence describes the Rights so agreed.', AUTHOR)
+rel('mustBeAllowedBy', 'must be allowed by', 'ProcessAction', 'Rules', 'The Rules of the M-Instance - the law of the metaverse - may not allow a Process Action to be accepted, whatever the Rights of the requesting Process.', AUTHOR)
+rel('rulesOf', 'are the Rules of', 'Rules', 'MInstance', 'The Rules are those of an M-Instance: each M-Instance has its own.', AUTHOR)
+def _up(i, seen=None):
+    seen = set() if seen is None else seen
+    for p in CLASSES.get(i, {}).get('parents', []):
+        if p not in seen: seen.add(p); _up(p, seen)
+    return seen
+NEITHER = sorted(c['name'] for c in CLASSES.values() if c['id'] not in ('Item', 'Process', 'Action', 'ItemAttribute') and not ({'Item', 'Process', 'Action', 'ItemAttribute'} & _up(c['id'])))
+
 FINDINGS = [
+    ('Classes of MMM', 'In MMM there are only Processes and Items (the author). The Actions are what a Process performs or asks another Process to perform; the value lists are attributes of an Item; '
+     'Persona, Stream, User Keys and M-Instance Profile are Items. ' + ', '.join(HUMAN_LANGUAGE) + ' are words of human language, not elements of the ontology: the Definitions define them. '
+     f'{len(NEITHER)} terms of the Definitions are still neither: ' + ', '.join(NEITHER) + '. The Definitions are to be cleaned by the author: many are stale or words of human language; '
+     'Metaverse Manager and Metaverse are needed; the Universe is, strictly speaking, not part of the metaverse.'),
     ('Definitions', 'Account, Capabilities, M-Instance and Wallet are defined twice, in different words (Account and M-Instance also as Items); Universe-Metaverse Map is defined both as "Universe - Metaverse Map" and as an Item; Device both as a Term and as a Process; Level is both a type of Right and a subdivision of a Profile (here Rights Level and Metaverse Level).'),
     ('Actions', 'The Definitions define the Actions Inform, MM-Disable, MM-Embed and MM-Enable, which have no Process Action in V3.0, and MM-Anim, MM-PropertyChange and Change, which V3.0 calls MM-Animate, Property Change and Rights Change; they do not define License, MM-Capture, MU-Add, MU-Animate, MU-Move and UM-Actuate, which V3.0 specifies (their definitions here are those of their pages). Actuator speaks of MU-Render, Command and Stream of MU-Anim.'),
     ('Services', 'The Definitions name the Service an Action requests (Location, Identification, Rights, ExIm, Registration, Communication ...); the Process Action pages name it differently (Locate, Identity Manage, Rights Manage, Import, Export, Register, Communicate ...).'),

@@ -1,0 +1,130 @@
+@prefix aip: <https://ontologies.mpai.community/AIP/V1.0/aip#> .
+@prefix mas: <https://ontologies.mpai.community/MAS/V1.1/mas#> .
+@prefix paf: <https://ontologies.mpai.community/PAF/V1.6/paf#> .
+@prefix tfa: <https://ontologies.mpai.community/TFA/V1.5/tfa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/AIP/V1.0/aip> a owl:Ontology ; rdfs:label "Ontology of MPAI-AIP V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/AIP/V1.0/aip> ; owl:versionInfo "1.0" ;
+    owl:imports <https://ontologies.mpai.community/MAS/V1.1/mas> ; owl:imports <https://ontologies.mpai.community/TFA/V1.5/tfa> ;
+    dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/> ; rdfs:comment "Specified by MPAI-AIP V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+aip:AIPassportEntry a owl:Class ; rdfs:label "AI Passport Entry"@en ; skos:definition "An entry of the AI Passport: what it says of the AI System, and the Taxonomy it takes its value from where it is a choice among known entities."@en ; dcterms:source "MPAI choice: the entries of the page AI Passport Elements, under one name"@en .
+aip:SectionUniqueIdentifier a owl:Class ; rdfs:label "Unique identifier"@en ; skos:definition "The entries of the section \"Unique identifier\" of the AI Passport."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:AIPassportEntry .
+aip:SectionFunction a owl:Class ; rdfs:label "Function"@en ; skos:definition "The entries of the section \"Function\" of the AI Passport."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:AIPassportEntry .
+aip:SectionDataIngestedAndProducedAndProtocols a owl:Class ; rdfs:label "Data ingested and produced, and protocols"@en ; skos:definition "The entries of the section \"Data ingested and produced, and protocols\" of the AI Passport."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:AIPassportEntry .
+aip:SectionOrigin a owl:Class ; rdfs:label "Origin"@en ; skos:definition "The entries of the section \"Origin\" of the AI Passport."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:AIPassportEntry .
+aip:SectionOperationalPerformance a owl:Class ; rdfs:label "Operational Performance"@en ; skos:definition "The entries of the section \"Operational Performance\" of the AI Passport."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:AIPassportEntry .
+aip:SectionEthicalPerformance a owl:Class ; rdfs:label "Ethical performance"@en ; skos:definition "The entries of the section \"Ethical performance\" of the AI Passport."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:AIPassportEntry .
+aip:SectionAssociationOfTheAIPassportToTheAISystem a owl:Class ; rdfs:label "Association of the AI Passport to the AI System"@en ; skos:definition "The entries of the section \"Association of the AI Passport to the AI System\" of the AI Passport."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:AIPassportEntry .
+aip:EntryAIPassportID a owl:Class ; rdfs:label "AI Passport ID (entry)"@en ; skos:definition "The identifier of an AI Passport associated to a specific AI instance. It shall be provided by an authorised Agency, or by the AI developer if the developer is an Agency. It identifies an AI model with bit-wise precision to the entries of the AI Passport. An AI System may have more than one AI Passport ID. Taxonomy: Identification agencies; Identifiers."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionUniqueIdentifier .
+aip:EntryAgencyID a owl:Class ; rdfs:label "Agency ID (entry)"@en ; skos:definition "The identifier of the Agency that issued the AI Passport ID. Taxonomy: Identification agencies."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionUniqueIdentifier .
+aip:EntryAISystemID a owl:Class ; rdfs:label "AI System ID (entry)"@en ; skos:definition "A string that uniquely identifies the AI System. For an AIM it is the Identifier of the AIM Description: ImplementerID, assigned by IIDRA to the Implementer, and ImplementationID, assigned by the Implementer to the Implementation, unique in the Implementer name space (MPAI-MAS). Taxonomy: Identifiers."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionUniqueIdentifier .
+aip:EntryFingerprint a owl:Class ; rdfs:label "Fingerprint (entry)"@en ; skos:definition "A hash used to validate that the AI instance is what it says it is. It includes the identification of the Fingerprint method. If the AI System changes, the hash is different. Taxonomy: Traceability – Fingerprinting."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionUniqueIdentifier .
+aip:EntryFunction a owl:Class ; rdfs:label "Function (entry)"@en ; skos:definition "Natural Language Text describing what the AI System is intended to do, produced by the entity applying for an AI Passport ID."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionFunction .
+aip:EntryTypeOfFunction a owl:Class ; rdfs:label "Type of function (entry)"@en ; skos:definition "Under discussion. Whether the function is predictive (predicts from input data), descriptive (describes the input data) or prescriptive (performs actions based on input data, i.e., the AI System can act on a system if the user gives permission). Taxonomy: To be defined."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionFunction .
+aip:EntryInterfaces a owl:Class ; rdfs:label "Interfaces (entry)"@en ; skos:definition "The interfaces of the AI System. For an AIM, the Ports with their Direction (Input, Output or InputOutput), RecordType and Protocol (MPAI-MAS). For other AI Systems, the direction of each interface (Input, Output or Input/Output). Taxonomy: Protocols."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionDataIngestedAndProducedAndProtocols .
+aip:EntryProtocols a owl:Class ; rdfs:label "Protocols (entry)"@en ; skos:definition "The protocols used to input data to the AI System and to obtain its output. Taxonomy: Protocols."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionDataIngestedAndProducedAndProtocols .
+aip:EntryDataSemantics a owl:Class ; rdfs:label "Data semantics (entry)"@en ; skos:definition "A standard way to represent a relevant set of characteristics of a data instance, syntax and semantics: by a Taxonomy, an identification system or an annotation. For instance, the MPAI Data Type specifications include the semantics of the data. If the syntax is ambiguous, a reference to its definition (a DOI or a standard name), optionally with a text description. Taxonomy: Formats – Data."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionDataIngestedAndProducedAndProtocols .
+aip:EntryDeliveryFormats a owl:Class ; rdfs:label "Delivery formats (entry)"@en ; skos:definition "The file formats and stream formats in which data are delivered to and by the AI System. Taxonomy: Formats – File; Formats – Stream."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionDataIngestedAndProducedAndProtocols .
+aip:EntryDataGovernance a owl:Class ; rdfs:label "Data governance (entry)"@en ; skos:definition "The legislation, regulations and standards under which the input data is provided and the output data was produced. Taxonomy: Governance."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionDataIngestedAndProducedAndProtocols .
+aip:EntryGroundModel a owl:Class ; rdfs:label "Ground Model (entry)"@en ; skos:definition "Shall be identified according to a standard identification system for AI models, based on Agencies whose role is to provide identifiers to the models. An AI System obtained by training a Ground Model shall include its own ID and the ID of the Ground Model (Parent). Taxonomy: Identifiers; Identification agencies."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionOrigin .
+aip:EntryTraining a owl:Class ; rdfs:label "Training (entry)"@en ; skos:definition "The name and version of the data set (as set by the data set developer); a reference to it (e.g., DOI, URL, hash, or a Decentralised Autonomous Organisation); a reference to the developer documentation. Taxonomy: Identifiers."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionOrigin .
+aip:EntryApplicationIndependentKPIs a owl:Class ; rdfs:label "Application-independent KPIs (entry)"@en ; skos:definition "The list of KPIs of the AI System that do not depend on the application, e.g., Precision, Area Under the Curve, with their results. Taxonomy: KPIs – Application-independent."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionOperationalPerformance .
+aip:EntryApplicationDependentKPIs a owl:Class ; rdfs:label "Application-dependent KPIs (entry)"@en ; skos:definition "The list of KPIs that depend on the application. Each KPI has a name, the target application and the reference specification that defines it; the results and the guidelines applied are listed. Taxonomy: KPIs – Application-dependent."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionOperationalPerformance .
+aip:EntryCertification a owl:Class ; rdfs:label "Certification (entry)"@en ; skos:definition "The legislation, regulations or standards under which the operation of the AI System was certified. Taxonomy: Governance."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionOperationalPerformance .
+aip:EntryEnvironmental a owl:Class ; rdfs:label "Environmental (entry)"@en ; skos:definition "Evaluations of the environmental aspects of the AI System. Each entry names the method used, its reference (e.g., DOI, URL, official document) and how the method is adopted by the AI System (by design, bias, ex-post KPI). Taxonomy: Ethical – Environmental."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionEthicalPerformance .
+aip:EntrySocial a owl:Class ; rdfs:label "Social (entry)"@en ; skos:definition "Evaluations of the social aspects of the AI System, including dual use, in the same form. Taxonomy: Ethical – Social."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionEthicalPerformance .
+aip:EntryBinding a owl:Class ; rdfs:label "Binding (entry)"@en ; skos:definition "The method by which an AI Passport is associated to the AI System it describes. The methods under consideration are in AI-Passport Binding Technologies. Taxonomy: Traceability."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:subClassOf aip:SectionAssociationOfTheAIPassportToTheAISystem .
+aip:TaxonomyIdentificationAgencies a owl:Class ; rdfs:label "Identification agencies"@en ; skos:definition "The Agencies that issue AI Passport IDs."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyProtocols a owl:Class ; rdfs:label "Protocols"@en ; skos:definition "The protocols used to input data to an AI System and to extract its output."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyTraceabilityWatermarking a owl:Class ; rdfs:label "Traceability – Watermarking"@en ; skos:definition "The watermarking methods that bind an AI Passport to an AI System."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyTraceabilityFingerprinting a owl:Class ; rdfs:label "Traceability – Fingerprinting"@en ; skos:definition "The Fingerprint methods."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyGovernanceLegislation a owl:Class ; rdfs:label "Governance – Legislation"@en ; skos:definition "The legislation under which an AI System was certified, or data were produced or are input."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyGovernanceRegulations a owl:Class ; rdfs:label "Governance – Regulations"@en ; skos:definition "The regulations in the same cases."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyGovernanceStandards a owl:Class ; rdfs:label "Governance – Standards"@en ; skos:definition "The standards, and the standards bodies that issue them, in the same cases."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyFormatsData a owl:Class ; rdfs:label "Formats – Data"@en ; skos:definition "The formats of the data input and output."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyFormatsFile a owl:Class ; rdfs:label "Formats – File"@en ; skos:definition "The file formats of the delivery of the AI System and of its data."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyFormatsStream a owl:Class ; rdfs:label "Formats – Stream"@en ; skos:definition "The stream formats of the data."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyIdentifiers a owl:Class ; rdfs:label "Identifiers"@en ; skos:definition "The identification systems for AI models, datasets and other referenced entities (e.g., DOI, URL, hash)."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyKPIsApplicationIndependent a owl:Class ; rdfs:label "KPIs – Application-independent"@en ; skos:definition "KPIs that do not depend on the application, e.g., Precision, Area Under the Curve."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyKPIsApplicationDependent a owl:Class ; rdfs:label "KPIs – Application-dependent"@en ; skos:definition "KPIs that depend on the application."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyEthicalEnvironmental a owl:Class ; rdfs:label "Ethical – Environmental"@en ; skos:definition "The methods that take environmental issues into account."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:TaxonomyEthicalSocial a owl:Class ; rdfs:label "Ethical – Social"@en ; skos:definition "The methods that take social issues, including dual use, into account."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/taxonomies/> ;
+    rdfs:subClassOf aip:Taxonomy .
+aip:Agency a owl:Class ; rdfs:label "Agency"@en ; skos:definition "An entity appointed by an authority to assign Identifiers to AI Systems."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> .
+aip:AIPassport a owl:Class ; rdfs:label "AI Passport"@en ; skos:definition "A dataset conveying information related to a specific AI System."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> .
+aip:AISystem a owl:Class ; rdfs:label "AI System"@en ; skos:definition "A machine-based system that, for explicit or implicit objectives, infers from the inputs it receives how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments. AI Systems may operate with different levels of autonomy and adaptiveness (OECD)."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> .
+aip:Certification a owl:Class ; rdfs:label "Certification"@en ; skos:definition "The formal attestation, issued by an authority, that an AI System conforms to a defined set of requirements (technical, legal, ethical, safety, and risk-management standards)."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> .
+aip:Fingerprint a owl:Class ; rdfs:label "Fingerprint"@en ; skos:definition "A function characterised by the properties of bit sensitivity, and anti-collusion or uniqueness that applies to a file containing a trained AI with its parameters."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> .
+aip:GroundModel a owl:Class ; rdfs:label "Ground Model"@en ; skos:definition "A pre-trained model or a model architecture that may be used as a basis for training."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> .
+aip:Taxonomy a owl:Class ; rdfs:label "Taxonomy"@en ; skos:definition "A list of the entities relevant to an entry of the AI Passport, each with an identifier and a meaning, that can be extended according to a stated procedure."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> .
+aip:MLModelManifest a owl:Class ; rdfs:label "ML Model Manifest"@en ; skos:definition "A Data Type conveying information about the function, the training and the Data interfaces of a Machine Learning Model."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/data-types/ml-model-manifest/> ;
+    skos:notation "AIP-MLM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIP/V1.0/data/MLModelManifest.json> .
+aip:MLModelObject a owl:Class ; rdfs:label "ML Model Object"@en ; skos:definition "A Data Type including the data constituting a Machine Learning Model, which results from the application of training data to a process, and, optionally, an ML Model Qualifier (TFA-MMQ) providing information on Sub-Types, Formats and Attributes of the ML Model."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/data-types/ml-model-object/> ;
+    skos:notation "AIP-MLO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/AIP/V1.0/data/MLModelObject.json> ;
+    skos:exactMatch paf:MLModelObject .
+
+aip:describes a owl:ObjectProperty ; rdfs:label "describes"@en ; skos:definition "An AI Passport is a dataset conveying information related to a specific AI System."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> ;
+    rdfs:domain aip:AIPassport ;
+    rdfs:range aip:AISystem .
+aip:hasEntry a owl:ObjectProperty ; rdfs:label "has entry"@en ; skos:definition "The AI Passport is made of its entries, in the order of the Scope."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:domain aip:AIPassport ;
+    rdfs:range aip:AIPassportEntry .
+aip:takesValueFrom a owl:ObjectProperty ; rdfs:label "takes its value from"@en ; skos:definition "An entry given by a choice among known entities refers to a Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:domain aip:AIPassportEntry ;
+    rdfs:range aip:Taxonomy .
+aip:issuedBy a owl:ObjectProperty ; rdfs:label "is issued by"@en ; skos:definition "An AI Passport ID is provided by an authorised Agency."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:domain aip:AIPassport ;
+    rdfs:range aip:Agency .
+aip:aimDescription a owl:ObjectProperty ; rdfs:label "is described by"@en ; skos:definition "Where the AI System is an AIM, its identifier and Ports are those of the AIM Description of MPAI-MAS V1.1."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/ai-passport-elements/> ;
+    rdfs:domain aip:AISystem ;
+    rdfs:range mas:AIMDescription .
+aip:hasQualifier a owl:ObjectProperty ; rdfs:label "has Qualifier"@en ; skos:definition "An ML Model Object may have an ML Model Qualifier (MPAI-TFA)."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/data-types/ml-model-object/> ;
+    rdfs:domain aip:MLModelObject ;
+    rdfs:range tfa:MLModelQualifier .
+

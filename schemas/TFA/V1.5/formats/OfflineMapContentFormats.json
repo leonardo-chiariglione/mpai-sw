@@ -1,6 +1,6 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.mpai.community/TFA/V1.5/formats/OfflineMapContentFormats.json",
-  "title": "OfflineMapContentFormats",
+  "title": "Offline Map Content Formats V1.5",
   "type": "string", "oneOf": [
     { "const": "GeoJSON",
       "description": "Lightweight JSON‑based geospatial format used to store vector map layers such as roads, POIs, lane polygons, and navigation attributes." },

@@ -1,0 +1,122 @@
+@prefix c6df: <https://ontologies.mpai.community/CAE2/V1.0/cae-6df#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/CAE2/V1.0/cae-6df> a owl:Ontology ; rdfs:label "Ontology of CAE-6DF V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/CAE2/V1.0/cae-6df> ; owl:versionInfo "1.0" ;
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ; owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ;
+    dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/> ; rdfs:comment "Specified by CAE-6DF V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+c6df:AIMSixDFDecompression a owl:Class ; rdfs:label "6DF Decompression"@en ; skos:definition "The 6DF Decompression AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/6df-decompression/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-6DC" .
+c6df:AIMOrthogonalMatchingPursuit a owl:Class ; rdfs:label "Orthogonal Matching Pursuit"@en ; skos:definition "The Orthogonal Matching Pursuit AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-OMP" .
+c6df:AIMSixDFDemultiplexing a owl:Class ; rdfs:label "6DF Demultiplexing"@en ; skos:definition "The 6DF Demultiplexing AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/6df-demultiplexing/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-6DX" .
+c6df:AIMPlaneWaveParameterInterpolation a owl:Class ; rdfs:label "Plane Wave Parameter Interpolation"@en ; skos:definition "The Plane Wave Parameter Interpolation AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-PWI" .
+c6df:AIMSixDFInterpolation a owl:Class ; rdfs:label "6DF Interpolation"@en ; skos:definition "The 6DF Interpolation AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/6df-interpolation/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-6DI" .
+c6df:AIMPlaneWaveSynthesis a owl:Class ; rdfs:label "Plane Wave Synthesis"@en ; skos:definition "The Plane Wave Synthesis AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-PWS" .
+c6df:AIMSixDFMultiplexing a owl:Class ; rdfs:label "6DF Multiplexing"@en ; skos:definition "The 6DF Multiplexing AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/6df-multiplexing/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-SMX" .
+c6df:AIMResidualEnergyTest a owl:Class ; rdfs:label "Residual Energy Test"@en ; skos:definition "The Residual Energy Test AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-RET" .
+c6df:AIMAudioRenderingModule a owl:Class ; rdfs:label "Audio Rendering Module"@en ; skos:definition "The Audio Rendering Module AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/audio-rendering-module/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-ARM" .
+c6df:AIMShortTimeFourierTransform a owl:Class ; rdfs:label "Short-Time Fourier Transform"@en ; skos:definition "The Short-Time Fourier Transform AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-SFT" .
+c6df:AIMBinauralTranscoding a owl:Class ; rdfs:label "Binaural Transcoding"@en ; skos:definition "The Binaural Transcoding AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-BAT" .
+c6df:AIMSoundFieldRotation a owl:Class ; rdfs:label "Sound Field Rotation"@en ; skos:definition "The Sound Field Rotation AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-SFR" .
+c6df:AIMDirectDiffuseMix a owl:Class ; rdfs:label "Direct/Diffuse Mix"@en ; skos:definition "The Direct/Diffuse Mix AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-DDX" .
+c6df:AIMSpatioSpectroTemporalTransform a owl:Class ; rdfs:label "Spatio-Spectro-Temporal Transform"@en ; skos:definition "The Spatio-Spectro-Temporal Transform AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-SST" .
+c6df:AIMInterpolationCoefficientsCalculation a owl:Class ; rdfs:label "Interpolation Coefficients Calculation"@en ; skos:definition "The Interpolation Coefficients Calculation AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-ICC" .
+c6df:AIMSphericalHarmonicDecomposition a owl:Class ; rdfs:label "Spherical Harmonic Decomposition"@en ; skos:definition "The Spherical Harmonic Decomposition AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-SHD" .
+c6df:AIMInverseShortTimeFourierTransform a owl:Class ; rdfs:label "Inverse Short-Time Fourier Transform"@en ; skos:definition "The Inverse Short-Time Fourier Transform AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-ISF" .
+c6df:AIMSteeredResponseFunction a owl:Class ; rdfs:label "Steered Response Function"@en ; skos:definition "The Steered Response Function AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-SRF" .
+c6df:AIMLinearInterpolation a owl:Class ; rdfs:label "Linear Interpolation"@en ; skos:definition "The Linear Interpolation AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-LIP" .
+c6df:AIMTripletSelect a owl:Class ; rdfs:label "Triplet Select"@en ; skos:definition "The Triplet Select AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-TPS" .
+c6df:AIMLoudspeakerTranscoding a owl:Class ; rdfs:label "Loudspeaker Transcoding"@en ; skos:definition "The Loudspeaker Transcoding AIM of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-modules/> ;
+    rdfs:subClassOf aif:AIM ;
+    skos:notation "CAE-LST" .
+c6df:AudioObject6DF a owl:Class ; rdfs:label "Audio Object (6DF)"@en ; skos:definition "The Audio Object (6DF) Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-6DF" .
+c6df:MicrophoneArrayIndices a owl:Class ; rdfs:label "Microphone Array Indices"@en ; skos:definition "The Microphone Array Indices Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-MAI" .
+c6df:DiffuseDominantCompressed a owl:Class ; rdfs:label "Diffuse Dominant (Compressed)"@en ; skos:definition "The Diffuse Dominant (Compressed) Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-CDD" .
+c6df:SelectedDominantSparsePlaneWave a owl:Class ; rdfs:label "Selected Dominant Sparse Plane Wave"@en ; skos:definition "The Selected Dominant Sparse Plane Wave Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-SDS" .
+c6df:DirectGain a owl:Class ; rdfs:label "Direct Gain"@en ; skos:definition "The Direct Gain Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-DRG" .
+c6df:SelectedTimeDomainDiffuseDominant a owl:Class ; rdfs:label "Selected Time Domain Diffuse Dominant"@en ; skos:definition "The Selected Time Domain Diffuse Dominant Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-TDD" .
+c6df:DominantSparsePlaneWave a owl:Class ; rdfs:label "Dominant Sparse Plane Wave"@en ; skos:definition "The Dominant Sparse Plane Wave Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-SPW" .
+c6df:TimeDomainInterpolatedDiffuseSoundField a owl:Class ; rdfs:label "Time Domain Interpolated Diffuse Sound Field"@en ; skos:definition "The Time Domain Interpolated Diffuse Sound Field Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-TID" .
+c6df:FrequencyDomainInterpolatedDirectSoundField a owl:Class ; rdfs:label "Frequency Domain Interpolated Direct Sound Field"@en ; skos:definition "The Frequency Domain Interpolated Direct Sound Field Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-FID" .
+c6df:TimeDomainInterpolatedTotalSoundField a owl:Class ; rdfs:label "Time Domain Interpolated Total Sound Field"@en ; skos:definition "The Time Domain Interpolated Total Sound Field Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-TIT" .
+c6df:InterpolationCoefficients a owl:Class ; rdfs:label "Interpolation Coefficients"@en ; skos:definition "The Interpolation Coefficients Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-ITC" .
+c6df:TimeDomainRotatedInterpolatedTotalSoundField a owl:Class ; rdfs:label "Time Domain Rotated Interpolated Total Sound Field"@en ; skos:definition "The Time Domain Rotated Interpolated Total Sound Field Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-TRT" .
+c6df:InterpolationSparsePlaneWave a owl:Class ; rdfs:label "Interpolation Sparse Plane Wave"@en ; skos:definition "The Interpolation Sparse Plane Wave Data Type of CAE-6DF."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/data-types/> ;
+    skos:notation "CAE-ISP" .
+c6df:SixDFEncoder a owl:Class ; rdfs:label "6DF Encoder"@en ; skos:definition "A CAE-6DF encoder produces and transmits Audio Scenes, a representation of the sound field captured. The input to the transmitter is either a set of microphone array signals (as described below) or a set of Ambisonics signals representing the sound field at distinct Points of View. An Audio Scene is based on: Identification of the microphone arrays’ Points of View (Position and Orientation) produced by a microphone array’s individual sensors."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-workflows/6df-encoder/> ;
+    rdfs:subClassOf aif:CompositeAIM .
+c6df:SixDFDecoder a owl:Class ; rdfs:label "6DF Decoder"@en ; skos:definition "A CAE-6DF receiver uses the 6DF transform-domain direct sound components and the time-domain of the diffuse field components to compute the first or higher-order Ambisonics representation of an arbitrary Point of View in the represented area of the reconstructed sound field using: Demultiplex the input data (the transform-domain direct sound components and the time-domain of the diffuse field components)."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-workflows/6df-decoder/> ;
+    rdfs:subClassOf aif:CompositeAIM .
+c6df:Listener a owl:Class ; rdfs:label "Listener"@en ; skos:definition "The user experiencing the audio at the decoder side."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/definitions/> .
+c6df:SoundField a owl:Class ; rdfs:label "Sound field"@en ; skos:definition "The spatial and temporal distribution of sound pressure in a defined physical region of space and interval of time."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/definitions/> .
+c6df:Transport a owl:Class ; rdfs:label "Transport"@en ; skos:definition "The function of making available Audio Objects from encoder to decoder."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/definitions/> .
+
+c6df:listensIn a owl:ObjectProperty ; rdfs:label "listens in"@en ; skos:definition "The Listener experiences the audio of a sound field at the decoder side, moving in it with six degrees of freedom."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/definitions/> ;
+    rdfs:domain c6df:Listener ;
+    rdfs:range c6df:SoundField .
+c6df:transports a owl:ObjectProperty ; rdfs:label "transports"@en ; skos:definition "Transport makes Audio Objects available from encoder to decoder."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/definitions/> ;
+    rdfs:domain c6df:Transport ;
+    rdfs:range osd:AudioObject .
+c6df:encodes a owl:ObjectProperty ; rdfs:label "encodes"@en ; skos:definition "The 6DF Encoder represents a sound field captured by microphone arrays."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-workflows/> ;
+    rdfs:domain c6df:SixDFEncoder ;
+    rdfs:range c6df:SoundField .
+c6df:decodes a owl:ObjectProperty ; rdfs:label "decodes"@en ; skos:definition "The 6DF Decoder renders the sound field at the position of the Listener."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/6df/v1-0/ai-workflows/> ;
+    rdfs:domain c6df:SixDFDecoder ;
+    rdfs:range c6df:SoundField .
+

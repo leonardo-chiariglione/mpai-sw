@@ -1,6 +1,6 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id":     "https://schemas.mpai.community/TFA/V1.5/formats/SpeechContentFormats.json",
-  "title":   "SpeechContentFormats",
+  "title":   "Speech Content Formats V1.5",
   "type":    "string", "oneOf": [
     { "const": "G711A",
       "description": "ITU‑T G.711 A‑law: 8 kHz, 8‑bit logarithmic PCM companding at 64 kbit/s; widely used in telephony outside North America/Japan." },
