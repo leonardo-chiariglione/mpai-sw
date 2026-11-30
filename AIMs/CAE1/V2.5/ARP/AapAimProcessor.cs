@@ -28,6 +28,30 @@ public sealed class AapAimProcessor(string instanceId, string audioKey, string a
     private List<Irregularity> _own = [];
     private string _lastSignature = "";
 
+    // THE STANDARDS OF THE TAPE, AS THE ARCHIVIST STATES THEM (2026-11-30). Whether a tape was read at the speed and with the equalisation it was written with cannot be heard for sure:
+    // the archivist knows it - from the box and the label, and from the settings of the tape recorder - and states it in the descriptive metadata of the Preservation Audio File
+    // (DescrMetadata of the Basic Audio Object, a JSON object: ReadingSpeedStandard, ReadingEqualisationStandard, WritingSpeedStandard, WritingEqualisationStandard). Where the two
+    // differ, the whole tape is one irregularity with those properties - a variation of the speed standard (ssv) or of the equalisation standard (esv) - which Tape Audio Restoration
+    // corrects. Where the CAE-USC specification says these standards come from is not found: this is the reading taken (MKG note of 2026-11-30).
+    private static Irregularity? TapeStandards(string audioJson, Audio audio)
+    {
+        try
+        {
+            if (System.Text.Json.Nodes.JsonNode.Parse(audioJson)?["DescrMetadata"]?.GetValue<string>() is not { Length: > 0 } text) return null;
+            if (System.Text.Json.Nodes.JsonNode.Parse(text) is not System.Text.Json.Nodes.JsonObject d) return null;
+            var p = new System.Text.Json.Nodes.JsonObject();
+            foreach (var k in new[] { "ReadingSpeedStandard", "WritingSpeedStandard", "ReadingEqualisationStandard", "WritingEqualisationStandard" })
+                if (d[k] is { } v) p[k] = v.DeepClone();
+            double? rs = (double?)p["ReadingSpeedStandard"], ws = (double?)p["WritingSpeedStandard"];
+            string? re = (string?)p["ReadingEqualisationStandard"], we = (string?)p["WritingEqualisationStandard"];
+            var speed = rs is not null && ws is not null && rs != ws;
+            var eq = re is not null && we is not null && re != we;
+            if (!speed && !eq) return null;
+            return new Irregularity("tape-standards", "a", 0, audio.Samples.Length / (double)audio.Rate, speed ? "ssv" : "esv", p);
+        }
+        catch (Exception e) when (e is System.Text.Json.JsonException or InvalidOperationException or FormatException) { return null; }
+    }
+
     private static string? Get(Message m, string key) => m.Ports.TryGetValue(key, out var v) && !string.IsNullOrWhiteSpace(v) ? v : null;
 
     // The offset, once the AIM has the Preservation Audio File and the audio of the Audio-Visual File - in whatever order they come.
@@ -50,6 +74,7 @@ public sealed class AapAimProcessor(string instanceId, string audioKey, string a
                 if (items.Count != 1) throw new FormatException($"The Preservation Audio File is one audio file: it holds {items.Count}.");
                 _audio = items[0].Audio; _offset = null; _lastSignature = "";
                 _own = AudioAnalysis.Detect(_audio).Select(d => new Irregularity(Guid.NewGuid().ToString(), "a", d.Start, d.End)).ToList();
+                if (TapeStandards(audioJson, _audio) is { } standards) _own.Add(standards);
                 SetOffset();
                 give = _own;
             }

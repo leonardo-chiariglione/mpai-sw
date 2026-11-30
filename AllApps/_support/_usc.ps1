@@ -67,6 +67,11 @@ try {
         'ARP' {
             $tape = Pick 'The digitised audio of the tape (16-bit WAV)' $wav $false (Join-Path $root 'Test\App\ARP')
             $arguments = @('--tape', $tape, '--out', $out)
+            # THE STANDARDS OF THE TAPE (2026-11-30): the archivist knows how it was read (the recorder's settings) and how it was written (the box, the label); where they differ ARP restores
+            if (Yes "Do you know how the tape was read and how it was written (speed and equalisation)?`n`nYes: you say both; where they differ, ARP restores the access copy.`n(tape-read-too-fast.wav: read at 15 ips, IEC1; written at 7.5 ips, IEC1)" $title) {
+                $arguments += @('--read', (Ask "How was the tape READ (digitised)? Speed in inches a second, equalisation (IEC1, IEC2)" $title '15,IEC1'))
+                $arguments += @('--written', (Ask "How was the tape WRITTEN (recorded)? Speed in inches a second, equalisation (IEC1, IEC2)" $title '7.5,IEC1'))
+            }
             if (Yes "Is there a film of the playback head?`n`nYes: you pick its audio and the folder of its frames (grey PNG files)." $title) {
                 $arguments += @('--film-audio', (Pick 'The audio of the film' $wav))
                 $f = New-Object Windows.Forms.FolderBrowserDialog; $f.Description = 'The folder of the frames of the film (grey PNG files, in the order of their names)'
