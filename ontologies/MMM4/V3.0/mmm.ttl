@@ -514,7 +514,8 @@ mmm:MetaverseState a owl:Class ; rdfs:label "Metaverse State"@en ; skos:definiti
 mmm:MetaverseTool a owl:Class ; rdfs:label "Metaverse Tool"@en ; skos:definition "A Technology or group of Technologies enabling an M-Instance to provide a Functionality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:MetaverseTechnology a owl:Class ; rdfs:label "Metaverse Technology"@en ; skos:definition "A structured application of scientific and/or technical methods that supports a Functionality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:Oracle a owl:Class ; rdfs:label "Oracle"@en ; skos:definition "A Service providing U-Environment information to a Blockchain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:Persona a owl:Class ; rdfs:label "Persona"@en ; skos:definition "A Model representing a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:Persona a owl:Class ; rdfs:label "Persona"@en ; skos:definition "A 3D Model used to render a User."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+    rdfs:subClassOf mmm:Item ;
     skos:relatedMatch paf:Avatar .
 mmm:Privacy a owl:Class ; rdfs:label "Privacy"@en ; skos:definition "The Rights of a User to keep their Personal Profile secret."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:App a owl:Class ; rdfs:label "App"@en ; skos:definition "An application-specific Program executed on a Device."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
@@ -522,7 +523,7 @@ mmm:App a owl:Class ; rdfs:label "App"@en ; skos:definition "An application-spec
 mmm:Functionality a owl:Class ; rdfs:label "Functionality"@en ; skos:definition "The attribute of a Process that is able to perform particular Action(s)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:Service a owl:Class ; rdfs:label "Service"@en ; skos:definition "A Process that can be called to provide specific Functionalities."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Process .
-mmm:User a owl:Class ; rdfs:label "User"@en ; skos:definition "A Process representing a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:User a owl:Class ; rdfs:label "User"@en ; skos:definition "A Process representing a Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Process ;
     skos:relatedMatch prov:SoftwareAgent .
 mmm:Render a owl:Class ; rdfs:label "Render"@en ; skos:definition "The action of creating an R-Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
@@ -689,12 +690,12 @@ mmm:appliesTo a owl:ObjectProperty ; rdfs:label "applies to"@en ; skos:definitio
 mmm:prohibits a owl:ObjectProperty ; rdfs:label "prohibits"@en ; skos:definition "A Penalty is the set of Actions and Process Actions a Process is prohibited from performing as a result of its non-compliance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:Penalty ;
     rdfs:range mmm:Action .
-mmm:representsHuman a owl:ObjectProperty ; rdfs:label "represents"@en ; skos:definition "A User is a Process representing a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:representsHuman a owl:ObjectProperty ; rdfs:label "represents"@en ; skos:definition "A User is a Process representing a Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:User ;
     rdfs:range osd:Human .
-mmm:personaOf a owl:ObjectProperty ; rdfs:label "represents"@en ; skos:definition "A Persona is a Model representing a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
-    rdfs:domain mmm:Persona ;
-    rdfs:range osd:Human .
+mmm:hasPersona a owl:ObjectProperty ; rdfs:label "has Persona"@en ; skos:definition "A Persona is a 3D Model used to render a User: Human - User - Persona. A User may have many Personae, all its own."@en ; dcterms:source "MPAI choice: the author, 2026-11-30, \"there is a hierarchy: human-User-Persona\""@en ;
+    rdfs:domain mmm:User ;
+    rdfs:range mmm:Persona .
 mmm:displays a owl:ObjectProperty ; rdfs:label "displays"@en ; skos:definition "MM-PropertyChange modifies the characteristics of an Item, displaying a specific Personal Status if the Item is a Persona."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:Persona ;
     rdfs:range mmc:PersonalStatus .

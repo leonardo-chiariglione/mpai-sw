@@ -200,6 +200,10 @@ def P(i, *ps):
         if p not in CLASSES[i]['parents']: CLASSES[i]['parents'].append(p)
 def M(i, *ms): CLASSES[i]['matches'] += [m for m in ms if m not in CLASSES[i]['matches']]
 P('MInstance', 'osd:VirtualSpace'); CLASSES['MInstance']['alt'] += METAVERSE_INSTANCE; CLASSES['MInstance']['altname'] = 'Metaverse Instance'; P('MLocation', 'osd:Location'); P('BasicMLocation', 'MLocation'); P('ULocation', 'osd:Location'); P('BasicULocation', 'ULocation')
+P('Persona', 'Item')   # the author, 2026-11-30: 'A Persona IS an Item' (in MMM there are only Processes and Items)
+# the author, 2026-11-30: Human, User - A Process representing a Human, Persona - A 3D Model used to render a User (the Definitions page updated the same day)
+CLASSES['User']['dfn'] = 'A Process representing a Human.'; CLASSES['User']['src'] = DEF
+CLASSES['Persona']['dfn'] = 'A 3D Model used to render a User.'; CLASSES['Persona']['src'] = DEF
 P('Asset', 'Item'); P('Certificate', 'Item'); P('BasicCertificate', 'Certificate'); P('SimpleCertificate', 'Certificate'); P('SimpleContract', 'ContractObject')
 P('Device', 'Process'); P('MetaverseSensor', 'Device'); P('DecentralisedApplication', 'Process'); P('SmartContract', 'ProgramObject')
 P('SelfSovereignUserIdentifier', 'DecentralisedUserIdentifier'); P('CryptoWallet', 'Wallet')
@@ -287,8 +291,8 @@ rel('hasDeonticVerb', 'has deontic verb', None, 'DeonticVerb', 'A Right, a Rule 
 rel('hasLevel', 'has Level', 'Rights', 'Level', 'A Right is Internal (granted at Registration), Acquired (by Process activity) or Granted (by another Process).')
 rel('appliesTo', 'applies to', 'Rules', 'ProcessKind', 'A Rule includes a Process type, a deontic verb and a Process Action.')
 rel('prohibits', 'prohibits', 'Penalty', 'Action', 'A Penalty is the set of Actions and Process Actions a Process is prohibited from performing as a result of its non-compliance.')
-rel('representsHuman', 'represents', 'User', 'osd:Human', 'A User is a Process representing a human.')
-rel('personaOf', 'represents', 'Persona', 'osd:Human', 'A Persona is a Model representing a human.')
+rel('representsHuman', 'represents', 'User', 'osd:Human', 'A User is a Process representing a Human.')
+rel('hasPersona', 'has Persona', 'User', 'Persona', 'A Persona is a 3D Model used to render a User: Human - User - Persona. A User may have many Personae, all its own.', CHOICE + ': the author, 2026-11-30, "there is a hierarchy: human-User-Persona"')
 rel('displays', 'displays', 'Persona', 'mmc:PersonalStatus', 'MM-PropertyChange modifies the characteristics of an Item, displaying a specific Personal Status if the Item is a Persona.')
 rel('referencesHuman', 'references', 'Account', 'osd:Human', 'An Account uniquely references a human registered with an M-Instance.')
 rel('includesProfile', 'includes', 'Account', 'PersonalProfile', 'An Account includes the IDs of the human\'s Personal Profile, Processes and their Internal Rights.')
@@ -340,7 +344,7 @@ PERCEPTION = {'3D Model Object': 'osd:ThreeDModelObject', '3D Model Event Descri
               'Perceptible Entity': 'osd:PerceptibleEntity', 'Text Object': 'osd:TextObject', 'Simple Time': 'osd:SimpleTime'}
 for k, v in PERCEPTION.items():
     if k not in {o[0] for o in OWNED}: OWNED.append((k, v, ''))
-OWNED.append(('human', 'osd:Human', 'Non-capitalised: an entity of the Universe; the Account references it, a User and a Persona represent it.'))
+OWNED.append(('Human', 'osd:Human', 'A human being in the Universe. The Account references it; a User is a Process representing a Human; a Persona is a 3D Model used to render a User.'))
 
 FINDINGS = [
     ('Definitions', 'Account, Capabilities, M-Instance and Wallet are defined twice, in different words (Account and M-Instance also as Items); Universe-Metaverse Map is defined both as "Universe - Metaverse Map" and as an Item; Device both as a Term and as a Process; Level is both a type of Right and a subdivision of a Profile (here Rights Level and Metaverse Level).'),
