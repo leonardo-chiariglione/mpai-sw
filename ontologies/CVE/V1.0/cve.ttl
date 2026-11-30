@@ -47,14 +47,14 @@ cve:SceneChange a owl:Class ; rdfs:label "Scene Change"@en ; skos:definition "Th
 cve:Taxonomy a owl:Class ; rdfs:label "Taxonomy"@en ; skos:definition "A hierarchical classification of objects, against which a Visual Instance Identifier identifies a Visual Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/definitions/> .
 cve:VisualInstanceIdentifier a owl:Class ; rdfs:label "Visual Instance Identifier"@en ; skos:definition "The Identifier of a specific Visual Object belonging to a level of a Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/definitions/> ;
     rdfs:subClassOf osd:InstanceIdentifier .
-cve:VisualObjectAcquisition a owl:Class ; rdfs:label "Visual Object Acquisition"@en ; skos:definition "The Unit that acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires: a camera gives a Basic Visual Object, a source on a disk or a network a Basic or a full Visual Object, and Basic or full Scene Descriptors. It is not an AIM; specified by MPAI-UNT V1.0."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/visual-object-acquisition-unit/> ;
+cve:VisualObjectAcquisition a owl:Class ; rdfs:label "Visual Object Acquisition"@en ; skos:definition "The Unit that acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires: a camera gives a Basic Visual Object, a source on a disk or a network a Basic or a full Visual Object, and Basic or full Scene Descriptors. It is not an AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-acquisition/> ;
     rdfs:subClassOf cae:AcquisitionUnit ;
-    skos:notation "UNT-VOA" ;
-    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/VisualObjectAcquisition.json> .
-cve:VisualObjectDelivery a owl:Class ; rdfs:label "Visual Object Delivery"@en ; skos:definition "The Unit that delivers Visual Objects, and the Scene Descriptors, to the real world through a display, and may write or send them to a disk or a network, Basic or full. It is not an AIM; specified by MPAI-UNT V1.0."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/visual-object-delivery-unit/> ;
+    skos:notation "CVE-VOA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/Units/VisualObjectAcquisition.json> .
+cve:VisualObjectDelivery a owl:Class ; rdfs:label "Visual Object Delivery"@en ; skos:definition "The Unit that delivers Visual Objects, and the Scene Descriptors, to the real world through a display, and may write or send them to a disk or a network, Basic or full. It is not an AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-delivery/> ;
     rdfs:subClassOf cae:DeliveryUnit ;
-    skos:notation "UNT-VOD" ;
-    rdfs:seeAlso <https://schemas.mpai.community/UNT/V1.0/Units/VisualObjectDelivery.json> .
+    skos:notation "CVE-VOD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/Units/VisualObjectDelivery.json> .
 cve:DirectVisualIdentification a owl:Class ; rdfs:label "Direct Visual Identification"@en ; skos:definition "The Direct Visual Identification (CVE-DVI) AIM receives a Visual Object and produces a Taxonomy-based identifier of an input Visual Object using the Point of View of a human body pointing to the Visual Object: Receives Visual Object An individual Visual Object or a Visual Object containing individual Visual Objects. Produces Visual Visual ID That identifies the Visual Object or a Visual Object contained in the input Visual Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/direct-visual-identification/> ;
     rdfs:subClassOf aif:CompositeAIM ;
     skos:notation "CVE-DVI" ;
@@ -133,10 +133,10 @@ cve:detectsChange a owl:ObjectProperty ; rdfs:label "detects change in"@en ; sko
 cve:basedOn a owl:ObjectProperty ; rdfs:label "is based on"@en ; skos:definition "A Visual Instance Identifier identifies a Visual Object against a level of a Taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/definitions/> ;
     rdfs:domain cve:VisualInstanceIdentifier ;
     rdfs:range cve:Taxonomy .
-cve:acquires a owl:ObjectProperty ; rdfs:label "acquires"@en ; skos:definition "Visual Object Acquisition gives the Visual Objects that the AIMs of MPAI-CVE identify."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/visual-object-acquisition-unit/> ;
+cve:acquires a owl:ObjectProperty ; rdfs:label "acquires"@en ; skos:definition "Visual Object Acquisition gives the Visual Objects that the AIMs of MPAI-CVE identify."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-acquisition/> ;
     rdfs:domain cve:VisualObjectAcquisition ;
     rdfs:range osd:BasicVisualObject .
-cve:delivers a owl:ObjectProperty ; rdfs:label "delivers"@en ; skos:definition "Visual Object Delivery delivers Visual Objects to a display, a disk or a network."@en ; dcterms:source <https://mpai.community/standards/mpai-unt/visual-object-delivery-unit/> ;
+cve:delivers a owl:ObjectProperty ; rdfs:label "delivers"@en ; skos:definition "Visual Object Delivery delivers Visual Objects to a display, a disk or a network."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-delivery/> ;
     rdfs:domain cve:VisualObjectDelivery ;
     rdfs:range osd:VisualObject .
 cve:detects a owl:ObjectProperty ; rdfs:label "detects"@en ; skos:definition "Visual Change Detection gives, for each Scene Change, the first changed image and the time of the change."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-change-detection/> ;

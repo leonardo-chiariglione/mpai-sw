@@ -26,7 +26,6 @@ EXTWEB = {'aif': ('MPAI-AIF', 'https://mpai.community/standards/mpai-aif/v3-0/on
           'x3d': ('X3D', 'https://www.web3d.org/specifications/X3dOntology4.0')}
 WEB = 'https://mpai.community/standards/mpai-cve/v1-0/'
 DT, AIM, DEF = WEB + 'data-types/', WEB + 'ai-modules/', WEB + 'definitions/'
-UNT = 'https://mpai.community/standards/mpai-unt/'
 SCH = 'https://schemas.mpai.community/CVE/V1.0/'
 CHOICE = 'MPAI choice'
 
@@ -68,11 +67,11 @@ cls('Emission', [], 'The light an Object itself gives, with its colour and its l
 cls('Scene Change', [], 'The time at which a video frame is sufficiently different from the preceding ones to signal a change of scene.', DEF, 'term')
 cls('Taxonomy', [], 'A hierarchical classification of objects, against which a Visual Instance Identifier identifies a Visual Object.', DEF, 'term')
 cls('Visual Instance Identifier', ['osd:InstanceIdentifier'], 'The Identifier of a specific Visual Object belonging to a level of a Taxonomy.', DEF, 'term')
-# the Units MPAI-CVE uses: specified by MPAI-UNT V1.0, which has no ontology yet - named here, pointing to it
-cls('Visual Object Acquisition', ['cae:AcquisitionUnit'], 'The Unit that acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires: a camera gives a Basic Visual Object, a source on a disk or a network a Basic or a full Visual Object, and Basic or full Scene Descriptors. It is not an AIM; specified by MPAI-UNT V1.0.',
-    UNT + 'visual-object-acquisition-unit/', 'unit', notation='UNT-VOA', holder='https://schemas.mpai.community/UNT/V1.0/Units/VisualObjectAcquisition.json')
-cls('Visual Object Delivery', ['cae:DeliveryUnit'], 'The Unit that delivers Visual Objects, and the Scene Descriptors, to the real world through a display, and may write or send them to a disk or a network, Basic or full. It is not an AIM; specified by MPAI-UNT V1.0.',
-    UNT + 'visual-object-delivery-unit/', 'unit', notation='UNT-VOD', holder='https://schemas.mpai.community/UNT/V1.0/Units/VisualObjectDelivery.json')
+# the Units MPAI-CVE specifies (the User Agent uses them in its Physical Layer); the UA Unit classes are CAE-ASM's
+cls('Visual Object Acquisition', ['cae:AcquisitionUnit'], 'The Unit that acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires: a camera gives a Basic Visual Object, a source on a disk or a network a Basic or a full Visual Object, and Basic or full Scene Descriptors. It is not an AIM.',
+    AIM + 'visual-object-acquisition/', 'unit', notation='CVE-VOA', holder=SCH + 'Units/VisualObjectAcquisition.json')
+cls('Visual Object Delivery', ['cae:DeliveryUnit'], 'The Unit that delivers Visual Objects, and the Scene Descriptors, to the real world through a display, and may write or send them to a disk or a network, Basic or full. It is not an AIM.',
+    AIM + 'visual-object-delivery/', 'unit', notation='CVE-VOD', holder=SCH + 'Units/VisualObjectDelivery.json')
 
 # ---- 2 the AIMs
 for k, s in AIMSCH.items():
@@ -118,8 +117,8 @@ rel('gives', 'gives', 'VisualDirectionIdentification', 'osd:PointOfView', 'The P
 rel('tags', 'tags', 'VisualSceneObjectIdentification', 'VisualObjectType', 'Visual Scene Object Identification tags each Visual Object Face or Object.', AIM + 'visual-scene-object-identification/')
 rel('detectsChange', 'detects change in', 'VisualChangeDetection', 'osd:BasicVisualObject', 'Visual Change Detection detects scene cuts and transitions in a video and gives the first changed image of each scene.', AIM + 'visual-change-detection/')
 rel('basedOn', 'is based on', 'VisualInstanceIdentifier', 'Taxonomy', 'A Visual Instance Identifier identifies a Visual Object against a level of a Taxonomy.', DEF)
-rel('acquires', 'acquires', 'VisualObjectAcquisition', 'osd:BasicVisualObject', 'Visual Object Acquisition gives the Visual Objects that the AIMs of MPAI-CVE identify.', UNT + 'visual-object-acquisition-unit/')
-rel('delivers', 'delivers', 'VisualObjectDelivery', 'osd:VisualObject', 'Visual Object Delivery delivers Visual Objects to a display, a disk or a network.', UNT + 'visual-object-delivery-unit/')
+rel('acquires', 'acquires', 'VisualObjectAcquisition', 'osd:BasicVisualObject', 'Visual Object Acquisition gives the Visual Objects that the AIMs of MPAI-CVE identify.', AIM + 'visual-object-acquisition/')
+rel('delivers', 'delivers', 'VisualObjectDelivery', 'osd:VisualObject', 'Visual Object Delivery delivers Visual Objects to a display, a disk or a network.', AIM + 'visual-object-delivery/')
 rel('detects', 'detects', 'VisualChangeDetection', 'SceneChange', 'Visual Change Detection gives, for each Scene Change, the first changed image and the time of the change.', AIM + 'visual-change-detection/')
 rel('hasSubAIM', 'has Sub-AIM', 'aif:CompositeAIM', 'aif:AIM', 'Direct Visual Identification, Visual Object Identification and Visual Object Identification by Body are Composite AIMs.', AIM)
 
@@ -189,7 +188,7 @@ def chapter():
     def row(c): return [e(c['name']) + (f' ({e(c["notation"])})' if c['notation'] else ''), ', '.join(nm(p) for p in c['parents']), e(c['dfn']), src(c['src']), '; '.join(nm(o) for _, o in c['matches'])]
     order = lambda *g: sorted((c for c in CLASSES.values() if c['group'] in g), key=lambda c: c['name'].lower())
     sub = lambda s: f'{EXTWEB[SUBAIMS_OTHER[s]][0]}: {s}' if s in SUBAIMS_OTHER else s
-    parts = ['<p>MPAI-CVE V1.0 specifies the ontology of Table 1 to Table 7: its Terms, its Data Types and what they are made of, the Units it uses, its AIMs, their relations and the values of its schemas. '
+    parts = ['<p>MPAI-CVE V1.0 specifies the ontology of Table 1 to Table 7: its Terms, its Data Types and what they are made of, its Units, its AIMs, their relations and the values of its schemas. '
              'Every element has a definition and the source of that definition in this Technical Specification.</p>',
              '<p>The Visual Profile says how an Object or a Scene looks, as the Acoustic Profile of CAE-ASM says how it sounds; the Light Source and the Colour Object are what a Scene\'s '
              'Visual Profile is made of; the AIMs identify Visual Objects - by pointing, by instance, by type - and the changes of a scene. The Objects, Scenes, Points of View and Instance '
@@ -200,7 +199,7 @@ def chapter():
              'this page and those files say the same thing. Other Standards reference its elements by their identifiers, which begin with ' + e(BASE) + '.</p>']
     H = ['Class', 'Is a', 'Definition', 'Source', 'Close to']
     parts.append(table('Table 1 – The Terms and the Data Types', H, [row(c) for c in order('dt', 'term')]))
-    parts.append(table('Table 2 – The Units MPAI-CVE uses (MPAI-UNT V1.0)', ['Unit', 'Is a', 'Function', 'Source'], [[e(c['name']) + f' ({e(c["notation"])})', ', '.join(nm(p) for p in c['parents']), e(c['dfn']), src(c['src'])] for c in order('unit')]))
+    parts.append(table('Table 2 – The Units', ['Unit', 'Is a', 'Function', 'Source'], [[e(c['name']) + f' ({e(c["notation"])})', ', '.join(nm(p) for p in c['parents']), e(c['dfn']), src(c['src'])] for c in order('unit')]))
     parts.append(table('Table 3 – The AIMs', ['AIM', 'Is a', 'Function', 'Source', 'Sub-AIMs'],
                        [[e(c['name']) + f' ({e(c["notation"])})', ', '.join(nm(p) for p in c['parents']), e(c['dfn']), src(c['src']), e(', '.join(sub(s) for s in c.get('subs', [])))] for c in order('aim')]))
     parts.append(table('Table 4 – The relations', ['Relation', 'From', 'To', 'Definition', 'Source'], [[e(r['name']), nm(r['dom']), nm(r['rng']), e(r['dfn']), src(r['src'])] for r in RELATIONS]))
