@@ -463,6 +463,19 @@ const REMOTE_FUNCTIONS = [
 ];
 // THE CONFERENCE (ABV): Thalia says where it is and whether it is open; the page opens in a window of its own, with the person's registered name. The window is opened by the
 // click itself (a window opened later is blocked as a pop-up) and closed again when there is no conference.
+// How the guests reach a conference (AVS): Tailscale or Cloudflare.
+function viaForm(title) {
+  return new Promise(done => {
+    const d = document.createElement('dialog'); d.className = 'card'; d.style.cssText = 'max-width:520px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px';
+    d.innerHTML = `<h3 style="margin:0 0 8px"></h3><p class="desc" style="margin:0 0 10px">You chair it, with the name you registered with Thalia.</p>
+      <label style="display:block;margin:6px 0">How the guests reach it <select name="v"><option value="tailscale">Tailscale: the people with Tailscale and this PC shared with them (port 8444)</option><option value="cloudflare">Cloudflare: a public https address; anybody with the link</option></select></label>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="act secondary" value="no">Cancel</button><button class="act" value="yes">Start the conference</button></div>`;
+    d.querySelector('h3').textContent = title;
+    document.body.appendChild(d);
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const v = d.querySelector('[name=v]').value; d.close(); d.remove(); done(b.value === 'yes' ? v : null); });
+    d.showModal();
+  });
+}
 // The meeting of the Metaverse Conference: what Run-Meeting.ps1 would ask at its console. Empty fields: as at the last meeting.
 function meetingForm() {
   return new Promise(done => {
@@ -1198,6 +1211,8 @@ function row(id, where, entry) {
     // THE AVATAR VIDEOCONFERENCE APP (VCA, 2026-11-30: one App that includes VCT and VCR): its client is the page of the organiser's Avatar Videoconference Server, opened with the name registered with Thalia
     if (id === 'VCA') { joinConference(); return; }
     // THE METAVERSE CONFERENCE (TEC, 2026-11-30): before Run, the organiser says who is invited, how long and spoken or written; the chair is the organiser
+    // THE AVATAR VIDEOCONFERENCE SERVER (AVS): the organiser says how the guests reach it, as for MMM-TEC
+    if (id === 'AVS') { const via = await viaForm('Avatar Videoconference Server'); if (!via) return; go.disabled = true; await fetch(`/api/run/${where}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ Via: via }) }); if (!otherScreen()) stage(id, where); shown = ''; load(); return; }
     if (id === 'TEC') { const given = await meetingForm(); if (!given) return; go.disabled = true; await fetch(`/api/run/${where}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(given) }); if (!otherScreen()) stage(id, where); shown = ''; load(); return; }
     go.disabled = true;
     if (otherScreen()) openApp(`/wait.html?where=${where}&id=${encodeURIComponent(id)}`);

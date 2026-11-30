@@ -3,9 +3,9 @@
     "Description": "Hold an Avatar-Based Videoconference as its organiser: the people you invite sit with you at a round table as avatars, and a Secretary takes the minutes.",
     "WhatItDoes": "You open a videoconference on this PC and chair it. Up to four people sit at a round table as avatars and hear each other from where they sit; a Secretary, an avatar of her own, writes the minutes as they speak or chat. At the end everybody can take the minutes, and your copy stays in your Downloads folder.",
     "Manual": [
-        "Press Run: Thalia starts the Avatar Videoconference Server on this PC and opens the conference page, with your name as you registered with Thalia.",
+        "Press Run and say how the guests reach the conference: Tailscale or Cloudflare. Thalia starts the Avatar Videoconference Server on this PC and opens the conference page, with your name as you registered with Thalia.",
         "Click the avatar you want to be, choose the language you speak and press Join: you sit at the table.",
-        "The people you invited join from their Thalia (Join the conference) over the Tailscale network, at port 8444 of this PC; they must have registered with Thalia.",
+        "Tailscale: the people you invited join from their Thalia (Join the conference), at port 8444 of this PC. Cloudflare: a public https address that anybody with the link can open; the App's card shows it, with Copy, for you to send.",
         "Speak: the others hear you from your seat. Drag with the mouse, or use the arrow keys, to look left or right; Mute silences your microphone.",
         "In the Organiser panel: Secretary on or off decides whether the minutes are taken; Ask to leave removes a participant.",
         "The minutes and the chat are on the right; everybody sees the minutes grow.",

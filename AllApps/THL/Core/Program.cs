@@ -525,8 +525,14 @@ async Task StartOwnAsync(Run run, OwnClients.Own own, string? serviceUrl = null)
         // ON THE TAILSCALE NETWORK (the AVS): `tailscale serve` in the foreground, a process of this run - the address goes when the App is stopped
         if (own.Tailnet is { } tailPort)
         {
-            var ts = @"C:\Program Files\Tailscale\tailscale.exe";
-            if (File.Exists(ts)) { run.Spawn("tailnet", ts, $"serve --https={tailPort} http://127.0.0.1:{clientPort}", root, null); run.Lines.Enqueue($"[tailnet] offered on the Tailscale network at port {tailPort}"); }
+            // HOW THE GUESTS REACH IT (2026-11-30, as for MMM-TEC): the Tailscale network (the default) or a public https address of a Cloudflare quick tunnel, a process of this run
+            if (run.Given.TryGetValue("Via", out var via) && via == "cloudflare")
+            {
+                var cf = new[] { Path.Combine(root, "Apps", "ABV", "AVS", "tools", "cloudflared.exe"), Path.Combine(root, "AllApps", "MMM", "tools", "cloudflared.exe") }.FirstOrDefault(File.Exists);
+                if (cf is not null) run.Spawn("tunnel", cf, $"tunnel --no-autoupdate --url http://127.0.0.1:{clientPort}", root, null);
+                else run.Lines.Enqueue(@"[tunnel] cloudflared.exe is not found (Apps\ABV\AVS\tools): the conference is on this PC only");
+            }
+            else if (@"C:\Program Files\Tailscale\tailscale.exe" is var ts && File.Exists(ts)) { run.Spawn("tailnet", ts, $"serve --https={tailPort} http://127.0.0.1:{clientPort}", root, null); run.Lines.Enqueue($"[tailnet] offered on the Tailscale network at port {tailPort}"); }
             else run.Lines.Enqueue("[tailnet] Tailscale is not installed: the conference is on this PC only");
         }
     }
@@ -804,6 +810,13 @@ sealed class Run(string key, string app, string where)
         {
             var m = System.Text.RegularExpressions.Regex.Match(l, @"the address, the same for everybody: (https://\S+)");
             if (m.Success) return m.Groups[1].Value;
+        }
+        // the AVS: the address its Cloudflare tunnel or its Tailscale serve printed
+        foreach (var l in Lines.Reverse())
+        {
+            if (!l.StartsWith("[tunnel]") && !l.StartsWith("[tailnet]")) continue;
+            var m = System.Text.RegularExpressions.Regex.Match(l, @"https://[a-z0-9-]+\.trycloudflare\.com|https://[a-z0-9.-]+\.ts\.net(:\d+)?/?");
+            if (m.Success) return m.Value.TrimEnd('/') + "/";
         }
         return null;
     }
