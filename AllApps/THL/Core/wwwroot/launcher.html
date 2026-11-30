@@ -361,6 +361,9 @@ let pickedType = null, pickedApp = null, shownApp = null;                       
 const appInfo = new Map();                                                   // what each App does and its manual, asked once
 function typePicker(items) {
   items = items.filter(i => !NOT_PICKED.has(i.id));
+  // the App explained before a redraw is explained again only if the mouse is still on the picker or its panel (2026-11-30: the panel stayed after the person had left it)
+  const hovering = [...document.querySelectorAll('.picker, .pinfo')].some(x => x.matches(':hover'));
+  if (!hovering) shownApp = null;
   document.querySelectorAll('.pinfo').forEach(x => x.remove());           // the panel of an earlier drawing
   const box = document.createElement('div'); box.className = 'picker';
   const left = document.createElement('div'); left.className = 'ptypes';
@@ -410,6 +413,14 @@ function typePicker(items) {
     d.innerHTML = `<span></span><span class="pn">${k}</span>`; d.firstChild.textContent = t;
     d.onmouseenter = () => show(t); d.onclick = () => show(t); left.appendChild(d);
   }
+  // THE PANEL GOES when the mouse leaves the picker and the panel (a moment's grace to cross from one to the other), on Escape, on a click elsewhere, and with the picker
+  const hide = () => { infoFor = null; shownApp = null; info.innerHTML = ''; };
+  let leaving = null;
+  const away = () => { clearTimeout(leaving); leaving = setTimeout(() => { if (!box.matches(':hover') && !info.matches(':hover')) hide(); }, 300); };
+  box.addEventListener('mouseleave', away); info.addEventListener('mouseleave', away);
+  addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  addEventListener('pointerdown', e => { if (!box.contains(e.target) && !info.contains(e.target)) hide(); });
+  const watch = setInterval(() => { if (!box.isConnected) { info.remove(); clearInterval(watch); } }, 500);
   box.append(left, right); document.body.appendChild(info);           // fixed in the page, not inside the blurred picker
   if (pickedType && items.some(i => typeOf(i.id) === pickedType)) show(pickedType);
   const again = shownApp || pickedApp;                                     // the App last explained stays explained when Thalia redraws

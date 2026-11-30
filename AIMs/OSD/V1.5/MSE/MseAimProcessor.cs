@@ -287,12 +287,13 @@ public sealed class MseAimProcessor : IAimProcessor
         }
         Member At(Member m, SpatialAttitude? a) => m with { Place = Placement(a) ?? m.Place };
 
-        // Where a member goes is the command's amount: a position and an orientation; none is not guessed.
+        // Where a member goes is the command's amount: a position, an orientation or a time, none guessed. A move states only the parts that change (as in Audio Scene Editing, M3282
+        // UCM-1): the others keep what the member has (2026-11-30).
         if (data.MovedObjects is { Objects.Count: > 0 } moved)
             foreach (var e in moved.Objects)
             {
-                if (Amounts.PlaceProblem(e.NewSpatialAttitude) is { } problem) { report.Failed("MovedObjects", e.ObjectID?.ObjectID, problem); continue; }
-                Replace("MovedObjects", e.ObjectID?.ObjectID, m => At(m, e.NewSpatialAttitude));
+                if (Amounts.ChangeProblem(e.NewSpatialAttitude) is { } problem) { report.Failed("MovedObjects", e.ObjectID?.ObjectID, problem); continue; }
+                Replace("MovedObjects", e.ObjectID?.ObjectID, m => At(m, Amounts.Merged(e.NewSpatialAttitude!, m.Place)));
             }
         if (data.ChangedObjects is { Objects.Count: > 0 } changes)
             foreach (var e in changes.Objects)
@@ -430,5 +431,7 @@ public sealed class MseAimProcessor : IAimProcessor
     private static JsonNode? Node(object value) => JsonNode.Parse(MpaiJson.ToJson(value));
 
     private static SpaceTime? Placement(SpatialAttitude? attitude) =>
-        attitude is null ? null : new SpaceTime { SpatialAttitude1 = attitude };
+        attitude is null ? null
+        : attitude.SpatialAttitudeTime is { } time ? new SpaceTime { SpatialAttitude1 = attitude, Time = time }     // stated for a time: that time is when the member sounds (as in Audio Scene Editing)
+        : new SpaceTime { SpatialAttitude1 = attitude };
 }

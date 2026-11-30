@@ -437,26 +437,10 @@ public sealed class AseAimProcessor : IAimProcessor
         if (Amounts.ChangeProblem(attitude) is { } problem) { report.Failed(action, id, problem); return; }
         var before = id is null ? null : _ase.PlacementOf(_open!, id);
         if (id is null || before is null) { report.Failed(action, id, "the open Scene has no such member"); return; }
-        var result = _ase.ReplaceInBasicScene(_open!, id, Placement(Merged(attitude!, before)));
+        var result = _ase.ReplaceInBasicScene(_open!, id, Placement(Amounts.Merged(attitude!, before)));
         if (result is null) { report.Failed(action, id, "the open Scene has no such member"); return; }
         _open = result.AssetId;
         report.Done(action, id, N(_open));
-    }
-
-    // The attitude the member is to have: what the command states, and for what it does not state what the member has.
-    private static SpatialAttitude Merged(SpatialAttitude change, SpaceTime before)
-    {
-        var old = before.SpatialAttitude1;
-        return new SpatialAttitude
-        {
-            Header = change.Header, MInstanceID = change.MInstanceID ?? old?.MInstanceID, UEnvironmentID = change.UEnvironmentID ?? old?.UEnvironmentID,
-            ObjectSpatialAttitudeID = string.IsNullOrEmpty(change.ObjectSpatialAttitudeID) ? old?.ObjectSpatialAttitudeID ?? "" : change.ObjectSpatialAttitudeID,
-            SpatialAttitudeTime = change.SpatialAttitudeTime ?? (before.Time is { SimpleTimeData.Count: > 0 } ? before.Time : null),
-            General = change.General ?? old?.General,
-            Position = change.PositionStated ? change.Position : old?.Position ?? new Position(),
-            Orientation = change.OrientationStated ? change.Orientation : old?.Orientation ?? new Orientation(),
-            DataXMData = change.DataXMData ?? old?.DataXMData, DescrMetadata = change.DescrMetadata ?? old?.DescrMetadata
-        };
     }
 
     // PLAYING (the author, 2026/11/02: "play clip777"): the Module does not play - the User Agent has the loudspeakers. It says which it is to play: the open Scene (named, or "stage", the name

@@ -220,6 +220,39 @@ public class AsmNamesTests
         Assert.Empty(module.Said.SelectMany(KeysIn));
     }
 
+    // ---- a move states only the parts that change (2026-11-30: "set duration of speech1 to 5 to 10" was refused by Speech Scene Editing) ----------------------
+
+    [Fact]
+    public async Task AMoveThatStatesOnlyTheTimeKeepsThePlaceInEverySceneEditor()
+    {
+        using var module = new Module();
+        const string seconds = """{ "Header": "OSD-STM-V1.5", "SimpleTimeID": "time", "SimpleTimeData": [ { "FlagsByte": 0, "StartTime": 5, "EndTime": 10, "AccuracyMode": "single", "AccuracyPlusMinus": 0, "TimeType": false, "TimeUnit": "00" } ] }""";
+        string TimeOnly(string name) => $$"""{ "Header": "CAE-UCM-V1.0", "UserCommandID": "t1", "UserCommandTime": {{TimeJson}}, "UserCommandRQ": { "MovedObjects": { "Objects": [ { "ObjectID": "{{name}}", "NewSpatialAttitude": { "SpatialAttitudeTime": {{seconds}} } } ] } } }""";
+
+        // Speech Scene Editing: a speech segment placed at x 3, then given a time only
+        await module.Give(module.Soe, (module.SoeIn, Forms.Acquire(MpaiJson.ToJson(Speech("hello", 1)))));
+        var sse = module.NewSse();
+        var placed = await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { AddedObjects = new ObjectPlacements { ObjectID = "dialogue", Objects = [Put("hello", 3)] } }))));
+        { var rs = Report(placed, module.SseReport); Assert.True(rs.Outcome == "Done", MpaiJson.ToJson(rs.Actions)); }
+        var timed = await module.Give(sse, (module.SseCommand, TimeOnly("hello")));
+        { var rs = Report(timed, module.SseReport); Assert.True(rs.Outcome == "Done", MpaiJson.ToJson(rs.Actions)); }
+        var scene = timed.Ports[module.SseOut];
+        Assert.Contains("\"StartTime\":5", scene.Replace(" ", ""));
+        Assert.Contains("[3,2,0]", scene.Replace(" ", ""));                  // the place it had
+
+        // Multimodal Scene Editing: the same for a member of a Multimodal Scene
+        var mse = module.NewMse();
+        await module.Give(mse, (module.MseScene1, Forms.Asd(new BasicAudioSceneDescriptors { MInstanceID = "ASM", BasicAudioSceneDescriptorsID = "stage", BASSpaceTime = new SpaceTime() })),
+                               (module.MseScene2, Forms.Ssd(new BasicSpeechSceneDescriptors { MInstanceID = "ASM", BasicSpeechSceneDescriptorsID = "dialogue" })));
+        var mixed = await module.Give(mse, (module.MseCommand, Json_(Command(new UserCommandRQ { AddedObjects = new ObjectPlacements { ObjectID = "mix", Objects = [Put("stage", 1), Put("dialogue", 4)] } }))));
+        { var rs = Report(mixed, module.MseReport); Assert.True(rs.Outcome == "Done", MpaiJson.ToJson(rs.Actions)); }
+        var moved = await module.Give(mse, (module.MseCommand, TimeOnly("dialogue")));
+        { var rs = Report(moved, module.MseReport); Assert.True(rs.Outcome == "Done", MpaiJson.ToJson(rs.Actions)); }
+        var mix = moved.Ports[module.MseOut].Replace(" ", "");
+        Assert.Contains("\"StartTime\":5", mix);
+        Assert.Contains("[4,2,0]", mix);
+    }
+
     // ---- an amount is a number the command carries -------------------------------------------------------------------------
 
     [Fact]

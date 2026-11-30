@@ -290,12 +290,13 @@ public sealed class SseAimProcessor : IAimProcessor
         BasicSpeechSceneItem At(BasicSpeechSceneItem i, SpatialAttitude? a) =>
             new() { SpeechObject = i.SpeechObject, UserPoV = i.UserPoV, ObjectSpaceTime = Placement(a) ?? i.ObjectSpaceTime };
 
-        // Where a member goes is the command's amount: a position and an orientation; none is not guessed.
+        // Where a member goes is the command's amount: a position, an orientation or a time, none guessed. A move states only the parts that change (as in Audio Scene Editing, M3282
+        // UCM-1): the others keep what the member has (2026-11-30).
         if (data.MovedObjects is { Objects.Count: > 0 } moved)
             foreach (var entry in moved.Objects)
             {
-                if (Amounts.PlaceProblem(entry.NewSpatialAttitude) is { } problem) { report.Failed("MovedObjects", IdOf(entry.ObjectID), problem); continue; }
-                Replace("MovedObjects", entry.ObjectID, i => At(i, entry.NewSpatialAttitude));
+                if (Amounts.ChangeProblem(entry.NewSpatialAttitude) is { } problem) { report.Failed("MovedObjects", IdOf(entry.ObjectID), problem); continue; }
+                Replace("MovedObjects", entry.ObjectID, i => At(i, Amounts.Merged(entry.NewSpatialAttitude!, i.ObjectSpaceTime)));
             }
         if (data.ChangedObjects is { Objects.Count: > 0 } changes)
             foreach (var entry in changes.Objects)
@@ -410,7 +411,9 @@ public sealed class SseAimProcessor : IAimProcessor
     private static PointOfView Origin() => new() { PointOfViewID = Guid.NewGuid().ToString(), CartPosition = [0, 0, 0], Orientation = [0, 0, 0] };
 
     private static SpaceTime? Placement(SpatialAttitude? attitude) =>
-        attitude is null ? null : new SpaceTime { SpatialAttitude1 = attitude };
+        attitude is null ? null
+        : attitude.SpatialAttitudeTime is { } time ? new SpaceTime { SpatialAttitude1 = attitude, Time = time }     // stated for a time: that time is when the member sounds (as in Audio Scene Editing)
+        : new SpaceTime { SpatialAttitude1 = attitude };
 
     private static string? IdOf(ManagedObject? managed) =>
         managed is null ? null

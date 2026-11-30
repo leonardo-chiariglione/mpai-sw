@@ -203,6 +203,23 @@ public static class Amounts
         : !attitude.PositionStated && !attitude.OrientationStated && attitude.SpatialAttitudeTime is null ? "the new Spatial Attitude states nothing: a position, an orientation or a time is required"
         : attitude.PositionStated && !(attitude.Position.CartPosition is { Length: >= 3 } || attitude.Position.SpherPosition is { Length: >= 3 }) ? "the position needs its coordinates (three numbers)"
         : null;
+
+    // THE ATTITUDE A MEMBER IS TO HAVE after a move or a change that states only the parts that change (M3282 UCM-1): what the command states, and for what it does not state what the member
+    // has in the Scene. One rule for every Scene Editing AIM (2026-11-30: Speech and Multimodal Scene Editing required a full position, so "play speech1 from 5 s to 10 s" was refused there).
+    public static SpatialAttitude Merged(SpatialAttitude change, SpaceTime? before)
+    {
+        var old = before?.SpatialAttitude1;
+        return new SpatialAttitude
+        {
+            Header = change.Header, MInstanceID = change.MInstanceID ?? old?.MInstanceID, UEnvironmentID = change.UEnvironmentID ?? old?.UEnvironmentID,
+            ObjectSpatialAttitudeID = string.IsNullOrEmpty(change.ObjectSpatialAttitudeID) ? old?.ObjectSpatialAttitudeID ?? "" : change.ObjectSpatialAttitudeID,
+            SpatialAttitudeTime = change.SpatialAttitudeTime ?? (before?.Time is { SimpleTimeData.Count: > 0 } ? before.Time : null),
+            General = change.General ?? old?.General,
+            Position = change.PositionStated ? change.Position : old?.Position ?? new Position(),
+            Orientation = change.OrientationStated ? change.Orientation : old?.Orientation ?? new Orientation(),
+            DataXMData = change.DataXMData ?? old?.DataXMData, DescrMetadata = change.DescrMetadata ?? old?.DescrMetadata
+        };
+    }
 }
 
 public sealed class ObjectPlacement
