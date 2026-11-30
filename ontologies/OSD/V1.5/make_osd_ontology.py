@@ -26,7 +26,7 @@ WEB = 'https://mpai.community/standards/mpai-osd/v1-5/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
 SCH = 'https://schemas.mpai.community/OSD/V1.5/data/'
 TFA = 'https://mpai.community/standards/mpai-tfa/'
-EXT = {'time': 'http://www.w3.org/2006/time#', 'sosa': 'http://www.w3.org/ns/sosa/', 'geo': 'http://www.opengis.net/ont/geosparql#'}
+EXT = {'aif': HOST + '/AIF/V3.0/aif#', 'time': 'http://www.w3.org/2006/time#', 'sosa': 'http://www.w3.org/ns/sosa/', 'geo': 'http://www.opengis.net/ont/geosparql#'}
 CHOICE = 'MPAI choice'
 
 PAGES = {p['slug']: p for p in json.load(open(os.path.join(HERE, 'sources', 'osd-pages.json'), encoding='utf-8'))['pages']}
@@ -227,6 +227,48 @@ INDIVIDUALS = [(i, n, c, d, s, h, ([('closerThan', 'ProximityLevel' + ORDER['Pro
                                    [('higherThan', 'SalienceLevel' + re.sub(r'[^A-Za-z0-9]', '', ORDER['SalienceLevel'][ORDER['SalienceLevel'].index(n) + 1].title()))] if c == ['SalienceLevel'] and n in ORDER['SalienceLevel'][:-1] else x), m)
                for i, n, c, d, s, h, x, m in INDIVIDUALS]
 
+# ---- the AIMs (2026-11-30, the author: "build the OSD ontology"): from the 45 AIM schemas and the AIM pages read into sources\osd-aim-pages.json
+AIMWEB = WEB + 'ai-modules/'
+AIMSCH = 'https://schemas.mpai.community/OSD/V1.5/AIMs/'
+AIMPAGES = json.load(open(os.path.join(HERE, 'sources', 'osd-aim-pages.json'), encoding='utf-8'))['pages']
+APAGE = {p['slug']: p for p in AIMPAGES[1:] if p['status'] == 'publish'}
+SLUG = {'3DModelEventDescription': '3d-model-event-description', '3DModelSceneDescription': '3d-model-scene-description', 'Basic3DModelSceneDescription': 'basic-3d-model-scene-description',
+        'BasicLiDARSceneDescription': 'basic-lidar-scene-description', 'IDReconciliation': 'identity-reconciliation', 'LiDAREventDescription': 'lidar-event-description',
+        'LiDARSceneDescription': 'lidar-scene-description', 'BasicRADARSceneDescription': 'basic-radar-scene-description', 'RADAREventDescription': 'radar-event-description',
+        'RADARSceneDescription': 'radar-scene-description', 'MultimodalAlignment': 'audio-visual-alignment', 'MultimodalSceneDemultiplexing': 'multimodal-scene-demultiplexing-2'}
+def aimtext(p): return re.sub(r'\s+', ' ', p['text'].replace('‑', '-')).strip()
+def aimdef(p):
+    t = aimtext(p)
+    if '1 Functions' not in t: return None
+    d = t.split('1 Functions', 1)[1].split(' Receives ')[0].split(' 2 Reference')[0].strip()
+    d = d[:700].rsplit('. ', 1)[0] + '.' if len(d) > 700 else d
+    return d[:-1].rstrip() + '.' if d.endswith(':') else d
+AIMS, AIMFIND = [], []
+NOTE = {c[6]: c[1] for c in CLASSES if c[6]}
+for f in sorted(os.listdir(os.path.join(HERE, '..', '..', '..', 'schemas', 'OSD', 'V1.5', 'AIMs'))):
+    k = f[:-5]
+    s = json.load(open(os.path.join(HERE, '..', '..', '..', 'schemas', 'OSD', 'V1.5', 'AIMs', f), encoding='utf-8'))
+    acr = s['AIMType'].rsplit('-V', 1)[0]
+    subs = [x['AIMType'].rsplit('-V', 1)[0] for x in (s.get('SubAIMs') or [])]
+    slug = SLUG.get(k, re.sub(r'(?<=[a-z])(?=[A-Z])', '-', k).lower())
+    p = APAGE.get(slug)
+    d = aimdef(p) if p else None
+    desc = s.get('Description', '')
+    if not d: d = desc if ' see http' not in desc else desc.split(':', 1)[0] + '.'
+    name = desc.split(':', 1)[0] if ':' in desc[:60] else re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', k)
+    onpage = re.findall(r'\((OSD-[A-Z0-9]{3})\)', aimtext(p)[:900]) if p else []
+    if p and onpage and onpage[0] != acr: AIMFIND.append(f'{name}: {onpage[0]} on its page, {acr} in its schema')
+    io = {dr: [x.rsplit('-V', 1)[0] for q in s.get('ExternalPorts', []) if q.get('Direction') == dr for x in (q.get('DataType') if isinstance(q.get('DataType'), list) else [q.get('DataType')]) if x] for dr in ('Input', 'Output')}
+    AIMS.append(dict(id=re.sub(r'[^A-Za-z0-9]', '', k) + 'AIM', name=name, acr=acr, subs=subs, d=d, src=AIMWEB + slug + '/' if p else AIMSCH + f, holder=AIMSCH + f, io=io, page=bool(p)))
+    cls(AIMS[-1]['id'], name, ['aif:CompositeAIM' if subs else 'aif:BasicAIM'], d, AIMS[-1]['src'], AIMSCH + f, acr)
+AIMIDS = {a['id'] for a in AIMS}
+TABLE = re.findall(r'\n(OSD-[A-Z0-9]{3})\n([^\n]+?) ?\nX', AIMPAGES[0]['text'])
+NOSCHEMA = [f'{n.strip()} ({a})' for a, n in TABLE if a not in {x['acr'] for x in AIMS}]
+BOLD = re.findall(r'<strong>(OSD-[A-Z0-9]{3})</strong>', AIMPAGES[0]['html'])
+NOTBOLD = [f'{x["name"]} ({x["acr"]})' for x in AIMS if x['subs'] and x['acr'] in {a for a, n in TABLE} and x['acr'] not in BOLD]
+SEEONLY = sum(1 for f in os.listdir(os.path.join(HERE, '..', '..', '..', 'schemas', 'OSD', 'V1.5', 'AIMs')) if ' see http' in json.load(open(os.path.join(HERE, '..', '..', '..', 'schemas', 'OSD', 'V1.5', 'AIMs', f), encoding='utf-8')).get('Description', ''))
+NOTINTABLE = [f'{x["name"]} ({x["acr"]})' for x in AIMS if x['acr'] not in {a for a, n in TABLE}]
+
 # ---- what the ontology found in the pages and schemas of MPAI-OSD V1.5 (in the chapter; nothing is changed)
 FINDINGS = [
     ('Pages', 'Two empty pages "Template" and "Template 2" are published among the Data Types; Space-Time and Temporal Cue are published twice (space-time-2, temporal-cue-2 - the latter defined as a spatial cue); Bounding Box is published both among the Data Types and at the root of V1.5.'),
@@ -237,6 +279,11 @@ FINDINGS = [
     ('Coordinate systems', 'The Definitions define two (Cartesian, Spherical); the schema CoordinateTypes has five (Cartesian, Spherical, Cylindrical, Geodetic, Toroidal); Spatial Cue writes "Geodesic" for Geodetic.'),
     ('Terms of other Standards', 'Avatar, Avatar Model, Portable Avatar, Face and Body Descriptors are in the Definitions of MPAI-OSD but are specified by MPAI-PAF; the Qualifier is specified by MPAI-TFA. This ontology does not define them; the ontology of MPAI-PAF will.'),
     ('AI Workflows', 'MPAI-OSD V1.5 has a chapter AI Workflows and the Selector selects "operating values of an AIW or AIM"; MPAI-AIF V3.0 has no AI Workflows.'),
+    ('AIM acronyms', 'The page and the schema of an AIM give different acronyms: ' + '; '.join(AIMFIND) + '. The ontology follows the schemas.'),
+    ('AIMs without a page', ', '.join(f'{a["name"]} ({a["acr"]})' for a in AIMS if not a['page']) + ' have a schema and no page; their definition is the Description of the schema.'),
+    ('AI Modules table', 'Table 1 of the AI Modules page lists ' + ', '.join(NOSCHEMA) + ', which have no schema, and does not list ' + ', '.join(NOTINTABLE) + '; it says the Composite AIMs are in bold, but only ' + ' and '.join(BOLD) + ' are: ' + ', '.join(NOTBOLD) + ' are Composite and not bold.'),
+    ('AIM pages', 'Audio Scene Description has two draft copies (42895, 42896) beside its page; Multimodal Scene Multiplexing has two published pages (multimodal-scene-multiplexing, multimodal-scene-multiplexing-2); Multimodal Scene Demultiplexing is published as multimodal-scene-demultiplexing-2; Multimodal Alignment (OSD-MAL) has the page Audio-Visual Alignment (OSD-AVA), which aligns Speech, Audio, 3D Model and Visual Objects while the schema aligns Speech, Audio, Visual and LiDAR Objects; the Offline Map Scene Description page writes its acronym "OSDOSD-OMS#8209;OSD".'),
+    ('AIM schemas', f'{SEEONLY} of the {len(AIMS)} AIM schemas describe the AIM only by a link to the AI Modules page ("see https://...").'),
 ]
 
 
@@ -247,7 +294,8 @@ def ttl():
     out = [f'@prefix osd: <{BASE}> .'] + [f'@prefix {k}: <{v}> .' for k, v in EXT.items()] + ['@prefix owl: <http://www.w3.org/2002/07/owl#> .', '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .',
            '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
            f'<{BASE[:-1]}> a owl:Ontology ; rdfs:label "Ontology of MPAI-OSD V1.5"@en ; owl:versionIRI <{BASE[:-1]}> ; owl:versionInfo "1.5" ;',
-           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MPAI-OSD V1.5, chapter Ontology. Every element has its source; elements marked MPAI choice say why. W3C OWL-Time, SOSA and OGC GeoSPARQL terms are referenced by their identifiers."@en .', '']
+           f'    owl:imports <{EXT["aif"][:-1]}> ;',
+           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MPAI-OSD V1.5, chapter Ontology. It imports the ontology of MPAI-AIF V3.0 (the AIMs). Every element has its source; elements marked MPAI choice say why. W3C OWL-Time, SOSA and OGC GeoSPARQL terms are referenced by their identifiers."@en .', '']
     def q(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"@en'
     def lit(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
     def src(s): return f'<{s}>' if s.startswith('http') else q(s)
@@ -279,8 +327,8 @@ def owl():
           'skos': 'http://www.w3.org/2004/02/skos/core#', 'dcterms': 'http://purl.org/dc/terms/', 'osd': BASE}
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rdf:RDF ' + ' '.join(f'xmlns:{k}="{v}"' for k, v in ns.items()) + '>',
            f'  <owl:Ontology rdf:about="{BASE[:-1]}">', '    <rdfs:label xml:lang="en">Ontology of MPAI-OSD V1.5</rdfs:label>',
-           f'    <owl:versionIRI rdf:resource="{BASE[:-1]}"/>', '    <owl:versionInfo>1.5</owl:versionInfo>', f'    <dcterms:source rdf:resource="{WEB}"/>',
-           '    <rdfs:comment xml:lang="en">Specified by MPAI-OSD V1.5, chapter Ontology. Every element has its source; elements marked MPAI choice say why. W3C OWL-Time, SOSA and OGC GeoSPARQL terms are referenced by their identifiers.</rdfs:comment>',
+           f'    <owl:versionIRI rdf:resource="{BASE[:-1]}"/>', '    <owl:versionInfo>1.5</owl:versionInfo>', f'    <owl:imports rdf:resource="{EXT["aif"][:-1]}"/>', f'    <dcterms:source rdf:resource="{WEB}"/>',
+           '    <rdfs:comment xml:lang="en">Specified by MPAI-OSD V1.5, chapter Ontology. It imports the ontology of MPAI-AIF V3.0 (the AIMs). Every element has its source; elements marked MPAI choice say why. W3C OWL-Time, SOSA and OGC GeoSPARQL terms are referenced by their identifiers.</rdfs:comment>',
            '  </owl:Ontology>']
     def common(name, d, s, h, m):
         lines = [f'    <rdfs:label xml:lang="en">{x(name)}</rdfs:label>', f'    <skos:definition xml:lang="en">{x(d)}</skos:definition>',
@@ -307,13 +355,14 @@ def chapter():
     e = html.escape
     name = {c[0]: c[1] for c in CLASSES}
     EXTNAME = {'sosa:Observation': 'SOSA Observation', 'geo:Feature': 'GeoSPARQL Feature', 'geo:Geometry': 'GeoSPARQL Geometry',
-               'time:TemporalPosition': 'OWL-Time Temporal Position', 'time:TemporalEntity': 'OWL-Time Temporal Entity'}
+               'time:TemporalPosition': 'OWL-Time Temporal Position', 'time:TemporalEntity': 'OWL-Time Temporal Entity',
+               'aif:CompositeAIM': 'MPAI-AIF Composite AIM', 'aif:BasicAIM': 'MPAI-AIF Basic AIM'}
     def nm(x):
         if x is None: return 'any'
         return f'<a href="{e(ref(x))}">{e(EXTNAME.get(x, x))}</a>' if ':' in x and x.split(':')[0] in EXT else e(name.get(x, x))
     def src(s):
         if not s.startswith('http'): return e(s)
-        label = {DEF: 'Definitions', TFA: 'MPAI-TFA'}.get(s) or s.replace(DT, '').strip('/').replace('-', ' ').title()
+        label = {DEF: 'Definitions', TFA: 'MPAI-TFA'}.get(s) or (s.rsplit('/', 1)[-1] if s.startswith(AIMSCH) else s.replace(DT, '').replace(AIMWEB, '').strip('/').replace('-', ' ').title())
         return f'<a href="{e(s)}">{e(label)}</a>'
     def match(m): return '; '.join(nm(o) for _, o in m)
     def table(caption, head, rows):
@@ -323,19 +372,20 @@ def chapter():
     medium = {'Medium'} | {m[0] for m in MEDIA}
     values = {v[0] for v in VALUES}
     kinds = {'PerceptibleEntity', 'BasicPerceptibleEntity', 'BasicObject', 'Object', 'BasicSceneDescriptors', 'SceneDescriptors', 'BasicSceneGeometry', 'SceneGeometry', 'BasicEventDescriptors', 'EventDescriptors', 'EnhancedSceneDescriptors'}
-    parts = ['<p>MPAI-OSD V1.5 specifies the ontology of Table 1 to Table 6: the terms of its Definitions, the kinds and the media of its Data Types, the concepts of space and time, '
-             'what is said about Objects and Scenes, their relations, and the values of the schemas that name concepts. '
+    parts = ['<p>MPAI-OSD V1.5 specifies the ontology of Table 1 to Table 8: the terms of its Definitions, the kinds and the media of its Data Types, the concepts of space and time, '
+             'what is said about Objects and Scenes, their relations, the values of the schemas that name concepts, and its AIMs. '
              'Every element has a definition, the source of that definition in this Technical Specification and, where it has one, the Data Type of MPAI-OSD V1.5 that carries it. '
              'An element marked <em>MPAI choice</em> has no definition of its own in this Technical Specification; the reason is given.</p>',
              '<p>Most Data Types of MPAI-OSD are one pattern repeated over the media: Basic Object, Object, Basic Scene Descriptors, Scene Descriptors, Basic Scene Geometry, '
              'Scene Geometry and Event Descriptors of Audio, Speech, Visual, 3D Model, LiDAR, RADAR, Ultrasound, Offline Map and Multimodal. The ontology says it as two axes: '
              'Table 3 gives each such Data Type as a kind (Table 2) and a medium. Avatar, Portable Avatar, Face and Body Descriptors, which the Definitions list, are specified by '
              'MPAI-PAF and are not defined here; the Qualifier is specified by MPAI-TFA. Where a W3C or OGC ontology has a close concept - OWL-Time, SOSA, GeoSPARQL - it is referenced '
-             'by its identifier.</p>',
+             'by its identifier. The AIMs are Composite or Basic AIMs of MPAI-AIF V3.0: this ontology imports the <a href="https://mpai.community/standards/mpai-aif/v3-0/ontology/">ontology of MPAI-AIF</a>. '
+             'The Sub-AIMs that other Standards specify (MPAI-MMC, MPAI-PAF, CAE-USC, CAE-ASM, MPAI-CVE) are given by their acronyms, because the ontologies of those Standards import this one.</p>',
              f'<p>The ontology in OWL is at <a href="{BASE[:-1]}.owl">{BASE[:-1]}.owl</a> (RDF/XML) and, the same in Turtle, at <a href="{BASE[:-1]}.ttl">{BASE[:-1]}.ttl</a>; '
              'this page and those files say the same thing. Other Standards reference its elements by their identifiers, which begin with ' + e(BASE) + '.</p>']
     parts.append(table('Table 1 – The terms of the Definitions and the media', ['Class', 'Is a', 'Definition', 'Source', 'Close to'],
-                       [[e(n), ', '.join(nm(p) for p in ps), e(d), src(s), match(m)] for c, n, ps, d, s, h, no, m in CLASSES if c not in pattern | values | kinds and (s == DEF or c in medium or c == 'Qualifier' or c == 'Location')]))
+                       [[e(n), ', '.join(nm(p) for p in ps), e(d), src(s), match(m)] for c, n, ps, d, s, h, no, m in CLASSES if c not in pattern | values | kinds | AIMIDS and (s == DEF or c in medium or c == 'Qualifier' or c == 'Location')]))
     parts.append(table('Table 2 – The kinds of Data Types', ['Class', 'Is a', 'Definition', 'Source'],
                        [[e(n), ', '.join(nm(p) for p in ps), e(d), src(s)] for c, n, ps, d, s, h, no, m in CLASSES if c in kinds]))
     media_order = [m[0] for m in MEDIA]
@@ -350,11 +400,14 @@ def chapter():
     parts.append(table('Table 3 – The Data Types of the pattern: medium x kind (their acronyms)', ['Medium'] + [name[k] for k in kind_order], grid))
     parts.append(table('Table 4 – Space, time and what is said about Objects and Scenes', ['Class', 'Is a', 'Definition', 'Source', 'Close to'],
                        [[e(n), ', '.join(nm(p) for p in ps), e(d), src(s), match(m)] for c, n, ps, d, s, h, no, m in CLASSES
-                        if c not in pattern | values | kinds | medium and not (s == DEF and c != 'CoordinateSystem') and c not in ('Qualifier', 'Location')]))
+                        if c not in pattern | values | kinds | medium | AIMIDS and not (s == DEF and c != 'CoordinateSystem') and c not in ('Qualifier', 'Location')]))
     parts.append(table('Table 5 – The relations', ['Relation', 'From', 'To', 'Definition', 'Source'],
                        [[e(n), nm(dm), nm(rg), e(d), src(s)] for rid, n, dm, rg, d, s, h in RELATIONS]))
     parts.append(table('Table 6 – The values', ['Value', 'Is a', 'Definition'], [[e(n), nm(c[0]), e(d)] for iid, n, c, d, s, h, x, m in INDIVIDUALS]))
-    parts.append(table('Table 7 – What the ontology found in the pages and schemas of MPAI-OSD V1.5', ['Element', 'Finding'], [[e(a), e(b)] for a, b in FINDINGS]))
+    io = lambda a: '<br/>'.join(f'<em>{dr}</em>: ' + ', '.join(e(NOTE.get(x, x) + (f' ({x})' if x in NOTE else '')) for x in dict.fromkeys(a['io'][dr])) for dr in ('Input', 'Output'))
+    parts.append(table('Table 7 – The AIMs', ['AIM', 'Is a', 'Function', 'Source', 'Sub-AIMs', 'Data Types at its Ports'],
+                       [[e(a['name']) + f' ({e(a["acr"])})', nm('aif:CompositeAIM' if a['subs'] else 'aif:BasicAIM'), e(a['d']), src(a['src']), e(', '.join(a['subs'])), io(a)] for a in sorted(AIMS, key=lambda a: a['name'])]))
+    parts.append(table('Table 8 – What the ontology found in the pages and schemas of MPAI-OSD V1.5', ['Element', 'Finding'], [[e(a), e(b)] for a, b in FINDINGS]))
     return '\n'.join(parts)
 
 

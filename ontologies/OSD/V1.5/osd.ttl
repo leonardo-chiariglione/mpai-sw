@@ -1,4 +1,5 @@
 @prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
@@ -8,7 +9,8 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://ontologies.mpai.community/OSD/V1.5/osd> a owl:Ontology ; rdfs:label "Ontology of MPAI-OSD V1.5"@en ; owl:versionIRI <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:versionInfo "1.5" ;
-    dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/> ; rdfs:comment "Specified by MPAI-OSD V1.5, chapter Ontology. Every element has its source; elements marked MPAI choice say why. W3C OWL-Time, SOSA and OGC GeoSPARQL terms are referenced by their identifiers."@en .
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ;
+    dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/> ; rdfs:comment "Specified by MPAI-OSD V1.5, chapter Ontology. It imports the ontology of MPAI-AIF V3.0 (the AIMs). Every element has its source; elements marked MPAI choice say why. W3C OWL-Time, SOSA and OGC GeoSPARQL terms are referenced by their identifiers."@en .
 
 osd:Data a owl:Class ; rdfs:label "Data"@en ; skos:definition "Information in digital form."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/definitions/> .
 osd:DataFormat a owl:Class ; rdfs:label "Data Format"@en ; skos:definition "A specific digital representation of Data."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/definitions/> .
@@ -608,6 +610,186 @@ osd:ReferenceFrame a owl:Class ; rdfs:label "Reference Frame"@en ; skos:definiti
     rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/data/SpatialCue.json> .
 osd:AudioRenderingMode a owl:Class ; rdfs:label "Audio Rendering Mode"@en ; skos:definition "How an Audio Scene is rendered."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-descriptors/> ;
     rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json> .
+osd:3DModelEventDescriptionAIM a owl:Class ; rdfs:label "3D Model Event Description"@en ; skos:definition "The 3D Model Event Description (OSD-3ED) AIM produces the Descriptors of a 3D Model Event from a sequence of 3D Model Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/3d-model-event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-3ED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/3DModelEventDescription.json> .
+osd:3DModelSceneDescriptionAIM a owl:Class ; rdfs:label "3D Model Scene Description"@en ; skos:definition "The 3D Model Scene Description (OSD-3SD) AIM receives 3D Model Objects, the Descriptors of the Scene the Objects belong to, and their Space-Time information as inputs and produces the Descriptors of a Scene composed of 3D Model Objects and Scenes. The OSD-3SD AIM may also produce an Alert conveying information on potential anomalies in the input 3D Model Objects."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/3d-model-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-3SD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/3DModelSceneDescription.json> .
+osd:AccessControlRegistrationAIM a owl:Class ; rdfs:label "Access Control Registration"@en ; skos:definition "The Access Control Registration (OSD-ACR) AIM enrols a User for access control by face and speech. From the captured Face Object and Speech Object it produces the Face Descriptors and the Speech Descriptors Object of the User and records them, under the User Name, in the gallery of enrolled Users that Multimodal Access Control (OSD-MAC) reads. A Portable Avatar confirms the enrolment aloud."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/access-control-registration/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "OSD-ACR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/AccessControlRegistration.json> .
+osd:AudioEventDescriptionAIM a owl:Class ; rdfs:label "Audio Event Description"@en ; skos:definition "The Audio Event Description (OSD-AED) AIM produces the Descriptors of an Audio Event from a sequence of Audio Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/audio-event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-AED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/AudioEventDescription.json> .
+osd:AudioSceneDescriptionAIM a owl:Class ; rdfs:label "Audio Scene Description"@en ; skos:definition "The Audio Scene Description (OSD-ASD) AIM receives Audio Objects, the Descriptors of the Scene the Objects belong to, and their Space-Time information as inputs and produces the Descriptors of a Scene composed of Audio Objects and Scenes. The OSD-ASD AIM may also produce an Alert conveying information on potential anomalies in the input Audio Model Objects."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/audio-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-ASD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/AudioSceneDescription.json> .
+osd:Basic3DModelSceneDescriptionAIM a owl:Class ; rdfs:label "Basic 3D Model Scene Description"@en ; skos:definition "The Basic 3D Model Scene Description (OSD-B3D) AIM receives 3D Model Objects and their Space-Time information and produces the Descriptors of a Scene composed of 3D Model Objects and optionally an Alert."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-3d-model-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-B3S" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/Basic3DModelSceneDescription.json> .
+osd:BasicAudioSceneDescriptionAIM a owl:Class ; rdfs:label "Basic Audio Scene Description"@en ; skos:definition "The Basic Audio Scene Description (OSD-BAS) AIM describes the acquired Basic Audio Object as Basic Audio Scene Descriptors. It raises an Alert when what it describes warrants one, without waiting for integration. Spatial Attitude and Basic Environment Descriptors are optional inputs, so that the same AIM serves applications that have something to connect to them and applications that do not."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-audio-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BAS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicAudioSceneDescription.json> .
+osd:BasicLiDARSceneDescriptionAIM a owl:Class ; rdfs:label "Basic LiDAR Scene Description"@en ; skos:definition "The Basic LiDAR Scene Description (OSD-BLS) AIM describes the acquired Basic LiDAR Object as Basic LiDAR Scene Descriptors. It raises an Alert when what it describes warrants one, without waiting for integration. Spatial Attitude and Basic Environment Descriptors are optional inputs, so that the same AIM serves applications that have something to connect to them and applications that do not."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-lidar-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BLS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicLiDARSceneDescription.json> .
+osd:BasicMultimodalSceneDescriptionAIM a owl:Class ; rdfs:label "Basic Multimodal Scene Description"@en ; skos:definition "The Basic Multimodal Scene Description (OSD-BMS) AIM describes a multimodal scene from its Multimodal Object, its Basic Audio Object and its Basic Visual Object, and extracts from it the speech of the input, the Speech Object of the participant, the Face Object, the Face Descriptors and the Body Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-multimodal-scene-description/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "OSD-BMS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicMultimodalSceneDescription.json> .
+osd:BasicMultimodalSceneEditingAIM a owl:Class ; rdfs:label "Basic Multimodal Scene Editing"@en ; skos:definition "Basic Multimodal Scene Editing: Basic Scenes and Basic Objects of at least two media - Audio, Visual, Speech, LiDAR, 3D Model, RADAR, Ultrasound, Offline Map - composed into a Basic Multimodal Scene (a voice over music is a BMS of a BAS and a BSS, or of a BAO and a BSO). It is Multimodal Scene Editing (OSD-MSE) working on the Basic Scenes and Basic Objects: each of its two Scene Ports takes a Basic Scene of any medium, each of its two Object Ports a Basic Object of any medium, and the User Command (with the User PoV, optional) places, moves, changes and removes them in the one open Basic Multimodal Scene; the User Command with its response leaves on the second output."@en ; dcterms:source <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicMultimodalSceneEditing.json> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BME" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicMultimodalSceneEditing.json> .
+osd:BasicMultimodalSceneMultiplexingAIM a owl:Class ; rdfs:label "Basic Multimodal Scene Multiplexing"@en ; skos:definition "Basic Multimodal Scene Multiplexing: multiplexes the Basic Speech, Audio and Visual Objects of a Scene, with the Speech, Audio and Visual Scene Geometries and the Space-Time of the Scene, into the Basic Multimodal Scene Descriptors of the Scene. It is the counterpart of Multimodal Scene Demultiplexing (OSD-MDX)."@en ; dcterms:source <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicMultimodalSceneMultiplexing.json> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BMM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicMultimodalSceneMultiplexing.json> .
+osd:BasicOfflineMapSceneDescriptionAIM a owl:Class ; rdfs:label "Basic Offline Map Scene Description"@en ; skos:definition "The Basic Offline Map Scene Description (OSD-BOS) AIM describes the acquired Basic Offline Map Object as Basic Offline Map Scene Descriptors. Spatial Attitude is an optional input, so that the same AIM serves applications that have an ego Spatial Attitude to connect to it and applications that do not."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-offline-map-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BOS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicOfflineMapSceneDescription.json> .
+osd:BasicRADARSceneDescriptionAIM a owl:Class ; rdfs:label "Basic RADAR Scene Description"@en ; skos:definition "The Basic RADAR Scene Description (OSD-BRS) AIM describes the acquired Basic RADAR Object as Basic RADAR Scene Descriptors. It raises an Alert when what it describes warrants one, without waiting for integration. Spatial Attitude and Basic Environment Descriptors are optional inputs, so that the same AIM serves applications that have something to connect to them and applications that do not."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-radar-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BRS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicRADARSceneDescription.json> .
+osd:BasicSceneDescriptionAIM a owl:Class ; rdfs:label "Basic Scene Description"@en ; skos:definition "The Basic Description (OSD-BSC) AIM receives Objects with their Space-Time information and produces the Descriptors of a Scene composed of Objects and optionally an Alert."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BSC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicSceneDescription.json> .
+osd:BasicSpeechSceneDescriptionAIM a owl:Class ; rdfs:label "Basic Speech Scene Description"@en ; skos:definition "The Basic Speech Scene Description (OSD-BSS) receives Basic Speech Objects with their Space-Time information and produces the Descriptors of a Scene composed of Basic Speech Objects and optionally an Alert."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-speech-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BSS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicSpeechSceneDescription.json> .
+osd:BasicUltrasoundSceneDescriptionAIM a owl:Class ; rdfs:label "Basic Ultrasound Scene Description"@en ; skos:definition "The Basic Ultrasound Scene Description (OSD-BUS) AIM describes the acquired Basic Ultrasound Object as Basic Ultrasound Scene Descriptors. It raises an Alert when what it describes warrants one, without waiting for integration. Spatial Attitude and Basic Environment Descriptors are optional inputs, so that the same AIM serves applications that have something to connect to them and applications that do not."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-ultrasound-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BUS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicUltrasoundSceneDescription.json> .
+osd:BasicVisualSceneDescriptionAIM a owl:Class ; rdfs:label "Basic Visual Scene Description"@en ; skos:definition "The Basic Visual Scene Description (OSD-BVS) AIM describes the acquired Basic Visual Object as Basic Visual Scene Descriptors. It raises an Alert when what it describes warrants one, without waiting for integration. Spatial Attitude and Basic Environment Descriptors are optional inputs, so that the same AIM serves applications that have something to connect to them and applications that do not."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/basic-visual-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-BVS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/BasicVisualSceneDescription.json> .
+osd:EventDescriptionAIM a owl:Class ; rdfs:label "Event Description"@en ; skos:definition "The Event Description (OSD-EVD) AIM produces the Descriptors of an Event from a sequence of Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-EVD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/EventDescription.json> .
+osd:FullToBasicObjectAIM a owl:Class ; rdfs:label "Full to Basic Object"@en ; skos:definition "The Full to Basic Object (OSD-FBO) AIM gives access to the Basic Objects of which a Full Object is composed, sequentially. A Full Object is a wrapper of Basic Objects; the AIMs that follow work on the Basic Objects, not on the wrapper."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/full-to-basic-object/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-FBO" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/FullToBasicObject.json> .
+osd:IDReconciliationAIM a owl:Class ; rdfs:label "Identity Reconciliation"@en ; skos:definition "The Identity Reconciliation (OSD-IDR) AIM reconciles the identifiers that two perception AIMs produce for the same person (the Face ID, from face recognition, and the Speaker ID, from speaker recognition) into a single User ID, and issues the response of the machine to the person."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/identity-reconciliation/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-IDR" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/IDReconciliation.json> .
+osd:LiDAREventDescriptionAIM a owl:Class ; rdfs:label "LiDAR Event Description"@en ; skos:definition "LiDAR Event Description (OSD-LIE) produces the Descriptors of a LiDAR Event from a sequence of Visual Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/lidar-event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-LED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/LiDAREventDescription.json> .
+osd:LiDARSceneDescriptionAIM a owl:Class ; rdfs:label "LiDAR Scene Description"@en ; skos:definition "The LiDAR Scene Description (OSD-LSD) AIM produces the Descriptors of a Scene composed of LiDAR Objects and Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/lidar-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-LSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/LiDARSceneDescription.json> .
+osd:MultimodalAccessControlAIM a owl:Class ; rdfs:label "Multimodal Access Control"@en ; skos:definition "The Multimodal Access Control (OSD-MAC) AIM recognises a User from the face and the speech and gives or refuses access. Face Identity Recognition and Speaker Identity Recognition read the gallery of enrolled Users, produced by Access Control Registration (OSD-ACR), and the reference population of known people from Access; ID Reconciliation reconciles the two candidate identities and issues the verdict as a Response and its Personal Status. A Portable Avatar speaks the verdict; the verdict is also given as Text and as an identification flag."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-access-control/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "OSD-MAC" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalAccessControl.json> .
+osd:MultimodalAlignmentAIM a owl:Class ; rdfs:label "Multimodal Alignment"@en ; skos:definition "The Audio-Visual Alignment (OSD-AVA) AIM provides the Descriptors of a Multimodal Scene whose Audio Objects, Speech Objects, 3D Model Objects, and Visual Objects have compatible Identifiers if they have the same Position."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/audio-visual-alignment/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-MAL" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalAlignment.json> .
+osd:MultimodalEventDescriptionAIM a owl:Class ; rdfs:label "Multimodal Event Description"@en ; skos:definition "The Multimodal Event Description (OSD-MED) AIM produces the Descriptors of an Multimodal Event from a sequence of Multimodal Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-MED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalEventDescription.json> .
+osd:MultimodalFrontendDescriptionAIM a owl:Class ; rdfs:label "Multimodal Frontend Description"@en ; skos:definition "Multimodal Frontend Description: from the Basic Audio, Visual and, if available, LiDAR Objects of the real world gives the Speech, Audio, Face, Body and other Visual Objects, typed, the aligned Audio and Visual Scene Descriptors. Basic Audio, LiDAR and Visual Scene Description give the Basic Scene Descriptors of each medium, Multimodal Alignment aligns them, Audio Scene Object Identification gives the Speech and the Audio Objects of the aligned Audio Scene, and Visual Scene Object Identification gives the Face, Body and other Visual Objects of the aligned Visual Scene."@en ; dcterms:source <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalFrontendDescription.json> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "OSD-MFD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalFrontendDescription.json> .
+osd:MultimodalSceneDemultiplexingAIM a owl:Class ; rdfs:label "Multimodal Scene Demultiplexing"@en ; skos:definition "The Multimodal Scene Demultiplexing (OSD-SDX) receives Multimodal Scene Descriptors and extracts the component elements – Audio Scene Geometry, Speech Scene Geometry, Visual Scene Geometry, Audio Objects, Speech Objects, and Visual Objects – from Multimodal Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-demultiplexing-2/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-MDX" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalSceneDemultiplexing.json> .
+osd:MultimodalSceneDescriptionAIM a owl:Class ; rdfs:label "Multimodal Scene Description"@en ; skos:definition "The Multimodal Scene Description (OSD-MSD) Composite AIM receives Multimodal Objects, the Descriptors of the Scene the Objects belong to, and their Space-Time information as inputs and produces the Descriptors of a Scene composed of Multimodal Objects and Scenes. The OSD-MSD AIM may also receive an Alert conveying information on potential anomalies in the input Multimodal Objects."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-description/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "OSD-MSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalSceneDescription.json> .
+osd:MultimodalSceneEditingAIM a owl:Class ; rdfs:label "Multimodal Scene Editing"@en ; skos:definition "The Multimodal Scene Editing (OSD-MSE) AIM composes Scenes and Objects of at least two media (Audio, Visual, Speech, LiDAR, 3D Model, RADAR, Ultrasound, Offline Map) into a Multimodal Scene: a voice over music is a Multimodal Scene of an Audio Scene Descriptors and a Speech Scene Descriptors, or of an Audio Object and a Speech Object. Each of its two Scene Ports takes a Scene of any medium, and each of its two Object Ports an Object of any medium, kept as it arrives."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-editing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-MSE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalSceneEditing.json> .
+osd:MultimodalSceneMultiplexingAIM a owl:Class ; rdfs:label "Multimodal Scene Multiplexing"@en ; skos:definition "The Multimodal Scene Multiplexing (OSD-SMX) receives the component elements – Speech Objects, Audio Objects, Visual Objects, Speech Scene Geometry, Audio Scene Geometry and Visual Scene Geometry – and multiplexes them into Multimodal Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-multiplexing/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-MSM" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalSceneMultiplexing.json> .
+osd:OfflineMapEventDescriptionAIM a owl:Class ; rdfs:label "Offline Map Event Description"@en ; skos:definition "Offline Map Event Description (OSD-OME) produces the Descriptors of of a Offline Map Event from a sequence of Offline Map Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/offline-map-event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-OED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/OfflineMapEventDescription.json> .
+osd:OfflineMapSceneDescriptionAIM a owl:Class ; rdfs:label "Offline Map Scene Description"@en ; skos:definition "The Offline Map Scene Description (OSDOSD-OMS#8209;OSD) AIM produces the Descriptors of a Scene composed of Offline Map Objects and Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/offline-map-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-OSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/OfflineMapSceneDescription.json> .
+osd:RADAREventDescriptionAIM a owl:Class ; rdfs:label "RADAR Event Description"@en ; skos:definition "RADAR Event Description (OSD-RAE) produces the Descriptors of a RADAR Event from a sequence of Visual Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/radar-event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-RED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/RADAREventDescription.json> .
+osd:RADARSceneDescriptionAIM a owl:Class ; rdfs:label "RADAR Scene Description"@en ; skos:definition "The RADAR Scene Description (OSD-RSD) AIM produces the Descriptors of a Scene composed of RADAR Objects and Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/radar-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-RSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/RADARSceneDescription.json> .
+osd:SceneDescriptionAIM a owl:Class ; rdfs:label "Scene Description"@en ; skos:definition "The Scene Description (OSD-SCD) AIM receives Objects and their Space-Time information as inputs and produces the Descriptors of a Scene composed of Objects and Scenes. The OSD-SCD AIM may also produce an Alert conveying information on potential anomalies in the input Objects."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-SCD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/SceneDescription.json> .
+osd:SpeechEventDescriptionAIM a owl:Class ; rdfs:label "Speech Event Description"@en ; skos:definition "The Speech Event Description (OSD-SED) AIM produces the Descriptors of a Speech Event from a sequence of Speech Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/speech-event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-SED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/SpeechEventDescription.json> .
+osd:SpeechSceneDescriptionAIM a owl:Class ; rdfs:label "Speech Scene Description"@en ; skos:definition "The Speech Scene Description (OSD-SSD) AIM receives Speech Objects and their Space-Time information as inputs and produces the Descriptors of a Scene composed of Speech Objects and Speech Scenes. The OSD-SSD AIM may also produce an Alert conveying information on potential anomalies in the input Speech Objects."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/speech-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-SSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/SpeechSceneDescription.json> .
+osd:TelevisionMediaAnalysisAIM a owl:Class ; rdfs:label "Television Media Analysis"@en ; skos:definition "The Television Media Analysis (OSD-TMA) Composite AIM analyses a television programme and produces the Descriptors of the Events of the programme."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/television-media-analysis/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "OSD-TMA" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/TelevisionMediaAnalysis.json> .
+osd:TelevisionSplittingAIM a owl:Class ; rdfs:label "Television Splitting"@en ; skos:definition "The Television Splitting (OSD-TVS) AIM receives a video file with associated auxiliary text and produces the audio and video file and the text."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/television-splitting/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-TVS" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/TelevisionSplitting.json> .
+osd:UltrasoundEventDescriptionAIM a owl:Class ; rdfs:label "Ultrasound Event Description"@en ; skos:definition "Ultrasound Event Description (OSD-USE) produces the Descriptors of an Ultrasound Event from a sequence of its Ultrasound Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/ultrasound-event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-UED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/UltrasoundEventDescription.json> .
+osd:UltrasoundSceneDescriptionAIM a owl:Class ; rdfs:label "Ultrasound Scene Description"@en ; skos:definition "The Ultrasound Scene Description (OSD-USD) AIM produces the Descriptors of a Scene composed of Ultrasound Objects and Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/ultrasound-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-USD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/UltrasoundSceneDescription.json> .
+osd:UserIdentificationAIM a owl:Class ; rdfs:label "User Identification"@en ; skos:definition "The User Identification (OSD-UID) AIM identifies a user from the face and the speech and reconciles the two into one answer. Speaker Identity Recognition matches the speech, Face Identity Recognition matches the face, and Identity Reconciliation combines the two identities. Identification states whether the face and the speech match somebody known; User ID states who."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/user-identification/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "OSD-UID" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/UserIdentification.json> .
+osd:VisualEventDescriptionAIM a owl:Class ; rdfs:label "Visual Event Description"@en ; skos:definition "The Visual Event Description (OSD-VED) AIM produces the Descriptors of a Visual Event from a sequence of Visual Scene Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/visual-event-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-VED" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/VisualEventDescription.json> .
+osd:VisualObjectExtractionAIM a owl:Class ; rdfs:label "Visual Object Extraction"@en ; skos:definition "The Visual Object Extraction (OSD-VOE) AIMs receives the Basic Visual Scene Descriptors with their Visual Objects and a Point of View and provides the Visual Object that is crossed by the Point of View."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/visual-object-extraction/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-VOE" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/VisualObjectExtraction.json> .
+osd:VisualSceneDescriptionAIM a owl:Class ; rdfs:label "Visual Scene Description"@en ; skos:definition "The Visual Scene Description (OSD-VSD) AIM receives Visual Objects, the Descriptors of the Scene the Objects belong to, and their Space-Time information as inputs and produces the Descriptors of a Scene composed of Visual Objects and Scenes. The OSD-VSD AIM may also produce an Alert conveying information on potential anomalies in the input Visual Objects."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/visual-scene-description/> ;
+    rdfs:subClassOf aif:BasicAIM ;
+    skos:notation "OSD-VSD" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/VisualSceneDescription.json> .
 
 osd:ofMedium a owl:ObjectProperty ; rdfs:label "is of medium"@en ; skos:definition "A Data Type of MPAI-OSD is of a medium (Visual, Audio, ...); the classes of the pattern are subclasses of their medium."@en ; dcterms:source "MPAI choice: the second axis of the Data Types"@en ;
     rdfs:range osd:Medium .
