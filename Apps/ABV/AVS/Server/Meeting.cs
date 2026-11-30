@@ -29,7 +29,7 @@ public sealed class Meeting
 
     public sealed class Participant
     {
-        public string Id = ""; public string Avatar = ""; public int Seat; public bool Secretary; public string Lang = "auto";
+        public string Id = ""; public string Avatar = ""; public int Seat; public bool Secretary; public string Lang = "auto"; public bool Chair;
         public WebSocket? Ws;
         public readonly SemaphoreSlim SendLock = new(1, 1);
         public readonly VideoconferenceClientReceiver Vcr = new("1PAF-VCR-V1.6-I01");
@@ -48,6 +48,12 @@ public sealed class Meeting
     private readonly PdxAimProcessor pdx;
     private readonly AimPortReader pmxPorts, pdxPorts;
     public IReadOnlyList<AvatarInfo> Avatars { get; }
+    // THE CONFERENCE (2026-11-30): its organiser chairs it - the Secretary taking the minutes or not, a participant asked to leave, the end. At the end the minutes are a file
+    // the organiser keeps, and every participant can take them; nobody joins an ended conference.
+    public string Title { get; set; } = Environment.GetEnvironmentVariable("ABV_TITLE") ?? "";
+    public bool SecretaryOn { get; private set; } = true;
+    public bool Ended { get; private set; }
+    public string? MinutesFile { get; private set; }
     public double Fov { get; set; } = double.TryParse(Environment.GetEnvironmentVariable("ABV_FOV"), out var fov) ? fov : 105;      // at a table of five your neighbours are 54 degrees from where you look: a field of 115 shows them at the edges
 
     public Meeting(string root, IReadOnlyList<AvatarInfo> avatars, Whisper whisper)
@@ -163,10 +169,11 @@ public sealed class Meeting
 
     // ---------------------------------------------------------------- joining, leaving
 
-    public (Participant? Who, string? Error) Join(string name, string avatar, WebSocket ws, string? lang = null)
+    public (Participant? Who, string? Error) Join(string name, string avatar, WebSocket ws, string? lang = null, bool chair = false)
     {
         name = (name ?? "").Trim();
-        if (name.Length is 0 or > 20 || name.Any(ch => !(char.IsLetterOrDigit(ch) || ch is ' ' or '_' or '-'))) return (null, "the name is 1-20 letters, digits, space, - or _");
+        if (Ended) return (null, "the conference has ended");
+        if (name.Length is 0 or > 40 || name.Any(ch => !(char.IsLetterOrDigit(ch) || ch is ' ' or '_' or '-' or '\'' or '.'))) return (null, "the name is 1-40 letters, digits, space, ', ., - or _");
         if (name.Equals(SecretaryId, StringComparison.OrdinalIgnoreCase)) return (null, "that name is the secretary's");
         if (Avatars.All(a => a.Id != avatar)) return (null, "unknown avatar");
         lock (gate)
@@ -176,7 +183,7 @@ public sealed class Meeting
             // view of 90. So the second to come sits across the first, the third beside them: everybody has two others in front of them.
             var free = new[] { 0, 2, 3, 1 }.Where(s => participants.All(p => p.Seat != s)).ToList();
             if (free.Count == 0) return (null, "the meeting is full");
-            var who = new Participant { Id = name, Avatar = avatar, Seat = free[0], Ws = ws, Lang = new[] { "it", "en", "fr", "pt", "es", "de" }.Contains(lang ?? "") ? lang! : "auto" };
+            var who = new Participant { Id = name, Avatar = avatar, Seat = free[0], Ws = ws, Lang = new[] { "it", "en", "fr", "pt", "es", "de" }.Contains(lang ?? "") ? lang! : "auto", Chair = chair && !participants.Any(x => x.Chair) };
             participants.Add(who);
             Introduce(who);
             foreach (var q in participants.Where(p => p != who)) Take(who, q.Introduced!);      // the newcomer's VCR learns who is there
@@ -212,7 +219,7 @@ public sealed class Meeting
 
     public JsonObject Welcome(Participant c) => new()
     {
-        ["t"] = "welcome", ["id"] = c.Id, ["seat"] = c.Seat, ["fov"] = Fov, ["minutes"] = MinutesText(),
+        ["t"] = "welcome", ["id"] = c.Id, ["seat"] = c.Seat, ["fov"] = Fov, ["minutes"] = MinutesText(), ["chair"] = c.Chair, ["secretary"] = SecretaryOn, ["title"] = Title,
         ["avatars"] = new JsonArray(Avatars.Select(a => (JsonNode?)new JsonObject { ["id"] = a.Id, ["file"] = a.File, ["label"] = a.Label }).ToArray())
     };
 
@@ -305,7 +312,45 @@ public sealed class Meeting
         await Broadcast(new JsonObject { ["t"] = "minutes", ["text"] = MinutesText() });
     }
 
-    public void AddMinute(string line) { lock (gate) minutes.Add(line); }
+    public void AddMinute(string line) { lock (gate) { if (SecretaryOn && !Ended) minutes.Add(line); } }
+
+    // The organiser's controls.
+    public async Task SetSecretary(bool on)
+    {
+        lock (gate) { if (SecretaryOn == on) return; SecretaryOn = on; minutes.Add(on ? "(the Secretary takes the minutes again)" : "(the Secretary stops taking the minutes)"); }
+        await Broadcast(new JsonObject { ["t"] = "secretary", ["on"] = on });
+        await Broadcast(new JsonObject { ["t"] = "minutes", ["text"] = MinutesText() });
+    }
+
+    public async Task Remove(string id)
+    {
+        Participant? p; lock (gate) p = participants.FirstOrDefault(x => !x.Secretary && !x.Chair && x.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+        if (p?.Ws is not { } ws) return;
+        await SendText(p, new JsonObject { ["t"] = "removed", ["text"] = "The organiser has asked you to leave the conference." });
+        try { await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "removed", CancellationToken.None); } catch (Exception e) when (e is WebSocketException or ObjectDisposedException or InvalidOperationException) { }
+    }
+
+    // The end: the minutes are written to the organiser's folder and offered to every participant; then everybody's connection is closed.
+    public async Task End(string? folder)
+    {
+        string text;
+        lock (gate) { if (Ended) return; Ended = true; text = string.Join("\n", minutes); }
+        if (!string.IsNullOrWhiteSpace(folder))
+        {
+            try
+            {
+                Directory.CreateDirectory(folder);
+                var file = Path.Combine(folder, $"Minutes {DateTime.Now:yyyy-MM-dd HH-mm}.txt");
+                var head = (Title.Length > 0 ? Title + "\n" : "") + $"Avatar-Based Videoconference, {DateTime.Now:yyyy-MM-dd HH:mm}\n\n";
+                await File.WriteAllTextAsync(file, head + text + "\n", new UTF8Encoding(true));
+                MinutesFile = file;
+            }
+            catch (Exception e) { Console.WriteLine("[ABV] the minutes could not be written: " + e.Message); }
+        }
+        await Broadcast(new JsonObject { ["t"] = "ended", ["minutes"] = text, ["file"] = "/api/minutes" });
+        foreach (var c in Humans())
+            try { await c.Ws!.CloseAsync(WebSocketCloseStatus.NormalClosure, "ended", CancellationToken.None); } catch (Exception e) when (e is WebSocketException or ObjectDisposedException or InvalidOperationException) { }
+    }
 
     // Every 150 ms: who speaks. A change is a Portable Avatar update - the ID and the speech, or the speech gone - which every participant's VCR takes.
     private long lastLog;

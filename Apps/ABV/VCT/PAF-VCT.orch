@@ -1,0 +1,31 @@
+# =============================================================================
+#  PAF-VCT.orch - Join a videoconference (Avatar-Based Videoconference)
+#  Workflow Description Language v0.3, AIF V3.0
+#
+#  The participant's App: the Videoconference Client Transmitter and the
+#  Videoconference Client Receiver, bundled. The Transmitter sends the
+#  participant's Portable Avatar (its ID, the Avatar Model, its speech); the
+#  Receiver merges the Portable Avatars of the others into the scene the
+#  participant sees and hears. Both are in the page the organiser's Avatar
+#  Videoconference Server serves; Thalia opens it with the name of the
+#  person's Thalia registration.
+# =============================================================================
+
+workflow PAF-VCT over 1PAF-VCR-V1.6-I01
+
+on Start:
+
+    ask Controller to start
+
+    stream  Participant (PAF-PAV-V1.6) from device "Participant"
+    deliver Scene (OSD-BMS-V1.5) to device "Scene"
+    deliver Participants (PAF-PAV-V1.6) to device "Scene"
+
+    prompt "You are in the conference."
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+
+    ask Controller to stop

@@ -50,6 +50,11 @@ builder.WebHost.ConfigureKestrel(k =>
 builder.Logging.SetMinimumLevel(LogLevel.Warning);
 
 var meetingCode = Environment.GetEnvironmentVariable("ABV_CODE") ?? "";       // where set (the tunnel script), nobody joins without it
+// THE CONFERENCE IN THALIA (2026-11-30): Thalia gives the organiser's page a key (ABV_CHAIR_KEY) that makes its holder the chair, the organiser's name (ABV_ORGANISER) and the folder
+// where the minutes are kept at the end (ABV_MINUTES_DIR).
+var chairKey = Environment.GetEnvironmentVariable("ABV_CHAIR_KEY") ?? "";
+var organiser = Environment.GetEnvironmentVariable("ABV_ORGANISER") ?? "";
+var minutesDir = Environment.GetEnvironmentVariable("ABV_MINUTES_DIR");
 var whisper = new Whisper(root);
 var meeting = new Meeting(root, avatars, whisper);
 var app = builder.Build();
@@ -77,7 +82,12 @@ app.MapPost("/api/thumb/{id}", async (string id, HttpRequest request) =>
     return Results.Ok();
 });
 
-app.MapGet("/api/info", () => Results.Json(new { codeRequired = meetingCode.Length > 0 }));
+app.MapGet("/api/info", () => Results.Json(new { codeRequired = meetingCode.Length > 0, open = !meeting.Ended, ended = meeting.Ended, title = meeting.Title, organiser, participants = meeting.Humans().Count() }));
+
+// The minutes, once the conference has ended: for every participant to take.
+app.MapGet("/api/minutes", () => meeting.Ended
+    ? Results.File(Encoding.UTF8.GetBytes(meeting.MinutesText() + "\n"), "text/plain; charset=utf-8", $"Minutes {DateTime.Now:yyyy-MM-dd}.txt")
+    : Results.NotFound());
 
 app.MapGet("/api/avatars", () => Results.Json(avatars.Select(a => new { id = a.Id, file = a.File, label = a.Label })));
 
@@ -116,7 +126,8 @@ app.Map("/ws", async context =>
                     await Meeting.SendText(new Meeting.Participant { Ws = ws }, new JsonObject { ["t"] = "error", ["text"] = "wrong meeting code" });
                     break;
                 case "join" when who is null:
-                    var (joined, error) = meeting.Join((string?)json["name"] ?? "", (string?)json["avatar"] ?? "", ws, (string?)json["lang"]);
+                    var asChair = chairKey.Length > 0 && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes((string?)json["chair"] ?? ""), Encoding.UTF8.GetBytes(chairKey));
+                    var (joined, error) = meeting.Join((string?)json["name"] ?? "", (string?)json["avatar"] ?? "", ws, (string?)json["lang"], asChair);
                     if (joined is null)
                     {
                         await Meeting.SendText(new Meeting.Participant { Ws = ws }, new JsonObject { ["t"] = "error", ["text"] = error });
@@ -130,6 +141,17 @@ app.Map("/ws", async context =>
                     break;
                 case "chat" when who is not null:
                     await meeting.Chat(who, (string?)json["text"] ?? "");
+                    break;
+                case "secretary" when who is { Chair: true }:
+                    await meeting.SetSecretary((bool?)json["on"] ?? true);
+                    break;
+                case "remove" when who is { Chair: true }:
+                    await meeting.Remove((string?)json["id"] ?? "");
+                    break;
+                case "end" when who is { Chair: true }:
+                    Console.WriteLine("[ABV] the organiser ends the conference");
+                    await meeting.End(minutesDir);
+                    if (meeting.MinutesFile is { } f) Console.WriteLine("[ABV] minutes: " + f);
                     break;
             }
         }

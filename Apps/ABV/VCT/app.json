@@ -1,0 +1,46 @@
+{
+    "Name": "Join a videoconference",
+    "Description": "Take part in an Avatar-Based Videoconference: sit at the table as an avatar, hear the others from their seats, read the minutes.",
+    "WhatItDoes": "You join the videoconference an organiser has opened, as an avatar at a round table, with the name you registered with Thalia. You hear each participant from where they sit and see the minutes the Secretary writes. At the end you can download the minutes.",
+    "Manual": [
+        "Have Tailscale running, with the organiser's machine shared with you.",
+        "Press Run (or Join the conference on Home): Thalia opens the conference page with your name as you registered with Thalia; if no conference is open, Thalia says so.",
+        "Click the avatar you want to be, choose the language you speak and press Join.",
+        "Allow the microphone when the browser asks, the first time.",
+        "Speak: the others hear you from your seat. Mute silences your microphone; the chat is on the right.",
+        "Drag with the mouse, or use the arrow keys, to look left or right.",
+        "When the organiser ends the conference, the minutes are shown: Download the minutes keeps them.",
+        "Leave takes you out of the conference at any time."
+    ],
+    "Icon": "icon.svg",
+    "Pane": "wide",
+    "Version": "1.0",
+    "Standard": "MPAI-PAF V1.6",
+    "UseCase": "ABV",
+    "Module": "1PAF-VCR-V1.6-I01",
+    "Keywords": [
+        "videoconference",
+        "conference",
+        "meeting",
+        "avatar",
+        "participant",
+        "join"
+    ],
+    "Categories": [
+        "Conference"
+    ],
+    "Languages": [
+        "en",
+        "it",
+        "fr",
+        "de",
+        "es",
+        "pt"
+    ],
+    "Asks": [
+        "microphone",
+        "your name (from your Thalia registration)",
+        "the avatar you want to be"
+    ],
+    "Keeps": "Nothing: the minutes are yours only if you download them at the end."
+}

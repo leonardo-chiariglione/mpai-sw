@@ -1,18 +1,6 @@
 {
     "Name": "Virtual Meeting Secretary",
     "Description": "Hold a meeting with a secretary taking the minutes. Say \"secretary\" to ask it what was said, or to have something noted.",
-    "WhatItDoes": "The Virtual Meeting Secretary takes the minutes of a meeting held in the Avatar-Based Videoconference: what each participant says is recognised and written as a line of the minutes under the participant's name, together with what is typed in the chat. The secretary sits at the table as an avatar, and every participant sees the minutes grow during the meeting.",
-    "Manual": [
-        "The Virtual Meeting Secretary is not an App of its own: it is bundled with Avatar-Based Videoconference and works only inside it.",
-        "Press Run: Thalia starts the Avatar-Based Videoconference on this machine and shows its page on its stage.",
-        "Choose your avatar, type your name (1 to 20 letters, digits, spaces, - or _), choose the language you speak, and press Join; allow the microphone.",
-        "You sit at a round table of five seats; the secretary has one, so up to four people take part.",
-        "Speak: the others hear you from where you sit, and a few seconds later what you said is written in the Minutes, under your name.",
-        "Type in the Chat box and press Send: the line goes to everybody and into the minutes.",
-        "Drag with the mouse, or use the arrow keys, to look left or right; Mute turns your microphone off.",
-        "Today the secretary takes the minutes only: it does not answer when spoken to.",
-        "The minutes are kept for this meeting only. Press Leave to leave the meeting; Stop on Thalia's stage ends it."
-    ],
     "Warning": "Not a standalone App: the Virtual Meeting Secretary is bundled with Avatar-Based Videoconference, which needs it to run a videoconference.",
     "Icon": "icon.svg",
     "Pane": "wide",

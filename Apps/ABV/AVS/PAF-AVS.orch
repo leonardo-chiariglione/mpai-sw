@@ -1,0 +1,30 @@
+# =============================================================================
+#  PAF-AVS.orch - Organise a videoconference (Avatar-Based Videoconference)
+#  Workflow Description Language v0.3, AIF V3.0
+#
+#  The organiser's App. One Controller, one Module - the Avatar Videoconference
+#  Server - which runs continuously: the Portable Avatar of each participant
+#  comes in, goes out to every participant with the room and the seat added,
+#  and the Summary of the Virtual Meeting Secretary goes to every participant.
+#  The server is a program with its page (Apps/ABV/AVS/Server); Thalia starts
+#  it on this PC and offers it on the Tailscale network at port 8444.
+# =============================================================================
+
+workflow PAF-AVS over 1PAF-AVS-V1.6-I01
+
+on Start:
+
+    ask Controller to start
+
+    stream  Participants (PAF-PAV-V1.6) from device "Participants"
+    deliver Participants (PAF-PAV-V1.6) to device "Participants"
+    deliver Minutes (MMC-SUM-V2.5) to device "Minutes"
+
+    prompt "The conference is open. The people you invited can join from their Thalia."
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+
+    ask Controller to stop

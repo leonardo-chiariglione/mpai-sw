@@ -1,0 +1,46 @@
+{
+    "Name": "Organise a videoconference",
+    "Description": "Hold an Avatar-Based Videoconference as its organiser: the people you invite sit with you at a round table as avatars, and a Secretary takes the minutes.",
+    "WhatItDoes": "You open a videoconference on this PC and chair it. Up to four people sit at a round table as avatars and hear each other from where they sit; a Secretary, an avatar of her own, writes the minutes as they speak or chat. At the end everybody can take the minutes, and your copy stays in your Downloads folder.",
+    "Manual": [
+        "Press Run: Thalia starts the Avatar Videoconference Server on this PC and opens the conference page, with your name as you registered with Thalia.",
+        "Click the avatar you want to be, choose the language you speak and press Join: you sit at the table.",
+        "The people you invited join from their Thalia (Join the conference) over the Tailscale network, at port 8444 of this PC; they must have registered with Thalia.",
+        "Speak: the others hear you from your seat. Drag with the mouse, or use the arrow keys, to look left or right; Mute silences your microphone.",
+        "In the Organiser panel: Secretary on or off decides whether the minutes are taken; Ask to leave removes a participant.",
+        "The minutes and the chat are on the right; everybody sees the minutes grow.",
+        "End the conference: everybody sees the minutes and can download them; your copy is kept in Downloads\\MPAI ABV.",
+        "Press Stop on the App's card to close the server: nobody can join any more. One conference is held at a time."
+    ],
+    "Icon": "icon.svg",
+    "Pane": "wide",
+    "Version": "1.0",
+    "Standard": "MPAI-PAF V1.6",
+    "UseCase": "ABV",
+    "Module": "1PAF-AVS-V1.6-I01",
+    "Keywords": [
+        "videoconference",
+        "conference",
+        "meeting",
+        "avatar",
+        "organiser",
+        "minutes"
+    ],
+    "Categories": [
+        "Conference"
+    ],
+    "Languages": [
+        "en",
+        "it",
+        "fr",
+        "de",
+        "es",
+        "pt"
+    ],
+    "Asks": [
+        "microphone",
+        "your name (from your Thalia registration)",
+        "the avatar you want to be"
+    ],
+    "Keeps": "The minutes of the conference, as a file in your Downloads folder at the end; nothing else once the server is closed."
+}

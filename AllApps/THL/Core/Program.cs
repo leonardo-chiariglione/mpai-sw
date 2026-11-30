@@ -27,6 +27,7 @@ var remote = args.Zip(args.Skip(1)).Any(p => p.First.Equals("--Profile", StringC
 var root = remote ? RemotePackageRoot(AppContext.BaseDirectory) : RepositoryRoot(AppContext.BaseDirectory);
 string? masToken = null;
 string? remoteService = null;
+string? abvAddress = null;          // remote.json Abv (2026-11-30)
 string? mmmJoin = null;            // the stable join page of the MMM meeting (remote.json MmmJoin): the MMM User's address by default (2026-11-26)
 if (remote)
 {
@@ -35,7 +36,8 @@ if (remote)
     var j = JsonNode.Parse(File.ReadAllText(rj))!.AsObject();
     remoteService = (string?)j["Service"] ?? throw new InvalidOperationException("remote.json has no Service");
     masToken = (string?)j["Token"];
-    mmmJoin = (string?)j["Mmm"] ?? (string?)j["MmmJoin"];         // the MMM world on the Tailscale network (Mmm), or a join page (MmmJoin)
+    mmmJoin = (string?)j["Mmm"] ?? (string?)j["MmmJoin"];
+    abvAddress = (string?)j["Abv"];                                // the organiser's Avatar Videoconference Server on the Tailscale network (else derived from Mmm)         // the MMM world on the Tailscale network (Mmm), or a join page (MmmJoin)
 }
 // The Launcher's page is in AllApps\THL\Core\wwwroot (Full) or beside the program (Remote), wherever the program is started from.
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = args, ContentRootPath = remote ? AppContext.BaseDirectory : Path.Combine(root, "AllApps", "THL", "Core") });
@@ -158,6 +160,28 @@ app.MapGet("/api/appinfo/{id}", (string id) =>
         ["manual"] = d?["Manual"]?.DeepClone(),
         ["warning"] = (string?)d?["Warning"]
     });
+});
+
+// THE CONFERENCE (ABV, 2026-11-30): where the open Avatar-Based Videoconference is, for Join a videoconference (VCT) and Join the conference on Home. The organiser's own AVS
+// if it runs here; otherwise the organiser's machine on the Tailscale network, port 8444 - remote.json "Abv", or the machine of the MMM ("Mmm"). The page opens with the
+// person's name as registered with Thalia.
+app.MapGet("/api/conference", async () =>
+{
+    var person = PersonName();
+    if (person.Length == 0) return Results.Json(new { open = false, problem = "Register with Thalia first: the conference takes your name from your registration." });
+    string? bases = null;
+    if (running.TryGetValue("local:AVS", out var mine) && mine.Alive && mine.Url is { } u) bases = new Uri(u).GetLeftPart(UriPartial.Authority) + "/";
+    bases ??= abvAddress;
+    if (bases is null && mmmJoin is not null && Uri.TryCreate(mmmJoin, UriKind.Absolute, out var mm)) bases = $"https://{mm.Host}:8444/";
+    if (bases is null) return Results.Json(new { open = false, problem = "Thalia does not know where the conference is: no conference is held on this PC." });
+    try
+    {
+        var info = JsonNode.Parse(await masHttp.GetStringAsync(new Uri(new Uri(bases), "api/info")))!;
+        if ((bool?)info["ended"] == true) return Results.Json(new { open = false, problem = "The conference has ended." });
+        var url = new Uri(new Uri(bases), "?name=" + Uri.EscapeDataString(person)).ToString();
+        return Results.Json(new { open = true, url, title = (string?)info["title"], organiser = (string?)info["organiser"] });
+    }
+    catch { return Results.Json(new { open = false, problem = "No conference is open now." }); }
 });
 
 // ---- the App life cycle (APP-6): run and stop, local and MAS-based alike ------------------------------------------------------------------------
@@ -455,7 +479,11 @@ async Task StartOwnAsync(Run run, OwnClients.Own own, string? serviceUrl = null)
     if (own.LanguageModel && serviceUrl is null) await EnsureOllamaAsync(run);
     string controller = serviceUrl?.TrimEnd('/') ?? "";
     var clientPort = FreePort();
-    string Fill(string t) => t.Replace("{controller}", controller).Replace("{root}", root).Replace("{data}", thaliaData).Replace("{port}", clientPort.ToString()).Replace("{page}", (clientPort + 1).ToString());
+    // {name}: the person as registered with Thalia ({nameq} for an address); {key}: a secret of this run (the AVS page's chair key); {downloads}: the User's Downloads folder
+    var person = PersonName(); var runKey = Guid.NewGuid().ToString("N");
+    var downloads = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+    string Fill(string t) => t.Replace("{controller}", controller).Replace("{root}", root).Replace("{data}", thaliaData).Replace("{port}", clientPort.ToString()).Replace("{page}", (clientPort + 1).ToString())
+                              .Replace("{nameq}", Uri.EscapeDataString(person)).Replace("{name}", person).Replace("{key}", runKey).Replace("{downloads}", downloads);
     // On the instance of MPAI as a Service the Module's storage is the instance's: the window is not given a storage of its own.
     var clientArgs = serviceUrl is null ? own.ClientArgs : System.Text.RegularExpressions.Regex.Replace(own.ClientArgs, @"\s*--storage\s+""[^""]*""", "");
     if (serviceUrl is not null && own.MasArgs is { } masArgs) clientArgs += " " + masArgs;   // an App whose Controller is inside its program (AUA): told to use the instance's
@@ -490,9 +518,22 @@ async Task StartOwnAsync(Run run, OwnClients.Own own, string? serviceUrl = null)
             await Task.Delay(500);
         }
         run.Url = Fill(page);
+        // ON THE TAILSCALE NETWORK (the AVS): `tailscale serve` in the foreground, a process of this run - the address goes when the App is stopped
+        if (own.Tailnet is { } tailPort)
+        {
+            var ts = @"C:\Program Files\Tailscale\tailscale.exe";
+            if (File.Exists(ts)) { run.Spawn("tailnet", ts, $"serve --https={tailPort} http://127.0.0.1:{clientPort}", root, null); run.Lines.Enqueue($"[tailnet] offered on the Tailscale network at port {tailPort}"); }
+            else run.Lines.Enqueue("[tailnet] Tailscale is not installed: the conference is on this PC only");
+        }
     }
     run.Phase = "running";
     _ = Task.Run(async () => { await client.WaitForExitAsync(); if (!run.Cancelled) run.Stop("ended: its window was closed (exit code " + client.ExitCode + ")"); });
+}
+
+// THE PERSON, AS REGISTERED WITH THALIA: first and last name (the AVS gives it to the organiser and to the participants; nobody types a name)
+string PersonName()
+{
+    try { var p = UserProfile.Read(thaliaData); return $"{(string?)p["first"]} {(string?)p["last"]}".Trim(); } catch { return ""; }
 }
 
 async Task EnsureOllamaAsync(Run run)

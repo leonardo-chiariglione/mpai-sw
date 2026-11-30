@@ -332,6 +332,7 @@ function render() {
   for (const [id, sides] of byId) {
     const a = sides.local || sides.mas;
     if (!ws.some(w => sides[w])) continue;                                   // an App that is not in the place(s) chosen is not shown
+    if (NOT_PICKED.has(id)) continue;
     if (q && !`${a.name} ${id} ${a.description} ${a.module || ''}`.toLowerCase().includes(q)) continue;
     if (view === 'running' && !ws.some(w => { const r = runOf(id, w); return liveRun(r); })) continue;
     if (!ws.length) continue;
@@ -350,14 +351,16 @@ function render() {
 
 // THE TYPES OF APPS (M3337, "State of MPAI App Implementation", 2026-11-30): in a place (This machine, MPAI Store, MPAI as a Service) the Apps are found by
 // their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
-const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'CAV', CAO: 'CAV',
+const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'CAV', CAO: 'CAV', AVS: 'Conference', VCT: 'Conference',
   MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
   CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', EES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
-const TYPE_ORDER = ['Access', 'Audio', 'CAV', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
+const TYPE_ORDER = ['Access', 'Audio', 'CAV', 'Conference', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
 const typeOf = id => APP_TYPES[id] || 'Other';
+const NOT_PICKED = new Set(['VMS']);                                    // not an App to run: VMS is part of Avatar-Based Videoconference (the user: "NO TO VMS")
 let pickedType = null, pickedApp = null, shownApp = null;                                     // kept while Thalia redraws (the runs are refreshed)
 const appInfo = new Map();                                                   // what each App does and its manual, asked once
 function typePicker(items) {
+  items = items.filter(i => !NOT_PICKED.has(i.id));
   document.querySelectorAll('.pinfo').forEach(x => x.remove());           // the panel of an earlier drawing
   const box = document.createElement('div'); box.className = 'picker';
   const left = document.createElement('div'); left.className = 'ptypes';
@@ -454,8 +457,19 @@ const REMOTE_FUNCTIONS = [
   ['Use the Apps of MPAI as a Service', 'The Apps run on the machine of MPAI; the microphone, the camera and the screen they use are yours, the ones chosen in Devices. Run an App, stop it when you have finished.', 'available',
     [['Apps', () => goView('apps')], ['Running', () => goView('running')], ['Devices', () => goView('devices')]]],
   ['CAV - take a taxi', 'Go to the taxi rank of the Metaverse Square in the MMM: your Persona stands beside a taxi. Press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where you want to go, and ride.', 'available',
-    [['To the taxi rank', () => toTaxi()]]]
+    [['To the taxi rank', () => toTaxi()]]],
+  ['Join the conference', 'Take part in the Avatar-Based Videoconference the organiser has opened: you sit at a round table as an avatar, with the name you registered with Thalia, and see the minutes. At the end you can download them.', 'available',
+    [['Join the conference', () => joinConference()]]]
 ];
+// THE CONFERENCE (ABV): Thalia says where it is and whether it is open; the page opens in a window of its own, with the person's registered name. The window is opened by the
+// click itself (a window opened later is blocked as a pop-up) and closed again when there is no conference.
+async function joinConference() {
+  const w = window.open('about:blank', 'mpai-conference');
+  let r; try { r = await (await fetch('/api/conference', { cache: 'no-store' })).json(); } catch { r = { open: false, problem: 'Thalia does not answer.' }; }
+  if (r.open && r.url) { if (w) w.location = r.url; else location.href = r.url; return; }
+  try { w?.close(); } catch {}
+  alert(r.problem || 'No conference is open now.');
+}
 const GOES = { 'Run and manage an App': 'apps', 'Use the Apps of MPAI as a Service': 'apps' };
 // Store and Settings do not exist yet: each says what it would enable.
 const SECTIONS = {
@@ -544,6 +558,7 @@ async function storeView() {
   let r;
   try { r = await (await fetch('/api/store/apps' + (storeQuery ? '?search=' + encodeURIComponent(storeQuery) : ''), { cache: 'no-store' })).json(); }
   catch { v.innerHTML = '<p class="empty">Thalia does not answer.</p>'; storeDrawn = false; return; }
+  if (r && Array.isArray(r.apps)) r.apps = r.apps.filter(a => !NOT_PICKED.has(a.id));
   v.innerHTML = '';
   const bar = document.createElement('div'); bar.className = 'storebar';
   bar.innerHTML = '<input type="search" placeholder="Search the Store for an App" autocomplete="off"><button class="act secondary">Search</button>';
@@ -567,6 +582,7 @@ async function findInStore(box, q) {
   let r;
   try { r = await (await fetch('/api/store/apps' + (q ? '?search=' + encodeURIComponent(q) : ''), { cache: 'no-store' })).json(); }
   catch { if (mine === findNo) box.innerHTML = '<p class="empty">The Store does not answer.</p>'; return; }
+  if (r && Array.isArray(r.apps)) r.apps = r.apps.filter(a => !NOT_PICKED.has(a.id));
   if (mine !== findNo) return;                                  // a later search has taken the place of this one
   box.innerHTML = '';
   if (r.problem) { const n = document.createElement('div'); n.className = 'notice'; n.textContent = r.problem; box.appendChild(n); return; }
@@ -1161,6 +1177,8 @@ function row(id, where, entry) {
   go.onclick = async () => {
     // THE CAV (2026-11-28, the author: "under MPAI as a Service there is no CAV - take a taxi"): its client is the MMM world of the User's Account, opened at the taxi rank
     if (id === 'CAO') { toTaxi(); return; }
+    // JOIN A VIDEOCONFERENCE (2026-11-30): its client is the page of the organiser's Avatar Videoconference Server, opened with the name registered with Thalia
+    if (id === 'VCT') { joinConference(); return; }
     go.disabled = true;
     if (otherScreen()) openApp(`/wait.html?where=${where}&id=${encodeURIComponent(id)}`);
     await fetch(`/api/run/${where}/${id}`, { method: 'POST' });

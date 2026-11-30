@@ -67,7 +67,8 @@ static class StoreRoutes
     public static readonly HashSet<string> RunsHere = new(StringComparer.Ordinal) { "AMC", "MCA", "MTS", "NPR", "AMQ", "ACR", "MAC", "AES", "SME", "SRS", "EES", "ARP", "EAE", "CPP",
                                                                                      "ASM", "CAS", "CPS", "TMA", "LTP", "VMS", "AUA",    // with their own Controller and client (OwnClients.cs)
                                                                                      "TST", "MQA", "CEC",
-                                                                                     "HCI" };    // 2026-11-25: with its own Controller and window (OwnClients.cs)      // 2026-11-25 (N-50 e): TST's AIMs are those of MTS (MtsProvider); MQA's MqaProvider's; CEC with its own Controller and client (OwnClients.cs)
+                                                                                     "HCI",
+                                                                                     "AVS", "VCT" };    // 2026-11-30: the organiser's Avatar Videoconference Server (OwnClients.cs) and the participant's page of it    // 2026-11-25: with its own Controller and window (OwnClients.cs)      // 2026-11-25 (N-50 e): TST's AIMs are those of MTS (MtsProvider); MQA's MqaProvider's; CEC with its own Controller and client (OwnClients.cs)
 
     public static void Map(WebApplication app, StoreContext c)
     {

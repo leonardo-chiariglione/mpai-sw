@@ -44,6 +44,12 @@
   .label { color:#fff; font:13px system-ui, Arial; background:rgba(0,0,0,.6); padding:2px 8px; border-radius:5px; white-space:nowrap; border:1px solid transparent; }
   .label.sp { border-color:var(--ok); }
   .label.sp::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ok); margin-right:6px; }
+  #chair { border:1px solid var(--line); border-radius:8px; padding:8px; margin-bottom:8px; }
+  #chair .crow { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:4px 0; }
+  #chair .cbar { display:flex; gap:8px; margin-top:6px; } #endBtn { background:#7a1f1f; color:#fff; }
+  #over { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.78); z-index:50; }
+  #over .box { background:#161b22; border:1px solid var(--line); border-radius:10px; padding:18px 22px; width:min(720px,92vw); max-height:86vh; display:flex; flex-direction:column; gap:10px; color:#e6edf3; }
+  #overMinutes { white-space:pre-wrap; overflow:auto; max-height:56vh; background:#0d1117; padding:10px; border-radius:6px; margin:0; }
   @media (max-width:520px) { #view { right:0; bottom:46% } #side { top:54%; width:auto; left:0; border-left:0; border-top:1px solid var(--line); } }
 </style>
 <script type="importmap">
@@ -60,6 +66,7 @@
 <div id="app">
   <div id="view"><div id="status"></div></div>
   <div id="side">
+    <div id="chair" style="display:none"><h2>Organiser</h2><div id="chairPeople"></div><div class="cbar"><button id="secBtn">Secretary: on</button><button id="endBtn">End the conference</button></div></div>
     <h2>Participants</h2><div id="roster"></div>
     <h2>Minutes</h2><pre id="minutes"></pre>
     <h2>Chat</h2><div id="chatlog"></div>
@@ -67,8 +74,9 @@
     <div id="bar"><button id="muteBtn">Mute</button><button id="leaveBtn" style="margin-left:8px">Leave</button><div id="meter"><div></div></div></div>
   </div>
 </div>
+<div id="over"><div class="box"><h2 id="overText" style="margin:0"></h2><pre id="overMinutes"></pre><div><a id="overFile" href="/api/minutes" download style="display:none">Download the minutes</a> <span id="overNote"></span></div></div></div>
 <script src="mpai-units.js"></script>
-<script type="module" src="app.js?v=18"></script>
+<script type="module" src="app.js?v=19"></script>
 </body>
 </html>
 

@@ -7,6 +7,9 @@ import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const BOT = params.get('bot'), AUTO = params.get('autojoin');
+// IN THALIA (2026-11-30): the name is the person's Thalia registration (?name=), not typed; the organiser's page carries the chair key (?chair=).
+const GIVEN_NAME = params.get('name'), CHAIR_KEY = params.get('chair') || '';
+let iAmChair = false, conferenceOver = false;
 const D2R = Math.PI / 180;
 
 // ------------------------------------------------------------------ avatars (loading and preparing)
@@ -215,6 +218,8 @@ async function showJoin() {
   }
   chosen.avatar = null;                                  // nobody is chosen for you: the avatar is picked by a click
   previews(avatarList);
+  if (GIVEN_NAME) { $('name').value = GIVEN_NAME; $('name').readOnly = true; $('name').title = 'your name, as you registered with Thalia'; }
+  try { const i = await (await fetch('/api/info', { cache: 'no-store' })).json(); if (i.ended) { $('err').textContent = 'This conference has ended.'; $('joinBtn').disabled = true; } else if (i.title) document.title = i.title; } catch {}
 }
 $('joinBtn').onclick = () => {
   const n = $('name').value.trim();
@@ -316,7 +321,7 @@ function placePerson(p) {
   p.speaking = !!s.speaking; setSpeakingUi(p);
 }
 function onScene(m) {
-  you = m.you; seats = m.seats;
+  you = m.you; seats = m.seats; chairRoster(seats);
   const ids = new Set(seats.map(s => s.id));
   for (const [id, p] of people) if (!ids.has(id)) { if (p.group) scene3.remove(p.group); scene3.remove(p.chair); p.label?.element.remove(); people.delete(id); speakers.delete(id); }
   for (const s of seats) { if (!people.has(s.id)) addPerson(s); else placePerson(people.get(s.id)); }
@@ -424,8 +429,8 @@ function start(name, avatar, withMic) {
   myName = name; myAvatar = avatar;
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
   ws = new WebSocket(`${proto}//${location.host}/ws`); ws.binaryType = 'arraybuffer';
-  ws.onopen = () => ws.send(JSON.stringify({ t: 'join', name, avatar, code: params.get('code') || ($('code') ? $('code').value.trim() : ''), lang: params.get('lang') || ($('lang') ? $('lang').value : 'auto') }));
-  ws.onclose = () => { status('disconnected'); if (!joined) $('err').textContent = $('err').textContent || 'Could not connect.'; };
+  ws.onopen = () => ws.send(JSON.stringify({ t: 'join', name, avatar, code: params.get('code') || ($('code') ? $('code').value.trim() : ''), lang: params.get('lang') || ($('lang') ? $('lang').value : 'auto'), chair: CHAIR_KEY }));
+  ws.onclose = () => { if (conferenceOver) return; status('disconnected'); if (!joined) $('err').textContent = $('err').textContent || 'Could not connect.'; };
   ws.onmessage = async ev => {
     if (typeof ev.data !== 'string') {
       const dv = new DataView(ev.data);
@@ -442,13 +447,47 @@ function start(name, avatar, withMic) {
       if (!renderer) { initStage(); wireTurn(); renderer.setAnimationLoop(frame); }
       fit(); status(`${name} - ${avatar} - seat ${m.seat}`);
       if (m.minutes) $('minutes').textContent = m.minutes;
+      iAmChair = !!m.chair; chairPanel(m.secretary !== false); chairRoster(seats || []);
       if (BOT) { audio(); startBot(); $('muteBtn').textContent = 'Mute'; }
       else if (withMic) startMic().catch(e => { console.warn('microphone', e); status('no microphone: ' + e.message); });
     } else if (m.t === 'scene') onScene(m);
     else if (m.t === 'chat') log(m.from, m.text);
     else if (m.t === 'minutes') { const el = $('minutes'); const stick = el.scrollTop + el.clientHeight >= el.scrollHeight - 8; typingUntil = Math.max(performance.now(), typingUntil) + Math.min(6000, Math.max(0, m.text.length - el.textContent.length) * 45); el.textContent = m.text; if (stick) el.scrollTop = 1e9; }
+    else if (m.t === 'secretary') { const b = $('secBtn'); if (b) b.textContent = m.on ? 'Secretary: on' : 'Secretary: off'; }
+    else if (m.t === 'removed') { conferenceOver = true; ended(m.text, null); }
+    else if (m.t === 'ended') { conferenceOver = true; ended('The conference has ended.', m); }
     else if (m.t === 'error') { $('err').textContent = m.text; status(m.text); if (!joined) { try { ws.close(); } catch {} } }
   };
+}
+// THE ORGANISER'S CONTROLS: the Secretary on or off, a participant asked to leave, the end of the conference.
+function chairPanel(secretaryOn) {
+  const box = $('chair'); if (!box) return;
+  box.style.display = iAmChair ? '' : 'none';
+  if (!iAmChair) return;
+  $('secBtn').textContent = secretaryOn ? 'Secretary: on' : 'Secretary: off';
+  $('secBtn').onclick = () => ws?.send(JSON.stringify({ t: 'secretary', on: $('secBtn').textContent.endsWith('off') }));
+  $('endBtn').onclick = () => { if (confirm('End the conference for everybody? The minutes are kept in your Downloads folder.')) ws?.send(JSON.stringify({ t: 'end' })); };
+}
+function chairRoster(list) {
+  const box = $('chairPeople'); if (!box || !iAmChair) return;
+  box.innerHTML = '';
+  for (const s of list) {
+    if (s.id === you || s.id === 'Secretary') continue;
+    const row = document.createElement('div'); row.className = 'crow';
+    const n = document.createElement('span'); n.textContent = s.id;
+    const b = document.createElement('button'); b.textContent = 'Ask to leave'; b.onclick = () => ws?.send(JSON.stringify({ t: 'remove', id: s.id }));
+    row.append(n, b); box.appendChild(row);
+  }
+}
+function ended(text, m) {
+  try { micStream?.close?.(); } catch {} try { micStream?.getTracks?.().forEach(t => t.stop()); } catch {}
+  const o = $('over'); o.style.display = 'flex';
+  $('overText').textContent = text;
+  if (m) {
+    $('overMinutes').textContent = m.minutes || '(no minutes were taken)';
+    const a = $('overFile'); a.href = m.file || '/api/minutes'; a.style.display = '';
+    $('overNote').textContent = iAmChair ? 'The minutes are also kept in your Downloads folder (MPAI ABV).' : '';
+  } else { $('overMinutes').textContent = ''; $('overFile').style.display = 'none'; $('overNote').textContent = ''; }
 }
 function sendChat() { const v = $('chatIn').value.trim(); if (v && ws?.readyState === 1) { ws.send(JSON.stringify({ t: 'chat', text: v })); $('chatIn').value = ''; } }
 $('chatBtn').onclick = sendChat;

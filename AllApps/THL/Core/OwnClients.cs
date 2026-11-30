@@ -13,7 +13,8 @@ using System.IO;
 //   MasArgs          for an App with no Controller program apart: what its client is also given to run on the instance of MPAI as a Service ({controller}); null: not on MAS
 static class OwnClients
 {
-    public sealed record Own(string? ControllerExe, string? ControllerProject, string ClientFile, string ClientArgs, bool LanguageModel, string? Page = null, Dictionary<string, string>? Env = null, string? ClientBuilt = null, string ControllerArgs = "", string? MasArgs = null);
+    //   Tailnet          for an App that is a server others reach (AVS): the port at which Thalia offers it on the Tailscale network (tailscale serve), for as long as it runs
+    public sealed record Own(string? ControllerExe, string? ControllerProject, string ClientFile, string ClientArgs, bool LanguageModel, string? Page = null, Dictionary<string, string>? Env = null, string? ClientBuilt = null, string ControllerArgs = "", string? MasArgs = null, int? Tailnet = null);
 
     public static Own? Of(string id, string root)
     {
@@ -49,6 +50,10 @@ static class OwnClients
             // the Virtual Meeting Secretary: the ABV server of this PC, and its page
             "VMS" => new(null, null, "dotnet", $"run -c Release --project \"{P(@"Apps\ABV\AVS\Server")}\"", false, Page: "https://localhost:{page}/",
                          Env: new() { ["ABV_PORT"] = "{port}" }),
+            // Organise a videoconference (ABV, 2026-11-30): the Avatar Videoconference Server of this PC and its page, the organiser's - named as registered with Thalia, with the key
+            // that makes the page the chair's; offered on the Tailscale network at port 8444 while it runs; the minutes kept in Downloads\MPAI ABV at the end
+            "AVS" => new(null, null, "dotnet", $"run -c Release --project \"{P(@"Apps\ABV\AVS\Server")}\"", false, Page: "http://localhost:{port}/?name={nameq}&chair={key}",
+                         Env: new() { ["ABV_PORT"] = "{port}", ["ABV_CHAIR_KEY"] = "{key}", ["ABV_ORGANISER"] = "{name}", ["ABV_MINUTES_DIR"] = @"{downloads}\MPAI ABV" }, Tailnet: 8444),
             // A-User opens the door (PGM-AUA): the MMM server of the room with its door, the Host User (the A-User App) and the Visitor, and its page; the language model of Basic Knowledge first
             "AUA" => new(null, null, "dotnet", $"run --project \"{P(@"AllApps\MMM\Server\Mpai.Mmm.Server.csproj")}\" -- http://127.0.0.1:{{port}} --door --llm llama3.2:3b", true, Page: "http://127.0.0.1:{port}/viewer/door.html?from=thalia",
                          MasArgs: "--controller {controller}"),
