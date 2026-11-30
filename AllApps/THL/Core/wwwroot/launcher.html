@@ -471,10 +471,11 @@ function meetingForm() {
       <p class="desc" style="margin:0 0 10px">You chair it, with the name you registered with Thalia. A field left empty is as at the last meeting.</p>
       <label style="display:block;margin:6px 0">The guests: the emails of their MMM Accounts (or their names in the MPAI registry), separated by commas<br><input name="g" style="width:100%" placeholder="anna@example.com, bruno@example.com"></label>
       <label style="display:block;margin:6px 0">How long, in hours <input name="h" type="number" min="0.5" max="24" step="0.5" value="3" style="width:6em"></label>
+      <label style="display:block;margin:6px 0">How the guests reach it <select name="v"><option value="tailscale">Tailscale: the people with Tailscale and this PC shared with them</option><option value="cloudflare">Cloudflare: a public https address; anybody with the link</option></select></label>
       <label style="display:block;margin:6px 0">The Secretary <select name="m"><option value="spoken">spoken (Whisper, the language model, the voices)</option><option value="written">written (requests typed)</option></select></label>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="act secondary" value="no">Cancel</button><button class="act" value="yes">Start the conference</button></div>`;
     document.body.appendChild(d);
-    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = d.querySelector('[name=g]').value.trim(), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value; d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m }, g ? { Guests: g } : {}) : null); });
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = d.querySelector('[name=g]').value.trim(), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v }, g ? { Guests: g } : {}) : null); });
     d.showModal();
   });
 }
@@ -1182,6 +1183,8 @@ function row(id, where, entry) {
   div.innerHTML = `<span class="label"></span><span class="status ${cls}"></span><span class="buttons"></span>`;
   div.querySelector('.label').textContent = label;
   div.querySelector('.status').textContent = text;
+  // THE ADDRESS FOR THE GUESTS (TEC): what the organiser sends them, with a button to copy it
+  if (run && run.share && liveRun(run)) { const sh = document.createElement('div'); sh.className = 'desc'; sh.style.cssText = 'flex-basis:100%;margin-top:4px'; sh.innerHTML = 'For your guests: <code></code> <button class="act secondary">Copy</button>'; sh.querySelector('code').textContent = run.share; sh.querySelector('button').onclick = () => navigator.clipboard?.writeText(run.share); div.appendChild(sh); }
   const b = div.querySelector('.buttons');
   const live = liveRun(run);
   if (live && !otherScreen() && !(staged && staged.id === id && staged.where === where)) { const o = document.createElement('button'); o.className = 'act'; o.textContent = 'Show'; o.title = 'Show the App here, between the rail and the functions'; o.onclick = () => stage(id, where); b.appendChild(o); }

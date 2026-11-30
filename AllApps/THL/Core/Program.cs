@@ -546,6 +546,8 @@ string MeetingArgs(Run run)
     if (run.Given.TryGetValue("Guests", out var g) && Safe(g).Trim() is { Length: > 0 } guests) a.Add($"-Guests \"{guests}\"");
     if (run.Given.TryGetValue("Hours", out var h) && double.TryParse(h, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var hours) && hours is > 0 and <= 24) a.Add($"-Hours {hours.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
     if (run.Given.TryGetValue("Mode", out var m)) a.Add(m == "written" ? "-Written" : "-Spoken");
+    // HOW THE GUESTS REACH IT (2026-11-30): the Tailscale network (the default), or a public https address of a Cloudflare quick tunnel that anybody with the link can open
+    if (run.Given.TryGetValue("Via", out var via) && via is "tailscale" or "cloudflare") a.Add($"-Via {via}");
     return string.Join(" ", a);
 }
 
@@ -793,7 +795,18 @@ sealed class Run(string key, string app, string where)
                 if (!keep) try { if (!p.HasExited) p.Kill(entireProcessTree: true); } catch { }
     }
 
-    public JsonObject Json() => new() { ["key"] = Key, ["app"] = App, ["where"] = Where, ["phase"] = Phase, ["url"] = Url, ["controller"] = Controller?.ToString(), ["paused"] = Paused };
+    public JsonObject Json() => new() { ["key"] = Key, ["app"] = App, ["where"] = Where, ["phase"] = Phase, ["url"] = Url, ["controller"] = Controller?.ToString(), ["paused"] = Paused, ["share"] = Share() };
+
+    // THE ADDRESS FOR THE GUESTS, as the App printed it (TEC: Run-Meeting.ps1 "the address, the same for everybody"): shown on the App's card for the organiser to send
+    string? Share()
+    {
+        foreach (var l in Lines.Reverse())
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(l, @"the address, the same for everybody: (https://\S+)");
+            if (m.Success) return m.Groups[1].Value;
+        }
+        return null;
+    }
 
     // the processes this run started that still run (their windows are the App's own)
     public int[] Pids() { lock (processes) return processes.Where(x => { try { return !x.P.HasExited; } catch { return false; } }).Select(x => x.P.Id).ToArray(); }

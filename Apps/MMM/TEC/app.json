@@ -1,16 +1,17 @@
 {
     "Name": "Metaverse Conference",
-    "Description": "Hold a conference in the MMM world: in the meeting room of the MPAI building, the people you invited come with their Personae over the Tailscale network; a Secretary takes the minutes.",
-    "WhatItDoes": "You open a conference in the MMM world on this PC and chair it. The people invited reach the MPAI building through the Tailscale network, walk their Persona into the meeting room and sit at its table; the doors open only to them, for the meeting. A Secretary follows what is said and, when a participant asks, gives the summary to every participant.",
+    "Description": "Hold a conference in the MMM world: in the meeting room of the MPAI building, the people you invited come with their Personae, over Tailscale or Cloudflare; a Secretary takes the minutes.",
+    "WhatItDoes": "You open a conference in the MMM world on this PC and chair it. The people invited reach the MPAI building over Tailscale or through a Cloudflare address, as you choose, walk their Persona into the meeting room and sit at its table; the doors open only to them, for the meeting. A Secretary follows what is said and, when a participant asks, gives the summary to every participant.",
     "Manual": [
-        "Press Run: Thalia starts the MMM world with the settings of the last meeting (chair, guests, end time, spoken or written) and offers it on the Tailscale network; the server has a window of its own.",
-        "The first time on this PC, hold a meeting once with AllApps\\MMM\\MMM meeting.bat: it asks the chair, the guests and the end time, which Thalia then uses.",
+        "Press Run and say who is invited (the emails of their MMM Accounts), for how many hours, spoken or written, and how the guests reach it: Tailscale or Cloudflare. A field left empty is as at the last meeting; you are the chair.",
+        "Start the conference: Thalia starts the MMM world (the server has a window of its own) and offers it to the guests.",
+        "Tailscale: the guests need Tailscale with this PC shared with them. Cloudflare: a public https address that anybody with the link can open; the App's card shows it, with Copy, for you to send.",
         "When the world is up, Thalia shows your view of it: you are the chair, on this PC.",
-        "The guests enter from their Thalia (Enter the MMM) over the Tailscale network; the door of the meeting room opens by itself for them.",
+        "The guests enter from their Thalia (Enter the MMM) or with the address you sent; each registers once with the email you invited. The door of the meeting room opens by itself for them.",
         "W and S walk, A and D turn; Q stands up, E sits.",
         "Ask the Secretary for the summary: every participant receives it, in the language each chose.",
         "End the meeting for everyone with the button at the bottom left (two clicks): the Rights end and the Personae go back to the Square. The meeting also ends by itself at its time.",
-        "Press Stop on the App's card to close the server and take the meeting off the Tailscale network."
+        "Press Stop on the App's card to close the server and take the meeting off Tailscale or Cloudflare."
     ],
     "Icon": "icon.svg",
     "Pane": "wide",
