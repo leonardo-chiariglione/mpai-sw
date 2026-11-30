@@ -193,11 +193,9 @@ rel('hasTimeDependence', 'has time dependence', 'DataType', 'TimeDependence', 'A
 rel('usesList', 'takes its values from', 'Qualifier', None, 'A Qualifier takes the values of its Formats and Sub-Types from the format and type lists its schema references (Table 3).', DT)
 
 FINDINGS = [
-    ('Data Types table', 'The acronyms of the table differ from the Headers of the schemas: ' + '; '.join(f for f in FIND if 'Data Types table' in f) + '.'),
+    ('Data Types table', 'The acronyms of the table differ from the Headers of the schemas: ' + '; '.join(f for f in FIND if 'in the Data Types table, ' in f) + '.'),
     ('Schemas without a page', '; '.join(f for f in FIND if 'no row' in f or 'without a link' in f) + '.'),
     ('Missing schemas', '; '.join(f for f in FIND if 'not among the schemas' in f) + '.'),
-    ('Scope', 'The Scope page says "MPAI-TFA V1.4" and "Qualifiers for the following Data Types: Text, Speech, Audio, and Visual"; the Data Types page of V1.5 has eight groups and ' + str(len(acr_on_page)) + ' Qualifiers.'),
-    ('ToC', 'The ToC page says "pub;ished" and lists the groups "Automotive, Health, Machine Learning, Media, Metaverse, Space-Time" (no Avatar, no Theatrical).'),
     ('Titles of the lists', '; '.join(f for f in FIND if 'title' in f) + '.'),
     ('Lists without values', '; '.join(f for f in FIND if 'no values' in f) + '; ProgramFormats.json has the single value "ProgramFormat1"; MLModelTypes.json has the value "Format" among the model types.'),
     ('Two lists of microphone arrays', 'MicrophoneArrayTypes.json is both in the formats and in the types folders.'),
@@ -205,6 +203,8 @@ FINDINGS = [
     ('Terms of other Standards', 'Audio, Speech, Text and Visual are also defined by MPAI-OSD (as media), and the Virtual Space; this ontology states they are the same (exactMatch). The Qualifier was named by the OSD ontology pointing to MPAI-TFA: it is MPAI-TFA\'s.'),
 ]
 if dup: FINDINGS.append(('Values listed twice in the same list', ', '.join(sorted(set(dup))) + '.'))
+# a finding with nothing to say any more (corrected on 2026-11-30) is not listed
+FINDINGS = [(a, b) for a, b in FINDINGS if not re.search(r':\s*\.$|^\.$|^;?\s*\.$', b.strip()) and b.strip() not in ('.',)]
 
 
 def t(x): return f'<{x}>' if x.startswith('http') else (x if ext(x) else f'tfa:{x}')

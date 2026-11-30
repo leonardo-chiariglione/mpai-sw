@@ -233,7 +233,6 @@ FINDINGS = [
     ('Headers and acronyms', 'Five schema Headers are not the acronyms of the Data Types page: Attestation Evidence PTF-ATE (page PTF-AEV), Instance Credential PTF-ICR (PTF-ICD), Policy Binding PTF-POL (PTF-PBD), Profile PTF-PRF (PTF-PRO), Trust Operation PTF-TOP (PTF-TRO). The four taxonomy schemas have no Header. The ontology gives the page\'s acronyms.'),
     ('Instance Credential', 'The Definitions: it binds a Process Instance\'s Cryptographic Instance Identity to a Trust Anchor; its page: it binds a "Logical Instance Identity" - not defined - to a Cryptographic Instance Identity.'),
     ('Security Technology Taxonomy', 'Its Functional Requirements list categories (signature, hashing, encryption, key establishment, message authentication, post-quantum, hybrid) that are not those of its Semantics and schema (Identity, Authentication, Authorization, Integrity, Confidentiality, Freshness and Replay Protection, Attestation, Auditability, Infrastructure Abstraction); the page labels (IdentityTechnologies, FreshnessReplayProtectionTech, ...) are not the schema keys. mTLS is listed under Authentication and under Confidentiality: here it is one technology of both.'),
-    ('Definitions', 'The table of the Definitions is titled "General MPAI-AIF terms".'),
 ]
 
 

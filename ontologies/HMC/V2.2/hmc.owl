@@ -2,143 +2,18 @@
 <rdf:RDF
   xmlns:owl="http://www.w3.org/2002/07/owl#"
   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   xmlns:hmc="https://ontologies.mpai.community/HMC/V2.2/hmc#"
   xmlns:dcterms="http://purl.org/dc/terms/"
-  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
 >
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#hasAttribute">
-    <rdfs:label xml:lang="en">has Attribute</rdfs:label>
-    <skos:definition xml:lang="en">A Profile adds or removes Attributes and Sub-Attributes.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CECProfile"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityReceive">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
-    <rdfs:label xml:lang="en">Receive</rdfs:label>
-    <skos:notation>Receive</skos:notation>
-    <skos:definition xml:lang="en">Receive Communication Items from a Machine or Multimodal Scenes from a real space.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#understands">
-    <rdfs:label xml:lang="en">understands</rdfs:label>
-    <skos:definition xml:lang="en">A Machine understands the semantics of a Communication Item at layers of depth that depend on the technologies of an implementation.</skos:definition>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#representedAs">
+    <rdfs:label xml:lang="en">is represented as</rdfs:label>
+    <skos:definition xml:lang="en">A Machine is represented as a Virtual Human in a Multimodal Scene, or not represented.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CommunicationItem"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#VirtualHuman"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityExtract">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
-    <rdfs:label xml:lang="en">Extract</rdfs:label>
-    <skos:notation>Extract</skos:notation>
-    <skos:definition xml:lang="en">Extract Personal Status from Modalities (Text, Speech, Face, or Body).</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#hasCapability">
-    <rdfs:label xml:lang="en">has capability</rdfs:label>
-    <skos:definition xml:lang="en">HMC-CEC Profiles are defined based on the availability of six groups of processing capabilities.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CECProfile"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityGenerate">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
-    <rdfs:label xml:lang="en">Generate</rdfs:label>
-    <skos:notation>Generate</skos:notation>
-    <skos:definition xml:lang="en">Generate a Response including Text and Personal Status.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#emits">
-    <rdfs:label xml:lang="en">emits</rdfs:label>
-    <skos:definition xml:lang="en">A Machine communicates by emitting Communication Items.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CommunicationItem"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#communicatesWith">
-    <rdfs:label xml:lang="en">communicates with</rdfs:label>
-    <skos:definition xml:lang="en">HMC-CEC enables Entities to communicate with other Entities, possibly in different Contexts.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Entity"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Entity"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#convertsFor">
-    <rdfs:label xml:lang="en">converts for</rdfs:label>
-    <skos:definition xml:lang="en">A Machine converts the Data produced by an Entity to Data whose semantics is compatible with the Context of another Entity.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Context"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeDIS">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
-    <rdfs:label xml:lang="en">DIS</rdfs:label>
-    <skos:notation>DIS</skos:notation>
-    <skos:definition xml:lang="en">Display (of the Response).</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#rendersAvatar">
-    <rdfs:label xml:lang="en">enables rendering of</rdfs:label>
-    <skos:definition xml:lang="en">A Communication Item enables a receiver to render an Avatar as intended by the sender.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CommunicationItem"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Avatar"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#hasCulture">
-    <rdfs:label xml:lang="en">includes</rdfs:label>
-    <skos:definition xml:lang="en">The Context of an Entity includes its language and its culture.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Context"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Culture"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeBDO">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
-    <rdfs:label xml:lang="en">BDO</rdfs:label>
-    <skos:notation>BDO</skos:notation>
-    <skos:definition xml:lang="en">Body (Object).</skos:definition>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeSPO">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
-    <rdfs:label xml:lang="en">SPO</rdfs:label>
-    <skos:notation>SPO</skos:notation>
-    <skos:definition xml:lang="en">The Speech Object associated with the Avatar.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Ontology rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc">
-    <rdfs:label xml:lang="en">Ontology of MPAI-HMC V2.2</rdfs:label>
-    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc"/>
-    <owl:versionInfo>2.2</owl:versionInfo>
-    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
-    <owl:imports rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc"/>
-    <owl:imports rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc"/>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/"/>
-    <rdfs:comment xml:lang="en">Specified by MPAI-HMC V2.2, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-MMC V2.5 (with MPAI-OSD V1.5 and MPAI-PAF V1.6) and CAE-USC V2.5; Lexvo is referenced by identifier. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
-  </owl:Ontology>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityTranslate">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
-    <rdfs:label xml:lang="en">Translate</rdfs:label>
-    <skos:notation>Translate</skos:notation>
-    <skos:definition xml:lang="en">Translate Text using the Text Descriptors of the Entity's Text.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeMMS">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
-    <rdfs:label xml:lang="en">MMS</rdfs:label>
-    <skos:notation>MMS</skos:notation>
-    <skos:definition xml:lang="en">Multimodal Scene.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeSPC">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
-    <rdfs:label xml:lang="en">SPC</rdfs:label>
-    <skos:notation>SPC</skos:notation>
-    <skos:definition xml:lang="en">Spatial Information: the capability of an implementation to use it (Understanding).</skos:definition>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeEPS">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
-    <rdfs:label xml:lang="en">EPS</rdfs:label>
-    <skos:notation>EPS</skos:notation>
-    <skos:definition xml:lang="en">The Personal Status of the Avatar.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributePAF">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
-    <rdfs:label xml:lang="en">PAF</rdfs:label>
-    <skos:notation>PAF</skos:notation>
-    <skos:definition xml:lang="en">Portable Avatar.</skos:definition>
-  </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#MultimodalSceneIntegrationAndDescription">
     <rdfs:label xml:lang="en">Multimodal Scene Integration and Description</rdfs:label>
     <skos:definition xml:lang="en">Multimodal Scene Integration and Description (HMC-SID) performs the following functions: Receives Portable Avatar Places The Avatar conveyed by the Input Portable Avatar in the Scene conveyed by the Input Portable Avatar with an appropriate Spatial Attitude. If the Input Portable Avatar does not convey a Scene, the Multimodal Scene Integration and Description AIM uses a generic Scene. Produces The Face, Body and other Visual Objects, the Visual Scene Descriptors, the Audio and Speech Objects and the Audio Scene Descriptors of the resulting Multimodal Scene.</skos:definition>
@@ -147,38 +22,6 @@
     <skos:notation>HMC-SID</skos:notation>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/AIMs/MultimodalSceneIntegrationAndDescription.json"/>
   </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#respondsWith">
-    <rdfs:label xml:lang="en">responds with</rdfs:label>
-    <skos:definition xml:lang="en">A Machine expresses its response as a Portable Avatar that a receiver can render as a speaking Virtual Human in a Multimodal Scene.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityUnderstand">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
-    <rdfs:label xml:lang="en">Understand</rdfs:label>
-    <skos:notation>Understand</skos:notation>
-    <skos:definition xml:lang="en">Understand Personal Status using or not spatial information.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeSPO">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
-    <rdfs:label xml:lang="en">SPO</rdfs:label>
-    <skos:notation>SPO</skos:notation>
-    <skos:definition xml:lang="en">Speech Object.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#translatesInto">
-    <rdfs:label xml:lang="en">translates into</rdfs:label>
-    <skos:definition xml:lang="en">The Translation is between languages given as ISO 639 Set 3 three-letter codes.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
-    <rdfs:range rdf:resource="http://lexvo.org/ontology#Language"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeTRN">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
-    <rdfs:label xml:lang="en">TRN</rdfs:label>
-    <skos:notation>TRN</skos:notation>
-    <skos:definition xml:lang="en">Translation.</skos:definition>
-  </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#EntityAndContextUnderstanding">
     <rdfs:label xml:lang="en">Entity and Context Understanding</rdfs:label>
     <skos:definition xml:lang="en">Entity and Context Understanding (HMC-ECU) enables a Machine To understand the information conveyed by an Entity and its Context, in the form of the Objects and the Scene Descriptors of a Multimodal Scene (those of the real scene given by Multimodal Frontend Description if the Entity is a human, those of the scene given by Multimodal Scene Integration and Description if the Entity is a Machine). To produce the information needed to produce a pertinent response composed of Machine Text and Machine Personal Status.</skos:definition>
@@ -191,6 +34,19 @@
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#NaturalLanguageUnderstanding"/>
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatusExtraction"/>
   </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#translatesInto">
+    <rdfs:label xml:lang="en">translates into</rdfs:label>
+    <skos:definition xml:lang="en">The Translation is between languages given as ISO 639 Set 3 three-letter codes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
+    <rdfs:range rdf:resource="http://lexvo.org/ontology#Language"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBaseALL">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBase"/>
+    <rdfs:label xml:lang="en">ALL</rdfs:label>
+    <skos:notation>ALL</skos:notation>
+    <skos:definition xml:lang="en">All capabilities; always followed by "-".</skos:definition>
+  </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#inContext">
     <rdfs:label xml:lang="en">is in</rdfs:label>
     <skos:definition xml:lang="en">An Entity has its Context: information describing its attributes, such as language and culture.</skos:definition>
@@ -198,55 +54,38 @@
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Entity"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Context"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeEPS">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
-    <rdfs:label xml:lang="en">EPS</rdfs:label>
-    <skos:notation>EPS</skos:notation>
-    <skos:definition xml:lang="en">Personal Status.</skos:definition>
-  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#convertsFor">
+    <rdfs:label xml:lang="en">converts for</rdfs:label>
+    <skos:definition xml:lang="en">A Machine converts the Data produced by an Entity to Data whose semantics is compatible with the Context of another Entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Context"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#hasCapability">
+    <rdfs:label xml:lang="en">has capability</rdfs:label>
+    <skos:definition xml:lang="en">HMC-CEC Profiles are defined based on the availability of six groups of processing capabilities.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CECProfile"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
+  </owl:ObjectProperty>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeSPC">
     <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
     <rdfs:label xml:lang="en">SPC</rdfs:label>
     <skos:notation>SPC</skos:notation>
     <skos:definition xml:lang="en">The Space where the Avatar is embedded.</skos:definition>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeAUO">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
-    <rdfs:label xml:lang="en">AUO</rdfs:label>
-    <skos:notation>AUO</skos:notation>
-    <skos:definition xml:lang="en">Audio Object.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#hasSubAIM">
-    <rdfs:label xml:lang="en">has Sub-AIM</rdfs:label>
-    <skos:definition xml:lang="en">HMC-CEC and HMC-ECU are Composite AIMs.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeVIO">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
-    <rdfs:label xml:lang="en">VIO</rdfs:label>
-    <skos:notation>VIO</skos:notation>
-    <skos:definition xml:lang="en">Visual Object.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeUND">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
-    <rdfs:label xml:lang="en">UND</rdfs:label>
-    <skos:notation>UND</skos:notation>
-    <skos:definition xml:lang="en">Understanding.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#representedAs">
-    <rdfs:label xml:lang="en">is represented as</rdfs:label>
-    <skos:definition xml:lang="en">A Machine is represented as a Virtual Human in a Multimodal Scene, or not represented.</skos:definition>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#emits">
+    <rdfs:label xml:lang="en">emits</rdfs:label>
+    <skos:definition xml:lang="en">A Machine communicates by emitting Communication Items.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#VirtualHuman"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CommunicationItem"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeNNM">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
-    <rdfs:label xml:lang="en">NNM</rdfs:label>
-    <skos:notation>NNM</skos:notation>
-    <skos:definition xml:lang="en">The Speech Model used to synthesise Speech.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityExtract">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
+    <rdfs:label xml:lang="en">Extract</rdfs:label>
+    <skos:notation>Extract</skos:notation>
+    <skos:definition xml:lang="en">Extract Personal Status from Modalities (Text, Speech, Face, or Body).</skos:definition>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeLNG">
     <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
@@ -254,29 +93,124 @@
     <skos:notation>LNG</skos:notation>
     <skos:definition xml:lang="en">The Avatar Language Preferences: an ISO 639 Set 3 three-letter code.</skos:definition>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeTXO">
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#hasAttribute">
+    <rdfs:label xml:lang="en">has Attribute</rdfs:label>
+    <skos:definition xml:lang="en">A Profile adds or removes Attributes and Sub-Attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CECProfile"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeDIS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
+    <rdfs:label xml:lang="en">DIS</rdfs:label>
+    <skos:notation>DIS</skos:notation>
+    <skos:definition xml:lang="en">Display (of the Response).</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeFCO">
     <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
-    <rdfs:label xml:lang="en">TXO</rdfs:label>
-    <skos:notation>TXO</skos:notation>
-    <skos:definition xml:lang="en">Text Object.</skos:definition>
+    <rdfs:label xml:lang="en">FCO</rdfs:label>
+    <skos:notation>FCO</skos:notation>
+    <skos:definition xml:lang="en">Face (Object).</skos:definition>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBaseALL">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBase"/>
-    <rdfs:label xml:lang="en">ALL</rdfs:label>
-    <skos:notation>ALL</skos:notation>
-    <skos:definition xml:lang="en">All capabilities; always followed by "-".</skos:definition>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#rendersAvatar">
+    <rdfs:label xml:lang="en">enables rendering of</rdfs:label>
+    <skos:definition xml:lang="en">A Communication Item enables a receiver to render an Avatar as intended by the sender.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CommunicationItem"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Avatar"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeNNM">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
+    <rdfs:label xml:lang="en">NNM</rdfs:label>
+    <skos:notation>NNM</skos:notation>
+    <skos:definition xml:lang="en">The Speech Model used to synthesise Speech.</skos:definition>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBaseNUL">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBase"/>
-    <rdfs:label xml:lang="en">NUL</rdfs:label>
-    <skos:notation>NUL</skos:notation>
-    <skos:definition xml:lang="en">No capability; always followed by "+".</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeSPO">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
+    <rdfs:label xml:lang="en">SPO</rdfs:label>
+    <skos:notation>SPO</skos:notation>
+    <skos:definition xml:lang="en">Speech Object.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityTranslate">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
+    <rdfs:label xml:lang="en">Translate</rdfs:label>
+    <skos:notation>Translate</skos:notation>
+    <skos:definition xml:lang="en">Translate Text using the Text Descriptors of the Entity's Text.</skos:definition>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeTXO">
     <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
     <rdfs:label xml:lang="en">TXO</rdfs:label>
     <skos:notation>TXO</skos:notation>
     <skos:definition xml:lang="en">The Text Object associated with the Entity.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityGenerate">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
+    <rdfs:label xml:lang="en">Generate</rdfs:label>
+    <skos:notation>Generate</skos:notation>
+    <skos:definition xml:lang="en">Generate a Response including Text and Personal Status.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#respondsWith">
+    <rdfs:label xml:lang="en">responds with</rdfs:label>
+    <skos:definition xml:lang="en">A Machine expresses its response as a Portable Avatar that a receiver can render as a speaking Virtual Human in a Multimodal Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeUND">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
+    <rdfs:label xml:lang="en">UND</rdfs:label>
+    <skos:notation>UND</skos:notation>
+    <skos:definition xml:lang="en">Understanding.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeEPS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
+    <rdfs:label xml:lang="en">EPS</rdfs:label>
+    <skos:notation>EPS</skos:notation>
+    <skos:definition xml:lang="en">The Personal Status of the Avatar.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityUnderstand">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
+    <rdfs:label xml:lang="en">Understand</rdfs:label>
+    <skos:notation>Understand</skos:notation>
+    <skos:definition xml:lang="en">Understand Personal Status using or not spatial information.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeEPS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
+    <rdfs:label xml:lang="en">EPS</rdfs:label>
+    <skos:notation>EPS</skos:notation>
+    <skos:definition xml:lang="en">Personal Status.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#communicatesWith">
+    <rdfs:label xml:lang="en">communicates with</rdfs:label>
+    <skos:definition xml:lang="en">HMC-CEC enables Entities to communicate with other Entities, possibly in different Contexts.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Entity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Entity"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute3MO">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
+    <rdfs:label xml:lang="en">3MO</rdfs:label>
+    <skos:notation>3MO</skos:notation>
+    <skos:definition xml:lang="en">3D Model Object (in the schema; not in the table of the page).</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeSPC">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
+    <rdfs:label xml:lang="en">SPC</rdfs:label>
+    <skos:notation>SPC</skos:notation>
+    <skos:definition xml:lang="en">Spatial Information: the capability of an implementation to use it (Understanding).</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#hasCulture">
+    <rdfs:label xml:lang="en">includes</rdfs:label>
+    <skos:definition xml:lang="en">The Context of an Entity includes its language and its culture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Context"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Culture"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityReceive">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
+    <rdfs:label xml:lang="en">Receive</rdfs:label>
+    <skos:notation>Receive</skos:notation>
+    <skos:definition xml:lang="en">Receive Communication Items from a Machine or Multimodal Scenes from a real space.</skos:definition>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#CommunicatingEntitiesInContext">
     <rdfs:label xml:lang="en">Communicating Entities in Context</rdfs:label>
@@ -289,23 +223,59 @@
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EntityDialogueProcessing"/>
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#TextToTextTranslation"/>
   </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute3MO">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
-    <rdfs:label xml:lang="en">3MO</rdfs:label>
-    <skos:notation>3MO</skos:notation>
-    <skos:definition xml:lang="en">3D Model Object (in the schema; not in the table of the page).</skos:definition>
-  </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeAVA">
     <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
     <rdfs:label xml:lang="en">AVA</rdfs:label>
     <skos:notation>AVA</skos:notation>
     <skos:definition xml:lang="en">The Avatar.</skos:definition>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeFCO">
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#hasSubAIM">
+    <rdfs:label xml:lang="en">has Sub-AIM</rdfs:label>
+    <skos:definition xml:lang="en">HMC-CEC and HMC-ECU are Composite AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeTXO">
     <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
-    <rdfs:label xml:lang="en">FCO</rdfs:label>
-    <skos:notation>FCO</skos:notation>
-    <skos:definition xml:lang="en">Face (Object).</skos:definition>
+    <rdfs:label xml:lang="en">TXO</rdfs:label>
+    <skos:notation>TXO</skos:notation>
+    <skos:definition xml:lang="en">Text Object.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc">
+    <rdfs:label xml:lang="en">Ontology of MPAI-HMC V2.2</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc"/>
+    <owl:versionInfo>2.2</owl:versionInfo>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/"/>
+    <rdfs:comment xml:lang="en">Specified by MPAI-HMC V2.2, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-MMC V2.5 (with MPAI-OSD V1.5 and MPAI-PAF V1.6) and CAE-USC V2.5; Lexvo is referenced by identifier. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#understands">
+    <rdfs:label xml:lang="en">understands</rdfs:label>
+    <skos:definition xml:lang="en">A Machine understands the semantics of a Communication Item at layers of depth that depend on the technologies of an implementation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#CommunicationItem"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#SSProfileSSAttributeSPO">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute"/>
+    <rdfs:label xml:lang="en">SPO</rdfs:label>
+    <skos:notation>SPO</skos:notation>
+    <skos:definition xml:lang="en">The Speech Object associated with the Avatar.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeTRN">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
+    <rdfs:label xml:lang="en">TRN</rdfs:label>
+    <skos:notation>TRN</skos:notation>
+    <skos:definition xml:lang="en">Translation.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBaseNUL">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBase"/>
+    <rdfs:label xml:lang="en">NUL</rdfs:label>
+    <skos:notation>NUL</skos:notation>
+    <skos:definition xml:lang="en">No capability; always followed by "+".</skos:definition>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapabilityRender">
     <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability"/>
@@ -313,9 +283,52 @@
     <skos:notation>Render</skos:notation>
     <skos:definition xml:lang="en">Render the Response.</skos:definition>
   </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute">
-    <rdfs:label xml:lang="en">Profile Sub-Attribute</rdfs:label>
-    <skos:definition xml:lang="en">A Sub-Attribute (S-Attribute) of an Attribute: two characters for the medium followed by O for Object, or a Portable Avatar or Space.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeVIO">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
+    <rdfs:label xml:lang="en">VIO</rdfs:label>
+    <skos:notation>VIO</skos:notation>
+    <skos:definition xml:lang="en">Visual Object.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeAUO">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
+    <rdfs:label xml:lang="en">AUO</rdfs:label>
+    <skos:notation>AUO</skos:notation>
+    <skos:definition xml:lang="en">Audio Object.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributeBDO">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
+    <rdfs:label xml:lang="en">BDO</rdfs:label>
+    <skos:notation>BDO</skos:notation>
+    <skos:definition xml:lang="en">Body (Object).</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttributePAF">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute"/>
+    <rdfs:label xml:lang="en">PAF</rdfs:label>
+    <skos:notation>PAF</skos:notation>
+    <skos:definition xml:lang="en">Portable Avatar.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttributeMMS">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute"/>
+    <rdfs:label xml:lang="en">MMS</rdfs:label>
+    <skos:notation>MMS</skos:notation>
+    <skos:definition xml:lang="en">Multimodal Scene.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#CECProfile">
+    <rdfs:label xml:lang="en">CEC Profile</rdfs:label>
+    <skos:definition xml:lang="en">A Profile of HMC-CEC: the processing capabilities of an implementation, expressed as Attributes and Sub-Attributes added to (NUL+) or removed from (ALL-) the full set, as the Regular Expression of the Profiles page specifies.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
+    <skos:notation>HMC-PRF</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine">
+    <rdfs:label xml:lang="en">Machine</rdfs:label>
+    <skos:definition xml:lang="en">An Entity that communicates with other Entities: represented as a Virtual Human in a Multimodal Scene, or not represented; it can understand the semantics of a Communication Item, produce a multimodal response congruent with the received information, express it as a Portable Avatar and convert the Data of an Entity to Data whose semantics is compatible with the Context of another Entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Entity"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability">
+    <rdfs:label xml:lang="en">Processing Capability</rdfs:label>
+    <skos:definition xml:lang="en">One of the six groups of processing capabilities on which the HMC-CEC Profiles are based.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
@@ -325,15 +338,9 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBase">
-    <rdfs:label xml:lang="en">Profile Base</rdfs:label>
-    <skos:definition xml:lang="en">Where a Profile starts from: all capabilities, from which Attributes are removed, or none, to which Attributes are added.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProcessingCapability">
-    <rdfs:label xml:lang="en">Processing Capability</rdfs:label>
-    <skos:definition xml:lang="en">One of the six groups of processing capabilities on which the HMC-CEC Profiles are based.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute">
+    <rdfs:label xml:lang="en">Profile Sub-Attribute</rdfs:label>
+    <skos:definition xml:lang="en">A Sub-Attribute (S-Attribute) of an Attribute: two characters for the medium followed by O for Object, or a Portable Avatar or Space.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
@@ -343,28 +350,21 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
   </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#Culture">
+    <rdfs:label xml:lang="en">Culture</rdfs:label>
+    <skos:definition xml:lang="en">The collection of ideas, language, customs, and social behaviour governing the way a human, or a group of humans perceive, express and behave.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/definitions/"/>
+  </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileAttribute">
     <rdfs:label xml:lang="en">Profile Attribute</rdfs:label>
     <skos:definition xml:lang="en">An Attribute of the HMC-CEC Profiles.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#CECProfile">
-    <rdfs:label xml:lang="en">CEC Profile</rdfs:label>
-    <skos:definition xml:lang="en">A Profile of HMC-CEC: the processing capabilities of an implementation, expressed as Attributes and Sub-Attributes added to (NUL+) or removed from (ALL-) the full set, as the Regular Expression of the Profiles page specifies.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBase">
+    <rdfs:label xml:lang="en">Profile Base</rdfs:label>
+    <skos:definition xml:lang="en">Where a Profile starts from: all capabilities, from which Attributes are removed, or none, to which Attributes are added.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <skos:notation>HMC-PRF</skos:notation>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#Culture">
-    <rdfs:label xml:lang="en">Culture</rdfs:label>
-    <skos:definition xml:lang="en">The collection of ideas, language, customs, and social behaviour governing the way a human, or a group of humans perceive, express and behave.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/definitions/"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine">
-    <rdfs:label xml:lang="en">Machine</rdfs:label>
-    <skos:definition xml:lang="en">An Entity that communicates with other Entities: represented as a Virtual Human in a Multimodal Scene, or not represented; it can understand the semantics of a Communication Item, produce a multimodal response congruent with the received information, express it as a Portable Avatar and convert the Data of an Entity to Data whose semantics is compatible with the Context of another Entity.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Entity"/>
   </owl:Class>
 </rdf:RDF>

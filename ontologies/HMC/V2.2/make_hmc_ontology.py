@@ -120,7 +120,6 @@ FINDINGS = [
     ('Profiles', 'The table gives the SS-Attribute SPG where the text says SPC; the Regular Expression has PSO (for SPO) in the Personal Status and Display rules; the schema has the Sub-Attribute 3MO of Multimodal Scene, which the table does not list (the text names a 3D Model Object).'),
     ('Context', 'The Definitions define Context as "the attributes and the environment of an Entity", the HMC-CEC page as "the attributes of an Entity"; the Context is that of MPAI-MMC (information about a communication emitted by an Entity, such as language, culture).'),
     ('AI Modules', 'The AI Modules page lists, among the AIMs of other Standards, Face Personal Status Extraction and Portable Avatar Multiplexing of MPAI-PAF, Visual Instance Identification of CVE and Multimodal Frontend Description of OSD; the schemas of HMC-CEC and HMC-ECU have PAF-EBD (Entity Body Description), PAF-PMX, CVE-VOI, OSD-MFD and OSD-MSM. Visual Instance Identification (CVE) has no ontology yet.'),
-    ('References', 'MPAI-GME is referenced as V1.1, MMM-TEC (informative) as V2.0.'),
 ]
 
 

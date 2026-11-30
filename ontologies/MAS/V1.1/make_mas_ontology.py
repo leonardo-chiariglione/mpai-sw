@@ -121,7 +121,7 @@ ind('SigningEachInstance', 'EachInstance', 'SigningMode', 'Each Bout Instance is
 ind('SigningChain', 'Chain', 'SigningMode', 'The Bout Instances are signed as a chain, at the interval ChainInterval.', API)
 ind('ContentJSON', 'application/json', 'ContentType', 'A native JSON object.', API)
 ind('ContentZstd', 'application/zstd', 'ContentType', 'A compressed JSON object: a Bout Instance, a Zstandard frame (RFC 8878).', API)
-for v in ('OutputInput', 'InputOutput'):
+for v in ('Input', 'Output'):
     ind('Direction' + v, v, 'PortDirection', f'The value "{v}" of Port Direction.', DT)
 for v in ('Specification', 'Manual', 'Tutorial', 'Video'):
     ind('Doc' + v, v, 'DocumentationType', f'The value "{v}" of Documentation Type.', DT)
@@ -172,7 +172,6 @@ FINDINGS = [
     ('Actors', 'The Actors in the Scenario list A (MPAI Store Service) twice and have no B.'),
     ('Deployment', 'The resources of an AIM are provisioned by the Deployment Controller (Actor F), the Cloud Management Service (Action 12) and the Deployment Service (Action 13): three names for one actor, or two?'),
     ('Server', 'Server is defined as "a remote machine": the only place where MPAI-MAS names a machine rather than a concept.'),
-    ('Port Direction', 'The AIM Description gives the Direction of a Port as "OutputInput or InputOutput"; MPAI-AIF, and the AIM Metadata of the MAS App, use Input and Output.'),
     ('AIM Description', 'The page says "Profile of the as defined by the Standard" and refers to a "governing section 6.1.1"; the Protocol is "an ontology value" - the Protocols of the MPAI-AIF ontology.'),
     ('Remote Client', 'CAE-ASM V1.0 defines a "Remote Client" (a User Agent ... that runs on the device of a client of MPAI as a Service, MPAI-MAS); MPAI-MAS defines the Remote Client Application. The name differs.'),
     ('Service ontologies', 'OWL-S (Service, Profile, Process, Grounding) and the W3C Web of Things Thing Description (Interaction Affordances, Forms, Security Schemes) cover what MPAI-MAS specifies by its API; DCAT\'s Data Service its MAS API Service. None knows the Controller that runs Modules, nor the MPAI Store: those are MPAI-AIF\'s. Offers, prices and licences of services (schema.org Offer, ODRL, MPEG-21 Media Contract Ontology) are not in MPAI-MAS V1.1.'),

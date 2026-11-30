@@ -130,8 +130,8 @@ SUBAIMS_OTHER = {'OSD-BMS': 'osd', 'OSD-MDX': 'osd', 'OSD-VOE': 'osd', 'PAF-EBD'
 FINDINGS = [
     ('Light Source schema', 'LightSource.json references the Rights of MMM-TEC V2.2; MMM-TEC V3.0 is the current version.'),
     ('Visual Profile', 'MPAI-OSD V1.5 lists a Visual Profile among its Data Types (without a schema); the Visual Profile is specified here (CVE-VSP, VisualProfile.json): this ontology states that the two are the same (exactMatch).'),
-    ('Light Source', 'The Syntax of the Light Source page links "OSD/V1.45data/LightSource.json", which does not exist, beside CVE/V1.0/data/LightSource.json; the Data Types table of MMM-TEC V3.0 calls it OSD-LTS.'),
-    ('AIM pages', 'Visual Change Detection calls its Reference Model OSD-BCD and its I/O table that of Visual Scene Description; Visual Direction Identification calls itself OSD-VOI; the schemas of both describe themselves by the OSD pages; the figures of Direct Visual Identification, Visual Object Identification and Visual Object Identification by Body are "to be drawn" or "to be inserted"; the Conformance Testing of Visual Instance Identification gives an example of MMC-AQM; the AI Modules table marks no AIM in bold though it says the Composite are.'),
+    ('Light Source', 'The Data Types table of MMM-TEC V3.0 calls it OSD-LTS.'),
+    ('AIM pages', 'The schemas of Visual Change Detection and Visual Direction Identification describe themselves by the OSD pages (their pages, corrected on 2026-11-30, now say CVE-VCD and CVE-VDI); the figures of Direct Visual Identification, Visual Object Identification and Visual Object Identification by Body are "to be drawn" or "to be inserted"; the Conformance Testing of Visual Instance Identification gives an example of MMC-AQM; the AI Modules table has no JSON link for Visual Object Identification and Visual Object Identification by Body.'),
     ('Implementation in a schema', 'The Description of VisualSceneObjectIdentification.json names a technology (SCRFD); a schema specifies an AIM by its Functions and interfaces.'),
 ]
 

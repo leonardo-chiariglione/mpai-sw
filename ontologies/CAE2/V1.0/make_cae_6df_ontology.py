@@ -51,7 +51,6 @@ C = dict(
               ('AIM pages', f'{len(found)} of the {len(AIMS)} AIMs of the table have no page: ' + ', '.join(found) + '; an empty page "Template" is published among the AI Modules.'),
               ('Data Type pages', f'None of the {len(DTS)} Data Types of the table has a page.'),
               ('AI Workflows', 'The 6DF Encoder and the 6DF Decoder are AI Workflows; MPAI-AIF V3.0 has no AI Workflows: in this ontology they are Composite AIMs.'),
-              ('Title', 'The ToC page is titled "Six Degrees of Freedom (CAE-TEC)"; the standard is CAE-6DF.'),
               ('Terms of MPAI-OSD', 'The Definitions define Audio Object, Audio Scene Descriptors and Device Scene Geometry, Data Types of MPAI-OSD V1.5: this ontology uses those of the OSD ontology.'),
               ('Acronyms', 'The Data Type "Audio Object (6DF)" has the acronym CAE-6DF, the acronym of the standard.')],
 )

@@ -1521,7 +1521,7 @@
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/OSD/V1.5/osd#OfflineMapSceneDescriptionAIM">
     <rdfs:label xml:lang="en">Offline Map Scene Description</rdfs:label>
-    <skos:definition xml:lang="en">The Offline Map Scene Description (OSDOSD-OMS#8209;OSD) AIM produces the Descriptors of a Scene composed of Offline Map Objects and Scenes.</skos:definition>
+    <skos:definition xml:lang="en">The Offline Map Scene Description (OSD-OSD) AIM produces the Descriptors of a Scene composed of Offline Map Objects and Scenes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-osd/v1-5/ai-modules/offline-map-scene-description/"/>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/OSD/V1.5/AIMs/OfflineMapSceneDescription.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>

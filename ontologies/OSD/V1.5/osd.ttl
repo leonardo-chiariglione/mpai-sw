@@ -736,7 +736,7 @@ osd:OfflineMapEventDescriptionAIM a owl:Class ; rdfs:label "Offline Map Event De
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "OSD-OED" ;
     rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/OfflineMapEventDescription.json> .
-osd:OfflineMapSceneDescriptionAIM a owl:Class ; rdfs:label "Offline Map Scene Description"@en ; skos:definition "The Offline Map Scene Description (OSDOSD-OMS#8209;OSD) AIM produces the Descriptors of a Scene composed of Offline Map Objects and Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/offline-map-scene-description/> ;
+osd:OfflineMapSceneDescriptionAIM a owl:Class ; rdfs:label "Offline Map Scene Description"@en ; skos:definition "The Offline Map Scene Description (OSD-OSD) AIM produces the Descriptors of a Scene composed of Offline Map Objects and Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/offline-map-scene-description/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "OSD-OSD" ;
     rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/OfflineMapSceneDescription.json> .
