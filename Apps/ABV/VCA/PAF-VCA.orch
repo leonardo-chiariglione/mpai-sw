@@ -1,5 +1,5 @@
 # =============================================================================
-#  PAF-VCT.orch - Join a videoconference (Avatar-Based Videoconference)
+#  PAF-VCA.orch - Avatar Videoconference App (Avatar-Based Videoconference)
 #  Workflow Description Language v0.3, AIF V3.0
 #
 #  The participant's App: the Videoconference Client Transmitter and the
@@ -11,7 +11,7 @@
 #  person's Thalia registration.
 # =============================================================================
 
-workflow PAF-VCT over 1PAF-VCR-V1.6-I01
+workflow PAF-VCA over 1PAF-VCR-V1.6-I01
 
 on Start:
 

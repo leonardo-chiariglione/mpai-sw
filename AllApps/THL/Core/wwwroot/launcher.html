@@ -351,7 +351,7 @@ function render() {
 
 // THE TYPES OF APPS (M3337, "State of MPAI App Implementation", 2026-11-30): in a place (This machine, MPAI Store, MPAI as a Service) the Apps are found by
 // their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
-const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'CAV', CAO: 'CAV', AVS: 'Conference', VCT: 'Conference',
+const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'CAV', CAO: 'CAV', TEC: 'Conference', AVS: 'Conference', VCA: 'Conference',
   MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
   CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', EES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
 const TYPE_ORDER = ['Access', 'Audio', 'CAV', 'Conference', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
@@ -463,6 +463,21 @@ const REMOTE_FUNCTIONS = [
 ];
 // THE CONFERENCE (ABV): Thalia says where it is and whether it is open; the page opens in a window of its own, with the person's registered name. The window is opened by the
 // click itself (a window opened later is blocked as a pop-up) and closed again when there is no conference.
+// The meeting of the Metaverse Conference: what Run-Meeting.ps1 would ask at its console. Empty fields: as at the last meeting.
+function meetingForm() {
+  return new Promise(done => {
+    const d = document.createElement('dialog'); d.className = 'card'; d.style.cssText = 'max-width:520px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px';
+    d.innerHTML = `<h3 style="margin:0 0 8px">Metaverse Conference</h3>
+      <p class="desc" style="margin:0 0 10px">You chair it, with the name you registered with Thalia. A field left empty is as at the last meeting.</p>
+      <label style="display:block;margin:6px 0">The guests: the emails of their MMM Accounts (or their names in the MPAI registry), separated by commas<br><input name="g" style="width:100%" placeholder="anna@example.com, bruno@example.com"></label>
+      <label style="display:block;margin:6px 0">How long, in hours <input name="h" type="number" min="0.5" max="24" step="0.5" value="3" style="width:6em"></label>
+      <label style="display:block;margin:6px 0">The Secretary <select name="m"><option value="spoken">spoken (Whisper, the language model, the voices)</option><option value="written">written (requests typed)</option></select></label>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="act secondary" value="no">Cancel</button><button class="act" value="yes">Start the conference</button></div>`;
+    document.body.appendChild(d);
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = d.querySelector('[name=g]').value.trim(), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value; d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m }, g ? { Guests: g } : {}) : null); });
+    d.showModal();
+  });
+}
 async function joinConference() {
   const w = window.open('about:blank', 'mpai-conference');
   let r; try { r = await (await fetch('/api/conference', { cache: 'no-store' })).json(); } catch { r = { open: false, problem: 'Thalia does not answer.' }; }
@@ -1177,8 +1192,10 @@ function row(id, where, entry) {
   go.onclick = async () => {
     // THE CAV (2026-11-28, the author: "under MPAI as a Service there is no CAV - take a taxi"): its client is the MMM world of the User's Account, opened at the taxi rank
     if (id === 'CAO') { toTaxi(); return; }
-    // JOIN A VIDEOCONFERENCE (2026-11-30): its client is the page of the organiser's Avatar Videoconference Server, opened with the name registered with Thalia
-    if (id === 'VCT') { joinConference(); return; }
+    // THE AVATAR VIDEOCONFERENCE APP (VCA, 2026-11-30: one App that includes VCT and VCR): its client is the page of the organiser's Avatar Videoconference Server, opened with the name registered with Thalia
+    if (id === 'VCA') { joinConference(); return; }
+    // THE METAVERSE CONFERENCE (TEC, 2026-11-30): before Run, the organiser says who is invited, how long and spoken or written; the chair is the organiser
+    if (id === 'TEC') { const given = await meetingForm(); if (!given) return; go.disabled = true; await fetch(`/api/run/${where}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(given) }); if (!otherScreen()) stage(id, where); shown = ''; load(); return; }
     go.disabled = true;
     if (otherScreen()) openApp(`/wait.html?where=${where}&id=${encodeURIComponent(id)}`);
     await fetch(`/api/run/${where}/${id}`, { method: 'POST' });

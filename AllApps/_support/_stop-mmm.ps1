@@ -12,6 +12,8 @@ $stop = @($stop | Sort-Object ProcessId -Unique)
 # The join page (Run-Meeting.ps1 -Join funnel): its Funnel path goes off the internet with the meeting, and meeting.json says the meeting is closed.
 $ts = @('C:\Program Files\Tailscale\tailscale.exe') | Where-Object { Test-Path $_ } | Select-Object -First 1
 if ($ts -and ((& $ts funnel status 2>&1 | Out-String) -match '/mmm')) { & $ts funnel --bg --set-path /mmm off 2>&1 | Out-Null; Write-Host 'Took the join page off the internet.' }
+# The meeting on the Tailscale network (Run-Meeting.ps1 -Via tailscale; with -Stay, as Thalia's Metaverse Conference runs it, it stays up): off with the meeting (2026-11-30).
+if ($ts -and ((& $ts serve status 2>&1 | Out-String) -match '127\.0\.0\.1:7099')) { & $ts serve --https=443 off 2>&1 | Out-Null; Write-Host 'Took the meeting off the Tailscale network.' }
 $joinJson = Join-Path $PSScriptRoot '..\MMM\Join\meeting.json'
 if (Test-Path $joinJson) { [IO.File]::WriteAllText((Resolve-Path $joinJson), '{"Address":"","When":""}', (New-Object Text.UTF8Encoding($false))) }
 if ($stop.Count -eq 0) { Write-Host 'No MMM meeting is running.'; exit 0 }

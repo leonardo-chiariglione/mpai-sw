@@ -50,7 +50,7 @@ var thaliaData   = builder.Configuration["Data"] ?? Path.Combine(Environment.Get
 var prefsFile = builder.Configuration["Prefs"] ?? Path.Combine(thaliaData, "preferences.json");
 JsonObject ReadPrefsEarly() { try { return File.Exists(prefsFile) ? (JsonNode.Parse(File.ReadAllText(prefsFile)) as JsonObject ?? new JsonObject()) : new JsonObject(); } catch { return new JsonObject(); } }
 var masUrl   = new Uri(remoteService ?? builder.Configuration["Mas"] ?? (!remote ? (string?)ReadPrefsEarly()["masUrl"] : null) ?? "https://localhost:5105/");
-var appIds   = (builder.Configuration["Apps"] ?? "MTS,MCA,AMQ,NPR").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+var appIds   = (builder.Configuration["Apps"] ?? "MTS,MCA,AMQ,NPR,TEC").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 var logs     = Path.Combine(Path.GetTempPath(), "Thalia");
 Directory.CreateDirectory(logs);
 
@@ -162,7 +162,7 @@ app.MapGet("/api/appinfo/{id}", (string id) =>
     });
 });
 
-// THE CONFERENCE (ABV, 2026-11-30): where the open Avatar-Based Videoconference is, for Join a videoconference (VCT) and Join the conference on Home. The organiser's own AVS
+// THE CONFERENCE (ABV, 2026-11-30): where the open Avatar-Based Videoconference is, for the Avatar Videoconference App (VCA) and Join the conference on Home. The organiser's own AVS
 // if it runs here; otherwise the organiser's machine on the Tailscale network, port 8444 - remote.json "Abv", or the machine of the MMM ("Mmm"). The page opens with the
 // person's name as registered with Thalia.
 app.MapGet("/api/conference", async () =>
@@ -185,7 +185,7 @@ app.MapGet("/api/conference", async () =>
 });
 
 // ---- the App life cycle (APP-6): run and stop, local and MAS-based alike ------------------------------------------------------------------------
-app.MapPost("/api/run/{where}/{id}", async (string where, string id) =>
+app.MapPost("/api/run/{where}/{id}", async (string where, string id, HttpRequest req) =>
 {
     // An App of the MPAI as a Service instance is run from here whether or not it is also in this Thalia's own list: the catalogue shows every App the instance offers.
     if (where != "mas" && !AllIds().Contains(id)) return Results.BadRequest(new { error = $"{id} is not in the catalogue" });
@@ -193,6 +193,8 @@ app.MapPost("/api/run/{where}/{id}", async (string where, string id) =>
     var key = $"{where}:{id}";
     if (running.TryGetValue(key, out var already) && already.Alive) return Results.Json(already.Json());
     var run = new Run(key, id, where);
+    // WHAT THE USER SAID BEFORE RUN (TEC, 2026-11-30: the guests, how long, spoken or written): given to the App with its start
+    if (req.ContentLength is > 0) { try { if (await JsonNode.ParseAsync(req.Body) is JsonObject given) foreach (var (k, v) in given) if (v is JsonValue) run.Given[k] = v.ToString(); } catch { } }
     running[key] = run;
     _ = Task.Run(() => StartAsync(run));
     return Results.Json(run.Json());
@@ -483,7 +485,8 @@ async Task StartOwnAsync(Run run, OwnClients.Own own, string? serviceUrl = null)
     var person = PersonName(); var runKey = Guid.NewGuid().ToString("N");
     var downloads = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
     string Fill(string t) => t.Replace("{controller}", controller).Replace("{root}", root).Replace("{data}", thaliaData).Replace("{port}", clientPort.ToString()).Replace("{page}", (clientPort + 1).ToString())
-                              .Replace("{nameq}", Uri.EscapeDataString(person)).Replace("{name}", person).Replace("{key}", runKey).Replace("{downloads}", downloads);
+                              .Replace("{nameq}", Uri.EscapeDataString(person)).Replace("{name}", person).Replace("{key}", runKey).Replace("{downloads}", downloads)
+                              .Replace("{meeting}", MeetingArgs(run));
     // On the instance of MPAI as a Service the Module's storage is the instance's: the window is not given a storage of its own.
     var clientArgs = serviceUrl is null ? own.ClientArgs : System.Text.RegularExpressions.Regex.Replace(own.ClientArgs, @"\s*--storage\s+""[^""]*""", "");
     if (serviceUrl is not null && own.MasArgs is { } masArgs) clientArgs += " " + masArgs;   // an App whose Controller is inside its program (AUA): told to use the instance's
@@ -511,9 +514,10 @@ async Task StartOwnAsync(Run run, OwnClients.Own own, string? serviceUrl = null)
     if (own.Page is { } page)
     {
         var until = DateTime.UtcNow.AddMinutes(3);
-        while (!await PortOpenAsync(clientPort))
+        var pagePort = own.PagePort ?? clientPort;
+        while (!await PortOpenAsync(pagePort))
         {
-            if (client.HasExited) throw new InvalidOperationException("the App ended: " + run.LastLine(client));
+            if (client.HasExited && !(own.Detached && client.ExitCode == 0)) throw new InvalidOperationException("the App ended: " + run.LastLine(client));
             if (DateTime.UtcNow > until || run.Cancelled) throw new InvalidOperationException("the App did not come up");
             await Task.Delay(500);
         }
@@ -527,7 +531,22 @@ async Task StartOwnAsync(Run run, OwnClients.Own own, string? serviceUrl = null)
         }
     }
     run.Phase = "running";
-    _ = Task.Run(async () => { await client.WaitForExitAsync(); if (!run.Cancelled) run.Stop("ended: its window was closed (exit code " + client.ExitCode + ")"); });
+    // An App whose processes are not Thalia's is stopped by its own stop command (TEC: _stop-mmm.ps1)
+    if (own.StopFile is { } stopFile) run.OnStop = () => { try { using var s = Process.Start(new ProcessStartInfo(stopFile, Fill(own.StopArgs ?? "")) { WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true }); s?.WaitForExit(30000); } catch { } };
+    _ = Task.Run(async () => { await client.WaitForExitAsync(); if (run.Cancelled) return; if (own.Detached && client.ExitCode == 0) return; run.Stop("ended: its window was closed (exit code " + client.ExitCode + ")"); });
+}
+
+// THE MEETING OF THE METAVERSE CONFERENCE (TEC): the chair is the person (their first name, letters only, as Run-Meeting.ps1 names people), the guests, how long and spoken or written
+// as the User said them before Run; what is not said is as at the last meeting (Run-Meeting.ps1 keeps it).
+string MeetingArgs(Run run)
+{
+    string Safe(string s) => new string(s.Where(ch => char.IsLetterOrDigit(ch) || ch is ' ' or ',' or '@' or '.' or '-' or '_' or '=').ToArray());
+    var a = new List<string>();
+    try { var p = UserProfile.Read(thaliaData); var first = new string(((string?)p["first"] ?? "").Normalize(System.Text.NormalizationForm.FormD).Where(char.IsLetter).ToArray()); if (first.Length > 0) a.Add($"-Chair {first}"); } catch { }
+    if (run.Given.TryGetValue("Guests", out var g) && Safe(g).Trim() is { Length: > 0 } guests) a.Add($"-Guests \"{guests}\"");
+    if (run.Given.TryGetValue("Hours", out var h) && double.TryParse(h, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var hours) && hours is > 0 and <= 24) a.Add($"-Hours {hours.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
+    if (run.Given.TryGetValue("Mode", out var m)) a.Add(m == "written" ? "-Written" : "-Spoken");
+    return string.Join(" ", a);
 }
 
 // THE PERSON, AS REGISTERED WITH THALIA: first and last name (the AVS gives it to the organiser and to the participants; nobody types a name)
@@ -760,10 +779,15 @@ sealed class Run(string key, string app, string where)
 
     public string LastLine(Process p) => last.TryGetValue(p, out var s) ? s : (p.HasExited ? $"it ended (exit code {p.ExitCode})" : "no output");
 
+    public Action? OnStop;
+    public Dictionary<string, string> Given { get; } = new(StringComparer.OrdinalIgnoreCase);      // what the User said before Run (TEC: Guests, Hours, Mode)                       // an App whose processes are not this run's (TEC): what stops it
+
     public void Stop(string? why)
     {
+        var first = !Cancelled;
         Cancelled = true;
         if (why is not null) Phase = why;
+        if (first && OnStop is { } stop) _ = Task.Run(stop);
         lock (processes)
             foreach (var (p, keep) in processes)
                 if (!keep) try { if (!p.HasExited) p.Kill(entireProcessTree: true); } catch { }

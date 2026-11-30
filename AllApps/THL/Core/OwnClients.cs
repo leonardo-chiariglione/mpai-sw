@@ -14,7 +14,11 @@ using System.IO;
 static class OwnClients
 {
     //   Tailnet          for an App that is a server others reach (AVS): the port at which Thalia offers it on the Tailscale network (tailscale serve), for as long as it runs
-    public sealed record Own(string? ControllerExe, string? ControllerProject, string ClientFile, string ClientArgs, bool LanguageModel, string? Page = null, Dictionary<string, string>? Env = null, string? ClientBuilt = null, string ControllerArgs = "", string? MasArgs = null, int? Tailnet = null);
+    //   PagePort         the fixed port of the App's page, where the App chooses it (TEC: the MMM world on 7099); null: {port}
+    //   Detached         the client is a launcher that ends once the App is up (TEC's Run-Meeting.ps1 -Stay): its end does not end the App
+    //   StopFile/Args    what Thalia runs when the User stops the App, for an App whose processes are not Thalia's (TEC: _stop-mmm.ps1)
+    public sealed record Own(string? ControllerExe, string? ControllerProject, string ClientFile, string ClientArgs, bool LanguageModel, string? Page = null, Dictionary<string, string>? Env = null, string? ClientBuilt = null, string ControllerArgs = "", string? MasArgs = null, int? Tailnet = null,
+                             int? PagePort = null, bool Detached = false, string? StopFile = null, string? StopArgs = null);
 
     public static Own? Of(string id, string root)
     {
@@ -54,6 +58,11 @@ static class OwnClients
             // that makes the page the chair's; offered on the Tailscale network at port 8444 while it runs; the minutes kept in Downloads\MPAI ABV at the end
             "AVS" => new(null, null, "dotnet", $"run -c Release --project \"{P(@"Apps\ABV\AVS\Server")}\"", false, Page: "http://localhost:{port}/?name={nameq}&chair={key}",
                          Env: new() { ["ABV_PORT"] = "{port}", ["ABV_CHAIR_KEY"] = "{key}", ["ABV_ORGANISER"] = "{name}", ["ABV_MINUTES_DIR"] = @"{downloads}\MPAI ABV" }, Tailnet: 8444),
+            // Metaverse Conference (MMM, 2026-11-30): the MMM meeting as AllApps\MMM\MMM meeting.bat holds it, with the settings of the last meeting and no emails, offered on the Tailscale
+            // network by its script; the chair's view on this PC; stopped as "Stop the MMM meeting.bat" stops it
+            "TEC" => new(null, null, "powershell", $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{P(@"AllApps\_support\Run-Meeting.ps1")}\" -Mail none -Stay {{meeting}}", false,
+                         Page: "http://127.0.0.1:7099/viewer/?world=1&mic=1", PagePort: 7099, Detached: true,
+                         StopFile: "powershell", StopArgs: $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{P(@"AllApps\_support\_stop-mmm.ps1")}\""),
             // A-User opens the door (PGM-AUA): the MMM server of the room with its door, the Host User (the A-User App) and the Visitor, and its page; the language model of Basic Knowledge first
             "AUA" => new(null, null, "dotnet", $"run --project \"{P(@"AllApps\MMM\Server\Mpai.Mmm.Server.csproj")}\" -- http://127.0.0.1:{{port}} --door --llm llama3.2:3b", true, Page: "http://127.0.0.1:{port}/viewer/door.html?from=thalia",
                          MasArgs: "--controller {controller}"),

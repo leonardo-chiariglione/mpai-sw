@@ -1,0 +1,45 @@
+{
+    "Name": "Metaverse Conference",
+    "Description": "Hold a conference in the MMM world: in the meeting room of the MPAI building, the people you invited come with their Personae over the Tailscale network; a Secretary takes the minutes.",
+    "WhatItDoes": "You open a conference in the MMM world on this PC and chair it. The people invited reach the MPAI building through the Tailscale network, walk their Persona into the meeting room and sit at its table; the doors open only to them, for the meeting. A Secretary follows what is said and, when a participant asks, gives the summary to every participant.",
+    "Manual": [
+        "Press Run: Thalia starts the MMM world with the settings of the last meeting (chair, guests, end time, spoken or written) and offers it on the Tailscale network; the server has a window of its own.",
+        "The first time on this PC, hold a meeting once with AllApps\\MMM\\MMM meeting.bat: it asks the chair, the guests and the end time, which Thalia then uses.",
+        "When the world is up, Thalia shows your view of it: you are the chair, on this PC.",
+        "The guests enter from their Thalia (Enter the MMM) over the Tailscale network; the door of the meeting room opens by itself for them.",
+        "W and S walk, A and D turn; Q stands up, E sits.",
+        "Ask the Secretary for the summary: every participant receives it, in the language each chose.",
+        "End the meeting for everyone with the button at the bottom left (two clicks): the Rights end and the Personae go back to the Square. The meeting also ends by itself at its time.",
+        "Press Stop on the App's card to close the server and take the meeting off the Tailscale network."
+    ],
+    "Icon": "icon.svg",
+    "Pane": "wide",
+    "Version": "1.0",
+    "Standard": "MPAI-MMM V3.0",
+    "UseCase": "TEC",
+    "ComesWithThalia": true,
+    "Keywords": [
+        "conference",
+        "meeting",
+        "metaverse",
+        "MMM",
+        "persona",
+        "secretary"
+    ],
+    "Categories": [
+        "Conference"
+    ],
+    "Languages": [
+        "en",
+        "it",
+        "fr",
+        "de",
+        "es",
+        "pt"
+    ],
+    "Asks": [
+        "microphone",
+        "a headset (the meeting room has its own echo)"
+    ],
+    "Keeps": "The MMM world goes on from its last run (its state and the settings of the last meeting, in %LOCALAPPDATA%\\MPAI\\MMM\\MI1-world)."
+}

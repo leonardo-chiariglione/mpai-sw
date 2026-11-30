@@ -1,5 +1,5 @@
 # =============================================================================
-#  PAF-AVS.orch - Organise a videoconference (Avatar-Based Videoconference)
+#  PAF-AVS.orch - Avatar Videoconference Server (Avatar-Based Videoconference)
 #  Workflow Description Language v0.3, AIF V3.0
 #
 #  The organiser's App. One Controller, one Module - the Avatar Videoconference

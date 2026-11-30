@@ -68,7 +68,7 @@ static class StoreRoutes
                                                                                      "ASM", "CAS", "CPS", "TMA", "LTP", "VMS", "AUA",    // with their own Controller and client (OwnClients.cs)
                                                                                      "TST", "MQA", "CEC",
                                                                                      "HCI",
-                                                                                     "AVS", "VCT" };    // 2026-11-30: the organiser's Avatar Videoconference Server (OwnClients.cs) and the participant's page of it    // 2026-11-25: with its own Controller and window (OwnClients.cs)      // 2026-11-25 (N-50 e): TST's AIMs are those of MTS (MtsProvider); MQA's MqaProvider's; CEC with its own Controller and client (OwnClients.cs)
+                                                                                     "AVS", "VCA", "TEC" };    // 2026-11-30: the organiser's Avatar Videoconference Server (OwnClients.cs) and the participant's page of it    // 2026-11-25: with its own Controller and window (OwnClients.cs)      // 2026-11-25 (N-50 e): TST's AIMs are those of MTS (MtsProvider); MQA's MqaProvider's; CEC with its own Controller and client (OwnClients.cs)
 
     public static void Map(WebApplication app, StoreContext c)
     {
@@ -291,7 +291,7 @@ static class StoreRoutes
             {
                 if (!File.Exists(Path.Combine(folder, "app.json")) || !Directory.EnumerateFiles(folder, "*.orch").Any()) continue;
                 // the descriptors of the MAS App itself are not Apps of a standard, and a component of an App (ComponentOf: ADT of the HSP App) is not an App of its own: neither goes on the shelf
-                try { var d0 = JsonNode.Parse(File.ReadAllText(Path.Combine(folder, "app.json"))); if ((string?)d0?["Standard"] is null || d0?["ComponentOf"] is not null || d0?["NotAnApp"] is not null) continue; } catch { continue; }
+                try { var d0 = JsonNode.Parse(File.ReadAllText(Path.Combine(folder, "app.json"))); if ((string?)d0?["Standard"] is null || d0?["ComponentOf"] is not null || d0?["NotAnApp"] is not null || d0?["ComesWithThalia"] is not null) continue; } catch { continue; }      // ComesWithThalia (TEC): no Module, not on the Store's shelf
                 using var ms = new MemoryStream();
                 using (var zip = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true))
                     foreach (var f in Directory.EnumerateFiles(folder).Where(f => Path.GetFileName(f) == "app.json" || new[] { ".orch", ".svg", ".png", ".jpg" }.Contains(Path.GetExtension(f).ToLowerInvariant())))
