@@ -1,6 +1,18 @@
 {
     "Name": "Add Emotion to Speech",
     "Description": "Give emotionless speech an emotion you name, at the degree you say.",
+    "WhatItDoes": "Add Emotion to Speech takes a sentence spoken in a flat voice and gives it the emotion you choose, as strong as you want it. You hear your sentence again, spoken with that emotion, and you can try other emotions and other sentences as many times as you like.",
+    "Manual": [
+        "Press Run: Thalia shows the App on its stage. On this machine its Module starts first, which can take a minute or two.",
+        "Press Start; if the browser asks to use the microphone, allow it.",
+        "The avatar says what the App does, then asks for a sentence.",
+        "Say a sentence in a flat voice, without emotion, or choose a WAV file instead.",
+        "Choose an emotion from the list (Anger, Calmness, Disgust, Fear, Happiness, Hurt, Pride or shame, Retrospection, Sadness), set how strong it is with the slider, and press OK.",
+        "Your sentence is played back with the emotion; press Play again to hear it once more.",
+        "The App then asks for a new sentence: go round again to try another emotion.",
+        "The App works in English. The emotion is produced by a table of rules that takes the place of a neural network.",
+        "Press Stop on Thalia's stage to end the App. Nothing is kept."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-CAE V2.5",

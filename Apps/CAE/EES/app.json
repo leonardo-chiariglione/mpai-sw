@@ -1,6 +1,18 @@
 {
     "Name": "Emotion Enhanced Speech",
     "Description": "Give emotionless speech an emotion: from the prosody of a model utterance, or from an emotion you name.",
+    "WhatItDoes": "Emotion Enhanced Speech gives emotion to a recording of speech that has none, in one of two ways: by applying the way a model sentence with emotion is spoken, or by adding an emotion you name, as strong as you say. You get back a WAV file of your speech with the emotion.",
+    "Manual": [
+        "Press Run: the App asks its questions in dialog windows of its own, in front of Thalia, and Thalia's stage shows what it is doing.",
+        "Choose the WAV file of the emotionless speech.",
+        "Answer Yes to give it the emotion of a model utterance, then choose the WAV file of the model.",
+        "Or answer No, then type the emotion (for example SADNESS, HAPPINESS, ANGER, FEAR) and how strong it is, from 0 to 1.",
+        "The first time, the App is built before it runs, which takes a while; then its Module does the work.",
+        "When it is done, the folder of the results opens in Windows and Thalia's stage says Done: press Show the results to play the WAV there.",
+        "The result is speech-with-emotion.wav, in Downloads\\MPAI USC\\EES, in a folder named by the date and time.",
+        "A named emotion is produced by a table of rules that takes the place of a neural network.",
+        "Cancelling a dialog ends the App; Stop on Thalia's stage ends it at any time."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-CAE V2.5",

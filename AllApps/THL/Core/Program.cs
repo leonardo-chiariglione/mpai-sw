@@ -144,6 +144,22 @@ app.MapGet("/api/icon/{where}/{id}", async (string where, string id) =>
     catch { return Results.NotFound(); }
 });
 
+// WHAT AN APP DOES AND HOW TO USE IT (2026-11-30): shown beside the Apps of a Type when the mouse rests on one. Its app.json says it: "WhatItDoes" (two or
+// three sentences) and "Manual" (the lines of "How to use it"). An App whose app.json does not say it yet gives its Description.
+app.MapGet("/api/appinfo/{id}", (string id) =>
+{
+    var e = remote ? null : AppCatalogue.Scan(appsRoot, new[] { id }).Apps.FirstOrDefault() ?? AppCatalogue.Scan(userApps, new[] { id }).Apps.FirstOrDefault();
+    if (e is null) return Results.Json(new JsonObject { ["id"] = id });
+    JsonNode? d = null; try { d = JsonNode.Parse(e.Descriptor); } catch { }
+    return Results.Json(new JsonObject
+    {
+        ["id"] = id, ["name"] = e.Name,
+        ["whatItDoes"] = (string?)d?["WhatItDoes"] ?? e.Description,
+        ["manual"] = d?["Manual"]?.DeepClone(),
+        ["warning"] = (string?)d?["Warning"]
+    });
+});
+
 // ---- the App life cycle (APP-6): run and stop, local and MAS-based alike ------------------------------------------------------------------------
 app.MapPost("/api/run/{where}/{id}", async (string where, string id) =>
 {

@@ -1,6 +1,18 @@
 {
     "Name": "Audio Recording Preservation",
     "Description": "Preserve the digitised audio of an open reel tape: find where the tape is irregular, restore the access copy where it needs it, and package the master.",
+    "WhatItDoes": "Audio Recording Preservation works on the digitised audio of an open reel tape: it finds where the tape is irregular, restores an access copy where a speed or an equalisation was wrong, and packages the preservation master. You get the preservation master, which keeps the recording as it is with what was found in it, and an access copy to listen to.",
+    "Manual": [
+        "Press Run: the App asks its questions in dialog windows of its own, in front of Thalia, and Thalia's stage shows what it is doing.",
+        "Choose the WAV file of the digitised tape; it must be 16-bit PCM WAV.",
+        "Answer Yes if you have a film of the playback head: choose its audio (a WAV file), the folder of its frames (grey PNG images of one size, in the order of their names), and type the frames a second (10 is proposed).",
+        "Answer No to work on the audio of the tape alone.",
+        "The first time, the App is built before it runs, which takes a while; then its Module does the work.",
+        "The Module finishes when the preservation master has not changed for 15 seconds, or after 10 minutes at most.",
+        "The results are the folder master (every file of the preservation master) and access-copy.wav, in Downloads\\MPAI USC\\ARP, in a folder named by the date and time.",
+        "The folder opens in Windows; Show the results on Thalia's stage lists the files, plays the WAV files and reads the JSON files.",
+        "Cancelling a dialog ends the App; Stop on Thalia's stage ends it at any time."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-CAE V2.5",

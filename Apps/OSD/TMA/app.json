@@ -1,6 +1,18 @@
 {
     "Name": "Television Media Analysis",
     "Description": "Analyse a television programme: who speaks when, what is said and what is shown.",
+    "WhatItDoes": "Television Media Analysis watches and listens to a television programme you give it and describes it: its scenes, who speaks when, what is said and which faces are shown. You get the Multimodal Event Descriptors in a file in your Downloads folder. People are named only if they are in the gallery of registered people; otherwise the App says who speaks when, not who they are.",
+    "Manual": [
+        "Press Run: Thalia starts the App's Controller, then a dialog opens in front of Thalia.",
+        "Choose the video of the programme (mp4, mkv, avi, mov or webm).",
+        "Type how many seconds of the programme to analyse, from its start (30 is proposed).",
+        "Type what the programme is about and who is in it, or leave it empty.",
+        "Wait: the analysis takes several times as long as the part analysed, and Thalia shows what the App is doing.",
+        "The first time, the App is built before it runs, which takes a while longer.",
+        "At the end, the folder of the results opens in Downloads\\MPAI OSD\\TMA, with event-descriptors.json.",
+        "Press Show the results to see them in Thalia.",
+        "Cancel a dialog, or press Stop in Thalia, to end the App."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-OSD V1.5",

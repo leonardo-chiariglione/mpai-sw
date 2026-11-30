@@ -1,6 +1,19 @@
 {
     "Name": "A-User opens the door",
     "Description": "Tell the A-User to open the door when the bell rings: it waits in a room with one door, hears the Visitor ring, walks to the door, opens it and says hello.",
+    "WhatItDoes": "A-User opens the door shows, in the MMM, a room with one door and an A-User whose Persona waits inside. You tell it, by voice or in writing, to open the door when the bell rings; when the Visitor rings, its Persona walks to the door, opens it and greets the Visitor. The room, the door and what happens in them exist only while the App runs.",
+    "Manual": [
+        "Press Run: Thalia starts the language model and the MMM server of the room, and the room appears in Thalia.",
+        "Press Start the demo, or Just enter the room to act yourself.",
+        "When asked, say Open the door when the bell rings; if nothing is heard, the written command is sent.",
+        "When the A-User accepts the command, the bell rings 5 seconds later.",
+        "The A-User's Persona walks to the door, opens it and greets the Visitor, who comes in.",
+        "To act yourself, write a command in the box and press Send command.",
+        "Or press Speak, speak, press Stop, and then Send command (Speak works only where this machine has speech recognition).",
+        "Press Visitor comes and rings the bell, or Visitor comes and knocks, to bring the Visitor.",
+        "Press New scene to start again with the door closed.",
+        "Press Stop in Thalia to end the App."
+    ],
     "Icon": "icon.svg",
     "Pane": "wide",
     "Version": "1.0",

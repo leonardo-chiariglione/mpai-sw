@@ -1,6 +1,16 @@
 ﻿{
     "Name": "Qualify for access",
     "Description": "Show your face and say a sentence: access is granted if you are registered.",
+    "WhatItDoes": "Qualify for access checks whether you are a person registered with the App Register for access (ACR). You show your face and say a sentence; the Module compares them with those registered, and the avatar tells you whether you are recognised. Nothing is kept.",
+    "Manual": [
+        "Register first with the App Register for access (ACR).",
+        "Press Run and wait until the App shows its Start button (starting may take a minute or two).",
+        "Press Start, and allow the microphone and the camera if the browser asks.",
+        "The avatar welcomes you: look at the camera.",
+        "When asked, say a short sentence.",
+        "The avatar says whether you are recognised: your face and your voice must be those of one registered person.",
+        "The App then ends; press Stop to end it earlier."
+    ],
     "Icon": "icon.svg",
     "Pane": "none",
     "Version": "1.0",

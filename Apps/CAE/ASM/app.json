@@ -1,6 +1,19 @@
 {
     "Name": "Audio Scene Management",
     "Description": "Build an audio scene from sounds and speech, place them, change them, and hear the scene. Say or type what you want, or use the mouse.",
+    "WhatItDoes": "Audio Scene Management lets you build an audio scene in a room: bring in sounds and speech from WAV files, place, move and turn them, set their level, set the acoustics of the room, and hear the scene as a listener standing in it. You say or type what you want in English, or drag things with the mouse, and the avatar answers. The scenes you save are kept for the next time.",
+    "Manual": [
+        "Press Run: a language model and the App's Controller start, then the App's window appears on Thalia's stage; the avatar, with the Voice and Text buttons and her words, takes the place of Thalia's face in the right pane.",
+        "Wait until the avatar has loaded and the Module has started (the first time takes a minute); what you type meanwhile waits.",
+        "The App starts in Text: type a request in the box at the bottom and press Enter or Send; she answers in writing.",
+        "Press Voice to speak instead: the microphone turns on and she answers aloud; Microphone on/off mutes it.",
+        "Press Load a sound... or Load speech... to bring in a WAV file, type the name to give it and press Enter: it is put at the centre of the room.",
+        "Ask for changes, for example: move the piano one metre ahead, turn it to 90 degrees, make it minus 14 LUFS, place a room of 4 by 4 metres at the centre, translate speech1 into French, undo that.",
+        "Drag a sound, or the listener, in the drawing of the room to move it.",
+        "Press Hear the scene to hear it as the listener does; Room acoustics shows the acoustics of the room; Sound output chooses where and how the scene is played.",
+        "Say save the scene as a name to keep it: at the next start, what was not saved is deleted and the scene saved last is opened. Remove takes a sound out of the scene; delete erases it for good.",
+        "Press Stop speaking (or Esc) to silence her; press Stop on Thalia's stage to end the App."
+    ],
     "Icon": "icon.svg",
     "Pane": "wide",
     "Version": "1.0",

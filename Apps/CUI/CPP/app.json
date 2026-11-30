@@ -1,6 +1,17 @@
 {
     "Name": "Company Performance Prediction",
     "Description": "How likely a company is to default or to stop operating within 12, 24 or 36 months, and why: which figures weigh most. A demonstration model trained on Polish companies, not for real decisions.",
+    "WhatItDoes": "Company Performance Prediction estimates how likely a company is to default, or to stop operating, within 12, 24 or 36 months, and shows which of its figures weigh most. You choose a ready-made company or give a file of your own, then move five of its figures to see what changes. The model is a demonstration trained on Polish companies: it is not for real decisions.",
+    "Manual": [
+        "Press Run and wait until the App shows its Start button (starting may take a minute or two).",
+        "Press Start: the avatar says what the App does.",
+        "Choose a company: press one of the ready-made ones, or give a JSON file of your own in the format the App's README describes.",
+        "Choose the horizon: 12, 24 or 36 months.",
+        "The report shows the probability of default, the probability of discontinuity and the figures that weigh most.",
+        "Choose another company: its report appears beside the one before.",
+        "To ask what if, move the sliders of revenues, operating result, total debts, equity and financial expenses (-50 % to +100 %) and press Apply.",
+        "Press Stop to end the App."
+    ],
     "Icon": "icon.svg",
     "Version": "2.1",
     "Standard": "MPAI-CUI V2.1",

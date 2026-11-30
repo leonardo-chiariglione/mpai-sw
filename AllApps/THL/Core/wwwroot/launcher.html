@@ -63,6 +63,12 @@
   .notice { margin:10px 0; padding:9px 14px; border-radius:8px; background:rgba(243,192,106,.2); font-size:13px; }
   h2.sec { font-size:13px; font-weight:600; color:var(--muted); margin:18px 0 8px; text-transform:none; }
   .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+  .pinfo { position:fixed; z-index:40; background:var(--panel2); border:1px solid var(--line); padding:12px 18px; font-size:14px; line-height:1.45; overflow:auto; backdrop-filter:blur(12px); box-sizing:border-box; }
+  .pinfo.right { border-radius:0 12px 12px 0; } .pinfo.left { border-radius:12px 0 0 12px; }
+  .pinfo:empty { display:none; }
+  .pinfo h4 { margin:4px 0 6px; font-size:13px; color:var(--accent); font-weight:600; }
+  .pinfo p { margin:0 0 10px; } .pinfo .warning { color:#fbbf24; font-weight:600; }
+  .pinfo ol { margin:0; padding-left:20px; } .pinfo li { margin:0 0 5px; }
   .picker { display:grid; grid-template-columns:minmax(150px,220px) 1fr; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; backdrop-filter:blur(10px); min-height:120px; }
   .ptypes { border-right:1px solid var(--line); padding:6px 0; }
   .ptype { display:flex; justify-content:space-between; gap:10px; padding:7px 14px; cursor:pointer; color:var(--muted); }
@@ -300,6 +306,7 @@ async function load() {
 function runOf(id, where) { return (catalogue.running || []).find(r => r.app === id && r.where === where); }
 
 function render() {
+  document.querySelectorAll('.pinfo').forEach(x => x.remove());           // the App panel belongs to the picker being drawn
   if (!catalogue) { if (view === 'home' && !searching()) welcome(); return; }          // Home does not wait for the catalogue: what a User can do is shown at once
   const m = catalogue.machine;
   $('#scope').hidden = isRemote();
@@ -348,8 +355,10 @@ const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', AS
   CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', EES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
 const TYPE_ORDER = ['Access', 'Audio', 'CAV', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
 const typeOf = id => APP_TYPES[id] || 'Other';
-let pickedType = null, pickedApp = null;                                     // kept while Thalia redraws (the runs are refreshed)
+let pickedType = null, pickedApp = null, shownApp = null;                                     // kept while Thalia redraws (the runs are refreshed)
+const appInfo = new Map();                                                   // what each App does and its manual, asked once
 function typePicker(items) {
+  document.querySelectorAll('.pinfo').forEach(x => x.remove());           // the panel of an earlier drawing
   const box = document.createElement('div'); box.className = 'picker';
   const left = document.createElement('div'); left.className = 'ptypes';
   const right = document.createElement('div'); right.className = 'papps';
@@ -361,8 +370,36 @@ function typePicker(items) {
     right.innerHTML = '';
     for (const i of items.filter(i => typeOf(i.id) === t).sort((x, y) => x.name.localeCompare(y.name))) {
       const b = document.createElement('div'); b.className = 'papp'; b.textContent = i.name; b.title = i.id;
-      b.classList.toggle('on', i.id === pickedApp); b.onclick = () => open(i, b); right.appendChild(b);
+      b.classList.toggle('on', i.id === pickedApp); b.onclick = () => open(i, b); b.onmouseenter = () => explain(i.id); right.appendChild(b);
     }
+  };
+  const info = document.createElement('div'); info.className = 'pinfo';     // the mouse on an App: what it does and how to use it (its app.json)
+  let infoFor = null;
+  const place = () => {                                                     // beside the picker, over the stage: wide enough to read without scrolling
+    const r = box.getBoundingClientRect(), room = { right: innerWidth - r.right - 12, left: r.left - 12 };   // the third column, joined to the picker
+    const side = room.right >= 420 || room.right >= room.left ? 'right' : 'left';
+    const w = Math.max(320, Math.min(640, room[side]));
+    info.className = 'pinfo ' + side;
+    info.style.width = w + 'px';
+    info.style.left = (side === 'right' ? r.right - 1 : r.left - w + 1) + 'px';
+    info.style.top = Math.max(8, r.top) + 'px';
+    info.style.minHeight = r.height + 'px';
+    info.style.maxHeight = (innerHeight - Math.max(8, r.top) - 12) + 'px';
+  };
+  addEventListener('resize', () => { if (info.isConnected && info.innerHTML) place(); });
+  document.querySelector('.content')?.addEventListener('scroll', () => { if (info.isConnected && info.innerHTML) place(); });
+  const explain = async id => {
+    infoFor = id; shownApp = id;
+    let d = appInfo.get(id);
+    if (!d) { info.innerHTML = '<p class="empty">...</p>'; try { d = await (await fetch('/api/appinfo/' + encodeURIComponent(id), { cache: 'no-store' })).json(); appInfo.set(id, d); } catch { d = { id }; } }
+    if (infoFor !== id) return;                                             // the mouse has moved on
+    place();
+    info.innerHTML = '<h4>What it does</h4><p class="what"></p>';
+    info.querySelector('.what').textContent = d.whatItDoes || (items.find(i => i.id === id) || {}).name || id;
+    if (d.warning) { const w = document.createElement('p'); w.className = 'warning'; w.textContent = '⚠ ' + d.warning; info.appendChild(w); }
+    const h = document.createElement('h4'); h.textContent = 'How to use it'; info.appendChild(h);
+    if (Array.isArray(d.manual) && d.manual.length) { const ol = document.createElement('ol'); for (const line of d.manual) { const li = document.createElement('li'); li.textContent = line; ol.appendChild(li); } info.appendChild(ol); }
+    else { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Not written yet.'; info.appendChild(p); }
   };
   for (const t of TYPE_ORDER) {
     const k = items.filter(i => typeOf(i.id) === t).length; if (!k) continue;
@@ -370,8 +407,10 @@ function typePicker(items) {
     d.innerHTML = `<span></span><span class="pn">${k}</span>`; d.firstChild.textContent = t;
     d.onmouseenter = () => show(t); d.onclick = () => show(t); left.appendChild(d);
   }
-  box.append(left, right);
+  box.append(left, right); document.body.appendChild(info);           // fixed in the page, not inside the blurred picker
   if (pickedType && items.some(i => typeOf(i.id) === pickedType)) show(pickedType);
+  const again = shownApp || pickedApp;                                     // the App last explained stays explained when Thalia redraws
+  if (again && items.some(i => i.id === again && typeOf(i.id) === pickedType)) explain(again);
   const kept = items.find(i => i.id === pickedApp);
   if (kept) detail.appendChild(kept.card());
   return [box, detail];

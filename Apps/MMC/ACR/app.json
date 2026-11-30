@@ -1,6 +1,18 @@
 ﻿{
     "Name": "Register for access",
     "Description": "Register your face and your voice, so that Access Control can recognise you.",
+    "WhatItDoes": "Register for access records who you are, so that the App Qualify for access (MAC) can recognise you afterwards. You type your name, look at the camera and say a short sentence; the Module keeps the descriptors of your face and of your voice under your name, not the pictures or the sound. Run it before Qualify for access.",
+    "Manual": [
+        "Press Run and wait until the App shows its Start button (starting may take a minute or two).",
+        "Press Start, and allow the microphone if the browser asks.",
+        "The avatar welcomes you and asks for your name: type it in the text box and press Enter.",
+        "Look at the camera when asked, and allow the camera if the browser asks.",
+        "When asked, say a short sentence, so that your voice is learnt.",
+        "The avatar tells you that you are registered, and the App ends.",
+        "As the avatar says, your face and speech descriptors are deleted when you close the session.",
+        "Now run Qualify for access (MAC) to be recognised.",
+        "Press Stop to end the App before it has finished."
+    ],
     "Icon": "icon.svg",
     "Pane": "none",
     "Version": "1.0",

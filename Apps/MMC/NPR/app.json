@@ -1,6 +1,17 @@
 {
     "Name": "Read newspapers",
     "Description": "Choose the image of a newspaper page, click at the top of a column, and the avatar reads it aloud.",
+    "WhatItDoes": "The App reads a newspaper page aloud, one column at a time. You choose the image of a page, click on the column you want, and the avatar reads its text. You can go from column to column of the same page.",
+    "Manual": [
+        "In Thalia, press Run on the App's card: the App appears on the stage with the avatar (starting can take a minute or two).",
+        "Press Start in the App.",
+        "Choose the image of a newspaper page: one of the Test\\Data folder shown (its Newspapers folder has pages to try), or a file of your own; the page appears on the stage.",
+        "The avatar says: \"Click on a column and I will read it.\"",
+        "Click on a column of the page (the pointer is a cross while the App waits for the click).",
+        "The avatar reads the text of that column aloud.",
+        "Click another column to have it read; to read another page, press Stop and then Start.",
+        "To end, press Stop in the App (Start begins again), or Stop on Thalia's stage bar to close the App."
+    ],
     "Icon": "icon.svg",
     "Pane": "wide",
     "Version": "1.0",

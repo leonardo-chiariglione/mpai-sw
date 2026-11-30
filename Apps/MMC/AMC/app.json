@@ -1,6 +1,17 @@
 {
     "Name": "Talk with feeling",
     "Description": "Hold a spoken conversation with the avatar, who reads your words, voice and face and answers with feeling.",
+    "WhatItDoes": "A spoken conversation with an avatar that takes your feelings into account. You talk, or type, in English while the camera sees your face; the App reads meaning and feeling from your words, voice and face, and the avatar answers aloud, showing a feeling of its own. Within one conversation the avatar remembers what has been said; nothing is kept once it ends.",
+    "Manual": [
+        "In Thalia, press Run on the App's card: the App appears on the stage with the avatar (starting can take a minute or two).",
+        "Press Start in the App; allow the microphone and the camera when the browser asks (Thalia gives the App those chosen in Devices).",
+        "Speak to the avatar in English, or type in the box and press Enter.",
+        "After you have spoken, the camera takes a picture of your face: look at it. If the camera is blocked, the conversation goes on without your face.",
+        "The avatar answers aloud, with a feeling of its own.",
+        "Go on talking: the avatar remembers what was said earlier in this conversation.",
+        "Press Stop in the App to end the conversation: its memory is discarded, and Start begins a new one.",
+        "Stop on Thalia's stage bar closes the App."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-MMC V2.5",

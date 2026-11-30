@@ -1,6 +1,16 @@
 {
     "Name": "Talk to your avatar",
     "Description": "Hold a spoken conversation with the avatar. No identity is asked for or kept.",
+    "WhatItDoes": "A spoken conversation with an avatar: you talk, or type, in English and the avatar answers aloud. Within one conversation the avatar remembers what has been said; no identity is asked for, and nothing is kept once the conversation ends.",
+    "Manual": [
+        "In Thalia, press Run on the App's card: Thalia also starts the language model, and the App appears on the stage with the avatar (starting can take a minute or two).",
+        "Press Start in the App; if the browser asks to use the microphone, allow it (Thalia gives the App the microphone chosen in Devices).",
+        "Speak to the avatar in English, or type in the box and press Enter.",
+        "The avatar answers aloud.",
+        "Go on talking: the avatar remembers what was said earlier in this conversation.",
+        "Press Stop in the App to end the conversation: its memory is discarded, and Start begins a new one.",
+        "Stop on Thalia's stage bar closes the App."
+    ],
     "Icon": "icon.svg",
     "Pane": "none",
     "Version": "1.0",

@@ -1,6 +1,15 @@
 {
     "Name": "Live Theatrical Performance",
     "Description": "Run a show in a real and a virtual venue at once: the Script decides, Cue by Cue, what the lights, the sound and the virtual stage do, as the performers, the audience and the operators act.",
+    "WhatItDoes": "Live Theatrical Performance plays a show in two venues at once, a Theatre and a virtual Square, both M-Instances: the Script decides, Cue by Cue, what the lights, the sound and the virtual stage do as the performers, the audience and the operators act. You watch the two venues side by side, with the Cue that is running and the Condition that started it. The show is the one that comes with the App, in seven Cues: a show of your own cannot be given yet.",
+    "Manual": [
+        "Press Run: Thalia starts the App, and a full-screen Microsoft Edge window shows the two venues.",
+        "Press Start the show: the show begins, with its sound.",
+        "Watch the two venues: the line below them gives the Cue, where its Condition comes from and the Condition met.",
+        "The audience is heard, not drawn.",
+        "When the show is over, the last picture stays on the screen.",
+        "Press Close (top right) to end the App; Stop in Thalia also ends it."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-XRV V1.0",

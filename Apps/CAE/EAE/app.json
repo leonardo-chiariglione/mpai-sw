@@ -1,6 +1,18 @@
 {
     "Name": "Enhanced Audioconference Experience",
     "Description": "Find the speakers in the audio of a microphone array, separate them, take the noise away, and describe the audio scene.",
+    "WhatItDoes": "Enhanced Audioconference Experience works on a recording made by a microphone array in a meeting room: it finds the people speaking, separates their voices and takes the noise away. You get a description of the audio scene, saying in which direction each speaker is and when each speaks, and a clean recording of each speaker.",
+    "Manual": [
+        "Press Run: the App asks its questions in dialog windows of its own, in front of Thalia, and Thalia's stage shows what it is doing.",
+        "Answer Yes to try a demonstration: the App makes the recording of two voices in a noisy simulated room.",
+        "Or answer No, then choose the WAV file of the microphone array, with one channel for each microphone, and the JSON file of the geometry of the array (CAE-MAG-V2.5).",
+        "The WAV file must have as many channels as the array has microphones, and the array must be small (the demonstration array is 12 mm in radius).",
+        "The first time, the App is built before it runs, which takes a while; then its Module does the work.",
+        "The results are in Downloads\\MPAI USC\\EAE, in a folder named by the date and time: in its folder result, scene.json (each speaker, its direction and when it speaks) and one WAV file for each speaker; a demonstration also leaves room.wav and array.json.",
+        "The folder opens in Windows; Show the results on Thalia's stage plays the WAV files and reads the JSON files.",
+        "The App works on a recording, not on a live conference.",
+        "Cancelling a dialog ends the App; Stop on Thalia's stage ends it at any time."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-CAE V2.5",

@@ -1,6 +1,18 @@
 {
     "Name": "Speak Model with Emotion",
     "Description": "Give emotionless speech the emotion of a model utterance, by its prosody.",
+    "WhatItDoes": "Speak Model with Emotion gives a sentence spoken in a flat voice the emotion of another sentence, the model, by applying to it the way the model is spoken (its prosody). You hear your sentence again with the emotion of the model, and you can try other models as many times as you like.",
+    "Manual": [
+        "Press Run: Thalia shows the App on its stage. On this machine its Module starts first, which can take a minute or two.",
+        "Press Start; if the browser asks to use the microphone, allow it.",
+        "The avatar says what the App does, then asks for a sentence.",
+        "Say a sentence in a flat voice, without emotion, or choose a WAV file instead.",
+        "Give the model: say a sentence with a clear emotion, choose a WAV file, or press one of the four examples: Enraged, Sad, Happy or Fearful.",
+        "The four examples are recordings of the CREMA-D collection, fetched from the internet when you press them.",
+        "Your sentence is played back with the emotion of the model; press Play again to hear it once more.",
+        "The App then asks for a new sentence: go round again to try another model.",
+        "Press Stop on Thalia's stage to end the App. Nothing is kept."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-CAE V2.5",
