@@ -19,6 +19,7 @@
     "Standard": "MPAI-MMM V3.0",
     "UseCase": "TEC",
     "ComesWithThalia": true,
+    "NoModule": true,
     "Keywords": [
         "conference",
         "meeting",

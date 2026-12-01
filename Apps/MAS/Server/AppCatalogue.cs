@@ -96,7 +96,9 @@ public sealed class AppCatalogue
                 continue;
             }
             var orch = Directory.EnumerateFiles(folder, "*.orch").FirstOrDefault();
-            if (orch is null)
+            // AN APP WITH NO AIF MODULE (2026-12-01: the Metaverse Conference, TEC, is an M-Instance of MPAI-MMM operated with Process Actions) has no Workflow Description: a workflow
+            // runs over a Module. Its app.json says "NoModule": true, and its program is started by the launcher of its own (Thalia's OwnClients).
+            if (orch is null && !SaysNoModule(Path.Combine(folder, "app.json")))
             {
                 Console.WriteLine($"  App '{id}' has no Workflow Description.");
                 continue;
@@ -128,10 +130,10 @@ public sealed class AppCatalogue
             var iconPath = string.IsNullOrWhiteSpace(icon) ? null : Path.Combine(folder, icon);
             if (iconPath is not null && !File.Exists(iconPath)) iconPath = null;
 
-            module ??= ModuleOf(orch);
+            if (orch is not null) module ??= ModuleOf(orch);
             catalogue.byId[id] = new Entry(id, name, description,
                                  iconPath is null ? null : Path.GetFileName(iconPath),
-                                 orch, folder, pane) { Module = module, Descriptor = descriptor };
+                                 orch ?? "", folder, pane) { Module = module, Descriptor = descriptor };
         }
         return catalogue;
     }
@@ -166,6 +168,12 @@ public sealed class AppCatalogue
     public Entry? Find(string id) => byId.TryGetValue(id, out var e) ? e : null;
 
     // "workflow MMC-AMQ over 1MMC-AMQ-V2.5-I01" names the Module.
+    private static bool SaysNoModule(string manifest)
+    {
+        try { using var doc = JsonDocument.Parse(File.ReadAllText(manifest)); return doc.RootElement.TryGetProperty("NoModule", out var v) && v.ValueKind == JsonValueKind.True; }
+        catch { return false; }
+    }
+
     private static string? ModuleOf(string orch)
     {
         try

@@ -419,6 +419,7 @@ public sealed class MasServer
         // GET /Apps/{id} - the Workflow Description itself
         if (rest.Length == 2)
         {
+            if (app.WorkflowPath.Length == 0) { await Write(ctx, 404, "text/plain; charset=utf-8", "This App has no AIF Module, so no Workflow Description."); return true; }
             await Write(ctx, 200, "text/plain; charset=utf-8", await System.IO.File.ReadAllTextAsync(app.WorkflowPath));
             return true;
         }

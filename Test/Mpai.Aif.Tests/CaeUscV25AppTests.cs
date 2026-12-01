@@ -120,7 +120,12 @@ public class CaeUscV25AppTests : IDisposable
         Assert.True(list.Any(i => i.Start is > 2.5 and < 3.1), "the dropout (3.0-3.8 s): " + found); Assert.True(list.Any(i => i.Start is > 5.9 and < 6.1), "the click (6 s): " + found);
         Assert.All(list, i => Assert.Equal("da", i.Type));                                                  // the audio alone can say damaged tape
         Assert.True(File.Exists(Path.Combine(output, "master", "manifest.json")));
-        Assert.Equal(File.ReadAllBytes(tape), File.ReadAllBytes(Path.Combine(output, "access-copy.wav")));         // nothing said a speed or an equalisation was wrong: nothing was restored
+        // THE ACCESS COPY (2026-12-01): no speed or equalisation was wrong, so it is the tape - but its click is repaired (an implementation extra: Clicks.cs). The dropout is not repaired.
+        var access = Audio.FromWav(File.ReadAllBytes(Path.Combine(output, "access-copy.wav")));
+        Assert.Equal(s.Length, access.Samples.Length);
+        Assert.True(Math.Abs((int)access.Samples[6 * rate]) < 6000, $"the click is repaired: {access.Samples[6 * rate]} at 6 s");
+        var changed = Enumerable.Range(0, s.Length).Where(i => access.Samples[i] != s[i]).ToList();
+        Assert.All(changed, i => Assert.InRange(i, 6 * rate - rate / 100, 6 * rate + rate / 100));        // only the samples around the click, within 10 ms
     }
 
     [Fact]
