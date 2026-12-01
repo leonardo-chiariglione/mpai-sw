@@ -9,7 +9,7 @@ Writes AllApps/MMM/Viewer/world/apartment.glb and adds the building "Apartment" 
 The plan, in the building's frame (origin at its centre), 14 m east-west by 10 m north-south, 3 m high:
   Entrance hall  x -7..-3   the front door in its south wall (from the street)
   Living room    x -3..3    entered from the hall; a sofa of three seats on the north wall, an armchair facing it, a low table between
-  Studio         x  3..7    entered from the living room; the desk on the east wall with its chair (the Manager's seat), a second chair, shelves
+  Studio         x  3..7    entered from the living room; the desk with the Manager's chair behind it looking into the room, two chairs in front of it, shelves
 Seats are Locations of their room (id <room>-S<n>): a Persona at a seat is drawn seated (the viewer, as for the meeting room).
 """
 import json, math, os, sys
@@ -66,7 +66,7 @@ def chair(m, cx, cy, yaw_deg, mat='chair'):
 ROOMS = [
     dict(id='Apt-Hall', name='Entrance hall', x0=-7.0, x1=-3.0, kind='hall', seats=[]),
     dict(id='Apt-Living', name='Living room', x0=-3.0, x1=3.0, kind='living', seats=[('S1', -1.2, 3.75, 180), ('S2', 0.0, 3.75, 180), ('S3', 1.2, 3.75, 180), ('S4', 0.0, -2.2, 0)]),
-    dict(id='Apt-Studio', name='Studio', x0=3.0, x1=7.0, kind='studio', seats=[('S1', 0.6, 1.0, 270), ('S2', -0.8, -1.6, 0)]),
+    dict(id='Apt-Studio', name='Studio', x0=3.0, x1=7.0, kind='studio', seats=[('S1', 1.4, 0.0, 90), ('S2', -0.6, 0.7, 270), ('S3', -0.6, -0.7, 270)]),
 ]
 for r in ROOMS: r.update(y0=-D / 2, y1=D / 2)
 # THE DOORS: the front door from the street into the hall; hall -> living room; living room -> studio. (centre in the building frame, the wall it is in)
@@ -101,13 +101,14 @@ def make():
     m.box('chair', -2.1, 3.35, 0, -1.9, 4.75, 0.65); m.box('chair', 1.9, 3.35, 0, 2.1, 4.75, 0.65)   # its arms
     chair(m, 0.0, -2.2, 0)                                        # the armchair, looking north at the sofa
     m.box('table', -0.8, 0.5, 0, 0.8, 1.4, 0.42)                  # the low table
-    # the studio: the desk on the east wall with its screen, the Manager's chair, a second chair, shelves on the north wall
+    # the studio (2026-12-01, the user: "I should see what is around me, chairs where I can see Anna seated"): the desk in the room, the Manager's chair behind it looking
+    # west into the room, two chairs in front of the desk looking at the Manager; shelves on the north wall
     sx, sy = 5.0, 0.0                                             # the centre of the studio
-    # the studio is 4 m wide (x 3..7): the desk against the east wall, 0.6 m deep, the Manager's chair in front of it looking east, the second chair facing the desk's corner
-    m.box('desk', sx + 1.2, sy + 0.2, 0, sx + 1.8, sy + 1.8, 0.75)
-    m.box('screen', sx + 1.55, sy + 0.6, 0.75, sx + 1.63, sy + 1.4, 1.2)
-    chair(m, sx + 0.6, sy + 1.0, 270)
-    chair(m, sx - 0.8, sy - 1.6, 0)
+    m.box('desk', sx + 0.3, sy - 1.0, 0, sx + 0.9, sy + 1.0, 0.75)
+    # no screen on the desk: close to the Manager's eyes it hid the room (2026-12-01)
+    chair(m, sx + 1.4, sy, 90)
+    chair(m, sx - 0.6, sy + 0.7, 270)
+    chair(m, sx - 0.6, sy - 0.7, 270)
     m.box('shelf', sx - 1.8, sy + 4.4, 0, sx + 1.0, sy + 4.8, 2.0)
     return m, solids
 
