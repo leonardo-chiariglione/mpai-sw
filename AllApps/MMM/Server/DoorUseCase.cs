@@ -418,7 +418,9 @@ public sealed class DoorUseCase
                 var stream = Of("WithItem") ?? "";
                 JsonObject? avatar = null;
                 for (var i = 0; i < 50 && !avatars.TryGetValue(stream, out avatar); i++) await Task.Delay(100);
-                if (avatar is null) { Say("User Agent", $"MM-Animate: no Portable Avatar {stream}"); return; }
+                // NO PORTABLE AVATAR: the Module is answered with an error all the same (2026-12-01: it was not answered, and A-User Control waited for that answer for ever - every
+                // command after it was accepted and nothing was done, also after New scene)
+                if (avatar is null) { Say("User Agent", $"MM-Animate: no Portable Avatar {stream}"); break; }
                 r = await host.PerformAsync("MM-Animate", Uc2.C(Of("NilItem"), at: Of("AtItem"), with: [avatar.DeepClone()]));
                 Say("User Agent", $"MM-Animate of {Of("NilItem")}{(Of("AtItem") is { } at ? " At " + at : "")} With the Portable Avatar {stream}: the M-Instance answers {r.Http} {r.Response.PaStatus.Code}{(r.Response.PaStatus.Detail is { } d1 ? " (" + d1 + ")" : "")}");
                 if (r.Http is >= 200 and < 300) await AnimatedAsync(host, Of("NilItem") ?? HostPersona);
@@ -448,8 +450,8 @@ public sealed class DoorUseCase
                     Say("A-User", $"tells the human \"{told[(q1 + 1)..q2]}\"");
                 break;
             default:
-                Say("User Agent", $"{kind}: not performed by this App");
-                return;
+                Say("User Agent", $"{kind}: not performed by this App");      // answered with an error, as above
+                break;
         }
         var ok = r is not null && r.Http is >= 200 and < 300;
         if (sceneOf != scene) return;

@@ -37,7 +37,7 @@
   <div id="ready" class="muted">Connecting...</div>
   <div id="state">Door: <b id="doorState">?</b> &nbsp; Pending: <span id="pending">nothing</span></div>
   <label class="muted" for="cmd">Your command to your User (write it, or speak it)</label>
-  <textarea id="cmd">Open the door when the bell rings.</textarea>
+  <textarea id="cmd" placeholder="For example: Open the door when the bell rings."></textarea>
   <div class="row"><button id="send">Send command</button><button id="mic" class="alt" title="Click to speak, click again to stop">Speak</button></div>
   <div class="muted">The other User (the Visitor), outside, in the street:</div>
   <div class="row"><button id="ring" class="alt">Visitor comes and rings the bell</button><button id="knock" class="alt">Visitor comes and knocks</button></div>
@@ -331,7 +331,8 @@ renderer.setAnimationLoop(() => {
 
 // ---------------------------------------------------------------- the human's controls
 $('go').onclick = () => { MpaiUnits.loudspeaker.context(); soundOn = true; $('start').remove(); };
-$('send').onclick = () => fetch('/door/command', { method: 'POST', body: $('cmd').value });
+// NOTHING IS SENT THAT THE PERSON DID NOT WRITE OR SAY (2026-12-01: the box came filled with an example, which was sent as the command)
+$('send').onclick = () => { const text = $('cmd').value.trim(); if (!text) { tell('Write or say a command first.', '#f88'); return; } tell(`Sent: "${text}"`); fetch('/door/command', { method: 'POST', body: text }); };
 $('ring').onclick = () => fetch('/door/visitor?sound=bell', { method: 'POST' });
 $('knock').onclick = () => fetch('/door/visitor?sound=knock', { method: 'POST' });
 $('reset').onclick = () => fetch('/door/reset', { method: 'POST' });
@@ -341,7 +342,8 @@ $('mic').onclick = async () => {
   const taking = await MpaiUnits.microphone.record();           // the Microphone Unit: audio until stop(), 16 kHz mono PCM
   rec = { stop: async () => {
     const pcm = taking.stop();
-    const text = await (await fetch('/door/speak', { method: 'POST', body: pcm.buffer })).text(); if (text) $('cmd').value = text;
+    const text = (await (await fetch('/door/speak', { method: 'POST', body: pcm.buffer })).text()).trim();
+    if (text) { $('cmd').value = text; tell(`Heard: "${text}" - press Send command to give it.`); } else { $('cmd').value = ''; tell('I did not hear you: speak again, or write the command.', '#f88'); }
   } };
   $('mic').textContent = 'Stop'; $('mic').className = 'rec';
 };
@@ -369,7 +371,8 @@ async function startDemo() {
       try { const pcm = await listen(); if (pcm) { tell('Understanding what you said...'); text = (await (await fetch('/door/speak', { method: 'POST', body: pcm.buffer })).text()).trim(); } }
       catch (e) { console.warn(e); }
     }
-    if (!text) { text = $('cmd').value.trim() || 'Open the door when the bell rings.'; tell('Nothing heard: the written command is sent.'); await sleep(1500); }
+    if (!text) text = $('cmd').value.trim();
+    if (!text) { tell('I did not hear you, and no command is written: write it in the box, or speak again, then press Start the demo.', '#f88'); return; }   // nothing is sent that the person did not give
     $('cmd').value = text;
     const n = (await logNow()).log.length;
     tell(`You said: "${text}"`);

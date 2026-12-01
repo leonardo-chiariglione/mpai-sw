@@ -285,6 +285,16 @@ public sealed class BknAim : PgmAim
             if (!asked.Walk) moves.Clear();
             otherActions.RemoveAll(a => a.Verb == "MM-Add" && !asked.Play || a.Verb == "MU-Actuate" && !asked.Tell);
             if (held is not null && !asked.Say) reply = "";
+            // THE PLACE TO ACT ON AN ITEM IS THE DOMAIN'S (2026-12-01: "open the door" walked the Persona to the Hall, where a Visitor stands once let in): when an Item is changed and
+            // the Domain Knowledge names the place where the Persona stands to act on it ("Doorway: ... where the Host's Persona stands to open the door"), the walk goes there.
+            if (worldActions.Count > 0 && known is { Length: > 0 })
+            {
+                var target = worldActions[0].Target;
+                var lines = known.Split('\n');
+                if (places.FirstOrDefault(p => lines.Any(l => l.StartsWith(p + ":", StringComparison.Ordinal) && l.Contains(target, StringComparison.OrdinalIgnoreCase)
+                                                             && System.Text.RegularExpressions.Regex.IsMatch(l, @"\bstands?\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))) is { } spot)
+                { moves.Clear(); moves.Add(spot); }
+            }
             if (level >= 1) produced = Functions(json["functions"] as JsonArray, reply, level, functions, items, places);
             // A COMMAND FOR LATER IS ACKNOWLEDGED BY RESTATING IT (2026-12-01: llama3.2:3b answered "Music starts playing, and I say" and "Someone rang the doorbell." before anything
             // happened): "All right: when the bell rings, I will play some music and tell you that somebody is at the door."
