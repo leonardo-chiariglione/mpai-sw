@@ -15,6 +15,10 @@ public static class World
         Uc2.PA("MMM-2MP-V3.0", "MMMove", DoorID(user, location), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(location)));
 
     // A WALK INTO A PLACE (2026-11-27): MM-Animate of a Persona At the M-Location, the Persona not named (any of the holder's) - the Right an A-User needs to walk there.
+    // THE RIGHT TO PLACE AN ITEM AT A PLACE (2026-12-01, "My MMM Life": an A-User of the Manager rings the bell of the apartment - an MM-Add of the bell's sound in its entrance hall).
+    public static string AddID(string user, string location) => $"PA-Add-{user}-{location}";
+    public static JsonObject AddPA(string user, string location) =>
+        Uc2.PA("MMM-2DP-V3.0", "MMAdd", AddID(user, location), ("RQ2", "At", "MLocationID", JsonValue.Create(location)!));
     public static string WalkID(string user, string location) => $"PA-Walk-{user}-{location}";
     public static JsonObject WalkPA(string user, string location) =>
         Uc2.PA("MMM-2AP-V3.0", "MMAnimate", WalkID(user, location), ("RQ3", "At", "MLocationID", JsonValue.Create(location)!));

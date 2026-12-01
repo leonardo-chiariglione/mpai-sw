@@ -1158,3 +1158,9 @@ NOTE (night 2026-12-01, 01:42-03:50): DONE (report only), nothing committed.
 - MAS tests after the runner fix: 17 classes run one at a time (MasRunningServiceAppsTests left out: it talks to the running MPAI as a Service): 15 pass; MasEndToEndTests.Step7EndToEnd and RemoteEndToEndTests.Step5TwoCavs fail as before tonight (the CAV collisions known since 2026-10-15).
 
 Needs: nothing.
+
+### N-60 ASM: the grammar test again, after the fixes of 2026-12-01 (2026-12-01)
+Status: todo
+Request: the 308 errors of N-59 were fixed by day (commit 40a14931: speech members, one reason per action, the features of a speech segment, renames followed in the Scenes, play of a speech segment, values outside the schema said, "from the scene", "speech1 x 1"). Run the whole test again with the tool as it is now (Test\Tools\AsmGrammarTest: make_sentences.py, then a local Controller built with `dotnet build Apps\CAE\ASM\Controller\AsmController.csproj -o D:\AI\Test\Tools\AsmGrammarTest\controller-bin`, then run_groups.py with an empty run\ folder - move the run\ of N-59 to run-2026-12-01 first - then judge.py). The tool now undoes or reloads after a sentence that changes the names, so a rename no longer makes the later sentences fail. Result: D:\AI\Test\Results\2026-12-02\asm-grammar-test.md and Downloads\night-2026-12-02-asm-grammar.md, with the counts beside those of N-59 (DONE 1,419, REFUSED 20, ERROR 308) and each error left, where it comes from. Report only. Never MPAI as a Service; when the person is not using ASM (the window writes to the same asm-ua.log).
+Never write the expression "the author". Do not commit.
+Needs: nothing.

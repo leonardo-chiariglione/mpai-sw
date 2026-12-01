@@ -130,7 +130,7 @@ public sealed class BknAim : PgmAim
         bool Has(string words) => System.Text.RegularExpressions.Regex.IsMatch(t, @"\b(?:" + words + @")\b");
         var change = Has(@"open|close|shut|lock|unlock|switch|turn on|turn off|let (?:\w+ )*in");
         var walk = change || Has("go|goes|walk|come|move|answer|meet|get up");
-        var play = Has("play|music|song");
+        var play = Has("play|music|song|ring|knock");       // ring the bell, knock at the door: a sound made (2026-12-01); "rings", "knocks" - a condition - are other words
         var tell = Has("tell|let me know|inform|notify|warn|call me");
         var say = Has("say|greet|welcome|hello|hi|ask");
         return (change, walk, play, tell, say);
@@ -191,7 +191,9 @@ public sealed class BknAim : PgmAim
         {
             // FIRST, IS THE COMMAND CONDITIONAL? One small question of its own (N-37, 2026-11-17): asked together with the actions, a small model (llama3.2:3b) often wrote a
             // conditional reply but did the action at once, or the reverse. The answer decides what the model is asked next.
-            if (held is null)
+            // A command with no word of a condition (if, when, once, ...) is done at once, whatever the model says: asked "ring the bell", llama3.2:3b answered with the
+            // condition "the bell rings" (2026-12-01).
+            if (held is null && System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(if|when|whenever|as soon as|once|after|until|in case)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
             {
                 // The model copies the words of the condition ("if somebody knocks"), or nothing: asked so, llama3.2:3b was right on 20 of 20 wordings, against 18 of 20 asked for
                 // a true/false (Night\n37\classify.py). It sometimes copies the words of an example instead of the human's: the event is then said from the sound.
@@ -212,7 +214,7 @@ public sealed class BknAim : PgmAim
                     : "If the human asks you to change an item of the building (for instance to open the doors, to let somebody in - which is opening the door -, or to switch on the lamp), add one entry to worldActions: verb 'Property Change', target the item, " +
                       "and change: what you do to it, one of: " + string.Join(", ", ItemProperties.Changes.Keys) + ". ") +
                 "If you need to go somewhere in the building yourself, put the place in personaMoves (for instance 'doors'). Otherwise leave the lists empty. " +
-                (others.Contains("MM-Add") ? "To play a sound (for instance music), add to processActions: verb 'MM-Add', what: the sound, one of: " + string.Join(", ", sounds) +
+                (others.Contains("MM-Add") ? "To play a sound (for instance music, or to ring a bell or knock at a door), add to processActions: verb 'MM-Add', what: the sound, one of: " + string.Join(", ", sounds) +
                     "; at: the place where it plays, one of: " + string.Join(", ", places) + "; to and words empty. " : "") +
                 (others.Contains("MU-Actuate") ? "To tell the human something (for instance 'tell me', 'let me know', 'inform me'), add to processActions: verb 'MU-Actuate', words: what you tell the human, " +
                     "one short sentence; to: where the human is, one of: " + string.Join(", ", humans) + "; what and at empty. This is not 'reply': 'reply' is said in the building. " : "") +

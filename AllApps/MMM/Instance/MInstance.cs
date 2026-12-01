@@ -361,7 +361,7 @@ public sealed class MInstance
         lock (gate)
         {
             if (!items.TryGetValue(itemId, out var it)) return false;
-            return it.Holder == process || it.Public || HeardBy(process, it) || SeenBy(process, it) || (inboxes.GetValueOrDefault(process)?.Contains(itemId) ?? false)
+            return it.Holder == process || it.Public || HeardBy(process, it) || SoundHeardBy(process, it) || SeenBy(process, it) || (inboxes.GetValueOrDefault(process)?.Contains(itemId) ?? false)
                    || (holdings.GetValueOrDefault(process) ?? []).Any(r => r == itemId)
                    // ...a Right that allows something on it: not one that withdraws a Right (May Not), and not one whose period is over
                    || Live(process).Any(b => Entries(b).Where(e => e.Verb != "May Not").SelectMany(e => e.PAs).Select(Template).OfType<PA>()
@@ -472,6 +472,20 @@ public sealed class MInstance
         if (!items.Values.Any(i => i.Holder == process && InRoom(i.Location))) return false;
         return !Live(process).SelectMany(Entries).Where(e => e.Verb == "May Not")
                          .SelectMany(e => e.PAs).Select(Template).OfType<PA>().Any(t => t.Target is not null && InRoom(t.Target));
+    }
+
+    // AN AUDIO OBJECT IS HEARD WHERE IT SOUNDS (2026-12-01, "My MMM Life": Leo rings the bell in the hall, Anna hears it in the studio): by whoever has an Item in the place it
+    // was added at - and, in a building that is not public (an apartment), anywhere in that building: a doorbell is heard from every room. A Right that bars a Process from the
+    // place (May Not) bars it from hearing there.
+    private bool SoundHeardBy(string process, Item sound)
+    {
+        if (sound.DataType != "OSD-AUO-V1.5" || sound.Location is null) return false;
+        var area = sound.Location;
+        for (var d = 0; d < 8 && items.GetValueOrDefault(area)?.Location is { } up && items.TryGetValue(up, out var above) && !above.Public; d++) area = up;
+        bool InArea(string? l) { for (var d = 0; l is not null && d < 8; d++, l = items.GetValueOrDefault(l)?.Location) if (l == area) return true; return false; }
+        if (!items.Values.Any(i => i.Holder == process && InArea(i.Location))) return false;
+        return !Live(process).SelectMany(Entries).Where(e => e.Verb == "May Not")
+                         .SelectMany(e => e.PAs).Select(Template).OfType<PA>().Any(t => t.Target is not null && InArea(t.Target));
     }
 
     public JsonObject AsAnyItem(Item it) => new()

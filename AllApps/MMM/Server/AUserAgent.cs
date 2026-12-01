@@ -64,16 +64,25 @@ public sealed class AUserAgent
         var folder = Path.Combine(Path.GetTempPath(), "mmm-a-user", $"{User}-{Environment.ProcessId}");
         Directory.CreateDirectory(folder);
         foreach (var aim in ModuleAims) File.Copy(Path.Combine(repo, "AIMs", "AMDs", aim + ".json"), Path.Combine(folder, aim + ".json"), overwrite: true);
+        // ITS DOMAIN KNOWLEDGE AND ITS RIGHTS (2026-12-01, "My MMM Life"), written from the world: the places and the doors by their names, and the sounds it may make - the bell and a
+        // knock - so that "ring the bell" is a Process Action it can do (an MM-Add of the bell's sound); the Process Actions it may perform: walk its Persona, change a door, add a sound.
+        // (in a folder of their own: the Controller reads each .json of its folder as an AIM Metadata)
+        var data = Directory.CreateDirectory(Path.Combine(folder, "data")).FullName;
+        var knowledge = Path.Combine(data, "domain-knowledge.json"); File.WriteAllText(knowledge, KnowledgeOf().ToJsonString());
+        var rights = Path.Combine(data, "rights.json"); File.WriteAllText(rights, RightsOf().ToJsonString());
         var settings = new JsonObject
         {
             ["1PGM-PRC-V1.0-I01"] = new JsonObject { [PrcAim.ItemsSetting] = doors.Count > 0 ? string.Join(",", doors.Keys) : " ", [PrcAim.MLocationsSetting] = string.Join(",", places.Keys) },
             ["1PGM-BKN-V1.0-I01"] = new JsonObject { [BknAim.PersonaSetting] = Persona, [BknAim.LevelSetting] = "1" },
-            ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = Persona },
+            ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.KnowledgeSetting] = knowledge },
+            ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = Persona, [AucAim.RightsSetting] = rights },
             ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = Persona, [BknAim.PersonaSetting] = Persona }
         };
         File.WriteAllText(Path.Combine(folder, "settings.json"), settings.ToJsonString());
         api = new ControllerApi(folder, Path.Combine(folder, "settings.json"), store => provider = new Provider(store, model, voice));
-        var started = api.StartFlow(Module, out moduleId);
+        AifError started;
+        try { started = api.StartFlow(Module, out moduleId); }
+        catch (Exception e) { Say("A-User", $"my Module did not start ({e.Message})."); Console.Error.WriteLine($"A-User {User}: {e}"); return; }
         Say("A-User", started == AifError.OK ? "I am ready: tell me what to do." : $"my Module did not start ({started}).");
         Ready = started == AifError.OK;
         foreach (var type in new[] { "PGM-HCM-V1.0", "MMM-ACT-V2.2", "MMM-PAC-V2.2", "PAF-PAV-V1.6" })
@@ -121,6 +130,14 @@ public sealed class AUserAgent
 
     // Where the A-User's Persona is: the M-Location it stands in.
     private string? Where() => (string?)m.InfoOf(User)?["Location"];
+    // The building that is not public (an apartment) the place is in, if any.
+    private string? HomeOf(string place)
+    {
+        var world = homes ??= World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().Where(b => (bool?)b["public"] != true && b["rooms"] is JsonArray { Count: > 0 } rs && rs.OfType<JsonObject>().All(r => (bool?)r["public"] != true))
+                                  .ToDictionary(b => (string)b["id"]!, b => b["rooms"]!.AsArray().OfType<JsonObject>().SelectMany(r => new[] { (string)r["id"]! }.Concat((r["seats"] as JsonArray ?? []).OfType<JsonObject>().Select(q => (string)q["id"]!))).ToHashSet());
+        return world.FirstOrDefault(h => h.Value.Contains(place)).Key;
+    }
+    private Dictionary<string, HashSet<string>>? homes;
 
     // WHAT THE PERSONA HEARS: each new sound where it stands (an Audio Object of its M-Location, as MM-Capture gives it) goes to the Module - a bell, a knock - for a command that
     // waits for one ("when the bell rings, ...").
@@ -132,6 +149,8 @@ public sealed class AUserAgent
             {
                 if (Where() is { } at)
                 {
+                    // IN A HOME, A DOORBELL IS HEARD FROM EVERY ROOM (2026-12-01): in a building that is not public, the A-User hears what sounds anywhere in it - it captures the building
+                    at = HomeOf(at) ?? at;
                     var r = await me.PerformAsync("MM-Capture", Uc2.C(at: at, with: Uc2.PointOfView("PoV-" + User)));
                     var things = r.Response.Complements?.With?.OfType<JsonObject>().FirstOrDefault()?["ItemValueOrRef"]?[0]?["Things"]?.AsArray().OfType<JsonObject>() ?? [];
                     foreach (var t in things.Where(t => (string?)t["Kind"] == "Audio" && heard.Add((string)t["ID"]!)))
@@ -199,7 +218,8 @@ public sealed class AUserAgent
                 var stream = Of("WithItem") ?? "";
                 JsonObject? avatar = null;
                 for (var i = 0; i < 50 && !avatars.TryGetValue(stream, out avatar); i++) await Task.Delay(100);
-                if (avatar is null) return;
+                // NO PORTABLE AVATAR: the Module is answered with an error all the same (2026-12-01: unanswered, A-User Control waits for ever)
+                if (avatar is null) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                 // the place as the Module names it (the name the human says) is the M-Location of that name
                 var at = Of("AtItem") is { } place ? places.GetValueOrDefault(place, place) : null;
                 // A CLOSED DOOR ON THE WAY is opened first, as the A-User may (2026-11-27: the doors are Items; closed, a door stops a Persona)
@@ -220,7 +240,20 @@ public sealed class AUserAgent
                 r = await me.PerformAsync("Property Change", Uc2.C(item, with: with));
                 Say("A-User", r.Http is >= 200 and < 300 ? $"{Of("NilItem")}: done" : $"I could not change {Of("NilItem")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
+            // A SOUND THE A-USER MAKES (2026-12-01): "ring the bell" - an MM-Add of the bell's sound; a doorbell sounds inside, in the room behind the front door nearest to the A-User
+            // (the entrance hall of the apartment); a knock, at that door too.
+            case "MM-Add":
+                var what = Of("NilItem") ?? "";
+                var pcm = what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? DoorUseCase.Bell() : what.Equals("Knock", StringComparison.OrdinalIgnoreCase) ? DoorUseCase.Knock() : null;
+                if (pcm is null) { Say("A-User", $"I have no sound called {what}"); await AnswerAsync(pac, rq, false, "IncID"); return; }
+                var hall = BehindNearestFrontDoor() ?? (Of("AtItem") is { } p2 ? places.GetValueOrDefault(p2, p2) : Where());
+                var sound = DoorUseCase.AudioObject($"{what}-{User}-{++made}", pcm, what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "a doorbell" : "a knock at the door");
+                var placed = (string)sound["AudioObjectID"]!;
+                r = await me.PerformAsync("MM-Add", Uc2.C(placed, at: hall, with: [sound, DoorUseCase.Attitude($"SA-{placed}", 0, 0, 0)]));
+                Say("A-User", r.Http is >= 200 and < 300 ? (what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ringing the bell" : "knocking") : $"I could not {(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                break;
             default:
+                await AnswerAsync(pac, rq, false, "FaultyReq");      // not performed by this agent: the Module is told so
                 return;
         }
         var ok = r.Http is >= 200 and < 300;
@@ -230,6 +263,63 @@ public sealed class AUserAgent
             ["RQ-Complements"] = rq.DeepClone(),
             ["PAStatus"] = new JsonArray(ok ? new JsonObject { ["Ack"] = "Ack" } : new JsonObject { ["Error"] = r.Response.PaStatus.Code is "Clash" or "IncID" or "InsRights" or "LocOOR" ? r.Response.PaStatus.Code : "FaultyReq" })
         });
+    }
+
+    private int made;
+    private Task AnswerAsync(JsonObject pac, JsonArray rq, bool ok, string error) => WriteAsync("MMM-PAC-V2.2", new JsonObject
+    {
+        ["Header"] = "MMM-PAC-V2.2", ["MInstanceID"] = m.ID, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),
+        ["RQ-Complements"] = rq.DeepClone(),
+        ["PAStatus"] = new JsonArray(ok ? new JsonObject { ["Ack"] = "Ack" } : new JsonObject { ["Error"] = error })
+    });
+
+    // THE WORLD AS DOMAIN KNOWLEDGE (MMC-DKN): each place (its M-Location) and each door (its Item) by the name the human says, the room behind a front door said to be where a
+    // Persona stands to open it, and the two sounds an A-User makes (Audio Objects).
+    private JsonObject KnowledgeOf()
+    {
+        const string Mmm = "https://ontologies.mpai.community/MMM4/V3.0/mmm#", Osd = "https://ontologies.mpai.community/OSD/V1.5/osd#";
+        var world = World.Load(repo);
+        var rooms = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).ToList();
+        var items = new JsonArray();
+        foreach (var (name, id) in places)
+        {
+            var room = rooms.FirstOrDefault(r => (string?)r["id"] == id);
+            var door = room?["door"] as JsonObject;
+            var text = room is null ? $"{name}: a place of the MMM." : $"{name}: a room." + (door is not null ? $" It is entered by the {(string?)door["name"]} ({(string?)door["id"]}): a Persona stands here to open the {(string?)door["name"]} ({(string?)door["id"]})." : "");
+            items.Add(new JsonObject { ["ItemID"] = id, ["Name"] = name, ["Synonyms"] = new JsonArray(), ["Reference"] = id, ["Type"] = Mmm + "MLocation", ["Text"] = text });
+        }
+        foreach (var (name, id) in doors)
+            items.Add(new JsonObject { ["ItemID"] = id, ["Name"] = name, ["Synonyms"] = new JsonArray(), ["Reference"] = id, ["Type"] = Mmm + "Item",
+                                       ["Text"] = $"The {name}, a door: its Item Properties are OpenState (Open or Closed) and LockState (Locked or Unlocked). Opening it is a Property Change of OpenState." });
+        items.Add(new JsonObject { ["ItemID"] = "bell", ["Name"] = "bell", ["Synonyms"] = new JsonArray("doorbell", "the bell", "ring the bell"), ["Reference"] = "Bell", ["Type"] = Osd + "AudioObject",
+                                   ["Text"] = "The doorbell: rung by an MM-Add of its sound; it sounds in the entrance hall behind the front door." });
+        items.Add(new JsonObject { ["ItemID"] = "knock", ["Name"] = "knock", ["Synonyms"] = new JsonArray("knocking", "knock at the door"), ["Reference"] = "Knock", ["Type"] = Osd + "AudioObject",
+                                   ["Text"] = "A knock at the door: made by an MM-Add of its sound, at the front door." });
+        return new JsonObject { ["Header"] = "MMC-DKN-V2.5", ["DomainKnowledgeID"] = $"MMM-World-{User}", ["Domain"] = "The world of the MMM as this A-User knows it: its places, its doors and the sounds it can make.", ["Items"] = items };
+    }
+
+    // ITS RIGHTS, as the door App's (MMM-RGT): to animate its Persona, to change a door, to add a sound. The M-Instance checks each Process Action with its own Rights.
+    private JsonArray RightsOf()
+    {
+        JsonObject Time(string id) => new() { ["Header"] = "OSD-STM-V1.5", ["SimpleTimeID"] = id + "-T", ["SimpleTimeData"] = new JsonArray(new JsonObject { ["FlagsByte"] = 3, ["StartTime"] = 1767254400000, ["EndTime"] = 1767254400000, ["AccuracyMode"] = "single", ["AccuracyPlusMinus"] = 1 }) };
+        string Id(string what) => $"PA-{User}-{what}";
+        return new JsonArray(
+            new JsonObject { ["Header"] = "MMM-RGT-V3.0", ["MInstanceID"] = "MI1", ["RightsID"] = $"Rights-{User}",
+                             ["RightsData"] = new JsonArray(new JsonObject { ["DeonticVerb"] = "May", ["Level"] = "Internal", ["PAIDOrPA"] = new JsonArray(new JsonObject { ["ProcessActionID"] = Id("Walk") }, new JsonObject { ["ProcessActionID"] = Id("Door") }, new JsonObject { ["ProcessActionID"] = Id("Sound") }) }) },
+            new JsonObject { ["Header"] = "MMM-2AP-V3.0", ["MInstanceID"] = "MI1", ["MMAnimatePAID"] = Id("Walk"), ["Time"] = Time(Id("Walk")), ["MMAnimatePARQ"] = new JsonObject { ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = Persona } } },
+            new JsonObject { ["Header"] = "MMM-PCP-V3.0", ["MInstanceID"] = "MI1", ["PropertyChangePAID"] = Id("Door"), ["Time"] = Time(Id("Door")), ["PropertyChangePARQ"] = new JsonObject() },
+            new JsonObject { ["Header"] = "MMM-2DP-V3.0", ["MInstanceID"] = "MI1", ["MMAddPAID"] = Id("Sound"), ["Time"] = Time(Id("Sound")), ["MMAddPARQ"] = new JsonObject() });
+    }
+
+    // The room behind the front door (a door from the Square) nearest to the A-User's Persona: where a doorbell sounds.
+    private string? BehindNearestFrontDoor()
+    {
+        var info = m.InfoOf(User); if (info?["X"] is null) return null;
+        double x = (double)info["X"]!, y = (double)info["Y"]!;
+        var world = World.Load(repo);
+        return world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>())
+            .Where(r => (string?)r["door"]?["from"] == "MVS" && (bool?)r["public"] != true)
+            .OrderBy(r => Math.Pow((double)r["door"]!["x"]! - x, 2) + Math.Pow((double)r["door"]!["y"]!  - y, 2)).Select(r => (string?)r["id"]).FirstOrDefault();
     }
 
     private static JsonObject OpenState(string item, string value) =>

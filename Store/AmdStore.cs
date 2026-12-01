@@ -55,7 +55,7 @@ public sealed class AmdStore
 
             // Skip files that are not AMDs (e.g. data-type schemas that
             // happen to live in the same folder). An AMD has an "Identifier".
-            if (!document.RootElement.TryGetProperty("Identifier", out var identifierJson))
+            if (document.RootElement.ValueKind != JsonValueKind.Object || !document.RootElement.TryGetProperty("Identifier", out var identifierJson))
                 continue;
 
             if (!identifierJson.TryGetProperty("AIMInstID", out _))

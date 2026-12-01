@@ -886,6 +886,12 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             with.Add(Uc2.Rights($"Level-Right-{user}-{place}", "May", "Granted", World.DoorID(user, place)));
             with.Add(World.WalkPA(user, place));
             with.Add(Uc2.Rights($"Level-Walk-{user}-{place}", "May", "Granted", World.WalkID(user, place)));
+            // the Manager's Users (its H-User and its A-Users) may also place Items there - the bell's sound in the apartment's hall (2026-12-01)
+            if (level == MInstance.Manager)
+            {
+                with.Add(World.AddPA(user, place));
+                with.Add(Uc2.Rights($"Level-Add-{user}-{place}", "May", "Granted", World.AddID(user, place)));
+            }
         }
         if (with.Count > 0) await building.PerformAsync("Rights Change", Uc2.C(user, with: with.ToArray()));
     }
