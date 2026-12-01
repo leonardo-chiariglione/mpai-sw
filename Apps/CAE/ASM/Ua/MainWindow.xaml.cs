@@ -315,6 +315,7 @@ public partial class MainWindow : Window
             App.Log("[window] speech scene: " + found.Count + " speech segment(s): " + string.Join(", ", found.Select(x => x.Name)));
             var all = _audioSounds.Concat(found.Where(x => _audioSounds.All(y => y.Name != x.Name))).ToList();
             _sceneSounds = all.Select(x => x.Name).ToHashSet(StringComparer.Ordinal);
+            KeepSavedMembers(all.Select(x => x.Name));
             var listener = ListenerOf(json) ?? _lastListener;          // where the scene that holds the speech says the listener is
             App.Log("[window] speech scene listener: " + (listener is { } l ? $"{l.X:0.##}, {l.Y:0.##}, facing {l.Yaw:0.##}" : "not stated") + (ListenerOf(json) is null ? " (the speech scene states none; the audio scene's is kept)" : ""));
             Dispatcher.Invoke(() => Room.Show(all, _lastRoom, Wanted(listener)));
@@ -778,10 +779,13 @@ public partial class MainWindow : Window
     }
 
     // The sounds of a saved scene follow it: what is added to it, and is not taken out, is kept with it.
-    private void KeepSavedMembers(string json)
+    // THE MEMBERS OF A SAVED SCENE are its sounds AND its speech (2026-11-30: the list was made again from the Audio Scene alone, so the speech of "Music-Speech" was not in it and was
+    // deleted at the next start as not saved).
+    private void KeepSavedMembers(string json) => KeepSavedMembers(SoundsOf(json).Select(s => s.Name).Concat(_speechSounds.Select(s => s.Name)));
+    private void KeepSavedMembers(IEnumerable<string> names)
     {
         if (_sceneName is not { } name || !_saved.Scenes.ContainsKey(name)) return;
-        var members = SoundsOf(json).Select(s => s.Name).ToList();
+        var members = names.Distinct(StringComparer.Ordinal).ToList();
         if (_saved.Scenes[name].SequenceEqual(members)) return;
         _saved.Scenes[name] = members; WriteSaved();
     }

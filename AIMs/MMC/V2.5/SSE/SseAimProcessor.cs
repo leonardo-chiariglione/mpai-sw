@@ -162,8 +162,15 @@ public sealed class SseAimProcessor : IAimProcessor
         else if (pov is not null && Load(_open) is { } scene)
             _open = Save(scene.BasicSpeechSceneItems, pov, scene, _open, null);
 
-        // 3. the open Scene, as it now stands: each member read from Shared Storage.
+        // 3. the open Scene, as it now stands: each member read from Shared Storage. A scene opened that has no speech: an empty Speech Scene of its name.
         if (Load(_open) is { } open) outputs[_sceneOut] = MpaiJson.ToJson(GivenFor(open));
+        else if (_noSpeechIn is { } empty)
+            outputs[_sceneOut] = MpaiJson.ToJson(GivenFor(new BasicSpeechSceneDescriptors
+            {
+                MInstanceID = _mInstanceId, BasicSpeechSceneDescriptorsID = empty, BasicSpeechSceneDescriptorsTime = SimpleTime.At(DateTimeOffset.UtcNow),
+                BasicSpeechSceneDescriptorsSpaceTime = new SpaceTime(), ObjectCount = 0, BasicSpeechSceneItems = []
+            }));
+        _noSpeechIn = null;
         return Task.FromResult(new Message
         {
             MessageId   = Guid.NewGuid().ToString(),
@@ -232,6 +239,19 @@ public sealed class SseAimProcessor : IAimProcessor
 
         if (data.ListedObjects is { } listing) List(listing, report);
         { var gone = Deletions.Apply(data, Delete, "Speech Scene", report); if (_open is not null && gone.Contains(_open)) _open = null; }
+        // THE SCENE THE PERSON NAMES OR OPENS IS ONE SCENE, of sounds and speech alike (2026-11-30: "save scene as Music-Speech" named the Audio Scene only; the Speech Scene kept its old
+        // name, was not saved, and its speech was deleted at the next start). The Speech Scene open is given the same name; a scene opened by name opens the Speech Scene of that name,
+        // and where there is none, no Speech Scene is open (an empty one is given, so what was shown goes).
+        if (NameBook.Clean(data.NamedScene) is { } given && KeptScene(_open) is { } current && current != given)
+        {
+            if (KeptScene(given) is not null) report.Failed("NamedScene", given, "a Speech Scene of that name is kept");
+            else if (Load(current) is { } held) { _open = Save(held.BasicSpeechSceneItems, held.UserPoV, held, null, given); Delete(current); report.Done("NamedScene", given, N(_open)); }
+        }
+        if (NameBook.Clean(data.OpenedScene) is { } wanted)
+        {
+            if (KeptScene(wanted) is { } held) { _open = held; report.Done("OpenedScene", wanted, N(_open)); }
+            else { _open = null; _noSpeechIn = wanted; }
+        }
         if (data.ModifiedObjects is { Objects.Count: > 0 })
             report.NotSupported("ModifiedObjects", N(_open), "what an Object is like is Speech Object Editing's");
         if (data.TranslatedObjects is { Objects.Count: > 0 })
@@ -320,6 +340,7 @@ public sealed class SseAimProcessor : IAimProcessor
     }
 
     // The name of the Speech Scene the Module keeps under it (its ID); null when it keeps none.
+    private string? _noSpeechIn;          // the scene just opened has no Speech Scene: an empty one is given once
     private string? KeptScene(string? name) => NameBook.Clean(name) is { } clean && _store.Holds(Kinds.SpeechScene, clean) ? clean : null;
 
     // DELETION of a Speech Scene by its name, with all its versions. Nothing holds a Speech Scene.

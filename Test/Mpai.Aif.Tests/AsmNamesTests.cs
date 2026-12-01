@@ -220,6 +220,32 @@ public class AsmNamesTests
         Assert.Empty(module.Said.SelectMany(KeysIn));
     }
 
+    // ---- the scene the person saves and opens is one, of sounds and speech (2026-11-30: the speech of "Music-Speech" was lost) -------------------------------------
+
+    [Fact]
+    public async Task SavingAndOpeningASceneByNameTakesItsSpeechToo()
+    {
+        using var module = new Module();
+        await module.Give(module.Soe, (module.SoeIn, Forms.Acquire(MpaiJson.ToJson(Speech("hello", 1)))));
+        var sse = module.NewSse();
+        string? SceneId(Message m) => m.Ports.TryGetValue(module.SseOut, out var j) ? JsonNode.Parse(j)!["SpeechSceneDescriptorsID"]!.GetValue<string>() : null;
+        bool HasHello(Message m) => m.Ports[module.SseOut].Contains("\"hello\"");
+
+        Assert.Equal("Done", Report(await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { AddedObjects = new ObjectPlacements { ObjectID = "stage", Objects = [Put("hello", 3)] } })))), module.SseReport).Outcome);
+        var named = await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { NamedScene = "Music-Speech" }))));
+        Assert.Equal("Done", Report(named, module.SseReport).Outcome);
+        Assert.Equal("Music-Speech", SceneId(named));
+
+        var other = await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { OpenedScene = "Sounds-Only" }))));
+        Assert.Equal("Sounds-Only", SceneId(other));                       // a scene with no speech: an empty Speech Scene, so what was shown goes
+        Assert.False(HasHello(other));
+
+        var back = await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { OpenedScene = "Music-Speech" }))));
+        Assert.Equal("Done", Report(back, module.SseReport).Outcome);
+        Assert.Equal("Music-Speech", SceneId(back));
+        Assert.True(HasHello(back));                                       // hello is there again
+    }
+
     // ---- a move states only the parts that change (2026-11-30: "set duration of speech1 to 5 to 10" was refused by Speech Scene Editing) ----------------------
 
     [Fact]
