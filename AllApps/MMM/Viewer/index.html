@@ -2399,8 +2399,10 @@ function planPath(sx, sy, gx, gy) {
 }
 const marker = new THREE.Mesh(new THREE.RingGeometry(0.25, 0.4, 24), new THREE.MeshBasicMaterial({ color: 0xf2c94c, side: THREE.DoubleSide }));
 marker.rotation.x = -Math.PI / 2; marker.position.y = 0.06; marker.visible = false; scene.add(marker);
-function goTo(x, y) {
-  if (!client || !W || client.seated) return;
+async function goTo(x, y) {
+  if (!client || !W) return;
+  // A CLICK WHILE SEATED stands the Persona up first, then it walks there (2026-12-01: at the desk of "My MMM Life" a click on the door did nothing, silently)
+  if (client.seated) { await standUp(); if (client.seated) return; }
   const path = planPath(client.x, client.y, x, y);
   if (!path) { client.notice = 'There is no way there.'; return; }
   client.path = path; client.stuck = { t: 0, d: Infinity }; marker.position.set(path[path.length - 1][0], 0.06, -path[path.length - 1][1]); marker.visible = true;
@@ -2552,7 +2554,8 @@ async function refresh() {
       sitPose(d.object, sits);
       handUp(d.object, !!client?.hands?.has(t.Holder));          // the hand raised: the Persona's arm goes up
       if (W && client && t.Animation) watchMouth(d, t);          // the mouth: the Animation Stream that animates it
-      if (W && client && atSeat) boardFor(t.ID, t.Holder ?? t.ID);   // the command board on the table before it
+      // the command board on the table before it - at a seat of a meeting room only: the apartment has no table, and the board floated on the lap (2026-12-01)
+      if (W && client && atSeat && !lifeSeat(t.At)) boardFor(t.ID, t.Holder ?? t.ID);
     }
     // Shown: what is perceptible and placed - a Persona once added, a Location that is
     // a place of its own or has been placed (a Room on its Parcel).
