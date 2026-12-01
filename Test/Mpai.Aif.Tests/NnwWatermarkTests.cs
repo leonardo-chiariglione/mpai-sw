@@ -7,8 +7,8 @@ using Xunit.Abstractions;
 
 namespace Mpai.Aif.Tests;
 
-// THE THREE NNW V2.0 AIMs with NCT (No-Constraint Traceability, IMT): During-Training Watermark Insertion, Post-Training Watermark Insertion, Watermark Extraction. Through
-// the AIMs only (their Ports and the Locator), on the network of the AIH-HSP demo and its synthetic chest-like images.
+// THE THREE NNW-NNT V1.2 AIMs with NCT (No-Constraint Traceability, IMT): During-Training Watermark Insertion, Post-Training Watermark Insertion, Watermark Extraction. Through
+// the AIMs only (their Ports and the Locator; the key is in Storage, at the Locator's KeyReference), on the network of the AIH-HSP demo and its synthetic chest-like images.
 [Trait("Group", "Slow")]
 public class NnwWatermarkTests(ITestOutputHelper output)
 {
@@ -33,42 +33,50 @@ public class NnwWatermarkTests(ITestOutputHelper output)
         return new FrontEndTrainer(NetworkFile, new AIF.SharedStorage.FileSharedStorage(folder, "t", "t"));
     }
 
+    // A party's key, in its Storage at the Locator's KeyReference (NNW-NNT V1.2: the Locator carries only a reference to the key)
+    private static AIF.SharedStorage.ISharedStorage Key(params double[] reals)
+    {
+        var storage = new AIF.SharedStorage.FileSharedStorage(Path.Combine(Path.GetTempPath(), "nnw-key-" + Guid.NewGuid().ToString("N")), "party", "party");
+        NnwJson.StoreKey(storage, "key:back-end", reals);
+        return storage;
+    }
+
     private static JsonObject Untrained(FrontEndTrainer t) => NnwJson.UntrainedModel("untrained", File.ReadAllBytes(NetworkFile), t.FeatureCount);
 
-    private static async Task<JsonObject> Dwi(AmdStore amds, JsonObject model, JsonObject dataset, JsonObject key, string payload = Payload)
+    private static async Task<JsonObject> Dwi(AmdStore amds, JsonObject model, JsonObject dataset, AIF.SharedStorage.ISharedStorage key, string payload = Payload)
     {
         var ports = AimPortReader.Load(amds, NnwProvider.Dwi);
-        var dwi = new NnwProvider(amds).Create(NnwProvider.Dwi, Quick, null);
+        var dwi = new NnwProvider(amds).Create(NnwProvider.Dwi, Quick, key);
         var r = await dwi.ProcessAsync(Msg((ports.Input(NnwJson.Model), model), (ports.Input(NnwJson.Dataset), dataset), (ports.Input(NnwJson.Payload), NnwJson.PayloadObject("p", payload)),
-                                           (ports.Input(NnwJson.Key), key), (ports.Input(NnwJson.Locator), Locator)));
+                                           (ports.Input(NnwJson.Locator), Locator)));
         Assert.False(r.IsError, r.Payload);
         return JsonNode.Parse(r.Payload)!.AsObject();
     }
 
-    private static async Task<JsonObject> Wex(AmdStore amds, JsonObject model, JsonObject key)
+    private static async Task<JsonObject> Wex(AmdStore amds, JsonObject model, AIF.SharedStorage.ISharedStorage key)
     {
         var ports = AimPortReader.Load(amds, NnwProvider.Wex);
-        var wex = new NnwProvider(amds).Create(NnwProvider.Wex, new Dictionary<string, string>(), null);
-        var r = await wex.ProcessAsync(Msg((ports.Input(NnwJson.Model), model), (ports.Input(NnwJson.Key), key), (ports.Input(NnwJson.Locator), Locator)));
+        var wex = new NnwProvider(amds).Create(NnwProvider.Wex, new Dictionary<string, string>(), key);
+        var r = await wex.ProcessAsync(Msg((ports.Input(NnwJson.Model), model), (ports.Input(NnwJson.Locator), Locator)));
         Assert.False(r.IsError, r.Payload);
         return JsonNode.Parse(r.Payload)!.AsObject();
     }
 
-    // DWI then WEX: the Payload is read back with the Key, not with another; the marked model learns its task.
+    // DWI then WEX: the Payload is read back with the key, not with another; the marked model learns its task.
     [Fact]
     public async Task DuringTrainingInsertionThenExtraction()
     {
         var amds = Amds();
         using var t = Trainer(out var folder);
-        var key = NnwJson.KeyObject("k", [0.21, 0.63, 0.47]);
+        var key = Key(0.21, 0.63, 0.47);
         var clock = System.Diagnostics.Stopwatch.StartNew();
         var marked = await Dwi(amds, Untrained(t), Dataset(60, 1), key);
         var seconds = clock.Elapsed.TotalSeconds;
         var read = await Wex(amds, marked, key);
-        var other = await Wex(amds, marked, NnwJson.KeyObject("k2", [0.9, 0.1]));
+        var other = await Wex(amds, marked, Key(0.9, 0.1));
         var accuracy = t.Score(marked, AihFederatedTrainingTests.CheckSet()).Accuracy;
-        output.WriteLine($"DWI {seconds:F1} s; read {read["PayloadData"]} ({read["DescrMetadata"]}); another key: {other["DescrMetadata"]}; accuracy on the check set {accuracy:P0}");
-        Assert.Equal(Payload, (string?)read["PayloadData"]);
+        output.WriteLine($"DWI {seconds:F1} s; read {NnwJson.BitsOf(read)} ({read["DescrMetadata"]}); another key: {other["DescrMetadata"]}; accuracy on the check set {accuracy:P0}");
+        Assert.Equal(Payload, NnwJson.BitsOf(read));
         Assert.StartsWith("mark present", (string?)read["DescrMetadata"]);
         Assert.StartsWith("mark NOT present", (string?)other["DescrMetadata"]);
         Assert.True(accuracy > 0.55, $"the marked model does not learn its task: {accuracy:P0}");
@@ -81,15 +89,15 @@ public class NnwWatermarkTests(ITestOutputHelper output)
     {
         var amds = Amds();
         using var t = Trainer(out var folder);
-        var trained = await Dwi(amds, Untrained(t), Dataset(40, 2), NnwJson.KeyObject("first", [0.5]));
-        var key = NnwJson.KeyObject("k", [0.31, 0.77]);
+        var trained = await Dwi(amds, Untrained(t), Dataset(40, 2), Key(0.5));
+        var key = Key(0.31, 0.77);
         var ports = AimPortReader.Load(amds, NnwProvider.Pwi);
-        var pwi = new NnwProvider(amds).Create(NnwProvider.Pwi, new Dictionary<string, string>(), null);
-        var r = await pwi.ProcessAsync(Msg((ports.Input(NnwJson.Model), trained), (ports.Input(NnwJson.Payload), NnwJson.PayloadObject("p", Payload)), (ports.Input(NnwJson.Key), key), (ports.Input(NnwJson.Locator), Locator)));
+        var pwi = new NnwProvider(amds).Create(NnwProvider.Pwi, new Dictionary<string, string>(), key);
+        var r = await pwi.ProcessAsync(Msg((ports.Input(NnwJson.Model), trained), (ports.Input(NnwJson.Payload), NnwJson.PayloadObject("p", Payload)), (ports.Input(NnwJson.Locator), Locator)));
         Assert.False(r.IsError, r.Payload);
         var read = await Wex(amds, JsonNode.Parse(r.Payload)!.AsObject(), key);
-        output.WriteLine($"PWI: read {read["PayloadData"]} ({read["DescrMetadata"]})");
-        Assert.Equal(Payload, (string?)read["PayloadData"]);
+        output.WriteLine($"PWI: read {NnwJson.BitsOf(read)} ({read["DescrMetadata"]})");
+        Assert.Equal(Payload, NnwJson.BitsOf(read));
         try { Directory.Delete(folder, true); } catch { }
     }
 
@@ -102,17 +110,17 @@ public class NnwWatermarkTests(ITestOutputHelper output)
         const string FrontEndPayload = "0110100111000110";
         var amds = Amds();
         using var t = Trainer(out var folder);
-        var backEndKey = NnwJson.KeyObject("hbe", [0.12, 0.34, 0.56]); var frontEndKey = NnwJson.KeyObject("hfe", [0.77, 0.05, 0.91]);
+        var backEndKey = Key(0.12, 0.34, 0.56); var frontEndKey = Key(0.77, 0.05, 0.91);
         var published = await Dwi(amds, Untrained(t), Dataset(60, 3), backEndKey);
         var endUserCases = NnwJson.DatasetObject("eu", Shape, AihFederatedTrainingTests.Cases(AihFederatedTrainingTests.EndUsers[0], 60, 4).Select(c => (FrontEndTrainer.Standardise(c.Image), c.Finding)));
         var returned = await Dwi(amds, published, endUserCases, frontEndKey, FrontEndPayload);
         var byBackEnd = await Wex(amds, returned, backEndKey);
         var byFrontEnd = await Wex(amds, returned, frontEndKey);
-        output.WriteLine($"Back End's WEX: {byBackEnd["PayloadData"]} ({byBackEnd["DescrMetadata"]})");
-        output.WriteLine($"Front End's WEX: {byFrontEnd["PayloadData"]} ({byFrontEnd["DescrMetadata"]})");
-        Assert.Equal(Payload, (string?)byBackEnd["PayloadData"]);
+        output.WriteLine($"Back End's WEX: {NnwJson.BitsOf(byBackEnd)} ({byBackEnd["DescrMetadata"]})");
+        output.WriteLine($"Front End's WEX: {NnwJson.BitsOf(byFrontEnd)} ({byFrontEnd["DescrMetadata"]})");
+        Assert.Equal(Payload, NnwJson.BitsOf(byBackEnd));
         Assert.StartsWith("mark present", (string?)byBackEnd["DescrMetadata"]);
-        Assert.Equal(FrontEndPayload, (string?)byFrontEnd["PayloadData"]);
+        Assert.Equal(FrontEndPayload, NnwJson.BitsOf(byFrontEnd));
         Assert.StartsWith("mark present", (string?)byFrontEnd["DescrMetadata"]);
         try { Directory.Delete(folder, true); } catch { }
     }
@@ -124,13 +132,13 @@ public class NnwWatermarkTests(ITestOutputHelper output)
     {
         var amds = Amds();
         using var t = Trainer(out var folder);
-        var key = NnwJson.KeyObject("k", [0.12, 0.34, 0.56]);
+        var key = Key(0.12, 0.34, 0.56);
         var marked = await Dwi(amds, Untrained(t), Dataset(60, 3), key);
         var k = 0; foreach (var (img, f) in AihFederatedTrainingTests.Cases(AihFederatedTrainingTests.EndUsers[0], 60, 4)) t.KeepCase("c" + k++, img, f);
         var trained = t.Train(marked);
         var read = await Wex(amds, trained, key);
-        output.WriteLine($"after an End User's training: read {read["PayloadData"]} ({read["DescrMetadata"]})");
-        Assert.Equal(Payload, (string?)read["PayloadData"]);
+        output.WriteLine($"after an End User's training: read {NnwJson.BitsOf(read)} ({read["DescrMetadata"]})");
+        Assert.Equal(Payload, NnwJson.BitsOf(read));
         Assert.StartsWith("mark present", (string?)read["DescrMetadata"]);
         try { Directory.Delete(folder, true); } catch { }
     }

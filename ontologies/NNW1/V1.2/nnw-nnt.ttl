@@ -16,13 +16,13 @@ nnwnnt:ComputationalCost a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty nnwnnt:measuredBy ;
-            owl:someValuesFrom nnwnnt:EpochsToInsert ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:measuredBy ;
             owl:someValuesFrom nnwnnt:MemoryFootprint ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:measuredBy ;
             owl:someValuesFrom nnwnnt:ProcessingTime ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:measuredBy ;
+            owl:someValuesFrom nnwnnt:EpochsToInsert ],
         nnwnnt:EvaluatedProperty ;
     skos:definition "The cost of injecting, Detecting, Decoding or Matching Traceability Data."@en .
 
@@ -34,32 +34,6 @@ nnwnnt:Detection a owl:Class ;
             owl:someValuesFrom nnwnnt:NNWatermarkingMethod ],
         nnwnnt:TraceabilityOperation ;
     skos:definition "The process of finding the presence of a known watermark in a NN."@en .
-
-nnwnnt:DuringTrainingWatermarkInsertion a owl:Class ;
-    rdfs:label "During-Training Watermark Insertion"@en ;
-    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/during-training-watermark-insertion/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/DuringTrainingWatermarkInsertion.json> ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Dataset ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Locator ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:performs ;
-            owl:someValuesFrom nnwnnt:Injection ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom aip:MLModelObject ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:givesOutput ;
-            owl:someValuesFrom aip:MLModelObject ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Payload ],
-        aif:BasicAIM ;
-    skos:definition "During-Training Watermark Insertion: inserts the payload in a neural network model while it trains it with a training dataset, and gives the watermarked model. Where a Locator is given, it tells the AIM where the watermark is to be placed and by which method; the AIM does not give it back. Where the watermark cannot be placed there, it gives no model and reports why."@en ;
-    skos:notation "NNW-DWI" .
 
 nnwnnt:Extraction a owl:Class ;
     rdfs:label "Extraction"@en ;
@@ -99,6 +73,36 @@ nnwnnt:IdentifyTheActors a owl:NamedIndividual,
     rdfs:label "Identify the actors of an NN"@en ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/> ;
     skos:definition "The Payload conveys information about some or all actors (NN customer, NN end-user, NN owner, NN watermarking provider). Relates only to watermarking."@en .
+
+nnwnnt:Implementation1NNWDWIV12I01 a owl:NamedIndividual,
+        aif:AIMImplementation ;
+    rdfs:label "1NNW-DWI-V1.2-I01"@en ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/during-training-watermark-insertion/> ;
+    rdfs:seeAlso <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1NNW-DWI-V1.2-I01.json>,
+        <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/NNW/V1.2/Watermarking> ;
+    skos:definition "The Reference Software of During-Training Watermark Insertion: it sets the weights at positions chosen by the key to values that carry the Payload, and keeps them while the model is trained. The key is read from Storage, at the KeyReference of the Locator."@en ;
+    aif:implements nnwnnt:DuringTrainingWatermarkInsertion ;
+    nnwnnt:usesWatermarkingMethod nnwnnt:NCT .
+
+nnwnnt:Implementation1NNWPWIV12I01 a owl:NamedIndividual,
+        aif:AIMImplementation ;
+    rdfs:label "1NNW-PWI-V1.2-I01"@en ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/post-training-watermark-insertion/> ;
+    rdfs:seeAlso <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1NNW-PWI-V1.2-I01.json>,
+        <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/NNW/V1.2/Watermarking> ;
+    skos:definition "The Reference Software of Post-Training Watermark Insertion: it inserts the Payload in a trained model, at positions chosen by the key, without training it. The key is read from Storage, at the KeyReference of the Locator."@en ;
+    aif:implements nnwnnt:PostTrainingWatermarkInsertion ;
+    nnwnnt:usesWatermarkingMethod nnwnnt:NCT .
+
+nnwnnt:Implementation1NNWWEXV12I01 a owl:NamedIndividual,
+        aif:AIMImplementation ;
+    rdfs:label "1NNW-WEX-V1.2-I01"@en ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermark-extraction/> ;
+    rdfs:seeAlso <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1NNW-WEX-V1.2-I01.json>,
+        <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/NNW/V1.2/Watermarking> ;
+    skos:definition "The Reference Software of Watermark Extraction: it reads the weights at the positions the key gives and retrieves the Payload, saying whether the mark is present. The key is read from Storage, at the KeyReference of the Locator."@en ;
+    aif:implements nnwnnt:WatermarkExtraction ;
+    nnwnnt:usesWatermarkingMethod nnwnnt:NCT .
 
 nnwnnt:InTrainingEmbedding a owl:NamedIndividual,
         nnwnnt:WatermarkEmbeddingCase ;
@@ -184,11 +188,17 @@ nnwnnt:NoInferenceRobustness a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-inference-robustness/> ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/NoInferenceRobustness.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty nnwnnt:givesOutput ;
-            owl:someValuesFrom nnwnnt:CountError ],
-        [ a owl:Restriction ;
             owl:onProperty aif:hasSubAIM ;
             owl:someValuesFrom nnwnnt:NIRWatermarkDecoder ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Payload ],
+        [ a owl:Restriction ;
+            owl:onProperty aif:hasSubAIM ;
+            owl:someValuesFrom nnwnnt:Comparator ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:evaluatesProperty ;
+            owl:someValuesFrom nnwnnt:Robustness ],
         [ a owl:Restriction ;
             owl:onProperty aif:hasSubAIM ;
             owl:someValuesFrom nnwnnt:ModificationModule ],
@@ -196,14 +206,8 @@ nnwnnt:NoInferenceRobustness a owl:Class ;
             owl:onProperty nnwnnt:givesOutput ;
             owl:someValuesFrom nnwnnt:Payload ],
         [ a owl:Restriction ;
-            owl:onProperty aif:hasSubAIM ;
-            owl:someValuesFrom nnwnnt:Comparator ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Payload ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:evaluatesProperty ;
-            owl:someValuesFrom nnwnnt:Robustness ],
+            owl:onProperty nnwnnt:givesOutput ;
+            owl:someValuesFrom nnwnnt:CountError ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Parameters ],
@@ -216,17 +220,20 @@ nnwnnt:NoTrainingImperceptibility a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-training-imperceptibility/> ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/NoTrainingImperceptibility.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty nnwnnt:evaluatesProperty ;
+            owl:someValuesFrom nnwnnt:Imperceptibility ],
+        [ a owl:Restriction ;
             owl:onProperty aif:hasSubAIM ;
-            owl:someValuesFrom nnwnnt:ModuleTrainer ],
+            owl:someValuesFrom nnwnnt:WatermarkedModule ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Dataset ],
         [ a owl:Restriction ;
             owl:onProperty aif:hasSubAIM ;
             owl:someValuesFrom nnwnnt:UnwatermarkedModule ],
         [ a owl:Restriction ;
-            owl:onProperty nnwnnt:evaluatesProperty ;
-            owl:someValuesFrom nnwnnt:Imperceptibility ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Payload ],
+            owl:onProperty aif:hasSubAIM ;
+            owl:someValuesFrom nnwnnt:ModuleTrainer ],
         [ a owl:Restriction ;
             owl:onProperty aif:hasSubAIM ;
             owl:someValuesFrom nnwnnt:NTIWatermarkEmbedder ],
@@ -235,10 +242,7 @@ nnwnnt:NoTrainingImperceptibility a owl:Class ;
             owl:someValuesFrom nnwnnt:Inference ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Dataset ],
-        [ a owl:Restriction ;
-            owl:onProperty aif:hasSubAIM ;
-            owl:someValuesFrom nnwnnt:WatermarkedModule ],
+            owl:someValuesFrom nnwnnt:Payload ],
         aif:CompositeAIM ;
     skos:definition "No Training Imperceptibility: the Module that evaluates the imperceptibility of a watermark inserted without training: a Module Trainer trains the Module (1) and the Unwatermarked Module infers; a second training (2) gives the parameters into which the NTI Watermark Embedder embeds the payload, and the Watermarked Module infers. The two inferences are the outputs."@en ;
     skos:notation "NNW-NTI" .
@@ -248,29 +252,6 @@ nnwnnt:PostTrainingEmbedding a owl:NamedIndividual,
     rdfs:label "Post-training watermark embedding"@en ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/imperceptibility-evaluation/> ;
     skos:definition "The watermark is added after the NN model was created: the inference of the unwatermarked and watermarked NNs are compared on the test dataset."@en .
-
-nnwnnt:PostTrainingWatermarkInsertion a owl:Class ;
-    rdfs:label "Post-Training Watermark Insertion"@en ;
-    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/post-training-watermark-insertion/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/PostTrainingWatermarkInsertion.json> ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty nnwnnt:givesOutput ;
-            owl:someValuesFrom aip:MLModelObject ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:performs ;
-            owl:someValuesFrom nnwnnt:Injection ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Locator ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom aip:MLModelObject ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Payload ],
-        aif:BasicAIM ;
-    skos:definition "Post-Training Watermark Insertion: inserts the payload in an already trained neural network model, without training it again. It gives the watermarked model, a new ML Model Object of the same format and Qualifier as the model it was given. Where a Locator is given, the payload is inserted where it says and by the method it names; the AIM does not give the Locator back. Where the payload does not fit there, or the format of the model is not one it supports, it gives no model and reports why."@en ;
-    skos:notation "NNW-PWI" .
 
 nnwnnt:Quantizing a owl:Class ;
     rdfs:label "Quantizing"@en ;
@@ -290,26 +271,6 @@ nnwnnt:VerifyAlgorithmicIntegrity a owl:NamedIndividual,
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/> ;
     skos:definition "The Traceability Data gives information about whether the NN Algorithmic Integrity is preserved or not. Relates to both watermarking and fingerprinting."@en .
 
-nnwnnt:WatermarkExtraction a owl:Class ;
-    rdfs:label "Watermark Extraction"@en ;
-    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermark-extraction/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/WatermarkExtraction.json> ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty nnwnnt:performs ;
-            owl:someValuesFrom nnwnnt:Decoding ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom aip:MLModelObject ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Locator ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:givesOutput ;
-            owl:someValuesFrom nnwnnt:Payload ],
-        aif:BasicAIM ;
-    skos:definition "Watermark Extraction: retrieves the payload inserted in a neural network model, which may have been modified after the insertion, and gives the retrieved payload."@en ;
-    skos:notation "NNW-WEX" .
-
 nnwnnt:WatermarkOverwriting a owl:Class ;
     rdfs:label "Watermark overwriting"@en ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/> ;
@@ -321,26 +282,20 @@ nnwnnt:WithInferenceRobustness a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-inference-robustness/> ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/WithInferenceRobustness.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty aif:hasSubAIM ;
-            owl:someValuesFrom nnwnnt:WIRWatermarkDecoder ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:givesOutput ;
-            owl:someValuesFrom nnwnnt:Payload ],
-        [ a owl:Restriction ;
             owl:onProperty nnwnnt:givesOutput ;
             owl:someValuesFrom nnwnnt:CountError ],
         [ a owl:Restriction ;
-            owl:onProperty aif:hasSubAIM ;
-            owl:someValuesFrom nnwnnt:Comparator ],
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Parameters ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Dataset ],
         [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Payload ],
+            owl:onProperty aif:hasSubAIM ;
+            owl:someValuesFrom nnwnnt:ModificationModule ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Parameters ],
+            owl:someValuesFrom nnwnnt:Payload ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:evaluatesProperty ;
             owl:someValuesFrom nnwnnt:Robustness ],
@@ -349,7 +304,13 @@ nnwnnt:WithInferenceRobustness a owl:Class ;
             owl:someValuesFrom nnwnnt:ModifiedModule ],
         [ a owl:Restriction ;
             owl:onProperty aif:hasSubAIM ;
-            owl:someValuesFrom nnwnnt:ModificationModule ],
+            owl:someValuesFrom nnwnnt:Comparator ],
+        [ a owl:Restriction ;
+            owl:onProperty aif:hasSubAIM ;
+            owl:someValuesFrom nnwnnt:WIRWatermarkDecoder ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:givesOutput ;
+            owl:someValuesFrom nnwnnt:Payload ],
         aif:CompositeAIM ;
     skos:definition "With Inference Robustness: the Module that evaluates the robustness of a watermark when the payload is retrieved from the inference: it modifies the watermarked parameters, has the modified Module infer from the testing dataset, decodes the payload from the inference and compares it with the original payload."@en ;
     skos:notation "NNW-WIR" .
@@ -360,10 +321,10 @@ nnwnnt:WithTrainingImperceptibility a owl:Class ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/WithTrainingImperceptibility.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty aif:hasSubAIM ;
-            owl:someValuesFrom nnwnnt:WatermarkedModule ],
+            owl:someValuesFrom nnwnnt:UnwatermarkedModule ],
         [ a owl:Restriction ;
-            owl:onProperty nnwnnt:evaluatesProperty ;
-            owl:someValuesFrom nnwnnt:Imperceptibility ],
+            owl:onProperty aif:hasSubAIM ;
+            owl:someValuesFrom nnwnnt:ModuleTrainer ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:givesOutput ;
             owl:someValuesFrom nnwnnt:Inference ],
@@ -372,13 +333,13 @@ nnwnnt:WithTrainingImperceptibility a owl:Class ;
             owl:someValuesFrom nnwnnt:WTIWatermarkEmbedder ],
         [ a owl:Restriction ;
             owl:onProperty aif:hasSubAIM ;
-            owl:someValuesFrom nnwnnt:ModuleTrainer ],
+            owl:someValuesFrom nnwnnt:WatermarkedModule ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:evaluatesProperty ;
+            owl:someValuesFrom nnwnnt:Imperceptibility ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Payload ],
-        [ a owl:Restriction ;
-            owl:onProperty aif:hasSubAIM ;
-            owl:someValuesFrom nnwnnt:UnwatermarkedModule ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Dataset ],
@@ -421,6 +382,13 @@ nnwnnt:requiresKey a owl:ObjectProperty ;
     rdfs:range nnwnnt:SecretKey ;
     skos:definition "The Secret Key a Traceability method requires; the evaluation assumes its performance does not depend on a specific Secret Key."@en .
 
+nnwnnt:usesWatermarkingMethod a owl:ObjectProperty ;
+    rdfs:label "uses watermarking method"@en ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/reference-software/> ;
+    rdfs:domain aif:AIMImplementation ;
+    rdfs:range nnwnnt:NNWatermarkingMethod ;
+    skos:definition "The NN Watermarking Method that an AIM Implementation of NNW-NNT V1.2 uses."@en .
+
 nnwnnt:withMeans a owl:ObjectProperty ;
     rdfs:label "with Means"@en ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/> ;
@@ -446,6 +414,32 @@ nnwnnt:Decoding a owl:Class ;
             owl:someValuesFrom nnwnnt:NNWatermarkingMethod ],
         nnwnnt:TraceabilityOperation ;
     skos:definition "The process of extracting the Payload from a watermarked NN."@en .
+
+nnwnnt:DuringTrainingWatermarkInsertion a owl:Class ;
+    rdfs:label "During-Training Watermark Insertion"@en ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/during-training-watermark-insertion/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/DuringTrainingWatermarkInsertion.json> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty nnwnnt:givesOutput ;
+            owl:someValuesFrom aip:MLModelObject ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Dataset ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom aip:MLModelObject ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:performs ;
+            owl:someValuesFrom nnwnnt:Injection ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Locator ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Payload ],
+        aif:BasicAIM ;
+    skos:definition "During-Training Watermark Insertion: inserts the payload in a neural network model while it trains it with a training dataset, and gives the watermarked model. Where a Locator is given, it tells the AIM where the watermark is to be placed and by which method; the AIM does not give it back. Where the watermark cannot be placed there, it gives no model and reports why."@en ;
+    skos:notation "NNW-DWI" .
 
 nnwnnt:EpochsToInsert a owl:Class ;
     rdfs:label "Number of epochs to insert"@en ;
@@ -477,14 +471,14 @@ nnwnnt:ModifiedModule a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modified-module/> ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/ModifiedModule.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Parameters ],
-        [ a owl:Restriction ;
             owl:onProperty nnwnnt:givesOutput ;
             owl:someValuesFrom nnwnnt:Inference ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Dataset ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Parameters ],
         aif:BasicAIM ;
     skos:definition "Modified Module: the Module that has the modified parameters; it can be any AIM that produces an inference. It gives the inference of the modified network from the testing dataset."@en ;
     skos:notation "NNW-MDM" .
@@ -494,11 +488,11 @@ nnwnnt:NIRWatermarkDecoder a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nir-watermark-decoder/> ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/NIRWatermarkDecoder.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Parameters ],
-        [ a owl:Restriction ;
             owl:onProperty nnwnnt:givesOutput ;
             owl:someValuesFrom nnwnnt:Payload ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Parameters ],
         aif:BasicAIM ;
     skos:definition "NIR Watermark Decoder: retrieves the payload inserted in the parameters of a Module (No Inference Robustness) and gives the retrieved payload."@en ;
     skos:notation "NNW-NWD" .
@@ -509,13 +503,13 @@ nnwnnt:NTIWatermarkEmbedder a owl:Class ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/NTIWatermarkEmbedder.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Payload ],
+            owl:someValuesFrom nnwnnt:Parameters ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:givesOutput ;
             owl:someValuesFrom nnwnnt:Parameters ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Parameters ],
+            owl:someValuesFrom nnwnnt:Payload ],
         aif:BasicAIM ;
     skos:definition "NTI Watermark Embedder: embeds the payload in the parameters of a Module without training it (No Training Imperceptibility) and gives the watermarked parameters."@en ;
     skos:notation "NNW-NWE" .
@@ -530,6 +524,29 @@ nnwnnt:PassiveTraceabilityMethod a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/> ;
     rdfs:subClassOf nnwnnt:TraceabilityMethod ;
     skos:definition "A Traceability Method that does not alter the NN Weights."@en .
+
+nnwnnt:PostTrainingWatermarkInsertion a owl:Class ;
+    rdfs:label "Post-Training Watermark Insertion"@en ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/post-training-watermark-insertion/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/PostTrainingWatermarkInsertion.json> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty nnwnnt:performs ;
+            owl:someValuesFrom nnwnnt:Injection ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Locator ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:givesOutput ;
+            owl:someValuesFrom aip:MLModelObject ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom aip:MLModelObject ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Payload ],
+        aif:BasicAIM ;
+    skos:definition "Post-Training Watermark Insertion: inserts the payload in an already trained neural network model, without training it again. It gives the watermarked model, a new ML Model Object of the same format and Qualifier as the model it was given. Where a Locator is given, the payload is inserted where it says and by the method it names; the AIM does not give the Locator back. Where the payload does not fit there, or the format of the model is not one it supports, it gives no model and reports why."@en ;
+    skos:notation "NNW-PWI" .
 
 nnwnnt:ProcessingTime a owl:Class ;
     rdfs:label "Processing time"@en ;
@@ -575,20 +592,40 @@ nnwnnt:WTIWatermarkEmbedder a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wti-watermark-embedder/> ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/WTIWatermarkEmbedder.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Dataset ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Payload ],
+        [ a owl:Restriction ;
             owl:onProperty nnwnnt:givesOutput ;
             owl:someValuesFrom nnwnnt:Parameters ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Parameters ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Payload ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Dataset ],
         aif:BasicAIM ;
     skos:definition "WTI Watermark Embedder: embeds the payload in the parameters of a Module while it trains it (With Training Imperceptibility) and gives the watermarked parameters."@en ;
     skos:notation "NNW-WWE" .
+
+nnwnnt:WatermarkExtraction a owl:Class ;
+    rdfs:label "Watermark Extraction"@en ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermark-extraction/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/WatermarkExtraction.json> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Locator ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom aip:MLModelObject ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:givesOutput ;
+            owl:someValuesFrom nnwnnt:Payload ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:performs ;
+            owl:someValuesFrom nnwnnt:Decoding ],
+        aif:BasicAIM ;
+    skos:definition "Watermark Extraction: retrieves the payload inserted in a neural network model, which may have been modified after the insertion, and gives the retrieved payload."@en ;
+    skos:notation "NNW-WEX" .
 
 nnwnnt:Weight a owl:Class ;
     rdfs:label "Weight"@en ;
@@ -627,11 +664,11 @@ nnwnnt:Comparator a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/comparator/> ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/Comparator.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
-            owl:someValuesFrom nnwnnt:Payload ],
-        [ a owl:Restriction ;
             owl:onProperty nnwnnt:givesOutput ;
             owl:someValuesFrom nnwnnt:CountError ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:takesInput ;
+            owl:someValuesFrom nnwnnt:Payload ],
         aif:BasicAIM ;
     skos:definition "Comparator: compares the original Payload with the retrieved one and gives the count of the Symbols that differ, from which the Symbol Error Rate follows."@en ;
     skos:notation "NNW-CMP" .
@@ -659,10 +696,10 @@ nnwnnt:ModificationModule a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modification-module/> ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/ModificationModule.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty nnwnnt:givesOutput ;
+            owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Parameters ],
         [ a owl:Restriction ;
-            owl:onProperty nnwnnt:takesInput ;
+            owl:onProperty nnwnnt:givesOutput ;
             owl:someValuesFrom nnwnnt:Parameters ],
         aif:BasicAIM ;
     skos:definition "Modification Module: alters the parameters of a watermarked neural network (a modification: pruning, noise, quantisation) and gives the modified parameters."@en ;
@@ -701,13 +738,13 @@ nnwnnt:Robustness a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty nnwnnt:measuredBy ;
-            owl:someValuesFrom nnwnnt:SymbolErrorRate ],
-        [ a owl:Restriction ;
-            owl:onProperty nnwnnt:measuredBy ;
             owl:someValuesFrom nnwnnt:FalsePositiveRatio ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:measuredBy ;
             owl:someValuesFrom nnwnnt:FalseNegativeRatio ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:measuredBy ;
+            owl:someValuesFrom nnwnnt:SymbolErrorRate ],
         nnwnnt:EvaluatedProperty ;
     skos:definition "The ability of a NN Traceability method to withstand a Modification in terms of Detection, Decoding or Matching capability."@en .
 
@@ -739,11 +776,11 @@ nnwnnt:UnwatermarkedModule a owl:Class ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Parameters ],
         [ a owl:Restriction ;
-            owl:onProperty nnwnnt:givesOutput ;
-            owl:someValuesFrom nnwnnt:Inference ],
-        [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Dataset ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:givesOutput ;
+            owl:someValuesFrom nnwnnt:Inference ],
         aif:BasicAIM ;
     skos:definition "Unwatermarked Module: the Module without watermark; it can be any AIM that produces an inference. It gives the inference from the testing dataset."@en ;
     skos:notation "NNW-UWM" .
@@ -758,14 +795,14 @@ nnwnnt:WatermarkedModule a owl:Class ;
     dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermarked-module/> ;
     rdfs:seeAlso <https://schemas.mpai.community/NNW1/V1.2/AIMs/WatermarkedModule.json> ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty nnwnnt:givesOutput ;
-            owl:someValuesFrom nnwnnt:Inference ],
-        [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Dataset ],
         [ a owl:Restriction ;
             owl:onProperty nnwnnt:takesInput ;
             owl:someValuesFrom nnwnnt:Parameters ],
+        [ a owl:Restriction ;
+            owl:onProperty nnwnnt:givesOutput ;
+            owl:someValuesFrom nnwnnt:Inference ],
         aif:BasicAIM ;
     skos:definition "Watermarked Module: the Module that has the watermarked parameters; it can be any AIM that produces an inference. It gives the inference from the testing dataset."@en ;
     skos:notation "NNW-WMM" .
@@ -786,11 +823,11 @@ nnwnnt:Locator a owl:Class ;
     skos:definition "Where a watermark sits in a neural network model, and by which method it was inserted. It is neither part of the model (AIP-MLO) nor of the Payload (NNW-PLD): an insertion AIM and an extraction AIM may take it, and neither gives it: it stays with the party that decides where the watermark is placed. An insertion AIM that is not given a Locator places the watermark where its own method puts it, and an extraction AIM that is not given one looks for it there. It never carries a secret key, only a reference to one."@en ;
     skos:notation "NNW-WLC" .
 
-nnwnnt:NNWatermarkingMethod a owl:Class ;
-    rdfs:label "NN Watermarking Method"@en ;
-    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/> ;
-    rdfs:subClassOf nnwnnt:ActiveTraceabilityMethod ;
-    skos:definition "A NN Active Traceability method that injects Traceability Data into the Weights or the activation function of a NN to subsequently enable a Decoder/Detector to decode/detect the injected Traceability Data."@en .
+nnwnnt:NCT a owl:NamedIndividual,
+        nnwnnt:NNWatermarkingMethod ;
+    rdfs:label "NCT - No-Constraint Traceability"@en ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/reference-software/> ;
+    skos:definition "The NN Watermarking Method of the Reference Software, by Institut Mines-Telecom: the Payload is carried by the weights at positions chosen by a key; its presence is detected by a Pearson correlation. Made available for demonstration purposes; any other use is subject to a written agreement with Institut Mines-Telecom."@en .
 
 nnwnnt:performs a owl:ObjectProperty ;
     rdfs:label "performs"@en ;
@@ -805,6 +842,12 @@ nnwnnt:evaluatesProperty a owl:ObjectProperty ;
     rdfs:domain aif:CompositeAIM ;
     rdfs:range nnwnnt:EvaluatedProperty ;
     skos:definition "The aspect of a NN Traceability Method that a Composite AIM of NNW-NNT V1.2 evaluates."@en .
+
+nnwnnt:NNWatermarkingMethod a owl:Class ;
+    rdfs:label "NN Watermarking Method"@en ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/> ;
+    rdfs:subClassOf nnwnnt:ActiveTraceabilityMethod ;
+    skos:definition "A NN Active Traceability method that injects Traceability Data into the Weights or the activation function of a NN to subsequently enable a Decoder/Detector to decode/detect the injected Traceability Data."@en .
 
 nnwnnt:TraceabilityMethod a owl:Class ;
     rdfs:label "Traceability Method"@en ;

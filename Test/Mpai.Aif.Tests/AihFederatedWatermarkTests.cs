@@ -7,7 +7,7 @@ namespace Mpai.Aif.Tests;
 
 // FEDERATED LEARNING, STEP 5: the Back End puts a watermark in the network of the model it uploads (the same for every End User, who all download the same AIM) and
 // looks for it in the trained models that come back: it is how the Back End is sure that a trained AIM was made from its model. Since 2026-11-12 the End Users train the
-// network itself (it is no longer frozen), so the mark must survive their training and the averaging. The method is NoConstraint (IMT, M3304), used through Post-Training Watermark Insertion and Watermark Extraction (NNW V2.0); it replaced the demo's own
+// network itself (it is no longer frozen), so the mark must survive their training and the averaging. The method is NoConstraint (IMT, M3304), used through Post-Training Watermark Insertion and Watermark Extraction (NNW-NNT V1.2); it replaced the demo's own
 // spread-spectrum mark on 2026-11-12.
 [Trait("Group", "Fast")]
 public class AihFederatedWatermarkTests : IDisposable

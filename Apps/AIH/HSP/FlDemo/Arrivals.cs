@@ -87,16 +87,22 @@ internal static partial class Program
         using var judge = new FrontEndTrainer(networkPath, new FileSharedStorage(Path.Combine(Work, "judge"), "j", "j"));
         var clock = Stopwatch.StartNew();
         var gate = new SemaphoreSlim(Environment.ProcessorCount);
-        JsonObject KeyOf(int seed) { var r = new Random(4242 + seed); return NnwJson.KeyObject("key-backend-" + seed, Enumerable.Range(0, 8).Select(_ => r.NextDouble())); }
+        // the key of each seed, in the Back End's Storage of that seed (NNW-NNT V1.2: the AIMs read it at the Locator's KeyReference)
+        ISharedStorage KeysOf(int seed)
+        {
+            var keys = new FileSharedStorage(Path.Combine(Work, "backend-keys-" + seed), "Back End", "Back End");
+            if (!keys.MPAI_AIFM_SharedStorage_Exists("key:backend")) { var r = new Random(4242 + seed); NnwJson.StoreKey(keys, "key:backend", Enumerable.Range(0, 8).Select(_ => r.NextDouble())); }
+            return keys;
+        }
 
         // the first model of each seed: the Back End's DWI with that seed's key, on 200 neutral cases
         var firsts = await Task.WhenAll(Enumerable.Range(0, seeds).Select(seed => Task.Run(async () =>
         {
-            var dwi = nnw.Create(NnwProvider.Dwi, new Dictionary<string, string> { ["NetworkEpochs"] = FirstModelEpochs.ToString(), ["HeadEpochs"] = "80" }, null);
+            var dwi = nnw.Create(NnwProvider.Dwi, new Dictionary<string, string> { ["NetworkEpochs"] = FirstModelEpochs.ToString(), ["HeadEpochs"] = "80" }, KeysOf(seed));
             var r = await dwi.ProcessAsync(new Message { MessageId = "dwi-first", Ports = new Dictionary<string, string> {
                 [dwiPorts.Input(NnwJson.Model)] = NnwJson.UntrainedModel("model-untrained", File.ReadAllBytes(networkPath), judge.FeatureCount).ToJsonString(),
                 [dwiPorts.Input(NnwJson.Dataset)] = NnwJson.DatasetObject("neutral-200", [1, FrontEndTrainer.ImageSide, FrontEndTrainer.ImageSide], Cases(Neutral, 200, 1 + 100 * seed).Select(c => (FrontEndTrainer.Standardise(c.Image), c.Finding))).ToJsonString(),
-                [dwiPorts.Input(NnwJson.Payload)] = NnwJson.PayloadObject("pld-backend", payload).ToJsonString(), [dwiPorts.Input(NnwJson.Key)] = KeyOf(seed).ToJsonString(),
+                [dwiPorts.Input(NnwJson.Payload)] = NnwJson.PayloadObject("pld-backend", payload).ToJsonString(),
                 [dwiPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
             if (r.IsError) throw new InvalidOperationException(r.Payload);
             var m = JsonNode.Parse(r.Payload)!.AsObject(); m["MLModelObjectID"] = "model-0"; return m;
@@ -104,13 +110,13 @@ internal static partial class Program
         var start = firsts.Select(m => judge.Score(m, testSet)).ToList();
         Say($"first models (one per seed), test set: {string.Join(", ", start.Select(s => s.Accuracy.ToString("P1")))}; {clock.Elapsed.TotalSeconds:F0} s");
 
-        async Task<bool> Marked(IAimProcessor wex, JsonObject m, JsonObject key)
+        async Task<bool> Marked(IAimProcessor wex, JsonObject m)
         {
             var r = await wex.ProcessAsync(new Message { MessageId = "wex", Ports = new Dictionary<string, string> {
-                [wexPorts.Input(NnwJson.Model)] = m.ToJsonString(), [wexPorts.Input(NnwJson.Key)] = key.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
+                [wexPorts.Input(NnwJson.Model)] = m.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
             if (r.IsError) return false;
             var o = JsonNode.Parse(r.Payload)!.AsObject();
-            return (string?)o["PayloadData"] == payload && ((string?)o["DescrMetadata"] ?? "").StartsWith("mark present", StringComparison.Ordinal);
+            return NnwJson.BitsOf(o) == payload && ((string?)o["DescrMetadata"] ?? "").StartsWith("mark present", StringComparison.Ordinal);
         }
 
         var steps = new ConcurrentBag<ArrivalStep>();
@@ -120,8 +126,8 @@ internal static partial class Program
             try
             {
                 var t0 = clock.Elapsed.TotalSeconds;
-                var key = KeyOf(seed); var people = Population(users, seed); var rng = new Random(seed * 31 + users);
-                var wex = nnw.Create(NnwProvider.Wex, new Dictionary<string, string>(), null);
+                var people = Population(users, seed); var rng = new Random(seed * 31 + users);
+                var wex = nnw.Create(NnwProvider.Wex, new Dictionary<string, string>(), KeysOf(seed));
                 var ports = AimPortReader.Load(amds, AihProvider.Hfl);
                 using var runner = new FrontEndTrainer(networkPath, new FileSharedStorage(Path.Combine(Work, "r-" + Guid.NewGuid().ToString("N")), "r", "r"));
                 var scores = new ConcurrentDictionary<string, (double, double)>();
@@ -147,14 +153,14 @@ internal static partial class Program
                     foreach (var m in trained.OrderBy(_ => rng.Next()))                    // they arrive one by one
                     {
                         arrived++;
-                        if (!await Marked(wex, m, key)) continue;
+                        if (!await Marked(wex, m)) continue;
                         var before = hfl.Outcomes.Count;
                         await hfl.ProcessAsync(new Message { MessageId = Guid.NewGuid().ToString("N"), Ports = new Dictionary<string, string> {
                             [ports.Input(AihJson.FederatedLearn)] = Fdl(new JsonObject { ["Response"] = new JsonObject { ["AIHDataID"] = "aih-data", ["PostLearnNNModel"] = m } }).ToJsonString() } });
                         if (hfl.Outcomes.Count > before && hfl.Outcomes[^1].Accepted) accepted++;
                     }
                     var t = judge.Score(hfl.CurrentModel!, testSet);
-                    steps.Add(new ArrivalStep(w.Name, users, seed, cycle, arrived, accepted, t.Accuracy, t.LogLoss, await Marked(wex, hfl.CurrentModel!, key), clock.Elapsed.TotalSeconds - t0));
+                    steps.Add(new ArrivalStep(w.Name, users, seed, cycle, arrived, accepted, t.Accuracy, t.LogLoss, await Marked(wex, hfl.CurrentModel!), clock.Elapsed.TotalSeconds - t0));
                 }
                 foreach (var d in vaults) try { Directory.Delete(d, true); } catch { }
                 Say($"   done: {w.Name}, {users} End Users, seed {seed}: test {steps.Where(s => s.Way == w.Name && s.Users == users && s.Seed == seed).MaxBy(s => s.Cycle)!.Test:P1}; {clock.Elapsed.TotalMinutes:F1} min");

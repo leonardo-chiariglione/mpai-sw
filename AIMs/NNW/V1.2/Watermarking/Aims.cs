@@ -14,15 +14,18 @@ using Mpai.Onnx;
 
 namespace Mpai.Nnw.Watermarking;
 
-// THE THREE AIMs OF MPAI-NNW V2.0 OF THIS IMPLEMENTATION, with the method NCT, No-Constraint Traceability (Institut Mines-Telecom; Nct.cs; MPAI-NNW TEC V1.0, Evaluations,
+// THE THREE AIMs OF NNW-NNT V1.2 OF THIS IMPLEMENTATION, with the method NCT, No-Constraint Traceability (Institut Mines-Telecom; Nct.cs; MPAI-NNW TEC V1.0, Evaluations,
 // section 2; the notice of NOTICE.txt applies):
-//   During-Training Watermark Insertion (NNW-DWI-V2.0): trains the model with the Training Dataset; the mark is inserted in the network before it trains, and the weights
+//   During-Training Watermark Insertion (NNW-DWI-V1.2): trains the model with the Training Dataset; the mark is inserted in the network before it trains, and the weights
 //     it set are kept at their values after every update - the network learns around the mark.
-//   Post-Training Watermark Insertion (NNW-PWI-V2.0): inserts the mark in a trained model without training it.
-//   Watermark Extraction (NNW-WEX-V2.0): retrieves the Payload; its DescrMetadata says whether the mark is present.
-// A Locator (NNW-WLC), where given, must name NCT (NnwJson.NctMethod: the number of bits and of values a bit) and may name the tensors (Targets); the insertion AIMs given no
-// Locator use NCT with its defaults; Extraction needs the Locator. The Key (NNW-KEY) is a sequence of reals from which the positions and the values come. The models and
-// the datasets these AIMs read are described in Model.cs.
+//   Post-Training Watermark Insertion (NNW-PWI-V1.2): inserts the mark in a trained model without training it.
+//   Watermark Extraction (NNW-WEX-V1.2): retrieves the Payload; its DescrMetadata says whether the mark is present.
+// A Locator (NNW-WLC), where given, must name NCT (NnwJson.NctMethod: the number of bits and of values a bit) and may name the tensors (Targets).
+// THE KEY IS IN STORAGE (NNW-NNT V1.2, Locator: "The Locator never carries a secret key, only a reference to it. The key is kept in Storage ... under a rule that names the
+// AIMs that may read it"): the AIMs read it from the Storage the Controller gives them, at the Locator's KeyReference. It is kept there in this Implementation's own form
+// (NnwJson.KeyRecord): the sequence of reals from which NCT draws the positions and the values, and the method it was used with. Without a Locator the method decides:
+// the insertion AIMs use the key at NnwJson.DefaultKeyReference - made there the first time - and write there the method they used; Extraction reads the method from there.
+// The Payload is the Symbols of NNW-PLD-V1.2: for NCT, binary Symbols, 0 and 1. The models and the datasets these AIMs read are described in Model.cs.
 
 internal sealed record MethodChoice(string Name, int Bits, int ValuesPerBit, IReadOnlyCollection<string>? Targets);
 
@@ -67,14 +70,15 @@ internal sealed class NctMark(byte[] seed, bool[] payload, int valuesPerBit, IRe
 
 public sealed class DwiAimProcessor : IAimProcessor
 {
-    private readonly string _model, _dataset, _payload, _key, _locator, _out;
+    private readonly string _model, _dataset, _payload, _locator, _out;
     private readonly Trainer.Settings _settings;
+    private readonly ISharedStorage? _storage;
     public string InstanceId { get; }
 
-    public DwiAimProcessor(string instanceId, AimPortReader ports, IReadOnlyDictionary<string, string>? settings = null)
+    public DwiAimProcessor(string instanceId, AimPortReader ports, IReadOnlyDictionary<string, string>? settings = null, ISharedStorage? storage = null)
     {
-        InstanceId = instanceId;
-        _model = ports.InputOrDefault(NnwJson.Model, "UntrainedModel"); _dataset = ports.Input(NnwJson.Dataset); _payload = ports.Input(NnwJson.Payload); _key = ports.Input(NnwJson.Key);
+        InstanceId = instanceId; _storage = storage;
+        _model = ports.InputOrDefault(NnwJson.Model, "UntrainedModel"); _dataset = ports.Input(NnwJson.Dataset); _payload = ports.Input(NnwJson.Payload);
         _locator = ports.InputOrDefault(NnwJson.Locator, "Locator"); _out = ports.Output(NnwJson.Model);
         _settings = Trainer.From(settings ?? new Dictionary<string, string>());
     }
@@ -87,11 +91,11 @@ public sealed class DwiAimProcessor : IAimProcessor
                 return Fail(message, "this Implementation trains the model it is given: the Untrained Model (its architecture and starting weights) is needed.");
             var start = NnwJson.Required(message, _model, "UntrainedModel");
             var (shape, cases) = Dataset.Read(NnwJson.Required(message, _dataset, "TrainingDataset"));
-            var payload = NoConstraint.Bits(NnwJson.Required(message, _payload, "Payload")["PayloadData"]?.GetValue<string>() ?? "");
-            var seed = NnwJson.Seed(NnwJson.Required(message, _key, "Key"));
-            var targets = NnwJson.Targets(message, _locator, out var method);
+            var payload = NnwJson.Symbols(NnwJson.Required(message, _payload, "Payload"));
+            var targets = NnwJson.Targets(message, _locator, out var method, out var reference);
             var choice = Methods.Of(method, targets, payload.Length);
             if (choice.Bits != payload.Length) return Fail(message, $"the Locator's method carries {choice.Bits} bits, the Payload has {payload.Length}.");
+            var seed = NnwJson.KeyForInsertion(_storage, reference, method is null, choice.Name);
 
             var model = HspModel.From(start);
             var net = Trainer.NetworkOf(model.NetworkFile, shape);
@@ -105,18 +109,19 @@ public sealed class DwiAimProcessor : IAimProcessor
         catch (Exception e) when (e is FormatException or InvalidOperationException or ArgumentException or NotSupportedException) { return Fail(message, e.Message); }
     }
 
-    private Task<Message> Fail(Message m, string why) => Task.FromResult(Message.Error(m.MessageId, InstanceId, "NNW-DWI-V2.0: " + why));
+    private Task<Message> Fail(Message m, string why) => Task.FromResult(Message.Error(m.MessageId, InstanceId, "NNW-DWI-V1.2: " + why));
 }
 
 public sealed class PwiAimProcessor : IAimProcessor
 {
-    private readonly string _model, _payload, _key, _locator, _out;
+    private readonly string _model, _payload, _locator, _out;
+    private readonly ISharedStorage? _storage;
     public string InstanceId { get; }
 
-    public PwiAimProcessor(string instanceId, AimPortReader ports)
+    public PwiAimProcessor(string instanceId, AimPortReader ports, ISharedStorage? storage = null)
     {
-        InstanceId = instanceId;
-        _model = ports.Input(NnwJson.Model); _payload = ports.Input(NnwJson.Payload); _key = ports.Input(NnwJson.Key);
+        InstanceId = instanceId; _storage = storage;
+        _model = ports.Input(NnwJson.Model); _payload = ports.Input(NnwJson.Payload);
         _locator = ports.InputOrDefault(NnwJson.Locator, "Locator"); _out = ports.Output(NnwJson.Model);
     }
 
@@ -125,11 +130,11 @@ public sealed class PwiAimProcessor : IAimProcessor
         try
         {
             var model = NnwJson.Required(message, _model, "UnwatermarkedModel");
-            var payload = NoConstraint.Bits(NnwJson.Required(message, _payload, "Payload")["PayloadData"]?.GetValue<string>() ?? "");
-            var seed = NnwJson.Seed(NnwJson.Required(message, _key, "Key"));
-            var targets = NnwJson.Targets(message, _locator, out var method);
+            var payload = NnwJson.Symbols(NnwJson.Required(message, _payload, "Payload"));
+            var targets = NnwJson.Targets(message, _locator, out var method, out var reference);
             var choice = Methods.Of(method, targets, payload.Length);
             if (choice.Bits != payload.Length) return Fail(message, $"the Locator's method carries {choice.Bits} bits, the Payload has {payload.Length}.");
+            var seed = NnwJson.KeyForInsertion(_storage, reference, method is null, choice.Name);
 
             var marked = model.DeepClone().AsObject();
             var items = (marked["MLModelData"] as JsonArray)?.OfType<JsonObject>().ToList() ?? new List<JsonObject>();
@@ -150,18 +155,19 @@ public sealed class PwiAimProcessor : IAimProcessor
         catch (Exception e) when (e is FormatException or InvalidOperationException or ArgumentException or NotSupportedException) { return Fail(message, e.Message); }
     }
 
-    private Task<Message> Fail(Message m, string why) => Task.FromResult(Message.Error(m.MessageId, InstanceId, "NNW-PWI-V2.0: " + why));
+    private Task<Message> Fail(Message m, string why) => Task.FromResult(Message.Error(m.MessageId, InstanceId, "NNW-PWI-V1.2: " + why));
 }
 
 public sealed class WexAimProcessor : IAimProcessor
 {
-    private readonly string _model, _key, _locator, _out;
+    private readonly string _model, _locator, _out;
+    private readonly ISharedStorage? _storage;
     public string InstanceId { get; }
 
-    public WexAimProcessor(string instanceId, AimPortReader ports)
+    public WexAimProcessor(string instanceId, AimPortReader ports, ISharedStorage? storage = null)
     {
-        InstanceId = instanceId;
-        _model = ports.Input(NnwJson.Model); _key = ports.Input(NnwJson.Key);
+        InstanceId = instanceId; _storage = storage;
+        _model = ports.Input(NnwJson.Model);
         _locator = ports.InputOrDefault(NnwJson.Locator, "Locator"); _out = ports.Output(NnwJson.Payload);
     }
 
@@ -170,16 +176,18 @@ public sealed class WexAimProcessor : IAimProcessor
         try
         {
             var model = NnwJson.Required(message, _model, "ModifiedModel");
-            var seed = NnwJson.Seed(NnwJson.Required(message, _key, "Key"));
-            var targets = NnwJson.Targets(message, _locator, out var method);
-            if (method is null) return Fail(message, "no Locator: it names the method and so the number of bits of the Payload.");
+            var targets = NnwJson.Targets(message, _locator, out var method, out var reference);
+            var key = NnwJson.KeyRecordIn(_storage, reference ?? NnwJson.DefaultKeyReference);
+            method ??= key.Method;          // without a Locator: the method the insertion wrote with the key
+            if (method is null) return Fail(message, "no Locator, and no method with the key in Storage: the method gives the number of bits of the Payload.");
+            var seed = NoConstraint.Seed(key.Reals);
             var choice = Methods.Of(method, targets, 0);
             var onnx = HspModel.OnnxFiles(model).FirstOrDefault() ?? throw new FormatException("the model carries no ONNX file with float tensors.");
             var found = NoConstraint.ExtractOnnx(onnx, seed, choice.Bits, targets, choice.ValuesPerBit);
             var result = new JsonObject
             {
                 ["Header"] = NnwJson.Payload, ["PayloadID"] = "pld-" + Guid.NewGuid().ToString("N")[..12], ["PayloadTime"] = DateTime.UtcNow.ToString("o"),
-                ["PayloadData"] = found.Payload,
+                ["PayloadData"] = NnwJson.SymbolsOf(found.Payload),
                 ["DescrMetadata"] = $"{(found.Present ? "mark present" : "mark NOT present")}: strength {found.Strength:F2}, threshold {found.Threshold:F2}, correlation {found.Correlation:F4} ({choice.Name})"
             };
             return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "RetrievedPayload", DataType = NnwJson.Payload, Payload = result.ToJsonString(), Ports = new() { [_out] = result.ToJsonString() } });
@@ -187,13 +195,13 @@ public sealed class WexAimProcessor : IAimProcessor
         catch (Exception e) when (e is FormatException or InvalidOperationException or ArgumentException or NotSupportedException) { return Fail(message, e.Message); }
     }
 
-    private Task<Message> Fail(Message m, string why) => Task.FromResult(Message.Error(m.MessageId, InstanceId, "NNW-WEX-V2.0: " + why));
+    private Task<Message> Fail(Message m, string why) => Task.FromResult(Message.Error(m.MessageId, InstanceId, "NNW-WEX-V1.2: " + why));
 }
 
 // The Data these AIMs take and give, made and read (for the User Agents and the parties that send them Data).
 public static class NnwJson
 {
-    public const string Model = "AIP-MLO-V1.0", Payload = "NNW-PLD-V2.0", Key = "NNW-KEY-V2.0", Locator = "NNW-WLC-V2.0", Dataset = "NNW-DST-V2.0";
+    public const string Model = "AIP-MLO-V1.0", Payload = "NNW-PLD-V1.2", Locator = "NNW-WLC-V1.2", Dataset = "NNW-DST-V1.2";
 
     // The notice of Institut Mines-Telecom on NCT (NOTICE.txt): a program that uses these AIMs shows it.
     public const string NctNotice = NoConstraint.Notice;
@@ -201,35 +209,82 @@ public static class NnwJson
     public static JsonObject Required(Message m, string port, string name) =>
         m.Ports.TryGetValue(port, out var json) && !string.IsNullOrWhiteSpace(json) && JsonNode.Parse(json) is JsonObject o ? o : throw new FormatException($"no {name} on its input Port.");
 
-    public static byte[] Seed(JsonObject key)
+    // The tensors a Locator names (null: the method chooses), the method it names and the reference of its key (null: no Locator, or none given).
+    public static IReadOnlyCollection<string>? Targets(Message m, string port, out string? method, out string? keyReference)
     {
-        var data = (key["KeyData"] as JsonArray)?.Select(n => n!.GetValue<double>()).ToArray() ?? throw new FormatException("the Key has no KeyData.");
-        if (data.Length == 0) throw new FormatException("the Key is empty.");
-        return NoConstraint.Seed(data);
-    }
-
-    // The tensors a Locator names (null: the method chooses), and the method it names (null: no Locator).
-    public static IReadOnlyCollection<string>? Targets(Message m, string port, out string? method)
-    {
-        method = null;
+        method = null; keyReference = null;
         if (!m.Ports.TryGetValue(port, out var json) || string.IsNullOrWhiteSpace(json) || JsonNode.Parse(json) is not JsonObject locator) return null;
         method = locator["Method"]?.GetValue<string>();
+        keyReference = locator["KeyReference"]?.GetValue<string>() is { Length: > 0 } r ? r : null;
         var names = (locator["Targets"] as JsonArray)?.Select(n => n!.GetValue<string>()).ToArray();
         return names is { Length: > 0 } ? names : null;
     }
 
-    // A Key (NNW-KEY-V2.0) of `count` reals drawn by the system's random generator.
-    public static JsonObject NewKey(string id, int count = 8)
+    // THE KEY IN STORAGE. Where the method decides (no Locator), the key NCT uses is at this reference.
+    public const string DefaultKeyReference = "nnw-nct/key";
+    public sealed record KeyRecord(double[] Reals, string? Method);
+
+    // The key at `reference` in the Storage the Controller gave the AIM: the UTF-8 JSON { "KeyData": [reals], "Method": "..." (optional) }, this Implementation's form.
+    public static KeyRecord KeyRecordIn(ISharedStorage? storage, string reference)
     {
-        var bytes = System.Security.Cryptography.RandomNumberGenerator.GetBytes(count * 8);
-        var reals = Enumerable.Range(0, count).Select(i => (double)BitConverter.ToUInt64(bytes, i * 8) / ulong.MaxValue).ToArray();
-        return KeyObject(id, reals);
+        if (storage is null) throw new InvalidOperationException("no Storage: the key is read from Storage, at the Locator's KeyReference.");
+        if (!storage.MPAI_AIFM_SharedStorage_Exists(reference)) throw new InvalidOperationException($"no key in Storage at '{reference}'.");
+        var o = JsonNode.Parse(System.Text.Encoding.UTF8.GetString(storage.MPAI_AIFM_SharedStorage_Get(reference))) as JsonObject ?? throw new FormatException($"the key at '{reference}' is not a key.");
+        var reals = (o["KeyData"] as JsonArray)?.Select(n => n!.GetValue<double>()).ToArray() ?? throw new FormatException($"the key at '{reference}' has no KeyData.");
+        if (reals.Length == 0) throw new FormatException($"the key at '{reference}' is empty.");
+        return new KeyRecord(reals, o["Method"]?.GetValue<string>());
     }
 
-    public static JsonObject KeyObject(string id, IEnumerable<double> reals) =>
-        new() { ["Header"] = Key, ["KeyID"] = id, ["Precision"] = "Double", ["KeyData"] = new JsonArray(reals.Select(r => (JsonNode)r).ToArray()) };
+    // The key with which an insertion AIM inserts the mark: at the Locator's KeyReference; without one, at the default reference, made there if there is none yet. Where
+    // the method decided (no Locator), the method used is written with the key, so that Extraction given no Locator finds it.
+    internal static byte[] KeyForInsertion(ISharedStorage? storage, string? reference, bool methodDecides, string methodUsed)
+    {
+        var at = reference ?? DefaultKeyReference;
+        if (storage is null) throw new InvalidOperationException("no Storage: the key is read from Storage, at the Locator's KeyReference.");
+        double[] reals;
+        if (storage.MPAI_AIFM_SharedStorage_Exists(at)) reals = KeyRecordIn(storage, at).Reals;
+        else if (reference is null) reals = NewKeyData();
+        else throw new InvalidOperationException($"no key in Storage at '{reference}', the Locator's KeyReference.");
+        if (reference is null && methodDecides) StoreKey(storage, at, reals, methodUsed);
+        return NoConstraint.Seed(reals);
+    }
 
-    public static JsonObject PayloadObject(string id, string bits) => new() { ["Header"] = Payload, ["PayloadID"] = id, ["PayloadData"] = bits };
+    // Puts a key in Storage at `reference`, in this Implementation's form (for the party that holds the key, and for the insertion AIMs).
+    public static void StoreKey(ISharedStorage storage, string reference, IEnumerable<double> reals, string? method = null)
+    {
+        var o = new JsonObject { ["Precision"] = "Double", ["KeyData"] = new JsonArray(reals.Select(r => (JsonNode)r).ToArray()) };
+        if (method is not null) o["Method"] = method;
+        storage.MPAI_AIFM_SharedStorage_Put(reference, System.Text.Encoding.UTF8.GetBytes(o.ToJsonString()));
+    }
+
+    // `count` reals drawn by the system's random generator: a new key.
+    public static double[] NewKeyData(int count = 8)
+    {
+        var bytes = System.Security.Cryptography.RandomNumberGenerator.GetBytes(count * 8);
+        return Enumerable.Range(0, count).Select(i => (double)BitConverter.ToUInt64(bytes, i * 8) / ulong.MaxValue).ToArray();
+    }
+
+    // THE PAYLOAD, as NNW-PLD-V1.2 has it: PayloadData is an array of Symbols. NCT carries binary Symbols: 0 and 1 (a number, or the string "0" or "1").
+    public static bool[] Symbols(JsonObject payload)
+    {
+        var data = payload["PayloadData"] as JsonArray ?? throw new FormatException("the Payload has no PayloadData: an array of Symbols.");
+        var bits = data.Select(Bit).ToArray();
+        return bits.Length > 0 ? bits : throw new FormatException("the Payload has no Symbols.");
+    }
+
+    private static bool Bit(JsonNode? n)
+    {
+        if (n is not JsonValue v) throw new FormatException("a Symbol is a binary, numerical or string element.");
+        if (v.TryGetValue<double>(out var d) && d is 0 or 1) return d == 1;
+        if (v.TryGetValue<string>(out var s) && s is "0" or "1") return s == "1";
+        throw new FormatException("NCT carries binary Symbols: 0 and 1.");
+    }
+
+    // A string of 0 and 1 as the Symbols of a Payload, and back.
+    public static JsonArray SymbolsOf(string bits) => new(NoConstraint.Bits(bits).Select(b => (JsonNode)(b ? 1 : 0)).ToArray());
+    public static string BitsOf(JsonObject payload) => new(Symbols(payload).Select(b => b ? '1' : '0').ToArray());
+
+    public static JsonObject PayloadObject(string id, string bits) => new() { ["Header"] = Payload, ["PayloadID"] = id, ["PayloadData"] = SymbolsOf(bits) };
 
     // The name of the method, as a Locator gives it.
     public static string NctMethod(int bits, int valuesPerBit = NoConstraint.ValuesPerBit) => NoConstraint.MethodName(bits, valuesPerBit);
@@ -242,7 +297,7 @@ public static class NnwJson
         return o;
     }
 
-    // A Training Dataset (NNW-DST-V2.0) of cases (the inputs as the network takes them, and a label), in this Implementation's format (Model.cs).
+    // A Training Dataset (NNW-DST-V1.2) of cases (the inputs as the network takes them, and a label), in this Implementation's format (Model.cs).
     public static JsonObject DatasetObject(string id, int[] shape, IEnumerable<(float[] X, bool Y)> cases) =>
         new() { ["Header"] = Dataset, ["DatasetID"] = id, ["DatasetData"] = Watermarking.Dataset.Write(shape, cases) };
 
@@ -254,7 +309,7 @@ public static class NnwJson
 // Builds the three AIMs for a Controller.
 public sealed class NnwProvider : IAimProvider
 {
-    public const string Dwi = "1NNW-DWI-V2.0-I01", Pwi = "1NNW-PWI-V2.0-I01", Wex = "1NNW-WEX-V2.0-I01";
+    public const string Dwi = "1NNW-DWI-V1.2-I01", Pwi = "1NNW-PWI-V1.2-I01", Wex = "1NNW-WEX-V1.2-I01";
     private readonly AmdStore _amds;
     public NnwProvider(AmdStore amds) => _amds = amds;
 
@@ -263,9 +318,10 @@ public sealed class NnwProvider : IAimProvider
 
     public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, ISharedStorage? storage) => aimName switch
     {
-        Dwi => new DwiAimProcessor(aimName, AimPortReader.Load(_amds, aimName), settings),
-        Pwi => new PwiAimProcessor(aimName, AimPortReader.Load(_amds, aimName)),
-        Wex => new WexAimProcessor(aimName, AimPortReader.Load(_amds, aimName)),
+        // each AIM is given the Storage of its Module, where the key is (NNW-NNT V1.2, Locator)
+        Dwi => new DwiAimProcessor(aimName, AimPortReader.Load(_amds, aimName), settings, storage),
+        Pwi => new PwiAimProcessor(aimName, AimPortReader.Load(_amds, aimName), storage),
+        Wex => new WexAimProcessor(aimName, AimPortReader.Load(_amds, aimName), storage),
         _ => throw new InvalidOperationException($"{aimName} is not an AIM of this provider.")
     };
 }

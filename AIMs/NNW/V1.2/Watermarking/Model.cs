@@ -15,7 +15,7 @@ namespace Mpai.Nnw.Watermarking;
 // cases it learned from (decimal text), and the network (base64 of an ONNX file: a chain that Mpai.Onnx.Network trains). It is the model of the AIH-HSP reference software.
 // A model whose MLModelData holds only ONNX files is enough for Post-Training Insertion and Extraction, which read the weights only.
 //
-// A Training Dataset (NNW-DST-V2.0): DatasetData is base64 of UTF-8 JSON: { "Shape": [channels, height, width], "Cases": [ { "X": base64 of float32, "Y": 0 or 1 } ] },
+// A Training Dataset (NNW-DST-V1.2): DatasetData is base64 of UTF-8 JSON: { "Shape": [channels, height, width], "Cases": [ { "X": base64 of float32, "Y": 0 or 1 } ] },
 // the inputs as the network takes them.
 internal sealed class HspModel
 {

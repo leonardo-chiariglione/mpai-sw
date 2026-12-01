@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- MPAI-NNW V2.0: the AIMs During-Training Watermark Insertion (NNW-DWI), Post-Training Watermark Insertion (NNW-PWI) and Watermark Extraction (NNW-WEX), with the method NCT, No-Constraint Traceability (IMT; see NOTICE.txt, Nct.cs and M3304). -->
+  <!-- MPAI-NNW NNT V1.2: the AIMs During-Training Watermark Insertion (NNW-DWI), Post-Training Watermark Insertion (NNW-PWI) and Watermark Extraction (NNW-WEX), with the method NCT, No-Constraint Traceability (IMT; see NOTICE.txt, Nct.cs and M3304). -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>disable</ImplicitUsings>

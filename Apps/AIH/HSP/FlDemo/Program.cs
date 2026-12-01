@@ -82,14 +82,9 @@ internal static partial class Program
         return party is null ? plain : new SealedSharedStorage(plain, party.For(VaultOwner));
     }
 
-    // The Back End's watermark Key (NNW-KEY-V2.0) made from the value of its key in the Security API: the same conversion as NnwJson.NewKey (8 bytes -> one real).
-    private static JsonObject KeyFrom(string id, byte[] bytes)
-    {
-        var count = bytes.Length / 8;
-        var key = NnwJson.NewKey(id, count);
-        key["KeyData"] = new JsonArray(Enumerable.Range(0, count).Select(i => (JsonNode)((double)BitConverter.ToUInt64(bytes, i * 8) / ulong.MaxValue)).ToArray());
-        return key;
-    }
+    // The reals of the Back End's watermark key, made from the value of its key in the Security API: the same conversion as NnwJson.NewKeyData (8 bytes -> one real).
+    private static double[] KeyReals(byte[] bytes) =>
+        Enumerable.Range(0, bytes.Length / 8).Select(i => (double)BitConverter.ToUInt64(bytes, i * 8) / ulong.MaxValue).ToArray();
 
     // THE MODEL OF THE AIM: data of Access (since 2026-11-13, A7), named in the AccessSources of its L3 by the URI where the Back End keeps it and its SHA-256; as a
     // Controller does at Module start, it is obtained there and its SHA-256 checked.
@@ -145,9 +140,9 @@ internal static partial class Program
 
         var amds = new AmdStore(Path.Combine(Root, "AIMs", "AMDs")); amds.Scan();
         var nnw = new NnwProvider(amds);
-        var wex = nnw.Create(NnwProvider.Wex, new Dictionary<string, string>(), null); var wexPorts = AimPortReader.Load(amds, NnwProvider.Wex);
+        var wexPorts = AimPortReader.Load(amds, NnwProvider.Wex);
         // the Back End trains its first model with During-Training Watermark Insertion: 40 passes of the network with the final layer, then 80 of the final layer alone
-        var dwi = nnw.Create(NnwProvider.Dwi, new Dictionary<string, string> { ["NetworkEpochs"] = FirstModelEpochs.ToString(), ["HeadEpochs"] = "80" }, null); var dwiPorts = AimPortReader.Load(amds, NnwProvider.Dwi);
+        var dwiPorts = AimPortReader.Load(amds, NnwProvider.Dwi);
         var hfl = new HflAimProcessor("hfl", AimPortReader.Load(amds, AihProvider.Hfl));
         var ports = AimPortReader.Load(amds, AihProvider.Hfl);
         var conformance = new AIF.Metadata.L2Conformance(Path.Combine(Root, "schemas"), _ => null);
@@ -157,9 +152,9 @@ internal static partial class Program
 
         // THE WATERMARK (NCT, No-Constraint Traceability, IMT; M3304). It has ONE use: the Back End is sure that a trained AIM it receives was made from ITS model. So it is the
         // same in every round and for every End User: one key, kept by the Back End (the Locator that names the method carries a KeyReference, never the key), and one payload.
-        // The Back End's During-Training Watermark Insertion AIM (NNW-DWI V2.0) trains the first model with it: the mark is inserted in the network before it trains and the
+        // The Back End's During-Training Watermark Insertion AIM (NNW-DWI V1.2) trains the first model with it: the mark is inserted in the network before it trains and the
         // marked weights are kept as the mark set them - the network learns around the mark. The Front Ends check no watermark; the Back End checks it with its Watermark
-        // Extraction AIM (NNW-WEX V2.0) on every trained AIM it receives.
+        // Extraction AIM (NNW-WEX V1.2) on every trained AIM it receives.
         // THE SECURE MODE: the parties start their roots of trust and Security APIs; the Back End enrols the three Front Ends (the identity key of each one's TPM and
         // its public signing key). The enrolment is done directly here.
         FlParty? backEnd = null; var frontEnds = new FlParty[EndUsers.Length]; FlUpdateGate? gate = null;
@@ -179,8 +174,16 @@ internal static partial class Program
             }
         }
 
-        var key = Secure ? KeyFrom("key-backend", FlWatermarkKey.Material(backEnd!.For(BackEndOwner))) : NnwJson.NewKey("key-backend"); const string payload = "1010010111000011";
+        // THE KEY IS IN THE BACK END'S STORAGE (NNW-NNT V1.2, Locator: "The Locator never carries a secret key, only a reference to it"): in the Secure mode the Storage is
+        // sealed by the Back End's Security API and the key's value is its persistent key there. Its AIMs, given that Storage, read it at the Locator's KeyReference.
+        var keysFolder = Path.Combine(Work, "backend-keys");
+        ISharedStorage keys = Secure ? new SealedSharedStorage(new FileSharedStorage(keysFolder, BackEndOwner, BackEndOwner), backEnd!.For(BackEndOwner))
+                                     : new FileSharedStorage(keysFolder, BackEndOwner, BackEndOwner);
+        NnwJson.StoreKey(keys, "key:backend", Secure ? KeyReals(FlWatermarkKey.Material(backEnd!.For(BackEndOwner))) : NnwJson.NewKeyData()); const string payload = "1010010111000011";
         var locator = NnwJson.LocatorObject("wlc-backend", NnwJson.NctMethod(Bits, ValuesPerBit), "key:backend");
+        var wex = nnw.Create(NnwProvider.Wex, new Dictionary<string, string>(), keys);
+        // the Back End trains its first model with During-Training Watermark Insertion: 40 passes of the network with the final layer, then 80 of the final layer alone
+        var dwi = nnw.Create(NnwProvider.Dwi, new Dictionary<string, string> { ["NetworkEpochs"] = FirstModelEpochs.ToString(), ["HeadEpochs"] = "80" }, keys);
 
         // The Back End's first model: the network (its starting weights are random) and the final layer, trained together on neutral cases, with the mark.
         Step("The Back End makes its first model: the network and the final layer trained together on 200 neutral cases, the watermark inserted during the training (DWI)");
@@ -192,7 +195,7 @@ internal static partial class Program
                                                 Cases(Neutral, 200, 1).Select(c => (FrontEndTrainer.Standardise(c.Image), c.Finding)));
             var trained = await dwi.ProcessAsync(new Message { MessageId = "dwi-first", Ports = new Dictionary<string, string> {
                 [dwiPorts.Input(NnwJson.Model)] = untrained.ToJsonString(), [dwiPorts.Input(NnwJson.Dataset)] = dataset.ToJsonString(),
-                [dwiPorts.Input(NnwJson.Payload)] = NnwJson.PayloadObject("pld-backend", payload).ToJsonString(), [dwiPorts.Input(NnwJson.Key)] = key.ToJsonString(),
+                [dwiPorts.Input(NnwJson.Payload)] = NnwJson.PayloadObject("pld-backend", payload).ToJsonString(),
                 [dwiPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
             if (trained.IsError) throw new InvalidOperationException(trained.Payload);
             current = JsonNode.Parse(trained.Payload)!.AsObject();
@@ -200,7 +203,7 @@ internal static partial class Program
         }
         Say($"   During-Training Watermark Insertion (NNW-DWI): {NnwJson.NctMethod(Bits, ValuesPerBit)}; {Bits * ValuesPerBit} weights of the network set by the mark and kept while the network was trained; the key stays with the Back End");
         Say("   NOTICE: " + NnwJson.NctNotice);
-        if (Secure) Say("   the watermark key is a persistent key of the Back End's Security API (sealed to its code); its value goes only into memory, to the Key at the Input Port of WEX");
+        if (Secure) Say("   the watermark key is a persistent key of the Back End's Security API (sealed to its code); its value goes into the Back End's Storage, sealed, where DWI and WEX read it at the Locator's KeyReference");
         Say($"   accuracy on the fixed check set of 200 cases: {Acc(current)}");
 
         var refusalsSeen = 0;
@@ -210,7 +213,7 @@ internal static partial class Program
             var published = current.DeepClone().AsObject();
             published["MLModelObjectID"] = "model-" + (round - 1);
             var mine = await wex.ProcessAsync(new Message { MessageId = "wex-pub-" + round, Ports = new Dictionary<string, string> {
-                [wexPorts.Input(NnwJson.Model)] = published.ToJsonString(), [wexPorts.Input(NnwJson.Key)] = key.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
+                [wexPorts.Input(NnwJson.Model)] = published.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
             Say($"   the model it publishes: {JsonNode.Parse(mine.Payload)?["DescrMetadata"]} (no mark is put on it: it carries the one inserted during training)");
             var aim = store.Upload(published);
             Say($"   the Store validated and published the AIM {aim}: every End User downloads this same AIM (BUILT; the Store is the test one)");
@@ -282,9 +285,9 @@ internal static partial class Program
                     Say($"   an update from {what}: its token proves approved code over the Back End's challenge; its signature verifies");
                 }
                 var wexOut = await wex.ProcessAsync(new Message { MessageId = "wex-" + round, Ports = new Dictionary<string, string> {
-                    [wexPorts.Input(NnwJson.Model)] = m.ToJsonString(), [wexPorts.Input(NnwJson.Key)] = key.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
+                    [wexPorts.Input(NnwJson.Model)] = m.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
                 var read = wexOut.IsError ? null : JsonNode.Parse(wexOut.Payload)!.AsObject();
-                var ours = read is not null && (string?)read["PayloadData"] == payload && ((string?)read["DescrMetadata"])!.StartsWith("mark present", StringComparison.Ordinal);
+                var ours = read is not null && NnwJson.BitsOf(read) == payload && ((string?)read["DescrMetadata"])!.StartsWith("mark present", StringComparison.Ordinal);
                 var moved = Math.Sqrt(HflAimProcessor.Vector(m).Zip(publishedVector, (x, y) => (double)(x - y) * (x - y)).Sum());
                 Say($"   a trained AIM (moved {moved:F2} from the published model): watermark {(ours ? "FOUND - made from the Back End's model, taken" : "NOT found - not made from the Back End's model, refused")} ({read?["DescrMetadata"] ?? wexOut.Payload})");
                 if (ours) accepted.Add(m);
@@ -315,7 +318,7 @@ internal static partial class Program
             if (outcome is null || outcome.Round != round || !outcome.Accepted) { Say("   the result was refused: the Back End's model stays as it was"); continue; }
             Say($"   accepted: {outcome.Updates} models combined by federated averaging (FedAvg, McMahan et al. 2017; the network and the final layer), weighted by their number of cases ({outcome.Cases}); on the fixed set: {Acc(hfl.CurrentModel!)} (the published model: {Acc(published)})");
             var averaged = await wex.ProcessAsync(new Message { MessageId = "wex-avg-" + round, Ports = new Dictionary<string, string> {
-                [wexPorts.Input(NnwJson.Model)] = hfl.CurrentModel!.ToJsonString(), [wexPorts.Input(NnwJson.Key)] = key.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
+                [wexPorts.Input(NnwJson.Model)] = hfl.CurrentModel!.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } });
             Say($"   the averaged model: {JsonNode.Parse(averaged.Payload)?["DescrMetadata"]}");
             current = hfl.CurrentModel!.DeepClone().AsObject();
         }

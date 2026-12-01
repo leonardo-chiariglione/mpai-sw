@@ -1,7 +1,7 @@
 r"""The ontology of NNW-NNT V1.2 (2026-12-01; request: "produce the NNW-NNT Ontology. Read the text of the standard because there are use cases and other that help you build it").
 
 Built from the whole text of NNW-NNT V1.2 as published on 2026-12-01: Introduction, Scope, Definitions, Use Cases, Robustness Evaluation, Computational Cost
-Evaluation, Imperceptibility Evaluation, AI Modules (17) and Data Types (6). The AIMs - their Ports and, for the Composite ones, their SubAIMs - are read from the
+Evaluation, Imperceptibility Evaluation, Reference Software, AI Modules (17) and Data Types (6). The AIMs - their Ports and, for the Composite ones, their SubAIMs - are read from the
 JSON schemas of D:\AI\Schemas\NNW1\V1.2, so that the ontology and the schemas say the same thing.
 Every element has a preferred name (the term of NNW-NNT V1.2), a definition and its source (the page). An element with no term of its own in the text is marked
 "MPAI choice" with its reason. It imports the ontologies of MPAI-AIF V3.0 (AIM, Basic and Composite AIM, Data Type), MPAI-AIP V1.0 (ML Model Object) and MPAI-PTF V1.0
@@ -233,13 +233,32 @@ prop('evaluatesProperty', 'evaluates property', AIF.CompositeAIM, 'EvaluatedProp
 some('PostTrainingWatermarkInsertion', N.performs, N.Injection); some('DuringTrainingWatermarkInsertion', N.performs, N.Injection); some('WatermarkExtraction', N.performs, N.Decoding)
 prop('performs', 'performs', AIF.AIM, 'TraceabilityOperation', 'The Traceability Operation that an AIM performs.', AIMS)
 
+# ---- 7 Reference Software (the chapter, and section 7 of the pages of the three AIMs): the method NCT and the three AIM Implementations that use it
+RS = WEB + 'reference-software/'
+GIT = 'https://github.com/leonardo-chiariglione/mpai-sw/'
+ind('NCT', 'NCT - No-Constraint Traceability', 'NNWatermarkingMethod',
+    'The NN Watermarking Method of the Reference Software, by Institut Mines-Telecom: the Payload is carried by the weights at positions chosen by a key; its presence is detected by a Pearson correlation. Made available for demonstration purposes; any other use is subject to a written agreement with Institut Mines-Telecom.', RS, 'refsoft')
+prop('usesWatermarkingMethod', 'uses watermarking method', AIF.AIMImplementation, 'NNWatermarkingMethod', 'The NN Watermarking Method that an AIM Implementation of NNW-NNT V1.2 uses.', RS)
+for acr, aim, does in (('PWI', 'PostTrainingWatermarkInsertion', 'inserts the Payload in a trained model, at positions chosen by the key, without training it'),
+                       ('DWI', 'DuringTrainingWatermarkInsertion', 'sets the weights at positions chosen by the key to values that carry the Payload, and keeps them while the model is trained'),
+                       ('WEX', 'WatermarkExtraction', 'reads the weights at the positions the key gives and retrieves the Payload, saying whether the mark is present')):
+    iid = f'Implementation1NNW{acr}V12I01'
+    i = N[iid]
+    g.add((i, RDF.type, OWL.NamedIndividual)); g.add((i, RDF.type, AIF.AIMImplementation))
+    g.add((i, RDFS.label, Literal(f'1NNW-{acr}-V1.2-I01', lang='en')))
+    d = f'The Reference Software of {g.value(N[aim], RDFS.label)}: it {does}. The key is read from Storage, at the KeyReference of the Locator.'
+    g.add((i, SKOS.definition, Literal(d, lang='en'))); g.add((i, DCTERMS.source, URIRef(AIMS + {'PWI': 'post-training-watermark-insertion', 'DWI': 'during-training-watermark-insertion', 'WEX': 'watermark-extraction'}[acr] + '/')))
+    g.add((i, AIF.implements, N[aim])); g.add((i, N.usesWatermarkingMethod, N.NCT))
+    g.add((i, RDFS.seeAlso, URIRef(GIT + f'blob/main/AIMs/AMDs/1NNW-{acr}-V1.2-I01.json'))); g.add((i, RDFS.seeAlso, URIRef(GIT + 'tree/main/AIMs/NNW/V1.2/Watermarking')))
+    ROWS.append(('Individual', 'refsoft', iid, f'1NNW-{acr}-V1.2-I01', AIF.AIMImplementation, d, AIMS))
+
 # ---- write
 g.serialize(os.path.join(HERE, 'nnw-nnt.ttl'), format='turtle')
 g.serialize(os.path.join(HERE, 'nnw-nnt.owl'), format='xml')
 
 # the chapter: one table per group
 GROUPS = [('traceability', 'Traceability and its methods'), ('operations', 'Traceability Operations'), ('evaluation', 'Evaluation'), ('modifications', 'Modifications (Robustness Evaluation, Table 1)'),
-          ('measures', 'Measures and cases of the Evaluations'), ('usecases', 'Use Cases and Actors'), ('aims', 'AI Modules'), ('datatypes', 'Data Types'), ('relations', 'Relations')]
+          ('measures', 'Measures and cases of the Evaluations'), ('usecases', 'Use Cases and Actors'), ('aims', 'AI Modules'), ('datatypes', 'Data Types'), ('refsoft', 'Reference Software'), ('relations', 'Relations')]
 e = html.escape
 
 

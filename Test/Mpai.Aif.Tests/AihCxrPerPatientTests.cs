@@ -25,8 +25,8 @@ namespace Mpai.Aif.Tests;
 // other patient is ONE END USER (in AIH-HSP an End User is a person with a Health Front End). An End User with two images or more keeps its last one apart (held-out):
 // the threshold of every model is fixed on the pooled held-out images (Youden's J), never on the check set.
 //
-// The Back End's first model is made by the During-Training Watermark Insertion AIM (NNW-DWI V2.0) on its own images, with its Key and Payload. Each round, every End
-// User trains the current model on its own images (5 passes, head and final layer together, as N-22); the Watermark Extraction AIM (NNW-WEX V2.0) checks every
+// The Back End's first model is made by the During-Training Watermark Insertion AIM (NNW-DWI V1.2) on its own images, with its key (in its Storage) and Payload. Each round, every End
+// User trains the current model on its own images (5 passes, head and final layer together, as N-22); the Watermark Extraction AIM (NNW-WEX V1.2) checks every
 // returned model (no mark: refused); the models are averaged, weighted by their cases (what Health Federated Learning does in a round); the quality gate judges the
 // AUC on images of the Back End kept apart from its training (kept unless it falls by more than 0.01), and what the accuracy-at-0.5 gate of HFL would have done is reported too. 20 rounds.
 // Measured on the check set: AUC, accuracy, sensitivity, specificity at the threshold, with 95% intervals (bootstrap over PATIENTS), and the watermark.
@@ -148,18 +148,19 @@ internal static class CxrPerPatient
         say($"   Back End's own: {Count(backEnd)} for its first model; {Count(gateSet)} kept apart for the quality gate");
         say($"   End Users (one per patient): {endUsers.Count}; their training images {trainImages}, {endUsers.Sum(e => e.Train.Count(Y))} with the finding; held-out {Count(held)}");
 
-        // THE AIMS: the Back End's DWI and WEX (NNW V2.0), its Key and Payload
+        // THE AIMS: the Back End's DWI and WEX (NNW-NNT V1.2), its key - in the Back End's Storage, at the Locator's KeyReference - and Payload
         var amds = new AmdStore(Path.Combine(Repository.Root, "AIMs", "AMDs")); amds.Scan();
         var nnw = new NnwProvider(amds);
         var dwiPorts = AimPortReader.Load(amds, NnwProvider.Dwi); var wexPorts = AimPortReader.Load(amds, NnwProvider.Wex);
         var locator = NnwJson.LocatorObject("wlc-backend", NnwJson.NctMethod(Bits, ValuesPerBit), "key:backend");
-        var key = NnwJson.KeyObject("key-backend", [0.4142, 0.7320, 0.2360]);
+        var keys = new FileSharedStorage(Path.Combine(work, "backend-keys"), "BackEnd", "BackEnd");
+        NnwJson.StoreKey(keys, "key:backend", [0.4142, 0.7320, 0.2360]);
         int[] shape = [FeatureCount, 1, 1];
-        var dwi = nnw.Create(NnwProvider.Dwi, new Dictionary<string, string> { ["NetworkEpochs"] = "10", ["HeadEpochs"] = "300" }, null);
+        var dwi = nnw.Create(NnwProvider.Dwi, new Dictionary<string, string> { ["NetworkEpochs"] = "10", ["HeadEpochs"] = "300" }, keys);
         var made = dwi.ProcessAsync(new Message { MessageId = "dwi-first", Ports = new Dictionary<string, string> {
             [dwiPorts.Input(NnwJson.Model)] = NnwJson.UntrainedModel("model-untrained", File.ReadAllBytes(head), 64).ToJsonString(),
             [dwiPorts.Input(NnwJson.Dataset)] = NnwJson.DatasetObject("back-end-own", shape, backEnd.Select(i => (i.X, Y(i)))).ToJsonString(),
-            [dwiPorts.Input(NnwJson.Payload)] = NnwJson.PayloadObject("pld-backend", Payload).ToJsonString(), [dwiPorts.Input(NnwJson.Key)] = key.ToJsonString(),
+            [dwiPorts.Input(NnwJson.Payload)] = NnwJson.PayloadObject("pld-backend", Payload).ToJsonString(),
             [dwiPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } }).GetAwaiter().GetResult();
         if (made.IsError) throw new InvalidOperationException(made.Payload);
         var start = JsonNode.Parse(made.Payload)!.AsObject(); start["MLModelObjectID"] = "model-0";
@@ -168,10 +169,10 @@ internal static class CxrPerPatient
         (bool Found, double Strength, double Threshold) Wex(IAimProcessor wex, JsonObject m)
         {
             var r = wex.ProcessAsync(new Message { MessageId = "wex", Ports = new Dictionary<string, string> {
-                [wexPorts.Input(NnwJson.Model)] = m.ToJsonString(), [wexPorts.Input(NnwJson.Key)] = key.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } }).GetAwaiter().GetResult();
+                [wexPorts.Input(NnwJson.Model)] = m.ToJsonString(), [wexPorts.Input(NnwJson.Locator)] = locator.ToJsonString() } }).GetAwaiter().GetResult();
             if (r.IsError) return (false, 0, 0);
             var o = JsonNode.Parse(r.Payload)!.AsObject(); var d = (string?)o["DescrMetadata"] ?? "";
-            return ((string?)o["PayloadData"] == Payload && d.StartsWith("mark present", StringComparison.Ordinal), Num(d, "strength"), Num(d, "threshold"));
+            return (NnwJson.BitsOf(o) == Payload && d.StartsWith("mark present", StringComparison.Ordinal), Num(d, "strength"), Num(d, "threshold"));
         }
 
         var threads = Environment.ProcessorCount;
@@ -195,7 +196,7 @@ internal static class CxrPerPatient
             var currentHead = FrontEndTrainer.Weights(current); var currentNet = OnnxFloats.Read(FrontEndTrainer.NetworkOf(current)!, tensors);
             var sync = new object();
             Parallel.ForEach(endUsers, new ParallelOptions { MaxDegreeOfParallelism = threads },
-                () => (Trainer: NewTrainer(), Wex: nnw.Create(NnwProvider.Wex, new Dictionary<string, string>(), null), H: new double[headLength], N: new double[netLength], C: 0.0, F: 0, R: 0),
+                () => (Trainer: NewTrainer(), Wex: nnw.Create(NnwProvider.Wex, new Dictionary<string, string>(), keys), H: new double[headLength], N: new double[netLength], C: 0.0, F: 0, R: 0),
                 (e, _, s) =>
                 {
                     var m = s.Trainer.TrainOn(current, e.Train.Select(i => (i.X, Y(i) ? 1f : 0f)).ToList(), FrontEndNetworkEpochs, 0, networkRate: NetworkRate);
@@ -243,7 +244,7 @@ internal static class CxrPerPatient
         say($"   local models of round 1 ({localAucs.Count} End Users drawn at random): check-set AUC median {Median(localAucs):F3}, quartiles {Quantile(localAucs, 0.25):F3}-{Quantile(localAucs, 0.75):F3}, range {localAucs.FirstOrDefault():F3}-{localAucs.LastOrDefault():F3}");
 
         var rows = new JsonArray();
-        var wexFinal = nnw.Create(NnwProvider.Wex, new Dictionary<string, string>(), null);
+        var wexFinal = nnw.Create(NnwProvider.Wex, new Dictionary<string, string>(), keys);
         say($"   {"Model",-62} {"AUC [95%]",-22} {"thr",6} {"Accuracy [95%]",-22} {"Sensitivity [95%]",-22} {"Specificity [95%]",-22} {"held-out AUC",-12} mark");
         foreach (var (name, model) in snapshots)
         {
@@ -281,8 +282,8 @@ internal static class CxrPerPatient
             ["Settings"] = new JsonObject
             {
                 ["Network"] = "TorchXRayVision DenseNet-121, densenet121-res224-chex (CheXpert only), frozen, 1024 features", ["Head"] = "gain, Gemm 1024->64, Relu; final layer 64+1",
-                ["Standardisation"] = "each feature: mean and spread on the Back End's own images", ["StartModel"] = "NNW-DWI V2.0 AIM, NetworkEpochs 10, HeadEpochs 300, NCT 16 bits x 16 values",
-                ["EndUserTraining"] = $"{FrontEndNetworkEpochs} passes, head and final layer together, network rate {NetworkRate}", ["Check"] = "NNW-WEX V2.0 AIM on every returned model; no mark: refused",
+                ["Standardisation"] = "each feature: mean and spread on the Back End's own images", ["StartModel"] = "NNW-DWI V1.2 AIM, NetworkEpochs 10, HeadEpochs 300, NCT 16 bits x 16 values",
+                ["EndUserTraining"] = $"{FrontEndNetworkEpochs} passes, head and final layer together, network rate {NetworkRate}", ["Check"] = "NNW-WEX V1.2 AIM on every returned model; no mark: refused",
                 ["Aggregation"] = "the models with the mark averaged, weighted by their training images", ["Gate"] = $"AUC on the Back End's gate images (20% of its own patients, not used to train): kept unless it falls by more than {GateTolerance}",
                 ["AccuracyGate"] = "reported only: HFL's rule, accuracy at 0.5 on the check set not more than 5 points below the current model's",
                 ["Threshold"] = "Youden's J on the pooled held-out images (the last image of each End User with two or more)", ["Intervals"] = $"95% percentile bootstrap over the patients of the check set, {draws} draws, seed 1",

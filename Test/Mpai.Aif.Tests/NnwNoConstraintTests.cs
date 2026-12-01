@@ -6,7 +6,7 @@ using Mpai.Onnx;
 
 namespace Mpai.Aif.Tests;
 
-// THE NoConstraint WATERMARKING METHOD (IMT, M3304) and the two NNW V2.0 AIMs that use it: Post-Training Watermark Insertion and Watermark Extraction.
+// THE NoConstraint WATERMARKING METHOD (IMT, M3304) and the two NNW-NNT V1.2 AIMs that use it: Post-Training Watermark Insertion and Watermark Extraction.
 // The method: weights at secret positions are replaced by the watermark; it is found again by the Pearson correlation of the weights read there.
 [Trait("Group", "Fast")]
 public class NnwNoConstraintTests
@@ -125,38 +125,72 @@ public class NnwNoConstraintTests
         var provider = new NnwProvider(amds);
         Assert.True(provider.CanCreate(NnwProvider.Pwi) && provider.CanCreate(NnwProvider.Wex));
         var pwiPorts = AimPortReader.Load(amds, NnwProvider.Pwi); var wexPorts = AimPortReader.Load(amds, NnwProvider.Wex);
-        var pwi = provider.Create(NnwProvider.Pwi, new Dictionary<string, string>(), null);
-        var wex = provider.Create(NnwProvider.Wex, new Dictionary<string, string>(), null);
+        // THE KEY IS IN STORAGE (NNW-NNT V1.2, Locator): the party that holds it puts it there; the AIMs, given that Storage, read it at the Locator's KeyReference
+        var folder = Path.Combine(Path.GetTempPath(), "nnw-keys-" + Guid.NewGuid().ToString("N"));
+        var storage = new AIF.SharedStorage.FileSharedStorage(folder, "BackEnd", "BackEnd");
+        NnwJson.StoreKey(storage, "key:backend-1", NnwJson.NewKeyData());
+        var pwi = provider.Create(NnwProvider.Pwi, new Dictionary<string, string>(), storage);
+        var wex = provider.Create(NnwProvider.Wex, new Dictionary<string, string>(), storage);
 
-        var key = NnwJson.NewKey("key-1"); var locator = NnwJson.LocatorObject("wlc-1", NnwJson.NctMethod(16), "key:backend-1");
+        var locator = NnwJson.LocatorObject("wlc-1", NnwJson.NctMethod(16), "key:backend-1");
         var original = File.ReadAllBytes(Network);
         var model = ModelWithNetwork(original);
 
         var marked = await pwi.ProcessAsync(Msg((pwiPorts.Input(NnwJson.Model), model), (pwiPorts.Input(NnwJson.Payload), NnwJson.PayloadObject("p", "1010011100101101")),
-                                                (pwiPorts.Input(NnwJson.Key), key), (pwiPorts.Input(NnwJson.Locator), locator)));
+                                                (pwiPorts.Input(NnwJson.Locator), locator)));
         Assert.False(marked.IsError, marked.Payload);
         var markedModel = JsonNode.Parse(marked.Payload)!.AsObject();
         var markedOnnx = Convert.FromBase64String(markedModel["MLModelData"]![2]!["Data"]!.GetValue<string>());
         Assert.Equal(original.Length, markedOnnx.Length);                                                      // edited in place
         Assert.Equal(model["MLModelData"]![0]!.ToJsonString(), markedModel["MLModelData"]![0]!.ToJsonString());  // the final layer is not an ONNX file: left as it is
 
-        var found = await wex.ProcessAsync(Msg((wexPorts.Input(NnwJson.Model), markedModel), (wexPorts.Input(NnwJson.Key), key), (wexPorts.Input(NnwJson.Locator), locator)));
+        var found = await wex.ProcessAsync(Msg((wexPorts.Input(NnwJson.Model), markedModel), (wexPorts.Input(NnwJson.Locator), locator)));
         Assert.False(found.IsError, found.Payload);
         var payload = JsonNode.Parse(found.Payload)!.AsObject();
-        Assert.Equal("NNW-PLD-V2.0", (string?)payload["Header"]);
-        Assert.Equal("1010011100101101", (string?)payload["PayloadData"]);
+        Assert.Equal("NNW-PLD-V1.2", (string?)payload["Header"]);
+        Assert.Equal("1010011100101101", NnwJson.BitsOf(payload));
         Assert.StartsWith("mark present", (string?)payload["DescrMetadata"]);
 
-        var none = await wex.ProcessAsync(Msg((wexPorts.Input(NnwJson.Model), model), (wexPorts.Input(NnwJson.Key), key), (wexPorts.Input(NnwJson.Locator), locator)));
+        var none = await wex.ProcessAsync(Msg((wexPorts.Input(NnwJson.Model), model), (wexPorts.Input(NnwJson.Locator), locator)));
         Assert.StartsWith("mark NOT present", (string?)JsonNode.Parse(none.Payload)!["DescrMetadata"]);
 
-        // what the AIMs refuse: another method, no Locator for the extraction, a model with no ONNX file
-        var otherMethod = new JsonObject { ["Header"] = "NNW-WLC-V2.0", ["LocatorID"] = "x", ["Method"] = "another method" };
+        // what the AIMs refuse: another method; a KeyReference with no key in Storage; no Storage; no Locator for the extraction when no insertion left a key at the
+        // default reference; a model with no ONNX file
+        var otherMethod = new JsonObject { ["Header"] = "NNW-WLC-V1.2", ["LocatorID"] = "x", ["Method"] = "another method" };
         Assert.True((await pwi.ProcessAsync(Msg((pwiPorts.Input(NnwJson.Model), model), (pwiPorts.Input(NnwJson.Payload), NnwJson.PayloadObject("p", "10")),
-                                                 (pwiPorts.Input(NnwJson.Key), key), (pwiPorts.Input(NnwJson.Locator), otherMethod)))).IsError);
-        Assert.True((await wex.ProcessAsync(Msg((wexPorts.Input(NnwJson.Model), markedModel), (wexPorts.Input(NnwJson.Key), key)))).IsError);
+                                                 (pwiPorts.Input(NnwJson.Locator), otherMethod)))).IsError);
+        var noKey = NnwJson.LocatorObject("wlc-2", NnwJson.NctMethod(16), "key:nobody");
+        Assert.True((await pwi.ProcessAsync(Msg((pwiPorts.Input(NnwJson.Model), model), (pwiPorts.Input(NnwJson.Payload), NnwJson.PayloadObject("p", "1010011100101101")),
+                                                 (pwiPorts.Input(NnwJson.Locator), noKey)))).IsError);
+        var noStorage = provider.Create(NnwProvider.Wex, new Dictionary<string, string>(), null);
+        Assert.True((await noStorage.ProcessAsync(Msg((wexPorts.Input(NnwJson.Model), markedModel), (wexPorts.Input(NnwJson.Locator), locator)))).IsError);
+        Assert.True((await wex.ProcessAsync(Msg((wexPorts.Input(NnwJson.Model), markedModel)))).IsError);
         var noOnnx = new JsonObject { ["Header"] = "AIP-MLO-V1.0", ["MLModelObjectID"] = "m", ["MLModelData"] = new JsonArray(new JsonObject { ["Data"] = Convert.ToBase64String(new byte[64]) }) };
-        Assert.True((await pwi.ProcessAsync(Msg((pwiPorts.Input(NnwJson.Model), noOnnx), (pwiPorts.Input(NnwJson.Payload), NnwJson.PayloadObject("p", "10")), (pwiPorts.Input(NnwJson.Key), key)))).IsError);
+        Assert.True((await pwi.ProcessAsync(Msg((pwiPorts.Input(NnwJson.Model), noOnnx), (pwiPorts.Input(NnwJson.Payload), NnwJson.PayloadObject("p", "10"))))).IsError);
+        try { Directory.Delete(folder, true); } catch { }
+    }
+
+    // WITHOUT A LOCATOR THE METHOD DECIDES (NNW-NNT V1.2): the insertion uses the key at the default reference, made there the first time, and writes the method it used;
+    // the extraction, given no Locator, reads both from there.
+    [Fact]
+    public async Task WithoutALocatorTheKeyAndTheMethodAreTheDefaultOnesInStorage()
+    {
+        var amds = Amds();
+        var provider = new NnwProvider(amds);
+        var pwiPorts = AimPortReader.Load(amds, NnwProvider.Pwi); var wexPorts = AimPortReader.Load(amds, NnwProvider.Wex);
+        var folder = Path.Combine(Path.GetTempPath(), "nnw-keys-" + Guid.NewGuid().ToString("N"));
+        var storage = new AIF.SharedStorage.FileSharedStorage(folder, "BackEnd", "BackEnd");
+        var model = ModelWithNetwork(File.ReadAllBytes(Network));
+        var marked = await provider.Create(NnwProvider.Pwi, new Dictionary<string, string>(), storage)
+            .ProcessAsync(Msg((pwiPorts.Input(NnwJson.Model), model), (pwiPorts.Input(NnwJson.Payload), NnwJson.PayloadObject("p", "1100101011110000"))));
+        Assert.False(marked.IsError, marked.Payload);
+        Assert.True(storage.MPAI_AIFM_SharedStorage_Exists(NnwJson.DefaultKeyReference));
+        Assert.Equal(NnwJson.NctMethod(16), NnwJson.KeyRecordIn(storage, NnwJson.DefaultKeyReference).Method);
+        var found = await provider.Create(NnwProvider.Wex, new Dictionary<string, string>(), storage)
+            .ProcessAsync(Msg((wexPorts.Input(NnwJson.Model), JsonNode.Parse(marked.Payload)!.AsObject())));
+        Assert.False(found.IsError, found.Payload);
+        Assert.Equal("1100101011110000", NnwJson.BitsOf(JsonNode.Parse(found.Payload)!.AsObject()));
+        try { Directory.Delete(folder, true); } catch { }
     }
 
     [Fact]
