@@ -460,13 +460,21 @@ public class JsiTests
         Assert.Equal("Audio Scene", (string?)scene["UserCommandRQ"]!["ListedObjects"]!["Kind"]);
         Assert.Equal("stage", (string?)scene["UserCommandRQ"]!["ListedObjects"]!["ObjectID"]);
 
-        // Its answer: the state is fresh, and the request that waited is worked out from it.
+        // Its answer: the third question goes, the Speech Scene of that name (2026-12-01: the speech segments are members of the scene too).
         var members = new JsonArray(new JsonObject
         {
             ["ObjectID"] = "violin",
             ["PoV"] = JsiRig.Attitude([4, 5, 0], [0, 0, 180])
         });
-        var third = await Give(Answer(scene, new JsonArray(new JsonObject { ["ObjectID"] = "stage", ["Kind"] = "Audio Scene", ["ObjectCount"] = 1, ["Members"] = members })));
+        var speechAsked = await Give(Answer(scene, new JsonArray(new JsonObject { ["ObjectID"] = "stage", ["Kind"] = "Audio Scene", ["ObjectCount"] = 1, ["Members"] = members })));
+        Assert.Empty(calls);
+        Assert.Null(JsiRig.FactsOf(speechAsked, Ports));
+        var speechScene = JsiRig.CommandOf(speechAsked, Ports)!;
+        Assert.Equal("Speech Scene", (string?)speechScene["UserCommandRQ"]!["ListedObjects"]!["Kind"]);
+        Assert.Equal("stage", (string?)speechScene["UserCommandRQ"]!["ListedObjects"]!["ObjectID"]);
+
+        // Its answer: the state is fresh, and the request that waited is worked out from it.
+        var third = await Give(Answer(speechScene, new JsonArray(new JsonObject { ["ObjectID"] = "stage", ["Kind"] = "Speech Scene", ["ObjectCount"] = 0, ["Members"] = new JsonArray() })));
         Assert.Single(calls);
         Assert.Contains("violin: position = (4, 5, 0)", calls[0].Turns[^1].Content);
         Assert.Contains("Stored sounds that can be added: flute", calls[0].Turns[^1].Content);

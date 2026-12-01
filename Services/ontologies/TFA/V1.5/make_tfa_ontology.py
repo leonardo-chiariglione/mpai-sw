@@ -252,7 +252,19 @@ def chapter():
         return f'<a href="{e(s)}">{e(s.rstrip("/").split("/")[-1].replace(".json", "").replace("-", " ").title())}</a>'
     def table(caption, head, rows):
         r = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>' for row in rows)
-        return f'<p><strong>{e(caption)}</strong></p><table style="width: 100%;"><thead><tr>' + ''.join(f'<th>{e(h)}</th>' for h in head) + f'</tr></thead><tbody>{r}</tbody></table>'
+        # the width of each column is proportional to the number of characters in it (its heading and the text of its cells, without the markup), never under MINW percent
+        plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t))
+        n = [len(h) + sum(len(plain(row[i])) for row in rows) for i, h in enumerate(head)]
+        MINW = 7.0; low = set()
+        while True:
+            rest = 100 - MINW * len(low); big = sum(x for i, x in enumerate(n) if i not in low)
+            new = {i for i, x in enumerate(n) if i not in low and x * rest / big < MINW}
+            if not new: break
+            low |= new
+        rest = 100 - MINW * len(low); big = sum(x for i, x in enumerate(n) if i not in low)
+        w = [MINW if i in low else round(x * rest / big, 1) for i, x in enumerate(n)]
+        return (f'<p><strong>{e(caption)}</strong></p><table style="width: 100%; table-layout: fixed;"><thead><tr>'
+                + ''.join(f'<th style="width: {w[i]}%;">{e(h)}</th>' for i, h in enumerate(head)) + f'</tr></thead><tbody>{r}</tbody></table>')
     def row(c): return [e(c['name']) + (f' ({e(c["notation"])})' if c['notation'] else ''), ', '.join(nm(p) for p in c['parents']), e(c['dfn']), src(c['src']), '; '.join(nm(o) for _, o in c['matches'])]
     order = lambda *g: sorted((c for c in CLASSES.values() if c['group'] in g), key=lambda c: c['name'].lower())
     byval = {}

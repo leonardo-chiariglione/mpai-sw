@@ -10,7 +10,7 @@ field of an AIF V3.0 schema that carries it. An element with no source in AIF is
 D:\AI\Services\ontologies is the sibling of D:\AI\Services\schemas (decided on 2026-11-29): the ontologies of the MPAI standards, one folder for each standard and version, as the
 schemas. HOST is where that folder is published on the web: the identifiers of the elements begin with it, so it is decided once and kept.
 """
-import html, os
+import html, os, re
 
 HOST = 'https://ontologies.mpai.community'                     # to be confirmed before publication
 BASE = HOST + '/AIF/V3.0/aif#'
@@ -248,7 +248,19 @@ def page():
     th = '<tr><th>{}</th></tr>'
     def table(caption, head, rows):
         r = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>' for row in rows)
-        return f'<p><strong>{e(caption)}</strong></p><table style="width: 100%;"><thead><tr>' + ''.join(f'<th>{e(h)}</th>' for h in head) + f'</tr></thead><tbody>{r}</tbody></table>'
+        # the width of each column is proportional to the number of characters in it (its heading and the text of its cells, without the markup), never under MINW percent
+        plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t))
+        n = [len(h) + sum(len(plain(row[i])) for row in rows) for i, h in enumerate(head)]
+        MINW = 7.0; low = set()
+        while True:
+            rest = 100 - MINW * len(low); big = sum(x for i, x in enumerate(n) if i not in low)
+            new = {i for i, x in enumerate(n) if i not in low and x * rest / big < MINW}
+            if not new: break
+            low |= new
+        rest = 100 - MINW * len(low); big = sum(x for i, x in enumerate(n) if i not in low)
+        w = [MINW if i in low else round(x * rest / big, 1) for i, x in enumerate(n)]
+        return (f'<p><strong>{e(caption)}</strong></p><table style="width: 100%; table-layout: fixed;"><thead><tr>'
+                + ''.join(f'<th style="width: {w[i]}%;">{e(h)}</th>' for i, h in enumerate(head)) + f'</tr></thead><tbody>{r}</tbody></table>')
     parts = ['<p>MPAI-AIF V3.0 specifies the ontology of Table 1 to Table 4: the concepts of the AI Framework, their relations, and the values the fields of its Metadata may take. '
              'Every element has a definition, the source of that definition in this Technical Specification and, where it has one, the field of a Data Type of MPAI-AIF that carries it. '
              'An element marked <em>MPAI choice</em> has no definition of its own in this Technical Specification; the reason is given.</p>',

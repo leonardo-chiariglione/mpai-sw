@@ -182,7 +182,19 @@ def chapter():
         return f'<a href="{e(s)}">{e(label)}</a>'
     def table(caption, head, rows):
         r = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>' for row in rows)
-        return f'<p><strong>{e(caption)}</strong></p><table style="width: 100%;"><thead><tr>' + ''.join(f'<th>{e(h)}</th>' for h in head) + f'</tr></thead><tbody>{r}</tbody></table>'
+        # the width of each column is proportional to the number of characters in it (its heading and the text of its cells, without the markup), never under MINW percent
+        plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t))
+        n = [len(h) + sum(len(plain(row[i])) for row in rows) for i, h in enumerate(head)]
+        MINW = 7.0; low = set()
+        while True:
+            rest = 100 - MINW * len(low); big = sum(x for i, x in enumerate(n) if i not in low)
+            new = {i for i, x in enumerate(n) if i not in low and x * rest / big < MINW}
+            if not new: break
+            low |= new
+        rest = 100 - MINW * len(low); big = sum(x for i, x in enumerate(n) if i not in low)
+        w = [MINW if i in low else round(x * rest / big, 1) for i, x in enumerate(n)]
+        return (f'<p><strong>{e(caption)}</strong></p><table style="width: 100%; table-layout: fixed;"><thead><tr>'
+                + ''.join(f'<th style="width: {w[i]}%;">{e(h)}</th>' for i, h in enumerate(head)) + f'</tr></thead><tbody>{r}</tbody></table>')
     parts = ['<p>MPAI-PAF V1.6 specifies the ontology of Table 1 to Table 3: the Avatar, the Portable Avatar and what it is made of, their relations, and the Accessory Types. '
              'Every element has a definition, the source of that definition in this Technical Specification and, where it has one, the Data Type of MPAI-PAF V1.6 that carries it. '
              'An element marked <em>MPAI choice</em> has no definition of its own in this Technical Specification; the reason is given.</p>',
