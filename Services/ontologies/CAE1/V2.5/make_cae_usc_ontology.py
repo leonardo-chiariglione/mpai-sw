@@ -254,7 +254,12 @@ def chapter():
         return f'<a href="{e(s)}">{e(s.rstrip("/").split("/")[-1].replace(".json", "").replace("-", " ").title())}</a>'
     def table(caption, head, rows):
         r = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>' for row in rows)
-        return f'<p><strong>{e(caption)}</strong></p><table style="width: 100%;"><thead><tr>' + ''.join(f'<th>{e(h)}</th>' for h in head) + f'</tr></thead><tbody>{r}</tbody></table>'
+        # the width of each column is proportional to the number of characters in it (its heading and the text of its cells, without the markup)
+        plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t))
+        n = [len(h) + sum(len(plain(row[i])) for row in rows) for i, h in enumerate(head)]
+        w = [round(100 * x / sum(n), 1) for x in n]
+        return (f'<p><strong>{e(caption)}</strong></p><table style="width: 100%; table-layout: fixed;"><thead><tr>'
+                + ''.join(f'<th style="width: {w[i]}%;">{e(h)}</th>' for i, h in enumerate(head)) + f'</tr></thead><tbody>{r}</tbody></table>')
     uc = lambda c: e(c['uc'] or '-')
     def row(c): return [e(c['name']) + (f' ({e(c["notation"])})' if c['notation'] else ''), uc(c), ', '.join(nm(p) for p in c['parents']), e(c['dfn']), src(c['src']), '; '.join(nm(o) for _, o in c['matches'])]
     order = lambda *grp: sorted((c for c in CLASSES.values() if c['group'] in grp), key=lambda c: (c['uc'] or 'zz', c['name'].lower()))

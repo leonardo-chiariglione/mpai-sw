@@ -1,118 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rdf:RDF
   xmlns:usc="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#"
-  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
-  xmlns:owl="http://www.w3.org/2002/07/owl#"
   xmlns:dcterms="http://purl.org/dc/terms/"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
 >
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasSubAIM">
-    <rdfs:label xml:lang="en">has Sub-AIM</rdfs:label>
-    <skos:definition xml:lang="en">A Composite AIM - a Use Case - is made of AIMs.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TimeCode">
-    <rdfs:label xml:lang="en">Time Code</rdfs:label>
-    <skos:definition xml:lang="en">Number of ms from 1970-01-01T00:00:00.000 according to [8].</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <skos:relatedMatch rdf:resource="http://www.w3.org/2006/time#Instant"/>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#describesRestoration">
-    <rdfs:label xml:lang="en">describes</rdfs:label>
-    <skos:definition xml:lang="en">The Editing List describes the corrections occurred during the restoration process.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EditingList"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#RestoredAudioFiles"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#extractedFrom">
-    <rdfs:label xml:lang="en">is extracted from</rdfs:label>
-    <skos:definition xml:lang="en">A Preservation Image is a Video frame extracted from the Preservation Audio-Visual File.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationImage"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioVisualFile"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypePps">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeS">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">pps</rdfs:label>
-    <skos:notation>pps</skos:notation>
-    <skos:definition xml:lang="en">Play, pause and stop: Sound audio effects derived by play, pause or stop buttons during the recording. In a single tape several recordings from different sources can be recorded. This kind of irregularities cannot be identified in the digital video.</skos:definition>
+    <rdfs:label xml:lang="en">s</rdfs:label>
+    <skos:notation>s</skos:notation>
+    <skos:definition xml:lang="en">Shadows: The class contains frames in which shadows or reflections are temporarily cast on the tape by external objects in motion.</skos:definition>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeSot">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeSsv">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">sot</rdfs:label>
-    <skos:notation>sot</skos:notation>
-    <skos:definition xml:lang="en">Start of tape: It refers to what happens when the tape playback starts, at which point it is neither under tension nor in contact with the capstan and pinch roller. The distinguishing visual characteristic of this class is the tape coming in tension and in contact with the capstan and pinch roller. This happens at the beginning of the Preservation Audio-Visual File.</skos:definition>
+    <rdfs:label xml:lang="en">ssv</rdfs:label>
+    <skos:notation>ssv</skos:notation>
+    <skos:definition xml:lang="en">Speed standard variation: Instant when the recording has a variation of the speed (and, in case, of the equalization) standard.</skos:definition>
   </owl:NamedIndividual>
-  <owl:Ontology rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc">
-    <rdfs:label xml:lang="en">Ontology of CAE-USC V2.5</rdfs:label>
-    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc"/>
-    <owl:versionInfo>2.5</owl:versionInfo>
-    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
-    <owl:imports rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd"/>
-    <owl:imports rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc"/>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/"/>
-    <rdfs:comment xml:lang="en">Specified by CAE-USC V2.5, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5 and MPAI-MMC V2.5; terms of PREMIS 3, EBUCore, W3C SOSA and W3C OWL-Time are referenced by their identifiers. Every element has its source and its Use Case; elements marked MPAI choice say why.</rdfs:comment>
-  </owl:Ontology>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#packagesGeometry">
-    <rdfs:label xml:lang="en">packages</rdfs:label>
-    <skos:definition xml:lang="en">A Multichannel Audio Stream packages Audio Objects with the Audio Scene Geometry.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MultichannelAudioStream"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioSceneGeometry"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard1875">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard"/>
-    <rdfs:label xml:lang="en">1.875</rdfs:label>
-    <skos:notation>1.875</skos:notation>
-    <skos:definition xml:lang="en">1.875 ips.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#packagedInto">
-    <rdfs:label xml:lang="en">is packaged into</rdfs:label>
-    <skos:definition xml:lang="en">Packaging for Audio Preservation produces the Preservation Master Files and the Access Copy Files.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/packaging-for-audio-preservation/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioFile"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationMasterFiles"/>
-  </owl:ObjectProperty>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard09375">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard"/>
     <rdfs:label xml:lang="en">0.9375</rdfs:label>
     <skos:notation>0.9375</skos:notation>
     <skos:definition xml:lang="en">0.9375 ips.</skos:definition>
   </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SphericalCoordinateSystem">
-    <rdfs:label xml:lang="en">Spherical Coordinate System</rdfs:label>
-    <skos:definition xml:lang="en">A coordinate system where the position of a point is specified by three numbers: the radial distance of that point from a fixed origin, its polar angle measured from a fixed zenith direction, and the azimuthal angle of its orthogonal projection on a reference plane.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeDa">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
+    <rdfs:label xml:lang="en">da</rdfs:label>
+    <skos:notation>da</skos:notation>
+    <skos:definition xml:lang="en">Damaged tape: It groups all kinds of damages on the surface of the tape and alterations of the tape shape. This class includes:</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TimeCode">
+    <rdfs:label xml:lang="en">Time Code</rdfs:label>
+    <skos:definition xml:lang="en">Number of ms from 1970-01-01T00:00:00.000 according to [8].</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSeparationAndEnhancement">
-    <rdfs:label xml:lang="en">Audio Separation and Enhancement</rdfs:label>
-    <skos:definition xml:lang="en">Audio Separation and Enhancement (CAE-ASE) receives Audio Objects in the Transform domain with their Spatial Attitude and produces Enhanced Audio Objects with their Scene Geometry. Receives Audio Objects in the Transform domain. Audio Spatial Attitudes Spatial Attitudes of the input Audio Objects. Separates Audio Objects by using their Spatial Attitudes. Produces Enhanced Audio Object in the Transform domain. Audio Scene Geometry The Geometry of Audio Objects in the Scene.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-separation-and-enhancement/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-ASE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSeparationAndEnhancement.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionFeatureProduction">
-    <rdfs:label xml:lang="en">Emotion Feature Production</rdfs:label>
-    <skos:definition xml:lang="en">Emotion Feature Production (CAE-EFP) of CAE-USC V2.5: receives EmotionlessSpeechFeatures, LanguageSelector, EmotionList and produces NeuralSpeechFeatures.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EmotionFeatureProduction.json"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-EFP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EmotionFeatureProduction.json"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AddEmotionToSpeech">
-    <rdfs:label xml:lang="en">Add Emotion to Speech</rdfs:label>
-    <skos:definition xml:lang="en">Speech carries information not only about its lexical content, but also about the emotional state of the speaker. Add Emotion to Speech (AES): Enables a user to name an Emotion, with its Degree, to obtain an emotionally charged version of a given utterance. Converts an individual emotionless speech segment to a segment that has a specified emotion, in a specified language. Both input and output speech segments are contained in files. The desired emotion is expressed as a tag belonging to a standard list of emotions.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
-    <skos:notation>CAE-AES</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AddEmotionToSpeech.json"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+    <skos:relatedMatch rdf:resource="http://www.w3.org/2006/time#Instant"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioDescriptorsMultiplexing">
     <rdfs:label xml:lang="en">Audio Descriptors Multiplexing</rdfs:label>
@@ -123,82 +46,6 @@
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioDescriptorsMultiplexing.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ProsodicEmotionInsertion">
-    <rdfs:label xml:lang="en">Prosodic Emotion Insertion</rdfs:label>
-    <skos:definition xml:lang="en">Prosodic Emotion Insertion (CAE-PEI) of CAE-USC V2.5: receives EmotionlessSpeech, ProsodicSpeechFeatures, EmotionList and produces SpeechWithEmotion.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-PEI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#containsSection">
-    <rdfs:label xml:lang="en">contains</rdfs:label>
-    <skos:definition xml:lang="en">A Damaged Segment is damaged in its entirety or contains Damaged Sections.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSegment"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSection"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeDa">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">da</rdfs:label>
-    <skos:notation>da</skos:notation>
-    <skos:definition xml:lang="en">Damaged tape: It groups all kinds of damages on the surface of the tape and alterations of the tape shape. This class includes:</skos:definition>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeEsv">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">esv</rdfs:label>
-    <skos:notation>esv</skos:notation>
-    <skos:definition xml:lang="en">Equalization standard variation: Instant when the recording has a variation of the equalization standard without a change of the speed.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralSpeechFeatures">
-    <rdfs:label xml:lang="en">Neural Speech Features</rdfs:label>
-    <skos:definition xml:lang="en">The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the features of speech for the Neural Emotion Insertion.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioDescriptorsPackaging">
-    <rdfs:label xml:lang="en">Audio Descriptors Packaging</rdfs:label>
-    <skos:definition xml:lang="en">Receives Microphone Array Geometry, Enhanced Audio Objects, and Audio Scene Geometry. Produces Multichannel Audio Stream. The Audio Descriptors Packaging (CAE-ADP) AIM: Receives Microphone Array Geometry Information on the Microphone Array Enhanced Audio Objects Enhanced-quality Audio Object Audio Scene Geometry Arrangement of Audio Objects Produces Multichannel Audio Stream Output Audio</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-description-packaging/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-ADP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioDescriptorsPackaging.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SoundFieldDescription">
-    <rdfs:label xml:lang="en">Sound Field Description</rdfs:label>
-    <skos:definition xml:lang="en">Receives Microphone Array Geometry Geometry of the Microphone Array Transform Multichannel Audio Object in the Transform domain Produces Spherical Harmonic Decomposition Coefficients Result of the transformation into spherical frequency domain.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/sound-field-description/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-SFD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SoundFieldDescription.json"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSynthesisTransform">
-    <rdfs:label xml:lang="en">Audio Synthesis Transform</rdfs:label>
-    <skos:definition xml:lang="en">Audio Synthesis Transform (CAE-AST) receives an Enhanced Audio Object in the Transform domain, transforms the Audio Object back to the time domain and produces an Enhanced Audio Object with associated Microphone Array info: Receives Enhanced Audio Object (Transform) with associated Microphone Array info. Transforms Enhanced Audio Object (Transform) from the frequency domain to the time domain via an Inverse Fast Fourier Transform (IFFT). Produces Enhanced Audio Object with associated Microphone Array info.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-synthesis-transform/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-AST</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSynthesisTransform.json"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#VideoAnalysisForPreservation">
-    <rdfs:label xml:lang="en">Video Analysis for Preservation</rdfs:label>
-    <skos:definition xml:lang="en">Detects and enters the Video Irregularities of the Preservation Audio-Visual File in the Video Irregularity File. Sends Video Irregularity File to and receives Audio Irregularity Files from Audio Analysis for Preservation. Extracts the Images corresponding to the Irregularities of both Irregularity Files. Sends the Irregularity merged from the Audio and Video Irregularity Files to Tape Irregularity Classification with the corresponding Video Files.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/video-analysis-for-preservation/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-VAP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/VideoAnalysisForPreservation.json"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard375">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard"/>
-    <rdfs:label xml:lang="en">3.75</rdfs:label>
-    <skos:notation>3.75</skos:notation>
-    <skos:definition xml:lang="en">3.75 ips.</skos:definition>
-  </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#irregularityType">
     <rdfs:label xml:lang="en">has type</rdfs:label>
     <skos:definition xml:lang="en">The class of an Irregularity.</skos:definition>
@@ -206,39 +53,21 @@
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Irregularity"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
   </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#modelOf">
-    <rdfs:label xml:lang="en">is a model of</rdfs:label>
-    <skos:definition xml:lang="en">A Model Utterance demonstrates the Emotion to be added to Emotionless Speech.</skos:definition>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#extractedFrom">
+    <rdfs:label xml:lang="en">is extracted from</rdfs:label>
+    <skos:definition xml:lang="en">A Preservation Image is a Video frame extracted from the Preservation Audio-Visual File.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ModelUtterance"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Emotion"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationImage"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioVisualFile"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValueLow">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue"/>
-    <rdfs:label xml:lang="en">Low</rdfs:label>
-    <skos:notation>Low</skos:notation>
-    <skos:definition xml:lang="en">The Degree Low.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Degree">
-    <rdfs:label xml:lang="en">Degree</rdfs:label>
-    <skos:definition xml:lang="en">Strength of a feature, specifically, with respect to Emotion, “High,” “Medium,” or “Low.”</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Grade"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSceneObjectIdentification">
+    <rdfs:label xml:lang="en">Audio Scene Object Identification</rdfs:label>
+    <skos:definition xml:lang="en">Audio Scene Object Identification (CAE-ASI) receives the descriptors of an Audio Scene and tells which of its Audio Objects are speech: Receives Enhanced Audio Scene Descriptors or Basic Audio Scene Descriptors The Audio Objects of the scene, with their positions. Classifies Each Audio Object Decides whether the sound of the Audio Object is speech or other sound, with an audio classification model. Requalifies The speech objects Gives the Audio Object that is speech the form of a Basic Speech Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-scene-object-identification/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-ASI</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSceneObjectIdentification.json"/>
   </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#listsDamaged">
-    <rdfs:label xml:lang="en">lists</rdfs:label>
-    <skos:definition xml:lang="en">The Damaged List gives the text of the Damaged Segments requiring replacement with synthetic segments.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedList"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSegment"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeDi">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">di</rdfs:label>
-    <skos:notation>di</skos:notation>
-    <skos:definition xml:lang="en">Dirt: Tape contamination and dirt: presence of mould, powder, crystals, other biological contaminations, or similar sullying.</skos:definition>
-  </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TapeAudioRestoration">
     <rdfs:label xml:lang="en">Tape Audio Restoration</rdfs:label>
     <skos:definition xml:lang="en">Detects and corrects speed, equalisation and reading backwards errors in Preservation Audio File. Sends Restored Audio Files and Editing List to Packaging for Audio Recording. The Tape Audio Restoration (CAE-TAR) AIM: Receives Irregularity File Irregularity File produced by Tape Irregularity Classification. Preservation Audio File The input Audio File containing the digitised version of an audio open-reel tape. Produces Editing List A JSON file whose syntax and semantics is specified by CAE-ARP.</skos:definition>
@@ -249,51 +78,28 @@
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
     <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Event"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioInstanceIdentification">
-    <rdfs:label xml:lang="en">Audio Instance Identification</rdfs:label>
-    <skos:definition xml:lang="en">Audio Instance Identification (CAE-AII) receives Audio Objects and their Scene Geometry and produces the Identities of the Audio Objects: Receives Audio Scene Geometry The spatial arrangements of the Audio Objects. Audio Objects The individual input Audio Objects Identifies The Audio Objects. Provides Audio Object Identifiers Produces The Audio Instance IDs The Instance Identifier of the Audio Objects.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-instance-identification/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-AII</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioInstanceIdentification.json"/>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#accessCopyOf">
-    <rdfs:label xml:lang="en">is the access copy of</rdfs:label>
-    <skos:definition xml:lang="en">Access Copy Files, including Restored Audio Files, are suitable for access, not for long-term preservation.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AccessCopyFiles"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationMasterFiles"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#detectedBy">
+    <rdfs:label xml:lang="en">is detected by</rdfs:label>
+    <skos:definition xml:lang="en">An Irregularity is detected by the Audio Analyser, the Video Analyser or both.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Irregularity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource"/>
   </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#describedBy">
-    <rdfs:label xml:lang="en">is described by</rdfs:label>
-    <skos:definition xml:lang="en">The speech features of EES are the Data of a Speech Descriptors Object, in one of three formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechWithEmotionFile"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SpeechDescriptorsObject"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSourceLocalisation">
-    <rdfs:label xml:lang="en">Audio Source Localisation</rdfs:label>
-    <skos:definition xml:lang="en">Audio Source Localisation (CAE-ASL) receives Audio Objects, detects the Audio Objects in the Audio Scene, and determines and produces as output their Spatial Attitudes: Receives Audio Objects With associated Microphone Array information. Detects Audio Objects In the Audio Scene. Determines Spatial Attitudes Of Audio Objects. Produces Spatial Attitudes Of input Audio Objects.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-source-localisation/"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ProsodicEmotionInsertion">
+    <rdfs:label xml:lang="en">Prosodic Emotion Insertion</rdfs:label>
+    <skos:definition xml:lang="en">Prosodic Emotion Insertion (CAE-PEI) of CAE-USC V2.5: receives EmotionlessSpeech, ProsodicSpeechFeatures, EmotionList and produces SpeechWithEmotion.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-ASL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSourceLocalisation.json"/>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandardIEC1">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandard"/>
-    <rdfs:label xml:lang="en">IEC1</rdfs:label>
-    <skos:notation>IEC1</skos:notation>
-    <skos:definition xml:lang="en">The equalisation standard IEC1.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralEmotionInsertion">
-    <rdfs:label xml:lang="en">Neural Emotion Insertion</rdfs:label>
-    <skos:definition xml:lang="en">Neural Emotion Insertion (CAE-NEI) of CAE-USC V2.5: receives EmotionlessSpeech, NeuralSpeechFeatures and produces SpeechWithEmotion.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-NEI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json"/>
+    <skos:notation>CAE-PEI</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeSb">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
+    <rdfs:label xml:lang="en">sb</rdfs:label>
+    <skos:notation>sb</skos:notation>
+    <skos:definition xml:lang="en">Signal backward: Instant when a recording start playback audio signal backwards. This could happen in case of incorrect signal recording or digitization.</skos:definition>
+  </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechFeatureAnalysis1">
     <rdfs:label xml:lang="en">Speech Feature Analysis 1</rdfs:label>
     <skos:definition xml:lang="en">Speech Feature Analysis 1 (CAE-SFA) of CAE-USC V2.5: receives ModeSelector, ModelUtterance and produces ProsodicSpeechFeatures.</skos:definition>
@@ -303,59 +109,36 @@
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechFeatureAnalysis1.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeB">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">b</rdfs:label>
-    <skos:notation>b</skos:notation>
-    <skos:definition xml:lang="en">Brands on tape: Most of the brands consist of the full name of the tape manufacturer, logo, or tape model codes. The brand changes in size, shape, and colour, depending on the tape used.</skos:definition>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandardIEC">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandard"/>
+    <rdfs:label xml:lang="en">IEC</rdfs:label>
+    <skos:notation>IEC</skos:notation>
+    <skos:definition xml:lang="en">The equalisation standard IEC.</skos:definition>
   </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TimeLabel">
-    <rdfs:label xml:lang="en">Time Label</rdfs:label>
-    <skos:definition xml:lang="en">A measure of time from a context-dependent zero time expressed as HH:mm:ss.SSS.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <skos:relatedMatch rdf:resource="http://www.w3.org/2006/time#TemporalPosition"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSceneDescription">
-    <rdfs:label xml:lang="en">Audio Scene Description</rdfs:label>
-    <skos:definition xml:lang="en">Audio Scene Description (CAE-ASD): Receives Space-Time Audio Scene’s Space-Time. Audio Object Input Audio Object. Audio Scene Descriptors Possible Audio Scene to be augmented. Computes Audio Objects Inside the input Audio Object. Audio Scene Geometry Possible Audio Scene to be augmented. Adds Audio Scene Descriptors To make the new Audio Scene. Produces Audio Scene Descriptors (output) The augmented Audio Scene. Unlike CAE-BAS that can only describe an Audio Scene composed of Audio Objects, CAE-ASD can describe an Audio Scene in terms of Audio Objects and Audio Scenes.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-scene-description/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
-    <skos:notation>CAE-ASD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSceneDescription.json"/>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#replaces">
-    <rdfs:label xml:lang="en">replaces</rdfs:label>
-    <skos:definition xml:lang="en">A Restored Speech Segment has the Damaged Segment, or each Damaged Section, replaced by synthetic speech.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#RestoredSpeechSegment"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSegment"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechFeatureAnalysis2">
-    <rdfs:label xml:lang="en">Speech Feature Analysis 2</rdfs:label>
-    <skos:definition xml:lang="en">Speech Feature Analysis 2 (CAE-SFB) of CAE-USC V2.5: receives ModeSelector, EmotionlessSpeech and produces EmotionlessSpeechFeatures.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechRestorationAssembly">
+    <rdfs:label xml:lang="en">Speech Restoration Assembly</rdfs:label>
+    <skos:definition xml:lang="en">Receives Damaged Segment A Damaged Segment. Damaged List The list of Damaged Segments. Synthesised Speech To be used as replacement of Damaged Segment. Produces Restored Segment The Restored Segment to be used used in lieu of Damaged Segments.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-restoration-assembly/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-SFB</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeakModelWithEmotion">
-    <rdfs:label xml:lang="en">Speak Model with Emotion</rdfs:label>
-    <skos:definition xml:lang="en">Speech carries information not only about its lexical content, but also about the emotional state of the speaker. Speak Model with Emotion (SME): Enables a user to indicate a model utterance to obtain an emotionally charged version of a given utterance. Converts an individual emotionless speech segment to a segment that takes the emotion of a model utterance, by its prosody. Both input and output speech segments are contained in files. CAE-SME is the prosodic pathway of Emotion Enhanced Speech, specified and implemented on its own.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speak-model-with-emotion/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
-    <skos:notation>CAE-SME</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeakModelWithEmotion.json"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechRestorationSystem">
-    <rdfs:label xml:lang="en">Speech Restoration System</rdfs:label>
-    <skos:definition xml:lang="en">Speech Restoration System restores a Damaged Segment, a Speech Object containing only speech from a single speaker. The damage may affect the entire segment, or only part of it. Restoration will not involve filtering or signal processing. Instead, replacements for the damaged vocal elements will be synthesised using a speech model. The latter is a component or set of components, normally including one or more neural networks, which accepts text and possibly other specifications, and delivers audible speech in a specified format – here, the speech of the required replacement or replacements.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-restoration-system/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
-    <skos:notation>CAE-SRS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechRestorationSystem.json"/>
+    <skos:notation>CAE-SRA</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechRestorationAssembly.json"/>
     <dcterms:subject xml:lang="en">SRS</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#VideoAnalysisForPreservation">
+    <rdfs:label xml:lang="en">Video Analysis for Preservation</rdfs:label>
+    <skos:definition xml:lang="en">Detects and enters the Video Irregularities of the Preservation Audio-Visual File in the Video Irregularity File. Sends Video Irregularity File to and receives Audio Irregularity Files from Audio Analysis for Preservation. Extracts the Images corresponding to the Irregularities of both Irregularity Files. Sends the Irregularity merged from the Audio and Video Irregularity Files to Tape Irregularity Classification with the corresponding Video Files.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/video-analysis-for-preservation/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-VAP</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/VideoAnalysisForPreservation.json"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Degree">
+    <rdfs:label xml:lang="en">Degree</rdfs:label>
+    <skos:definition xml:lang="en">Strength of a feature, specifically, with respect to Emotion, “High,” “Medium,” or “Low.”</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Grade"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechDetectionAndSeparation">
     <rdfs:label xml:lang="en">Speech Detection and Separation</rdfs:label>
@@ -365,6 +148,65 @@
     <skos:notation>CAE-SDS</skos:notation>
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechDetectionAndSeparation.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Capstan">
+    <rdfs:label xml:lang="en">Capstan</rdfs:label>
+    <skos:definition xml:lang="en">The capstan is a rotating spindle used to move recording tape through the mechanism of a tape recorder.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralEmotionInsertion">
+    <rdfs:label xml:lang="en">Neural Emotion Insertion</rdfs:label>
+    <skos:definition xml:lang="en">Neural Emotion Insertion (CAE-NEI) of CAE-USC V2.5: receives EmotionlessSpeech, NeuralSpeechFeatures and produces SpeechWithEmotion.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-NEI</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValueMedium">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue"/>
+    <rdfs:label xml:lang="en">Medium</rdfs:label>
+    <skos:notation>Medium</skos:notation>
+    <skos:definition xml:lang="en">The Degree Medium.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#trainedOn">
+    <rdfs:label xml:lang="en">is trained on</rdfs:label>
+    <skos:definition xml:lang="en">The Neural Network Speech Model is trained on the Speech Segments for Modelling.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralNetworkSpeechModel"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegmentsForModelling"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NoiseCancellationModule">
+    <rdfs:label xml:lang="en">Noise Cancellation Module</rdfs:label>
+    <skos:definition xml:lang="en">Receives Spherical Harmonic Decomposition Coefficients, Transform Audio, Audio Scene Geometry, and Audio Scene Reference. Eliminates background noise and reverberation which reduce the audio quality, acting as a Passthrough AIM if environmental conditions do not substantially add ambient noise to the desired speech. Produces Denoised Transform Audio The Noise Cancellation Module (CAE-NCM) AIM: Receives Spherical Harmonics Decomposition Coefficients Result of the transformation of Transform Multichannel Audio into the spherical frequency domain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/noise-cancellation-module/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-NCM</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/NoiseCancellationModule.json"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralSpeechFeatures">
+    <rdfs:label xml:lang="en">Neural Speech Features</rdfs:label>
+    <skos:definition xml:lang="en">The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the features of speech for the Neural Emotion Insertion.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#restoredFrom">
+    <rdfs:label xml:lang="en">is restored from</rdfs:label>
+    <skos:definition xml:lang="en">Restored Audio Files are derived from the Preservation Audio File, its speed, equalisation and reading backwards errors corrected.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#RestoredAudioFiles"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioFile"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSourceLocalisation">
+    <rdfs:label xml:lang="en">Audio Source Localisation</rdfs:label>
+    <skos:definition xml:lang="en">Audio Source Localisation (CAE-ASL) receives Audio Objects, detects the Audio Objects in the Audio Scene, and determines and produces as output their Spatial Attitudes: Receives Audio Objects With associated Microphone Array information. Detects Audio Objects In the Audio Scene. Determines Spatial Attitudes Of Audio Objects. Produces Spatial Attitudes Of input Audio Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-source-localisation/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-ASL</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSourceLocalisation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeM">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
@@ -379,11 +221,106 @@
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioFile"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#UsefulSignal"/>
   </owl:ObjectProperty>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Capstan">
-    <rdfs:label xml:lang="en">Capstan</rdfs:label>
-    <skos:definition xml:lang="en">The capstan is a rotating spindle used to move recording tape through the mechanism of a tape recorder.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EnhancedTransformAudio">
+    <rdfs:label xml:lang="en">Enhanced Transform Audio</rdfs:label>
+    <skos:definition xml:lang="en">Transform Audio whose samples are Enhanced Transform Audio samples.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TransformAudio"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechRestorationSystem">
+    <rdfs:label xml:lang="en">Speech Restoration System</rdfs:label>
+    <skos:definition xml:lang="en">Speech Restoration System restores a Damaged Segment, a Speech Object containing only speech from a single speaker. The damage may affect the entire segment, or only part of it. Restoration will not involve filtering or signal processing. Instead, replacements for the damaged vocal elements will be synthesised using a speech model. The latter is a component or set of components, normally including one or more neural networks, which accepts text and possibly other specifications, and delivers audible speech in a specified format – here, the speech of the required replacement or replacements.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-restoration-system/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <skos:notation>CAE-SRS</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechRestorationSystem.json"/>
+    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeEsv">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
+    <rdfs:label xml:lang="en">esv</rdfs:label>
+    <skos:notation>esv</skos:notation>
+    <skos:definition xml:lang="en">Equalization standard variation: Instant when the recording has a variation of the equalization standard without a change of the speed.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SphericalCoordinateSystem">
+    <rdfs:label xml:lang="en">Spherical Coordinate System</rdfs:label>
+    <skos:definition xml:lang="en">A coordinate system where the position of a point is specified by three numbers: the radial distance of that point from a fixed origin, its polar angle measured from a fixed zenith direction, and the azimuthal angle of its orthogonal projection on a reference plane.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ProsodicSpeechFeatures">
+    <rdfs:label xml:lang="en">Prosodic Speech Features</rdfs:label>
+    <skos:definition xml:lang="en">The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the prosodic features of speech for the Prosodic Emotion Insertion.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/ProsodicSpeechFeatures.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/ProsodicSpeechFeatures.json"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#addsEmotion">
+    <rdfs:label xml:lang="en">adds</rdfs:label>
+    <skos:definition xml:lang="en">Emotion Enhanced Speech gives an emotionally charged version of an utterance, the Emotion named with its Degree or shown by a Model Utterance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionEnhancedSpeech"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Emotion"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SphericalGridResolution">
+    <rdfs:label xml:lang="en">Spherical Grid Resolution</rdfs:label>
+    <skos:definition xml:lang="en">The maximum spherical angle between any two neighbouring sampled points on a sphere.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasSubAIM">
+    <rdfs:label xml:lang="en">has Sub-AIM</rdfs:label>
+    <skos:definition xml:lang="en">A Composite AIM - a Use Case - is made of AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeEot">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
+    <rdfs:label xml:lang="en">eot</rdfs:label>
+    <skos:notation>eot</skos:notation>
+    <skos:definition xml:lang="en">Ends of tape: It refers to what happens when the tape reaches its end of playback, at which point it is neither under tension nor in contact with the capstan and pinch roller. The distinguishing visual characteristic of this class is the tape coming free or completely detached from the capstan. This happens at the end of the Preservation Audio-Visual File.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasDegree">
+    <rdfs:label xml:lang="en">has Degree</rdfs:label>
+    <skos:definition xml:lang="en">The Degree is the strength of a feature, with respect to Emotion High, Medium or Low.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Emotion"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasChannel">
+    <rdfs:label xml:lang="en">has channel</rdfs:label>
+    <skos:definition xml:lang="en">Multichannel Audio contains at least 2 time-aligned interleaved Audio Channels.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MultichannelAudio"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioChannel"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SoundFieldDescription">
+    <rdfs:label xml:lang="en">Sound Field Description</rdfs:label>
+    <skos:definition xml:lang="en">Receives Microphone Array Geometry Geometry of the Microphone Array Transform Multichannel Audio Object in the Transform domain Produces Spherical Harmonic Decomposition Coefficients Result of the transformation into spherical frequency domain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/sound-field-description/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-SFD</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SoundFieldDescription.json"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioAnalysisForPreservation">
+    <rdfs:label xml:lang="en">Audio Analysis for Preservation</rdfs:label>
+    <skos:definition xml:lang="en">At the start, it calculates the offset between Preservation Audio and the Audio of the Preservation Audio-Visual File. Sends Audio Irregularity File to and receives Video Irregularity Files from Video Analysis for Preservation. Extracts the Audio Files corresponding to the Irregularities identified in both Irregularity Files. Sends the Irregularity merged from the Audio and Video Irregularity Files to Tape Irregularity Classification with the corresponding Audio Files.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-analysis-for-preservation/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-AAP</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioAnalysisForPreservation.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#BasicAudioSceneDescription">
+    <rdfs:label xml:lang="en">Basic Audio Scene Description</rdfs:label>
+    <skos:definition xml:lang="en">Audio Basic Scene Description (CAE-BAS): Receives Space-Time The Space-Time of the Audio Basic Scene. Audio Object A generic input Audio Object. Produces Basic Audio Scene Descriptors The Descriptors of the Basic Audio Scene. CAE-BAS describes an Audio Scene in terms of its composing Audio Objects. See CAE-ASD</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/basic-audio-scene-description/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <skos:notation>CAE-BAS</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/BasicAudioSceneDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValueHigh">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue"/>
@@ -391,6 +328,12 @@
     <skos:notation>High</skos:notation>
     <skos:definition xml:lang="en">The Degree High.</skos:definition>
   </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TextList">
+    <rdfs:label xml:lang="en">Text List</rdfs:label>
+    <skos:definition xml:lang="en">List of texts to be converted into speech by the Speech Synthesis for Restoration AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
+  </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioRecordingPreservation">
     <rdfs:label xml:lang="en">Audio Recording Preservation</rdfs:label>
     <skos:definition xml:lang="en">Preservation of audio assets recorded on analogue media is an important activity for a variety of application domains, in particular cultural heritage. Preservation goes beyond mere A/D conversion. For instance, the magnetic tape of an open reel may hold important information: it can carry annotations (by the composer or by the technicians) or it can include multiple splices and/or display several types of Irregularities (e.g., corruptions of the carrier, tape of different colour or chemical composition). This information shall be preserved for a correct playback.</skos:definition>
@@ -401,12 +344,284 @@
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
     <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/PreservationPolicy"/>
   </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeEot">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">eot</rdfs:label>
-    <skos:notation>eot</skos:notation>
-    <skos:definition xml:lang="en">Ends of tape: It refers to what happens when the tape reaches its end of playback, at which point it is neither under tension nor in contact with the capstan and pinch roller. The distinguishing visual characteristic of this class is the tape coming free or completely detached from the capstan. This happens at the end of the Preservation Audio-Visual File.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ShortTimeFourierTransform">
+    <rdfs:label xml:lang="en">Short-time Fourier Transform</rdfs:label>
+    <skos:definition xml:lang="en">The Short-Time Fourier Transform (CAE-SFT) AIM: Receives Audio Object (time domain) From Spatio-Spectro-Temporal Transform Performs The SFT AIM takes Audio Objects represented in the time domain as input and outputs Audio Objects in the frequency domain. The default SFT parameters are an FFT with a Hann window of length N=2048 and an overlap size of 7/8. Produces Audio Object (frequency domain) To Spatio-Spectro-Temporal Transform</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/short-time-fourier-transform/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-SFT</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/ShortTimeFourierTransform.json"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc">
+    <rdfs:label xml:lang="en">Ontology of CAE-USC V2.5</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc"/>
+    <owl:versionInfo>2.5</owl:versionInfo>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/"/>
+    <rdfs:comment xml:lang="en">Specified by CAE-USC V2.5, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5 and MPAI-MMC V2.5; terms of PREMIS 3, EBUCore, W3C SOSA and W3C OWL-Time are referenced by their identifiers. Every element has its source and its Use Case; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionlessSpeech">
+    <rdfs:label xml:lang="en">Emotionless Speech</rdfs:label>
+    <skos:definition xml:lang="en">An Audio File containing speech without music and other sounds, and in which little or no identifiable emotion is perceptible by native listeners.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioFile"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySourceV">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource"/>
+    <rdfs:label xml:lang="en">v</rdfs:label>
+    <skos:notation>v</skos:notation>
+    <skos:definition xml:lang="en">Detected by the Video Analyser.</skos:definition>
   </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechFeatureAnalysis2">
+    <rdfs:label xml:lang="en">Speech Feature Analysis 2</rdfs:label>
+    <skos:definition xml:lang="en">Speech Feature Analysis 2 (CAE-SFB) of CAE-USC V2.5: receives ModeSelector, EmotionlessSpeech and produces EmotionlessSpeechFeatures.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-SFB</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#containsSection">
+    <rdfs:label xml:lang="en">contains</rdfs:label>
+    <skos:definition xml:lang="en">A Damaged Segment is damaged in its entirety or contains Damaged Sections.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSegment"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSection"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#madeOfBlocks">
+    <rdfs:label xml:lang="en">is made of</rdfs:label>
+    <skos:definition xml:lang="en">An Audio Channel is a sequence of Audio Blocks.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioChannel"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioBlock"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionlessSpeechFeatures">
+    <rdfs:label xml:lang="en">Emotionless Speech Features</rdfs:label>
+    <skos:definition xml:lang="en">The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the features of emotionless speech.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/EmotionlessSpeechFeatures.json"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/EmotionlessSpeechFeatures.json"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionFeatureProduction">
+    <rdfs:label xml:lang="en">Emotion Feature Production</rdfs:label>
+    <skos:definition xml:lang="en">Emotion Feature Production (CAE-EFP) of CAE-USC V2.5: receives EmotionlessSpeechFeatures, LanguageSelector, EmotionList and produces NeuralSpeechFeatures.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EmotionFeatureProduction.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-EFP</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EmotionFeatureProduction.json"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard1875">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard"/>
+    <rdfs:label xml:lang="en">1.875</rdfs:label>
+    <skos:notation>1.875</skos:notation>
+    <skos:definition xml:lang="en">1.875 ips.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSeparationAndEnhancement">
+    <rdfs:label xml:lang="en">Audio Separation and Enhancement</rdfs:label>
+    <skos:definition xml:lang="en">Audio Separation and Enhancement (CAE-ASE) receives Audio Objects in the Transform domain with their Spatial Attitude and produces Enhanced Audio Objects with their Scene Geometry. Receives Audio Objects in the Transform domain. Audio Spatial Attitudes Spatial Attitudes of the input Audio Objects. Separates Audio Objects by using their Spatial Attitudes. Produces Enhanced Audio Object in the Transform domain. Audio Scene Geometry The Geometry of Audio Objects in the Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-separation-and-enhancement/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-ASE</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSeparationAndEnhancement.json"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard15">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard"/>
+    <rdfs:label xml:lang="en">15</rdfs:label>
+    <skos:notation>15</skos:notation>
+    <skos:definition xml:lang="en">15 ips.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#accessCopyOf">
+    <rdfs:label xml:lang="en">is the access copy of</rdfs:label>
+    <skos:definition xml:lang="en">Access Copy Files, including Restored Audio Files, are suitable for access, not for long-term preservation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AccessCopyFiles"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationMasterFiles"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioInstanceIdentification">
+    <rdfs:label xml:lang="en">Audio Instance Identification</rdfs:label>
+    <skos:definition xml:lang="en">Audio Instance Identification (CAE-AII) receives Audio Objects and their Scene Geometry and produces the Identities of the Audio Objects: Receives Audio Scene Geometry The spatial arrangements of the Audio Objects. Audio Objects The individual input Audio Objects Identifies The Audio Objects. Provides Audio Object Identifiers Produces The Audio Instance IDs The Instance Identifier of the Audio Objects.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-instance-identification/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-AII</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioInstanceIdentification.json"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard375">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard"/>
+    <rdfs:label xml:lang="en">3.75</rdfs:label>
+    <skos:notation>3.75</skos:notation>
+    <skos:definition xml:lang="en">3.75 ips.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TapeIrregularityClassification">
+    <rdfs:label xml:lang="en">Tape Irregularity Classification</rdfs:label>
+    <skos:definition xml:lang="en">Receives Irregularity File (Audio) and Audio Files from Audio Analysis for Recording. Receives Irregularity File (Video) and Irregularity Images from Video Analysis for Recording. Classifies and selects the relevant Irregularities of the Preservation Audio-Visual File and Preservation Audio File. Sends the Irregularity File related to the selected Irregularities to Tape Audio Restoration. Sends the Irregularity Files related to the selected Irregularities and the corresponding Irregularity Images to Packaging for Audio Recording.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/tape-irregularity-classification/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-TIC</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/TapeIrregularityClassification.json"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard30">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard"/>
+    <rdfs:label xml:lang="en">30</rdfs:label>
+    <skos:notation>30</skos:notation>
+    <skos:definition xml:lang="en">30 ips.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasImage">
+    <rdfs:label xml:lang="en">has image</rdfs:label>
+    <skos:definition xml:lang="en">An Irregularity Image is an image corresponding to an Irregularity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Irregularity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityImage"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySourceA">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource"/>
+    <rdfs:label xml:lang="en">a</rdfs:label>
+    <skos:notation>a</skos:notation>
+    <skos:definition xml:lang="en">Detected by the Audio Analyser.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EnhancedAudioconferenceExperience">
+    <rdfs:label xml:lang="en">Enhanced Audioconference Experience</rdfs:label>
+    <skos:definition xml:lang="en">Enhanced Audioconference Experience addresses the situation where one or more speakers are active in a noisy meeting room and are trying to communicate with one or more interlocutors using speech over a network. In this situation, the user experience is very often far from satisfactory due to multiple competing speakers, non-ideal acoustical properties of the physical spaces that the speakers occupy and/or the background noise.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/enhanced-audioconference-experience/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <skos:notation>CAE-EAE</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EnhancedAudioconferenceExperience.json"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#listsDamaged">
+    <rdfs:label xml:lang="en">lists</rdfs:label>
+    <skos:definition xml:lang="en">The Damaged List gives the text of the Damaged Segments requiring replacement with synthetic segments.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedList"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSegment"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypePps">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
+    <rdfs:label xml:lang="en">pps</rdfs:label>
+    <skos:notation>pps</skos:notation>
+    <skos:definition xml:lang="en">Play, pause and stop: Sound audio effects derived by play, pause or stop buttons during the recording. In a single tape several recordings from different sources can be recorded. This kind of irregularities cannot be identified in the digital video.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AddEmotionToSpeech">
+    <rdfs:label xml:lang="en">Add Emotion to Speech</rdfs:label>
+    <skos:definition xml:lang="en">Speech carries information not only about its lexical content, but also about the emotional state of the speaker. Add Emotion to Speech (AES): Enables a user to name an Emotion, with its Degree, to obtain an emotionally charged version of a given utterance. Converts an individual emotionless speech segment to a segment that has a specified emotion, in a specified language. Both input and output speech segments are contained in files. The desired emotion is expressed as a tag belonging to a standard list of emotions.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <skos:notation>CAE-AES</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AddEmotionToSpeech.json"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeakModelWithEmotion">
+    <rdfs:label xml:lang="en">Speak Model with Emotion</rdfs:label>
+    <skos:definition xml:lang="en">Speech carries information not only about its lexical content, but also about the emotional state of the speaker. Speak Model with Emotion (SME): Enables a user to indicate a model utterance to obtain an emotionally charged version of a given utterance. Converts an individual emotionless speech segment to a segment that takes the emotion of a model utterance, by its prosody. Both input and output speech segments are contained in files. CAE-SME is the prosodic pathway of Emotion Enhanced Speech, specified and implemented on its own.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speak-model-with-emotion/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <skos:notation>CAE-SME</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeakModelWithEmotion.json"/>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasIrregularity">
+    <rdfs:label xml:lang="en">has Irregularity</rdfs:label>
+    <skos:definition xml:lang="en">An Irregularity File contains information about the Irregularities of the Audio Recording Preservation inputs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityFile"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Irregularity"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#packagesGeometry">
+    <rdfs:label xml:lang="en">packages</rdfs:label>
+    <skos:definition xml:lang="en">A Multichannel Audio Stream packages Audio Objects with the Audio Scene Geometry.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MultichannelAudioStream"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioSceneGeometry"/>
+  </owl:ObjectProperty>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeSot">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
+    <rdfs:label xml:lang="en">sot</rdfs:label>
+    <skos:notation>sot</skos:notation>
+    <skos:definition xml:lang="en">Start of tape: It refers to what happens when the tape playback starts, at which point it is neither under tension nor in contact with the capstan and pinch roller. The distinguishing visual characteristic of this class is the tape coming in tension and in contact with the capstan and pinch roller. This happens at the beginning of the Preservation Audio-Visual File.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#replaces">
+    <rdfs:label xml:lang="en">replaces</rdfs:label>
+    <skos:definition xml:lang="en">A Restored Speech Segment has the Damaged Segment, or each Damaged Section, replaced by synthetic speech.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#RestoredSpeechSegment"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSegment"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioDescriptorsPackaging">
+    <rdfs:label xml:lang="en">Audio Descriptors Packaging</rdfs:label>
+    <skos:definition xml:lang="en">Receives Microphone Array Geometry, Enhanced Audio Objects, and Audio Scene Geometry. Produces Multichannel Audio Stream. The Audio Descriptors Packaging (CAE-ADP) AIM: Receives Microphone Array Geometry Information on the Microphone Array Enhanced Audio Objects Enhanced-quality Audio Object Audio Scene Geometry Arrangement of Audio Objects Produces Multichannel Audio Stream Output Audio</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-description-packaging/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-ADP</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioDescriptorsPackaging.json"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PassthroughAIM">
+    <rdfs:label xml:lang="en">Passthrough AIM</rdfs:label>
+    <skos:definition xml:lang="en">An AIM with the same input and output data of an AIM without executing the Function of that AIM. E.g., a Noise Cancellation AIM that does not cancel the noise.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandardIEC1">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandard"/>
+    <rdfs:label xml:lang="en">IEC1</rdfs:label>
+    <skos:notation>IEC1</skos:notation>
+    <skos:definition xml:lang="en">The equalisation standard IEC1.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValueLow">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue"/>
+    <rdfs:label xml:lang="en">Low</rdfs:label>
+    <skos:notation>Low</skos:notation>
+    <skos:definition xml:lang="en">The Degree Low.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandardIEC2">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandard"/>
+    <rdfs:label xml:lang="en">IEC2</rdfs:label>
+    <skos:notation>IEC2</skos:notation>
+    <skos:definition xml:lang="en">The equalisation standard IEC2.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PackagingForAudioPreservation">
+    <rdfs:label xml:lang="en">Packaging for Audio Preservation</rdfs:label>
+    <skos:definition xml:lang="en">Receives Preservation Audio File, Restored Audio Files, Editing List, Irregularity File, Irregularity Images, and Preservation Audio-Visual Files. Produces Preservation Master Files and Access Copy Files The Packaging for Audio Preservation (CAE-PAP) AIM: Receives Preservation Audio File File obtained by digitising the analogue tape audio recording composed of music, soundscape or speech read from a magnetic tape. Restored Audio Files Preservation Audio File restored by Tape Audio Restoration. Editing List The list for editing the Preservation Audio File.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/packaging-for-audio-preservation/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-PAP</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/PackagingForAudioPreservation.json"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Action"/>
+  </owl:Class>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySourceB">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource"/>
+    <rdfs:label xml:lang="en">b</rdfs:label>
+    <skos:notation>b</skos:notation>
+    <skos:definition xml:lang="en">Detected by both the Audio Analyser and the Video Analyser.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeDi">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
+    <rdfs:label xml:lang="en">di</rdfs:label>
+    <skos:notation>di</skos:notation>
+    <skos:definition xml:lang="en">Dirt: Tape contamination and dirt: presence of mould, powder, crystals, other biological contaminations, or similar sullying.</skos:definition>
+  </owl:NamedIndividual>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#arrayOf">
+    <rdfs:label xml:lang="en">describes</rdfs:label>
+    <skos:definition xml:lang="en">The Microphone Array Geometry gives the position and characteristics of each microphone of the array.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MicrophoneArrayGeometry"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Sensor"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSynthesisTransform">
+    <rdfs:label xml:lang="en">Audio Synthesis Transform</rdfs:label>
+    <skos:definition xml:lang="en">Audio Synthesis Transform (CAE-AST) receives an Enhanced Audio Object in the Transform domain, transforms the Audio Object back to the time domain and produces an Enhanced Audio Object with associated Microphone Array info: Receives Enhanced Audio Object (Transform) with associated Microphone Array info. Transforms Enhanced Audio Object (Transform) from the frequency domain to the time domain via an Inverse Fast Fourier Transform (IFFT). Produces Enhanced Audio Object with associated Microphone Array info.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-synthesis-transform/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <skos:notation>CAE-AST</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSynthesisTransform.json"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechModelCreation">
     <rdfs:label xml:lang="en">Speech Model Creation</rdfs:label>
     <skos:definition xml:lang="en">Receives Speech Segments for Modelling. Produces Neural Network Speech Model. The Speech Model Creation (CAE-SMC) AIM: Receives Speech Segments for Modelling A set of Speech Objects used to train the Neural Network Speech Model. The Speech Qualifier of each states whether its data is a speech file or samples. Produces Neural Network Speech Model A Neural Network Model trained on Speech Segments for Modelling and used to synthesise replacements for the entire Damaged Segment or Damaged Sections within it.</skos:definition>
@@ -422,319 +637,79 @@
     <skos:notation>7.5</skos:notation>
     <skos:definition xml:lang="en">7.5 ips.</skos:definition>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValueMedium">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue"/>
-    <rdfs:label xml:lang="en">Medium</rdfs:label>
-    <skos:notation>Medium</skos:notation>
-    <skos:definition xml:lang="en">The Degree Medium.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TextList">
-    <rdfs:label xml:lang="en">Text List</rdfs:label>
-    <skos:definition xml:lang="en">List of texts to be converted into speech by the Speech Synthesis for Restoration AIM.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeSsv">
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeB">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">ssv</rdfs:label>
-    <skos:notation>ssv</skos:notation>
-    <skos:definition xml:lang="en">Speed standard variation: Instant when the recording has a variation of the speed (and, in case, of the equalization) standard.</skos:definition>
+    <rdfs:label xml:lang="en">b</rdfs:label>
+    <skos:notation>b</skos:notation>
+    <skos:definition xml:lang="en">Brands on tape: Most of the brands consist of the full name of the tape manufacturer, logo, or tape model codes. The brand changes in size, shape, and colour, depending on the tape used.</skos:definition>
   </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasImage">
-    <rdfs:label xml:lang="en">has image</rdfs:label>
-    <skos:definition xml:lang="en">An Irregularity Image is an image corresponding to an Irregularity.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TimeLabel">
+    <rdfs:label xml:lang="en">Time Label</rdfs:label>
+    <skos:definition xml:lang="en">A measure of time from a context-dependent zero time expressed as HH:mm:ss.SSS.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Irregularity"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityImage"/>
+    <skos:relatedMatch rdf:resource="http://www.w3.org/2006/time#TemporalPosition"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#describedBy">
+    <rdfs:label xml:lang="en">is described by</rdfs:label>
+    <skos:definition xml:lang="en">The speech features of EES are the Data of a Speech Descriptors Object, in one of three formats.</skos:definition>
+    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechWithEmotionFile"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SpeechDescriptorsObject"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeS">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">s</rdfs:label>
-    <skos:notation>s</skos:notation>
-    <skos:definition xml:lang="en">Shadows: The class contains frames in which shadows or reflections are temporarily cast on the tape by external objects in motion.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSceneObjectIdentification">
-    <rdfs:label xml:lang="en">Audio Scene Object Identification</rdfs:label>
-    <skos:definition xml:lang="en">Audio Scene Object Identification (CAE-ASI) receives the descriptors of an Audio Scene and tells which of its Audio Objects are speech: Receives Enhanced Audio Scene Descriptors or Basic Audio Scene Descriptors The Audio Objects of the scene, with their positions. Classifies Each Audio Object Decides whether the sound of the Audio Object is speech or other sound, with an audio classification model. Requalifies The speech objects Gives the Audio Object that is speech the form of a Basic Speech Object.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-scene-object-identification/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-ASI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSceneObjectIdentification.json"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSceneDescription">
+    <rdfs:label xml:lang="en">Audio Scene Description</rdfs:label>
+    <skos:definition xml:lang="en">Audio Scene Description (CAE-ASD): Receives Space-Time Audio Scene’s Space-Time. Audio Object Input Audio Object. Audio Scene Descriptors Possible Audio Scene to be augmented. Computes Audio Objects Inside the input Audio Object. Audio Scene Geometry Possible Audio Scene to be augmented. Adds Audio Scene Descriptors To make the new Audio Scene. Produces Audio Scene Descriptors (output) The augmented Audio Scene. Unlike CAE-BAS that can only describe an Audio Scene composed of Audio Objects, CAE-ASD can describe an Audio Scene in terms of Audio Objects and Audio Scenes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-scene-description/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <skos:notation>CAE-ASD</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSceneDescription.json"/>
   </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard15">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard"/>
-    <rdfs:label xml:lang="en">15</rdfs:label>
-    <skos:notation>15</skos:notation>
-    <skos:definition xml:lang="en">15 ips.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PackagingForAudioPreservation">
-    <rdfs:label xml:lang="en">Packaging for Audio Preservation</rdfs:label>
-    <skos:definition xml:lang="en">Receives Preservation Audio File, Restored Audio Files, Editing List, Irregularity File, Irregularity Images, and Preservation Audio-Visual Files. Produces Preservation Master Files and Access Copy Files The Packaging for Audio Preservation (CAE-PAP) AIM: Receives Preservation Audio File File obtained by digitising the analogue tape audio recording composed of music, soundscape or speech read from a magnetic tape. Restored Audio Files Preservation Audio File restored by Tape Audio Restoration. Editing List The list for editing the Preservation Audio File.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/packaging-for-audio-preservation/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-PAP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/PackagingForAudioPreservation.json"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Action"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NoiseCancellationModule">
-    <rdfs:label xml:lang="en">Noise Cancellation Module</rdfs:label>
-    <skos:definition xml:lang="en">Receives Spherical Harmonic Decomposition Coefficients, Transform Audio, Audio Scene Geometry, and Audio Scene Reference. Eliminates background noise and reverberation which reduce the audio quality, acting as a Passthrough AIM if environmental conditions do not substantially add ambient noise to the desired speech. Produces Denoised Transform Audio The Noise Cancellation Module (CAE-NCM) AIM: Receives Spherical Harmonics Decomposition Coefficients Result of the transformation of Transform Multichannel Audio into the spherical frequency domain.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/noise-cancellation-module/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-NCM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/NoiseCancellationModule.json"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PassthroughAIM">
-    <rdfs:label xml:lang="en">Passthrough AIM</rdfs:label>
-    <skos:definition xml:lang="en">An AIM with the same input and output data of an AIM without executing the Function of that AIM. E.g., a Noise Cancellation AIM that does not cancel the noise.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySourceV">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource"/>
-    <rdfs:label xml:lang="en">v</rdfs:label>
-    <skos:notation>v</skos:notation>
-    <skos:definition xml:lang="en">Detected by the Video Analyser.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ProsodicSpeechFeatures">
-    <rdfs:label xml:lang="en">Prosodic Speech Features</rdfs:label>
-    <skos:definition xml:lang="en">The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the prosodic features of speech for the Prosodic Emotion Insertion.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/ProsodicSpeechFeatures.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/ProsodicSpeechFeatures.json"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasChannel">
-    <rdfs:label xml:lang="en">has channel</rdfs:label>
-    <skos:definition xml:lang="en">Multichannel Audio contains at least 2 time-aligned interleaved Audio Channels.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MultichannelAudio"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioChannel"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasDegree">
-    <rdfs:label xml:lang="en">has Degree</rdfs:label>
-    <skos:definition xml:lang="en">The Degree is the strength of a feature, with respect to Emotion High, Medium or Low.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Emotion"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue"/>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#madeOfBlocks">
-    <rdfs:label xml:lang="en">is made of</rdfs:label>
-    <skos:definition xml:lang="en">An Audio Channel is a sequence of Audio Blocks.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioChannel"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioBlock"/>
-  </owl:ObjectProperty>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeSp">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
     <rdfs:label xml:lang="en">sp</rdfs:label>
     <skos:notation>sp</skos:notation>
     <skos:definition xml:lang="en">Splice: Splice of magnetic tape to magnetic tape, or leader tape to magnetic tape (or vice versa).</skos:definition>
   </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EnhancedAudioconferenceExperience">
-    <rdfs:label xml:lang="en">Enhanced Audioconference Experience</rdfs:label>
-    <skos:definition xml:lang="en">Enhanced Audioconference Experience addresses the situation where one or more speakers are active in a noisy meeting room and are trying to communicate with one or more interlocutors using speech over a network. In this situation, the user experience is very often far from satisfactory due to multiple competing speakers, non-ideal acoustical properties of the physical spaces that the speakers occupy and/or the background noise.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/enhanced-audioconference-experience/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
-    <skos:notation>CAE-EAE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EnhancedAudioconferenceExperience.json"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#addsEmotion">
-    <rdfs:label xml:lang="en">adds</rdfs:label>
-    <skos:definition xml:lang="en">Emotion Enhanced Speech gives an emotionally charged version of an utterance, the Emotion named with its Degree or shown by a Model Utterance.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionEnhancedSpeech"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Emotion"/>
-  </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandardIEC2">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandard"/>
-    <rdfs:label xml:lang="en">IEC2</rdfs:label>
-    <skos:notation>IEC2</skos:notation>
-    <skos:definition xml:lang="en">The equalisation standard IEC2.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionlessSpeech">
-    <rdfs:label xml:lang="en">Emotionless Speech</rdfs:label>
-    <skos:definition xml:lang="en">An Audio File containing speech without music and other sounds, and in which little or no identifiable emotion is perceptible by native listeners.</skos:definition>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#describesRestoration">
+    <rdfs:label xml:lang="en">describes</rdfs:label>
+    <skos:definition xml:lang="en">The Editing List describes the corrections occurred during the restoration process.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioFile"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-  </owl:Class>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EditingList"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#RestoredAudioFiles"/>
+  </owl:ObjectProperty>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeWf">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
     <rdfs:label xml:lang="en">wf</rdfs:label>
     <skos:notation>wf</skos:notation>
     <skos:definition xml:lang="en">Wow and flutter: Pitch variation due to the recording or playback equipment. If this effect is due to recording equipment it is detectable only on the Preservation Audio File and not on the Preservation Audio-Visual File.</skos:definition>
   </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandardIEC">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandard"/>
-    <rdfs:label xml:lang="en">IEC</rdfs:label>
-    <skos:notation>IEC</skos:notation>
-    <skos:definition xml:lang="en">The equalisation standard IEC.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasIrregularity">
-    <rdfs:label xml:lang="en">has Irregularity</rdfs:label>
-    <skos:definition xml:lang="en">An Irregularity File contains information about the Irregularities of the Audio Recording Preservation inputs.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityFile"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Irregularity"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#packagedInto">
+    <rdfs:label xml:lang="en">is packaged into</rdfs:label>
+    <skos:definition xml:lang="en">Packaging for Audio Preservation produces the Preservation Master Files and the Access Copy Files.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/packaging-for-audio-preservation/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioFile"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationMasterFiles"/>
   </owl:ObjectProperty>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionlessSpeechFeatures">
-    <rdfs:label xml:lang="en">Emotionless Speech Features</rdfs:label>
-    <skos:definition xml:lang="en">The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the features of emotionless speech.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/EmotionlessSpeechFeatures.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/EmotionlessSpeechFeatures.json"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySourceB">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource"/>
-    <rdfs:label xml:lang="en">b</rdfs:label>
-    <skos:notation>b</skos:notation>
-    <skos:definition xml:lang="en">Detected by both the Audio Analyser and the Video Analyser.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#detectedBy">
-    <rdfs:label xml:lang="en">is detected by</rdfs:label>
-    <skos:definition xml:lang="en">An Irregularity is detected by the Audio Analyser, the Video Analyser or both.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Irregularity"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource"/>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#modelOf">
+    <rdfs:label xml:lang="en">is a model of</rdfs:label>
+    <skos:definition xml:lang="en">A Model Utterance demonstrates the Emotion to be added to Emotionless Speech.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ModelUtterance"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Emotion"/>
   </owl:ObjectProperty>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeSb">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
-    <rdfs:label xml:lang="en">sb</rdfs:label>
-    <skos:notation>sb</skos:notation>
-    <skos:definition xml:lang="en">Signal backward: Instant when a recording start playback audio signal backwards. This could happen in case of incorrect signal recording or digitization.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard30">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard"/>
-    <rdfs:label xml:lang="en">30</rdfs:label>
-    <skos:notation>30</skos:notation>
-    <skos:definition xml:lang="en">30 ips.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SphericalGridResolution">
-    <rdfs:label xml:lang="en">Spherical Grid Resolution</rdfs:label>
-    <skos:definition xml:lang="en">The maximum spherical angle between any two neighbouring sampled points on a sphere.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#trainedOn">
-    <rdfs:label xml:lang="en">is trained on</rdfs:label>
-    <skos:definition xml:lang="en">The Neural Network Speech Model is trained on the Speech Segments for Modelling.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralNetworkSpeechModel"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegmentsForModelling"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ShortTimeFourierTransform">
-    <rdfs:label xml:lang="en">Short-time Fourier Transform</rdfs:label>
-    <skos:definition xml:lang="en">The Short-Time Fourier Transform (CAE-SFT) AIM: Receives Audio Object (time domain) From Spatio-Spectro-Temporal Transform Performs The SFT AIM takes Audio Objects represented in the time domain as input and outputs Audio Objects in the frequency domain. The default SFT parameters are an FFT with a Hann window of length N=2048 and an overlap size of 7/8. Produces Audio Object (frequency domain) To Spatio-Spectro-Temporal Transform</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/short-time-fourier-transform/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-SFT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/ShortTimeFourierTransform.json"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#arrayOf">
-    <rdfs:label xml:lang="en">describes</rdfs:label>
-    <skos:definition xml:lang="en">The Microphone Array Geometry gives the position and characteristics of each microphone of the array.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MicrophoneArrayGeometry"/>
-    <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Sensor"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TapeIrregularityClassification">
-    <rdfs:label xml:lang="en">Tape Irregularity Classification</rdfs:label>
-    <skos:definition xml:lang="en">Receives Irregularity File (Audio) and Audio Files from Audio Analysis for Recording. Receives Irregularity File (Video) and Irregularity Images from Video Analysis for Recording. Classifies and selects the relevant Irregularities of the Preservation Audio-Visual File and Preservation Audio File. Sends the Irregularity File related to the selected Irregularities to Tape Audio Restoration. Sends the Irregularity Files related to the selected Irregularities and the corresponding Irregularity Images to Packaging for Audio Recording.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/tape-irregularity-classification/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-TIC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/TapeIrregularityClassification.json"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechRestorationAssembly">
-    <rdfs:label xml:lang="en">Speech Restoration Assembly</rdfs:label>
-    <skos:definition xml:lang="en">Receives Damaged Segment A Damaged Segment. Damaged List The list of Damaged Segments. Synthesised Speech To be used as replacement of Damaged Segment. Produces Restored Segment The Restored Segment to be used used in lieu of Damaged Segments.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-restoration-assembly/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-SRA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechRestorationAssembly.json"/>
-    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EnhancedTransformAudio">
-    <rdfs:label xml:lang="en">Enhanced Transform Audio</rdfs:label>
-    <skos:definition xml:lang="en">Transform Audio whose samples are Enhanced Transform Audio samples.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TransformAudio"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#restoredFrom">
-    <rdfs:label xml:lang="en">is restored from</rdfs:label>
-    <skos:definition xml:lang="en">Restored Audio Files are derived from the Preservation Audio File, its speed, equalisation and reading backwards errors corrected.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#RestoredAudioFiles"/>
-    <rdfs:range rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioFile"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioAnalysisForPreservation">
-    <rdfs:label xml:lang="en">Audio Analysis for Preservation</rdfs:label>
-    <skos:definition xml:lang="en">At the start, it calculates the offset between Preservation Audio and the Audio of the Preservation Audio-Visual File. Sends Audio Irregularity File to and receives Video Irregularity Files from Video Analysis for Preservation. Extracts the Audio Files corresponding to the Irregularities identified in both Irregularity Files. Sends the Irregularity merged from the Audio and Video Irregularity Files to Tape Irregularity Classification with the corresponding Audio Files.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-analysis-for-preservation/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
-    <skos:notation>CAE-AAP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioAnalysisForPreservation.json"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-  </owl:Class>
-  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySourceA">
-    <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource"/>
-    <rdfs:label xml:lang="en">a</rdfs:label>
-    <skos:notation>a</skos:notation>
-    <skos:definition xml:lang="en">Detected by the Audio Analyser.</skos:definition>
-  </owl:NamedIndividual>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#BasicAudioSceneDescription">
-    <rdfs:label xml:lang="en">Basic Audio Scene Description</rdfs:label>
-    <skos:definition xml:lang="en">Audio Basic Scene Description (CAE-BAS): Receives Space-Time The Space-Time of the Audio Basic Scene. Audio Object A generic input Audio Object. Produces Basic Audio Scene Descriptors The Descriptors of the Basic Audio Scene. CAE-BAS describes an Audio Scene in terms of its composing Audio Objects. See CAE-ASD</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/basic-audio-scene-description/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
-    <skos:notation>CAE-BAS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/BasicAudioSceneDescription.json"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MultichannelAudioStream">
-    <rdfs:label xml:lang="en">Multichannel Audio Stream</rdfs:label>
-    <skos:definition xml:lang="en">A data structure containing Audio Objects packaged with Audio Scene Geometry.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-    <skos:relatedMatch rdf:resource="http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#AudioStream"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationImage">
-    <rdfs:label xml:lang="en">Preservation Image</rdfs:label>
-    <skos:definition xml:lang="en">A Video frame extracted from Preservation Audio-Visual File.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#RestoredAudioFiles">
+    <rdfs:label xml:lang="en">Restored Audio Files</rdfs:label>
+    <skos:definition xml:lang="en">Set of Audio Files derived from the Preservation Audio File, where potential speed, equalisation or reading backwards errors that occurred in the digitisation process have been corrected.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Representation"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MultichannelAudio">
-    <rdfs:label xml:lang="en">Multichannel Audio</rdfs:label>
-    <skos:definition xml:lang="en">A data structure containing at least 2 time-aligned interleaved Audio Channels.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationMasterFiles">
+    <rdfs:label xml:lang="en">Preservation Master Files</rdfs:label>
+    <skos:definition xml:lang="en">Set of files providing the information stored in an audio tape recording without any restoration. As soon as the original analogue recordings is no more accessible, it becomes the new item for long-term preservation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ModelUtterance">
-    <rdfs:label xml:lang="en">Model Utterance</rdfs:label>
-    <skos:definition xml:lang="en">An Audio Segment used as a model or demonstration of the Emotion to be added to Emotionless Speech in order to produce Speech with Emotion.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSegment"/>
-    <dcterms:subject xml:lang="en">EES</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegmentsForModelling">
-    <rdfs:label xml:lang="en">Speech Segments for Modelling</rdfs:label>
-    <skos:definition xml:lang="en">A set of Speech Segments used to train the Neural Network Speech Model.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioChannel">
-    <rdfs:label xml:lang="en">Audio Channel</rdfs:label>
-    <skos:definition xml:lang="en">A sequence of Audio Blocks.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-    <skos:relatedMatch rdf:resource="http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#AudioTrack"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Representation"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AccessCopyFiles">
     <rdfs:label xml:lang="en">Access Copy Files</rdfs:label>
@@ -742,28 +717,6 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
     <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Representation"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Irregularity">
-    <rdfs:label xml:lang="en">Irregularity</rdfs:label>
-    <skos:definition xml:lang="en">An event of interest to preservation in Table 26 and Table 27</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-    <skos:closeMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Event"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioFile">
-    <rdfs:label xml:lang="en">Preservation Audio File</rdfs:label>
-    <skos:definition xml:lang="en">The input Audio File resulting from the digitisation of an audio open-reel tape to be preserved and, in case, restored.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioFile"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/File"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSegment">
-    <rdfs:label xml:lang="en">Damaged Segment</rdfs:label>
-    <skos:definition xml:lang="en">A Speech Segment containing only speech (and not containing music or other sounds) which is either damaged in its entirety or contains one or more Damaged Sections specified in the Damaged List.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegment"/>
-    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedList">
     <rdfs:label xml:lang="en">Damaged List</rdfs:label>
@@ -773,20 +726,18 @@
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/DamagedList.json"/>
     <dcterms:subject xml:lang="en">SRS</dcterms:subject>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralNetworkSpeechModel">
-    <rdfs:label xml:lang="en">Neural Network Speech Model</rdfs:label>
-    <skos:definition xml:lang="en">A Neural Network Model trained on Speech Segments for Modelling and used to synthesise replacements for the entire Damaged Segment or Damaged Sections within it.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechWithEmotionFile">
+    <rdfs:label xml:lang="en">Speech With Emotion File</rdfs:label>
+    <skos:definition xml:lang="en">A Speech File containing speech with emotional features.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionEnhancedSpeech">
-    <rdfs:label xml:lang="en">Emotion Enhanced Speech</rdfs:label>
-    <skos:definition xml:lang="en">Speech carries information not only about its lexical content, but also about several other aspects including age, gender, identity, and emotional state of the speaker. Speech synthesis is evolving towards support of these aspects. In many use cases, emotional force can usefully be added to speech which by default would be neutral or emotionless, possibly with grades of a particular emotion. For instance, in a human-machine dialogue, messages conveyed by the machine can be more effective if they carry emotions appropriately related to the emotions detected in the human speaker.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
-    <skos:notation>CAE-EES</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EmotionEnhancedSpeech.json"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechFile"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioVisualFile">
+    <rdfs:label xml:lang="en">Audio-Visual File</rdfs:label>
+    <skos:definition xml:lang="en">An Audio-Visual Object having a File Transport.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <skos:relatedMatch rdf:resource="http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#MediaResource"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioVisualFile">
     <rdfs:label xml:lang="en">Preservation Audio-Visual File</rdfs:label>
@@ -795,71 +746,37 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioVisualFile"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MicrophoneArrayGeometry">
-    <rdfs:label xml:lang="en">Microphone Array Geometry</rdfs:label>
-    <skos:definition xml:lang="en">Description of the position of each microphone comprising the microphone array and specific characteristics such as microphone type, look directions, and the array type.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MultichannelAudio">
+    <rdfs:label xml:lang="en">Multichannel Audio</rdfs:label>
+    <skos:definition xml:lang="en">A data structure containing at least 2 time-aligned interleaved Audio Channels.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <skos:notation>CAE-MAG</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/MicrophoneArrayGeometry.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-    <skos:relatedMatch rdf:resource="http://www.w3.org/ns/sosa/Platform"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EditingList">
-    <rdfs:label xml:lang="en">Editing List</rdfs:label>
-    <skos:definition xml:lang="en">The description of the speed, equalisation and reading backwards corrections occurred during the restoration process.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegmentsForModelling">
+    <rdfs:label xml:lang="en">Speech Segments for Modelling</rdfs:label>
+    <skos:definition xml:lang="en">A set of Speech Segments used to train the Neural Network Speech Model.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <skos:notation>CAE-ELS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/EditingList.json"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Event"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSegment">
-    <rdfs:label xml:lang="en">Audio Segment</rdfs:label>
-    <skos:definition xml:lang="en">An Audio Block with Start Time and an End Time Labels corresponding to the time of the first and last sample of the Audio Segment, respectively.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioBlock"/>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSection">
-    <rdfs:label xml:lang="en">Damaged Section</rdfs:label>
-    <skos:definition xml:lang="en">A Speech Segment which is damaged in its entirety and is contained in a Damaged Segment.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegment"/>
     <dcterms:subject xml:lang="en">SRS</dcterms:subject>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource">
-    <rdfs:label xml:lang="en">Irregularity Source</rdfs:label>
-    <skos:definition xml:lang="en">Who detected an Irregularity.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationMasterFiles">
-    <rdfs:label xml:lang="en">Preservation Master Files</rdfs:label>
-    <skos:definition xml:lang="en">Set of files providing the information stored in an audio tape recording without any restoration. As soon as the original analogue recordings is no more accessible, it becomes the new item for long-term preservation.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#Irregularity">
+    <rdfs:label xml:lang="en">Irregularity</rdfs:label>
+    <skos:definition xml:lang="en">An event of interest to preservation in Table 26 and Table 27</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Representation"/>
+    <skos:closeMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Event"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#RestoredAudioFiles">
-    <rdfs:label xml:lang="en">Restored Audio Files</rdfs:label>
-    <skos:definition xml:lang="en">Set of Audio Files derived from the Preservation Audio File, where potential speed, equalisation or reading backwards errors that occurred in the digitisation process have been corrected.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MultichannelAudioStream">
+    <rdfs:label xml:lang="en">Multichannel Audio Stream</rdfs:label>
+    <skos:definition xml:lang="en">A data structure containing Audio Objects packaged with Audio Scene Geometry.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Representation"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+    <skos:relatedMatch rdf:resource="http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#AudioStream"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#UsefulSignal">
-    <rdfs:label xml:lang="en">Useful Signal</rdfs:label>
-    <skos:definition xml:lang="en">Digital signal resulting from the A/D conversion of the analogue signal recorded in an audio tape.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue">
+    <rdfs:label xml:lang="en">Degree value</rdfs:label>
+    <skos:definition xml:lang="en">The strength of an Emotion.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityFile">
-    <rdfs:label xml:lang="en">Irregularity File</rdfs:label>
-    <skos:definition xml:lang="en">A JSON file containing information about Irregularities of the Audio Recording Preservation inputs.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <skos:notation>CAE-IRR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+    <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard">
     <rdfs:label xml:lang="en">Speed Standard</rdfs:label>
@@ -868,24 +785,33 @@
     <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue">
-    <rdfs:label xml:lang="en">Degree value</rdfs:label>
-    <skos:definition xml:lang="en">The strength of an Emotion.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralNetworkSpeechModel">
+    <rdfs:label xml:lang="en">Neural Network Speech Model</rdfs:label>
+    <skos:definition xml:lang="en">A Neural Network Model trained on Speech Segments for Modelling and used to synthesise replacements for the entire Damaged Segment or Damaged Sections within it.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSection">
+    <rdfs:label xml:lang="en">Damaged Section</rdfs:label>
+    <skos:definition xml:lang="en">A Speech Segment which is damaged in its entirety and is contained in a Damaged Segment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegment"/>
+    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ModelUtterance">
+    <rdfs:label xml:lang="en">Model Utterance</rdfs:label>
+    <skos:definition xml:lang="en">An Audio Segment used as a model or demonstration of the Emotion to be added to Emotionless Speech in order to produce Speech with Emotion.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSegment"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityImage">
-    <rdfs:label xml:lang="en">Irregularity Image</rdfs:label>
-    <skos:definition xml:lang="en">An image corresponding to an Irregularity.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationAudioFile">
+    <rdfs:label xml:lang="en">Preservation Audio File</rdfs:label>
+    <skos:definition xml:lang="en">The input Audio File resulting from the digitisation of an audio open-reel tape to be preserved and, in case, restored.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioFile"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandard">
-    <rdfs:label xml:lang="en">Equalisation Standard</rdfs:label>
-    <skos:definition xml:lang="en">The equalisation standard of recording or digitisation (IEC 60094-1).</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
-    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/File"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType">
     <rdfs:label xml:lang="en">Irregularity Type</rdfs:label>
@@ -900,19 +826,30 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpeechObject"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TransformAudio">
-    <rdfs:label xml:lang="en">Transform Audio</rdfs:label>
-    <skos:definition xml:lang="en">An Audio Object whose data are represented in the Frequency Domain.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
-    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
-  </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechWithEmotionFile">
-    <rdfs:label xml:lang="en">Speech With Emotion File</rdfs:label>
-    <skos:definition xml:lang="en">A Speech File containing speech with emotional features.</skos:definition>
-    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechFile"/>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionEnhancedSpeech">
+    <rdfs:label xml:lang="en">Emotion Enhanced Speech</rdfs:label>
+    <skos:definition xml:lang="en">Speech carries information not only about its lexical content, but also about several other aspects including age, gender, identity, and emotional state of the speaker. Speech synthesis is evolving towards support of these aspects. In many use cases, emotional force can usefully be added to speech which by default would be neutral or emotionless, possibly with grades of a particular emotion. For instance, in a human-machine dialogue, messages conveyed by the machine can be more effective if they carry emotions appropriately related to the emotions detected in the human speaker.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <skos:notation>CAE-EES</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EmotionEnhancedSpeech.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#MicrophoneArrayGeometry">
+    <rdfs:label xml:lang="en">Microphone Array Geometry</rdfs:label>
+    <skos:definition xml:lang="en">Description of the position of each microphone comprising the microphone array and specific characteristics such as microphone type, look directions, and the array type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <skos:notation>CAE-MAG</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/MicrophoneArrayGeometry.json"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+    <skos:relatedMatch rdf:resource="http://www.w3.org/ns/sosa/Platform"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySource">
+    <rdfs:label xml:lang="en">Irregularity Source</rdfs:label>
+    <skos:definition xml:lang="en">Who detected an Irregularity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioFile">
     <rdfs:label xml:lang="en">Audio File</rdfs:label>
@@ -921,10 +858,46 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
     <skos:relatedMatch rdf:resource="http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#MediaResource"/>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioBlock">
-    <rdfs:label xml:lang="en">Audio Block</rdfs:label>
-    <skos:definition xml:lang="en">A set of consecutive Audio samples.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#UsefulSignal">
+    <rdfs:label xml:lang="en">Useful Signal</rdfs:label>
+    <skos:definition xml:lang="en">Digital signal resulting from the A/D conversion of the analogue signal recorded in an audio tape.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationImage">
+    <rdfs:label xml:lang="en">Preservation Image</rdfs:label>
+    <skos:definition xml:lang="en">A Video frame extracted from Preservation Audio-Visual File.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#TransformAudio">
+    <rdfs:label xml:lang="en">Transform Audio</rdfs:label>
+    <skos:definition xml:lang="en">An Audio Object whose data are represented in the Frequency Domain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DamagedSegment">
+    <rdfs:label xml:lang="en">Damaged Segment</rdfs:label>
+    <skos:definition xml:lang="en">A Speech Segment containing only speech (and not containing music or other sounds) which is either damaged in its entirety or contains one or more Damaged Sections specified in the Damaged List.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegment"/>
+    <dcterms:subject xml:lang="en">SRS</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EqualisationStandard">
+    <rdfs:label xml:lang="en">Equalisation Standard</rdfs:label>
+    <skos:definition xml:lang="en">The equalisation standard of recording or digitisation (IEC 60094-1).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityFile">
+    <rdfs:label xml:lang="en">Irregularity File</rdfs:label>
+    <skos:definition xml:lang="en">A JSON file containing information about Irregularities of the Audio Recording Preservation inputs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <skos:notation>CAE-IRR</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechFile">
     <rdfs:label xml:lang="en">Speech File</rdfs:label>
@@ -939,10 +912,37 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegment"/>
     <dcterms:subject xml:lang="en">SRS</dcterms:subject>
   </owl:Class>
-  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioVisualFile">
-    <rdfs:label xml:lang="en">Audio-Visual File</rdfs:label>
-    <skos:definition xml:lang="en">An Audio-Visual Object having a File Transport.</skos:definition>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EditingList">
+    <rdfs:label xml:lang="en">Editing List</rdfs:label>
+    <skos:definition xml:lang="en">The description of the speed, equalisation and reading backwards corrections occurred during the restoration process.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
-    <skos:relatedMatch rdf:resource="http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#MediaResource"/>
+    <skos:notation>CAE-ELS</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/EditingList.json"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+    <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Event"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityImage">
+    <rdfs:label xml:lang="en">Irregularity Image</rdfs:label>
+    <skos:definition xml:lang="en">An image corresponding to an Irregularity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">ARP</dcterms:subject>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSegment">
+    <rdfs:label xml:lang="en">Audio Segment</rdfs:label>
+    <skos:definition xml:lang="en">An Audio Block with Start Time and an End Time Labels corresponding to the time of the first and last sample of the Audio Segment, respectively.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioBlock"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioBlock">
+    <rdfs:label xml:lang="en">Audio Block</rdfs:label>
+    <skos:definition xml:lang="en">A set of consecutive Audio samples.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioChannel">
+    <rdfs:label xml:lang="en">Audio Channel</rdfs:label>
+    <skos:definition xml:lang="en">A sequence of Audio Blocks.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
+    <dcterms:subject xml:lang="en">EAE</dcterms:subject>
+    <skos:relatedMatch rdf:resource="http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#AudioTrack"/>
   </owl:Class>
 </rdf:RDF>

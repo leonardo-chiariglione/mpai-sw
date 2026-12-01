@@ -2564,3 +2564,6 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 ## The Services folders (2026-12-01)
 - The user created services/mkg, services/ontologies and services/schemas on the web host. Locally: D:\AI\schemas -> D:\AI\Services\schemas, D:\AI\ontologies -> D:\AI\Services\ontologies, the MKG web pages (D:\AI\schemas\mkg) -> D:\AI\Services\mkg (git mv). D:\AI\MKG (scripts and graph) unchanged.
 - 50 files of code now name the new folders (C# Path.Combine(root, "Services", "schemas"), Python joins, the XRV project file, build_viewer.py --public writes to Services\mkg, the ontology scripts' ROOT one level higher).
+
+## 2026-12-01 CAE-USC V2.5 Ontology page: column widths proportional to characters
+- Page 48346: in each of its 7 tables the width of each column is proportional to the number of characters in it (heading plus cell text, markup excluded); table-layout fixed. make_cae_usc_ontology.py does it (table()). No change of content.
