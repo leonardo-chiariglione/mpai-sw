@@ -418,6 +418,16 @@ public sealed class JsiAimProcessor : IAimProcessor
                 if (_matchSets.Count > 0 && IdOf(completed) is { Length: > 0 } sceneCommand) _awaiting[sceneCommand] = new Dictionary<string, string>(_matchSets);
                 return (completed, null);
             }
+            // UNDERSTOOD, BUT A VALUE THE SCHEMA DOES NOT ALLOW (2026-12-01, the grammar test: "absorption to 90", "doppler direct sound factor 2" were answered "I did not understand"):
+            // the person is told which value and why - the last name of the place in the command, and the schema's words.
+            // a bound of a number (not the "should be string" of the other branches of a oneOf, which say nothing to the person)
+            if (violated.FirstOrDefault(v => Regex.IsMatch(v, @"\b(?:maximum|minimum|at most|at least|less than|greater than|exclusive)\b", RegexOptions.IgnoreCase)) is { } outOfRange)
+            {
+                var m = Regex.Match(outOfRange.Trim(), @"^(?<path>\S+)\s+(?<why>.+)$");
+                var field = m.Success ? m.Groups["path"].Value.Split('/', StringSplitOptions.RemoveEmptyEntries).LastOrDefault(p => !p.All(char.IsDigit)) : null;
+                var plain = field is null ? outOfRange.Trim() : Regex.Replace(field, "(?<=[a-z])(?=[A-Z])", " ").ToLowerInvariant() + ": " + m.Groups["why"].Value.Trim().TrimEnd('.');
+                return (null, Said("I understood, but that value cannot be used - " + plain + "."));
+            }
         }
 
         // WHAT THE GRAMMAR DID NOT MATCH, AND IS NOT FOR THE MODEL: a request that needs something it does not give is asked for, and one that says nothing the application knows is not guessed at.

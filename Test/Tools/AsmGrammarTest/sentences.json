@@ -554,7 +554,7 @@
   "kind": "sound",
   "names": "Members",
   "form": "full",
-  "sentence": "set the start time of the violin is1 second4 second",
+  "sentence": "set the start time of the violin is 1 second 4 second",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -563,7 +563,7 @@
   "kind": "sound",
   "names": "Members",
   "form": "short",
-  "sentence": "start of violin is14",
+  "sentence": "start of violin is 1 to 4",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -572,7 +572,7 @@
   "kind": "speech",
   "names": "Members",
   "form": "full",
-  "sentence": "set the start time of the speech1 is1 second4 second",
+  "sentence": "set the start time of the speech1 is 1 second 4 second",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -581,7 +581,7 @@
   "kind": "speech",
   "names": "Members",
   "form": "short",
-  "sentence": "start of speech1 is14",
+  "sentence": "start of speech1 is 1 to 4",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -590,7 +590,7 @@
   "kind": "sound",
   "names": "Members",
   "form": "full",
-  "sentence": "set the end time of the violin is4 second1 second",
+  "sentence": "set the end time of the violin is 4 second 1 second",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -599,7 +599,7 @@
   "kind": "sound",
   "names": "Members",
   "form": "short",
-  "sentence": "end of violin is41",
+  "sentence": "end of violin is 4 to 1",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -608,7 +608,7 @@
   "kind": "speech",
   "names": "Members",
   "form": "full",
-  "sentence": "set the end time of the speech1 is4 second1 second",
+  "sentence": "set the end time of the speech1 is 4 second 1 second",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -617,7 +617,7 @@
   "kind": "speech",
   "names": "Members",
   "form": "short",
-  "sentence": "end of speech1 is41",
+  "sentence": "end of speech1 is 4 to 1",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -626,7 +626,7 @@
   "kind": "sound",
   "names": "Members",
   "form": "full",
-  "sentence": "set the violin duration1 second4 second",
+  "sentence": "set the violin duration 1 second 4 second",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -635,7 +635,7 @@
   "kind": "sound",
   "names": "Members",
   "form": "short",
-  "sentence": "violin duration14",
+  "sentence": "violin duration 1 to 4",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -644,7 +644,7 @@
   "kind": "speech",
   "names": "Members",
   "form": "full",
-  "sentence": "set the speech1 duration1 second4 second",
+  "sentence": "set the speech1 duration 1 second 4 second",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -653,7 +653,7 @@
   "kind": "speech",
   "names": "Members",
   "form": "short",
-  "sentence": "speech1 duration14",
+  "sentence": "speech1 duration 1 to 4",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -662,7 +662,7 @@
   "kind": "sound",
   "names": "Members",
   "form": "full",
-  "sentence": "set the violin last start1 second4 second",
+  "sentence": "set the violin last start 1 second 4 second",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -671,7 +671,7 @@
   "kind": "sound",
   "names": "Members",
   "form": "short",
-  "sentence": "violin start14",
+  "sentence": "violin start 1 to 4",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -680,7 +680,7 @@
   "kind": "speech",
   "names": "Members",
   "form": "full",
-  "sentence": "set the speech1 last start1 second4 second",
+  "sentence": "set the speech1 last start 1 second 4 second",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -689,7 +689,7 @@
   "kind": "speech",
   "names": "Members",
   "form": "short",
-  "sentence": "speech1 start14",
+  "sentence": "speech1 start 1 to 4",
   "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{s}\", \"EndTime\": \"{e}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
  },
  {
@@ -2966,7 +2966,7 @@
   "kind": "none",
   "names": null,
   "form": "full",
-  "sentence": "please play it on the 5x1 output",
+  "sentence": "please play it on the 5.1 output",
   "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"RenderingMode\": \"Multichannel\", \"ChannelCount\": 6}}}"
  },
  {
@@ -2975,7 +2975,7 @@
   "kind": "none",
   "names": null,
   "form": "short",
-  "sentence": "play 5x1",
+  "sentence": "play 5.1",
   "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"RenderingMode\": \"Multichannel\", \"ChannelCount\": 6}}}"
  },
  {
@@ -2984,7 +2984,7 @@
   "kind": "none",
   "names": null,
   "form": "full",
-  "sentence": "please play it on the 7x1 output",
+  "sentence": "please play it on the 7.1 output",
   "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"RenderingMode\": \"Multichannel\", \"ChannelCount\": 8}}}"
  },
  {
@@ -2993,7 +2993,7 @@
   "kind": "none",
   "names": null,
   "form": "short",
-  "sentence": "play 7x1",
+  "sentence": "play 7.1",
   "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"RenderingMode\": \"Multichannel\", \"ChannelCount\": 8}}}"
  },
  {
@@ -4370,7 +4370,7 @@
   "kind": "none",
   "names": null,
   "form": "full",
-  "sentence": "place square room4 metre by 3",
+  "sentence": "place square room 4 metre by 3",
   "command": "{\"UserCommandRQ\": {\"AddedObjects\": {\"ObjectID\": \"{scene}\", \"Objects\": []}, \"ClosedSpace\": [{\"Shape\": [{\"SimpleLocationData\": [{\"RightParallelepiped\": {\"Header\": \"OSD-RPP-V1.5\", \"RightParallelepipedID\": \"room\", \"Dimensions\": \"3D\", \"CartPositions\": [[\"{x0}\", \"{y0}\", 0], [\"{x1}\", \"{y0}\", 0], [\"{x0}\", \""
  },
  {
@@ -4379,7 +4379,7 @@
   "kind": "none",
   "names": null,
   "form": "short",
-  "sentence": "place room4 by 3",
+  "sentence": "place room 4 by 3",
   "command": "{\"UserCommandRQ\": {\"AddedObjects\": {\"ObjectID\": \"{scene}\", \"Objects\": []}, \"ClosedSpace\": [{\"Shape\": [{\"SimpleLocationData\": [{\"RightParallelepiped\": {\"Header\": \"OSD-RPP-V1.5\", \"RightParallelepipedID\": \"room\", \"Dimensions\": \"3D\", \"CartPositions\": [[\"{x0}\", \"{y0}\", 0], [\"{x1}\", \"{y0}\", 0], [\"{x0}\", \""
  },
  {

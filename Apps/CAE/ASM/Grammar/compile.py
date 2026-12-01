@@ -326,16 +326,19 @@ def remove_delete():
     emit({'Pattern': '(?:' + V['Delete'] + ') (?:the )?(?<name>.+?)(?: from the (?:store|storage|library))?', 'Names': {'name': 'Kept'},
           'Command': {'UserCommandRQ': {'DeletedObjects': {'Objects': [{'ObjectID': '{name}'}]}}}})
 
+NOT_FROM = '(?<! from the)(?<! from)(?<! out of the)(?<! out of)'
+
 def delete_scene():
     """"delete the scene party": a scene the Module keeps (a sound is never named by 'scene')."""
     emit({'Pattern': '(?:' + V['Delete'] + ') (?:the |my )?(?:scene|room) (?:called |named )?(?<sname>.+?)', 'Raw': ['sname'],
           'Command': {'UserCommandRQ': {'DeletedObjects': {'Objects': [{'ObjectID': '{sname}'}]}}}})
-    emit({'Pattern': '(?:' + V['Delete'] + ') (?:the |my )?(?<sname>.+?) (?:scene|room)', 'Raw': ['sname'],
+    # NOT A NAME THAT ENDS IN "FROM (THE)" (2026-12-01, the grammar test: "remove violin from the scene" deleted a scene called "violin from the"): that is a sound taken out of the scene
+    emit({'Pattern': '(?:' + V['Delete'] + ') (?:the |my )?(?<sname>.+?)' + NOT_FROM + ' (?:scene|room)', 'Raw': ['sname'],
           'Command': {'UserCommandRQ': {'DeletedObjects': {'Objects': [{'ObjectID': '{sname}'}]}}}})
     # "remove the Guitar-Piano scene": with the word scene, remove means delete (a sound is removed from the scene by its name, with no word scene)
     emit({'Pattern': '(?:' + V['Remove'] + ') (?:the |my )?scene (?:called |named )?(?<sname>.+?)', 'Raw': ['sname'],
           'Command': {'UserCommandRQ': {'DeletedObjects': {'Objects': [{'ObjectID': '{sname}'}]}}}})
-    emit({'Pattern': '(?:' + V['Remove'] + ') (?:the |my )?(?<sname>.+?) scene', 'Raw': ['sname'],
+    emit({'Pattern': '(?:' + V['Remove'] + ') (?:the |my )?(?<sname>.+?)' + NOT_FROM + ' scene', 'Raw': ['sname'],
           'Command': {'UserCommandRQ': {'DeletedObjects': {'Objects': [{'ObjectID': '{sname}'}]}}}})
 
 def rename_object():

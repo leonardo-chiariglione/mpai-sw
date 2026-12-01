@@ -276,7 +276,10 @@ public sealed class AucAim : PgmAim
                     _toRequest.Enqueue((kind, pa, _avatar)); given = true;
                 }
                 else _toRequest.Enqueue((kind, pa, av));
-            if (!given) _toRequest.Enqueue(("MM-Animate", Animate(_avatar, null), _avatar));
+            // NO WALK AND NO ITEM CHANGED, NO MOTION (2026-12-01, "make it do only what I ask": after "tell me that somebody rang" the Persona was animated with a motion of
+            // nothing). The motion goes with a change of an Item - the gesture towards it (the doors pointed at as they open) - and is not sent when the Process Actions are only
+            // a sound played or words told to the human. Words to be said come after, in a Portable Avatar of their own.
+            if (!given && queued.Any(q => q.Item1 == "Property Change")) _toRequest.Enqueue(("MM-Animate", Animate(_avatar, null), _avatar));
         }
         else _toRequest.Enqueue(("MM-Animate", Animate(_avatar, null), _avatar));
         _avatar = null;

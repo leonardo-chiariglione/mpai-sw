@@ -73,6 +73,13 @@ def verdict(row, b, before_scene):
 # A Basic Speech Object (OSD V1.5) has no Level and no DeviceID; it has a name, Parent Objects, a User PoV, a Percept Status, a time and DescrMetadata.
 def adjudicate(row, a):
     kind, s = row.get('kind'), row['sentence'].lower()
+    # the answers made on 2026-12-01 (the fixes of the errors of the first run)
+    if 'that value cannot be used' in a: return 'REFUSED', 'holds: the value the sentence gives is outside what the schema allows, and the answer says which and why'
+    if 'not a feature of a Basic Speech Object' in a and kind == 'speech': return 'REFUSED', 'holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile'
+    if 'That is not a speech segment' in a:
+        return ('REFUSED', 'holds: a sound is not speech, and only speech is translated') if kind != 'speech' else ('ERROR', 'the reason does not hold: speech1 is a speech segment')
+    if 'There is nothing of that name' in a:
+        return ('ERROR', 'the reason does not hold: violin and speech1 are kept') if re.search(r'(violin|speech1)', s) and row['group'] not in ('NamedScene', 'OpenedScene', 'NewScene') else ('REFUSED', 'holds: nothing is called that')
     if 'speech is translated by Speech Object Editing; no such Basic Speech Object' in a:
         return ('ERROR', 'the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)') if kind == 'sound' else \
                ('ERROR', 'the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says "no such Basic Speech Object"')
@@ -96,12 +103,18 @@ def main():
         rows = json.load(open(os.path.join(RUN, name + '.rows.json'), encoding='utf-8'))
         bs = blocks(dump)
         says = [b for b in bs if b['line'].startswith('say ')]
-        setup_says = len([1 for b in bs if b['line'].startswith('say ')]) - len(rows)
+        # the says of the rows, in order: the SETUP before them and the "undo that" after a sentence that changes the names are not judged (2026-12-01)
+        first = next((i for i, b in enumerate(says) if rows and b['line'] == 'say ' + rows[0]['sentence']), len(says))
+        mine, j = [], first
+        for row in rows:
+            while j < len(says) and says[j]['line'] != 'say ' + row['sentence']: j += 1
+            mine.append(j); j += 1
+        setup_says = first
         log = open(os.path.join(RUN, name + '.log.txt'), encoding='utf-8', errors='replace').read().splitlines() if os.path.exists(os.path.join(RUN, name + '.log.txt')) else []
         prev_scene = says[setup_says - 1]['scene'] if setup_says > 0 else ''
         for k, row in enumerate(rows):
-            if setup_says + k >= len(says): judged.append((row, 'ERROR', 'not said (the chunk stopped)', {}, [])); continue
-            b = says[setup_says + k]
+            if mine[k] >= len(says): judged.append((row, 'ERROR', 'not said (the chunk stopped)', {}, [])); continue
+            b = says[mine[k]]
             v, why = verdict(row, b, prev_scene)
             prev_scene = b['scene'] or prev_scene
             lines = []

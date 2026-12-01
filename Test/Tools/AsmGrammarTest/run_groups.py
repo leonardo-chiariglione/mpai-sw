@@ -20,6 +20,22 @@ CHUNK = 120
 SETUP = ['mode text', f'load violin {SOUND}', 'wait 3', f'loadspeech speech1 {SPEECH}', 'wait 3', 'say what is in the scene', 'say make a room 6 by 4 metres',
          'say put violin at x 1 y 2', 'say put speech1 at x -1 y 2', 'say what is in the scene']
 
+# A SENTENCE THAT CHANGES WHAT THE NAMES NAME - a rename, a deletion, a translation (the translation takes the original's place), a scene made, opened, saved or taken out - is followed by
+# "undo that", which the judge does not judge: the sentences after it find the scene as SETUP made it.
+UNDO = 'undo that'
+CHANGING = {'DeletedObjects', 'TranslatedObjects', 'NamedScene', 'NewScene', 'OpenedScene', 'RemovedObjects'}
+def changes_the_names(row):
+    return row['group'] in CHANGING or (row['group'] in ('ChangedObjects', 'ModifiedObjects') and ('name' in row['sentence'] or 'rename' in row['sentence']))
+
+# A DELETION OF THE SOUND OR THE SPEECH SEGMENT is not undone (a deleted object is gone): it is loaded again and put where SETUP put it.
+def restore(row):
+    words = row['sentence'].split()
+    if row['group'] == 'DeletedObjects' and 'violin' in words: return [f'load violin {SOUND}', 'wait 3', 'say put violin at x 1 y 2']
+    if row['group'] == 'DeletedObjects' and 'speech1' in words: return [f'loadspeech speech1 {SPEECH}', 'wait 3', 'say put speech1 at x -1 y 2']
+    # a translation takes the original's place (the window takes it out and puts the translation where it was): the original is put back; a sound is not translated
+    if row['group'] == 'TranslatedObjects': return ['say put speech1 at x -1 y 2'] if 'speech1' in words else []
+    return ['say ' + UNDO] if changes_the_names(row) else []
+
 def chunks(rows):
     order = []
     for r in rows:
@@ -39,12 +55,16 @@ def main():
         script = os.path.join(RUN, name + '.txt')
         if os.path.exists(script + '.dump.txt'): print(name, 'done before'); continue
         with open(script, 'w', encoding='utf-8') as f:
-            f.write('\n'.join(SETUP + ['say ' + r['sentence'] for r in part]) + '\n')
+            lines = []
+            for r in part:
+                lines.append('say ' + r['sentence'])
+                lines.extend(restore(r))      # the scene as it was, for the sentences after (2026-12-01: "rename violin as x" made every later "violin" fail)
+            f.write('\n'.join(SETUP + lines) + '\n')
         json.dump(part, open(os.path.join(RUN, name + '.rows.json'), 'w', encoding='utf-8'), indent=1)
         start = os.path.getsize(LOG) if os.path.exists(LOG) else 0
         t = time.time()
         try:
-            subprocess.run([UA, '--controller', url, '--script', script], cwd=ROOT, timeout=120 + 100 * (len(part) + len(SETUP)))
+            subprocess.run([UA, '--controller', url, '--script', script], cwd=ROOT, timeout=120 + 100 * (len(lines) + len(SETUP)))
         except subprocess.TimeoutExpired:
             print(name, 'TIMEOUT')
         with open(LOG, 'rb') as f:

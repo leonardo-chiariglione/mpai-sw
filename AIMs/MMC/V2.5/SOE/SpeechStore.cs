@@ -154,13 +154,16 @@ public static class SpeechStore
 
     // The same Basic Speech Object with some of its fields changed.
     public static BasicSpeechObject With(BasicSpeechObject s, string? id = null, PointOfView? userPoV = null,
-                                         SpaceTime? spaceTime = null, SpeechQualifier? qualifier = null) => new()
+                                         SpaceTime? spaceTime = null, SpeechQualifier? qualifier = null,
+                                         SimpleTime? time = null, string? descrMetadata = null, List<ParentObjectRef>? parents = null, bool? perceptStatus = null) => new()
     {
         MInstanceID = s.MInstanceID, UEnvironmentID = s.UEnvironmentID,
-        BasicSpeechObjectID = id ?? s.BasicSpeechObjectID, BasicSpeechObjectTime = s.BasicSpeechObjectTime,
+        BasicSpeechObjectID = id ?? s.BasicSpeechObjectID, BasicSpeechObjectTime = time ?? s.BasicSpeechObjectTime,
         BasicSpeechObjectSpaceTime = spaceTime ?? s.BasicSpeechObjectSpaceTime,
         Data = s.Data, SpeechQualifier = qualifier ?? s.SpeechQualifier, UserPoV = userPoV ?? s.UserPoV,
-        DataXMData = s.DataXMData, DescrMetadata = s.DescrMetadata
+        ParentObjects = parents ?? s.ParentObjects,
+        BasicSpeechObjectProperties = perceptStatus is { } seen ? new BasicSpeechObjectProperties { PerceptStatus = seen } : s.BasicSpeechObjectProperties,
+        DataXMData = s.DataXMData, DescrMetadata = descrMetadata ?? s.DescrMetadata
     };
 
     // Puts a Basic Speech Object the Module keeps back where it is, under its name: a Speech Object is edited in place.

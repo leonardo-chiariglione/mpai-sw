@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Text;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -269,12 +270,39 @@ public sealed class SoeAimProcessor : IAimProcessor
                 if (entry.Qualifier is { } q && System.Text.Json.JsonSerializer.Serialize(q) is var qJson &&
                     System.Text.Json.Nodes.JsonNode.Parse(qJson)?["Header"]?.GetValue<string>() == SpeechQualifierHeader)
                     qualifier = MpaiJson.FromJson<SpeechQualifier>(qJson);
-                if (qualifier is null && entry.SpatialAttitude is null) { report.Failed("ChangedObjects", id, "nothing to change: a Speech Qualifier or a Spatial Attitude is required"); continue; }
+                // THE FEATURES OF A BASIC SPEECH OBJECT (2026-12-01, the grammar test: 32 refused): besides its Speech Qualifier and Spatial Attitude, its name, time, point of view, parent
+                // Objects, percept status and description, as the schema has them. Level, DeviceID, the Audio Qualifier and the Acoustic Profile are not features of a speech segment.
+                var notOfSpeech = new List<string>();
+                if (entry.Level is not null) notOfSpeech.Add("Level");
+                if (entry.DeviceID is not null) notOfSpeech.Add("DeviceID");
+                if (entry.AudioQualifier is not null) notOfSpeech.Add("AudioQualifier");
+                if (entry.AcousticProfile is not null) notOfSpeech.Add("AcousticProfile");
+                if (notOfSpeech.Count > 0) { report.Failed("ChangedObjects", id, $"{string.Join(", ", notOfSpeech)} {(notOfSpeech.Count == 1 ? "is" : "are")} not a feature of a Basic Speech Object"); continue; }
+                var newName = NameBook.Clean(entry.Name);
+                if (entry.Name is not null && newName is null) { report.Failed("ChangedObjects", id, "Name: the new name is empty"); continue; }
+                if (newName is not null && newName != id && SpeechStore.Holds(_store, newName)) { report.Failed("ChangedObjects", id, $"Name: {newName} is the name of another Speech Object"); continue; }
+                var changesSomething = qualifier is not null || entry.SpatialAttitude is not null || newName is not null || entry.Time is not null || entry.UserPoV is not null
+                                       || entry.ParentAudioObjectIDs is not null || entry.PerceptStatus is not null || entry.DescrMetadata is not null;
+                if (!changesSomething) { report.Failed("ChangedObjects", id, "nothing to change: a feature of a Basic Speech Object is required"); continue; }
                 if (entry.SpatialAttitude is not null && Amounts.PlaceProblem(entry.SpatialAttitude) is { } problem) { report.Failed("ChangedObjects", id, problem); continue; }
                 Keep(speech);
-                SpeechStore.Put(_store, SpeechStore.With(speech, qualifier: qualifier,
-                    spaceTime: entry.SpatialAttitude is null ? null : new SpaceTime { SpatialAttitude1 = entry.SpatialAttitude }));
-                report.Done("ChangedObjects", id, id);
+                var edited = SpeechStore.With(speech, qualifier: qualifier,
+                    spaceTime: entry.SpatialAttitude is null ? null : new SpaceTime { SpatialAttitude1 = entry.SpatialAttitude },
+                    userPoV: entry.UserPoV, time: entry.Time, descrMetadata: entry.DescrMetadata, perceptStatus: entry.PerceptStatus,
+                    parents: entry.ParentAudioObjectIDs?.Select(p => new ParentObjectRef { ParentObjectID = p }).ToList());
+                if (newName is not null && newName != id)
+                {
+                    // A NEW NAME: kept under it, and the old name is no longer kept (Speech Scene Editing renames the member of its Scene in the same command).
+                    _store.Put(Kinds.BasicSpeechObject, newName, 1, Encoding.UTF8.GetBytes(MpaiJson.ToJson(SpeechStore.With(edited, id: newName))));
+                    _store.Delete(Kinds.BasicSpeechObject, id!);
+                    if (_open == id) _open = newName;
+                    report.Done("ChangedObjects", id, newName);
+                }
+                else
+                {
+                    SpeechStore.Put(_store, edited);
+                    report.Done("ChangedObjects", id, id);
+                }
             }
 
         if (data.TranslatedObjects is { Objects.Count: > 0 } translated)

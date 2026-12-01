@@ -36,6 +36,27 @@ public static class UserCommandMerge
         }
         // An AIM that declines a whole action - one that names no Object (an AIM that has nothing to do with it says so) - is not heard when another AIM did that action.
         actions.RemoveAll(a => (a.ObjectID is null && a.Outcome != "Done" || a.Outcome == "NotSupported") && actions.Any(d => d.Action == a.Action && d.Outcome == "Done"));
+        // ONE REASON FOR AN ACTION NOT DONE (2026-12-01, the grammar test: 52 answers joined the refusals of two AIMs, "speech is translated by Speech Object Editing; no such Basic Speech
+        // Object"). The AIMs that say "not mine" often name the Scene, not the Object, so their answer is in a group of its own: for each Action, a "not mine" is not told when another AIM
+        // did the Action or gave a reason of its own; when all said "not mine", one is told - the one about the Object ("no such ..."), else the first.
+        foreach (var action in actions.Select(a => a.Action).Distinct().ToList())
+        {
+            var same = actions.Where(a => a.Action == action).ToList();
+            if (same.Count < 2) continue;
+            if (same.Any(a => a.Outcome == "Done" || Rank(a) < 3)) { actions.RemoveAll(a => a.Action == action && a.Outcome != "Done" && Rank(a) == 3); continue; }
+            var keep = same.FirstOrDefault(a => (a.Reason ?? "").StartsWith("no such", StringComparison.Ordinal)) ?? same[0];
+            actions.RemoveAll(a => a.Action == action && !ReferenceEquals(a, keep));
+        }
+        // NOTHING OF THAT NAME (2026-12-01): when every AIM that keeps a kind of Object says it has no such Object ("no such Basic Audio Object; no such Basic Speech Object"), there is
+        // nothing of that name at all: said once, as that.
+        foreach (var action in actions.Select(a => a.Action).Distinct().ToList())
+        {
+            var same = actions.Where(a => a.Action == action).ToList();
+            if (same.Count < 2 || same.Any(a => a.Outcome == "Done") || !same.All(a => (a.Reason ?? "").StartsWith("no such", StringComparison.Ordinal))) continue;
+            var objectId = same.Select(a => a.ObjectID).FirstOrDefault(o => o is not null);
+            actions.RemoveAll(a => a.Action == action);
+            actions.Add(new ReportAction { Action = action, ObjectID = objectId, Outcome = "Failed", Reason = "nothing of that name is kept" });
+        }
         var listed = answers.SelectMany(a => a.UserCommandRS?.ListedObjects ?? []).ToList();
         return new UserCommand
         {

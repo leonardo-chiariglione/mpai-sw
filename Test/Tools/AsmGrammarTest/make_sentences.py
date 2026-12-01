@@ -59,7 +59,7 @@ def expand(pattern, full, name):
         for op, av in items:
             if op is sre.LITERAL: out.append(chr(av))
             elif op is sre.NOT_LITERAL: out.append('x')
-            elif op is sre.ANY: out.append('x')
+            elif op is sre.ANY: out.append('.' if out and out[-1][-1:].isdigit() else 'x')     # "5.1": the dot of a number, not a letter (2026-12-01: "5x1")
             elif op is sre.IN:
                 lits = [a for o, a in av if o is sre.LITERAL]
                 out.append(chr(lits[0]) if lits else 'a')
@@ -86,7 +86,11 @@ def expand(pattern, full, name):
     # the numbers, judged by the words before each
     while '\x00' in s:
         i = s.index('\x00'); j = s.index('\x00', i + 1)
-        s = s[:i] + value(s[i + 1:j], s[:i]) + s[j + 1:]
+        v = value(s[i + 1:j], s[:i])
+        # NEVER TWO NUMBERS SIDE BY SIDE, NOR A NUMBER GLUED TO A WORD (2026-12-01: "start of violin is14" was read as one number 14, not 1 and 4): "1 to 4", "is 1"
+        if s[:i] and s[i - 1].isdigit(): v = ' to ' + v
+        elif s[:i] and s[i - 1].isalpha(): v = ' ' + v
+        s = s[:i] + v + s[j + 1:]
     return re.sub(r'\s+', ' ', s).strip()
 
 def group_of(rule):

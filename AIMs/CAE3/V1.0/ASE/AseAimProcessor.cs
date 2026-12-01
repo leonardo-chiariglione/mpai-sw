@@ -335,6 +335,15 @@ public sealed class AseAimProcessor : IAimProcessor
         if (data.ChangedObjects is { Objects.Count: > 0 } changed)
             foreach (var entry in changed.Objects)
             {
+                // A SOUND RENAMED (2026-12-01): Audio Object Editing keeps it under the new name; the member of the open Scene follows, in the same command - whichever of the two AIMs acts
+                // first (the old name kept and the new one free, which Audio Object Editing then takes; or the new one kept and the old one gone). A taken name is numbered there, and
+                // that is not followed here: the member is renamed by hand.
+                if (NameBook.Clean(entry.Name) is { } renamed && IdOf(entry.ObjectID) is { } oldName && renamed != oldName && _ase.PlacementOf(_open!, oldName) is not null)
+                {
+                    var oldKept = _ase.KeptObject(oldName) is not null; var newKept = _ase.KeptObject(renamed) is not null;
+                    var willBe = oldKept != newKept || oldKept && newKept && _ase.SameSound(oldName, renamed);
+                    if (willBe && _ase.RenameInBasicScene(_open!, oldName, renamed) is { } result) _open = result.AssetId;
+                }
                 if (entry.SpatialAttitude is null && entry.HasFeature) { report.NotSupported("ChangedObjects", IdOf(entry.ObjectID), "the features of an Object are Audio Object Editing's; here, where an Object is in the Scene"); continue; }
                 Place("ChangedObjects", IdOf(entry.ObjectID), entry.SpatialAttitude, report);
             }

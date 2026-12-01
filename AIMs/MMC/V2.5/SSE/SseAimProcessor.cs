@@ -238,6 +238,10 @@ public sealed class SseAimProcessor : IAimProcessor
         var listener = data.UserPoV ?? pov;
 
         if (data.ListedObjects is { } listing) List(listing, report);
+        // PLAYING A SPEECH SEGMENT OF THE SCENE (2026-12-01: "play speech1" was answered "That sound is not in the scene" by Audio Scene Editing, which holds the sounds only). The Module
+        // does not play: it says the speech segment is a member of the open Speech Scene; for anything else it says nothing, and Audio Scene Editing answers.
+        if (NameBook.Clean(IdOf(data.DeliveredObject)) is { } toPlay && Load(_open)?.BasicSpeechSceneItems.Any(i => i.SpeechObject?.BasicSpeechObjectID == toPlay) == true)
+            report.Done("DeliveredObject", toPlay);
         { var gone = Deletions.Apply(data, Delete, "Speech Scene", report); if (_open is not null && gone.Contains(_open)) _open = null; }
         // THE SCENE THE PERSON NAMES OR OPENS IS ONE SCENE, of sounds and speech alike (2026-11-30: "save scene as Music-Speech" named the Audio Scene only; the Speech Scene kept its old
         // name, was not saved, and its speech was deleted at the next start). The Speech Scene open is given the same name; a scene opened by name opens the Speech Scene of that name,
@@ -321,6 +325,16 @@ public sealed class SseAimProcessor : IAimProcessor
         if (data.ChangedObjects is { Objects.Count: > 0 } changes)
             foreach (var entry in changes.Objects)
             {
+                // A SPEECH SEGMENT RENAMED (2026-12-01): Speech Object Editing keeps it under the new name when the name is free; the member of the Scene follows, in the same command -
+                // whichever of the two AIMs acts first (the old name still kept and the new one free, or the new one kept and the old one gone).
+                if (NameBook.Clean(entry.Name) is { } renamed && IdOf(entry.ObjectID) is { } oldName && renamed != oldName && items.FindIndex(i => i.SpeechObject?.BasicSpeechObjectID == oldName) is var at && at >= 0)
+                {
+                    // both kept with the same speech: Speech Object Editing is between writing the new name and deleting the old one (the AIMs run at once)
+                    bool SameSpeech() => SpeechStore.Get(_store, oldName) is { } a && SpeechStore.Get(_store, renamed) is { } b && a.Data.AsSpan().SequenceEqual(b.Data);
+                    var oldKept = SpeechStore.Holds(_store, oldName); var newKept = SpeechStore.Holds(_store, renamed);
+                    var willBe = oldKept != newKept || oldKept && newKept && SameSpeech();
+                    if (willBe) { var i = items[at]; items[at] = new BasicSpeechSceneItem { ObjectSpaceTime = i.ObjectSpaceTime, UserPoV = i.UserPoV, SpeechObject = new BasicSpeechObject { BasicSpeechObjectID = renamed } }; changed = true; }
+                }
                 if (entry.SpatialAttitude is null && entry.HasFeature) { report.NotSupported("ChangedObjects", IdOf(entry.ObjectID), "the features of an Object are Audio Object Editing's; here, where an Object is in the Scene"); continue; }
                 if (Amounts.PlaceProblem(entry.SpatialAttitude) is { } problem) { report.Failed("ChangedObjects", IdOf(entry.ObjectID), problem); continue; }
                 Replace("ChangedObjects", entry.ObjectID, i => At(i, entry.SpatialAttitude));
@@ -407,7 +421,7 @@ public sealed class SseAimProcessor : IAimProcessor
                 MemberObjectIDs = items?.Select(i => i.SpeechObject?.BasicSpeechObjectID).Where(n => !string.IsNullOrEmpty(n)).Select(n => n!).ToList(),
                 ObjectCount = named is null ? null : items?.Count,
                 Members = named is null || items is null ? null
-                    : items.Select(i => new ListedMember { ObjectID = i.SpeechObject?.BasicSpeechObjectID ?? "", PoV = i.ObjectSpaceTime?.SpatialAttitude1 }).ToList()
+                    : items.Select(i => new ListedMember { ObjectID = i.SpeechObject?.BasicSpeechObjectID ?? "", PoV = i.ObjectSpaceTime?.SpatialAttitude1, Time = i.ObjectSpaceTime?.Time is { SimpleTimeData.Count: > 0 } t ? t : null }).ToList()
             };
         }).ToList();
 

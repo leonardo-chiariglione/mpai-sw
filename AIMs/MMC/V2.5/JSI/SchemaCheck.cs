@@ -104,7 +104,7 @@ public sealed class SchemaCheck
 
     private static void Describe(EvaluationResults r, StringBuilder into, int depth)
     {
-        if (depth > 4) return;
+        if (depth > 12) return;          // deep enough to reach the bound of a number inside an Acoustic Profile (2026-12-01; it was 4)
         if (r.Errors is not null)
             foreach (var e in r.Errors)
                 into.Append(' ').Append(r.InstanceLocation).Append(' ').Append(e.Value).Append(';');

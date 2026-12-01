@@ -51,7 +51,7 @@ public static class RuleGrammar
         text = Regex.Replace(text, @"(\d)\s*(?:metres?|m)\b", "$1 metres");                  // "2m", "2 m", "2 metre": the same
         text = Regex.Replace(text, @"\b(\d+) point (\d+)\b", "$1.$2");
         text = Regex.Replace(text, @"(\d)\s*(?:seconds?|secs?|s)\b", "$1 seconds");                  // "5s", "5 sec": seconds
-        text = Regex.Replace(text, @"(\d)\s*x\s*(\d)", "$1 by $2");                          // "4x4" is "4 by 4"
+        text = Regex.Replace(text, @"(?<![\p{L}\d.])(\d+(?:\.\d+)?)\s*x\s*(\d)", "$1 by $2");      // "4x4" is "4 by 4" - a number of its own, not the end of a name ("speech1 x 1 y 2", 2026-12-01)
         text = Regex.Replace(text, @"\bfor (?=metres?\b)", "four ");                         // a recogniser writes "for metres" for "four metres", "to metres" for "two metres"
         text = Regex.Replace(text, @"\b(?:to|too) (?=metres?\b)", "two ");
         text = Regex.Replace(text, @"\b([xyz]) (?:to|too)\b", "$1 two");                  // a recogniser writes "x to" for "x 2", "y for" for "y 4"

@@ -959,6 +959,14 @@
           "ObjectID": "{scene}"
         }
       }
+    },
+    {
+      "UserCommandRQ": {
+        "ListedObjects": {
+          "Kind": "Speech Scene",
+          "ObjectID": "{scene}"
+        }
+      }
     }
   ],
   "Refusals": [
@@ -1200,6 +1208,14 @@
     {
       "When": "are listed by Audio Scene Editing",
       "Say": "There is no scene yet. Say for example: place a room of 4 by 4 metres, or put a sound in the scene first."
+    },
+    {
+      "When": "nothing of that name is kept",
+      "Say": "There is nothing of that name. Say what is in the scene to hear the names."
+    },
+    {
+      "When": "no such Basic Speech Object",
+      "Say": "That is not a speech segment: only speech is translated."
     },
     {
       "When": "a Scene of that name is kept",
@@ -4754,7 +4770,7 @@
       }
     },
     {
-      "Pattern": "(?:(?:delete|erase|forget|wipe)) (?:the |my )?(?<sname>.+?) (?:scene|room)",
+      "Pattern": "(?:(?:delete|erase|forget|wipe)) (?:the |my )?(?<sname>.+?)(?<! from the)(?<! from)(?<! out of the)(?<! out of) (?:scene|room)",
       "Raw": [
         "sname"
       ],
@@ -4788,7 +4804,7 @@
       }
     },
     {
-      "Pattern": "(?:(?:remove|take out|take away|get rid of|clear)) (?:the |my )?(?<sname>.+?) scene",
+      "Pattern": "(?:(?:remove|take out|take away|get rid of|clear)) (?:the |my )?(?<sname>.+?)(?<! from the)(?<! from)(?<! out of the)(?<! out of) scene",
       "Raw": [
         "sname"
       ],

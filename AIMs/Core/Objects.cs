@@ -309,6 +309,11 @@ public sealed class BasicSpeechObject
     // Where the Object is heard from when heard on its own, as a Basic Audio Object's.
     public PointOfView? UserPoV { get; init; }
 
+    // THE PARENT OBJECTS AND THE PROPERTIES of the schema (OSD V1.5), which a ChangedObjects command edits as for a Basic Audio Object (2026-12-01: Speech Object Editing said "nothing to
+    // change" for them).
+    public List<ParentObjectRef>? ParentObjects { get; init; }
+    public BasicSpeechObjectProperties? BasicSpeechObjectProperties { get; init; }
+
     public DataExchangeMetadata? DataXMData { get; init; }
     public string? DescrMetadata { get; init; }
 
@@ -533,6 +538,11 @@ public abstract record BasicAudioObjectDataItem;
 public sealed record InlineAudioData(string Data) : BasicAudioObjectDataItem;
 public sealed record ReferencedAudioData(long DataLength, string DataURI) : BasicAudioObjectDataItem;
 public sealed record IdentifiedAudioData(string ID) : BasicAudioObjectDataItem;
+
+public sealed class BasicSpeechObjectProperties
+{
+    public bool? PerceptStatus { get; init; }
+}
 
 public sealed class ParentObjectRef
 {

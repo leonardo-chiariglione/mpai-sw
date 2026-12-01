@@ -122,6 +122,34 @@ public sealed class BknAim : PgmAim
     public const string LevelSetting = "Bkn.Level";
     public int LevelDeclared { get; init; } = 1;
 
+    // WHAT THE WORDS OF A COMMAND ASK FOR (English). A negated request ("do not open the door", "don't play") is taken out before the words are read.
+    public static (bool Change, bool Walk, bool Play, bool Tell, bool Say) Asked(string said)
+    {
+        var t = " " + System.Text.RegularExpressions.Regex.Replace(said.ToLowerInvariant(), @"[^a-z' ]", " ") + " ";
+        t = System.Text.RegularExpressions.Regex.Replace(t, @"\b(?:do not|don't|dont|never|no need to|without)\s+(?:\w+\s+){0,1}?\w+(?:\s+the\s+\w+)?", " ");
+        bool Has(string words) => System.Text.RegularExpressions.Regex.IsMatch(t, @"\b(?:" + words + @")\b");
+        var change = Has(@"open|close|shut|lock|unlock|switch|turn on|turn off|let (?:\w+ )*in");
+        var walk = change || Has("go|goes|walk|come|move|answer|meet|get up");
+        var play = Has("play|music|song");
+        var tell = Has("tell|let me know|inform|notify|warn|call me");
+        var say = Has("say|greet|welcome|hello|hi|ask");
+        return (change, walk, play, tell, say);
+    }
+
+    // A command for later, said back: its condition and what it asks, the human's "me" and "my" turned to "you" and "your". Null when the command has no words beside the condition.
+    public static string? Restated(string said, string conditionEvent)
+    {
+        var rest = System.Text.RegularExpressions.Regex.Replace(said.Trim().TrimEnd('.', '!'), @"^(?:please\s+)?(?:if|when|whenever|as soon as|once)\s+[^,]*,\s*", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        if (rest.Length == 0 || rest.Equals(said.Trim().TrimEnd('.', '!'), StringComparison.OrdinalIgnoreCase) && rest.Contains(conditionEvent, StringComparison.OrdinalIgnoreCase)) return null;
+        rest = System.Text.RegularExpressions.Regex.Replace(rest, @"^(?:please\s+)", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        rest = System.Text.RegularExpressions.Regex.Replace(rest, @"\bme\b", "you", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        rest = System.Text.RegularExpressions.Regex.Replace(rest, @"\bmy\b", "your", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        rest = System.Text.RegularExpressions.Regex.Replace(rest, @"^just\s+", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        rest = System.Text.RegularExpressions.Regex.Replace(rest, @"^(?:do not|don't)\s+([^:;]+)[:;]\s*(?:just\s+)?", "I will not $1; I will ", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        var will = rest.StartsWith("I will ", StringComparison.Ordinal) ? rest : "I will " + char.ToLowerInvariant(rest[0]) + rest[1..];
+        return "All right: when " + conditionEvent + ", " + will + ".";
+    }
+
     private async Task<List<(string, JsonNode?)>> Conclude(JsonObject request, JsonObject prompt)
     {
         var session = Session.Of(request);
@@ -209,7 +237,7 @@ public sealed class BknAim : PgmAim
                             ? "What the command asks to tell the human ('tell me', 'let me know') goes in processActions as MU-Actuate with its words, never in 'reply'. " +
                               "Example: the command was 'when somebody knocks, let me know" + (others.Contains("MM-Add") ? " and play " + sounds[0] : "") + "', and somebody knocked: worldActions [], personaMoves [], " +
                               "processActions [" + (others.Contains("MM-Add") ? "{\"verb\":\"MM-Add\",\"what\":\"" + sounds[0] + "\",\"at\":\"" + places[0] + "\",\"to\":\"\",\"words\":\"\"}, " : "") +
-                              "{\"verb\":\"MU-Actuate\",\"what\":\"\",\"at\":\"\",\"to\":\"" + humans[0] + "\",\"words\":\"Somebody is knocking at the door.\"}], reply \"\". "
+                              "{\"verb\":\"MU-Actuate\",\"what\":\"\",\"at\":\"\",\"to\":\"" + humans[0] + "\",\"words\":\"Somebody is at the door.\"}], reply \"\". "
                             : "")));
             if (level >= 1)
                 system +=
@@ -248,7 +276,19 @@ public sealed class BknAim : PgmAim
                     else if (verb == "MU-Actuate" && ((string?)o["words"])?.Trim() is { Length: > 0 } told)
                         otherActions.Add((verb, "", "", Known((string?)o["to"], humans) is { Length: > 0 } to ? to : humans[0], told));
                 }
+            // ONLY WHAT THE HUMAN ASKED (2026-12-01: "play some music and tell me" also walked to the door and opened it; "do not open the door" still walked): what the model
+            // chose is kept only when the words of the command ask for it - a change of an Item (open, close, lock, unlock, switch, let in), a walk (go, walk, come, answer, or the walk
+            // to an Item changed), a sound played (play, music), words told to the human (tell, let me know, inform), something said aloud (say, greet, welcome). A thing the words
+            // forbid ("do not open the door") is not asked.
+            var asked = Asked(said);
+            if (!asked.Change) worldActions.Clear();
+            if (!asked.Walk) moves.Clear();
+            otherActions.RemoveAll(a => a.Verb == "MM-Add" && !asked.Play || a.Verb == "MU-Actuate" && !asked.Tell);
+            if (held is not null && !asked.Say) reply = "";
             if (level >= 1) produced = Functions(json["functions"] as JsonArray, reply, level, functions, items, places);
+            // A COMMAND FOR LATER IS ACKNOWLEDGED BY RESTATING IT (2026-12-01: llama3.2:3b answered "Music starts playing, and I say" and "Someone rang the doorbell." before anything
+            // happened): "All right: when the bell rings, I will play some music and tell you that somebody is at the door."
+            if (conditionEvent is not null && Restated(said, conditionEvent) is { } restated) { reply = restated; produced = new JsonArray(); }
             if (conditionEvent is not null) { worldActions.Clear(); moves.Clear(); otherActions.Clear(); }
             // An Item changed with no walk, when the PC Prompt gives one place only: the Persona goes there first (the prompt asks it; llama3.2:3b sometimes forgot, and the
             // door opened by itself while the Persona stood across the room - N-37, 2026-11-17).

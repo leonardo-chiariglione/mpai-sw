@@ -246,6 +246,24 @@ public class AsmNamesTests
         Assert.True(HasHello(back));                                       // hello is there again
     }
 
+    // ---- a speech segment renamed keeps its place in the Speech Scene (2026-12-01, the grammar test) -------------------------------------------------------------
+
+    [Fact]
+    public async Task ARenamedSpeechSegmentIsRenamedInItsScene()
+    {
+        using var module = new Module();
+        await module.Give(module.Soe, (module.SoeIn, Forms.Acquire(MpaiJson.ToJson(Speech("hello", 1)))));
+        var sse = module.NewSse();
+        Assert.Equal("Done", Report(await module.Give(sse, (module.SseCommand, Json_(Command(new UserCommandRQ { AddedObjects = new ObjectPlacements { ObjectID = "stage", Objects = [Put("hello", 3)] } })))), module.SseReport).Outcome);
+        var rename = Json_(Command(new UserCommandRQ { ChangedObjects = new ObjectChanges { Objects = [new ObjectChange { ObjectID = Ref("hello"), Name = "greeting" }] } }));
+        var soe = await module.Give(module.Soe, (module.SoeCommand, rename));
+        Assert.Equal("Done", Report(soe, module.SoeReport).Outcome);
+        var scene = await module.Give(sse, (module.SseCommand, rename));
+        var json = scene.Ports[module.SseOut];
+        Assert.Contains("\"greeting\"", json);
+        Assert.DoesNotContain("\"hello\"", json);
+    }
+
     // ---- a move states only the parts that change (2026-11-30: "set duration of speech1 to 5 to 10" was refused by Speech Scene Editing) ----------------------
 
     [Fact]

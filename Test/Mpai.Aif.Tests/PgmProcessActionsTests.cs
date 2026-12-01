@@ -143,9 +143,8 @@ public class PgmProcessActionsTests
         rig.Write("OSD-BAO-V1.5", Sound("knock-1", Mpai.Mmm.Server.DoorUseCase.Knock()));
         await rig.RunAsync();
         Assert.Null(auc.PendingGoal);
-        // the walk to the Doorway, the door, the music, then the greeting
-        Assert.Equal(["MM-Animate", "MM-Animate", "Property Change", "MM-Add", "MM-Animate"], auc.Requested);
-        Assert.NotNull(rig.At("PAF-PAV-V1.6").Last()["SPOOrSPOID"]);
+        // the walk to the Doorway, the door, the music - and no greeting: the command did not ask for one (2026-12-01, "make it do only what I ask")
+        Assert.Equal(["MM-Animate", "MM-Animate", "Property Change", "MM-Add"], auc.Requested);
         AllValid(rig);
     }
 
@@ -189,6 +188,26 @@ public class PgmProcessActionsTests
         await rig.RunAsync();
         Assert.Equal(AucAim.SliceActions, auc.AllowedActions);
         Assert.All(model.Asked, a => Assert.Null(a.Schema["properties"]?["processActions"]));
+    }
+
+    // ---- only what the human asked (2026-12-01) -------------------------------------------------------------------------------------------------------------
+
+    [Theory]
+    [InlineData("When the bell rings, play some music and tell me that somebody is at the door.", false, false, true, true, false)]
+    [InlineData("When the bell rings, do not open the door: just tell me that somebody rang.", false, false, false, true, false)]
+    [InlineData("When somebody knocks, open the door and play music.", true, true, true, false, false)]
+    [InlineData("When the bell rings, go to the door and say hello.", false, true, false, false, true)]
+    [InlineData("When the bell rings, let them in.", true, true, false, false, false)]
+    public void OnlyWhatTheWordsAskForIsDone(string said, bool change, bool walk, bool play, bool tell, bool say) =>
+        Assert.Equal((change, walk, play, tell, say), BknAim.Asked(said));
+
+    [Fact]
+    public void ACommandForLaterIsSaidBack()
+    {
+        Assert.Equal("All right: when the bell rings, I will play some music and tell you that somebody is at the door.",
+            BknAim.Restated("When the bell rings, play some music and tell me that somebody is at the door.", "the bell rings"));
+        Assert.Equal("All right: when the bell rings, I will not open the door; I will tell you that somebody rang.",
+            BknAim.Restated("When the bell rings, do not open the door: just tell me that somebody rang.", "the bell rings"));
     }
 }
 

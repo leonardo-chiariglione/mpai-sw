@@ -115,6 +115,14 @@ public sealed class AseAim
     }
 
     public bool IsBasicObject(string? id) => store.Holds(Kinds.BasicAudioObject, id);
+
+    // Two kept Basic Audio Objects with the same sound: a rename in progress (Audio Object Editing writes the new name before it deletes the old one).
+    public bool SameSound(string a, string b)
+    {
+        if (!IsBasicObject(a) || !IsBasicObject(b)) return false;
+        string Data(string key) => JsonSerializer.Serialize(Deserialize<BasicAudioObject>(store.Get(Kinds.BasicAudioObject, key)!).BasicAudioObjectData, DataOptions);
+        return Data(a) == Data(b);
+    }
     public bool IsFullObject(string? id) => store.Holds(Kinds.AudioObject, id);
 
     // THE BASIC AUDIO OBJECTS OF A FULL AUDIO OBJECT (the author, 2026/11/08: everything in ASM is Full, a Basic Object is the case of one part): the Basic Audio Objects it holds, at any depth
@@ -200,6 +208,13 @@ public sealed class AseAim
     // A member moved keeps the time it sounds at unless the move states another: moving a sound does not make it sound from the start.
     private static SpaceTime? Placed(SpaceTime? placement, SpaceTime? before) =>
         placement is not null && placement.Time?.SimpleTimeData.Count is null or 0 && before?.Time?.SimpleTimeData.Count > 0 ? new SpaceTime { SpatialAttitude1 = placement.SpatialAttitude1, Time = before.Time } : placement ?? before;
+
+    // A member renamed (Audio Object Editing gave the sound a new name): the entry names it by the new name, where it was and when it sounds as before.
+    public RepositoryAsset? RenameInBasicScene(string sceneKey, string memberName, string newName) =>
+        RebuildBasicScene(sceneKey, memberName, e => new BasicAudioSceneEntry
+        {
+            AudioObjectIDOrAudioObject = new BasicAudioObject { BasicAudioObjectID = newName }, UserPoV = e.UserPoV, AudioObjectSpaceTime = e.AudioObjectSpaceTime
+        });
 
     public RepositoryAsset? RemoveFromBasicScene(string sceneKey, string memberName) =>
         RebuildBasicScene(sceneKey, memberName, _ => null);
