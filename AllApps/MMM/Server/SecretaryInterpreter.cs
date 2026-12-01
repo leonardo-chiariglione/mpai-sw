@@ -23,7 +23,7 @@ public sealed class SecretaryInterpreter(string root, string model = "llama3.2:3
     });
     private readonly Dictionary<string, JsiAimProcessor> byUser = new();
 
-    public static string CommandSchemaFile(string root) => Path.Combine(root, "schemas", "MMM4", "V2.2", "data", "UserCommand.json");
+    public static string CommandSchemaFile(string root) => Path.Combine(root, "Services", "schemas", "MMM4", "V2.2", "data", "UserCommand.json");
     public static string ContextFile(string root) => Path.Combine(root, "Access", "MMM", "SecretaryApplicationContext.json");
     private const string SchemaUri = "https://schemas.mpai.community/MMM4/V2.2/data/UserCommand.json";
 
@@ -32,7 +32,7 @@ public sealed class SecretaryInterpreter(string root, string model = "llama3.2:3
         lock (byUser)
         {
             if (byUser.TryGetValue(user, out var jsi)) return jsi;
-            var configuration = new JsiConfiguration(SchemaUri, CommandSchemaFile(root), SchemaUri, CommandSchemaFile(root), ContextFile(root), Path.Combine(root, "schemas"), CommandDataType: CommandType);
+            var configuration = new JsiConfiguration(SchemaUri, CommandSchemaFile(root), SchemaUri, CommandSchemaFile(root), ContextFile(root), Path.Combine(root, "Services", "schemas"), CommandDataType: CommandType);
             StructuredModel structured = (system, turns, schema) => llm.Value.ChatSchemaAsync(system, turns, schema);
             return byUser[user] = new JsiAimProcessor(Aim + "/" + user, ports.Value, configuration, structured);
         }

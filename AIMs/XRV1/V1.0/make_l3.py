@@ -1,11 +1,11 @@
 """Writes the L3 AIM Instance Metadata of the seven Basic AIMs of XRV-LTP V1.0 (ACG, PFI, PTI, OSI, END, REG, VEG) into D:\\AI\\AIMs\\AMDs, each an instance of its L2
-(D:\\AI\\schemas\\XRV1\\V1.0\\AIMs): the same Direction and Port Number, the same optional flags, Depth and Overflow; only what the Implementation supports.
+(D:\\AI\\Services\\schemas\\XRV1\\V1.0\\AIMs): the same Direction and Port Number, the same optional flags, Depth and Overflow; only what the Implementation supports.
 Run: python -I make_l3.py
 """
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCHEMAS = os.path.join(HERE, "..", "..", "..", "schemas", "XRV1", "V1.0", "AIMs")
+SCHEMAS = os.path.join(HERE, "..", "..", "..", "Services", "schemas", "XRV1", "V1.0", "AIMs")
 AMDS = os.path.join(HERE, "..", "..", "AMDs")
 
 AIMS = {

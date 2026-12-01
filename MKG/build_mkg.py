@@ -19,9 +19,9 @@ from rdflib.namespace import RDF, XSD
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DI = os.path.dirname(ROOT)
-SCH = os.path.join(DI, 'schemas')
+SCH = os.path.join(DI, 'Services', 'schemas')
 AI_ROOT = os.environ.get('MPAI_AI_ROOT') or os.path.join(os.path.dirname(DI), 'AI')   # a second tree, read for the standards that this one does not have
-AI_SCH = os.path.join(AI_ROOT, 'schemas')
+AI_SCH = os.path.join(AI_ROOT, 'Services', 'schemas')
 SCHEMA_BASE = 'https://schemas.mpai.community/'
 GITHUB = 'https://github.com/leonardo-chiariglione/mpai-sw/blob/main/'
 
@@ -158,7 +158,7 @@ def build(folders):
             latest[folder] = vs[-1]
             versions[folder] = vs[::-1]
     # THE LATEST VERSION, AND WHAT IT DOES NOT HAVE FROM THE EARLIER ONES (the author, 2026-11-18): "for each standard you take the last version. if there is a previous
-    # version in D:\AI\schemas, you take from the previous ones the AIMs, the Units, and the Data Types that are not in the last Versions". A new version holds only what
+    # version in D:\AI\Services\schemas, you take from the previous ones the AIMs, the Units, and the Data Types that are not in the last Versions". A new version holds only what
     # changed (MMM-TEC V3.0: 5 data types; the others are those of V2.2). An AIM or a Data Type is the same one in two versions when its code is the same without the
     # version (MMM-ACT-V2.2 and MMM-ACT-V3.0); one without a code, when its file has the same name. The Process Actions follow the same rule (MMM-TEC V3.0 changes
     # two of the 30 and keeps the codes of V2.2: the other 28 are those of V2.2; author 2026-11-20, "fix both first").

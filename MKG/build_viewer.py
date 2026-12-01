@@ -111,7 +111,7 @@ if public:
         del nodes[i]
     edges = [e for e in edges if e[0] in nodes and e[2] in nodes]
     guide = os.path.join(here, 'MKG-User-Guide.docx')
-    outdir = os.path.join(os.path.dirname(here), 'schemas', 'mkg')   # the same structure as the web: schemas.mpai.community/mkg
+    outdir = os.path.join(os.path.dirname(here), 'Services', 'mkg')   # the same structure as the web: schemas.mpai.community/mkg
     os.makedirs(outdir, exist_ok=True)
     if os.path.exists(guide):
         shutil.copy2(guide, outdir)

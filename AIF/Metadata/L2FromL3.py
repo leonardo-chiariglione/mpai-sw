@@ -39,7 +39,7 @@ def aim_type(instance):
 
 
 def existing_l2(header):
-    for f in glob.glob(os.path.join(ROOT, "schemas", "**", "AIMs", "*.json"), recursive=True):
+    for f in glob.glob(os.path.join(ROOT, "Services", "schemas", "**", "AIMs", "*.json"), recursive=True):
         try:
             d = json.load(open(f, encoding="utf-8-sig"))
         except Exception:

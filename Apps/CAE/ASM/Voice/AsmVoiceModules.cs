@@ -40,7 +40,7 @@ public static class AsmVoiceModules
     }
 
     public static string ContextFile(string root) => Path.Combine(root, "Apps", "CAE", "ASM", "Access", "AsmApplicationContext.json");
-    public static string CommandSchemaFile(string root) => Path.Combine(root, "schemas", "CAE3", "V1.0", "data", "UserCommand.json");
+    public static string CommandSchemaFile(string root) => Path.Combine(root, "Services", "schemas", "CAE3", "V1.0", "data", "UserCommand.json");
 
     // The folder of the L3s of the run (a copy of AIMs\AMDs with the Access of the JSON Interface at the local files) and the file of the settings of the AIMs.
     public sealed record Prepared(string Folder, string Amds, string Settings);
@@ -65,7 +65,7 @@ public static class AsmVoiceModules
 
         var all = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AIMs", "aim-settings.json")))!.AsObject();
         var jsi = all[Jsi] as JsonObject ?? new JsonObject(); all[Jsi] = jsi;
-        jsi["SchemasRoot"] = Path.Combine(root, "schemas");
+        jsi["SchemasRoot"] = Path.Combine(root, "Services", "schemas");
         jsi["Grammar"] = "true";            // the application's grammar first, the language model only for what it does not match
         jsi["SayPlainly"] = "true";          // a response that did all that was asked is said in a few words, without the dialogue's language model
         jsi["RefreshState"] = "true";          // an application answers: the JSON Interface asks it what it holds before it works out a request

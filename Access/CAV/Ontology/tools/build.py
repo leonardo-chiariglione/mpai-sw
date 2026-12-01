@@ -27,7 +27,7 @@ DKR_STOP = set("a an the to of in on at for and or is are be me my i you your it
 def schema(path):
     fam, f = path.split("/", 1)
     folder = {"CAV2": ("CAV2", "V2.0"), "OSD": ("OSD", "V1.5")}[fam]
-    return json.load(open(os.path.join(AI, "schemas", folder[0], folder[1], "data", f), encoding="utf-8"))
+    return json.load(open(os.path.join(AI, "Services", "schemas", folder[0], folder[1], "data", f), encoding="utf-8"))
 def child(node, root, name):
     for _ in range(6):
         if isinstance(node, dict) and "$ref" in node and node["$ref"].startswith("#/"):

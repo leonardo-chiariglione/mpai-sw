@@ -21,7 +21,7 @@ def get(url):
 def vkey(v): return tuple(int(x) for x in re.findall(r'\d+', v))
 
 table = json.load(open(os.path.join(ROOT, 'standards.json'), encoding='utf-8'))
-ROOTS = [os.path.join(os.path.dirname(ROOT), 'schemas'), os.path.join(os.environ.get('MPAI_AI_ROOT') or os.path.join(os.path.dirname(os.path.dirname(ROOT)), 'AI'), 'schemas')]      # this tree first, then the second one
+ROOTS = [os.path.join(os.path.dirname(ROOT), 'Services', 'schemas'), os.path.join(os.environ.get('MPAI_AI_ROOT') or os.path.join(os.path.dirname(os.path.dirname(ROOT)), 'AI'), 'schemas')]      # this tree first, then the second one
 
 def repo_version(acr, idx):
     """The latest version of the standard (or of its part number idx) in the repository, as v<x>-<y>, or None."""

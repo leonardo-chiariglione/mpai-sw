@@ -11,7 +11,7 @@ boundary.  A flow whose end cannot be resolved is left alone and reported.
 import glob, json, os, re, sys
 
 DI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOTS = [os.path.join(DI, 'schemas'), os.path.join(os.environ.get('MPAI_AI_ROOT') or os.path.join(os.path.dirname(DI), 'AI'), 'schemas')]
+ROOTS = [os.path.join(DI, 'Services', 'schemas'), os.path.join(os.environ.get('MPAI_AI_ROOT') or os.path.join(os.path.dirname(DI), 'AI'), 'schemas')]
 
 
 def strip_comments(s):

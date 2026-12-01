@@ -1,12 +1,12 @@
 """Writes the L3 AIM Instance Metadata of the Live Theatrical Performance Composite AIM (1XRV-LTP-V1.0-I01) into D:\\AI\\AIMs\\AMDs, as an instance of its L2
-(D:\\AI\\schemas\\XRV1\\V1.0\\AIMs\\LiveTheatricalPerformance.json): the same External Ports, the seven Sub-AIMs as the L3 Instances 1XRV-xxx-V1.0-I01, and the Topology of the L2.
+(D:\\AI\\Services\\schemas\\XRV1\\V1.0\\AIMs\\LiveTheatricalPerformance.json): the same External Ports, the seven Sub-AIMs as the L3 Instances 1XRV-xxx-V1.0-I01, and the Topology of the L2.
 The L2 writes its Topology by Port name; the L3 writes each end by Data Type, with the Port Number where the Port of that AIM has one (the schema of each AIM gives both).
 Run: python -I make_ltp_l3.py
 """
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCHEMAS = os.path.join(HERE, "..", "..", "..", "schemas", "XRV1", "V1.0", "AIMs")
+SCHEMAS = os.path.join(HERE, "..", "..", "..", "Services", "schemas", "XRV1", "V1.0", "AIMs")
 AMDS = os.path.join(HERE, "..", "..", "AMDs")
 
 L2 = json.load(open(os.path.join(SCHEMAS, "LiveTheatricalPerformance.json"), encoding="utf-8"))

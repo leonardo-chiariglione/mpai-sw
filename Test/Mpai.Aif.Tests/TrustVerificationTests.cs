@@ -228,7 +228,7 @@ public class TrustVerificationTests
 
     private static string Violations(string schemaName, JsonObject instance)
     {
-        var schemas = Path.Combine(Repository.Root, "schemas");
+        var schemas = Path.Combine(Repository.Root, "Services", "schemas");
         var schema = PublishedSchemas.At(schemas)[Path.GetFullPath(Path.Combine(schemas, "PTF", "V1.0", "data", schemaName + ".json"))];
         EvaluationResults evaluation;
         using var document = JsonDocument.Parse(instance.ToJsonString());

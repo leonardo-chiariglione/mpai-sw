@@ -9,7 +9,7 @@ FILES = {"old": os.path.join(AI, "Apps", "CAV", "CAO", "Access", "CavTecDomainKn
          "new": os.path.join(AI, "Apps", "CAV", "CAO", "Access", "CavTecDomainKnowledgeOntology.json"),
          "new+signs+rules": os.path.join(ROOT, "out", "dkn-with-signs-and-rules.json")}
 out = os.path.join(ROOT, "out", "dkr-answers.json")
-run = subprocess.run([EXE, os.path.join(AI, "schemas"), os.path.join(HERE, "questions.json"), out] + [f"{k}={v}" for k, v in FILES.items()], capture_output=True, text=True)
+run = subprocess.run([EXE, os.path.join(AI, "Services", "schemas"), os.path.join(HERE, "questions.json"), out] + [f"{k}={v}" for k, v in FILES.items()], capture_output=True, text=True)
 print(run.stdout.strip()); print(run.stderr.strip()) if run.stderr.strip() else None
 if run.returncode != 0: sys.exit(run.returncode)
 Q = json.load(open(os.path.join(HERE, "questions.json"), encoding="utf-8"))

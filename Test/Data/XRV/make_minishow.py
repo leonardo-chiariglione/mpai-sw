@@ -1,7 +1,7 @@
 """Writes the mini show of XRV-LTP V1.0 (stage S1) into D:\\AI\\Test\\Data\\XRV\\MiniShow.
 
 Three Cues: C1 Real, C2 Virtual, C3 Mixed. Two DMX fixtures (FX1, FX2) in the Real Venue, one virtual lamp (VLamp1) in the Virtual Venue.
-Run: python -I make_minishow.py   (the tests validate every file against the schemas of D:\\AI\\schemas\\XRV1\\V1.0)
+Run: python -I make_minishow.py   (the tests validate every file against the schemas of D:\\AI\\Services\\schemas\\XRV1\\V1.0)
 """
 import json, os
 

@@ -9,7 +9,7 @@ using AIF.Controller;
 namespace Mpai.Pgm;
 
 // The Communicative Functions of PGM-AUA (PGM-CFN-V1.0, and the CommunicativeFunctions element of the Final Response): the closed lists of the schema and the rules that BKN, Behaviour
-// Planning and the conformance checks share. The lists are those of D:\AI\schemas\PGM1\V1.0\data\CommunicativeFunctions.json; a test compares them with the schema.
+// Planning and the conformance checks share. The lists are those of D:\AI\Services\schemas\PGM1\V1.0\data\CommunicativeFunctions.json; a test compares them with the schema.
 public static class Communicative
 {
     public const string Header = "PGM-CFN-V1.0";

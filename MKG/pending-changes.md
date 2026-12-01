@@ -2560,3 +2560,7 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - The V1.2 AIM schemas' Documentation pointed to nnt/v2-0 (never published): now nnt/v1-2.
 - Web: section 7 Reference Software of the pages of NNW-PWI, NNW-DWI, NNW-WEX and the Reference Software chapter name the Implementations (NCT, IMT notice) and link the code; the Ontology has a section Reference Software (NCT, the three AIM Implementations, aif:implements).
 - To do by the user: delete NNW1/V2.0 on schemas.mpai.community; upload sets Downloads\Upload-2026-12-01 (NNW1\V1.2, mkg) and Upload-2026-12-01-ontologies.
+
+## The Services folders (2026-12-01)
+- The user created services/mkg, services/ontologies and services/schemas on the web host. Locally: D:\AI\schemas -> D:\AI\Services\schemas, D:\AI\ontologies -> D:\AI\Services\ontologies, the MKG web pages (D:\AI\schemas\mkg) -> D:\AI\Services\mkg (git mv). D:\AI\MKG (scripts and graph) unchanged.
+- 50 files of code now name the new folders (C# Path.Combine(root, "Services", "schemas"), Python joins, the XRV project file, build_viewer.py --public writes to Services\mkg, the ontology scripts' ROOT one level higher).

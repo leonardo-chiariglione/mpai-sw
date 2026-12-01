@@ -29,7 +29,7 @@ using Mpai.StoreService;
 //   dotnet run --project MAS\Store\Service -- --Urls https://localhost:5020 --Root <folder> --Packages <folder>
 //
 // --Root is where the Store keeps its L3s (default: <local application data>\MPAI\Store).
-// --Schemas is the published schemas folder (default: the "schemas" folder above this program):
+// --Schemas is the published schemas folder (default: the "Services\schemas" folder above this program):
 //   the L2s every L3 is checked against.
 // --Packages is the folder holding all packages; file: URIs are inspected only inside it.
 // --AdminKey is the key of the Store's operator (MPAI); default: made at first start, in <Root>/admin-key.txt.
@@ -408,8 +408,8 @@ app.Run();
 static string? FindSchemas()
 {
     for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
-        if (Directory.Exists(Path.Combine(dir.FullName, "schemas", "MMC")))
-            return Path.Combine(dir.FullName, "schemas");
+        if (Directory.Exists(Path.Combine(dir.FullName, "Services", "schemas", "MMC")))
+            return Path.Combine(dir.FullName, "Services", "schemas");
     return null;
 }
 

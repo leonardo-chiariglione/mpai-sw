@@ -67,7 +67,7 @@ public static class Repository
         var dir = AppContext.BaseDirectory;
         while (dir is not null)
         {
-            if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "schemas")))
+            if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "Services", "schemas")))
                 return dir;
             dir = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar));
         }
@@ -75,5 +75,5 @@ public static class Repository
     }
 
     public static string Amds => Path.Combine(Root, "AIMs", "AMDs");
-    public static string Schemas => Path.Combine(Root, "schemas");
+    public static string Schemas => Path.Combine(Root, "Services", "schemas");
 }

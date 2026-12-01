@@ -145,7 +145,7 @@ internal static partial class Program
         var dwiPorts = AimPortReader.Load(amds, NnwProvider.Dwi);
         var hfl = new HflAimProcessor("hfl", AimPortReader.Load(amds, AihProvider.Hfl));
         var ports = AimPortReader.Load(amds, AihProvider.Hfl);
-        var conformance = new AIF.Metadata.L2Conformance(Path.Combine(Root, "schemas"), _ => null);
+        var conformance = new AIF.Metadata.L2Conformance(Path.Combine(Root, "Services", "schemas"), _ => null);
         var store = new ModelAimPublisher(Path.Combine(Work, "store"), Path.Combine(Work, "back-end"), l3 => conformance.Check(l3));
         using var judge = new FrontEndTrainer(networkPath, new FileSharedStorage(Path.Combine(Work, "judge"), "j", "j"));
         string Acc(JsonObject m) => $"{judge.Score(m, checkSet).Accuracy:P0}";

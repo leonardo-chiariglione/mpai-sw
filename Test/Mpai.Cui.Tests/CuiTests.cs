@@ -15,7 +15,7 @@ internal static class Repo
         var dir = AppContext.BaseDirectory;
         while (dir is not null)
         {
-            if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "schemas"))) return dir;
+            if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "Services", "schemas"))) return dir;
             dir = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar));
         }
         throw new InvalidOperationException("Repository root not found");
@@ -33,7 +33,7 @@ internal static class Repo
                 System.Text.RegularExpressions.Regex.Replace(File.ReadAllText(file), "\"https://raw[.]githubusercontent[.]com/[^\"]*FinancialDefault-Polish5y[.]json\"", "\"" + uri + "\""));
         return folder;
     }
-    public static string Schemas => Path.Combine(Root, "schemas");
+    public static string Schemas => Path.Combine(Root, "Services", "schemas");
 
     // The datum validates against the schema of its Data Type in CUI1/V2.1.
     public static string Validate(string file, JsonNode datum)

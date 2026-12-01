@@ -128,7 +128,7 @@ public class TrustTraceTests
 
     private static string Violations(string relative, JsonObject instance)
     {
-        var schemas = Path.Combine(Repository.Root, "schemas");
+        var schemas = Path.Combine(Repository.Root, "Services", "schemas");
         var schema = PublishedSchemas.At(schemas)[Path.GetFullPath(Path.Combine(schemas, relative))];
         EvaluationResults evaluation;
         using var document = JsonDocument.Parse(instance.ToJsonString());

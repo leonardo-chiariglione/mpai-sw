@@ -4,7 +4,7 @@ using Mpai.Xrv;
 
 namespace Mpai.Aif.Tests;
 
-// XRV-LTP V1.0, STAGE S1 - COMMON: typed access to the Data Types of the Cue engine, each validated against its schema (D:\AI\schemas\XRV1\V1.0 and the schemas it refers to), and the
+// XRV-LTP V1.0, STAGE S1 - COMMON: typed access to the Data Types of the Cue engine, each validated against its schema (D:\AI\Services\schemas\XRV1\V1.0 and the schemas it refers to), and the
 // mini show (Test/Data/XRV/MiniShow): a Script with three Cues (Real, Virtual, Mixed), an Action Table, the Venue Specifications (two DMX fixtures, one virtual lamp), the
 // Script-Venue Associations, a Participant Data and a Show Descriptors.
 [Trait("Group", "Fast")]

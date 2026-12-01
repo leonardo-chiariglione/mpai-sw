@@ -17,7 +17,7 @@ namespace Mpai.Aif.Tests;
 [Trait("Blocks", "Yes")]
 public class PtfTests
 {
-    private static string Schemas => Path.Combine(Repository.Root, "schemas");
+    private static string Schemas => Path.Combine(Repository.Root, "Services", "schemas");
     private static string PtfData => Path.Combine(Schemas, "PTF", "V1.0", "data");
 
     // THE SCHEMAS. For each: its Header, whether a well-formed Header value matches

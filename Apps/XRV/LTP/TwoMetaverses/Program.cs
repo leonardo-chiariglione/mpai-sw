@@ -33,7 +33,7 @@ static string Arg(string[] a, string name, string fallback) { var i = Array.Inde
 static string FindRoot()
 {
     for (var dir = AppContext.BaseDirectory; dir is not null; dir = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar)))
-        if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "schemas"))) return dir;
+        if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "Services", "schemas"))) return dir;
     throw new InvalidOperationException("repository root not found");
 }
 
@@ -128,7 +128,7 @@ static class Show
 
     static async Task<Side> MakeAsync(string root, string name, JsonObject plan, bool real)
     {
-        var m = new MInstance(Path.Combine(root, "schemas"), plan["MInstance"]!.GetValue<string>(), "ME-" + name);
+        var m = new MInstance(Path.Combine(root, "Services", "schemas"), plan["MInstance"]!.GetValue<string>(), "ME-" + name);
         foreach (var l in plan["Locations"]!.AsArray().OfType<JsonObject>())
             m.AddLocation(l["ID"]!.GetValue<string>(), holder: plan["Venue"]!.GetValue<string>(), isPublic: l["Public"]?.GetValue<bool>() ?? true,
                           x: l["X"]?.GetValue<double>() ?? 0, y: l["Y"]?.GetValue<double>() ?? 0, size: l["Size"]?.GetValue<double>() ?? 4, at: l["At"]?.GetValue<string>());

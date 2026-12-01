@@ -21,7 +21,7 @@ import json, os, re, sys
 from collections import OrderedDict
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
-SCHEMAS = os.path.normpath(os.path.join(ROOT, "schemas"))
+SCHEMAS = os.path.normpath(os.path.join(ROOT, "Services", "schemas"))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "MMM-API.json")
 BASE = "https://schemas.mpai.community/"
 DEM = "PTF/V1.0/data/DataExchangeMetadata.json"

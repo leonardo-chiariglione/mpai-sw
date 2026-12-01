@@ -168,7 +168,7 @@ internal static class Program
     private static readonly AIF.Trust.TrustAuthority Organisation = new("hbe-organisation");
     private static Mpai.Aih.Nnm.ModelAimPublisher? store;
     private static Mpai.Aih.Nnm.ModelAimPublisher Store => store ??= new(Path.Combine(Work, "mpai-store"), Path.Combine(Work, "hbe-implementations"),
-        l3 => new AIF.Metadata.L2Conformance(Path.Combine(Root, "schemas"), _ => null).Check(l3)) { ApiProfile = Secure ? "Secure" : "Basic" };   // in the Profile of the Front Ends
+        l3 => new AIF.Metadata.L2Conformance(Path.Combine(Root, "Services", "schemas"), _ => null).Check(l3)) { ApiProfile = Secure ? "Secure" : "Basic" };   // in the Profile of the Front Ends
 
     // The Front End's L3 as the Back End has it: its AIMs executing apart from the Controller.
     // In the Secure Profile its AIMs execute in the area of its Secure Controller: they stay Internal.

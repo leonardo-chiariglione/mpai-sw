@@ -294,7 +294,7 @@ static string Where(JsonObject? t) => t is null ? "not seen" : $"({(double)t["X"
 static string Root()
 {
     for (var dir = AppContext.BaseDirectory; dir is not null; dir = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar)))
-        if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "schemas"))) return dir;
+        if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "Services", "schemas"))) return dir;
     throw new DirectoryNotFoundException("the repository is not above this program");
 }
 

@@ -595,7 +595,7 @@ string? SaidPlaceNamed(string words) => map.WayPoints.Where(w => w.Name is { } n
 static string Root()
 {
     for (var dir = AppContext.BaseDirectory; dir is not null; dir = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar)))
-        if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "schemas"))) return dir;
+        if (Directory.Exists(Path.Combine(dir, "AIMs", "AMDs")) && Directory.Exists(Path.Combine(dir, "Services", "schemas"))) return dir;
     throw new DirectoryNotFoundException("the repository (AIMs\\AMDs, schemas) is not above this program");
 }
 

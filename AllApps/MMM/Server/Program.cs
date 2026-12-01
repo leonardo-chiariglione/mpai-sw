@@ -25,7 +25,7 @@ var repo = AppContext.BaseDirectory;
 while (repo is not null && !Directory.Exists(Path.Combine(repo, "AllApps", "MMM", "Viewer"))) repo = Path.GetDirectoryName(repo.TrimEnd(Path.DirectorySeparatorChar));
 if (repo is null) { Console.Error.WriteLine("The repository (AllApps/MMM/Viewer, schemas) is not above this program."); return 1; }
 
-var m = new MInstance(Path.Combine(repo, "schemas"));
+var m = new MInstance(Path.Combine(repo, "Services", "schemas"));
 // --door: "open the door when the bell rings" (M3313), its page at <url>/viewer/door.html.
 if (args.Contains("--door")) return await DoorUseCase.RunAsync(m, url, repo, args);
 // --world: the world of the MMM - the Metaverse Square, buildings with doors, the MPAI building with its meeting room - instead of Use Case 2 (AllApps/MMM/World/world.json).

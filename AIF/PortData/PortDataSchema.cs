@@ -201,7 +201,7 @@ public static class PortDataSchema
         var dir = AppContext.BaseDirectory;
         for (int up = 0; up < 8 && dir is not null; up++)
         {
-            var candidate = Path.Combine(dir, "schemas");
+            var candidate = Path.Combine(dir, "Services", "schemas");
             if (Directory.Exists(candidate)) return candidate;
             dir = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar));
         }
