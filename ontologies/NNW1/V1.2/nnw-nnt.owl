@@ -1,0 +1,1280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <rdf:Description rdf:nodeID="Ne8450a6bdc524c3eba86ae851b3144ab">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ModifiedModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#AlgorithmicIntegrity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Algorithmic Integrity</rdfs:label>
+    <skos:definition xml:lang="en">The equivalence of the Traceability Data extracted from a modified NN and those extracted from an unmodified NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1c1d96440d2248b38295c1844a8aef4b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#CountError"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N593c0b247d494b15a3997e03cc1fc0ff">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NoInferenceRobustness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">No Inference Robustness</rdfs:label>
+    <skos:definition xml:lang="en">No Inference Robustness: the Module that evaluates the robustness of a watermark when the payload is retrieved from the parameters: it modifies the watermarked parameters, decodes the payload from the modified parameters and compares it with the original payload.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <rdfs:subClassOf rdf:nodeID="Nbe5cab5d99bc447eb9dcb2d064f52011"/>
+    <rdfs:subClassOf rdf:nodeID="Nfe7ea2611bbc4e0c852c737b3f776394"/>
+    <rdfs:subClassOf rdf:nodeID="N948bfc88608844d18a221631434e483e"/>
+    <rdfs:subClassOf rdf:nodeID="N1c1d96440d2248b38295c1844a8aef4b"/>
+    <rdfs:subClassOf rdf:nodeID="N82774ba28bf24bdaa6c5b26fba71c404"/>
+    <rdfs:subClassOf rdf:nodeID="N42323d35e8424610a0d9304fccac3472"/>
+    <rdfs:subClassOf rdf:nodeID="Nacbb6f95f95940fa8a0e920beebf4674"/>
+    <rdfs:subClassOf rdf:nodeID="Nc5058a4b18504dc3b84ddacd58db547f"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-inference-robustness/"/>
+    <skos:notation>NNW-NIR</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/NoInferenceRobustness.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#VerifyAlgorithmicIntegrity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#UseCase"/>
+    <rdfs:label xml:lang="en">Verify the Algorithmic Integrity of an NN</rdfs:label>
+    <skos:definition xml:lang="en">The Traceability Data gives information about whether the NN Algorithmic Integrity is preserved or not. Relates to both watermarking and fingerprinting.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N948bfc88608844d18a221631434e483e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nde479188e0f944ef8a33609984d5db4a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#measuredBy"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TaskDependentQuality"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N67ff8339dcf6497f97d4a2bdfd29d5d0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WatermarkExtraction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Watermark Extraction</rdfs:label>
+    <skos:definition xml:lang="en">Watermark Extraction: retrieves the payload inserted in a neural network model, which may have been modified after the insertion, and gives the retrieved payload.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="N94ceb56a2ef641ef8f5ab02444c6eef2"/>
+    <rdfs:subClassOf rdf:nodeID="Nafb4694e14af4921af10f5fdca2a3d23"/>
+    <rdfs:subClassOf rdf:nodeID="Nb8aca8591b0647959bb159fa134c45c4"/>
+    <rdfs:subClassOf rdf:nodeID="N3773038abc1f47fa8421c1f65e9f6fa0"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermark-extraction/"/>
+    <skos:notation>NNW-WEX</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WatermarkExtraction.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#UnwatermarkedModule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Unwatermarked Module</rdfs:label>
+    <skos:definition xml:lang="en">Unwatermarked Module: the Module without watermark; it can be any AIM that produces an inference. It gives the inference from the testing dataset.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="N04388781ca464ee1b5f4ef28e16a61fe"/>
+    <rdfs:subClassOf rdf:nodeID="Nfe507c8c0f154d95971176ce63765915"/>
+    <rdfs:subClassOf rdf:nodeID="N237456370c394b5fa026ca436d70a136"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/unwatermarked-module/"/>
+    <skos:notation>NNW-UWM</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/UnwatermarkedModule.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Naf6f336d055148b1afafacc1f69826e8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Robustness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Robustness</rdfs:label>
+    <skos:definition xml:lang="en">The ability of a NN Traceability method to withstand a Modification in terms of Detection, Decoding or Matching capability.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EvaluatedProperty"/>
+    <rdfs:subClassOf rdf:nodeID="N89d6864992a54cde8e15d73e16f157ea"/>
+    <rdfs:subClassOf rdf:nodeID="Nae78cc7184aa49279bd9b8fdfa308430"/>
+    <rdfs:subClassOf rdf:nodeID="Nfc49645c1cab4f3eaa158a925cdeebec"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#InTrainingEmbedding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WatermarkEmbeddingCase"/>
+    <rdfs:label xml:lang="en">In-training watermark embedding</rdfs:label>
+    <skos:definition xml:lang="en">The watermark is added during the training of the NN model: the watermarked NN is evaluated as an NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/imperceptibility-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#withMeans">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">with Means</rdfs:label>
+    <skos:definition xml:lang="en">The Means specified to evaluate the aspect.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EvaluatedProperty"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Means"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#requiresKey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">requires key</rdfs:label>
+    <skos:definition xml:lang="en">The Secret Key a Traceability method requires; the evaluation assumes its performance does not depend on a specific Secret Key.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityMethod"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#SecretKey"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N385779be952d4b15a62ed99a1864ac38">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#evaluatesProperty"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Imperceptibility"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameter">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Parameter</rdfs:label>
+    <skos:definition xml:lang="en">A set of values characterizing Type and Intensity of a Modification, as used in Table 1.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ModificationModule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Modification Module</rdfs:label>
+    <skos:definition xml:lang="en">Modification Module: alters the parameters of a watermarked neural network (a modification: pruning, noise, quantisation) and gives the modified parameters.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="N9515123f3a7c4d38863b2f9c5cb84ae2"/>
+    <rdfs:subClassOf rdf:nodeID="N63c1ca70b7d542a385f438eab770e071"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modification-module/"/>
+    <skos:notation>NNW-MFM</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/ModificationModule.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nac86b226cf8d45b5833c10b1472e9d3e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#UnwatermarkedModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd04415db41a544149a5dde2d5f5af304">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#measuredBy"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ProcessingTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N37b7e6edf6fd42c0891b338c1889437c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#carries"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N524026c5ee2d4323bbc02da714a08191">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Inference"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WIRWatermarkDecoder">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">WIR Watermark Decoder</rdfs:label>
+    <skos:definition xml:lang="en">WIR Watermark Decoder: retrieves the payload from the inference of a Module (With Inference Robustness) and gives the retrieved payload.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="N524026c5ee2d4323bbc02da714a08191"/>
+    <rdfs:subClassOf rdf:nodeID="N553ae053977e44e9b26989c43d04d162"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wir-watermark-decoder/"/>
+    <skos:notation>NNW-WWD</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WIRWatermarkDecoder.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nafb4694e14af4921af10f5fdca2a3d23">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Locator"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne1e3a761e6c5487d8937a208b4d0f6cb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Actor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Actor</rdfs:label>
+    <skos:definition xml:lang="en">A party playing a traceability-related role in a use case.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Comparator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Comparator</rdfs:label>
+    <skos:definition xml:lang="en">Comparator: compares the original Payload with the retrieved one and gives the count of the Symbols that differ, from which the Symbol Error Rate follows.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="N373c8c520d1046f39bbb6b7094c0ee1f"/>
+    <rdfs:subClassOf rdf:nodeID="Nee5d0341adcb4f69bcf07044f8af056d"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/comparator/"/>
+    <skos:notation>NNW-CMP</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/Comparator.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Symbol">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Symbol</rdfs:label>
+    <skos:definition xml:lang="en">A binary, numerical, or string element in a Payload.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NoTrainingImperceptibility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">No Training Imperceptibility</rdfs:label>
+    <skos:definition xml:lang="en">No Training Imperceptibility: the Module that evaluates the imperceptibility of a watermark inserted without training: a Module Trainer trains the Module (1) and the Unwatermarked Module infers; a second training (2) gives the parameters into which the NTI Watermark Embedder embeds the payload, and the Watermarked Module infers. The two inferences are the outputs.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <rdfs:subClassOf rdf:nodeID="Nb4d93e60347349379c9739cae02598dd"/>
+    <rdfs:subClassOf rdf:nodeID="N8af9b781fd2e48c58e7627cafccae361"/>
+    <rdfs:subClassOf rdf:nodeID="N958ccf3ada2344f781defbc5d5357145"/>
+    <rdfs:subClassOf rdf:nodeID="N12731216f1b54d85a74772e1c6925c1d"/>
+    <rdfs:subClassOf rdf:nodeID="N2cc988ea7bc64137ac1757a633d9311c"/>
+    <rdfs:subClassOf rdf:nodeID="N8dc56550d2c644fcbcbd416a7d21cf4c"/>
+    <rdfs:subClassOf rdf:nodeID="Nc8b478582fbd45e4ba1aa85e326c982a"/>
+    <rdfs:subClassOf rdf:nodeID="N777d2a299bbf4fb9967ddb7cb565e1a1"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-training-imperceptibility/"/>
+    <skos:notation>NNW-NTI</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/NoTrainingImperceptibility.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N835845603d8c4592aca9771cff0c7cf4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNEndUser">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NN end-user</rdfs:label>
+    <skos:definition xml:lang="en">The user who buys an NN-based product or subscribes to an NN-based service.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Actor"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/use-cases-and-functional-requirements/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N138f20f2004d42929af31271b039de19">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#LargeTestingEnvironment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TestingEnvironment"/>
+    <rdfs:label xml:lang="en">Large</rdfs:label>
+    <skos:definition xml:lang="en">Double GPU (32GB / 12288 CUDA cores), 16 cores CPU (3.4 GHz).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/computational-cost-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NeuralNetwork">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Neural Network</rdfs:label>
+    <skos:definition xml:lang="en">Or Artificial Neural Network, a set of interconnected data processing nodes whose connections are affected by Weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf9d9bcad4a4b49ba9894461ea4717dd2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#hasParameter"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameter"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9bc106672918479cad7da30f55d975e0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/AIP/V1.0/aip#MLModelObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">takes input</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type that an AIM of NNW-NNT V1.2 receives at one of its input Ports (its JSON schema).</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6f9a2f2334434b238cab225b9fd025a2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ModuleTrainer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WithInferenceRobustness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">With Inference Robustness</rdfs:label>
+    <skos:definition xml:lang="en">With Inference Robustness: the Module that evaluates the robustness of a watermark when the payload is retrieved from the inference: it modifies the watermarked parameters, has the modified Module infer from the testing dataset, decodes the payload from the inference and compares it with the original payload.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <rdfs:subClassOf rdf:nodeID="Naf6f336d055148b1afafacc1f69826e8"/>
+    <rdfs:subClassOf rdf:nodeID="N975de75520f24764b0e7eac25697a380"/>
+    <rdfs:subClassOf rdf:nodeID="Nc7123b1ceae641228b3c8a4f003f68d3"/>
+    <rdfs:subClassOf rdf:nodeID="N7c10ee1bff3747c7b411f25e75adbf6c"/>
+    <rdfs:subClassOf rdf:nodeID="N92da1f1b9a7b4d7ca868c242529a083e"/>
+    <rdfs:subClassOf rdf:nodeID="Nfba19f6d334b4ccd94e0cfaf4586de60"/>
+    <rdfs:subClassOf rdf:nodeID="Ne8450a6bdc524c3eba86ae851b3144ab"/>
+    <rdfs:subClassOf rdf:nodeID="N5801c6bd2a004e5295afae39746abfdf"/>
+    <rdfs:subClassOf rdf:nodeID="N94e32482ffe544e1800fc7c960e37019"/>
+    <rdfs:subClassOf rdf:nodeID="Ne09509a50bc644d4ab8ec10d2174b20c"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-inference-robustness/"/>
+    <skos:notation>NNW-WIR</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WithInferenceRobustness.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Modification</rdfs:label>
+    <skos:definition xml:lang="en">The result of an attack performed during NN Traceability testing.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:nodeID="Nf9d9bcad4a4b49ba9894461ea4717dd2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNFingerprintingMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NN Fingerprinting Method</rdfs:label>
+    <skos:definition xml:lang="en">A NN Passive Traceability method that extracts NN identification data from the NN Weights and matches it to a known repository.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#PassiveTraceabilityMethod"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Means">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Means</rdfs:label>
+    <skos:definition xml:lang="en">Procedure, tools, dataset or dataset characteristics used to evaluate one or more of Computational Cost, Imperceptibility, or Robustness of a NN Traceability method.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncd732a6693af4e57ad97e08d7021731c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#KnowledgeDistillation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Knowledge distillation</rdfs:label>
+    <skos:definition xml:lang="en">Training a surrogate network with the inferences of the NN under test as training dataset. Parameter Type: the structure of the architecture, the size of the dataset D, the number of epochs E, the structures N. Intensity: D 10,000 to 1,000,000; E 1 to 100.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TestingEnvironment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Testing Environment</rdfs:label>
+    <skos:definition xml:lang="en">The hardware on which a Computational Cost is measured (informative).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/computational-cost-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ModuleTrainer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Module Trainer</rdfs:label>
+    <skos:definition xml:lang="en">Module Trainer: trains a Module with the training dataset and gives the (unwatermarked) parameters. The untrained parameters are those of the architecture of the Module, if none is given.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="Nea5cbd44f66d4d598bd43c42c4aa365f"/>
+    <rdfs:subClassOf rdf:nodeID="Nadb0d97357e248e3b9b94ae668b2a01a"/>
+    <rdfs:subClassOf rdf:nodeID="N3390636bb1864840b8a98569f348692d"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/module-trainer/"/>
+    <skos:notation>NNW-MTR</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/ModuleTrainer.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9e6a296936914013a81ab09458b65e61">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#performs"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Injection"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NTIWatermarkEmbedder">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NTI Watermark Embedder</rdfs:label>
+    <skos:definition xml:lang="en">NTI Watermark Embedder: embeds the payload in the parameters of a Module without training it (No Training Imperceptibility) and gives the watermarked parameters.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="Ncd732a6693af4e57ad97e08d7021731c"/>
+    <rdfs:subClassOf rdf:nodeID="N1baab132d2d04afc8216219d3dba35a5"/>
+    <rdfs:subClassOf rdf:nodeID="N593c0b247d494b15a3997e03cc1fc0ff"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nti-watermark-embedder/"/>
+    <skos:notation>NNW-NWE</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/NTIWatermarkEmbedder.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb565ca95a0dd49e1a5346b25a92440b6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WithTrainingImperceptibility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">With Training Imperceptibility</rdfs:label>
+    <skos:definition xml:lang="en">With Training Imperceptibility: the Module that evaluates the imperceptibility of a watermark inserted during training: a Module Trainer trains the Module (1) and the Unwatermarked Module infers; the WTI Watermark Embedder trains (2) and embeds the payload, and the Watermarked Module infers. The two inferences are the outputs.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <rdfs:subClassOf rdf:nodeID="Nb565ca95a0dd49e1a5346b25a92440b6"/>
+    <rdfs:subClassOf rdf:nodeID="N835845603d8c4592aca9771cff0c7cf4"/>
+    <rdfs:subClassOf rdf:nodeID="N408f072f62f448329d3c119c1f45f79c"/>
+    <rdfs:subClassOf rdf:nodeID="N6f9a2f2334434b238cab225b9fd025a2"/>
+    <rdfs:subClassOf rdf:nodeID="Nac86b226cf8d45b5833c10b1472e9d3e"/>
+    <rdfs:subClassOf rdf:nodeID="N5c34cadd6f4a4cbb9b2dd21943c1ebca"/>
+    <rdfs:subClassOf rdf:nodeID="N360c85059a3f4813adf59d6117121f05"/>
+    <rdfs:subClassOf rdf:nodeID="N385779be952d4b15a62ed99a1864ac38"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-training-imperceptibility/"/>
+    <skos:notation>NNW-WTI</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WithTrainingImperceptibility.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Detection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Detection</rdfs:label>
+    <skos:definition xml:lang="en">The process of finding the presence of a known watermark in a NN.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityOperation"/>
+    <rdfs:subClassOf rdf:nodeID="N2cd371833b8b4b248bdfa919cac43483"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNTraceability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NN Traceability</rdfs:label>
+    <skos:definition xml:lang="en">The possibility to identify the source and/or a potential Modification of a NN.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Traceability"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncfbdc8fff971491f96ef489f40009caf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N04388781ca464ee1b5f4ef28e16a61fe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WTIWatermarkEmbedder">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">WTI Watermark Embedder</rdfs:label>
+    <skos:definition xml:lang="en">WTI Watermark Embedder: embeds the payload in the parameters of a Module while it trains it (With Training Imperceptibility) and gives the watermarked parameters.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="N61f1bd2bd4724afcbfd906326107be78"/>
+    <rdfs:subClassOf rdf:nodeID="Nd005e848af8847438edb8a353a65be82"/>
+    <rdfs:subClassOf rdf:nodeID="N6c08de046b594f2bb87fbdc4adeb6675"/>
+    <rdfs:subClassOf rdf:nodeID="N138f20f2004d42929af31271b039de19"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wti-watermark-embedder/"/>
+    <skos:notation>NNW-WWE</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WTIWatermarkEmbedder.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Payload</rdfs:label>
+    <skos:definition xml:lang="en">The Symbols carried by a watermark. They are injected (original payload) and may be altered during delivery.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityData"/>
+    <rdfs:subClassOf rdf:nodeID="N37b7e6edf6fd42c0891b338c1889437c"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/payload/"/>
+    <skos:notation>NNW-PLD</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Payload.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#L1Pruning">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">L1 Pruning</rdfs:label>
+    <skos:definition xml:lang="en">Deleting the P% of the smallest Weights in a layer, for each layer. Parameter Type: the percentage P of deleted Weights. Intensity: 1% to 90%; 1% to 99.99% when aiming at one layer.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#alters">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">alters</rdfs:label>
+    <skos:definition xml:lang="en">The Weights that an Active Traceability Method alters.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ActiveTraceabilityMethod"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Weight"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NIRWatermarkDecoder">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NIR Watermark Decoder</rdfs:label>
+    <skos:definition xml:lang="en">NIR Watermark Decoder: retrieves the payload inserted in the parameters of a Module (No Inference Robustness) and gives the retrieved payload.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="N4632e5ba20184758885ed53478b79460"/>
+    <rdfs:subClassOf rdf:nodeID="Nd1fa43098006458895a3d4831aa1a783"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nir-watermark-decoder/"/>
+    <skos:notation>NNW-NWD</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/NIRWatermarkDecoder.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N94e32482ffe544e1800fc7c960e37019">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Comparator"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ActiveTraceabilityMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Active Traceability Method</rdfs:label>
+    <skos:definition xml:lang="en">A Traceability Method that alters the Neural Network (NN) Weights.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityMethod"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nadb0d97357e248e3b9b94ae668b2a01a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WatermarkEmbeddingCase">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Watermark embedding case</rdfs:label>
+    <skos:definition xml:lang="en">When the watermark is added to a NN, which decides how Imperceptibility is evaluated.</skos:definition>
+    <skos:editorialNote xml:lang="en">MPAI choice: the Imperceptibility Evaluation distinguishes two cases</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Extraction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Extraction</rdfs:label>
+    <skos:definition xml:lang="en">The process of computing the fingerprint from an NN.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityOperation"/>
+    <rdfs:subClassOf rdf:nodeID="Nae27f13c2283476ba890ddb1063760df"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#UseCase">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NN Traceability use case</rdfs:label>
+    <skos:definition xml:lang="en">A use of NN Traceability, with the types of actors playing roles in it (informative: not intended to cover all possible uses of the standard).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+    <rdfs:subClassOf rdf:nodeID="N8a6c430d993e45c7b6f890ef3d95178b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6c08de046b594f2bb87fbdc4adeb6675">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0055098cfa494d60b012a3178d3f795c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#evaluates">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">evaluates</rdfs:label>
+    <skos:definition xml:lang="en">The aspect of a NN Traceability Method that a Tester evaluates.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Tester"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EvaluatedProperty"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/scope/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#evaluatesProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">evaluates property</rdfs:label>
+    <skos:definition xml:lang="en">The aspect of a NN Traceability Method that a Composite AIM of NNW-NNT V1.2 evaluates.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EvaluatedProperty"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Imperceptibility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Imperceptibility</rdfs:label>
+    <skos:definition xml:lang="en">A difference in the performance of an NN before and after the watermark embedding process.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EvaluatedProperty"/>
+    <rdfs:subClassOf rdf:nodeID="Nde479188e0f944ef8a33609984d5db4a"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nacbb6f95f95940fa8a0e920beebf4674">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Comparator"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N360c85059a3f4813adf59d6117121f05">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WatermarkedModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WatermarkedModule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Watermarked Module</rdfs:label>
+    <skos:definition xml:lang="en">Watermarked Module: the Module that has the watermarked parameters; it can be any AIM that produces an inference. It gives the inference from the testing dataset.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="Na562e27207cd416db3e17354af28122a"/>
+    <rdfs:subClassOf rdf:nodeID="N67ff8339dcf6497f97d4a2bdfd29d5d0"/>
+    <rdfs:subClassOf rdf:nodeID="N075b029a464348569ceb7d3264df896b"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermarked-module/"/>
+    <skos:notation>NNW-WMM</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WatermarkedModule.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N373c8c520d1046f39bbb6b7094c0ee1f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Traceability Operation</rdfs:label>
+    <skos:definition xml:lang="en">What a Traceability Method does with a NN: inject, Detect, Decode, Extract or Match Traceability Data.</skos:definition>
+    <skos:editorialNote xml:lang="en">MPAI choice: the Definitions name the operations (Computational Cost "of injecting, Detecting, Decoding or Matching") without a common term</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8a6c430d993e45c7b6f890ef3d95178b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#involves"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Actor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#CountError">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Count Error</rdfs:label>
+    <skos:definition xml:lang="en">The count of the Symbols of the retrieved Payload that differ from those of the original Payload, from which the Symbol Error Rate follows.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/count-error/"/>
+    <skos:notation>NNW-CER</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/CountError.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfe507c8c0f154d95971176ce63765915">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfba19f6d334b4ccd94e0cfaf4586de60">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ModificationModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na562e27207cd416db3e17354af28122a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N18160cc3757d41b78ddbfa766300fbeb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#performs"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Injection"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#PostTrainingWatermarkInsertion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Post-Training Watermark Insertion</rdfs:label>
+    <skos:definition xml:lang="en">Post-Training Watermark Insertion: inserts the payload in an already trained neural network model, without training it again. It gives the watermarked model, a new ML Model Object of the same format and Qualifier as the model it was given. Where a Locator is given, the payload is inserted where it says and by the method it names; the AIM does not give the Locator back. Where the payload does not fit there, or the format of the model is not one it supports, it gives no model and reports why.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="N9bc106672918479cad7da30f55d975e0"/>
+    <rdfs:subClassOf rdf:nodeID="Ne1e3a761e6c5487d8937a208b4d0f6cb"/>
+    <rdfs:subClassOf rdf:nodeID="N2ad9637f00754bad9e59cbd935217448"/>
+    <rdfs:subClassOf rdf:nodeID="N14125606f4ee4792997149cb274643a5"/>
+    <rdfs:subClassOf rdf:nodeID="N18160cc3757d41b78ddbfa766300fbeb"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/post-training-watermark-insertion/"/>
+    <skos:notation>NNW-PWI</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/PostTrainingWatermarkInsertion.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ModifiedModule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Modified Module</rdfs:label>
+    <skos:definition xml:lang="en">Modified Module: the Module that has the modified parameters; it can be any AIM that produces an inference. It gives the inference of the modified network from the testing dataset.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="N549202e7080b457991129dc71c85da4c"/>
+    <rdfs:subClassOf rdf:nodeID="Ncfbdc8fff971491f96ef489f40009caf"/>
+    <rdfs:subClassOf rdf:nodeID="N904246d58e7041a9837eed10d09b6ee8"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modified-module/"/>
+    <skos:notation>NNW-MDM</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/ModifiedModule.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#MultipleWatermarking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#UseCase"/>
+    <rdfs:label xml:lang="en">Multiple watermarking</rdfs:label>
+    <skos:definition xml:lang="en">The Payload conveys information about how multiple users may change the NN. Relates only to watermarking.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8dc56550d2c644fcbcbd416a7d21cf4c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NTIWatermarkEmbedder"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#evaluatesMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">evaluates method</rdfs:label>
+    <skos:definition xml:lang="en">The NN Traceability Method that a Tester evaluates; it is known to the Tester.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Tester"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityMethod"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/scope/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfc49645c1cab4f3eaa158a925cdeebec">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#measuredBy"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#FalseNegativeRatio"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ComputationalCost">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Computational Cost</rdfs:label>
+    <skos:definition xml:lang="en">The cost of injecting, Detecting, Decoding or Matching Traceability Data.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EvaluatedProperty"/>
+    <rdfs:subClassOf rdf:nodeID="Na47b4e8805674dad9d4c76dbc96e5f2a"/>
+    <rdfs:subClassOf rdf:nodeID="Nd04415db41a544149a5dde2d5f5af304"/>
+    <rdfs:subClassOf rdf:nodeID="N00bd41c1c65a4fb2b3091837b5ec20aa"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N00bd41c1c65a4fb2b3091837b5ec20aa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#measuredBy"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EpochsToInsert"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7c10ee1bff3747c7b411f25e75adbf6c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1baab132d2d04afc8216219d3dba35a5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Dataset</rdfs:label>
+    <skos:definition xml:lang="en">A dataset, for training or for testing a Module: the role is the port.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/dataset/"/>
+    <skos:notation>NNW-DST</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Dataset.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#FalseNegativeRatio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">False negative ratio</rdfs:label>
+    <skos:definition xml:lang="en">The ratio of the number of false negatives (missed detections) of a Watermark Detector or Matcher to the number of NNs tested.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#involves">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">involves</rdfs:label>
+    <skos:definition xml:lang="en">The Actors playing a role in a use case.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#UseCase"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Actor"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne6067fe6d5a246d9b50deeeecca3b221">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#usesMethod"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNWatermarkingMethod"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#IdentifyAnNN">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#UseCase"/>
+    <rdfs:label xml:lang="en">Identify an NN</rdfs:label>
+    <skos:definition xml:lang="en">The Traceability Data gives information about the source of the NN. Relates to both watermarking and fingerprinting.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNCustomer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NN customer</rdfs:label>
+    <skos:definition xml:lang="en">The user who needs the NN owner's NN to make a product or offer a service.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Actor"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/use-cases-and-functional-requirements/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3390636bb1864840b8a98569f348692d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2cd371833b8b4b248bdfa919cac43483">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#usesMethod"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNWatermarkingMethod"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb8aca8591b0647959bb159fa134c45c4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfe7ea2611bbc4e0c852c737b3f776394">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5c34cadd6f4a4cbb9b2dd21943c1ebca">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WTIWatermarkEmbedder"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#MediumTestingEnvironment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TestingEnvironment"/>
+    <rdfs:label xml:lang="en">Medium</rdfs:label>
+    <skos:definition xml:lang="en">Single GPU (16GB / 6144 CUDA cores), 8 cores CPU (2.6 GHz).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/computational-cost-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb4d93e60347349379c9739cae02598dd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNOwner">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NN owner</rdfs:label>
+    <skos:definition xml:lang="en">The developer of the NN, who needs to ensure that ownership of the NN can be claimed.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Actor"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/use-cases-and-functional-requirements/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Traceability Method</rdfs:label>
+    <skos:definition xml:lang="en">A method that gives NN Traceability: Active or Passive.</skos:definition>
+    <skos:editorialNote xml:lang="en">MPAI choice: the Definitions define Active and Passive Traceability Method as "A Traceability Method that..." without defining it</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N92da1f1b9a7b4d7ca868c242529a083e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#CountError"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">gives output</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type that an AIM of NNW-NNT V1.2 provides at one of its output Ports (its JSON schema).</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#modifies">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">modifies</rdfs:label>
+    <skos:definition xml:lang="en">The NN that a Modification modifies.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NeuralNetwork"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc7f7403f6e3e4f1c853a2b11062cd18e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/AIP/V1.0/aip#MLModelObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N42323d35e8424610a0d9304fccac3472">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NIRWatermarkDecoder"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Inference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Inference</rdfs:label>
+    <skos:definition xml:lang="en">What a Module produces from the testing dataset: the inference of an unwatermarked, a watermarked or a modified Module.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/inference/"/>
+    <skos:notation>NNW-INF</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Inference.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#FineTuning">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Fine tuning / transfer learning</rdfs:label>
+    <skos:definition xml:lang="en">Resuming the training of the watermarked NNs under test for E additional epochs. Parameter Type: the ratio of E to the number of epochs of the initial training. Intensity: up to 0.5 times the total number of epochs.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Matching">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Matching</rdfs:label>
+    <skos:definition xml:lang="en">The process of finding a fingerprint in a database that correspond to the fingerprint computed from an NN.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityOperation"/>
+    <rdfs:subClassOf rdf:nodeID="Nfe3285add1b64a77b7895843d6b951dc"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3773038abc1f47fa8421c1f65e9f6fa0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#performs"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Decoding"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#PassiveTraceabilityMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Passive Traceability Method</rdfs:label>
+    <skos:definition xml:lang="en">A Traceability Method that does not alter the NN Weights.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityMethod"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#SecretKey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Secret Key</rdfs:label>
+    <skos:definition xml:lang="en">The data that the Traceability method requires to be kept secret.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Decoding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Decoding</rdfs:label>
+    <skos:definition xml:lang="en">The process of extracting the Payload from a watermarked NN.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityOperation"/>
+    <rdfs:subClassOf rdf:nodeID="Ne6067fe6d5a246d9b50deeeecca3b221"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EpochsToInsert">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Number of epochs to insert</rdfs:label>
+    <skos:definition xml:lang="en">The number of epochs required to insert the watermark, when the injection is done while the NN is trained.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/computational-cost-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNWatermarkingMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NN Watermarking Method</rdfs:label>
+    <skos:definition xml:lang="en">A NN Active Traceability method that injects Traceability Data into the Weights or the activation function of a NN to subsequently enable a Decoder/Detector to decode/detect the injected Traceability Data.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ActiveTraceabilityMethod"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc7123b1ceae641228b3c8a4f003f68d3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#PostTrainingEmbedding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WatermarkEmbeddingCase"/>
+    <rdfs:label xml:lang="en">Post-training watermark embedding</rdfs:label>
+    <skos:definition xml:lang="en">The watermark is added after the NN model was created: the inference of the unwatermarked and watermarked NNs are compared on the test dataset.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/imperceptibility-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Locator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Locator</rdfs:label>
+    <skos:definition xml:lang="en">Where a watermark sits in a neural network model, and by which method it was inserted. It is neither part of the model (AIP-MLO) nor of the Payload (NNW-PLD): an insertion AIM and an extraction AIM may take it, and neither gives it: it stays with the party that decides where the watermark is placed. An insertion AIM that is not given a Locator places the watermark where its own method puts it, and an extraction AIM that is not given one looks for it there. It never carries a secret key, only a reference to one.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/locator/"/>
+    <skos:notation>NNW-WLC</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Locator.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1895fbd4952f4605b45374c92031efb5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#usesMethod"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNWatermarkingMethod"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nee5d0341adcb4f69bcf07044f8af056d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#CountError"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Tester">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Tester</rdfs:label>
+    <skos:definition xml:lang="en">The user who evaluates a NN Traceability Method according to this Technical Specification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#SymbolErrorRate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Symbol Error Rate</rdfs:label>
+    <skos:definition xml:lang="en">The ratio of the number of Symbols of a decoded Payload that differ from the original Payload to the number of Symbols of the Payload; averaged over the NNs tested.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#GaussianNoiseAddition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Gaussian noise addition</rdfs:label>
+    <skos:definition xml:lang="en">Adding a zero-mean, S standard deviation Gaussian noise to a layer in the NN model; it can be applied to a sub-set of layers at once. Parameter Type: the layers modified and the ratio of S to the standard deviation of the Weights of the layer. Intensity: 1 to the total number of layers; 0.1 to 0.3.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#RandomPruning">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Random pruning</rdfs:label>
+    <skos:definition xml:lang="en">Deleting R% of randomly selected Weights, irrespective of their layers. Parameter Type: the percentage R of deleted Weights. Intensity: 1% to 10%.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndef2fc72d53c492a8dd2831a5b64ccf9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Traceability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Traceability</rdfs:label>
+    <skos:definition xml:lang="en">The possibility to trace the origin of data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#IdentifyTheActors">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#UseCase"/>
+    <rdfs:label xml:lang="en">Identify the actors of an NN</rdfs:label>
+    <skos:definition xml:lang="en">The Payload conveys information about some or all actors (NN customer, NN end-user, NN owner, NN watermarking provider). Relates only to watermarking.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N408f072f62f448329d3c119c1f45f79c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Inference"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N89d6864992a54cde8e15d73e16f157ea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#measuredBy"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#SymbolErrorRate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ProcessingTime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Processing time</rdfs:label>
+    <skos:definition xml:lang="en">The time that an operation takes: of one epoch of an injection (normalised by the batches of the epoch), of a Detection, Decoding, Extraction or Matching, or of an inference of the watermarked NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/computational-cost-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNWatermarkingProvider">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">NN watermarking provider</rdfs:label>
+    <skos:definition xml:lang="en">The developer of the watermarking technology able to carry a payload in a neural network or in an inference.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Actor"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/use-cases/"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/use-cases-and-functional-requirements/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Parameters</rdfs:label>
+    <skos:definition xml:lang="en">The parameters of a neural network, of a Module: untrained, unwatermarked, watermarked or modified are roles of this Data Type, told apart by the port.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/parameters/"/>
+    <skos:notation>NNW-PRM</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Parameters.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#DuringTrainingWatermarkInsertion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">During-Training Watermark Insertion</rdfs:label>
+    <skos:definition xml:lang="en">During-Training Watermark Insertion: inserts the payload in a neural network model while it trains it with a training dataset, and gives the watermarked model. Where a Locator is given, it tells the AIM where the watermark is to be placed and by which method; the AIM does not give it back. Where the watermark cannot be placed there, it gives no model and reports why.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
+    <rdfs:subClassOf rdf:nodeID="Nb1aadbeb603143399556a3c1da7120c3"/>
+    <rdfs:subClassOf rdf:nodeID="N0055098cfa494d60b012a3178d3f795c"/>
+    <rdfs:subClassOf rdf:nodeID="Ndef2fc72d53c492a8dd2831a5b64ccf9"/>
+    <rdfs:subClassOf rdf:nodeID="N0540ebae7ae344158f0e4f56e159f3b2"/>
+    <rdfs:subClassOf rdf:nodeID="Nc7f7403f6e3e4f1c853a2b11062cd18e"/>
+    <rdfs:subClassOf rdf:nodeID="N9e6a296936914013a81ab09458b65e61"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/during-training-watermark-insertion/"/>
+    <skos:notation>NNW-DWI</skos:notation>
+    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/DuringTrainingWatermarkInsertion.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N975de75520f24764b0e7eac25697a380">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#hasParameter">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Parameter</rdfs:label>
+    <skos:definition xml:lang="en">The Parameter (Type and Intensity) of a Modification.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameter"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#carries">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">carries</rdfs:label>
+    <skos:definition xml:lang="en">The Symbols of a Payload.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Symbol"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2cc988ea7bc64137ac1757a633d9311c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#UnwatermarkedModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#measuredBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">measured by</rdfs:label>
+    <skos:definition xml:lang="en">What the evaluation of the aspect measures: Symbol Error Rate and false positive and negative ratios for Robustness; memory footprint, processing time and epochs for Computational Cost; task-dependent quality for Imperceptibility.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EvaluatedProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <skos:editorialNote xml:lang="en">MPAI choice: gathers the measures that the three Evaluations specify</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">Ontology of NNW-NNT V1.2</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt"/>
+    <owl:versionInfo>1.2</owl:versionInfo>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIP/V1.0/aip"/>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/"/>
+    <rdfs:comment xml:lang="en">Specified by NNW-NNT V1.2, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#MemoryFootprint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Memory footprint</rdfs:label>
+    <skos:definition xml:lang="en">The memory that an injection, Detection, Decoding, Extraction or Matching uses: one of the measures of Computational Cost.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/computational-cost-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#FalsePositiveRatio">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">False positive ratio</rdfs:label>
+    <skos:definition xml:lang="en">The ratio of the number of false positives (false alarms) of a Watermark Detector or Matcher to the number of NNs tested.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8af9b781fd2e48c58e7627cafccae361">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5801c6bd2a004e5295afae39746abfdf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WIRWatermarkDecoder"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc8b478582fbd45e4ba1aa85e326c982a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WatermarkedModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TaskDependentQuality">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Task-dependent quality</rdfs:label>
+    <skos:definition xml:lang="en">The quality of the inference of a NN on its task, measured on the test dataset before and after the watermark is embedded: what Imperceptibility compares.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/imperceptibility-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N075b029a464348569ceb7d3264df896b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Inference"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Fingerprint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Fingerprint</rdfs:label>
+    <skos:definition xml:lang="en">The NN identification data that a NN Fingerprinting Method extracts from the NN Weights.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityData"/>
+    <skos:editorialNote xml:lang="en">MPAI choice: used by the Definitions of Extraction, Matching and NN Fingerprinting Method, not defined</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#usesMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">uses method</rdfs:label>
+    <skos:definition xml:lang="en">The Traceability Method whose operation it is.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityOperation"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityMethod"/>
+    <skos:editorialNote xml:lang="en">MPAI choice: links each operation to its method</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne09509a50bc644d4ab8ec10d2174b20c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#evaluatesProperty"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Robustness"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#EvaluatedProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Evaluated Property</rdfs:label>
+    <skos:definition xml:lang="en">An aspect of a NN Traceability Method that NNW-NNT V1.2 specifies the Means to evaluate: Robustness, Computational Cost, Imperceptibility.</skos:definition>
+    <skos:editorialNote xml:lang="en">MPAI choice: the Scope lists the three aspects without a common term</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N94ceb56a2ef641ef8f5ab02444c6eef2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/AIP/V1.0/aip#MLModelObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N777d2a299bbf4fb9967ddb7cb565e1a1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#evaluatesProperty"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Imperceptibility"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#performs">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">performs</rdfs:label>
+    <skos:definition xml:lang="en">The Traceability Operation that an AIM performs.</skos:definition>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityOperation"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Weight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Weight</rdfs:label>
+    <skos:definition xml:lang="en">The value used to multiply the connection between two nodes of a NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nae78cc7184aa49279bd9b8fdfa308430">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#measuredBy"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#FalsePositiveRatio"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Injection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Injection</rdfs:label>
+    <skos:definition xml:lang="en">The process of inserting Traceability Data in a NN (Payload in its Weights or activation function).</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityOperation"/>
+    <rdfs:subClassOf rdf:nodeID="N1895fbd4952f4605b45374c92031efb5"/>
+    <skos:editorialNote xml:lang="en">MPAI choice: "injecting" is used by the Definitions of Computational Cost and NN Watermarking Method; the Computational Cost Evaluation measures it</skos:editorialNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na47b4e8805674dad9d4c76dbc96e5f2a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#measuredBy"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#MemoryFootprint"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9515123f3a7c4d38863b2f9c5cb84ae2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd005e848af8847438edb8a353a65be82">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfe3285add1b64a77b7895843d6b951dc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#usesMethod"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNFingerprintingMethod"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4632e5ba20184758885ed53478b79460">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N553ae053977e44e9b26989c43d04d162">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc5058a4b18504dc3b84ddacd58db547f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#evaluatesProperty"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Robustness"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N12731216f1b54d85a74772e1c6925c1d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ModuleTrainer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N904246d58e7041a9837eed10d09b6ee8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Inference"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbe5cab5d99bc447eb9dcb2d064f52011">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0540ebae7ae344158f0e4f56e159f3b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Locator"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N82774ba28bf24bdaa6c5b26fba71c404">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#hasSubAIM"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ModificationModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nae27f13c2283476ba890ddb1063760df">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#usesMethod"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NNFingerprintingMethod"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nea5cbd44f66d4d598bd43c42c4aa365f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2ad9637f00754bad9e59cbd935217448">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Locator"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd1fa43098006458895a3d4831aa1a783">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Payload"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Quantizing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Quantizing</rdfs:label>
+    <skos:definition xml:lang="en">Reducing to B the number of bits that represent the Weights: affine mapping of their interval, rounding to the closest integer, backward affine mapping. Parameter Type: the layers modified and B. Intensity: 1 to the total number of layers; 32 to 2.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N14125606f4ee4792997149cb274643a5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/AIP/V1.0/aip#MLModelObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N549202e7080b457991129dc71c85da4c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb1aadbeb603143399556a3c1da7120c3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/AIP/V1.0/aip#MLModelObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#WatermarkOverwriting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Watermark overwriting</rdfs:label>
+    <skos:definition xml:lang="en">Inserting successively W additional watermarks, with random Payloads of the size of the initial one. Parameter Type: the number W of watermarks inserted. Intensity: 2 to 4.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Modification"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/robustness-evaluation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N61f1bd2bd4724afcbfd906326107be78">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#takesInput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TraceabilityData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Traceability Data</rdfs:label>
+    <skos:definition xml:lang="en">The data to be inserted by the Active Traceability method or the result of the application of a Detection algorithm to an NN for a Passive Traceability Method.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N237456370c394b5fa026ca436d70a136">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Inference"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N63c1ca70b7d542a385f438eab770e071">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Parameters"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N958ccf3ada2344f781defbc5d5357145">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput"/>
+    <owl:someValuesFrom rdf:resource="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Inference"/>
+  </rdf:Description>
+</rdf:RDF>

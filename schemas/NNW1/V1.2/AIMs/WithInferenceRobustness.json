@@ -1,0 +1,253 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$comment": "https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json",
+    "$id": "https://schemas.mpai.community/NNW1/V1.2/AIMs/WithInferenceRobustness.json",
+    "title": "With Inference Robustness V1.2",
+    "Identifier": {
+        "ImplementerID": "/* String assigned by IIDRA */",
+        "ImplementationID": "/* String assigned by Implementer */",
+        "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */"
+    },
+    "Header": "AIF-AMM-V3.0",
+    "AIMType": "NNW-WIR-V1.2",
+    "APIProfile": "Basic",
+    "Description": "With Inference Robustness: the Module that evaluates the robustness of a watermark when the payload is retrieved from the inference: it modifies the watermarked parameters, has the modified Module infer from the testing dataset, decodes the payload from the inference and compares it with the original payload.",
+    "InternalTypes": [],
+    "ExternalPorts": [
+        {
+            "Name": "OriginalPayload",
+            "Direction": "Input",
+            "DataType": "NNW-PLD-V1.2",
+            "Technology": "Software",
+            "Protocol": "",
+            "IsRemote": false
+        },
+        {
+            "Name": "TestingDataset",
+            "Direction": "Input",
+            "DataType": "NNW-DST-V1.2",
+            "Technology": "Software",
+            "Protocol": "",
+            "IsRemote": false
+        },
+        {
+            "Name": "WatermarkedParameters",
+            "Direction": "Input",
+            "DataType": "NNW-PRM-V1.2",
+            "Technology": "Software",
+            "Protocol": "",
+            "IsRemote": false
+        },
+        {
+            "Name": "RetrievedPayload",
+            "Direction": "Output",
+            "DataType": "NNW-PLD-V1.2",
+            "Technology": "Software",
+            "Protocol": "",
+            "IsRemote": false
+        },
+        {
+            "Name": "CountError",
+            "Direction": "Output",
+            "DataType": "NNW-CER-V1.2",
+            "Technology": "Software",
+            "Protocol": "",
+            "IsRemote": false
+        }
+    ],
+    "SubAIMs": [
+        {
+            "AIMType": "NNW-MFM-V1.2",
+            "Identifier": {
+                "ImplementerID": "/* String assigned by IIDRA */",
+                "ImplementationID": "/* String assigned by Implementer */",
+                "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */",
+                "Relation": ""
+            }
+        },
+        {
+            "AIMType": "NNW-MDM-V1.2",
+            "Identifier": {
+                "ImplementerID": "/* String assigned by IIDRA */",
+                "ImplementationID": "/* String assigned by Implementer */",
+                "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */",
+                "Relation": ""
+            }
+        },
+        {
+            "AIMType": "NNW-WWD-V1.2",
+            "Identifier": {
+                "ImplementerID": "/* String assigned by IIDRA */",
+                "ImplementationID": "/* String assigned by Implementer */",
+                "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */",
+                "Relation": ""
+            }
+        },
+        {
+            "AIMType": "NNW-CMP-V1.2",
+            "Identifier": {
+                "ImplementerID": "/* String assigned by IIDRA */",
+                "ImplementationID": "/* String assigned by Implementer */",
+                "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */",
+                "Relation": ""
+            }
+        }
+    ],
+    "Topology": [
+        {
+            "Output": {
+                "AIMCode": "",
+                "DataType": "NNW-PLD-V1.2"
+            },
+            "Input": {
+                "AIMCode": "NNW-CMP-V1.2",
+                "DataType": "NNW-PLD-V1.2",
+                "PortNumber": 1
+            }
+        },
+        {
+            "Output": {
+                "AIMCode": "",
+                "DataType": "NNW-DST-V1.2"
+            },
+            "Input": {
+                "AIMCode": "NNW-MDM-V1.2",
+                "DataType": "NNW-DST-V1.2"
+            }
+        },
+        {
+            "Output": {
+                "AIMCode": "",
+                "DataType": "NNW-PRM-V1.2"
+            },
+            "Input": {
+                "AIMCode": "NNW-MFM-V1.2",
+                "DataType": "NNW-PRM-V1.2"
+            }
+        },
+        {
+            "Output": {
+                "AIMCode": "NNW-MFM-V1.2",
+                "DataType": "NNW-PRM-V1.2"
+            },
+            "Input": {
+                "AIMCode": "NNW-MDM-V1.2",
+                "DataType": "NNW-PRM-V1.2"
+            }
+        },
+        {
+            "Output": {
+                "AIMCode": "NNW-MDM-V1.2",
+                "DataType": "NNW-INF-V1.2"
+            },
+            "Input": {
+                "AIMCode": "NNW-WWD-V1.2",
+                "DataType": "NNW-INF-V1.2"
+            }
+        },
+        {
+            "Output": {
+                "AIMCode": "NNW-WWD-V1.2",
+                "DataType": "NNW-PLD-V1.2"
+            },
+            "Input": {
+                "AIMCode": "NNW-CMP-V1.2",
+                "DataType": "NNW-PLD-V1.2",
+                "PortNumber": 2
+            }
+        },
+        {
+            "Output": {
+                "AIMCode": "NNW-WWD-V1.2",
+                "DataType": "NNW-PLD-V1.2"
+            },
+            "Input": {
+                "AIMCode": "",
+                "DataType": "NNW-PLD-V1.2"
+            }
+        },
+        {
+            "Output": {
+                "AIMCode": "NNW-CMP-V1.2",
+                "DataType": "NNW-CER-V1.2"
+            },
+            "Input": {
+                "AIMCode": "",
+                "DataType": "NNW-CER-V1.2"
+            }
+        }
+    ],
+    "AIMLicence": "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",
+    "Implementations": [
+        {
+            "ImplementationURI": "/* absolute URI locating the Implementation */",
+            "BinaryName": "/* provided by implementer */",
+            "Architecture": "/* x86-64 | ARM64 */",
+            "MASPort": 443,
+            "Firewall": [
+                {
+                    "Protocol": "TCP | UDP",
+                    "Version": "IPV4 | IPV6",
+                    "Direction": "Ingress | Egress | Both",
+                    "Range": "9990[-9999]",
+                    "Source": "0.0.0.0/0"
+                }
+            ],
+            "OperatingSystem": "/* Windows | Linux | MacOS */",
+            "Version": "/* implementer version */",
+            "Source": "/* AIMStorage | MPAIStore */",
+            "Destination": "/* provided by implementer */"
+        }
+    ],
+    "ResourcePolicies": [
+        {
+            "Name": "Memory",
+            "Minimum": "/* GB */",
+            "Maximum": "/* GB */",
+            "Request": "/* GB */"
+        },
+        {
+            "Name": "CPU:Number",
+            "Minimum": "/* integer, 0=all */",
+            "Maximum": "/* integer, 0=all */",
+            "Request": "/* integer */"
+        },
+        {
+            "Name": "CPU:Class",
+            "Minimum": "/* string */",
+            "Maximum": "/* string */",
+            "Request": "/* string */"
+        },
+        {
+            "Name": "GPU:Number",
+            "Minimum": "/* integer, 0=all */",
+            "Maximum": "/* integer, 0=all */",
+            "Request": "/* integer */"
+        },
+        {
+            "Name": "GPU:CUDA:Class",
+            "Minimum": "/* string */",
+            "Maximum": "/* string */",
+            "Request": "/* string */"
+        },
+        {
+            "Name": "GPU:CUDA:FrameBuffer",
+            "Minimum": "/* GB */",
+            "Maximum": "/* GB */",
+            "Request": "/* GB */"
+        },
+        {
+            "Name": "GPU:CUDA:MemorySpeed",
+            "Minimum": "/* GB/s */",
+            "Maximum": "/* GB/s */",
+            "Request": "/* GB/s */"
+        }
+    ],
+    "DataXMData": {},
+    "Documentation": [
+        {
+            "Type": "Specification",
+            "URI": "https://mpai.community/standards/mpai-nnw/nnt/v2-0/"
+        }
+    ]
+}
