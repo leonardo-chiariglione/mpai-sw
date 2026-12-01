@@ -147,9 +147,43 @@ var app = MmmServer.Build(m, url, Path.Combine(repo, "AllApps", "MMM", "Viewer")
 // THE A-USERS (2026-11-27): the human commands its A-User from its page, as its H-User (its token): the words written or spoken, and what the A-User says back.
 AUserAgents? aUsers = null;
 WhisperAsr? aUserEars = null;
-AUserAgent? AUserOfCaller(HttpContext ctx) =>
-    ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller
-    && m.HumanOf(caller) is { } human && m.AUserOf(human) is { } aUser ? aUsers?.Of(aUser) : null;
+// WHICH A-USER (2026-12-01: the Manager may have several): ?a=<its ProcessID>, one of the caller's human's A-Users; without it, the first, as before.
+AUserAgent? AUserOfCaller(HttpContext ctx)
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller
+          && m.HumanOf(caller) is { } human)) return null;
+    var wanted = ctx.Request.Query["a"].ToString();
+    var aUser = wanted.Length > 0 ? (m.AUsersOf(human).Contains(wanted) ? wanted : null) : m.AUserOf(human);
+    return aUser is null ? null : aUsers?.Of(aUser);
+}
+// THE TOKEN OF ONE OF THE CALLER'S OWN A-USERS (2026-12-01, "My MMM Life"): the desk of the human's H-User page puts the A-User's Persona in a room or a seat - an MM-Add or an
+// MM-Move of the A-User, done with its own token, as at its registration. Only to the H-User of the same human.
+app.MapGet("/viewer/auser/token", (HttpContext ctx, string a) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller
+          && !m.IsAUser(caller) && m.HumanOf(caller) is { } human && m.AUsersOf(human).Contains(a) && m.TokenOf(a) is { } token)) return Results.NotFound();
+    return Results.Json(new { user = a, token });
+});
+// A SEAT OF THE APARTMENT FOR THE MANAGER'S PERSONA OR ONE OF ITS A-USERS' (2026-12-01, "My MMM Life"): the Building Service grants the Right to sit there, as it grants a seat of
+// the meeting room; the page then moves the Persona there. Only the Manager's H-User asks; only for the seats of the apartment.
+MeetingServices? seatsGiver = null;      // the meeting services, made below: their Building Service grants the seats
+app.MapPost("/viewer/life/seat", async (HttpContext ctx, string persona, string seat) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller
+          && !m.IsAUser(caller) && m.AccountLevelOf(caller) == MInstance.Manager && m.HumanOf(caller) is { } human)) return Results.StatusCode(403);
+    if (!seat.StartsWith("Apt-", StringComparison.Ordinal) || !System.Text.RegularExpressions.Regex.IsMatch(seat, @"-S\d+$")) return Results.BadRequest("not a seat of the apartment");
+    var holder = m.Get(persona)?.Holder;
+    if (holder is null || !(holder == caller || m.AUsersOf(human).Contains(holder))) return Results.StatusCode(403);
+    return seatsGiver is not null && await seatsGiver.GrantSeatAsync(holder, persona, seat) ? Results.Ok() : Results.StatusCode(409);
+});
+// THE DESK HEARS (2026-12-01, "My MMM Life"): what the human says at the desk, recognised and given back as text; the page's desk understands it (where the A-Users go, how they are talked to).
+app.MapPost("/viewer/desk/hear", async (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null)) return Results.Unauthorized();
+    if (aUserEars is not { Available: true } ears) return Results.Text("");
+    using var ms = new MemoryStream(); await ctx.Request.Body.CopyToAsync(ms);
+    return Results.Text((await ears.RecognizeAsync(ms.ToArray())).Trim());
+});
 app.MapPost("/viewer/auser/command", async (HttpContext ctx) =>
 {
     if (AUserOfCaller(ctx) is not { } a) return Results.NotFound();
@@ -200,6 +234,7 @@ var meetingDemo = Array.IndexOf(args, "--meeting-demo");
 var meetingPause = meetingDemo >= 0 && meetingDemo + 1 < args.Length && double.TryParse(args[meetingDemo + 1], out var mp) ? mp : 5.0;
 var inside = new HttpClient { BaseAddress = new Uri(url) }; inside.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
 var meeting = new MeetingServices(inside, m, meetingDemo >= 0 ? MeetingUseCase.ScriptedRecognizer() : !noAsr && whisper.Available ? whisper.RecognizeAsync : null) { TranscribeAlways = meetingDemo >= 0 };
+seatsGiver = meeting;
 // --llm llama3.1: the language model of the Secretary and of the summary (default llama3.2:3b, which fits on a 4 GB card and leaves the processor to Whisper).
 var llm = Arg("--llm") ?? "llama3.2:3b";
 // THE LANGUAGE MODEL FIRST, THEN WHISPER (as the door demo, N-48): both use the card; the model loaded after Whisper reads and writes 2.3 times slower. Ollama is asked to load the model and keep it; when it is loaded - or cannot be reached - Whisper starts.

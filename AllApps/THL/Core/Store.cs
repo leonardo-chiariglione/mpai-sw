@@ -68,7 +68,7 @@ static class StoreRoutes
                                                                                      "ASM", "CAS", "CPS", "TMA", "LTP", "VMS", "AUA",    // with their own Controller and client (OwnClients.cs)
                                                                                      "TST", "MQA", "CEC",
                                                                                      "HCI",
-                                                                                     "AVS", "VCA", "TEC" };    // 2026-11-30: the organiser's Avatar Videoconference Server (OwnClients.cs) and the participant's page of it    // 2026-11-25: with its own Controller and window (OwnClients.cs)      // 2026-11-25 (N-50 e): TST's AIMs are those of MTS (MtsProvider); MQA's MqaProvider's; CEC with its own Controller and client (OwnClients.cs)
+                                                                                     "AVS", "VCA", "TEC", "LIFE" };    // 2026-11-30: the organiser's Avatar Videoconference Server (OwnClients.cs) and the participant's page of it    // 2026-11-25: with its own Controller and window (OwnClients.cs)      // 2026-11-25 (N-50 e): TST's AIMs are those of MTS (MtsProvider); MQA's MqaProvider's; CEC with its own Controller and client (OwnClients.cs)
 
     public static void Map(WebApplication app, StoreContext c)
     {

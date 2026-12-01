@@ -3237,6 +3237,414 @@
     }
    ],
    "rooms": []
+  },
+  {
+   "id": "Apartment",
+   "name": "Apartment",
+   "model": "world/apartment.glb",
+   "x": -30.0,
+   "y": 30.0,
+   "yaw": 0,
+   "height": 3.0,
+   "footprint": [
+    -7.0,
+    -5.0,
+    7.0,
+    5.0
+   ],
+   "solids": [
+    [
+     -37.0,
+     24.9,
+     -35.6,
+     25.1
+    ],
+    [
+     -34.4,
+     24.9,
+     -30.8,
+     25.1
+    ],
+    [
+     -30.8,
+     24.9,
+     -29.2,
+     25.1
+    ],
+    [
+     -29.2,
+     24.9,
+     -25.8,
+     25.1
+    ],
+    [
+     -25.8,
+     24.9,
+     -24.2,
+     25.1
+    ],
+    [
+     -24.2,
+     24.9,
+     -23.0,
+     25.1
+    ],
+    [
+     -37.0,
+     34.9,
+     -35.8,
+     35.1
+    ],
+    [
+     -35.8,
+     34.9,
+     -34.2,
+     35.1
+    ],
+    [
+     -34.2,
+     34.9,
+     -25.8,
+     35.1
+    ],
+    [
+     -25.8,
+     34.9,
+     -24.2,
+     35.1
+    ],
+    [
+     -24.2,
+     34.9,
+     -23.0,
+     35.1
+    ],
+    [
+     -37.1,
+     25.0,
+     -36.9,
+     30.7
+    ],
+    [
+     -37.1,
+     30.7,
+     -36.9,
+     32.3
+    ],
+    [
+     -37.1,
+     32.3,
+     -36.9,
+     35.0
+    ],
+    [
+     -23.1,
+     25.0,
+     -22.9,
+     26.7
+    ],
+    [
+     -23.1,
+     26.7,
+     -22.9,
+     28.3
+    ],
+    [
+     -23.1,
+     28.3,
+     -22.9,
+     35.0
+    ],
+    [
+     -33.1,
+     25.0,
+     -32.9,
+     27.4
+    ],
+    [
+     -33.1,
+     28.6,
+     -32.9,
+     35.0
+    ],
+    [
+     -27.1,
+     25.0,
+     -26.9,
+     31.4
+    ],
+    [
+     -27.1,
+     32.6,
+     -26.9,
+     35.0
+    ]
+   ],
+   "doors": [],
+   "rooms": [
+    {
+     "id": "Apt-Hall",
+     "name": "Entrance hall",
+     "x": -5.0,
+     "y": 0.0,
+     "footprint": [
+      -2.0,
+      -5.0,
+      2.0,
+      5.0
+     ],
+     "height": 3.0,
+     "kind": "hall",
+     "acoustics": {
+      "Header": "CAE-ACP-V1.0",
+      "AcousticProfileID": "Acoustics-Apartment",
+      "Reflectivity": [
+       {
+        "EarlyReflectionTime": 0.01,
+        "LateReflectionTime": 0.07
+       }
+      ],
+      "Reverberation": [
+       {
+        "RT60": {
+         "Header": "OSD-PLT-V1.5",
+         "PlotID": "RT60-Apartment",
+         "Plot": {
+          "2D": [
+           [
+            125,
+            0.6
+           ],
+           [
+            250,
+            0.55
+           ],
+           [
+            500,
+            0.5
+           ],
+           [
+            1000,
+            0.45
+           ],
+           [
+            2000,
+            0.4
+           ],
+           [
+            4000,
+            0.35
+           ]
+          ]
+         }
+        },
+        "EDT": 0.3
+       }
+      ],
+      "Diffusion": 0.5,
+      "Absorption": 0.35
+     },
+     "door": {
+      "id": "Apt-FrontDoor",
+      "name": "front door",
+      "from": "MVS",
+      "to": "Apt-Hall",
+      "x": -35.0,
+      "y": 25.0,
+      "axis": "y",
+      "width": 1.2,
+      "outside": -1
+     }
+    },
+    {
+     "id": "Apt-Living",
+     "name": "Living room",
+     "x": 0.0,
+     "y": 0.0,
+     "footprint": [
+      -3.0,
+      -5.0,
+      3.0,
+      5.0
+     ],
+     "height": 3.0,
+     "kind": "living",
+     "acoustics": {
+      "Header": "CAE-ACP-V1.0",
+      "AcousticProfileID": "Acoustics-Apartment",
+      "Reflectivity": [
+       {
+        "EarlyReflectionTime": 0.01,
+        "LateReflectionTime": 0.07
+       }
+      ],
+      "Reverberation": [
+       {
+        "RT60": {
+         "Header": "OSD-PLT-V1.5",
+         "PlotID": "RT60-Apartment",
+         "Plot": {
+          "2D": [
+           [
+            125,
+            0.6
+           ],
+           [
+            250,
+            0.55
+           ],
+           [
+            500,
+            0.5
+           ],
+           [
+            1000,
+            0.45
+           ],
+           [
+            2000,
+            0.4
+           ],
+           [
+            4000,
+            0.35
+           ]
+          ]
+         }
+        },
+        "EDT": 0.3
+       }
+      ],
+      "Diffusion": 0.5,
+      "Absorption": 0.35
+     },
+     "door": {
+      "id": "Apt-LivingDoor",
+      "name": "living room door",
+      "from": "Apt-Hall",
+      "to": "Apt-Living",
+      "x": -33.0,
+      "y": 28.0,
+      "axis": "x",
+      "width": 1.2,
+      "outside": -1
+     },
+     "seats": [
+      {
+       "id": "Apt-Living-S1",
+       "x": -1.2,
+       "y": 3.75,
+       "yaw": 180
+      },
+      {
+       "id": "Apt-Living-S2",
+       "x": 0.0,
+       "y": 3.75,
+       "yaw": 180
+      },
+      {
+       "id": "Apt-Living-S3",
+       "x": 1.2,
+       "y": 3.75,
+       "yaw": 180
+      },
+      {
+       "id": "Apt-Living-S4",
+       "x": 0.0,
+       "y": -2.2,
+       "yaw": 0
+      }
+     ]
+    },
+    {
+     "id": "Apt-Studio",
+     "name": "Studio",
+     "x": 5.0,
+     "y": 0.0,
+     "footprint": [
+      -2.0,
+      -5.0,
+      2.0,
+      5.0
+     ],
+     "height": 3.0,
+     "kind": "studio",
+     "acoustics": {
+      "Header": "CAE-ACP-V1.0",
+      "AcousticProfileID": "Acoustics-Apartment",
+      "Reflectivity": [
+       {
+        "EarlyReflectionTime": 0.01,
+        "LateReflectionTime": 0.07
+       }
+      ],
+      "Reverberation": [
+       {
+        "RT60": {
+         "Header": "OSD-PLT-V1.5",
+         "PlotID": "RT60-Apartment",
+         "Plot": {
+          "2D": [
+           [
+            125,
+            0.6
+           ],
+           [
+            250,
+            0.55
+           ],
+           [
+            500,
+            0.5
+           ],
+           [
+            1000,
+            0.45
+           ],
+           [
+            2000,
+            0.4
+           ],
+           [
+            4000,
+            0.35
+           ]
+          ]
+         }
+        },
+        "EDT": 0.3
+       }
+      ],
+      "Diffusion": 0.5,
+      "Absorption": 0.35
+     },
+     "door": {
+      "id": "Apt-StudioDoor",
+      "name": "studio door",
+      "from": "Apt-Living",
+      "to": "Apt-Studio",
+      "x": -27.0,
+      "y": 32.0,
+      "axis": "x",
+      "width": 1.2,
+      "outside": -1
+     },
+     "seats": [
+      {
+       "id": "Apt-Studio-S1",
+       "x": 0.6,
+       "y": 1.0,
+       "yaw": 270
+      },
+      {
+       "id": "Apt-Studio-S2",
+       "x": -0.8,
+       "y": -1.6,
+       "yaw": 0
+      }
+     ]
+    }
+   ]
   }
  ],
  "environments": [

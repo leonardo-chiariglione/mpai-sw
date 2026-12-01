@@ -68,9 +68,13 @@ public sealed class MInstance
     // humans' H-Users take neither the Visitors' Personae nor the A-Users'.
     public Func<string, bool> ForVisitors { get; set; } = name => name.StartsWith("Sports_", StringComparison.Ordinal);
     public const int HUsersPerHuman = 1, AUsersPerHuman = 1;
+    // THE MANAGER MAY HAVE ANY NUMBER OF A-USERS (2026-12-01, "My MMM Life": Anna, Leo, ...), each registered with its own name and Persona; the other humans one, as before.
+    public static int AUsersAllowed(string? level) => level == Manager ? int.MaxValue : AUsersPerHuman;
 
-    // The A-User of a human, if it has deployed one.
+    // The A-User of a human, if it has deployed one (the first, for a human with several).
     public string? AUserOf(string human) { lock (gate) return processes.Values.FirstOrDefault(p => p.Kind == "User" && p.HumanID == human && p.Autonomous)?.ID; }
+    // All the A-Users of a human.
+    public IReadOnlyList<string> AUsersOf(string human) { lock (gate) return processes.Values.Where(p => p.Kind == "User" && p.HumanID == human && p.Autonomous).Select(p => p.ID).ToList(); }
     public bool IsAUser(string user) { lock (gate) return processes.GetValueOrDefault(user) is { Kind: "User", Autonomous: true }; }
     public string? HumanOf(string user) { lock (gate) return processes.GetValueOrDefault(user)?.HumanID; }
     // The Users whose Account has a Level (the Rights of the Level are theirs: MeetingServices.LevelRightsAsync).
@@ -99,7 +103,7 @@ public sealed class MInstance
             if (choice is not null && ForAUsers(choice) != autonomous)
                 return autonomous ? $"the Persona of {u}, an A-User, is one of the A-Users' Personae" : $"{choice} is a Persona for an A-User: the H-User {u} chooses another";
             if (existing is not null) continue;
-            if (autonomous ? ++a > AUsersPerHuman : ++h > HUsersPerHuman)
+            if (autonomous ? ++a > AUsersAllowed(level) : ++h > HUsersPerHuman)
                 return autonomous ? $"{human} has an A-User already" : $"{human} has an H-User already";
         }
         return null;
@@ -1631,6 +1635,21 @@ public sealed class MInstance
                 var o = new JsonObject { ["User"] = other.ID, ["Persona"] = op?.ID, ["Model"] = op?.Model, ["Location"] = op?.Location };
                 if (op?.SpatialAttitude?["Position"]?["CartPosition"] is JsonArray oa && oa.Count >= 2) { o["X"] = oa[0]?.GetValue<double>(); o["Y"] = oa[1]?.GetValue<double>(); }
                 info[other.Autonomous ? "AUser" : "HUser"] = o;
+            }
+            // EVERY A-USER OF THE HUMAN (2026-12-01): the Manager may have several; each with its name (its ProcessID without the human's name: "Anna" of "Anna-leonardo"), Persona and place
+            if (!p.Autonomous && p.HumanID is { } owner)
+            {
+                var all = new JsonArray();
+                foreach (var au in processes.Values.Where(q => q.Kind == "User" && q.HumanID == owner && q.Autonomous))
+                {
+                    var ap = items.Values.FirstOrDefault(i => i.Holder == au.ID && i.DataType == "OSD-3DO-V1.5");
+                    var me = user.Length > 0 && au.ID.EndsWith("-" + user, StringComparison.Ordinal) ? au.ID[..^(user.Length + 1)] : au.ID.EndsWith("-A", StringComparison.Ordinal) ? "A-User" : au.ID;
+                    var o = new JsonObject { ["User"] = au.ID, ["Name"] = me, ["Persona"] = ap?.ID, ["Model"] = ap?.Model, ["Location"] = ap?.Location };
+                    if (ap?.SpatialAttitude?["Position"]?["CartPosition"] is JsonArray aa && aa.Count >= 2) { o["X"] = aa[0]?.GetValue<double>(); o["Y"] = aa[1]?.GetValue<double>(); }
+                    all.Add(o);
+                }
+                info["AUsers"] = all;
+                info["AUsersAllowed"] = AUsersAllowed(accountLevels.GetValueOrDefault(user)) == int.MaxValue ? -1 : AUsersPerHuman;
             }
             return info;
         }

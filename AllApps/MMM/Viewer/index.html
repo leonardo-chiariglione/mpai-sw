@@ -832,13 +832,16 @@ async function enterWithAccount() {
   if (info.AccountLevelName) client.status += ` (${info.AccountLevelName})`;
   // THE A-USER IS OFFERED at every entry until the person says Yes or Never (Later: next time); never to a Visitor, which has an H-User only.
   let hasAUser = !!info.AUser;
-  if (!info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
-  if (hasAUser) aUserPanel();
+  // THE MANAGER REGISTERS ITS A-USERS (any number of them: Anna, Leo, ...) in the Manager Console; the others are offered one, as before (2026-12-01)
+  const manager = info.AccountLevelName === 'MMM Manager';
+  if (!manager && !info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
+  if ((info.AUsers ?? []).length) for (const a of info.AUsers) aUserPanel(a); else if (hasAUser) aUserPanel();
   // the token the User has now (a Register while choosing the Persona or deploying the A-User gives a new one) is the one a reload enters with
   if (fromThalia) try { sessionStorage.setItem('mmm-thalia', JSON.stringify({ token: client.token, user: client.name })); } catch { }
   officerOutcome(info); setInterval(async () => officerOutcome(await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)), 30000);
   if (info.AccountLevelName === 'MMM Manager') managerButton();
   const q = new URLSearchParams(location.search);
+  if (q.get('go') === 'life') await myMmmLife();          // MY MMM LIFE (2026-12-01): seated at the desk of the studio, with the desk and the A-Users' panels
   if (q.get('link') || q.has('devices')) linkPanel(q.get('link'));
 }
 // THE ROLE AT THE FIRST ENTRY (2026-11-27): the Account Levels from the bottom - Visitor, Participant, Officer (the Manager's is never offered).
@@ -877,7 +880,9 @@ async function managerConsole() {
       ${r.status === 'Pending' ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button data-h="${esc(r.human)}" data-a="1" style="cursor:pointer;padding:4px 14px;border-radius:6px">Approve</button><input data-r="${esc(r.human)}" placeholder="reason (optional)" style="flex:1;min-width:160px;padding:4px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit"><button data-h="${esc(r.human)}" data-a="0" style="cursor:pointer;padding:4px 14px;border-radius:6px">Refuse</button></div>` : ''}</div>`;
     box.innerHTML = `<h2 style="margin:0">Manager Console</h2><div style="color:#9fd28c;min-height:1.2em">${esc(note)}</div>
       <div style="width:min(640px,100%)"><div style="font-weight:600">Requests for Officer status</div>${list.length ? list.map(row).join('') : '<div style="color:var(--muted);margin:8px 0">None.</div>'}</div>
+      <div id="mcAUsers" style="width:min(640px,100%)"></div>
       <button id="mcClose" style="font-size:18px;padding:8px 22px;border-radius:8px;cursor:pointer">Back to the world</button>`;
+    aUsersConsole(box.querySelector('#mcAUsers'), draw);
     box.querySelectorAll('button[data-h]').forEach(b => b.onclick = async () => {
       const reason = box.querySelector(`input[data-r="${CSS.escape(b.dataset.h)}"]`)?.value ?? '';
       const r = await fetch(`manager/answer?human=${encodeURIComponent(b.dataset.h)}&approve=${b.dataset.a === '1'}&reason=${encodeURIComponent(reason)}`, { method: 'POST', headers: auth });
@@ -907,45 +912,222 @@ async function deployAUser() {
     return true;
   }
 }
-// COMMANDING THE A-USER (2026-11-27): a small panel of the H-User's page - what the A-User says (its words, and its voice), a box for a written command, and Hold to speak for
-// a spoken one (the Microphone Unit; the words are recognised by the M-Instance's server). The A-User's agent runs its A-User Module (PGM-AUA) and acts in the world.
-function aUserPanel() {
+// COMMANDING AN A-USER (2026-11-27; 2026-12-01: one panel for each of the human's A-Users - the Manager may have several, Anna, Leo, ...): what the A-User says, and how the human
+// talks to it - in voice (Hold to speak; it answers aloud) or in text (a box; it answers in writing), as the desk of "My MMM Life" sets it ("I talk to Leo in text"); both, by default.
+// The words are recognised by the M-Instance's server; the A-User's agent runs its A-User Module (PGM-AUA) and acts in the world.
+const aUserPanels = {};
+function aUserPanelsColumn() {
+  let c = document.getElementById('aUserPanels');
+  if (!c) { c = document.createElement('div'); c.id = 'aUserPanels'; Object.assign(c.style, { position: 'fixed', left: '10px', bottom: '54px', zIndex: 25, display: 'flex', flexDirection: 'column-reverse', gap: '8px', width: 'min(360px, calc(100vw - 20px))', maxHeight: 'calc(100vh - 120px)', overflow: 'auto' }); document.body.appendChild(c); }
+  return c;
+}
+function aUserMode(user) { try { return localStorage.getItem('mmm-talk-' + user) || 'both'; } catch { return 'both'; } }
+function aUserPanel(a = null) {
+  const key = a?.User ?? '';
+  if (aUserPanels[key]) return aUserPanels[key];
   const auth = { Authorization: 'Bearer ' + client.token }, esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const p = document.createElement('div'); p.id = 'aUserPanel';
-  Object.assign(p.style, { position: 'fixed', left: '10px', bottom: '54px', zIndex: 25, width: 'min(360px, calc(100vw - 20px))', background: 'rgba(20,24,30,.9)', border: '1px solid #556', borderRadius: '10px', padding: '8px 10px', fontSize: '14px', boxSizing: 'border-box' });
-  p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Your A-User</b><span id="auState" style="font-size:12px;color:var(--muted)">getting ready...</span><button id="auHide" style="cursor:pointer;padding:0 8px;border-radius:6px" title="Hide or show">-</button></div>
-    <div id="auBody"><div id="auLog" style="max-height:150px;overflow:auto;margin:6px 0;display:flex;flex-direction:column;gap:3px"></div>
-    <div style="display:flex;gap:6px"><input id="auText" placeholder="Tell it what to do, e.g. go to the Library" style="flex:1;min-width:0;padding:5px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit">
-    <button id="auSend" style="cursor:pointer;padding:0 10px;border-radius:6px">Send</button><button id="auTalk" style="cursor:pointer;padding:0 10px;border-radius:6px;touch-action:none;user-select:none" hidden>Hold to speak</button></div></div>`;
-  document.body.appendChild(p);
-  const $p = q => p.querySelector(q), logEl = $p('#auLog');
+  const q = a ? 'a=' + encodeURIComponent(a.User) : '', qs = q ? '?' + q : '', qa = q ? '&' + q : '';
+  const p = document.createElement('div'); p.className = 'aUserPanel'; if (!a) p.id = 'aUserPanel';
+  Object.assign(p.style, { background: 'rgba(20,24,30,.9)', border: '1px solid #556', borderRadius: '10px', padding: '8px 10px', fontSize: '14px', boxSizing: 'border-box' });
+  p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(a ? a.Name : 'Your A-User')}</b><span class="auMode" style="font-size:12px;color:#9fd28c"></span><span class="auState" style="font-size:12px;color:var(--muted)">getting ready...</span><button class="auHide" style="cursor:pointer;padding:0 8px;border-radius:6px" title="Hide or show">-</button></div>
+    <div class="auBody"><div class="auLog" style="max-height:150px;overflow:auto;margin:6px 0;display:flex;flex-direction:column;gap:3px"></div>
+    <div style="display:flex;gap:6px"><input class="auText" placeholder="Tell ${esc(a ? a.Name : 'it')} what to do" style="flex:1;min-width:0;padding:5px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit">
+    <button class="auSend" style="cursor:pointer;padding:0 10px;border-radius:6px">Send</button><button class="auTalk" style="cursor:pointer;padding:0 10px;border-radius:6px;touch-action:none;user-select:none" hidden>Hold to speak</button></div></div>`;
+  aUserPanelsColumn().appendChild(p);
+  const $p = s => p.querySelector(s), logEl = $p('.auLog');
   for (const ev of ['keydown', 'keyup', 'keypress']) p.addEventListener(ev, e => e.stopPropagation());     // the keys typed here do not walk the H-User's Persona
-  $p('#auHide').onclick = () => { const b = $p('#auBody'); b.hidden = !b.hidden; $p('#auHide').textContent = b.hidden ? '+' : '-'; };
-  const send = async () => { const t = $p('#auText').value.trim(); if (!t) return; $p('#auText').value = ''; await fetch('auser/command', { method: 'POST', headers: auth, body: t }); poll(); };
-  $p('#auSend').onclick = send; $p('#auText').onkeydown = e => { if (e.key === 'Enter') send(); };
-  // HOLD TO SPEAK: the Microphone Unit records while the button is held; the words are recognised by the server and become the command.
-  let rec = null;
-  $p('#auTalk').onpointerdown = async e => { e.preventDefault(); $p('#auTalk').setPointerCapture(e.pointerId); $p('#auTalk').textContent = 'Listening...'; try { rec = await MpaiUnits.microphone.record(); } catch { rec = null; $p('#auTalk').textContent = 'No microphone'; } };
+  $p('.auHide').onclick = () => { const b = $p('.auBody'); b.hidden = !b.hidden; $p('.auHide').textContent = b.hidden ? '+' : '-'; };
+  const send = async () => { const t = $p('.auText').value.trim(); if (!t) return; $p('.auText').value = ''; await fetch('auser/command' + qs, { method: 'POST', headers: auth, body: t }); poll(); };
+  $p('.auSend').onclick = send; $p('.auText').onkeydown = e => { if (e.key === 'Enter') send(); };
+  let rec = null, speechOn = false;
+  $p('.auTalk').onpointerdown = async e => { e.preventDefault(); $p('.auTalk').setPointerCapture(e.pointerId); $p('.auTalk').textContent = 'Listening...'; try { rec = await MpaiUnits.microphone.record(); } catch { rec = null; $p('.auTalk').textContent = 'No microphone'; } };
   const release = async () => {
-    if (!rec) return; const pcm = rec.stop(); rec = null; $p('#auTalk').textContent = 'Hold to speak';
+    if (!rec) return; const pcm = rec.stop(); rec = null; $p('.auTalk').textContent = 'Hold to speak';
     if (pcm.length < 3200) return;                                            // shorter than 0.2 s: nothing said
-    await fetch('auser/speak', { method: 'POST', headers: auth, body: new Blob([pcm.buffer]) }); poll();
+    const heard = await fetch('auser/speak' + qs, { method: 'POST', headers: auth, body: new Blob([pcm.buffer]) }).then(r => r.ok ? r.text() : '').catch(() => '');
+    if (!heard) { const d = document.createElement('div'); d.style.color = '#f88'; d.textContent = 'I did not hear you: hold the button and speak again.'; logEl.appendChild(d); }
+    poll();
   };
-  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $p('#auTalk').addEventListener(ev, release);
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $p('.auTalk').addEventListener(ev, release);
+  // HOW IT IS TALKED TO: voice - Hold to speak, and its words are heard; text - the box, and its words are read; both
+  const setMode = mode => {
+    try { localStorage.setItem('mmm-talk-' + (a?.User ?? 'A'), mode); } catch { }
+    const voice = mode !== 'text', text = mode !== 'voice';
+    $p('.auText').hidden = !text; $p('.auSend').hidden = !text;
+    $p('.auTalk').hidden = !voice || !speechOn || !MpaiUnits.microphone.available();
+    $p('.auMode').textContent = mode === 'voice' ? 'voice' : mode === 'text' ? 'text' : '';
+  };
   let since = 0;
   const poll = async () => {
-    const r = await fetch('auser/log?since=' + since, { headers: auth, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const r = await fetch('auser/log?since=' + since + qa, { headers: auth, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
     if (!r) return;
-    $p('#auState').textContent = r.ready ? 'ready' : 'getting ready...';
-    $p('#auTalk').hidden = !r.speech || !MpaiUnits.microphone.available();
+    $p('.auState').textContent = r.ready ? 'ready' : 'getting ready...';
+    speechOn = !!r.speech; setMode(aUserMode(a?.User ?? 'A'));
     for (const e of r.entries) {
       since = Math.max(since, e.n);
       const d = document.createElement('div'); d.innerHTML = `<span style="color:var(--muted);font-size:12px">${esc(e.time)}</span> <b>${esc(e.who)}:</b> ${esc(e.text)}`;
       logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
-      if (e.speech) fetch('auser/speech/' + encodeURIComponent(e.speech), { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) new Audio(URL.createObjectURL(b)).play().catch(() => { }); });
+      if (e.speech && aUserMode(a?.User ?? 'A') !== 'text') fetch('auser/speech/' + encodeURIComponent(e.speech) + qs, { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) new Audio(URL.createObjectURL(b)).play().catch(() => { }); });
     }
   };
   poll(); setInterval(poll, 1500);
+  return aUserPanels[key] = { setMode, element: p };
+}
+
+// REGISTERING AN A-USER (2026-12-01): a Register of the human, as for its first A-User, with a name of its own - Anna, Leo - and one of the A-Users' Personae. The Manager may
+// register as many as it wants; it is not placed: the Manager puts it in a room of its apartment from the desk of "My MMM Life".
+async function registerAUser(name, choice) {
+  const id = `${name}-${client.name}`, pid = id + '-Persona';
+  const reg = await act('identity/register', client.human, { With: [{ Header: 'MMM-PPR-V3.0', MInstanceID: 'MI1', humanID: client.human, PersonalProfileID: 'Profile-' + client.human,
+    PersonalProfile: { Processes: [{ ProcessIDOrProcess: [{ ProcessID: id }], PersonaIDOrPersona: [{ PersonaID: pid, PersonaChoice: choice }] }] } }] });
+  if (reg.http !== 200) return reg.body?.paStatus?.detail ?? `the registration was refused (${reg.http})`;
+  client.token = tokenOf(reg, client.name) ?? client.token;
+  try { const kept = JSON.parse(sessionStorage.getItem('mmm-thalia') ?? 'null'); if (kept) sessionStorage.setItem('mmm-thalia', JSON.stringify({ ...kept, token: client.token })); } catch { }
+  return null;
+}
+async function aUsersOfMine() {
+  const info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  return info?.AUsers ?? [];
+}
+// The Manager Console's part for the A-Users: those registered, and Register an A-User (a name, then its Persona).
+async function aUsersConsole(el, redraw) {
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const list = await aUsersOfMine();
+  el.innerHTML = `<div style="font-weight:600;margin-top:14px">Your A-Users</div>
+    ${list.length ? list.map(a => `<div style="background:#252b34;border-radius:8px;padding:6px 10px;margin:6px 0;text-align:left"><b>${esc(a.Name)}</b> - ${esc((a.Model ?? '').replace(/^.*\//, '').replace(/\.glb$/, '').replaceAll('_', ' '))} - ${a.Location ? 'in ' + esc(a.Location) : 'not placed yet'}</div>`).join('') : '<div style="color:var(--muted);margin:6px 0">None yet.</div>'}
+    <div style="display:flex;gap:8px;margin-top:6px"><input id="mcAName" placeholder="Name of the new A-User, e.g. Anna" style="flex:1;padding:4px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit"><button id="mcAReg" style="cursor:pointer;padding:4px 14px;border-radius:6px">Register an A-User</button></div>`;
+  el.querySelector('#mcAReg').onclick = async () => {
+    const name = el.querySelector('#mcAName').value.trim();
+    if (!/^[A-Z][a-zA-Z]{1,19}$/.test(name)) { redraw('The name of an A-User is one word of letters, with a capital first: Anna, Leo.'); return; }
+    if (list.some(a => a.Name.toLowerCase() === name.toLowerCase())) { redraw(`You have an A-User called ${name} already.`); return; }
+    const choice = await choosePersona('A');
+    if (!choice || choice === '!never') { redraw('No A-User registered.'); return; }
+    const problem = await registerAUser(name, choice);
+    redraw(problem ? `${name} was not registered: ${problem}` : `${name} is registered. Put ${name} in a room from your desk (My MMM Life).`);
+  };
+}
+
+// MY MMM LIFE (2026-12-01): the person enters the world seated at its desk, in the studio of its apartment, and sets up from there what its A-Users do - in plain words, written or
+// spoken. The desk understands the set-up: how the person talks to each A-User ("I talk to Leo in text"), and where each A-User is ("Leo, sit down in the living room", "Anna,
+// sit down in the studio looking at me"); it says back what it understood, and what it did not - nothing is guessed. Anything else said to an A-User by name, once it is in the
+// apartment, is passed to the A-User, which decides how to do it.
+const LIFE = { building: 'Apartment', desk: 'Apt-Studio-S1',
+  rooms: [{ id: 'Apt-Studio', words: ['studio', 'study', 'office'] }, { id: 'Apt-Living', words: ['living room', 'living', 'lounge', 'sitting room'] }, { id: 'Apt-Hall', words: ['entrance hall', 'entrance', 'hall'] }] };
+function lifeRoom(id) { const b = W?.buildings.find(x => x.id === LIFE.building); return b && b.rooms.find(r => r.id === id) ? { b, r: b.rooms.find(r => r.id === id) } : null; }
+function lifeSeat(id) {
+  const b = W?.buildings.find(x => x.id === LIFE.building); if (!b) return null;
+  for (const r of b.rooms) for (const s of r.seats ?? []) if (s.id === id) return { seat: s.id, room: r.id, x: b.x + r.x + s.x, y: b.y + r.y + s.y, yaw: Number(s.yaw), name: r.name };
+  return null;
+}
+// MM-Move of a Persona to a seat, with the Sit Process Action and its Right (as takeSeat does for the meeting room); token: whose Persona it is
+async function sitAt(user, persona, from, seat, yaw, token) {
+  const pa = `PA-Sit-${persona}-${Date.now()}`;
+  const sitPA = { Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: pa, Time: simpleTime(pa + '-T'),
+    MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: persona }, RQ3: { Complement: 'To', PointOfView2: { Header: 'OSD-OPV-V1.5', PointOfViewID: seat.seat, CartPosition: [0, 0, 0], Orientation: [0, 0, 0] } } } };
+  const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: 'Seat-Move-' + persona, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
+  // the Building Service grants the Right to sit there (the Manager asks, for its Persona or one of its A-Users')
+  const g = await fetch(`life/seat?persona=${encodeURIComponent(persona)}&seat=${encodeURIComponent(seat.seat)}`, { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } });
+  if (!g.ok) return { http: g.status, body: { paStatus: { detail: g.status === 403 ? 'only the MMM Manager seats its Personae in the apartment' : 'the seat was not granted' } } };
+  // a Persona not placed yet (an A-User just registered) is first put on the Square - a public place, where anybody may place its Persona - in front of the apartment's front
+  // door, then seated (the rooms of the apartment are not places where Items are placed: refused 2026-12-01, "may not place Items at Apt-Living")
+  if (!from) {
+    const fd = W?.buildings.find(b => b.id === LIFE.building)?.rooms.find(r => r.door?.from === 'MVS')?.door;
+    const add = await act('locate/mm-add', user, { Nil: persona, At: 'MVS', With: [spatial('SA-' + user, fd ? fd.x : 0, fd ? fd.y - 1.5 : 0, 0)] }, token);
+    if (add.http !== 200) return add;
+    from = 'MVS';
+  }
+  return act('locate/mm-move', user, { Nil: persona, From: from, To: seat.seat, With: [spatial('SA-' + user + '-Seat', 0, 0, yaw), sitPA, right] }, token);
+}
+async function myMmmLife() {
+  const desk = lifeSeat(LIFE.desk);
+  if (!desk) { client.notice = 'My MMM Life: there is no apartment in this world.'; return; }
+  if (client.loc !== desk.seat) {
+    const mv = await sitAt(client.name, client.persona, client.loc, desk, desk.yaw, client.token);
+    if (mv.http === 200) Object.assign(client, { loc: desk.seat, at: desk.room, ox: desk.x, oy: desk.y, x: desk.x, y: desk.y, yaw: desk.yaw, seated: true, sent: '' });
+    else client.notice = `You could not be seated at your desk: ${mv.body?.paStatus?.detail ?? mv.http}`;
+  }
+  if (client.loc === desk.seat) client.notice = 'You are at your desk, in the studio. Tell the desk how you talk to your A-Users and where they go.';
+  for (const a of await aUsersOfMine()) aUserPanel(a);
+  deskPanel();
+}
+function deskPanel() {
+  if (document.getElementById('deskPanel')) return;
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const p = document.createElement('div'); p.id = 'deskPanel';
+  Object.assign(p.style, { position: 'fixed', left: '10px', top: '10px', zIndex: 26, width: 'min(420px, calc(100vw - 20px))', background: 'rgba(30,26,18,.92)', border: '1px solid #8a7a50', borderRadius: '10px', padding: '8px 10px', fontSize: '14px', boxSizing: 'border-box' });
+  p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>Your desk</b><button id="dkHide" style="cursor:pointer;padding:0 8px;border-radius:6px">-</button></div>
+    <div id="dkBody"><div id="dkLog" style="max-height:160px;overflow:auto;margin:6px 0;display:flex;flex-direction:column;gap:3px"><div style="color:var(--muted)">For example: I talk to Leo in text - Leo, sit down in the living room - Anna, sit down in the studio looking at me.</div></div>
+    <div style="display:flex;gap:6px"><input id="dkText" placeholder="Write here, or hold to speak" style="flex:1;min-width:0;padding:5px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit">
+    <button id="dkSend" style="cursor:pointer;padding:0 10px;border-radius:6px">Send</button><button id="dkTalk" style="cursor:pointer;padding:0 10px;border-radius:6px;touch-action:none;user-select:none">Hold to speak</button></div></div>`;
+  document.body.appendChild(p);
+  const $p = s => p.querySelector(s), logEl = $p('#dkLog');
+  for (const ev of ['keydown', 'keyup', 'keypress']) p.addEventListener(ev, e => e.stopPropagation());
+  $p('#dkHide').onclick = () => { const b = $p('#dkBody'); b.hidden = !b.hidden; $p('#dkHide').textContent = b.hidden ? '+' : '-'; };
+  const say = (who, text, colour) => { const d = document.createElement('div'); d.innerHTML = `<b>${esc(who)}:</b> ${esc(text)}`; if (colour) d.style.color = colour; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; };
+  const handle = async text => { if (!text) return; say('You', text); const r = await deskUnderstand(text); say('Desk', r.text, r.ok ? '#9fd28c' : '#f8b'); };
+  const send = () => { const t = $p('#dkText').value.trim(); $p('#dkText').value = ''; handle(t); };
+  $p('#dkSend').onclick = send; $p('#dkText').onkeydown = e => { if (e.key === 'Enter') send(); };
+  $p('#dkTalk').hidden = !MpaiUnits.microphone.available();
+  let rec = null;
+  $p('#dkTalk').onpointerdown = async e => { e.preventDefault(); $p('#dkTalk').setPointerCapture(e.pointerId); $p('#dkTalk').textContent = 'Listening...'; try { rec = await MpaiUnits.microphone.record(); } catch { rec = null; $p('#dkTalk').textContent = 'No microphone'; } };
+  const release = async () => {
+    if (!rec) return; const pcm = rec.stop(); rec = null; $p('#dkTalk').textContent = 'Hold to speak';
+    if (pcm.length < 3200) return;
+    const heard = await fetch('desk/hear', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: new Blob([pcm.buffer]) }).then(r => r.ok ? r.text() : '').catch(() => '');
+    if (!heard) { say('Desk', 'I did not hear you: hold the button and speak again.', '#f8b'); return; }
+    handle(heard);
+  };
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $p('#dkTalk').addEventListener(ev, release);
+}
+// WHAT THE DESK UNDERSTANDS: { ok, text } - text is what it says back.
+async function deskUnderstand(said) {
+  const t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
+  const low = t.toLowerCase();
+  const aUsers = await aUsersOfMine();
+  const named = n => aUsers.find(a => a.Name.toLowerCase() === n.toLowerCase());
+  const names = aUsers.map(a => a.Name).join(', ') || 'none yet - register them in the Manager Console';
+  // "I talk to Leo in text", "I'll speak with Anna by voice"
+  let m = low.match(/^i(?: will|'ll)? (?:talk|speak|write|chat) (?:to|with) (\w+)(?: (?:in|by|with|using|through))? (text|writing|written|voice|speech|speaking|spoken)$/);
+  if (m) {
+    const a = named(m[1]); if (!a) return { ok: false, text: `I do not know an A-User called ${m[1]}. Your A-Users: ${names}.` };
+    const mode = /^(text|writ)/.test(m[2]) ? 'text' : 'voice';
+    try { localStorage.setItem('mmm-talk-' + a.User, mode); } catch { }
+    aUserPanel(a).setMode(mode);
+    return { ok: true, text: mode === 'text' ? `You talk to ${a.Name} in text: you write, and ${a.Name} answers in writing.` : `You talk to ${a.Name} in voice: you hold to speak, and ${a.Name} answers aloud.` };
+  }
+  // "<Name>, <what to do>"
+  m = t.match(/^(\w+)\s*[,:]\s*(.+)$/);
+  if (m) {
+    const a = named(m[1]); if (!a) return { ok: false, text: `I do not know an A-User called ${m[1]}. Your A-Users: ${names}.` };
+    const rest = m[2].toLowerCase();
+    const roomOf = s => LIFE.rooms.map(r => ({ r, w: r.words.find(w => new RegExp('\\b' + w + '\\b').test(s)) })).find(x => x.w)?.r ?? null;
+    const room = roomOf(rest);
+    if (/\bsit(?:s)?\b/.test(rest)) {
+      const target = room ? room.id : (a.Location ? (lifeSeat(a.Location)?.room ?? a.Location) : null);
+      if (!target || !lifeRoom(target)) return { ok: false, text: `Where should ${a.Name} sit? Say for example: ${a.Name}, sit down in the living room.` };
+      const lr = lifeRoom(target);
+      const taken = new Set(client.things.filter(x => x.Kind === 'Persona' && x.Holder !== a.User).map(x => x.At));
+      if (client.loc) taken.add(client.loc);
+      const seats = (lr.r.seats ?? []).map(s => lifeSeat(s.id)).filter(s => s && (s.seat === a.Location || !taken.has(s.seat)));
+      if (!seats.length) return { ok: false, text: `There is no free seat in the ${lr.r.name.toLowerCase()}.` };
+      const facing = /\b(?:looking at|facing|turned to(?:wards)?|towards) me\b/.test(rest);
+      if (facing && client.at !== target) return { ok: false, text: `${a.Name} cannot look at you from the ${lr.r.name.toLowerCase()}: you are not there. Say it without "looking at me", or choose the room you are in.` };
+      // the seat: the one facing me best when asked, else the first free one
+      const yawTo = s => { const dx = client.x - s.x, dy = client.y - s.y; return ((Math.atan2(-dx, dy) * 180 / Math.PI) + 360) % 360; };
+      const seat = facing ? seats.slice().sort((p, q) => Math.abs(((yawTo(p) - p.yaw + 540) % 360) - 180) - Math.abs(((yawTo(q) - q.yaw + 540) % 360) - 180))[0] : seats[0];
+      const yaw = facing ? yawTo(seat) : seat.yaw;
+      const tk = await fetch('auser/token?a=' + encodeURIComponent(a.User), { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!tk?.token) return { ok: false, text: `I cannot act for ${a.Name} now.` };
+      const r = await sitAt(a.User, a.Persona, a.Location, seat, yaw, tk.token);
+      if (r.http !== 200) return { ok: false, text: `${a.Name} could not sit in the ${lr.r.name.toLowerCase()}: ${r.body?.paStatus?.detail ?? r.http}.` };
+      return { ok: true, text: `${a.Name} sits in the ${lr.r.name.toLowerCase()}${facing ? ', looking at you' : ''}.` };
+    }
+    if (!a.Location) return { ok: false, text: `${a.Name} is not in the apartment yet. Say first where ${a.Name} sits, for example: ${a.Name}, sit down in the living room.` };
+    // anything else is for the A-User itself, which decides how to do it
+    await fetch('auser/command?a=' + encodeURIComponent(a.User), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: m[2] });
+    return { ok: true, text: `Told ${a.Name}: "${m[2]}". ${a.Name} answers in its panel.` };
+  }
+  return { ok: false, text: `I did not understand "${said}". At the desk you can say: I talk to Leo in text - Leo, sit down in the living room - Anna, sit down in the studio looking at me. Your A-Users: ${names}.` };
 }
 // LINKING A DEVICE TO THE ACCOUNT (2026-11-26). Thalia - or another program acting for the person - asked to be linked and shows a code; opened with ?link=<request>, after the person
 // entered with its password, this panel shows the device and the code: approved, the device is given a key of its own and enters as the person without the password. The panel

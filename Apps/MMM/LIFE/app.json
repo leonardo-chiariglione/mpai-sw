@@ -1,0 +1,25 @@
+{
+    "Name": "My MMM Life",
+    "Description": "Your life in the MMM: you sit at your desk, in the studio of your apartment, and from there you set up and run what your A-Users do.",
+    "WhatItDoes": "My MMM Life takes you into the MMM world, seated at your desk in the studio of your apartment: an entrance hall with the front door, a living room and the studio. From the desk you say, in plain words, where your A-Users go and how you talk to each of them - for example \"I talk to Leo in text\", \"Leo, sit down in the living room\", \"Anna, sit down in the studio looking at me\" - and the desk says back what it understood before it is done. Then each A-User has a panel of its own: you speak to one, you write to another.",
+    "Manual": [
+        "Press Run: Thalia enters the MMM for you, and the world opens with your Persona seated at the desk in the studio of your apartment.",
+        "Your A-Users are registered in the Manager Console (Register an A-User: a name, such as Anna or Leo, and one of the A-Users' Personae). As the MMM Manager you may register as many as you want.",
+        "At the desk, write or hold to speak: \"I talk to Leo in text\", \"I talk to Anna in voice\" - how you will talk to each A-User.",
+        "\"Leo, sit down in the living room\": the desk puts Leo's Persona on a free seat of the living room (the sofa or the armchair). \"Anna, sit down in the studio looking at me\": on the free chair of the studio, turned to face you.",
+        "The desk says back what it understood, and what it did not; nothing is guessed.",
+        "Each A-User then has its panel: the one you talk to in voice has Hold to speak and answers aloud; the one you talk to in text has a box and answers in writing. What you tell it there is for the A-User itself, which decides how to do it.",
+        "The rooms are those of your apartment: entrance hall (front door), living room, studio."
+    ],
+    "Icon": "icon.svg",
+    "Version": "1.0",
+    "Standard": "MPAI-MMM V3.0",
+    "UseCase": "TEC",
+    "NoModule": true,
+    "ComesWithThalia": true,
+    "Keywords": ["metaverse", "apartment", "A-User", "MMM"],
+    "Categories": ["Metaverse"],
+    "Languages": ["en"],
+    "Asks": ["a microphone, to speak to an A-User or to the desk"],
+    "Keeps": "The MMM world goes on from its last run: your apartment, your A-Users and where they are."
+}

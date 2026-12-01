@@ -45,7 +45,7 @@ static class MmmAccount
         // REGISTER, for the person: the Account is opened (201), or the person has one already (200); nothing is opened. ENTER: the same, then the address that opens the world, entered.
         app.MapPost("/api/mmm/register", () => RegisterOrEnter(false));
         // go=taxi (2026-11-28, M3329): from the CAV entry of the Launcher - the world opens with the Persona taken to the taxi rank of the Metaverse Square.
-        app.MapPost("/api/mmm/enter", (string? launch, string? go) => RegisterOrEnter(true, launch == "1", go == "taxi" ? "taxi" : null));      // not (HttpContext ctx) =>: that is taken for a raw handler, and the answer is lost
+        app.MapPost("/api/mmm/enter", (string? launch, string? go) => RegisterOrEnter(true, launch == "1", go is "taxi" or "life" ? go : null));      // go=life (2026-12-01): "My MMM Life" - the Persona seated at its desk, in the studio of the apartment      // not (HttpContext ctx) =>: that is taken for a raw handler, and the answer is lost
         // ENTERING BY ITSELF (2026-11-26; every Thalia since the MMM tile was removed): once the person has entered the MMM once, Thalia enters it when it starts and opens the world.
         if (autoEnter)
             app.Lifetime.ApplicationStarted.Register(() => _ = Task.Run(async () =>

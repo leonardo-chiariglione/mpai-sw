@@ -353,7 +353,7 @@ function render() {
 // their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
 const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'CAV', CAO: 'CAV', TEC: 'Conference', AVS: 'Conference', VCA: 'Conference',
   MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
-  CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', EES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
+  CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LIFE: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', EES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
 const TYPE_ORDER = ['Access', 'Audio', 'CAV', 'Conference', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
 const typeOf = id => APP_TYPES[id] || 'Other';
 const NOT_PICKED = new Set(['VMS']);                                    // not an App to run: VMS is part of Avatar-Based Videoconference (the user: "NO TO VMS")
@@ -1086,6 +1086,12 @@ async function toTaxi() {
   if (!r.ok && /address/i.test(r.text || '') && !isRemote()) { askMmmAddress(toTaxi); return; }
   if (!r.ok) alert(r.text || 'The MMM world does not answer.');
 }
+// MY MMM LIFE (2026-12-01): Thalia enters the MMM for the person, and the world opens with the Persona seated at its desk in the studio of its apartment (go=life).
+async function toLife() {
+  const r = await (await fetch('/api/mmm/enter?launch=1&go=life', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
+  if (!r.ok && /address/i.test(r.text || '') && !isRemote()) { askMmmAddress(toLife); return; }
+  if (!r.ok) alert(r.text || 'The MMM world does not answer.');
+}
 async function saveMmmAddress(value) { await fetch('/api/mmm/account', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ address: value }) }); }
 
 // ONE-TIME FORMS (2026-11-26, the user: what is used once does not occupy the screen; it is where the tiles are): the form takes the column of the tiles on Home until it is
@@ -1219,6 +1225,8 @@ function row(id, where, entry) {
   go.onclick = async () => {
     // THE CAV (2026-11-28, the author: "under MPAI as a Service there is no CAV - take a taxi"): its client is the MMM world of the User's Account, opened at the taxi rank
     if (id === 'CAO') { toTaxi(); return; }
+    // MY MMM LIFE (2026-12-01): its client is the MMM world of the User's Account, opened with the Persona seated at its desk, in the studio of its apartment (go=life)
+    if (id === 'LIFE') { toLife(); return; }
     // THE AVATAR VIDEOCONFERENCE APP (VCA, 2026-11-30: one App that includes VCT and VCR): its client is the page of the organiser's Avatar Videoconference Server, opened with the name registered with Thalia
     if (id === 'VCA') { joinConference(); return; }
     // THE METAVERSE CONFERENCE (TEC, 2026-11-30): before Run, the organiser says who is invited, how long and spoken or written; the chair is the organiser

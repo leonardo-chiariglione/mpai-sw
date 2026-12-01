@@ -50,7 +50,7 @@ var thaliaData   = builder.Configuration["Data"] ?? Path.Combine(Environment.Get
 var prefsFile = builder.Configuration["Prefs"] ?? Path.Combine(thaliaData, "preferences.json");
 JsonObject ReadPrefsEarly() { try { return File.Exists(prefsFile) ? (JsonNode.Parse(File.ReadAllText(prefsFile)) as JsonObject ?? new JsonObject()) : new JsonObject(); } catch { return new JsonObject(); } }
 var masUrl   = new Uri(remoteService ?? builder.Configuration["Mas"] ?? (!remote ? (string?)ReadPrefsEarly()["masUrl"] : null) ?? "https://localhost:5105/");
-var appIds   = (builder.Configuration["Apps"] ?? "MTS,MCA,AMQ,NPR,TEC").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+var appIds   = (builder.Configuration["Apps"] ?? "MTS,MCA,AMQ,NPR,TEC,LIFE").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 var logs     = Path.Combine(Path.GetTempPath(), "Thalia");
 Directory.CreateDirectory(logs);
 

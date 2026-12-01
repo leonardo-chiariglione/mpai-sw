@@ -48,7 +48,14 @@ public static class World
                 var rf = r["footprint"]!.AsArray().Select(v => (double)v!).ToArray();
                 m.AddLocation((string)r["id"]!, holder: Meeting.BuildingService, isPublic: (bool?)r["public"] == true, x: (double)r["x"]!, y: (double)r["y"]!, size: Math.Max(rf[2] - rf[0], rf[3] - rf[1]), at: (string)b["id"]!);
                 m.Get((string)r["id"]!)!.Body = RoomLocationObject(r);
-                if ((string)r["id"]! != Meeting.Room) continue;
+                // THE SEATS OF ANY ROOM (2026-12-01, the apartment of "My MMM Life": the sofa and the armchair of the living room, the chairs of the studio): each a Location in its room,
+                // as the meeting room's - a Persona there is seated. The meeting room's are planned below, as before.
+                if ((string)r["id"]! != Meeting.Room)
+                {
+                    foreach (var s in (r["seats"] as JsonArray ?? []).OfType<JsonObject>())
+                        m.AddLocation((string)s["id"]!, holder: Meeting.BuildingService, x: (double)s["x"]!, y: (double)s["y"]!, size: 0.8, perceptible: false, at: (string)r["id"]!);
+                    continue;
+                }
                 Meeting.ParcelX = (double)b["x"]! + (double)r["x"]!; Meeting.ParcelY = (double)b["y"]! + (double)r["y"]!;      // where the centre of the meeting room is in the world
                 Meeting.Seats = r["seats"]!.AsArray().OfType<JsonObject>().Select(s => ((string)s["id"]!, (double)s["x"]!, (double)s["y"]!, (double)s["yaw"]!)).ToArray();
                 if (Meeting.PlannedSeats is int planned) Meeting.Seats = Meeting.Plan(Meeting.Seats, planned);      // the room has the seats that were planned, and no more

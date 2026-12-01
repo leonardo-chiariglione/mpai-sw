@@ -194,6 +194,14 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
 
     // THE END OF THE MEETING: the MPAI Building Service withdraws the rights of every participant - the doors, the seat, the speech - and tells the Secretary. What the participants had of the
     // meeting (the minutes) they keep; they get no more, and cannot come in again.
+    // A SEAT OF THE APARTMENT (2026-12-01, "My MMM Life"): the Building Service grants the Right to sit there to the User whose Persona it is - the Manager's, or one of the
+    // Manager's A-Users' - as it grants a seat of the meeting room. The caller checks who may ask.
+    public async Task<bool> GrantSeatAsync(string user, string persona, string seatId)
+    {
+        var r = await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights($"Seat-Right-{persona}", "May", "Granted", Meeting.SitID(persona))]));      // not for the meeting: the apartment is not one
+        return r.Http is >= 200 and < 300;
+    }
+
     public async Task EndAsync()
     {
         if (ended) return;
