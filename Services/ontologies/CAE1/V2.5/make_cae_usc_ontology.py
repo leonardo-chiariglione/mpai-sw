@@ -257,7 +257,15 @@ def chapter():
         # the width of each column is proportional to the number of characters in it (its heading and the text of its cells, without the markup)
         plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t))
         n = [len(h) + sum(len(plain(row[i])) for row in rows) for i, h in enumerate(head)]
-        w = [round(100 * x / sum(n), 1) for x in n]
+        # a column is never narrower than MINW percent (its heading must fit); the others share the rest, still in proportion to their characters
+        MINW = 7.0; low = set()
+        while True:
+            rest = 100 - MINW * len(low); big = sum(x for i, x in enumerate(n) if i not in low)
+            new = {i for i, x in enumerate(n) if i not in low and x * rest / big < MINW}
+            if not new: break
+            low |= new
+        rest = 100 - MINW * len(low); big = sum(x for i, x in enumerate(n) if i not in low)
+        w = [MINW if i in low else round(x * rest / big, 1) for i, x in enumerate(n)]
         return (f'<p><strong>{e(caption)}</strong></p><table style="width: 100%; table-layout: fixed;"><thead><tr>'
                 + ''.join(f'<th style="width: {w[i]}%;">{e(h)}</th>' for i, h in enumerate(head)) + f'</tr></thead><tbody>{r}</tbody></table>')
     uc = lambda c: e(c['uc'] or '-')
