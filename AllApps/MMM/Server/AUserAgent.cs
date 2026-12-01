@@ -141,6 +141,7 @@ public sealed class AUserAgent
 
     // WHAT THE PERSONA HEARS: each new sound where it stands (an Audio Object of its M-Location, as MM-Capture gives it) goes to the Module - a bell, a knock - for a command that
     // waits for one ("when the bell rings, ...").
+    private bool listening;
     private async Task ListenAsync()
     {
         while (!stop.IsCancellationRequested)
@@ -153,6 +154,8 @@ public sealed class AUserAgent
                     at = HomeOf(at) ?? at;
                     var r = await me.PerformAsync("MM-Capture", Uc2.C(at: at, with: Uc2.PointOfView("PoV-" + User)));
                     var things = r.Response.Complements?.With?.OfType<JsonObject>().FirstOrDefault()?["ItemValueOrRef"]?[0]?["Things"]?.AsArray().OfType<JsonObject>() ?? [];
+                    // the sounds already there when the A-User starts are past: heard, not passed on (2026-12-01: after a restart of the world, an old bell was taken for a new one)
+                    if (!listening) { if (r.Http is >= 200 and < 300) { foreach (var t in things.Where(t => (string?)t["Kind"] == "Audio")) heard.Add((string)t["ID"]!); listening = true; } await Task.Delay(500); continue; }
                     foreach (var t in things.Where(t => (string?)t["Kind"] == "Audio" && heard.Add((string)t["ID"]!)))
                     {
                         var (_, item) = await me.ReadAsync((string)t["ID"]!);
@@ -230,15 +233,15 @@ public sealed class AUserAgent
                         Say("A-User", opened.Http is >= 200 and < 300 ? $"opening {NameOfDoor(door)}" : $"{NameOfDoor(door)} is closed and I may not open it");
                     }
                 r = await me.PerformAsync("MM-Animate", Uc2.C(Of("NilItem") ?? Persona, at: at, with: [avatar.DeepClone()]));
-                if (r.Http is >= 200 and < 300) { if (at is not null) Say("A-User", $"walking to {Of("AtItem")}"); await AnimatedAsync(Of("NilItem") ?? Persona); }
-                else Say("A-User", $"I could not {(at is null ? "do it" : "go to " + Of("AtItem"))}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                if (r.Http is >= 200 and < 300) { if (at is not null) Say("A-User", $"walking to {NameOfPlace(at)}"); await AnimatedAsync(Of("NilItem") ?? Persona); }
+                else Say("A-User", $"I could not {(at is null ? "do it" : "go to " + NameOfPlace(at))}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             case "Property Change":
                 // the Item as the Module names it (a door, by the name the human says) is the Item of that name
                 var item = Of("NilItem") is { } named ? doors.GetValueOrDefault(named, named) : null;
                 foreach (var w in with.OfType<JsonObject>().Where(w => (string?)w["Header"] == "MMM-IPR-V3.0")) w["ItemID"] = item;
                 r = await me.PerformAsync("Property Change", Uc2.C(item, with: with));
-                Say("A-User", r.Http is >= 200 and < 300 ? $"{Of("NilItem")}: done" : $"I could not change {Of("NilItem")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                Say("A-User", r.Http is >= 200 and < 300 ? $"{NameOfDoor(item ?? "")}: {StateIn(with)}" : $"I could not change {NameOfDoor(item ?? "")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // A SOUND THE A-USER MAKES (2026-12-01): "ring the bell" - an MM-Add of the bell's sound; a doorbell sounds inside, in the room behind the front door nearest to the A-User
             // (the entrance hall of the apartment); a knock, at that door too.
@@ -247,10 +250,20 @@ public sealed class AUserAgent
                 var pcm = what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? DoorUseCase.Bell() : what.Equals("Knock", StringComparison.OrdinalIgnoreCase) ? DoorUseCase.Knock() : null;
                 if (pcm is null) { Say("A-User", $"I have no sound called {what}"); await AnswerAsync(pac, rq, false, "IncID"); return; }
                 var hall = BehindNearestFrontDoor() ?? (Of("AtItem") is { } p2 ? places.GetValueOrDefault(p2, p2) : Where());
-                var sound = DoorUseCase.AudioObject($"{what}-{User}-{++made}", pcm, what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "a doorbell" : "a knock at the door");
+                var sound = DoorUseCase.AudioObject($"{what}-{User}-{DateTime.UtcNow:yyyyMMddHHmmss}-{++made}", pcm, what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "a doorbell" : "a knock at the door");
                 var placed = (string)sound["AudioObjectID"]!;
                 r = await me.PerformAsync("MM-Add", Uc2.C(placed, at: hall, with: [sound, DoorUseCase.Attitude($"SA-{placed}", 0, 0, 0)]));
                 Say("A-User", r.Http is >= 200 and < 300 ? (what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ringing the bell" : "knocking") : $"I could not {(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                break;
+            // THE A-USER TELLS ITS HUMAN SOMETHING (2026-12-01, as the door App, N-56): MU-Actuate of its Speech Object At the human's U-Location; the words go to the human's panel
+            case "MU-Actuate":
+                var speech = with.OfType<JsonObject>().FirstOrDefault(w => (string?)w["Header"] == "OSD-BSO-V1.5");
+                var uloc = Of("AtItem") ?? $"ULoc-{m.HumanOf(User) ?? User}";
+                r = await me.PerformAsync("MU-Actuate", Uc2.C(Of("NilItem"), at: uloc, with: speech is null ? [] : [speech.DeepClone()]));
+                var told = (provider?.Made.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault(t => t.Contains("words to the human")) is { } tr
+                           && tr.IndexOf('"') is var t1 and >= 0 && tr.IndexOf('"', t1 + 1) is var t2 and > 0 ? tr[(t1 + 1)..t2] : null;
+                if (r.Http is >= 200 and < 300) { if (told is not null) Say("A-User", told); }
+                else Say("A-User", $"I could not tell you{(told is null ? "" : $" \"{told}\"")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             default:
                 await AnswerAsync(pac, rq, false, "FaultyReq");      // not performed by this agent: the Module is told so
@@ -293,6 +306,10 @@ public sealed class AUserAgent
                                        ["Text"] = $"The {name}, a door: its Item Properties are OpenState (Open or Closed) and LockState (Locked or Unlocked). Opening it is a Property Change of OpenState." });
         items.Add(new JsonObject { ["ItemID"] = "bell", ["Name"] = "bell", ["Synonyms"] = new JsonArray("doorbell", "the bell", "ring the bell"), ["Reference"] = "Bell", ["Type"] = Osd + "AudioObject",
                                    ["Text"] = "The doorbell: rung by an MM-Add of its sound; it sounds in the entrance hall behind the front door." });
+        // ITS HUMAN (2026-12-01: "when the bell rings, tell me" said nothing - Basic Knowledge offers MU-Actuate only when the domain names the human to tell): the U-Location of
+        // the human of the A-User's Account, where what the A-User tells is rendered (its panel)
+        items.Add(new JsonObject { ["ItemID"] = "my-human", ["Name"] = "the human", ["Synonyms"] = new JsonArray("me", "tell me", "let me know", "inform me", "the owner"), ["Reference"] = $"ULoc-{m.HumanOf(User) ?? User}",
+                                   ["Type"] = "https://ontologies.mpai.community/MMM4/V3.0/mmm#ULocation", ["Text"] = "The U-Location of this A-User's human, in the Universe: what the A-User tells the human is rendered there by an MU-Actuate of a Speech Object." });
         items.Add(new JsonObject { ["ItemID"] = "knock", ["Name"] = "knock", ["Synonyms"] = new JsonArray("knocking", "knock at the door"), ["Reference"] = "Knock", ["Type"] = Osd + "AudioObject",
                                    ["Text"] = "A knock at the door: made by an MM-Add of its sound, at the front door." });
         return new JsonObject { ["Header"] = "MMC-DKN-V2.5", ["DomainKnowledgeID"] = $"MMM-World-{User}", ["Domain"] = "The world of the MMM as this A-User knows it: its places, its doors and the sounds it can make.", ["Items"] = items };
@@ -305,10 +322,12 @@ public sealed class AUserAgent
         string Id(string what) => $"PA-{User}-{what}";
         return new JsonArray(
             new JsonObject { ["Header"] = "MMM-RGT-V3.0", ["MInstanceID"] = "MI1", ["RightsID"] = $"Rights-{User}",
-                             ["RightsData"] = new JsonArray(new JsonObject { ["DeonticVerb"] = "May", ["Level"] = "Internal", ["PAIDOrPA"] = new JsonArray(new JsonObject { ["ProcessActionID"] = Id("Walk") }, new JsonObject { ["ProcessActionID"] = Id("Door") }, new JsonObject { ["ProcessActionID"] = Id("Sound") }) }) },
+                             ["RightsData"] = new JsonArray(new JsonObject { ["DeonticVerb"] = "May", ["Level"] = "Internal", ["PAIDOrPA"] = new JsonArray(new JsonObject { ["ProcessActionID"] = Id("Walk") }, new JsonObject { ["ProcessActionID"] = Id("Door") }, new JsonObject { ["ProcessActionID"] = Id("Sound") }, new JsonObject { ["ProcessActionID"] = Id("Tell") }) }) },
             new JsonObject { ["Header"] = "MMM-2AP-V3.0", ["MInstanceID"] = "MI1", ["MMAnimatePAID"] = Id("Walk"), ["Time"] = Time(Id("Walk")), ["MMAnimatePARQ"] = new JsonObject { ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = Persona } } },
             new JsonObject { ["Header"] = "MMM-PCP-V3.0", ["MInstanceID"] = "MI1", ["PropertyChangePAID"] = Id("Door"), ["Time"] = Time(Id("Door")), ["PropertyChangePARQ"] = new JsonObject() },
-            new JsonObject { ["Header"] = "MMM-2DP-V3.0", ["MInstanceID"] = "MI1", ["MMAddPAID"] = Id("Sound"), ["Time"] = Time(Id("Sound")), ["MMAddPARQ"] = new JsonObject() });
+            new JsonObject { ["Header"] = "MMM-2DP-V3.0", ["MInstanceID"] = "MI1", ["MMAddPAID"] = Id("Sound"), ["Time"] = Time(Id("Sound")), ["MMAddPARQ"] = new JsonObject() },
+            // to tell its human something (2026-12-01: "when the bell rings, tell me" - the words were dropped): MU-Actuate of its speech At the human's U-Location
+            new JsonObject { ["Header"] = "MMM-3CP-V3.0", ["MInstanceID"] = "MI1", ["MUActuatePAID"] = Id("Tell"), ["Time"] = Time(Id("Tell")), ["MUActuatePARQ"] = new JsonObject() });
     }
 
     // The room behind the front door (a door from the Square) nearest to the A-User's Persona: where a doorbell sounds.
@@ -324,7 +343,12 @@ public sealed class AUserAgent
 
     private static JsonObject OpenState(string item, string value) =>
         new() { ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = item, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = "OpenState", ["Value"] = value }) };
-    private string NameOfDoor(string id) => doors.FirstOrDefault(d => d.Value == id).Key ?? id;
+    private string NameOfDoor(string id) => "the " + (doors.FirstOrDefault(d => d.Value == id).Key ?? id).ToLowerInvariant();
+    // A place by the name a human says (the living room, the entrance hall), not its ID (2026-12-01: the panels said "walking to Apt-Living")
+    private string NameOfPlace(string id) => places.FirstOrDefault(p => p.Value == id).Key is { Length: > 1 } n ? (char.IsUpper(n[1]) ? n : "the " + char.ToLowerInvariant(n[0]) + n[1..]) : id;
+    // What a Property Change made of the Item: its OpenState (open, closed), else "done"
+    private static string StateIn(IEnumerable<JsonNode> with) =>
+        with.OfType<JsonObject>().SelectMany(w => (w["Properties"] as JsonArray ?? []).OfType<JsonObject>()).Select(p => (string?)p["Value"]).FirstOrDefault(v => v is not null)?.ToLowerInvariant() ?? "done";
 
     // Until the M-Instance says that the animation of the Item is over (its walk, its speech).
     private async Task AnimatedAsync(string item)

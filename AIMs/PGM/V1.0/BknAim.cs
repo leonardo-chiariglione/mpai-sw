@@ -177,7 +177,9 @@ public sealed class BknAim : PgmAim
         // THE OTHER PROCESS ACTIONS ALLOWED (N-56): MM-Add of an Audio Object of the domain At an M-Location (music), MU-Actuate of the A-User's words To a human (a U-Location);
         // each offered only when it is allowed and the domain gives its choices.
         var sounds = DacAim.OfType(_grounding, OsdAudioObject); var humans = DacAim.OfType(_grounding, MmmULocation);
-        var others = FormedActions.Where(allowed.Contains).Where(a => a == "MM-Add" ? sounds.Length > 0 && places.Length > 0 : humans.Length > 0).ToArray();
+        // ...and MU-Actuate only when the command asks to tell the human something (2026-12-01: offered with "when the bell rings, go to the front door and open it", llama3.2:3b
+        // forgot to open the door); what is not asked is removed below in any case
+        var others = FormedActions.Where(allowed.Contains).Where(a => a == "MM-Add" ? sounds.Length > 0 && places.Length > 0 : humans.Length > 0 && Asked(said).Tell).ToArray();
         var otherActions = new List<(string Verb, string What, string At, string To, string Words)>();
         if (functions.Length == 0) level = 0;
         // The Condition: held (a continuation Request says so in the Constraints of its Goal), or to be found in the command.
