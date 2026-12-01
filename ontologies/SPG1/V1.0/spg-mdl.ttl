@@ -1,0 +1,66 @@
+@prefix spgmdl: <https://ontologies.mpai.community/SPG1/V1.0/spg-mdl#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix mmc: <https://ontologies.mpai.community/MMC/V2.5/mmc#> .
+@prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/SPG1/V1.0/spg-mdl> a owl:Ontology ; rdfs:label "Ontology of SPG-MDL V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/SPG1/V1.0/spg-mdl> ; owl:versionInfo "1.0" ;
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ;
+    dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/> ; rdfs:comment "Specified by SPG-MDL V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+spgmdl:Checkpoint a owl:Class ; rdfs:label "Checkpoint"@en ; skos:definition "An invisible gate which a car passes through during a race. A car must go through all the checkpoints in order to complete a lap."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:ClientCheating a owl:Class ; rdfs:label "Client Cheating"@en ; skos:definition "An operation of a client deliberately sending wrong data to the game server."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:ClientData a owl:Class ; rdfs:label "Client Data"@en ; skos:definition "Any data sent by the client to the server."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:ClientPrediction a owl:Class ; rdfs:label "Client Prediction"@en ; skos:definition "A technique used on the client in an authoritative server architecture, to predict a Game State."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:CurriculumLearning a owl:Class ; rdfs:label "Curriculum Learning"@en ; skos:definition "A training strategy which starts with simpler examples and gradually increasing complexity."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:BehaviourEngine a owl:Class ; rdfs:label "Behaviour Engine"@en ; skos:definition "The Engine that computes the evolution of the Game State by translating the inputs of the players into corresponding actions."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:GameStateEngine a owl:Class ; rdfs:label "Game State Engine"@en ; skos:definition "A process managing the Game State of the server."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:PhysicsEngine a owl:Class ; rdfs:label "Physics Engine"@en ; skos:definition "The Engine that computes the evolution of the Game State using the rules underpinning the physics of the Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:RulesEngine a owl:Class ; rdfs:label "Rules Engine"@en ; skos:definition "The Engine that computes the evolution of the Game State using the rules underpinning the game logic."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:Entity a owl:Class ; rdfs:label "Entity"@en ; skos:definition "Any object or character within the game world that can interact with other objects or characters."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> ;
+    skos:relatedMatch mmc:Entity .
+spgmdl:Environment a owl:Class ; rdfs:label "Environment"@en ; skos:definition "The virtual space where the game takes place and the objects populating it."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> ;
+    skos:relatedMatch osd:Environment .
+spgmdl:EnvironmentalData a owl:Class ; rdfs:label "Environmental Data"@en ; skos:definition "Data regarding the Environment: Tile type and Tile ranking"@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:GameClockPeriod a owl:Class ; rdfs:label "Game Clock Period"@en ; skos:definition "The time required by the game engine to update the game state."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:GameMessage a owl:Class ; rdfs:label "Game Message"@en ; skos:definition "Messages exchanged between the Game State Engine and the Physics, Rules and Behaviour Engines containing information proper of the relevant Engine."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:GameMessageClass a owl:Class ; rdfs:label "Game Message*"@en ; skos:definition "Messages that each of the Physics, Rules, and Behaviour Engines-AIs receive from the Game State DMUX and send to the Game State Assembler."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:GameState a owl:Class ; rdfs:label "Game State"@en ; skos:definition "A data type representing all the information about the game at a given instant."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:GameStateDMUX a owl:Class ; rdfs:label "Game State DMUX"@en ; skos:definition "AIM that demultiplexes the GS received from the GS Engine into discrete Game Messages* ( )."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:AuthoritativeMultiplayerGaming a owl:Class ; rdfs:label "Authoritative multiplayer Gaming"@en ; skos:definition "A type of gaming where a central system maintains the definitive game state, enforces rules, and resolves player actions to ensure consistency, fairness, and synchronization across participants."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:MultiplayerGaming a owl:Class ; rdfs:label "Multiplayer Gaming"@en ; skos:definition "A form of video gaming that allows multiple players to interact and compete against each other or cooperate as teammates over a network, either locally or online."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:PredictiveMultiplayerGaming a owl:Class ; rdfs:label "Predictive Multiplayer Gaming"@en ; skos:definition "A technique that anticipates player actions and decisions, enhancing the gaming experience by reducing the impact of latency in multiplayer gaming."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:LongShortTermMemory a owl:Class ; rdfs:label "Long Short-Term Memory"@en ; skos:definition "A type of recurrent neural network architecture, designed to recognize patterns in sequences of data."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:MachineLearning a owl:Class ; rdfs:label "Machine Learning"@en ; skos:definition "A Process using training data to create a Model able to perform specific tasks such as classification and regression."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:Model a owl:Class ; rdfs:label "Model"@en ; skos:definition "A Data Type representing an Artificial Neural Network."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:MultilayerPerceptron a owl:Class ; rdfs:label "Multilayer Perceptron"@en ; skos:definition "A class of feedforward artificial neural network that consists of at least three layers of nodes: an input layer, one or more hidden layers, and an output layer."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:NonPlayerCharacters a owl:Class ; rdfs:label "Non-Player Characters"@en ; skos:definition "Game entities not controlled by the clients' inputs."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:NeuralNetwork a owl:Class ; rdfs:label "Neural Network"@en ; skos:definition "A set of interconnected data processing nodes whose connections are affected by weights. Also referred to as Artificial Neural Network."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:PredictedGameStateAssembler a owl:Class ; rdfs:label "Predicted Game State Assembler"@en ; skos:definition "These predictions are assembled by the Predicted Game State Assembler (GS-ASS), forming the predicted Game State ( ), which is then communicated back to the server for the next iteration of Game State evaluation. Note that, the formats of both, the computed and predicted GSs are the same."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:Ranking a owl:Class ; rdfs:label "Ranking"@en ; skos:definition "A position in a hierarchy or scale."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:ServerPrediction a owl:Class ; rdfs:label "Server Prediction"@en ; skos:definition "A technique used on the server, to predict the next Game State without the Client Data."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:SpatialAttitude a owl:Class ; rdfs:label "Spatial Attitude"@en ; skos:definition "A Data Type representing an object’s Position, Orientation and their velocities and accelerations."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> ;
+    skos:relatedMatch osd:SpatialAttitude .
+spgmdl:Tile a owl:Class ; rdfs:label "Tile"@en ; skos:definition "A portion of the racetrack."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:TileRanking a owl:Class ; rdfs:label "Tile Ranking"@en ; skos:definition "The position of the Tile from the start of the racetrack."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:TileType a owl:Class ; rdfs:label "Tile Type"@en ; skos:definition "The shape of the Tile: straight, narrow curve and wide curve."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:TimeDelay a owl:Class ; rdfs:label "Time Delay"@en ; skos:definition "A Latency effect mitigation technique used to keep the game synchronised in all clients."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:TimeWarp a owl:Class ; rdfs:label "Time Warp"@en ; skos:definition "A latency effect mitigation technique used on the server to evaluate the consequences of a client’s action based on their latency delay."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/definitions/> .
+spgmdl:AIBehaviourEngine a owl:Class ; rdfs:label "AI-Behaviour Engine"@en ; skos:definition "In AI Workflows: Predicts the output of the twinned Behaviour Engine"@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/ai-workflows/> ;
+    rdfs:subClassOf aif:AIM .
+spgmdl:AIPhysicsEngine a owl:Class ; rdfs:label "AI-Physics Engine"@en ; skos:definition "In AI Workflows: Predicts the output of the twinned Physics Engine"@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/ai-workflows/> ;
+    rdfs:subClassOf aif:AIM .
+spgmdl:AIRulesEngine a owl:Class ; rdfs:label "AI-Rules Engine"@en ; skos:definition "In AI Workflows: Predicts the output of the twinned Rules Engine"@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/ai-workflows/> ;
+    rdfs:subClassOf aif:AIM .
+spgmdl:GameStateDemultiplexer a owl:Class ; rdfs:label "Game State Demultiplexer"@en ; skos:definition "In AI Workflows: Demultiplexes the Game State into its components."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/ai-workflows/> ;
+    rdfs:subClassOf aif:AIM .
+spgmdl:PredictedGameStateMultiplexer a owl:Class ; rdfs:label "Predicted Game State Multiplexer"@en ; skos:definition "In AI Workflows: Assembles the components of the predicted Game State"@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/ai-workflows/> ;
+    rdfs:subClassOf aif:AIM .
+spgmdl:MitigationOfDataLossEffects a owl:Class ; rdfs:label "Mitigation of Data Loss Effects"@en ; skos:definition "The AI Workflow of SPG-MDL V1.0 that mitigates the effects of the loss of the data sent by the game clients; an AI Workflow is a Composite AIM in MPAI-AIF V3.0."@en ; dcterms:source <https://mpai.community/standards/mpai-spg/mdl/v1-0/ai-workflows/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "SPG-MDL" .
+
+

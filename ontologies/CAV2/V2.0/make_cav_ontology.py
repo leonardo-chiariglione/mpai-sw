@@ -1,4 +1,4 @@
-r"""The ontology of CAV-TEC V2.0 (2026-11-29, the author: "CAV is a different story. it specifies an Ontology, but it should reference ontologies from other standards. maybe it
+r"""The ontology of CAV-TEC V2.0 (2026-11-29; request: "CAV is a different story. it specifies an Ontology, but it should reference ontologies from other standards. maybe it
 should be better to find ontologies for OSD and PAF, then do CAV").
 
 One list of elements gives the OWL file - cav.owl in RDF/XML, cav.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.

@@ -97,6 +97,10 @@ public sealed class DoorUseCase
     public const string Table = "Table";
     // The Domain Knowledge of this M-Instance (MMC-DKN-V2.5): its Items and M-Locations with their Names, Synonyms, References and Types.
     public const string DoorKnowledge = "Apps/PGM/AUA/Access/DoorDomainKnowledge.json";
+    // The Rights of the Host User in this M-Instance (MMM-RGT-V3.0 and the Process Actions they name): A-User Control offers what they allow (N-56).
+    public const string DoorRights = "Apps/PGM/AUA/Access/DoorRights.json";
+    // The Host's Audio Object "Music" (the door Domain Knowledge): ten seconds of guitar of the repository, which the User Agent gives with an MM-Add of the A-User (N-56).
+    public const string Music = "Music", MusicFile = "Test/Data/Music/guitar-el-noi-de-la-mare.wav";
     private static readonly double[] TableAt = [0.8, -0.4];
 
     // dotnet run --project AllApps/MMM/Server -- [url] --door [--llm llama3.2:3b] [--controller <MPAI as a Service>]: the M-Instance of the door, its page at <url>/viewer/door.html.
@@ -183,7 +187,7 @@ public sealed class DoorUseCase
             // what is known of them, in place of the two lists Prompt Creation had)
             ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.KnowledgeSetting] = DoorKnowledge },
             ["1PGM-BKN-V1.0-I01"] = new JsonObject { [BknAim.PersonaSetting] = HostPersona, [BknAim.LevelSetting] = "1" },
-            ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = HostPersona },
+            ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = HostPersona, [AucAim.RightsSetting] = DoorRights },
             ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = HostPersona, [BknAim.PersonaSetting] = HostPersona }
         };
         File.WriteAllText(Path.Combine(folder, "settings.json"), settings.ToJsonString());
@@ -402,11 +406,11 @@ public sealed class DoorUseCase
     {
         var kind = (string?)pac["DescrMetadata"] ?? "";
         var sceneOf = scene;   // a Response that comes after a new scene started is not written to the new Module
-        if (kind == "Property Change") pending = null;   // the command is being done (its first words - "I will open the door when..." - leave it pending)
+        if (kind is not "MM-Animate") pending = null;   // the command is being done (its first words - "I will open the door when..." - leave it pending)
         var rq = pac["RQ-Complements"] as JsonArray ?? [];
         string? Of(string key) => rq.OfType<JsonObject>().Select(o => (string?)o[key]).FirstOrDefault(v => v is not null);
         var with = rq.OfType<JsonObject>().Select(o => o["Item"]).OfType<JsonObject>().Select(i => (JsonNode)i.DeepClone()).ToArray();
-        MmmClient.Result r;
+        MmmClient.Result? r = null;
         switch (kind)
         {
             case "MM-Animate":
@@ -424,17 +428,36 @@ public sealed class DoorUseCase
                 var detail = string.Join(" ", rq.OfType<JsonObject>().Select(o => o.ToJsonString()));
                 Say("User Agent", $"Property Change {detail}: the M-Instance answers {r.Http} {r.Response.PaStatus.Code}{(r.Response.PaStatus.Detail is { } d2 ? " (" + d2 + ")" : "")}");
                 break;
+            // N-56: the A-User plays an Audio Object of the Host At an M-Location: the User Agent gives the Audio Object (its data, as the Host has it) with the Request.
+            case "MM-Add":
+                var item = Of("NilItem") ?? "";
+                var at2 = Of("AtItem") ?? Room;
+                var audio = with.FirstOrDefault(w => (string?)w["Header"] == "OSD-AUO-V1.5") ?? (item == Music ? AudioObject($"{Music}-{++sounds}", MusicPcm(repo), "the Host's music: guitar, 16 kHz, 16 bit, mono PCM") : null);
+                if (audio is null) { Say("User Agent", $"MM-Add of {item}: the Host has no such Audio Object"); break; }
+                var placed = (string)audio["AudioObjectID"]!;
+                r = await host.PerformAsync("MM-Add", Uc2.C(placed, at: at2, with: [audio, Attitude($"SA-{placed}", 0, 0, 0)]));
+                Say("User Agent", $"MM-Add of the Audio Object {placed} ({item}) At {at2}: the M-Instance answers {r.Http} {r.Response.PaStatus.Code}{(r.Response.PaStatus.Detail is { } d3 ? " (" + d3 + ")" : "")}");
+                break;
+            // N-56: the A-User tells the human something: MU-Actuate of its Speech Object (formed by A-User Formation) At the human's U-Location.
+            case "MU-Actuate":
+                var speech = with.FirstOrDefault(w => (string?)w["Header"] == "OSD-BSO-V1.5");
+                r = await host.PerformAsync("MU-Actuate", Uc2.C(Of("NilItem"), at: Of("AtItem") ?? Human, with: speech is null ? [] : [speech.DeepClone()]));
+                Say("User Agent", $"MU-Actuate of the Speech Object {Of("NilItem")} At {Of("AtItem") ?? Human}: the M-Instance answers {r.Http} {r.Response.PaStatus.Code}{(r.Response.PaStatus.Detail is { } d4 ? " (" + d4 + ")" : "")}");
+                if (r.Http is >= 200 and < 300 && (provider?.Made.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault(t => t.Contains("words to the human")) is { } told
+                    && told.IndexOf('"') is var q1 and >= 0 && told.IndexOf('"', q1 + 1) is var q2 and > 0)
+                    Say("A-User", $"tells the human \"{told[(q1 + 1)..q2]}\"");
+                break;
             default:
                 Say("User Agent", $"{kind}: not performed by this App");
                 return;
         }
-        var ok = r.Http is >= 200 and < 300;
+        var ok = r is not null && r.Http is >= 200 and < 300;
         if (sceneOf != scene) return;
         var rs = new JsonObject
         {
             ["Header"] = "MMM-PAC-V2.2", ["MInstanceID"] = MI, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),
             ["RQ-Complements"] = rq.DeepClone(),
-            ["PAStatus"] = new JsonArray(ok ? new JsonObject { ["Ack"] = "Ack" } : new JsonObject { ["Error"] = ErrorOf(r.Response.PaStatus.Code) })
+            ["PAStatus"] = new JsonArray(ok ? new JsonObject { ["Ack"] = "Ack" } : new JsonObject { ["Error"] = r is null ? "IncID" : ErrorOf(r.Response.PaStatus.Code) })
         };
         await WriteAsync("MMM-PAC-V2.2", rs);
         Say("User Agent", $"the Response of {kind} ({(ok ? "Ack" : "Error")}) goes to the A-User Module");
@@ -517,6 +540,39 @@ public sealed class DoorUseCase
         await Task.Delay(4000);
         if (me != visit) return;   // a new scene started meanwhile: the Visitor is back in the street
         Say("Visitor", $"MM-Animate of {VisitorPersona} At the Hall, inside: {await WalkAsync(visitor, VisitorPersona, Hall)}");
+    }
+
+    // An Audio Object of one Basic Audio Object (16 kHz, 16 bit, mono PCM), as the Visitor's bell.
+    public static JsonObject AudioObject(string id, byte[] pcm, string what) => new()
+    {
+        ["Header"] = "OSD-AUO-V1.5", ["MInstanceID"] = MI, ["AudioObjectID"] = id,
+        ["AudioObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["SpaceTimeID"] = id + "-ST" },
+        ["BasicAudioObjects"] = new JsonArray(new JsonObject
+        {
+            ["BAObjectIDOrBAObject"] = new JsonArray(new JsonObject
+            {
+                ["Header"] = "OSD-BAO-V1.5", ["BasicAudioObjectID"] = id + "-B",
+                ["BasicAudioObjectData"] = new JsonArray(new JsonObject { ["Data"] = Convert.ToBase64String(pcm) })
+            })
+        }),
+        ["DescrMetadata"] = what
+    };
+
+    // The music of the Host, as the M-Instance plays its sounds: 16 kHz, 16 bit, mono (the file is 48 kHz stereo: the two channels averaged, every three samples averaged).
+    public static byte[] MusicPcm(string repo)
+    {
+        var wav = File.ReadAllBytes(Path.Combine(repo, MusicFile));
+        int channels = BitConverter.ToInt16(wav, 22), rate = BitConverter.ToInt32(wav, 24);
+        var data = Speech.PcmOfWav(wav);
+        var frames = data.Length / (2 * channels); var step = Math.Max(1, rate / 16000);
+        var o = new byte[frames / step * 2];
+        for (var f = 0; f + step <= frames; f += step)
+        {
+            double sum = 0;
+            for (var k = 0; k < step; k++) for (var c = 0; c < channels; c++) sum += BitConverter.ToInt16(data, ((f + k) * channels + c) * 2);
+            BitConverter.GetBytes((short)Math.Round(sum / (step * channels))).CopyTo(o, f / step * 2);
+        }
+        return o;
     }
 
     public static byte[]? PcmOf(JsonObject anyItem)

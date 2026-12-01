@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-AIP V1.0 (2026-11-30, the author: "the standards without an ontology"). MPAI-AIP is a Working Draft (0.1, 2026/11/23).
+r"""The ontology of MPAI-AIP V1.0 (2026-11-30; request: "the standards without an ontology"). MPAI-AIP is a Working Draft (0.1, 2026/11/23).
 
 MPAI-AIP (AI Passport) specifies the AI Passport - a data type giving information about an AI System: its identifier, function, the data it ingests and produces with
 their protocols, origin, operational and ethical performance, and the binding of the Passport to the System - and the Taxonomies of the entities its entries name.

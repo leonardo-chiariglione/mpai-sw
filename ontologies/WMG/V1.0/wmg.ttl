@@ -1,0 +1,25 @@
+@prefix wmg: <https://ontologies.mpai.community/WMG/V1.0/wmg#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/WMG/V1.0/wmg> a owl:Ontology ; rdfs:label "Ontology of MPAI-WMG V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/WMG/V1.0/wmg> ; owl:versionInfo "1.0" ;
+    dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/> ; rdfs:comment "Specified by MPAI-WMG V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+wmg:AdaptiveLearning a owl:Class ; rdfs:label "Adaptive learning"@en ; skos:definition "The characteristic of an AI system that can change its behaviour as a result of the processing of input Data."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:AISystem a owl:Class ; rdfs:label "AI System"@en ; skos:definition "A machine able to infer from input Data how to generate outputs relevant to its function."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:DataAugmentation a owl:Class ; rdfs:label "Data augmentation"@en ; skos:definition "A technique that increasing the training dataset with new training examples obtained by altering some features of the original training dataset."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:FederatedLearning a owl:Class ; rdfs:label "Federated learning"@en ; skos:definition "A machine learning technique that trains algorithms collaboratively keeping the Data in edge devices."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:LargeLanguageModel a owl:Class ; rdfs:label "Large Language Model"@en ; skos:definition "An machine learning technique to train an AI System on extremely large datasets to make it able to understand and generate natural language."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:LossFunction a owl:Class ; rdfs:label "Loss function"@en ; skos:definition "A function used in training that produces a quantitative assessment of an AI system producing an output."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:MachineLearning a owl:Class ; rdfs:label "Machine Learning"@en ; skos:definition "Techniques that make a system capable of learning how to perform a task from data without explicitly programming it."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:Model a owl:Class ; rdfs:label "Model"@en ; skos:definition "A component of an AI System that produces outputs by making inferences from inputs."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:NaturalLanguageProcessing a owl:Class ; rdfs:label "Natural language processing"@en ; skos:definition "The processing, analysis, and generation of human language by machine."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:NeuralNetwork a owl:Class ; rdfs:label "Neural Network"@en ; skos:definition "A set layers of simple processing elements connected by weighted links with adjustable weights."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:Prompt a owl:Class ; rdfs:label "Prompt"@en ; skos:definition "Inputs to a generative AI system describing the task the system is requested to perform, such as respond to question."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:ReinforcementLearning a owl:Class ; rdfs:label "Reinforcement learning"@en ; skos:definition "A process that enables a machine to optimise its behaviour in an environment by maximising the advantage earned of its actions."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:SmallLanguageModel a owl:Class ; rdfs:label "Small Language Model"@en ; skos:definition "A Language Model characterised by smaller values of the model's neural network size, the number of parameters, and the volume of data it is trained on."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+wmg:TrainingData a owl:Class ; rdfs:label "Training data"@en ; skos:definition "Data used for training an AI system, e.g., by determining the weights of a neural network through fitting its learnable parameters."@en ; dcterms:source <https://mpai.community/standards/mpai-wmg/v1-0/definitions/> .
+
+

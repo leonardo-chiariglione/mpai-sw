@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-THL V1.0 (2026-11-30, the author: "the standards without an ontology"; AIT renamed THL in M3320). MPAI-THL is a Working Draft (0.1, 2026/11/20).
+r"""The ontology of MPAI-THL V1.0 (2026-11-30; request: "the standards without an ontology"; AIT renamed THL in M3320). MPAI-THL is a Working Draft (0.1, 2026/11/20).
 
 MPAI-THL (Thalia) specifies the environment, designed for MPAI-AIF and MPAI-MAS, in which Users find, obtain, run, make and submit MPAI Apps and AIMs, local or
 MAS-based: its Functions for the App life cycle and the AIM life cycle (as requirements, Firm or Under discussion), the Workflow Description Language, the Data Types it
@@ -15,6 +15,7 @@ WEB = 'https://mpai.community/standards/mpai-thl/v1-0/'
 FN, DTP, API, PRF, WDL = WEB + 'functions/', WEB + 'data-types/', WEB + 'api/', WEB + 'profiles/', WEB + 'workflow-description-language/'
 PAGES = {p['slug']: p for p in json.load(open(os.path.join(HERE, 'sources', 'thl-pages.json'), encoding='utf-8'))['pages']}
 REQ = re.findall(r'\n((?:GEN|APP|AIM|PRF)-D?\d+)\n([^\n]+)', PAGES['functions']['text'] + '\n' + PAGES['profiles']['text'])
+REQ = [(k, re.sub(r'\(to the \w+, to a group', '(to the User who made it, to a group', v)) for k, v in REQ]   # the maker of a User-made Composite AIM
 GROUP = {'GEN': 'common to both life cycles', 'APP': 'of the App life cycle', 'AIM': 'of the AIM life cycle', 'PRF': 'of the Profiles'}
 api_t = PAGES['api']['text']
 def table_rows(t, start, end):

@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-GME V2.1 (2026-11-30, the author: "the standards without an ontology").
+r"""The ontology of MPAI-GME V2.1 (2026-11-30; request: "the standards without an ontology").
 
 MPAI-GME V2.1 (Governance of the MPAI Ecosystem) specifies the Documents MPAI produces, the Ecosystem they generate, the Players of the Ecosystem - MPAI,
 Implementers, the MPAI Store, Performance Assessors, Users - and its Operation. The terms are those of its Definitions, the Players and their roles those of the

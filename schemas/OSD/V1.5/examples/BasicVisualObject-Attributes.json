@@ -1,0 +1,6 @@
+{ "Header":                      "OSD-BVO-V1.5",
+  "BasicVisualObjectID":         "BVO-Door",
+  "BasicVisualObjectData":       [ { "DataURI": "https://example.org/images/door.png" } ],
+  "BasicVisualObjectProperties": { "Attributes": [ { "Attribute": "https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyNameColour", "Value": "White" },
+                                                   { "Attribute": "https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyNameOpenState", "Value": "Closed" } ] },
+  "DescrMetadata":               "A door seen: its colour and whether it is open, Attributes that no field of the Basic Visual Object carries, each defined once in the MMM-TEC ontology." }

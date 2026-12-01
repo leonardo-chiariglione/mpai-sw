@@ -1,7 +1,9 @@
 { "$schema":          "https://json-schema.org/draft/2020-12/schema",
   "$id":              "https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json",
   "title":            "Basic Event V3.0",
+  "description":      "What happens in an M-Instance: one or two Action-Process Actions (APA) combined by a Logic Operator, possibly within a time window; or a Comparison of an Attribute of an Item or a State with a Value. PA1 and PA2 name Process Actions only; APA1 and APA2 name APAs.",
   "type":             "object",
+  "required":         [ "Header" ],
   "properties":       {
 
     "Header":         { "type": "string", "const": "MMM-BEV-V3.0" },
@@ -14,5 +16,51 @@
     "LogOp":          { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json" },
     "PA2":            { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json" },
 
+    "APA1":           { "$ref": "#/$defs/APA" },
+    "APA2":           { "$ref": "#/$defs/APA" },
+    "Within":         { "description": "A time window: APA2 is looked for within this duration after APA1; with APA2 Negated, the Basic Event holds when no such APA2 happens within it.",
+                        "type": "object", "additionalProperties": false, "required": [ "Quantity", "Unit" ], "properties": {
+      "Quantity":     { "type": "number", "exclusiveMinimum": 0 },
+      "Unit":         { "type": "string", "enum": [ "seconds", "minutes", "hours", "days" ] } } },
+
+    "Comparison":     { "$ref": "#/$defs/Comparison" },
+
     "DataXMData":     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
-    "DescrMetadata":  { "type": "string", "maxLength": 2048 } } }
+    "DescrMetadata":  { "type": "string", "maxLength": 2048 } },
+
+  "$defs":            {
+
+    "Label":          { "description": "A name for the value that fills an open field; the value is given with the Event when the Event is met.",
+                        "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$" },
+
+    "Field":          { "description": "A field of an APA or of a Comparison. With ID it matches that Process, Item or M-Location only; without ID it is open and matches any (an instance of Type, when Type is given).",
+                        "type": "object", "additionalProperties": false, "properties": {
+      "ID":           { "type": "string" },
+      "Type":         { "type": "string", "format": "uri", "description": "The class, in an MPAI ontology, of which the value of an open field is an instance (any User: https://ontologies.mpai.community/MMM4/V3.0/mmm#User)." },
+      "Label":        { "$ref": "#/$defs/Label" } } },
+
+    "APA":            { "description": "An Action-Process Action: an Action, done by a Process on its own, or a Process Action, done because another Process requested it - the same happening.",
+                        "type": "object", "additionalProperties": false, "properties": {
+      "Kind":         { "type": "string", "enum": [ "Action", "Process Action", "Either" ], "default": "Either" },
+      "Action":       { "description": "The Action (the keyword of the Process Action). Absent: any Action.",
+                        "type": "string", "enum": [ "Authenticate", "Author", "Convert", "Discover", "Execute", "Hide", "Identify", "Interpret", "License", "MM-Add", "MM-Animate", "MM-Capture", "MM-Move", "MM-Send", "Modify", "MU-Actuate", "MU-Add", "MU-Animate", "MU-Move", "MU-Send", "Post", "Property Change", "Register", "Resolve", "Rights Change", "Transact", "UM-Actuate", "UM-Capture", "UM-Send", "Validate" ] },
+      "Actor":        { "$ref": "#/$defs/Field", "description": "The Process that performs the Action." },
+      "Item":         { "$ref": "#/$defs/Field", "description": "The Item acted on." },
+      "MLocation":    { "$ref": "#/$defs/Field", "description": "The M-Location where it happens." },
+      "ItemAttribute":{ "description": "The Item Attribute the APA changes and the value it takes; without Name or Value, open.",
+                        "type": "object", "additionalProperties": false, "properties": {
+        "Name":       { "type": "string" },
+        "Value":      { "type": [ "string", "number", "boolean" ] },
+        "Label":      { "$ref": "#/$defs/Label" } } },
+      "ProcessAction":{ "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json", "description": "The one Process Action that the APA is, when it is one." },
+      "Negated":      { "type": "boolean", "default": false, "description": "The APA does not happen (within the time window, when there is one)." } } },
+
+    "Comparison":     { "description": "Attribute Operator Value Unit on an Item or a State: holds while the value of the Attribute compares so with Value.",
+                        "type": "object", "additionalProperties": false, "required": [ "Target", "Attribute", "Operator", "Value" ], "properties": {
+      "Target":       { "$ref": "#/$defs/Field", "description": "The Item or the State whose Attribute is compared." },
+      "Attribute":    { "type": "string", "description": "The IRI of the Attribute in an MPAI ontology." },
+      "Operator":     { "type": "string", "enum": [ ">", ">=", "<", "<=", "=", "!=" ] },
+      "Value":        { "type": [ "number", "string", "boolean" ] },
+      "Unit":         { "type": "string", "description": "The unit of Value (for instance LUFS)." },
+      "MLocation":    { "$ref": "#/$defs/Field", "description": "The M-Location where the Attribute is assessed." },
+      "Label":        { "$ref": "#/$defs/Label", "description": "Names the value found when the Comparison holds." } } } } }

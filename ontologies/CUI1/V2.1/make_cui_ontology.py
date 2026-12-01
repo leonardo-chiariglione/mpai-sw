@@ -1,4 +1,4 @@
-r"""The ontology of CUI-CPP V2.1 (2026-11-29, the author: "when you are done with AIH, do the same with CUI V2.1").
+r"""The ontology of CUI-CPP V2.1 (2026-11-29; request: "when you are done with AIH, do the same with CUI V2.1").
 
 One list of elements gives the OWL file - cui.owl in RDF/XML, cui.ttl the same in Turtle - and the HTML of the chapter "Ontology" of the Technical Specification, so
 that they say the same thing. Built as the ontologies of MPAI-AIF V3.0 and AIH-HSP V1.1.
@@ -13,7 +13,7 @@ last table; the pages and schemas of V2.1 are not changed. Where a grouping or a
 """
 import html, os, re
 
-HOST = 'https://ontologies.mpai.community'                     # as for MPAI-AIF V3.0 and AIH-HSP V1.1 (the author uploads there)
+HOST = 'https://ontologies.mpai.community'                     # as for MPAI-AIF V3.0 and AIH-HSP V1.1 (the files are uploaded there)
 BASE = HOST + '/CUI1/V2.1/cui#'
 WEB = 'https://mpai.community/standards/mpai-cui/cpp/v2-1/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'

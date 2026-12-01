@@ -1,10 +1,10 @@
-r"""The ontology of CAE-USC V2.5 (2026-11-29, the author: "build the CAE-USC ontology").
+r"""The ontology of CAE-USC V2.5 (2026-11-29; request: "build the CAE-USC ontology").
 
 One list of elements gives the OWL file - cae-usc.owl in RDF/XML, cae-usc.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 
 CAE-USC V2.5 specifies four Use Cases. Audio Recording Preservation (ARP) and Enhanced Audioconference Experience (EAE) are audio: the preservation of open-reel
 tapes, the audio scene of a meeting room. Emotion Enhanced Speech (EES) and Speech Restoration System (SRS) are speech: they add Emotion to speech and synthesise
-the damaged parts of a speaker's recording - the domain of MPAI-MMC, whose Emotion, Speech Features and Speech Descriptors Object they use (the author, 2026-11-29:
+the damaged parts of a speaker's recording - the domain of MPAI-MMC, whose Emotion, Speech Features and Speech Descriptors Object they use (request, 2026-11-29:
 "the only use cases that are really CAE are EAE and ARP, while ERS and SRS are really MMC"). Every element says its Use Case; the published Standard is not changed.
 
 It imports the ontologies of MPAI-AIF V3.0 (the AIMs), MPAI-OSD V1.5 (Audio and Speech Objects, Scene Descriptors and Geometry, Space-Time) and MPAI-MMC V2.5

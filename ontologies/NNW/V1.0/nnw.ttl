@@ -1,0 +1,22 @@
+@prefix nnw: <https://ontologies.mpai.community/NNW/V1.0/nnw#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/NNW/V1.0/nnw> a owl:Ontology ; rdfs:label "Ontology of MPAI-NNW V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/NNW/V1.0/nnw> ; owl:versionInfo "1.0" ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/> ; rdfs:comment "Specified by MPAI-NNW V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+nnw:ComputationalCost a owl:Class ; rdfs:label "Computational cost"@en ; skos:definition "The cost of injecting, detecting or decoding a watermark in a neural network or its inference."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:Imperceptibility a owl:Class ; rdfs:label "Imperceptibility"@en ; skos:definition "A difference in the performance of a neural network before and after the watermark embedding process."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:Means a owl:Class ; rdfs:label "Means"@en ; skos:definition "Procedure, tools, dataset or dataset characteristics used to evaluate one or more of Computational cost, Imperceptibility, or Robustness of a neural network watermarking technology."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:Modification a owl:Class ; rdfs:label "Modification"@en ; skos:definition "The result of a simulated attack performed during Neural Network Watermarking testing."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:NeuralNetwork a owl:Class ; rdfs:label "Neural Network"@en ; skos:definition "or Artificial Neural Network, a set of interconnected information processing nodes whose connections are affected by Weights."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:NeuralNetworkWatermarking a owl:Class ; rdfs:label "Neural Network Watermarking"@en ; skos:definition "The process of injecting a data payload in the Weights or the activation function of a Neural Network."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:Parameter a owl:Class ; rdfs:label "Parameter"@en ; skos:definition "A set of values characterizing the strength of a Modification."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:Payload a owl:Class ; rdfs:label "Payload"@en ; skos:definition "The amount of information carried by the watermark."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:Robustness a owl:Class ; rdfs:label "Robustness"@en ; skos:definition "The ability of a watermarked neural network to withstand the impact of modifications in terms of detection and decoding capability."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:Tester a owl:Class ; rdfs:label "Tester"@en ; skos:definition "The user who evaluates a neural network watermarking technology according to this Technical Specification."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+nnw:Weight a owl:Class ; rdfs:label "Weight"@en ; skos:definition "The value by which the connection between two nodes of a Neural Network is multiplied."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/mpai-nnw-definitions/> .
+
+

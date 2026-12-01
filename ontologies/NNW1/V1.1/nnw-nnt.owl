@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Traceability">
+    <rdfs:label xml:lang="en">Traceability</rdfs:label>
+    <skos:definition xml:lang="en">The possibility to trace the origin of data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#NNWatermarkingMethod">
+    <rdfs:label xml:lang="en">NN Watermarking Method</rdfs:label>
+    <skos:definition xml:lang="en">A NN Active Traceability method that injects Traceability Data into the Weights or the activation function of a NN to subsequently enable a Decoder/Detector to decode/detect the injected Traceability Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Parameter">
+    <rdfs:label xml:lang="en">Parameter</rdfs:label>
+    <skos:definition xml:lang="en">A set of values characterizing Type and Intensity of a Modification, as used in Table 1 .</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#NNFingerprintingMethod">
+    <rdfs:label xml:lang="en">NN Fingerprinting Method</rdfs:label>
+    <skos:definition xml:lang="en">A NN Passive Traceability method that extracts NN identification data from the NN Weights and matches it to a known repository.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#WIRWatermarkDecoder">
+    <rdfs:label xml:lang="en">WIR Watermark Decoder</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs With Inference Robustness: Retrieves the payload using the watermarking method.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#WithInferenceRobustness">
+    <rdfs:label xml:lang="en">With Inference Robustness</rdfs:label>
+    <skos:definition xml:lang="en">The AI Workflow With Inference Robustness of NNW-NNT V1.1, a Composite AIM in MPAI-AIF V3.0.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt">
+    <rdfs:label xml:lang="en">Ontology of NNW-NNT V1.1</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt"/>
+    <owl:versionInfo>1.1</owl:versionInfo>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/"/>
+    <rdfs:comment xml:lang="en">Specified by NNW-NNT V1.1, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Modification">
+    <rdfs:label xml:lang="en">Modification</rdfs:label>
+    <skos:definition xml:lang="en">The result of an attack performed during NN Traceability testing.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#NIRWatermarkDecoder">
+    <rdfs:label xml:lang="en">NIR Watermark Decoder</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs No Inference Robustness: Retrieves the payload using the watermarking method.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/no-inference-robustness/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#UnwatermarkedAIM">
+    <rdfs:label xml:lang="en">Unwatermarked AIM</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs With Training Imperceptibility: Produces an inference using unwatermarked parameters and testing dataset. In AIWs No Training Imperceptibility: Produces an inference using unwatermarked parameters and testing dataset.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Comparator">
+    <rdfs:label xml:lang="en">Comparator</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs With Inference Robustness: Compares the retrieved payload to the original payload. In AIWs No Inference Robustness: Compares the retrieved payload to the original payload.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#ActiveTraceabilityMethod">
+    <rdfs:label xml:lang="en">Active Traceability Method</rdfs:label>
+    <skos:definition xml:lang="en">A Traceability Method that alters the Neural Network (NN) Weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#ModifiedAIM">
+    <rdfs:label xml:lang="en">Modified AIM</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs With Inference Robustness: Produces inference using the testing dataset and the modified parameters.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Tester">
+    <rdfs:label xml:lang="en">Tester</rdfs:label>
+    <skos:definition xml:lang="en">The user who evaluates a NN Traceability Method according to this Technical Specification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#WithTrainingImperceptibility">
+    <rdfs:label xml:lang="en">With Training Imperceptibility</rdfs:label>
+    <skos:definition xml:lang="en">The AI Workflow With Training Imperceptibility of NNW-NNT V1.1, a Composite AIM in MPAI-AIF V3.0.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#SecretKey">
+    <rdfs:label xml:lang="en">Secret Key</rdfs:label>
+    <skos:definition xml:lang="en">The data that the Traceability method requires to be kept secret.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#WTIWatermarkEmbedder">
+    <rdfs:label xml:lang="en">WTI Watermark Embedder</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs With Training Imperceptibility: Produces watermarked parameters.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#ModificationModule">
+    <rdfs:label xml:lang="en">Modification module</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs With Inference Robustness: Modifies the parameters of the watermarked AIM. In AIWs No Inference Robustness: Modifies the parameters of the watermarked AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Extraction">
+    <rdfs:label xml:lang="en">Extraction</rdfs:label>
+    <skos:definition xml:lang="en">The process of computing the fingerprint from an NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Means">
+    <rdfs:label xml:lang="en">Means</rdfs:label>
+    <skos:definition xml:lang="en">Procedure, tools, dataset or dataset characteristics used to evaluate one or more of Computational Cost, Imperceptibility, or Robustness of a NN Traceability method.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#WatermarkedAIM">
+    <rdfs:label xml:lang="en">Watermarked AIM</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs With Training Imperceptibility: Produces an inference using watermarked parameters and testing dataset. In AIWs No Training Imperceptibility: Produces an inference using watermarked parameters and testing dataset.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Symbol">
+    <rdfs:label xml:lang="en">Symbol</rdfs:label>
+    <skos:definition xml:lang="en">A binary, numerical, or string element in a Payload.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Detection">
+    <rdfs:label xml:lang="en">Detection</rdfs:label>
+    <skos:definition xml:lang="en">The process of finding the presence of a known watermark in a NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Imperceptibility">
+    <rdfs:label xml:lang="en">Imperceptibility</rdfs:label>
+    <skos:definition xml:lang="en">A difference in the performance of an NN before and after the watermark embedding process.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Weight">
+    <rdfs:label xml:lang="en">Weight</rdfs:label>
+    <skos:definition xml:lang="en">The value used to multiply the connection between two nodes of a NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#NeuralNetwork">
+    <rdfs:label xml:lang="en">Neural Network</rdfs:label>
+    <skos:definition xml:lang="en">or Artificial Neural Network, a set of interconnected data processing nodes whose connections are affected by Weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Robustness">
+    <rdfs:label xml:lang="en">Robustness</rdfs:label>
+    <skos:definition xml:lang="en">The ability of a NN Traceability method to withstand a Modification in terms of Detection, Decoding or Matching capability.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#NNTraceability">
+    <rdfs:label xml:lang="en">NN Traceability</rdfs:label>
+    <skos:definition xml:lang="en">The possibility to identify the source and/or a potential Modification of a NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#AlgorithmicIntegrity">
+    <rdfs:label xml:lang="en">Algorithmic Integrity</rdfs:label>
+    <skos:definition xml:lang="en">The equivalence of the Traceability Data extracted from a modified NN and those extracted from an unmodified NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#AIMTrainer">
+    <rdfs:label xml:lang="en">AIM Trainer</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs With Training Imperceptibility: Trains the AIM using training dataset. In AIWs No Training Imperceptibility: Trains the AIM using training dataset.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Decoding">
+    <rdfs:label xml:lang="en">Decoding</rdfs:label>
+    <skos:definition xml:lang="en">The process of extracting the Payload from a watermarked NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Payload">
+    <rdfs:label xml:lang="en">Payload</rdfs:label>
+    <skos:definition xml:lang="en">The Symbols carried by a watermark.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#Matching">
+    <rdfs:label xml:lang="en">Matching</rdfs:label>
+    <skos:definition xml:lang="en">The process of finding a fingerprint in a database that correspond to the fingerprint computed from an NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#TraceabilityData">
+    <rdfs:label xml:lang="en">Traceability Data</rdfs:label>
+    <skos:definition xml:lang="en">The data to be inserted by the Active Traceability method or the result of the application of a Detection algorithm to an NN for a Passive Traceability Method.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#NoInferenceRobustness">
+    <rdfs:label xml:lang="en">No Inference Robustness</rdfs:label>
+    <skos:definition xml:lang="en">The AI Workflow No Inference Robustness of NNW-NNT V1.1, a Composite AIM in MPAI-AIF V3.0.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/no-inference-robustness/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#PassiveTraceabilityMethod">
+    <rdfs:label xml:lang="en">Passive Traceability Method</rdfs:label>
+    <skos:definition xml:lang="en">A Traceability Method that does not alter the NN Weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#NTIWatermarkEmbedder">
+    <rdfs:label xml:lang="en">NTI Watermark Embedder</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs No Training Imperceptibility: Produces watermarked parameters.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/no-training-imperceptibility/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#NoTrainingImperceptibility">
+    <rdfs:label xml:lang="en">No Training Imperceptibility</rdfs:label>
+    <skos:definition xml:lang="en">The AI Workflow No Training Imperceptibility of NNW-NNT V1.1, a Composite AIM in MPAI-AIF V3.0.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/no-training-imperceptibility/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#ComputationalCost">
+    <rdfs:label xml:lang="en">Computational Cost</rdfs:label>
+    <skos:definition xml:lang="en">The cost of injecting, Detecting, Decoding or Matching Traceability Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/"/>
+  </owl:Class>
+</rdf:RDF>

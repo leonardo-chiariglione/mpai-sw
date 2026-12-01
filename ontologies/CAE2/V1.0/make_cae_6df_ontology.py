@@ -1,4 +1,4 @@
-r"""The ontology of CAE-6DF V1.0 (2026-11-30, the author: "the standards without an ontology"). CAE-6DF is a draft (Call for Technologies issued).
+r"""The ontology of CAE-6DF V1.0 (2026-11-30; request: "the standards without an ontology"). CAE-6DF is a draft (Call for Technologies issued).
 
 CAE-6DF (Context-based Audio Enhancement - Six Degrees of Freedom) specifies the coding of a sound field so that a Listener can move in it with six degrees of
 freedom: an encoder and a decoder (the two AI Workflows of its pages), their AIMs and the Data Types they exchange. The terms are those of its Definitions; the AIMs

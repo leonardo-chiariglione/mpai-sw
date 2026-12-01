@@ -149,3 +149,10 @@ __pycache__/
 # generated or downloaded knowledge for the CAV and the traffic rules: Test/Data holds small inputs of the tests, not datasets
 /Test/Data/CAV/
 /Test/Data/TrafficRules/
+
+# night 2026-12-01: build and run outputs of the ASM grammar test, and the test binaries of N-56
+Test/Tools/AsmGrammarTest/controller-bin/
+Test/Tools/AsmGrammarTest/route/
+Test/Tools/AsmGrammarTest/run/
+Test/Tools/AsmGrammarTest/run-trial/
+Test/tmp-n56/

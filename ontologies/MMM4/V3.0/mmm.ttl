@@ -15,10 +15,11 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix msr: <https://ontologies.mpai.community/measure#> .
 
 <https://ontologies.mpai.community/MMM4/V3.0/mmm> a owl:Ontology ; rdfs:label "Ontology of MMM-TEC V3.0"@en ; owl:versionIRI <https://ontologies.mpai.community/MMM4/V3.0/mmm> ; owl:versionInfo "3.0" ;
     owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:imports <https://ontologies.mpai.community/PAF/V1.6/paf> ; owl:imports <https://ontologies.mpai.community/MMC/V2.5/mmc> ; owl:imports <https://ontologies.mpai.community/CAE3/V1.0/cae> ;
-    dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-MMC V2.5 and CAE-ASM V1.0; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .
+    dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-MMC V2.5 and CAE-ASM V1.0; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why. In MMM there are only Processes and Items: \"An M-Instance is populated by Processes\", which perform Actions \"Applied on: Processes, and/or Items\" (Architecture and Operation); a Process that lacks the Capabilities or Rights to perform an Action \"can request Process2\" to perform it (Process Actions)."@en .
 
 mmm:Item a owl:Class ; rdfs:label "Item"@en ; skos:definition "A Data Type representing a perceptible or abstract object in an M-Instance referenced by a unique Identifier and describing its capabilities, qualifier(s), metadata, Processes that hold Rights on the Item, and links it to an M-Environment if relevant."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     skos:notation "MMM-ITM" ;
@@ -160,7 +161,7 @@ mmm:Post a owl:Class ; rdfs:label "Post"@en ; skos:definition "The Action of a U
     rdfs:seeAlso <https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/post/> ;
     mmm:hasCategory mmm:ActionCategoryEconomy ;
     skos:relatedMatch schema:Offer .
-mmm:Register a owl:Class ; rdfs:label "Register"@en ; skos:definition "The Action of a human requesting that a Registration Service: 1. Open an Account based on the human’s Personal Data. 2. Potentially pays for the Account. 3. Grant their Users Rights to perform Actions in the M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:Register a owl:Class ; rdfs:label "Register"@en ; skos:definition "The Action of a human requesting that a Registration Service: 1. Open an Account based on the human's Personal Data. 2. Potentially pays for the Account. 3. Grant their Users Rights to perform Actions in the M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Action ;
     skos:notation "MMM-RGP" ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/actions/RegisterPA.json> ;
@@ -206,7 +207,8 @@ mmm:Capabilities a owl:Class ; rdfs:label "Capabilities"@en ; skos:definition "A
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Capabilities.json> ;
     rdfs:seeAlso <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/capabilities/> .
 mmm:Certification a owl:Class ; rdfs:label "Certification"@en ; skos:definition "The attestation that a Process or Item has specified characteristics."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:Command a owl:Class ; rdfs:label "Command"@en ; skos:definition "A Item used to effect instantaneous changes to an Item or to an R-Item via an MM-Anim or MU-Anim Process Action (see Stream)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
+mmm:Command a owl:Class ; rdfs:label "Command"@en ; skos:definition "A Item used to effect instantaneous changes to an Item or to an R-Item via an MM-Anim or MU-Anim Process Action (see Stream)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+    rdfs:subClassOf mmm:Item .
 mmm:Conversion a owl:Class ; rdfs:label "Conversion"@en ; skos:definition "The process of Modifying the Data of an Item according to provided Data and Qualifier."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:DecentralisedApplication a owl:Class ; rdfs:label "Decentralised Application"@en ; skos:definition "A Process that runs on a decentralised computing system."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Process ;
@@ -217,7 +219,7 @@ mmm:DecentralisedAutonomousOrganisation a owl:Class ; rdfs:label "Decentralised 
 mmm:DecentralisedFinance a owl:Class ; rdfs:label "Decentralised Finance"@en ; skos:definition "A financial technology based on a secure infrastructure of distributed ledgers like those used by crypto currencies."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     skos:notation "DeFi" .
 mmm:DecentralisedSystem a owl:Class ; rdfs:label "Decentralised System"@en ; skos:definition "A set of dApps enabling a group of Users to make decisions without a centralised entity."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:Device a owl:Class ; rdfs:label "Device"@en ; skos:definition "Equipment enabling: – A U-Environment to interact with an M-Instance and/or – An M-Instance to interact with a U-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:Device a owl:Class ; rdfs:label "Device"@en ; skos:definition "Equipment enabling: - A U-Environment to interact with an M-Instance and/or - An M-Instance to interact with a U-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Process ;
     skos:relatedMatch sosa:Platform .
 mmm:Duty a owl:Class ; rdfs:label "Duty"@en ; skos:definition "A moral or legal obligation to act or behave."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
@@ -296,11 +298,10 @@ mmm:DiscoveryObject a owl:Class ; rdfs:label "Discovery Object"@en ; skos:defini
     skos:notation "MMM-DVO" ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/DiscoveryObject.json> ;
     rdfs:seeAlso <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/discovery-object/> .
-mmm:Event a owl:Class ; rdfs:label "Event"@en ; skos:definition "A Process Action or a logical combination of Process Actions performed at an expression of Time."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:Event a owl:Class ; rdfs:label "Event"@en ; skos:definition "A Basic Event or a (possibly nested) combination of Events and Basic Events, with a Condition: the characters If followed by Time - a single Time, or a Time Expression with its recurrence rule - and a Persistence."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/event/> ;
     rdfs:subClassOf mmm:Item ;
     skos:notation "MMM-EVT" ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Event.json> ;
-    rdfs:seeAlso <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/event/> ;
     skos:relatedMatch prov:Activity ;
     skos:relatedMatch schema:Event .
 mmm:FaultBehaviourReport a owl:Class ; rdfs:label "Fault Behaviour Report"@en ; skos:definition "An Item issued by any Process to the relevant Service to report suspected faulty, fraudulent, deceptive, or otherwise non-compliant behaviour observed within the M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
@@ -373,7 +374,7 @@ mmm:MLocation a owl:Class ; rdfs:label "M-Location"@en ; skos:definition "An Ite
     rdfs:subClassOf osd:Location .
 mmm:PCapabilities a owl:Class ; rdfs:label "P-Capabilities"@en ; skos:definition "An Items containing the list of Processes and Actions that it can perform."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Item .
-mmm:Penalty a owl:Class ; rdfs:label "Penalty"@en ; skos:definition "The set of Actions and Process Actions that a Process is prohibited from performing as a result of the Process’s non-compliance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:Penalty a owl:Class ; rdfs:label "Penalty"@en ; skos:definition "The set of Actions and Process Actions that a Process is prohibited from performing as a result of the Process's non-compliance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Item ;
     skos:notation "MMM-PNL" ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Penalties.json> ;
@@ -501,7 +502,8 @@ mmm:MetaverseIndustry a owl:Class ; rdfs:label "Metaverse Industry"@en ; skos:de
 mmm:MetaverseManager a owl:Class ; rdfs:label "Metaverse Manager"@en ; skos:definition "The entity overseeing the operation of an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:MetaverseOperationModel a owl:Class ; rdfs:label "Metaverse Operation Model"@en ; skos:definition "The components and sequence of steps involved in the operation of an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:MetaverseOperator a owl:Class ; rdfs:label "Metaverse Operator"@en ; skos:definition "The entity overseeing the operation of an M-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:MetaversePartner a owl:Class ; rdfs:label "Metaverse Partner"@en ; skos:definition "A User participating in activities of a Metaverse Operator (i.e., a business customer of an Operator)"@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
+mmm:MetaversePartner a owl:Class ; rdfs:label "Metaverse Partner"@en ; skos:definition "A User participating in activities of a Metaverse Operator (i.e., a business customer of an Operator)"@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+    rdfs:subClassOf mmm:User .
 mmm:MetaverseProfile a owl:Class ; rdfs:label "Metaverse Profile"@en ; skos:definition "A recognised subset of the Functionalities (Functionality Profile) or Technologies (Technology Profile) specified by the Common Metaverse Specifications."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:MetaverseLevel a owl:Class ; rdfs:label "Metaverse Level"@en ; skos:definition "A subdivision of a Profile that indicates the degree of completeness of the user experience provided by that Level."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:MetaverseRegistration a owl:Class ; rdfs:label "Metaverse Registration"@en ; skos:definition "The provisioning by a human of a subset of Personal Data to an M-Instance/Environment to obtain an Account."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
@@ -513,7 +515,8 @@ mmm:MetaverseStakeholder a owl:Class ; rdfs:label "Metaverse Stakeholder"@en ; s
 mmm:MetaverseState a owl:Class ; rdfs:label "Metaverse State"@en ; skos:definition "The set of values and stored data of an M-Instance at a given time."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:MetaverseTool a owl:Class ; rdfs:label "Metaverse Tool"@en ; skos:definition "A Technology or group of Technologies enabling an M-Instance to provide a Functionality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:MetaverseTechnology a owl:Class ; rdfs:label "Metaverse Technology"@en ; skos:definition "A structured application of scientific and/or technical methods that supports a Functionality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:Oracle a owl:Class ; rdfs:label "Oracle"@en ; skos:definition "A Service providing U-Environment information to a Blockchain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
+mmm:Oracle a owl:Class ; rdfs:label "Oracle"@en ; skos:definition "A Service providing U-Environment information to a Blockchain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+    rdfs:subClassOf mmm:Service .
 mmm:Persona a owl:Class ; rdfs:label "Persona"@en ; skos:definition "A 3D Model used to render a User."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Item ;
     skos:relatedMatch paf:Avatar .
@@ -526,9 +529,10 @@ mmm:Service a owl:Class ; rdfs:label "Service"@en ; skos:definition "A Process t
 mmm:User a owl:Class ; rdfs:label "User"@en ; skos:definition "A Process representing a Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Process ;
     skos:relatedMatch prov:SoftwareAgent .
-mmm:Render a owl:Class ; rdfs:label "Render"@en ; skos:definition "The action of creating an R-Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
+mmm:Render a owl:Class ; rdfs:label "Render"@en ; skos:definition "The action of creating an R-Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+    rdfs:subClassOf mmm:Action .
 mmm:SenseOf a owl:Class ; rdfs:label "Sense of"@en ; skos:definition "A subjective sense of a human in an M-Instance: of Agency, Embodiment or Presence."@en ; dcterms:source "MPAI choice: the heading of its group in the Definitions"@en .
-mmm:SenseOfAgency a owl:Class ; rdfs:label "Sense of Agency"@en ; skos:definition "The subjective awareness of being able to decide, execute, and control one’s own actions in an M-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:SenseOfAgency a owl:Class ; rdfs:label "Sense of Agency"@en ; skos:definition "The subjective awareness of being able to decide, execute, and control one's own actions in an M-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:SenseOf .
 mmm:SenseOfEmbodiment a owl:Class ; rdfs:label "Sense of Embodiment"@en ; skos:definition "The engagement of senses to form a complete M-Instance Experience."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:SenseOf .
@@ -539,19 +543,22 @@ mmm:SmartContract a owl:Class ; rdfs:label "Smart Contract"@en ; skos:definition
 mmm:Stream a owl:Class ; rdfs:label "Stream"@en ; skos:definition "A Item used to effect continuous changes to an Item or to an R-Item via an MM-Anim or MU-Anim Process Action (see Command)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Item .
 mmm:TrustLessSystem a owl:Class ; rdfs:label "Trust-less system"@en ; skos:definition "A system allowing a User to make reliable Transactions without trusting or knowing the parties the User makes Transactions with."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:Twin a owl:Class ; rdfs:label "Twin"@en ; skos:definition "The replica of an object, scene or Item in the other world: Digital (to the Metaverse) or Analogue (to the Universe)."@en ; dcterms:source "MPAI choice: the heading of its group in the Definitions"@en .
+mmm:Twin a owl:Class ; rdfs:label "Twin"@en ; skos:definition "The replica of an object, scene or Item in the other world: Digital (to the Metaverse) or Analogue (to the Universe)."@en ; dcterms:source "MPAI choice: the heading of its group in the Definitions"@en ;
+    rdfs:subClassOf mmm:Item .
 mmm:AnalogueTwin a owl:Class ; rdfs:label "Analogue Twin"@en ; skos:definition "The replica of an Item to the Universe as an R-Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
-    rdfs:subClassOf mmm:Twin .
+    rdfs:subClassOf mmm:Twin ;
+    rdfs:subClassOf mmm:RItem .
 mmm:DigitalTwin a owl:Class ; rdfs:label "Digital Twin"@en ; skos:definition "The replica of an object or scene to the Metaverse as an Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
-    rdfs:subClassOf mmm:Twin .
+    rdfs:subClassOf mmm:Twin ;
+    rdfs:subClassOf mmm:Item .
 mmm:Universe a owl:Class ; rdfs:label "Universe"@en ; skos:definition "The physical world."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
 mmm:UseCase a owl:Class ; rdfs:label "Use Case"@en ; skos:definition "An example of how an application domain can be supported by an M-Instance/Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> .
-mmm:UserKeys a owl:Class ; rdfs:label "User Keys"@en ; skos:definition "The pair of public and private keys where the public key is used to encrypt, and the private key is used to both encrypt and decrypt Data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:UserKeys a owl:Class ; rdfs:label "User Keys"@en ; skos:definition "The pair of public and private keys where the public key is used to encrypt, and the private key is used to both encrypt and decrypt Data. An Item: the keys a User holds, as data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:Item .
 mmm:UserIdentifier a owl:Class ; rdfs:label "User Identifier"@en ; skos:definition "An Identifier of a User: Decentralised or Self-Sovereign."@en ; dcterms:source "MPAI choice: the heading of its group in the Definitions"@en .
 mmm:DecentralisedUserIdentifier a owl:Class ; rdfs:label "Decentralised User Identifier"@en ; skos:definition "An Identifier that enables the verifiable association with a User without requiring a centralised registry."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:UserIdentifier .
-mmm:SelfSovereignUserIdentifier a owl:Class ; rdfs:label "Self-Sovereign User Identifier"@en ; skos:definition "A Decentralised Identifier derived from the User’s Public Key owned and managed directly by the User based on the knowledge of their own Private Key, e.g., stored in the Crypto Wallet enabled by the Blockchain underpinning the Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
+mmm:SelfSovereignUserIdentifier a owl:Class ; rdfs:label "Self-Sovereign User Identifier"@en ; skos:definition "A Decentralised Identifier derived from the User's Public Key owned and managed directly by the User based on the knowledge of their own Private Key, e.g., stored in the Crypto Wallet enabled by the Blockchain underpinning the Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:UserIdentifier ;
     rdfs:subClassOf mmm:DecentralisedUserIdentifier .
 mmm:ValueMetadataIDs a owl:Class ; rdfs:label "Value Metadata IDs"@en ; skos:definition "Define the set of identifiers that may be used to tag metadata values associated with transactional or functional attributes in MMM-TEC frameworks. When the authoritative enumeration is considered complete, the pattern fallback will be removed."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
@@ -638,9 +645,10 @@ mmm:PricingModelType a owl:Class ; rdfs:label "Pricing Model Type"@en ; skos:def
 mmm:BillingPeriod a owl:Class ; rdfs:label "Billing Period"@en ; skos:definition "A billing period of a Service Pricing Model."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json> ;
     rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json> .
-mmm:MInstanceProfile a owl:Class ; rdfs:label "M-Instance Profile"@en ; skos:definition "A Profile of an M-Instance (Capabilities)."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/Profiles.json> ;
+mmm:MInstanceProfile a owl:Class ; rdfs:label "M-Instance Profile"@en ; skos:definition "The Profile of an M-Instance: the Profile (Definitions: \"A recognised subset of the Functionalities ... or Technologies ... specified by the Common Metaverse Specifications\") that the M-Instance implements; its values are those of the Profiles schema."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:subClassOf mmm:ItemAttribute ;
     rdfs:subClassOf mmm:Item ;
+    rdfs:subClassOf mmm:MetaverseProfile ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Profiles.json> .
 mmm:ProcessKind a owl:Class ; rdfs:label "Process Kind"@en ; skos:definition "A kind of Process, or the human."@en ; dcterms:source <https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json> ;
     rdfs:subClassOf mmm:ItemAttribute ;
@@ -688,7 +696,22 @@ mmm:ActionCategory a owl:Class ; rdfs:label "Action Category"@en ; skos:definiti
     rdfs:subClassOf mmm:ItemAttribute .
 mmm:PAComplement a owl:Class ; rdfs:label "Complement"@en ; skos:definition "A preposition of a Process Action request or response - Nil, At, From, To or With - each followed by what it complements."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/> ;
     rdfs:subClassOf mmm:ItemAttribute .
-mmm:ItemAttribute a owl:Class ; rdfs:label "Item Attribute"@en ; skos:definition "A status, a state or an attribute of an Item: the value lists of the schemas give its values."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en .
+mmm:ItemAttribute a owl:Class ; rdfs:label "Item Attribute"@en ; skos:definition "Any status, state or attribute that can be said of an Item - of a table, that it is square or circular, brown or white, occupied or free, has 4 legs or 6. It is open-ended; the value lists of the schemas are some of them."@en ; dcterms:source "MPAI choice: what can be said of an Item is open-ended"@en .
+mmm:BasicEvent a owl:Class ; rdfs:label "Basic Event"@en ; skos:definition "One or two Action-Process Actions (APA) combined by a Logic Operator, possibly within a time window, or a Comparison of an Attribute of an Item or a State with a Value."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> ;
+    rdfs:subClassOf mmm:Item ;
+    skos:notation "MMM-BEV" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
+mmm:APA a owl:Class ; rdfs:label "Action-Process Action"@en ; skos:definition "An Action, done by a Process on its own, or a Process Action, done because another Process requested it: the same happening."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> ;
+    rdfs:subClassOf mmm:Action ;
+    skos:notation "APA" .
+mmm:Comparison a owl:Class ; rdfs:label "Comparison"@en ; skos:definition "Attribute Operator Value Unit on an Item or a State: holds while the value of the Attribute compares so with the Value."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
+mmm:EventLabel a owl:Class ; rdfs:label "Label"@en ; skos:definition "A name for the value that fills an open field of a Basic Event; the value is given with the Event when the Event is met."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
+mmm:Persistence a owl:Class ; rdfs:label "Persistence"@en ; skos:definition "How long an Event holds: Once, the first time it is met; Every time, at every occurrence; Until, at every occurrence until an Expiry."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/event/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Event.json> .
+mmm:ComparisonOperator a owl:Class ; rdfs:label "Comparison Operator"@en ; skos:definition "The operator of a Comparison."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
 
 mmm:performs a owl:ObjectProperty ; rdfs:label "performs"@en ; skos:definition "An Action is a function performed by a Process."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:Process ;
@@ -716,7 +739,7 @@ mmm:prohibits a owl:ObjectProperty ; rdfs:label "prohibits"@en ; skos:definition
 mmm:representsHuman a owl:ObjectProperty ; rdfs:label "represents"@en ; skos:definition "A User is a Process representing a Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:User ;
     rdfs:range osd:Human .
-mmm:hasPersona a owl:ObjectProperty ; rdfs:label "has Persona"@en ; skos:definition "A Persona is a 3D Model used to render a User: Human - User - Persona. A User may have many Personae, all its own."@en ; dcterms:source "MPAI choice: the author, 2026-11-30, \"there is a hierarchy: human-User-Persona\""@en ;
+mmm:hasPersona a owl:ObjectProperty ; rdfs:label "has Persona"@en ; skos:definition "A Persona is \"A 3D Model used to render a User\" and a User is \"A Process representing a Human\" (Definitions): Human - User - Persona."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:User ;
     rdfs:range mmm:Persona .
 mmm:displays a owl:ObjectProperty ; rdfs:label "displays"@en ; skos:definition "MM-PropertyChange modifies the characteristics of an Item, displaying a specific Personal Status if the Item is a Persona."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
@@ -828,33 +851,48 @@ mmm:hasComplement a owl:ObjectProperty ; rdfs:label "has complement"@en ; skos:d
     rdfs:range mmm:PAComplement .
 mmm:hasStatus a owl:ObjectProperty ; rdfs:label "has status"@en ; skos:definition "An Item, a Licence, a Contract, a Pricing Model is a Model or Final."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/item/> ;
     rdfs:range mmm:ItemStatus .
-mmm:asksToPerform a owl:ObjectProperty ; rdfs:label "asks"@en ; skos:definition "A Process does things itself (it performs Actions) or asks another Process to do the thing for it, with a Process Action."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+mmm:asksToPerform a owl:ObjectProperty ; rdfs:label "asks"@en ; skos:definition "A Process performs Actions itself or, if it \"does not have the necessary Capabilities and/or Rights to perform an Action\", \"can request Process2, that has the necessary Capabilities and Rights, to perform the Action\" (Process Actions), with a Process Action."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/> ;
     rdfs:domain mmm:Process ;
     rdfs:range mmm:ProcessAction .
-mmm:askedOf a owl:ObjectProperty ; rdfs:label "is asked of"@en ; skos:definition "The Process that a Process Action asks to perform the Action."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+mmm:askedOf a owl:ObjectProperty ; rdfs:label "is asked of"@en ; skos:definition "The Process that a Process Action asks to perform the Action: \"The Action that Process1 requests Process2 to perform\" (Process Actions, Table 1)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/> ;
     rdfs:domain mmm:ProcessAction ;
     rdfs:range mmm:Process .
-mmm:attributeOf a owl:ObjectProperty ; rdfs:label "is an attribute of"@en ; skos:definition "A status, a state or an attribute is of an Item."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+mmm:attributeOf a owl:ObjectProperty ; rdfs:label "is an attribute of"@en ; skos:definition "A status, a state or an attribute is of an Item; what can be said of an Item is open-ended."@en ; dcterms:source "MPAI choice: what can be said of an Item is open-ended"@en ;
     rdfs:domain mmm:ItemAttribute ;
     rdfs:range mmm:Item .
-mmm:holdsKeys a owl:ObjectProperty ; rdfs:label "holds"@en ; skos:definition "User Keys are the keys held by a User."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+mmm:holdsKeys a owl:ObjectProperty ; rdfs:label "holds"@en ; skos:definition "User Keys are \"The pair of public and private keys\" of a User; the Self-Sovereign User Identifier is \"derived from the User's Public Key\" (Definitions)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/> ;
     rdfs:domain mmm:User ;
     rdfs:range mmm:UserKeys .
-mmm:profileOf a owl:ObjectProperty ; rdfs:label "is the Profile of"@en ; skos:definition "An M-Instance Profile is a Profile of an M-Instance."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+mmm:profileOf a owl:ObjectProperty ; rdfs:label "is the Profile of"@en ; skos:definition "An M-Instance Profile is \"the Profile implemented by the M-Instance\" (Rules), a Profile as the Definitions define it."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/rules/> ;
     rdfs:domain mmm:MInstanceProfile ;
     rdfs:range mmm:MInstance .
-mmm:requiresRight a owl:ObjectProperty ; rdfs:label "requires the Right of the requester"@en ; skos:definition "A Process Action is performed only if the requesting Process has the Right to get it performed: a Right it holds (Internal or Granted) or acquires; without it the response is InsRights."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+mmm:requiresRight a owl:ObjectProperty ; rdfs:label "requires the Right of the requester"@en ; skos:definition "Processes act \"Based on: The M-Instance or M-Environment Rules and their own Rights\" (Architecture and Operation); a Process Action is not performed (PA Status \"InsRights\") when \"the requesting Process may not obtain the requested Rights\" (Process Actions)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/> ;
     rdfs:domain mmm:ProcessAction ;
     rdfs:range mmm:Rights .
-mmm:acquiredThrough a owl:ObjectProperty ; rdfs:label "is acquired through"@en ; skos:definition "A Process acquires a Right (Level Acquired) by its activity, for instance a Transaction in which it pays a Value to the Process that performs the Action (InsValue when the Value is not enough); a Licence describes the Rights so agreed."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+mmm:acquiredThrough a owl:ObjectProperty ; rdfs:label "is acquired through"@en ; skos:definition "A Right may be \"Acquired, e.g., obtained on the initiative of the Process\"; a request \"may follow a Transaction of a Value (i.e., an Amount in a Currency) to the Wallet of the requested Process\" (Architecture and Operation); the Process Action is not performed (PA Status \"InsValue\") when \"a Wallet referenced in the Transaction has insufficient funds\" (Process Actions)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/architecture-and-operation/> ;
     rdfs:domain mmm:Rights ;
     rdfs:range mmm:Transaction .
-mmm:mustBeAllowedBy a owl:ObjectProperty ; rdfs:label "must be allowed by"@en ; skos:definition "The Rules of the M-Instance - the law of the metaverse - may not allow a Process Action to be accepted, whatever the Rights of the requesting Process."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+mmm:mustBeAllowedBy a owl:ObjectProperty ; rdfs:label "must be allowed by"@en ; skos:definition "\"A Process Action shall be evaluated against the Rules in force at the Time at which it was requested\" (Rules): the Rules of the M-Instance may not allow it, whatever the Rights of the requesting Process."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/rules/> ;
     rdfs:domain mmm:ProcessAction ;
     rdfs:range mmm:Rules .
-mmm:rulesOf a owl:ObjectProperty ; rdfs:label "are the Rules of"@en ; skos:definition "The Rules are those of an M-Instance: each M-Instance has its own."@en ; dcterms:source "MPAI choice: the author, 2026-11-30"@en ;
+mmm:rulesOf a owl:ObjectProperty ; rdfs:label "are the Rules of"@en ; skos:definition "\"The Rules of an M-Instance include the economic rules of the M-Instance\"; the Rules of an M-Environment are \"the same as, or included in\" them (Rules)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/rules/> ;
     rdfs:domain mmm:Rules ;
     rdfs:range mmm:MInstance .
+mmm:hasBasicEvent a owl:ObjectProperty ; rdfs:label "has Basic Event"@en ; skos:definition "An Event contains a Basic Event, or a structure of Events and Basic Events."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/event/> ;
+    rdfs:domain mmm:Event ;
+    rdfs:range mmm:BasicEvent .
+mmm:namesAPA a owl:ObjectProperty ; rdfs:label "names"@en ; skos:definition "A Basic Event names one or two APAs, combined by a Logic Operator; a field of an APA left open matches any value."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> ;
+    rdfs:domain mmm:BasicEvent ;
+    rdfs:range mmm:APA .
+mmm:hasComparison a owl:ObjectProperty ; rdfs:label "has Comparison"@en ; skos:definition "A Basic Event can be a Comparison of an Attribute with a Value."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> ;
+    rdfs:domain mmm:BasicEvent ;
+    rdfs:range mmm:Comparison .
+mmm:comparesAttribute a owl:ObjectProperty ; rdfs:label "compares"@en ; skos:definition "A Comparison compares an Attribute of an Item or a State with a Value, as the measurement annotation of the Attribute allows."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> ;
+    rdfs:domain mmm:Comparison ;
+    rdfs:range mmm:ItemAttribute .
+mmm:labels a owl:ObjectProperty ; rdfs:label "labels"@en ; skos:definition "A Label names the value that fills an open field of a Basic Event; the Event met gives the value."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> ;
+    rdfs:domain mmm:EventLabel ;
+    rdfs:range mmm:BasicEvent .
 
 mmm:LevelInternal a owl:NamedIndividual, mmm:Level ; rdfs:label "Internal"@en ; skos:notation "Internal" ;
     rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Levels.json> .
@@ -1170,3 +1208,38 @@ mmm:PAComplementAt a owl:NamedIndividual, mmm:PAComplement ; rdfs:label "At"@en 
 mmm:PAComplementFrom a owl:NamedIndividual, mmm:PAComplement ; rdfs:label "From"@en ; skos:notation "From" .
 mmm:PAComplementTo a owl:NamedIndividual, mmm:PAComplement ; rdfs:label "To"@en ; skos:notation "To" .
 mmm:PAComplementWith a owl:NamedIndividual, mmm:PAComplement ; rdfs:label "With"@en ; skos:notation "With" .
+mmm:PersistenceOnce a owl:NamedIndividual, mmm:Persistence ; rdfs:label "Once"@en ; skos:notation "Once" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Event.json> .
+mmm:PersistenceEveryTime a owl:NamedIndividual, mmm:Persistence ; rdfs:label "Every time"@en ; skos:notation "Every time" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Event.json> .
+mmm:PersistenceUntil a owl:NamedIndividual, mmm:Persistence ; rdfs:label "Until"@en ; skos:notation "Until" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/Event.json> .
+mmm:ComparisonOperatorGreater a owl:NamedIndividual, mmm:ComparisonOperator ; rdfs:label ">"@en ; skos:notation ">" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
+mmm:ComparisonOperatorGreaterOrEqual a owl:NamedIndividual, mmm:ComparisonOperator ; rdfs:label ">="@en ; skos:notation ">=" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
+mmm:ComparisonOperatorLess a owl:NamedIndividual, mmm:ComparisonOperator ; rdfs:label "<"@en ; skos:notation "<" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
+mmm:ComparisonOperatorLessOrEqual a owl:NamedIndividual, mmm:ComparisonOperator ; rdfs:label "<="@en ; skos:notation "<=" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
+mmm:ComparisonOperatorEqual a owl:NamedIndividual, mmm:ComparisonOperator ; rdfs:label "="@en ; skos:notation "=" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
+mmm:ComparisonOperatorNotEqual a owl:NamedIndividual, mmm:ComparisonOperator ; rdfs:label "!="@en ; skos:notation "!=" ;
+    rdfs:seeAlso <https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json> .
+
+msr:quantity a owl:AnnotationProperty ; rdfs:label "quantity"@en ; skos:definition "The quantity that a measurable Attribute measures (for instance loudness)."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:unit a owl:AnnotationProperty ; rdfs:label "unit"@en ; skos:definition "The unit of the values of the Attribute (for instance LUFS); a named value has none."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:comparisons a owl:AnnotationProperty ; rdfs:label "comparisons"@en ; skos:definition "The comparisons that make sense on the Attribute: ordered values \">, >=, <, <=, =, !=\"; named values \"=, !=\"."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:carriedBy a owl:AnnotationProperty ; rdfs:label "carried by"@en ; skos:definition "The Data Type and its field that carry the value of the Attribute."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:producedBy a owl:AnnotationProperty ; rdfs:label "produced by"@en ; skos:definition "The AIM, or the Process, that produces the value of the Attribute, and how it is asked for it."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:derivedFrom a owl:AnnotationProperty ; rdfs:label "derived from"@en ; skos:definition "For a derived Attribute: an Attribute or a Data from which it is computed."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:computation a owl:AnnotationProperty ; rdfs:label "computation"@en ; skos:definition "For a derived Attribute: how it is computed."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+
+mmm:ItemPropertyNameOpenState msr:quantity "whether an Item is open"@en ;
+    msr:comparisons "=, !="@en ;
+    msr:carriedBy "MMM-IPR Item Property: Name OpenState, Value Open or Closed"@en ;
+    msr:producedBy "the M-Instance, which performs the Property Change a Process requests; perceived by an MM-Capture of the M-Location"@en .
+mmm:ItemPropertyNameLockState msr:quantity "whether an Item is locked"@en ;
+    msr:comparisons "=, !="@en ;
+    msr:carriedBy "MMM-IPR Item Property: Name LockState, Value Locked or Unlocked"@en ;
+    msr:producedBy "the M-Instance, which performs the Property Change a Process requests; perceived by an MM-Capture of the M-Location"@en .

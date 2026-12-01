@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-HMC V2.2 (2026-11-30, the author: "build the HMC ontology").
+r"""The ontology of MPAI-HMC V2.2 (2026-11-30; request: "build the HMC ontology").
 
 One list of elements gives the OWL file - hmc.owl in RDF/XML, hmc.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 

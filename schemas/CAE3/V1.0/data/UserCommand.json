@@ -103,7 +103,7 @@
         },
         "LUFS": {
           "type": "number",
-          "description": "The loudness of the open Scene, the programme, in LUFS (integrated loudness as in ITU-R BS.1770; the Audio Definition Model, ITU-R BS.2076, gives loudness metadata to the programme and to the content of it). The loudness of an Object is the LUFS of its entry in ModifiedObjects, or the Level of ChangedObjects."
+          "description": "The loudness of the open Scene, the programme, in LUFS (integrated loudness as in ITU-R BS.1770; the Audio Definition Model, ITU-R BS.2076, gives loudness metadata to the programme and to the content of it). The loudness of an Object is the Loudness of its Acoustic Profile, which the LUFS of its entry in ModifiedObjects sets."
         },
         "RevokedUserCommandID": {
           "type": "string",
@@ -409,7 +409,7 @@
                   },
                   "Level": {
                     "type": "number",
-                    "description": "The loudness of a Basic Audio Object, in LUFS."
+                    "description": "The digital signal amplitude of a Basic Audio Object, in dBFS."
                   },
                   "PerceptStatus": {
                     "type": "boolean",
@@ -783,7 +783,7 @@
                     },
                     "Level": {
                       "type": "number",
-                      "description": "Its loudness in the Scene, in LUFS."
+                      "description": "Its Level: the digital signal amplitude of its Basic Audio Object, in dBFS."
                     }
                   }
                 }

@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-UNT V1.0 (2026-11-30, the author: "build the UNT ontology").
+r"""The ontology of MPAI-UNT V1.0 (2026-11-30; request: "build the UNT ontology").
 
 One list of elements gives the OWL file - unt.owl in RDF/XML, unt.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 
@@ -93,7 +93,7 @@ for f, s in UNITSCH.items():
     inschema = {d for q in s['ExternalPorts'] for d in q['DataType']}
     if onpage != inschema: MISMATCH.append((acr, sorted(onpage - inschema), sorted(inschema - onpage)))
 assert {s['Header'].rsplit('-V', 1)[0] for s in UNITSCH.values()} <= set(BYACR)
-# the Units of the media Standards (the author, 2026-11-30: the Standard of the objects specifies its Units): Units of MPAI-UNT's Groups, specified elsewhere
+# the Units of the media Standards (decided on 2026-11-30: the Standard of the objects specifies its Units): Units of MPAI-UNT's Groups, specified elsewhere
 OTHER = [('Audio Object Acquisition', 'CAE-AOA', 'cae:AudioObjectAcquisition', 'CAE-ASM V1.0'), ('Audio Object Delivery', 'CAE-AOD', 'cae:AudioObjectDelivery', 'CAE-ASM V1.0'),
          ('Visual Object Acquisition', 'CVE-VOA', 'cve:VisualObjectAcquisition', 'MPAI-CVE V1.0'), ('Visual Object Delivery', 'CVE-VOD', 'cve:VisualObjectDelivery', 'MPAI-CVE V1.0')]
 
@@ -144,7 +144,7 @@ OWNED = [('User Agent', 'aif:UserAgent', 'Its Physical Layer is made of Units.')
 
 FINDINGS = [
     ('Unit Metadata', 'The Header pattern of UnitMetadata.json admitted only UNT- Headers, so the Units that MPAI-CVE V1.0 specifies (CVE-VOA-V1.0, CVE-VOD-V1.0), whose Metadata are of this schema, did not validate. The pattern now admits the Header of any Standard.'),
-    ('Units of the media Standards', 'Audio Object Acquisition and Delivery are specified by CAE-ASM (CAE-AOA, CAE-AOD) and Visual Object Acquisition and Delivery by MPAI-CVE (CVE-VOA, CVE-VOD): the Standard of the objects specifies its Units (the author, 2026-11-30); their UNT pages point to them and MPAI-UNT no longer has their schemas. Their classes are kinds of the Acquisition and Delivery Units of this ontology, which owns the Unit classes.'),
+    ('Units of the media Standards', 'Audio Object Acquisition and Delivery are specified by CAE-ASM (CAE-AOA, CAE-AOD) and Visual Object Acquisition and Delivery by MPAI-CVE (CVE-VOA, CVE-VOD): the Standard of the objects specifies its Units (decided on 2026-11-30); their UNT pages point to them and MPAI-UNT no longer has their schemas. Their classes are kinds of the Acquisition and Delivery Units of this ontology, which owns the Unit classes.'),
     ('Chapters', 'MPAI-UNT V1.0 is one page (Introduction, Basic and full Data Types, The Units, Syntax, Conformance Testing) and the 20 Unit pages; it has no Scope, Definitions or References. A draft page "MPAI-UNT V1.0" (46075) sits under MPAI-UNT.'),
 ] + [('Ports of ' + a, 'The Data Types of the page and of the schema differ: only on the page ' + (', '.join(x) or 'none') + '; only in the schema ' + (', '.join(y) or 'none') + '.') for a, x, y in MISMATCH]
 

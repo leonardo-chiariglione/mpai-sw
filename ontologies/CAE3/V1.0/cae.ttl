@@ -8,6 +8,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix msr: <https://ontologies.mpai.community/measure#> .
 
 <https://ontologies.mpai.community/CAE3/V1.0/cae> a owl:Ontology ; rdfs:label "Ontology of CAE-ASM V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/CAE3/V1.0/cae> ; owl:versionInfo "1.0" ;
     owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ; owl:imports <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:imports <https://ontologies.mpai.community/PTF/V1.0/ptf> ; owl:imports <https://ontologies.mpai.community/UNT/V1.0/unt> ;
@@ -41,6 +42,7 @@ cae:Version a owl:Class ; rdfs:label "Version"@en ; skos:definition "What an edi
 cae:Wall a owl:Class ; rdfs:label "Wall"@en ; skos:definition "A face of a Right Parallelepiped of a Closed Space - Floor, Ceiling, Front, Back, Left or Right - with its Material, as the Acoustic Profile of a Scene gives it."@en ; dcterms:source "MPAI choice: the Wall of the Acoustic Profile schema"@en ;
     rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
 cae:Loudness a owl:Class ; rdfs:label "Loudness"@en ; skos:definition "The integrated loudness of a Scene (the programme) or of an Object, in LUFS, as specified by ITU-R BS.1770."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> .
+cae:SoundPressureLevel a owl:Class ; rdfs:label "Sound Pressure Level"@en ; skos:definition "The sound pressure level, in dB SPL, at a listening point - a position and an orientation - computed from the Audio Objects that sound there: the source level of each, the distance and the direction from the source to the listening point, the Directional Patterns of the source and the acoustics of the room; several sources add by energy."@en ; dcterms:source "MPAI choice: M3336 7, a derived Attribute; no Data Type carries a sound pressure level at a position"@en .
 cae:AcousticProfile a owl:Class ; rdfs:label "Acoustic Profile"@en ; skos:definition "Acoustic Profile (CAE-ACP) is data describing the acoustic characteristics of an Object or of a Scene. The Acoustic Profile of an Object includes its frequency range, spectrogram, loudness and directional patterns; the Acoustic Profile of a Scene includes its reflectivity, reverberation, diffusion, absorption and Doppler effect. It enables interoperable analysis, rendering, and interpretation of the acoustic properties of Objects and Scenes. A Data Type that refers to an Acoustic Profile refers to the one it has: the Object part or the Scene part."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
     skos:notation "CAE-ACP" ;
     rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> ;
@@ -338,3 +340,26 @@ osd:AudioSceneDescriptors skos:relatedMatch omc:AudioComposition .
 osd:MultimodalSceneDescriptors skos:relatedMatch omc:Composition .
 osd:BasicSpeechObject skos:relatedMatch omc:DialogAudio .
 osd:AudioRenderingModeMultichannel skos:relatedMatch omc:AudioChannel .
+
+msr:quantity a owl:AnnotationProperty ; rdfs:label "quantity"@en ; skos:definition "The quantity that a measurable Attribute measures (for instance loudness)."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:unit a owl:AnnotationProperty ; rdfs:label "unit"@en ; skos:definition "The unit of the values of the Attribute (for instance LUFS); a named value has none."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:comparisons a owl:AnnotationProperty ; rdfs:label "comparisons"@en ; skos:definition "The comparisons that make sense on the Attribute: ordered values \">, >=, <, <=, =, !=\"; named values \"=, !=\"."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:carriedBy a owl:AnnotationProperty ; rdfs:label "carried by"@en ; skos:definition "The Data Type and its field that carry the value of the Attribute."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:producedBy a owl:AnnotationProperty ; rdfs:label "produced by"@en ; skos:definition "The AIM, or the Process, that produces the value of the Attribute, and how it is asked for it."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:derivedFrom a owl:AnnotationProperty ; rdfs:label "derived from"@en ; skos:definition "For a derived Attribute: an Attribute or a Data from which it is computed."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:computation a owl:AnnotationProperty ; rdfs:label "computation"@en ; skos:definition "For a derived Attribute: how it is computed."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+
+cae:Loudness msr:quantity "loudness (perceptual, integrated)"@en ;
+    msr:unit "LUFS"@en ;
+    msr:comparisons ">, >=, <, <=, =, !="@en ;
+    msr:carriedBy "CAE-ACP Acoustic Profile, $defs/Object/Loudness"@en ;
+    msr:producedBy "PGM-CXT Context Description, on a Request of A-User Control (AUC-CXT Audio Properties Loudness); CAE-ASM: Audio Scene Editing"@en .
+cae:SoundPressureLevel msr:quantity "sound pressure level at a listening point"@en ;
+    msr:unit "dB SPL"@en ;
+    msr:comparisons ">, >=, <, <=, =, !="@en ;
+    msr:carriedBy "none: computed"@en ;
+    msr:derivedFrom osd:SourceLevel ;
+    msr:derivedFrom osd:SpaceTime ;
+    msr:derivedFrom cae:DirectionalPatterns ;
+    msr:derivedFrom cae:SceneAcousticProfile ;
+    msr:computation "for each Audio Object sounding at the listening point: its source level (dB SPL at 1 m) less 20 log10 of its distance in metres, plus the gain of its Directional Patterns towards the listening point (the Space-Time of the source and of the point give distance and direction); beyond the critical distance of the room (from its volume and reverberation time, Acoustic Profile of the Scene) the reverberant level takes over; the levels of the sources add by energy: 10 log10 of the sum of 10^(L/10)."@en .

@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-MAS V1.1 (2026-11-29, the author: "MPAI-MAS is about remote "media" service as a start but a lot more services. any ontology we can look at?"
+r"""The ontology of MPAI-MAS V1.1 (2026-11-29; request: "MPAI-MAS is about remote "media" service as a start but a lot more services. any ontology we can look at?"
 - "build the MAS ontology").
 
 One list of elements gives the OWL file - mas.owl in RDF/XML, mas.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.

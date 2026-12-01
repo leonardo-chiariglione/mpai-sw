@@ -34,7 +34,14 @@ internal sealed class ControllerApiRunner : IModuleRunner, IContinuousModuleRunn
 
     public string? StartInstance(string moduleName, string instance)
     {
-        if (makeController is null) return Start(moduleName);
+        // A Controller with no Controller of its own for each user (a program such as AsmController): the Module is the Controller's own, and the instance key the server
+        // gave it names that Module (N-59, 2026-12-01: without this every call by the instance key found no Module, -1, and answered NotStarted).
+        if (makeController is null)
+        {
+            var refused = Start(moduleName);
+            if (refused is null) instances[instance] = (north, IdOf(moduleName), moduleName);
+            return refused;
+        }
         ControllerApi? api = null;
         try
         {
@@ -200,6 +207,7 @@ internal sealed class ControllerApiRunner : IModuleRunner, IContinuousModuleRunn
         // A Module Instance with a Controller of its own: its Module stopped and its Controller ended.
         if (instances.TryRemove(moduleName, out var own))
         {
+            if (ReferenceEquals(own.Api, north)) { Stop(own.Name); return; }   // the Controller's own Module, named by the instance key (N-59): released as any holder releases it
             var ownTurn = turns.GetOrAdd(moduleName, _ => new SemaphoreSlim(1, 1));
             ownTurn.Wait();
             try { own.Api.StopFlow(own.Id); own.Api.Dispose(); }

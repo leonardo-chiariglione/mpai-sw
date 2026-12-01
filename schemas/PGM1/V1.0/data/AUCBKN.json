@@ -50,7 +50,9 @@
 
     "Goal":                     { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Request only. Binding as to the objective and the constraints.", "properties": {
       "Objective":              { "type": "string" },
-      "Constraints":            { "type": "array", "items": { "type": "string" } } } },
+      "Constraints":            { "type": "array", "items": { "type": "string" } },
+      "Condition":              { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":                { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "Correction":               { "type": "object", "additionalProperties": false, "required": [ "Proposal", "Weight" ], "description": "Request only. A correction proposed by AUC. The AIM may adopt it, adopt it partially or decline it, and says so in the Response.", "properties": {
       "Proposal":               { "type": "string" },
@@ -76,7 +78,9 @@
 
     "GoalUnderstood":           { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Response only. The goal as the AIM understood it.", "properties": {
       "Objective":              { "type": "string" },
-      "Constraints":            { "type": "array", "items": { "type": "string" } } } },
+      "Constraints":            { "type": "array", "items": { "type": "string" } },
+      "Condition":              { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":                { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "DeliberationState":        { "type": "string", "enum": [ "deliberating", "concluded", "blocked" ], "description": "Response only." },
     "Conclusion":               { "type": "object", "additionalProperties": false, "description": "Response only. The conclusion reached by BKN.", "properties": {
@@ -110,6 +114,16 @@
 
     "DataXMData":               { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } },
+
+  "$defs":                      {
+    "WhenMet":                  { "description": "What A-User Control asks to be done when the Condition of the Goal is met: Actions of MMM-TEC with their Items and places. A string can name a Label of the Condition as <Label>: it stands for the value that filled that field when the Event was met ('<who> is at the door').",
+                                  "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "Action" ], "properties": {
+      "Action":                 { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Actions.json#/properties/Action" },
+      "Item":                   { "type": "string", "description": "The Item acted on (an Audio Object to add, a Speech Object to render, the Door)." },
+      "MLocation":              { "type": "string" },
+      "ULocation":              { "type": "string", "description": "Where a human is, for an MU Action." },
+      "ItemAttribute":          { "type": "object", "additionalProperties": false, "required": [ "Name", "Value" ], "properties": { "Name": { "type": "string" }, "Value": { "type": [ "string", "number", "boolean" ] } } },
+      "Text":                   { "type": "string", "description": "The words, for an Action that says something to a human." } } } } },
   "allOf":                      [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Instruction", "Exchange", "Goal" ], "properties": { "RequestID": false, "Outcome": false, "Reason": false, "StorageOutcome": false, "GoalUnderstood": false, "DeliberationState": false, "Conclusion": false, "UnmetNeeds": false, "ActionsOutcome": false, "FunctionsOutcome": false } } },
   { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood", "DeliberationState" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Goal": false, "Correction": false, "Abandon": false, "Actions": false } } },
   { "then": { "required": [ "Reason" ] }, "if": { "required": [ "Mode", "Outcome" ], "properties": {

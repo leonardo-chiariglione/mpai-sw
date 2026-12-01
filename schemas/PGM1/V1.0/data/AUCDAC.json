@@ -50,7 +50,9 @@
 
     "Goal":                    { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Request only. Binding as to the objective and the constraints.", "properties": {
       "Objective":             { "type": "string" },
-      "Constraints":           { "type": "array", "items": { "type": "string" } } } },
+      "Constraints":           { "type": "array", "items": { "type": "string" } },
+      "Condition":             { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":               { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "DomainContext":           { "type": "object", "additionalProperties": false, "required": [ "DomainType", "DomainInstance" ], "description": "In a Request: The domain in which interpretation must occur. in a Response: The domain context used.", "properties": {
       "DomainType":            { "type": "string" },
@@ -83,7 +85,9 @@
 
     "GoalUnderstood":          { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Response only. The goal as the AIM understood it.", "properties": {
       "Objective":             { "type": "string" },
-      "Constraints":           { "type": "array", "items": { "type": "string" } } } },
+      "Constraints":           { "type": "array", "items": { "type": "string" } },
+      "Condition":             { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":               { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "Fulfilment":              { "type": "object", "additionalProperties": false, "description": "Response only. Fulfilment of the requested operations.", "properties": {
       "ResolveAmbiguities":    { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },

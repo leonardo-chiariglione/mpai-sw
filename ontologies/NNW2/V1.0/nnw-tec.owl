@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#AlgorithmicIntegrity">
+    <rdfs:label xml:lang="en">Algorithmic Integrity</rdfs:label>
+    <skos:definition xml:lang="en">The equivalence of the Traceability Data extracted from a modified NN and those extracted from an unmodified NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#RegularizationTerm">
+    <rdfs:label xml:lang="en">Regularization Term</rdfs:label>
+    <skos:definition xml:lang="en">A training loss that is added to the loss function of the original task.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#ActiveTraceabilityMethod">
+    <rdfs:label xml:lang="en">Active Traceability Method</rdfs:label>
+    <skos:definition xml:lang="en">A Traceability Method that alters the NN Weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#VerificationProcedure">
+    <rdfs:label xml:lang="en">Verification Procedure</rdfs:label>
+    <skos:definition xml:lang="en">The application of a method enabling to extract the watermark or to compute the fingerprint.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Hyperparameters">
+    <rdfs:label xml:lang="en">Hyperparameters</rdfs:label>
+    <skos:definition xml:lang="en">The different parameters ( e.g. , learning rate, weight decay, …) used for training an NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Detection">
+    <rdfs:label xml:lang="en">Detection</rdfs:label>
+    <skos:definition xml:lang="en">The process of finding the presence of a known watermark in a NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#BatchIteration">
+    <rdfs:label xml:lang="en">Batch Iteration</rdfs:label>
+    <skos:definition xml:lang="en">The steps in the training loop when a batch of training data is input to the model.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#NNWatermarkingMethod">
+    <rdfs:label xml:lang="en">NN Watermarking Method</rdfs:label>
+    <skos:definition xml:lang="en">A NN Active Traceability method that injects Traceability Data into the Weights or the activation function of a NN to subsequently enable a Decoder/Detector to decode/detect the injected Traceability Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#PassiveTraceabilityMethod">
+    <rdfs:label xml:lang="en">Passive Traceability Method</rdfs:label>
+    <skos:definition xml:lang="en">A Traceability Method that does not alter the NN Weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#TraceableNeuralNetwork">
+    <rdfs:label xml:lang="en">Traceable Neural Network</rdfs:label>
+    <skos:definition xml:lang="en">A neural network model to which a watermark has been applied or for which a fingerprint can be computed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec">
+    <rdfs:label xml:lang="en">Ontology of NNW-TEC V1.0</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/"/>
+    <rdfs:comment xml:lang="en">Specified by NNW-TEC V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#NNTraceability">
+    <rdfs:label xml:lang="en">NN Traceability</rdfs:label>
+    <skos:definition xml:lang="en">The possibility to identify the source and/or a potential Modification of a NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#ModificationWatermarkOverwriting">
+    <rdfs:label xml:lang="en">Modification Watermark Overwriting</rdfs:label>
+    <skos:definition xml:lang="en">A Modification that inserts additional independent Watermark Payloads into a watermarked NN Model, typically of the same size.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#ComputationalCost">
+    <rdfs:label xml:lang="en">Computational Cost</rdfs:label>
+    <skos:definition xml:lang="en">The cost of injecting, Detecting, Decoding or Matching Traceability Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#TraceabilityData">
+    <rdfs:label xml:lang="en">Traceability Data</rdfs:label>
+    <skos:definition xml:lang="en">The data extracted by an Active Traceability method or resulting from the application of a Detection algorithm to an NN for a Passive Traceability Method.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#ModificationQuantization">
+    <rdfs:label xml:lang="en">Modification Quantization</rdfs:label>
+    <skos:definition xml:lang="en">A Modification that compresses a watermarked NN Model by reducing the number of bits of the floating representation of the Weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#RhoSpearmanValue">
+    <rdfs:label xml:lang="en">Rho Spearman Value</rdfs:label>
+    <skos:definition xml:lang="en">The correlation value between the extracted vector from the NN under test and the vector in the original NN; it is used to verify whether the retrieved vector corresponds to the inserted vector, with a 0.05 significance level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#ModificationFineTuning">
+    <rdfs:label xml:lang="en">Modification Fine-tuning</rdfs:label>
+    <skos:definition xml:lang="en">A Modification that resumes the training of a watermarked NN Model for E additional epochs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Weight">
+    <rdfs:label xml:lang="en">Weight</rdfs:label>
+    <skos:definition xml:lang="en">The value used to multiply the connection between two nodes of a NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Tester">
+    <rdfs:label xml:lang="en">Tester</rdfs:label>
+    <skos:definition xml:lang="en">The user who evaluates a NN Traceability Method according to this Technical Specification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Means">
+    <rdfs:label xml:lang="en">Means</rdfs:label>
+    <skos:definition xml:lang="en">Procedure, tools, dataset or dataset characteristics used to evaluate one or more of Computational Cost, Imperceptibility, or Robustness of a NN Traceability method.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Extraction">
+    <rdfs:label xml:lang="en">Extraction</rdfs:label>
+    <skos:definition xml:lang="en">The process of computing the fingerprint from an NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Imperceptibility">
+    <rdfs:label xml:lang="en">Imperceptibility</rdfs:label>
+    <skos:definition xml:lang="en">A difference in the performance of an NN before and after the watermark embedding process.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#MeanIntersectionOverUnion">
+    <rdfs:label xml:lang="en">mean Intersection over Union</rdfs:label>
+    <skos:definition xml:lang="en">(mIoU) The ratio of the size of the intersection of the inference and the ground truth to the size of the union of two label sets; it is averaged by the number of classes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#ModificationPruning">
+    <rdfs:label xml:lang="en">Modification Pruning</rdfs:label>
+    <skos:definition xml:lang="en">A Modification that sets to zero a percentage of the Weights of a watermarked NN Model having the smallest absolute values.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Decoding">
+    <rdfs:label xml:lang="en">Decoding</rdfs:label>
+    <skos:definition xml:lang="en">The process of extracting the Payload from a watermarked NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#SecretKey">
+    <rdfs:label xml:lang="en">Secret Key</rdfs:label>
+    <skos:definition xml:lang="en">The data that the Traceability method requires to be kept secret.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Actor">
+    <rdfs:label xml:lang="en">Actor</rdfs:label>
+    <skos:definition xml:lang="en">A human or a process that produces, provides, processes or consumes information.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Robustness">
+    <rdfs:label xml:lang="en">Robustness</rdfs:label>
+    <skos:definition xml:lang="en">The ability of a NN Traceability method to withstand a Modification in terms of Detection, Decoding or Matching capability.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#NeuralNetwork">
+    <rdfs:label xml:lang="en">Neural Network</rdfs:label>
+    <skos:definition xml:lang="en">or Artificial Neural Network, a set of interconnected data processing nodes whose connections are affected by Weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#OriginalTraceabilityData">
+    <rdfs:label xml:lang="en">Original Traceability Data</rdfs:label>
+    <skos:definition xml:lang="en">Traceability Data that is inserted by the active techniques or extracted by the passive techniques, at the beginning of the workflow.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Modification">
+    <rdfs:label xml:lang="en">Modification</rdfs:label>
+    <skos:definition xml:lang="en">The result of an attack that was performed during NN Traceability testing.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Parameter">
+    <rdfs:label xml:lang="en">Parameter</rdfs:label>
+    <skos:definition xml:lang="en">A set of values characterizing Type and Intensity of a Modification, as used in Table 3.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Symbol">
+    <rdfs:label xml:lang="en">Symbol</rdfs:label>
+    <skos:definition xml:lang="en">A binary, numerical, or string element in a Payload.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#NNFingerprintingMethod">
+    <rdfs:label xml:lang="en">NN Fingerprinting Method</rdfs:label>
+    <skos:definition xml:lang="en">A NN Passive Traceability method that extracts NN identification data from the NN Weights and matches it to a known repository.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#TopKAccuracy">
+    <rdfs:label xml:lang="en">Top-k accuracy</rdfs:label>
+    <skos:definition xml:lang="en">The ratio of the number of times where the correct label is encountered among the top k labels predicted to the total number of trials.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Traceability">
+    <rdfs:label xml:lang="en">Traceability</rdfs:label>
+    <skos:definition xml:lang="en">The possibility to trace the origin of data or verification of the integrity of data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#BitErrorRate">
+    <rdfs:label xml:lang="en">Bit Error Rate</rdfs:label>
+    <skos:definition xml:lang="en">(BER) is the number of errored bits in a payload divided by the total number of payload bits.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#CandidateModel">
+    <rdfs:label xml:lang="en">Candidate Model</rdfs:label>
+    <skos:definition xml:lang="en">A traceable neural network model to be subjected to a Verification Procedure.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#WatermarkPayload">
+    <rdfs:label xml:lang="en">Watermark Payload</rdfs:label>
+    <skos:definition xml:lang="en">The Symbols carried by a watermark.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/NNW2/V1.0/nnw-tec#Matching">
+    <rdfs:label xml:lang="en">Matching</rdfs:label>
+    <skos:definition xml:lang="en">The process of finding a fingerprint in a database that correspond to the fingerprint computed from an NN.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/tec/v1-0/definitions/"/>
+  </owl:Class>
+</rdf:RDF>

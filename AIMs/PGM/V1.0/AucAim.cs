@@ -114,6 +114,8 @@ public sealed class AucAim : PgmAim
             else
             {
                 var rq = Auc.Make(Auc.Prc, Auc.Request, Session.Of(cxt));
+                // the Process Actions allowed, for the Repertoire of the PC Prompt (AUC-PRC Actions)
+                rq["Actions"] = new JsonObject { ["Requirement"] = "optional", ["Allowed"] = new JsonArray(AllowedActions.Select(a => (JsonNode)a).ToArray()) };
                 outputs.Add((_prcOut, rq));
             }
         }
@@ -148,6 +150,9 @@ public sealed class AucAim : PgmAim
                     ["Objective"] = "Report when: " + condition[BknAim.ConditionPrefix.Length..],
                     ["Constraints"] = new JsonArray((PendingGoal["Constraints"] as JsonArray)!.Select(c => (JsonNode?)c?.DeepClone()).Where(c => ((string?)c)?.StartsWith(BknAim.AudioEventPrefix, StringComparison.Ordinal) == true).ToArray())
                 };
+                // N-57 (2026-12-01): the condition also as an Event of MMM-TEC V3.0 (MMM-EVT), the Condition of the Goal: a sound at the door is an MM-Add of an Audio Object by
+                // any User (an APA, its Actor open and labelled "who"), once. What the Basic Event cannot say - the class of the sound, Bell or Knock - stays in the Constraints.
+                watch["Goal"]!["Condition"] = ConditionEvent(Session.Of(bkn), condition[BknAim.ConditionPrefix.Length..]);
                 watch["Audio"] = new JsonObject { ["Capture"] = new JsonObject { ["Requirement"] = "required", ["Priority"] = "high" } };
                 _watchId = Auc.IdOf(watch);
                 outputs.Add((_cxtOut, watch));
@@ -201,15 +206,46 @@ public sealed class AucAim : PgmAim
         return Done(Give(message, Merge(outputs)));
     }
 
+    // THE PROCESS ACTIONS THE A-USER MAY PERFORM (N-56, 2026-12-01): those its User's Rights in the M-Instance allow (setting Auc.Rights: MMM-RGT-V3.0 Rights and the Process
+    // Actions they name, as a Rights Change carries them). A Process Action is allowed when a Rights Data with DeonticVerb May or Must names it and none with May Not does.
+    // Without Rights (none given) the three of the first slice: Property Change, MM-Move, MM-Animate.
+    public const string RightsSetting = "Auc.Rights";
+    public JsonArray? Rights { get; init; }
+    public static readonly string[] SliceActions = ["Property Change", "MM-Move", "MM-Animate"];
+    public const int MaxSteps = 8;   // a sequence: the walk, the door, the music, the words to the human, ...
+    public string[] AllowedActions => Rights is { Count: > 0 } r ? ProcessActionKinds.Allowed(r) : SliceActions;
+    public string[] RightsRefs => (Rights ?? []).OfType<JsonObject>().Where(o => (string?)o["Header"] is { } h && h.StartsWith("MMM-RGT-", StringComparison.Ordinal))
+                                                .Select(o => (string?)o["RightsID"]).Where(x => x is not null).Select(x => x!).ToArray();
+
     private JsonObject ActionsBlock() => new()
     {
         ["Requirement"] = "optional",
-        ["Allowed"] = new JsonArray("Property Change", "MM-Move", "MM-Animate"),
-        ["MaxSteps"] = 3,
+        ["Allowed"] = new JsonArray(AllowedActions.Select(a => (JsonNode)a).ToArray()),
+        ["MaxSteps"] = MaxSteps,
+        ["RightsRefs"] = new JsonArray(RightsRefs.Select(a => (JsonNode)a).ToArray()),
         ["Syntax"] = "MMM-TEC-V2.2",
         // The Level of Communicative Functions: the one wanted, never above the Level Basic Knowledge declared in its last Response.
         ["FunctionLevel"] = LevelRequested = Math.Min(FunctionLevel, BknLevelDeclared ?? FunctionLevel),
         ["Functions"] = new JsonArray(FunctionsAllowed.Select(f => (JsonNode)f).ToArray())
+    };
+
+    public const string MmmUser = "https://ontologies.mpai.community/MMM4/V3.0/mmm#User", OsdAudioObject = "https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject";
+
+    public static JsonObject ConditionEvent(Session session, string words) => new()
+    {
+        ["Header"] = "MMM-EVT-V3.0", ["MInstanceID"] = session.MInstance, ["EventID"] = NewId("evt"),
+        ["BasicEvent"] = new JsonObject
+        {
+            ["Header"] = "MMM-BEV-V3.0", ["BasicEventID"] = NewId("bev"),
+            ["APA1"] = new JsonObject
+            {
+                ["Kind"] = "Either", ["Action"] = "MM-Add",
+                ["Actor"] = new JsonObject { ["Type"] = MmmUser, ["Label"] = "who" },
+                ["Item"] = new JsonObject { ["Type"] = OsdAudioObject }
+            }
+        },
+        ["Condition"] = new JsonObject { ["If"] = "If", ["Persistence"] = new JsonObject { ["Kind"] = "Once" } },
+        ["DescrMetadata"] = "When " + words
     };
 
     private static string ConditionOf(JsonObject goal) =>
@@ -292,9 +328,15 @@ public sealed class AucAim : PgmAim
         {
             if (slot is not JsonObject s) continue;
             var c = (string?)s["Complement"];
-            var id = (string?)s["ItemID"] ?? (string?)s["MLocationID"] ?? (string?)s["PointOfView2"]?["PointOfViewID"] ?? (string?)s["PointOfView1"]?["PointOfViewID"];
+            // the Item: ItemID, or Item (the name of MM-Add's RQ1); the place: an M-Location, a U-Location (MU-Actuate RQ3), a Point of View
+            var id = (string?)s["ItemID"] ?? (s["Item"] as JsonValue)?.GetValue<string>() ?? (string?)s["MLocationID"] ?? (string?)s["ULocation"]
+                     ?? (string?)s["PointOfView2"]?["PointOfViewID"] ?? (string?)s["PointOfView1"]?["PointOfViewID"];
             switch (c)
             {
+                // The Speech Object to render (MU-Actuate of the A-User's words to a human): formed by A-User Formation, it goes With the Request; its ID is the Nil Item.
+                case "With" when s["SpeechObject"] is JsonObject spo:
+                    complements.Add(new JsonObject { ["WithItem"] = (string?)spo["BasicSpeechObjectID"] ?? NewId("spo"), ["Item"] = spo.DeepClone() });
+                    break;
                 case "Nil" when id is not null: complements.Add(new JsonObject { ["NilItem"] = id }); break;
                 case "To" when id is not null: complements.Add(new JsonObject { ["ToItem"] = id }); break;
                 case "From" when id is not null: complements.Add(new JsonObject { ["FromItem"] = id }); break;
@@ -332,5 +374,45 @@ public sealed class AucAim : PgmAim
         rs["RequestID"] = Command("HumanCommandID") ?? "";
         rs["ExecutionResult"] = result;
         return rs;
+    }
+}
+
+// THE KIND OF A PROCESS ACTION (N-56): MMM-TEC names a Process Action by the Data Type of its schema (MMM-2DP is MM-Add, MMM-3CP is MU-Actuate, ...), in V2.2 and V3.0 alike.
+// What a User's Rights allow: the kinds of the Process Actions a Rights Data with DeonticVerb May or Must names (by ProcessActionID, the Process Action given beside the Rights,
+// or the Process Action itself, whose kind is then its DescrMetadata: the generic Process Action of MMM-TEC V3.0 does not say it), less those a May Not names.
+public static class ProcessActionKinds
+{
+    public static readonly IReadOnlyDictionary<string, string> ByCode = new Dictionary<string, string>
+    {
+        ["AUP"] = "Authenticate", ["ATP"] = "Author", ["CVP"] = "Convert", ["DSP"] = "Discover", ["EXP"] = "Execute", ["HDP"] = "Hide", ["IDP"] = "Identify", ["ITP"] = "Interpret",
+        ["LCS"] = "License", ["2DP"] = "MM-Add", ["2AP"] = "MM-Animate", ["2CP"] = "MM-Capture", ["2MP"] = "MM-Move", ["2SP"] = "MM-Send", ["3CP"] = "MU-Actuate", ["3DP"] = "MU-Add",
+        ["3AP"] = "MU-Animate", ["3MP"] = "MU-Move", ["3SP"] = "MU-Send", ["MDP"] = "Modify", ["PTP"] = "Post", ["PCP"] = "Property Change", ["RGP"] = "Register", ["RVP"] = "Resolve",
+        ["RCP"] = "Rights Change", ["TRP"] = "Transact", ["1AP"] = "UM-Actuate", ["1CP"] = "UM-Capture", ["1SP"] = "UM-Send", ["VLP"] = "Validate"
+    };
+
+    // The kind of a Process Action, from its Header ("MMM-2DP-V3.0" -> MM-Add); null if it is not one.
+    public static string? Of(JsonObject pa) =>
+        (string?)pa["Header"] is { } h && h.Split('-') is { Length: >= 3 } parts && parts[0] == "MMM" && ByCode.TryGetValue(parts[1], out var kind) ? kind : null;
+
+    // The ID of a Process Action of a kind (MM-Add: MMAddPAID).
+    public static string? IdOf(JsonObject pa) => pa.Where(p => p.Key.EndsWith("PAID", StringComparison.Ordinal)).Select(p => (string?)p.Value).FirstOrDefault();
+
+    public static string[] Allowed(JsonArray rightsAndActions)
+    {
+        var objects = rightsAndActions.OfType<JsonObject>().ToList();
+        var byId = objects.Where(o => Of(o) is not null && IdOf(o) is not null).GroupBy(o => IdOf(o)!).ToDictionary(g => g.Key, g => Of(g.First())!);
+        var may = new List<string>(); var mayNot = new HashSet<string>();
+        foreach (var rights in objects.Where(o => ((string?)o["Header"])?.StartsWith("MMM-RGT-", StringComparison.Ordinal) == true))
+            foreach (var data in (rights["RightsData"] as JsonArray ?? []).OfType<JsonObject>())
+            {
+                var verb = (string?)data["DeonticVerb"];
+                foreach (var pa in (data["PAIDOrPA"] as JsonArray ?? []).OfType<JsonObject>())
+                {
+                    var kind = (string?)pa["ProcessActionID"] is { } id ? byId.GetValueOrDefault(id) : pa["ProcessAction"] is JsonObject inline ? Of(inline) ?? (string?)inline["DescrMetadata"] : null;
+                    if (kind is null || !ByCode.Values.Contains(kind)) continue;
+                    if (verb == "May Not") mayNot.Add(kind); else if (!may.Contains(kind)) may.Add(kind);
+                }
+            }
+        return may.Where(k => !mayNot.Contains(k)).ToArray();
     }
 }

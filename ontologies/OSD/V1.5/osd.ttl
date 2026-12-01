@@ -8,6 +8,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix msr: <https://ontologies.mpai.community/measure#> .
 
 <https://ontologies.mpai.community/OSD/V1.5/osd> a owl:Ontology ; rdfs:label "Ontology of MPAI-OSD V1.5"@en ; owl:versionIRI <https://ontologies.mpai.community/OSD/V1.5/osd> ; owl:versionInfo "1.5" ;
     owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ;
@@ -792,6 +793,11 @@ osd:VisualSceneDescriptionAIM a owl:Class ; rdfs:label "Visual Scene Description
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "OSD-VSD" ;
     rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/AIMs/VisualSceneDescription.json> .
+osd:BasicAudioObjectLevel a owl:Class ; rdfs:label "Level of a Basic Audio Object"@en ; skos:definition "The digital signal amplitude of a Basic Audio Object, in dBFS: a level relative to the digital full scale, not a loudness."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-audio-object/> ;
+    skos:notation "Level" ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/data/BasicAudioObject.json> .
+osd:SourceLevel a owl:Class ; rdfs:label "Source Level"@en ; skos:definition "The sound pressure level that an Audio Object produces in the air at a reference distance of 1 m from it, in dB SPL: what turns the loudness of its digital signal into a pressure in the air. It is carried by the generic field Attributes of the Basic Audio Object."@en ; dcterms:source "MPAI choice: M3336 7, the source level of an Audio Object; no field of the Basic Audio Object carries it"@en ;
+    rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/data/BasicAudioObject.json> .
 
 osd:ofMedium a owl:ObjectProperty ; rdfs:label "is of medium"@en ; skos:definition "A Data Type of MPAI-OSD is of a medium (Visual, Audio, ...); the classes of the pattern are subclasses of their medium."@en ; dcterms:source "MPAI choice: the second axis of the Data Types"@en ;
     rdfs:range osd:Medium .
@@ -1035,3 +1041,22 @@ osd:AudioRenderingModeMultichannel a owl:NamedIndividual, osd:AudioRenderingMode
     rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json> .
 osd:AudioRenderingModeBinaural a owl:NamedIndividual, osd:AudioRenderingMode ; rdfs:label "Binaural"@en ; skos:notation "Binaural" ; skos:definition "The value \"Binaural\" of Audio Rendering Mode."@en ; dcterms:source <https://mpai.community/standards/mpai-osd/v1-5/data-types/audio-scene-descriptors/> ;
     rdfs:seeAlso <https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json> .
+
+msr:quantity a owl:AnnotationProperty ; rdfs:label "quantity"@en ; skos:definition "The quantity that a measurable Attribute measures (for instance loudness)."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:unit a owl:AnnotationProperty ; rdfs:label "unit"@en ; skos:definition "The unit of the values of the Attribute (for instance LUFS); a named value has none."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:comparisons a owl:AnnotationProperty ; rdfs:label "comparisons"@en ; skos:definition "The comparisons that make sense on the Attribute: ordered values \">, >=, <, <=, =, !=\"; named values \"=, !=\"."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:carriedBy a owl:AnnotationProperty ; rdfs:label "carried by"@en ; skos:definition "The Data Type and its field that carry the value of the Attribute."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:producedBy a owl:AnnotationProperty ; rdfs:label "produced by"@en ; skos:definition "The AIM, or the Process, that produces the value of the Attribute, and how it is asked for it."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:derivedFrom a owl:AnnotationProperty ; rdfs:label "derived from"@en ; skos:definition "For a derived Attribute: an Attribute or a Data from which it is computed."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+msr:computation a owl:AnnotationProperty ; rdfs:label "computation"@en ; skos:definition "For a derived Attribute: how it is computed."@en ; dcterms:source "MPAI choice: the measurement annotation of M3336 section 7 - a comparison is meaningful only if it is known what the Attribute measures, in which unit, and where its value comes from"@en .
+
+osd:BasicAudioObjectLevel msr:quantity "digital signal amplitude"@en ;
+    msr:unit "dBFS"@en ;
+    msr:comparisons ">, >=, <, <=, =, !="@en ;
+    msr:carriedBy "OSD-BAO Basic Audio Object, BasicAudioObjectProperties/Level"@en ;
+    msr:producedBy "whatever produces the Basic Audio Object (an Audio Scene Description, an editing AIM)"@en .
+osd:SourceLevel msr:quantity "sound pressure level at 1 m from the source"@en ;
+    msr:unit "dB SPL"@en ;
+    msr:comparisons ">, >=, <, <=, =, !="@en ;
+    msr:carriedBy "OSD-BAO Basic Audio Object, BasicAudioObjectProperties/Attributes (Attribute https://ontologies.mpai.community/OSD/V1.5/osd#SourceLevel)"@en ;
+    msr:producedBy "whoever makes the Audio Object, or an AIM that estimates it; no MPAI AIM produces it yet"@en .

@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-TFA V1.5 (2026-11-30, the author: "the standards without an ontology, MPAI-TFA first").
+r"""The ontology of MPAI-TFA V1.5 (2026-11-30; request: "the standards without an ontology, MPAI-TFA first").
 
 One list of elements gives the OWL file - tfa.owl in RDF/XML, tfa.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 

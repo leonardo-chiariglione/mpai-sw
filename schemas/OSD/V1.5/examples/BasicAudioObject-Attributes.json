@@ -1,0 +1,7 @@
+{ "Header":                     "OSD-BAO-V1.5",
+  "BasicAudioObjectID":         "BAO-Doorbell",
+  "BasicAudioObjectData":       [ { "DataURI": "https://example.org/sounds/doorbell.wav", "DataLength": 76800 } ],
+  "BasicAudioObjectProperties": { "Level":           -9.1,
+                                  "AcousticProfile": { "Header": "CAE-ACP-V1.0", "AcousticProfileID": "ACP-Doorbell", "Loudness": -21.5 },
+                                  "Attributes":      [ { "Attribute": "https://ontologies.mpai.community/OSD/V1.5/osd#SourceLevel", "Value": 75, "Unit": "dB SPL" } ] },
+  "DescrMetadata":              "A doorbell: its Level is the amplitude of the digital signal (dBFS), its Loudness the perceived loudness (LUFS, Acoustic Profile), and its source level in the air, 75 dB SPL at 1 m, an Attribute defined in the OSD ontology and carried by the generic field Attributes." }

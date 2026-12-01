@@ -255,6 +255,15 @@ public sealed class AufAim : PgmAim
         var frd = await _frd.ProcessAsync(new Message { Ports = With(_frd, (_frd.InputKey(Auc.Auf), request), (_frd.InputKey("PGM-FRS-V1.0"), final)) });
         var others = _processActionsGivenFor == finalId ? null : Take(frd, _frd, "MMM-PAT-V2.2");
         if (others is not null) _processActionsGivenFor = finalId;
+        // N-56: the words of an MU-Actuate to a human (a Text Object With the Process Action, RQ8) become the Speech Object it renders: Text-To-Speech, the Speech Object's ID
+        // the Nil Item of the Process Action.
+        if (others?["ProcessActions"]?["MU-Actuate"]?["MUActuatePARQ"] is JsonObject told && told["RQ8"]?["Text"] is JsonObject toldText && TextOf(toldText) is { Length: > 0 } toldWords)
+        {
+            var spoken = await _voice.SynthesiseAsync(toldWords);
+            spoken["BasicSpeechObjectID"] = (string?)told["RQ1"]?["ItemID"] ?? NewId("spk");
+            told["RQ8"] = new JsonObject { ["Complement"] = "With", ["SpeechObject"] = spoken };
+            Trace.Add($"formed {finalId}: words to the human \"{toldWords}\" as the Speech Object {spoken["BasicSpeechObjectID"]}");
+        }
         // 3. Text-To-Speech
         var textObject = speechWanted ? Take(frd, _frd, "OSD-BTO-V1.5") ?? final["Text"] as JsonObject : null;
         var words = TextOf(textObject) ?? "";

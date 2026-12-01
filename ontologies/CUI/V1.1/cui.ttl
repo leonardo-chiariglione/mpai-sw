@@ -1,0 +1,43 @@
+@prefix cui: <https://ontologies.mpai.community/CUI/V1.1/cui#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix cui: <https://ontologies.mpai.community/CUI1/V2.1/cui#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/CUI/V1.1/cui> a owl:Ontology ; rdfs:label "Ontology of MPAI-CUI V1.1"@en ; owl:versionIRI <https://ontologies.mpai.community/CUI/V1.1/cui> ; owl:versionInfo "1.1" ;
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ;
+    dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/> ; rdfs:comment "Specified by MPAI-CUI V1.1, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+cui:BusinessDiscontinuity a owl:Class ; rdfs:label "Business Discontinuity"@en ; skos:definition "An interruption of the operations of a company for a period of time less than 2% of the Prediction Horizon."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> ;
+    skos:relatedMatch cui:BusinessDiscontinuity .
+cui:CompanyDefault a owl:Class ; rdfs:label "Company Default"@en ; skos:definition "The status of a company who has failed to make full and timely payments on its obligations."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> ;
+    skos:relatedMatch cui:CompanyDefault .
+cui:CyberRisk a owl:Class ; rdfs:label "Cyber Risk"@en ; skos:definition "Risk of financial loss, disruption, or damage, caused by the failure of the digital technologies due to unauthorised access, use, disclosure, disruption, modification, or destruction of the systems."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> ;
+    skos:relatedMatch cui:CyberRisk .
+cui:FinancialFeatures a owl:Class ; rdfs:label "Financial Features"@en ; skos:definition "A set of indexes and ratios computed using financial statement data."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> .
+cui:FinancialStatement a owl:Class ; rdfs:label "Financial Statement"@en ; skos:definition "Data produced based on a set of accounting principles driving maintenance and reporting of company accounts so that financial statements can be consistent, transparent, and comparable across companies."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> .
+cui:GovernanceFeatures a owl:Class ; rdfs:label "Governance Features"@en ; skos:definition "A set of indexes/parameters that are used to assess the adequacy of the organisational model."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> .
+cui:RiskAssessment a owl:Class ; rdfs:label "Risk Assessment"@en ; skos:definition "Attributes indicating the internal company assessment to identify and measure potential or existing Vertical Risks, and their impact on Business Continuity."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> ;
+    skos:relatedMatch cui:RiskAssessment .
+cui:RiskMatrix a owl:Class ; rdfs:label "Risk Matrix"@en ; skos:definition "Table composed of two rows for the risks (cyber and seismic) and four columns for the characteristics (occurrence, business impact, gravity and risk retention) as evaluated by the company."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> .
+cui:SeismicRisk a owl:Class ; rdfs:label "Seismic Risk"@en ; skos:definition "The measure of the possible losses associated with the behavior of a building or structure in likely earthquakes [8]."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> ;
+    skos:relatedMatch cui:SeismicRisk .
+cui:VerticalRisk a owl:Class ; rdfs:label "Vertical Risk"@en ; skos:definition "A risk that must be understood in a specific context/domain of the business."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/definitions/> ;
+    skos:relatedMatch cui:VerticalRisk .
+cui:DiscontinuityAndDefaultPrediction a owl:Class ; rdfs:label "Discontinuity and Default Prediction"@en ; skos:definition "In AIWs Company Performance Prediction: Computes 1. The Default Probability in the Prediction Horizon. 2. The Organisational Model Index."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/> ;
+    rdfs:subClassOf aif:AIM .
+cui:FinancialDataAssessment a owl:Class ; rdfs:label "Financial Data Assessment"@en ; skos:definition "In AIWs Company Performance Prediction: Computes the Financial Features."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/> ;
+    rdfs:subClassOf aif:AIM .
+cui:GovernanceDataAssessment a owl:Class ; rdfs:label "Governance Data Assessment"@en ; skos:definition "In AIWs Company Performance Prediction: Computes the Governance Features."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/> ;
+    rdfs:subClassOf aif:AIM .
+cui:PredictionResultPerturbation a owl:Class ; rdfs:label "Prediction Result Perturbation"@en ; skos:definition "In AIWs Company Performance Prediction: Computes the Business Discontinuity Probability in the Prediction Horizon by perturbing the Governance Features and Financial Features."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/> ;
+    rdfs:subClassOf aif:AIM .
+cui:RiskMatrixGeneration a owl:Class ; rdfs:label "Risk Matrix Generation"@en ; skos:definition "In AIWs Company Performance Prediction: Builds the Risk Matrix."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/> ;
+    rdfs:subClassOf aif:AIM .
+cui:CompanyPerformancePrediction a owl:Class ; rdfs:label "Company Performance Prediction"@en ; skos:definition "The AI Workflow of MPAI-CUI V1.1 that predicts the performance of a company from its financial and governance data and its risk assessment; an AI Workflow is a Composite AIM in MPAI-AIF V3.0."@en ; dcterms:source <https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/> ;
+    rdfs:subClassOf aif:CompositeAIM ;
+    skos:notation "CUI-CPP" .
+
+

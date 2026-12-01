@@ -50,7 +50,7 @@ public class AsmFullTests
         var after = Parse(loud.Ports[rig.AoePorts.Output(AsmRig.Auo)]);
         Assert.Equal(3, after["BasicAudioObjects"]!.AsArray().Count);
         foreach (var part in after["BasicAudioObjects"]!.AsArray())
-            Assert.Equal(-20.0, part!["BAObjectIDOrBAObject"]![0]!["BasicAudioObjectProperties"]!["Level"]!.GetValue<double>());
+            Assert.Equal(-20.0, part!["BAObjectIDOrBAObject"]![0]!["BasicAudioObjectProperties"]!["AcousticProfile"]!["Loudness"]!.GetValue<double>());   // the LUFS is the Loudness of the Acoustic Profile (N-58)
 
         // Where the listener stands: on the Audio Object.
         var heard = await rig.Give(rig.Aoe, (rig.AoePorts.Input(AsmRig.Ucm), Ucm(rig, new UserCommandRQ { UserPoV = new PointOfView { PointOfViewID = "behind", CartPosition = [0, -2, 1.6], Orientation = [0, 0, 0] } })));
@@ -65,7 +65,7 @@ public class AsmFullTests
         var given = Parse(said.Ports[rig.AoePorts.Output(AsmRig.Auo)]);
         Assert.Equal(1, given["BasicAudioObjects"]!.AsArray().Count);
         var loud = await rig.Give(rig.Aoe, (rig.AoePorts.Input(AsmRig.Ucm), Ucm(rig, new UserCommandRQ { ModifiedObjects = new ObjectChanges { Objects = [new ObjectChange { LUFS = -23 }] } })));
-        Assert.Equal(-23.0, Parse(Forms.Bao(loud.Ports[rig.AoePorts.Output(AsmRig.Auo)]))["BasicAudioObjectProperties"]!["Level"]!.GetValue<double>());
+        Assert.Equal(-23.0, Parse(Forms.Bao(loud.Ports[rig.AoePorts.Output(AsmRig.Auo)]))["BasicAudioObjectProperties"]!["AcousticProfile"]!["Loudness"]!.GetValue<double>());   // N-58
     }
 
     // ---- Audio Scene Editing ----------------------------------------------------------------------------------------------------------------------------------------

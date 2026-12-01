@@ -1,0 +1,358 @@
+@prefix mmmarc: <https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#> .
+@prefix mmm: <https://ontologies.mpai.community/MMM4/V3.0/mmm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/MMM3/V1.2/mmm-arc> a owl:Ontology ; rdfs:label "Ontology of MMM-ARC V1.2"@en ; owl:versionIRI <https://ontologies.mpai.community/MMM3/V1.2/mmm-arc> ; owl:versionInfo "1.2" ;
+    dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/> ; rdfs:comment "Specified by MMM-ARC V1.2, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+mmmarc:Account a owl:Class ; rdfs:label "Account"@en ; skos:definition "An Item that uniquely references a human Registered on the M-Instance managing the Account."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Account .
+mmmarc:Action a owl:Class ; rdfs:label "Action"@en ; skos:definition "A Functionality provided by a Process."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Action .
+mmmarc:Authenticate a owl:Class ; rdfs:label "Authenticate"@en ; skos:definition "The Action of requesting that a Service confirm that an Item is what it claims to be."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Authenticate .
+mmmarc:Author a owl:Class ; rdfs:label "Author"@en ; skos:definition "The Action of Calling a Service to obtain an Item with associated OutRights to Act on the Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Author .
+mmmarc:Change a owl:Class ; rdfs:label "Change"@en ; skos:definition "The Action of requesting that a Service modify the Rights of a User and provide OutRights, e.g., to further Change the Rights."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action .
+mmmarc:Convert a owl:Class ; rdfs:label "Convert"@en ; skos:definition "The Action of requesting that a Service Modify an Item according to a provided Data Qualifier."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Convert .
+mmmarc:Discover a owl:Class ; rdfs:label "Discover"@en ; skos:definition "The Action of requesting that a Service provide information about Items or Processes satisfying the conditions expressed in the request."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Discover .
+mmmarc:Execute a owl:Class ; rdfs:label "Execute"@en ; skos:definition "The Action of requesting that a Process execute the conditions of a non-executable Contract."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Execute .
+mmmarc:Hide a owl:Class ; rdfs:label "Hide"@en ; skos:definition "The Action of requesting that a Service make the ID of an Item unavailable and provide OutRights, e.g., to make the ID available again."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Hide .
+mmmarc:Identify a owl:Class ; rdfs:label "Identify"@en ; skos:definition "The Action of requesting that a Service produce an Item from Data & Metadata."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Identify .
+mmmarc:Inform a owl:Class ; rdfs:label "Inform"@en ; skos:definition "The Action of requesting that a Service provide information about an Item or Process, such as the Metadata of an Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Inform .
+mmmarc:Interpret a owl:Class ; rdfs:label "Interpret"@en ; skos:definition "The Action of requesting that a Service provide interpretations of an InItem, such as translation or extraction of Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Interpret .
+mmmarc:MMAdd a owl:Class ; rdfs:label "MM-Add"@en ; skos:definition "The Action of requesting that a Service add an Item at an M-Location with a Spatial Attitude and provide OutRights to Act on the MM-Added Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:MMAdd .
+mmmarc:MMAnimate a owl:Class ; rdfs:label "MM-Animate"@en ; skos:definition "The Action of requesting that a Service change the features of a Model MM-Embedded at an M-Location with a Stream and provide the OutRights to Act on the MM-Animated Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:MMAnimate .
+mmmarc:MMDisable a owl:Class ; rdfs:label "MM-Disable"@en ; skos:definition "The Action of requesting that a Service stop MM-Enabling selected Items Embedded at an M-Location and provide OutRights to Act on the MM-Disabled Entities."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:MMDisable .
+mmmarc:MMEmbed a owl:Class ; rdfs:label "MM-Embed"@en ; skos:definition "The Composite Action of requesting that a Service MM-Add and MM-Enable an Item either located at a Service or at an M-Location at a destination M-Location with a Spatial Attitude and provide OutRights to Act on the MM-Embedded Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:MMEmbed .
+mmmarc:MMEnable a owl:Class ; rdfs:label "MM-Enable"@en ; skos:definition "The Action of requesting that a Service accept requests to MM-Send selected Entities MM-Added at an M-Location or to MM-Embed those selected Entities at a destination M-Location and provide OutRights to act on the M-Entities."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:MMEnable .
+mmmarc:MMSend a owl:Class ; rdfs:label "MM-Send"@en ; skos:definition "The Action of requesting that a Process forward an Item or Data/Metadata to a Process with appropriate Rights to act on Item or Data/Metadata."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:MMSend .
+mmmarc:Modify a owl:Class ; rdfs:label "Modify"@en ; skos:definition "The Action of requesting that a Service produce a new Item from an existing Item by providing new Data and Metadata with the OutRights to further Act on the new Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Modify .
+mmmarc:MUActuate a owl:Class ; rdfs:label "MU-Actuate"@en ; skos:definition "The Action of requesting that a Device present an Item available at a Device to a U-Location as Media with a Spatial Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:MUActuate .
+mmmarc:MUEmbed a owl:Class ; rdfs:label "MU-Embed"@en ; skos:definition "The Composite Action of requesting that: 1. A Service MM-Send selected Entities Embedded at an M-Location to a Device. 2. The Device MU-Actuate the Item received at a U-Location with a Spatial Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action .
+mmmarc:MUSend a owl:Class ; rdfs:label "MU-Send"@en ; skos:definition "The Action of requesting that a Process transmit an Item to a Device or store an Item at an Address."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:MUSend .
+mmmarc:Post a owl:Class ; rdfs:label "Post"@en ; skos:definition "The Action of requesting that a Marketplace include an Asset to its repertory of Assets."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Post .
+mmmarc:Register a owl:Class ; rdfs:label "Register"@en ; skos:definition "The Action of requesting that a Service grant selected Processes of a human the Rights to perform Actions in the M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Register .
+mmmarc:Resolve a owl:Class ; rdfs:label "Resolve"@en ; skos:definition "The Action of requesting that a Service forward a Request-Action or a Response-Action to a Resolution Service in another M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Resolve .
+mmmarc:Track a owl:Class ; rdfs:label "Track"@en ; skos:definition "The Composite Action of requesting that a Service: 1. MM-Embed a Model at an M-Location with a Spatial Attitude. 2. MU-Animate the Model MM-Embedded at an M-Location. 3. MU-Embed specified Entities at the M-Location to a U-Location."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action .
+mmmarc:Transact a owl:Class ; rdfs:label "Transact"@en ; skos:definition "The Action of a User 1 (“sender”) requesting that a Service: 1. Assign Rights on an Asset to User2 (“receiver”). 2. Cause: 2.1.Wallet1 of User1 to be increased by Value1. 2.2.Wallet2 of User2 to be decreased by Value2. 2.3.Wallet3 of the Service enabling/facilitating the Transaction to be increased by Value3 (optionally)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Transact .
+mmmarc:UMAnimate a owl:Class ; rdfs:label "UM-Animate"@en ; skos:definition "The Composite Action of a User requesting: 1. A Device to1.1.UM-Capture an animation stream extracted from a scene at a U-Location. 1.2.UM-Send the animation stream and Metadata to a User. 2. A Service to Identify the Animation Stream. 3. A Service to MM-Animate the Model MM-Embedded at the M-Location using the Animation Stream."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action .
+mmmarc:UMCapture a owl:Class ; rdfs:label "UM-Capture"@en ; skos:definition "The Action of requesting that a Device capture Media from a scene at a U-Location."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:UMCapture .
+mmmarc:UMEmbed a owl:Class ; rdfs:label "UM-Embed"@en ; skos:definition "The Composite Action of a User requesting: 1. A Device to:1.1.UM-Capture a scene at U-Location. 1.2.MM-Send Data and Device-provided Metadata to a User. 2. A Service to: 2.1.Identify an Item from UM-Sent Data and Metadata. 2.2.MM-Embed the Item at an M-Location with a Spatial Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action .
+mmmarc:UMSend a owl:Class ; rdfs:label "UM-Send"@en ; skos:definition "The Action of a Device acquiring Data & Metadata from an Address."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:UMSend .
+mmmarc:Validate a owl:Class ; rdfs:label "Validate"@en ; skos:definition "The Action of requesting that a Service verify that a Process has the Rights to perform or request a Process to perform an Action on an Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Action ;
+    skos:relatedMatch mmm:Validate .
+mmmarc:Avatar a owl:Class ; rdfs:label "Avatar"@en ; skos:definition "A digital representation of a real or fictitious human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Blockchain a owl:Class ; rdfs:label "Blockchain"@en ; skos:definition "A shared immutable ledger stored on a peer-to-peer network of computers."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Certification a owl:Class ; rdfs:label "Certification"@en ; skos:definition "The attestation that a Process or Item has specified characteristics."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Certification .
+mmmarc:ConnectedAutonomousVehicle a owl:Class ; rdfs:label "Connected Autonomous Vehicle"@en ; skos:definition "(CAV) A vehicle able to autonomously reach a U-Location by using its own sensing and processing capabilities to generate an M-Instance, sharing its M-Instance with other CAVs and issuing actuation commands to its Motion Actuation Subsystem."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Coordinates a owl:Class ; rdfs:label "Coordinates"@en ; skos:definition "A set of numbers used to represent a Position in an M-Instance using a coordinate system."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Conversion a owl:Class ; rdfs:label "Conversion"@en ; skos:definition "The process of Modifying the Data of an Item according to a provided Data Qualifier."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Conversion .
+mmmarc:Data a owl:Class ; rdfs:label "Data"@en ; skos:definition "Information represented in digital form."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:DataFormat a owl:Class ; rdfs:label "Data Format"@en ; skos:definition "The syntax and semantics of Data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:DataQualifier a owl:Class ; rdfs:label "Data Qualifier"@en ; skos:definition "Data about Data designed for use by a Machine."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:DataMdata a owl:Class ; rdfs:label "DataMdata"@en ; skos:definition "The combination of Data and Metadata that is not (yet) an Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:DecentralisedApplication a owl:Class ; rdfs:label "Decentralised Application"@en ; skos:definition "(dApp) A Process that runs on a decentralised computing system."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedApplication .
+mmmarc:DecentralisedAutonomousOrganisation a owl:Class ; rdfs:label "Decentralised Autonomous Organisation"@en ; skos:definition "(DAO) An organisation without centralised leadership, where the main governing rules are typically encoded by means of a Smart Contract."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedAutonomousOrganisation .
+mmmarc:DecentralisedFinance a owl:Class ; rdfs:label "Decentralised Finance"@en ; skos:definition "(DeFi) A financial technology based on a secure infrastructure of distributed ledgers like those used by crypto currencies."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedFinance .
+mmmarc:DecentralisedSystem a owl:Class ; rdfs:label "Decentralised System"@en ; skos:definition "A set of dApps enabling a group of Users to make decisions without a centralised entity."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedSystem .
+mmmarc:Device a owl:Class ; rdfs:label "Device"@en ; skos:definition "Equipment enabling: - A U-Environment to interact with an M-Instance and/or- An M-Instance to interact with a U-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Device .
+mmmarc:Duty a owl:Class ; rdfs:label "Duty"@en ; skos:definition "A moral or legal obligation to act or behave."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Duty .
+mmmarc:Entitlement a owl:Class ; rdfs:label "Entitlement"@en ; skos:definition "The state of a User having certain Rights in an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:FunctionalRequirement a owl:Class ; rdfs:label "Functional Requirement"@en ; skos:definition "A Functionality that is expected to be provided by an entity."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:DigitalHuman a owl:Class ; rdfs:label "Digital Human"@en ; skos:definition "Either a Digitised or a Virtual Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:DigitisedHuman a owl:Class ; rdfs:label "Digitised Human"@en ; skos:definition "The digital representation of a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:VirtualHuman a owl:Class ; rdfs:label "Virtual Human"@en ; skos:definition "A computer-created Object that has a human appearance when rendered but is not a Digitised Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Governance a owl:Class ; rdfs:label "Governance"@en ; skos:definition "The action or manner of directing and controlling actors of the Metaverse Ecosystem."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Governance .
+mmmarc:InformationAndCommunicationTechnologies a owl:Class ; rdfs:label "Information and Communication Technologies"@en ; skos:definition "(ICT) Technologies that enable the processing and distribution of information via the network."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:InformationAndCommunicationTechnologies .
+mmmarc:Interface a owl:Class ; rdfs:label "Interface"@en ; skos:definition "A communication pathway enabling systems to interact."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Interface .
+mmmarc:BrainComputerInterface a owl:Class ; rdfs:label "Brain-Computer Interface"@en ; skos:definition "(BCI) A communication pathway that allows a human to interact with an M-Instance by sensing and processing the electrical activity of the brain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:BrainComputerInterface .
+mmmarc:HapticInterface a owl:Class ; rdfs:label "Haptic Interface"@en ; skos:definition "A communication pathway that allows a human to interact with an M-Instance through bodily movements and sensations."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:HapticInterface .
+mmmarc:SpeechInterface a owl:Class ; rdfs:label "Speech Interface"@en ; skos:definition "A communication pathway that allows a human to interact with an M-Instance using spoken language."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:SpeechInterface .
+mmmarc:VisualInterface a owl:Class ; rdfs:label "Visual Interface"@en ; skos:definition "A communication pathway that allows a human to interact with an M-Instance through bodily movements and visual messages."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:VisualInterface .
+mmmarc:Interoperability a owl:Class ; rdfs:label "Interoperability"@en ; skos:definition "The ability of an M-Instance to exchange and make use of the data of another M-Instance as intended by the latter M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Item a owl:Class ; rdfs:label "Item"@en ; skos:definition "Data and Metadata supported and identified by an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Item .
+mmmarc:ActivityData a owl:Class ; rdfs:label "Activity Data"@en ; skos:definition "An Item containing the record of all the Process Actions made by a Process."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:ActivityData .
+mmmarc:Address a owl:Class ; rdfs:label "Address"@en ; skos:definition "The URL of a storage facility."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Amount a owl:Class ; rdfs:label "Amount"@en ; skos:definition "A number expressing a Value in a Currency."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Asset a owl:Class ; rdfs:label "Asset"@en ; skos:definition "An Item that may be the object of a Transaction. It may be MM-Embedded at an M-Location or Posted to a Service."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Asset .
+mmmarc:Contract a owl:Class ; rdfs:label "Contract"@en ; skos:definition "An Item expressing terms and conditions or a Program that is activated when terms and conditions are met."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:SmartContract a owl:Class ; rdfs:label "Smart Contract"@en ; skos:definition "A Program stored on a Blockchain that runs when activated by an external entity, e.g., a User or another Smart Contract."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Contract ;
+    skos:relatedMatch mmm:SmartContract .
+mmmarc:Currency a owl:Class ; rdfs:label "Currency"@en ; skos:definition "A medium of exchange enabling Transactions."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Emotion a owl:Class ; rdfs:label "Emotion"@en ; skos:definition "The representation of a User’s Personal Status that results from its interaction with an environment, such as “Angry”, “Sad”, “Determined”."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Event a owl:Class ; rdfs:label "Event"@en ; skos:definition "An Item that includes selected Entities at an M-Location and their Animations during a period."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Event .
+mmmarc:Identifier a owl:Class ; rdfs:label "Identifier"@en ; skos:definition "An Item that uniquely references an Item or a Process in an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Identifier .
+mmmarc:MEnvironment a owl:Class ; rdfs:label "M-Environment"@en ; skos:definition "An administratively identified subset of an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:MEnvironment .
+mmmarc:Capabilities a owl:Class ; rdfs:label "Capabilities"@en ; skos:definition "(E-Capabilities) An Item expressing the capabilities of an M-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Capabilities .
+mmmarc:Message a owl:Class ; rdfs:label "Message"@en ; skos:definition "An Item containing application-specific Data MM-Sent by a Source Process to a Destination Process."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Message .
+mmmarc:MInstance a owl:Class ; rdfs:label "M-Instance"@en ; skos:definition "An implementation of the MMM-ARC and MMM-TEC Technical Specification."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:MInstance .
+mmmarc:MLocation a owl:Class ; rdfs:label "M-Location"@en ; skos:definition "A region of an M-Instance with Space-Time attributes that is exposed as further subdivided."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:MLocation .
+mmmarc:Model a owl:Class ; rdfs:label "Model"@en ; skos:definition "An Object that can be used to spawn other Objects, e.g., by animating them."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Object a owl:Class ; rdfs:label "Object"@en ; skos:definition "An Item with at least one of Audio, Visual, or Haptic perceptibility attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:AudioObject a owl:Class ; rdfs:label "Audio Object"@en ; skos:definition "An Object perceptible by a hearing device or audible to a human when rendered."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Object .
+mmmarc:AudioVisualObject a owl:Class ; rdfs:label "Audio-Visual Object"@en ; skos:definition "An Object whose rendering has both Audio and Visual perceptibility attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Object .
+mmmarc:VisualObject a owl:Class ; rdfs:label "Visual Object"@en ; skos:definition "An Object perceptible by a visual device or visible to a human when rendered."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Object .
+mmmarc:Orientation a owl:Class ; rdfs:label "Orientation"@en ; skos:definition "An Item representing an Object’s orientation, velocity, and acceleration."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Persona a owl:Class ; rdfs:label "Persona"@en ; skos:definition "A Model representing a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Persona .
+mmmarc:PersonalData a owl:Class ; rdfs:label "Personal Data"@en ; skos:definition "An Item containing a human’s Personal Profile, Activity Data of their Users, and Personae."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:PersonalData .
+mmmarc:PersonalProfile a owl:Class ; rdfs:label "Personal Profile"@en ; skos:definition "An Item containing a human's Personal Data submitted when Registering with an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:PersonalProfile .
+mmmarc:PersonalStatus a owl:Class ; rdfs:label "Personal Status"@en ; skos:definition "An Item representing the information internal to a User that characterises their behaviour."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:PointOfView a owl:Class ; rdfs:label "Point of View"@en ; skos:definition "The Spatial Attitude of a Persona watching an Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Position a owl:Class ; rdfs:label "Position"@en ; skos:definition "The Coordinates of a point in a Metaverse Environment using a Coordinate system."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Program a owl:Class ; rdfs:label "Program"@en ; skos:definition "An Item containing executable code, e.g., application program."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Provenance a owl:Class ; rdfs:label "Provenance"@en ; skos:definition "A Data Type containing the list of all Transactions executed on an Asset, first and last included."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Provenance .
+mmmarc:RequestAction a owl:Class ; rdfs:label "Request-Action"@en ; skos:definition "An Item of the request to a Process to perform an Action."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:ResponseAction a owl:Class ; rdfs:label "Response-Action"@en ; skos:definition "An Item containing the response of a Process to a Request-Action."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Rights a owl:Class ; rdfs:label "Rights"@en ; skos:definition "An Item expressing the authorisation of a Process to perform Actions on Items at M-Locations during a Time and the Rights Level."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Rights .
+mmmarc:Level a owl:Class ; rdfs:label "Level"@en ; skos:definition "A type of Right, currently Internal (granted at Registration Time), Acquired (by Process Activity), Granted (by another Process)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Rules a owl:Class ; rdfs:label "Rules"@en ; skos:definition "An Item expressing the terms and conditions under which a Process can perform Action in an M-Instance or M-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Rules .
+mmmarc:Scene a owl:Class ; rdfs:label "Scene"@en ; skos:definition "A hierarchical Composition of Objects and Scenes having Spatial Attitudes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:BasicScene a owl:Class ; rdfs:label "Basic Scene"@en ; skos:definition "A hierarchical Composition of Objects having Spatial Attitudes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Scene .
+mmmarc:SocialAttitude a owl:Class ; rdfs:label "Social Attitude"@en ; skos:definition "A Personal Status Factor representing the internal state of an Entity related to the way it intends to position itself vis-à-vis the Context, e.g., “Respectful”, “Confrontational”, “Soothing”.."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:SpaceTime a owl:Class ; rdfs:label "Space-Time"@en ; skos:definition "An Item representing the combined digital representation of space and time."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:SpatialAttitude a owl:Class ; rdfs:label "Spatial Attitude"@en ; skos:definition "An Item representing the Position and Orientation of an Object, and their velocities and accelerations."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Stream a owl:Class ; rdfs:label "Stream"@en ; skos:definition "An Item made by a continuous temporal flow of Data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Stream .
+mmmarc:Time a owl:Class ; rdfs:label "Time"@en ; skos:definition "An Item representing the measure of time."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Transaction a owl:Class ; rdfs:label "Transaction"@en ; skos:definition "An Item representing: - The Amount, the WalletID and the Rights on an Asset of a User transferring Rights to another User (Sender). - The Amount, the WalletID and the Rights on on the Asset of another User receiving the Rights (Receiver). - Optionally the Amount and the WalletID of the Service Provider facilitating/enabling the Transaction."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Transaction .
+mmmarc:ULocation a owl:Class ; rdfs:label "U-Location"@en ; skos:definition "An Item representing a region of the Universe with Space-Time attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:ULocation .
+mmmarc:UniverseMetaverseMap a owl:Class ; rdfs:label "Universe-Metaverse Map"@en ; skos:definition "An Item containing a structure establishing a correspondence between U-Locations with M-Locations."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:UniverseMetaverseMap .
+mmmarc:Value a owl:Class ; rdfs:label "Value"@en ; skos:definition "An Amount and the Currency with which the Amount is expressed."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Value .
+mmmarc:Wallet a owl:Class ; rdfs:label "Wallet"@en ; skos:definition "A container of Values."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item ;
+    skos:relatedMatch mmm:Wallet .
+mmmarc:CryptoWallet a owl:Class ; rdfs:label "Crypto Wallet"@en ; skos:definition "Software or hardware holding the Public and Private Keys of a User to enable them to make Transactions by accessing their Account on a Blockchain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Wallet ;
+    skos:relatedMatch mmm:CryptoWallet .
+mmmarc:Ledger a owl:Class ; rdfs:label "Ledger"@en ; skos:definition "An Item containing a list of Transactions involving Assets."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Item .
+mmmarc:Media a owl:Class ; rdfs:label "Media"@en ; skos:definition "Data that is: 1. acquired by a Device sensor whose rendering can be perceived by a human. 2. Can be presented and perceived by a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Metadata a owl:Class ; rdfs:label "Metadata"@en ; skos:definition "Data about Data, e.g., of a human, a Process, or an Item."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:MetaverseActuator a owl:Class ; rdfs:label "Metaverse Actuator"@en ; skos:definition "A component of a Device able to MU-Embed an Item to a U-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:MetaverseEcosystem a owl:Class ; rdfs:label "Metaverse Ecosystem"@en ; skos:definition "The ensemble of entities and rules ensuring that Metaverse Instances operate in the interest of Metaverse Stakeholders."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:MetaverseEnablingServiceLayer a owl:Class ; rdfs:label "Metaverse Enabling Service Layer"@en ; skos:definition "The set of Services such as payment, security, identity, privacy, etc. that enable operation of an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:MetaverseExperienceLayer a owl:Class ; rdfs:label "Metaverse Experience Layer"@en ; skos:definition "The set of functions, such as Devices, that generate Experiences."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:MetaverseIndustry a owl:Class ; rdfs:label "Metaverse Industry"@en ; skos:definition "The collection of players that support the design, development, deployment, operation, and content and service provisioning to Metaverse Instances."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaverseIndustry .
+mmmarc:MetaverseInstance a owl:Class ; rdfs:label "Metaverse Instance"@en ; skos:definition "(M-Instance) A set of Processes providing some or all the following functions: 1. To sense data from U-Locations.2. To process the sensed data and produce Data. 3. To produce one or more M-Environments populated by Objects that can be either digitised or virtual, the latter with or without autonomy. 4. To process Objects from the M-Instance or potentially from other M-Instances to affect U- and/or M-Environments using Objects in ways that are: 4.1.Consistent with the goals set for the M-Instance. 4.2.Effected within the capabilities of the M-Instance. 4.3.Complying with the Rules set for the M-Instance and applicable laws."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:MetaverseInteroperability a owl:Class ; rdfs:label "Metaverse Interoperability"@en ; skos:definition "The ability of M-Instance A to use data from and as intended by M-Instance B . Interoperability can be Direct or Mediated by a Conversion Service."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaverseInteroperability .
+mmmarc:MetaverseInfrastructureLayer a owl:Class ; rdfs:label "Metaverse Infrastructure Layer"@en ; skos:definition "The set of functions such as network, transport, storage, and (cloud, edge) processing that enable an M-Instance to operate."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:MetaverseManager a owl:Class ; rdfs:label "Metaverse Manager"@en ; skos:definition "The entity overseeing the operation of an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaverseManager .
+mmmarc:MetaverseOperationModel a owl:Class ; rdfs:label "Metaverse Operation Model"@en ; skos:definition "The components and sequence of steps involved in an M-Instance providing Functionalities."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaverseOperationModel .
+mmmarc:MetaverseOperator a owl:Class ; rdfs:label "Metaverse Operator"@en ; skos:definition "The entity overseeing the operation of an M-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaverseOperator .
+mmmarc:MetaversePartner a owl:Class ; rdfs:label "Metaverse Partner"@en ; skos:definition "A User participating in activities of a Metaverse Operator (i.e., a business customer of an Operator)"@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaversePartner .
+mmmarc:MetaversePlatformLayer a owl:Class ; rdfs:label "Metaverse Platform Layer"@en ; skos:definition "The set of Services, such as content creation, content discovery, and content access functions that enable an M-Instance to operate."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:MetaverseProcess a owl:Class ; rdfs:label "Metaverse Process"@en ; skos:definition "The instance of a program being executed."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:MetaverseProfile a owl:Class ; rdfs:label "Metaverse Profile"@en ; skos:definition "A recognised subset of Technologies specified by MMM-ARC and MMM-TEC."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaverseProfile .
+mmmarc:MetaverseStakeholder a owl:Class ; rdfs:label "Metaverse Stakeholder"@en ; skos:definition "An entity performing a function aimed at achieving a goal in an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaverseStakeholder .
+mmmarc:MetaverseTool a owl:Class ; rdfs:label "Metaverse Tool"@en ; skos:definition "A Technology or group of Technologies enabling an M-Instance to provide a Functionality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaverseTool .
+mmmarc:MetaverseTechnology a owl:Class ; rdfs:label "Metaverse Technology"@en ; skos:definition "A structured application of scientific and/or technical methods that supports a Functionality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:MetaverseTechnology .
+mmmarc:AutonomousObject a owl:Class ; rdfs:label "Autonomous Object"@en ; skos:definition "A Virtual Object animated by a Process giving it the ability to act (e.g., move, speak, respond, execute) with a degree of autonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:CompositeObject a owl:Class ; rdfs:label "Composite Object"@en ; skos:definition "An Object that includes more than one Object Type."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:DigitalObject a owl:Class ; rdfs:label "Digital Object"@en ; skos:definition "A Digitised or a Virtual Object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:DigitisedObject a owl:Class ; rdfs:label "Digitised Object"@en ; skos:definition "The digital representation of an object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:HapticObject a owl:Class ; rdfs:label "Haptic Object"@en ; skos:definition "An Object with the haptic features of an object able to be rendered to provide haptic sensations in a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:HumanObject a owl:Class ; rdfs:label "Human Object"@en ; skos:definition "An Object representing a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:SpeechObject a owl:Class ; rdfs:label "Speech Object"@en ; skos:definition "The digital representation of a sound emitted by the vocal tract of a human or generated by a computer with similar audio characteristics."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:ObjectType a owl:Class ; rdfs:label "Object Type"@en ; skos:definition "One of Audio, Visual, Haptic, Olfaction, and Gustation."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:VirtualObject a owl:Class ; rdfs:label "Virtual Object"@en ; skos:definition "A computer-generated Object that is not a Digitised Object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Oracle a owl:Class ; rdfs:label "Oracle"@en ; skos:definition "A Process providing information from a U-Environment to a Blockchain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Process ;
+    skos:relatedMatch mmm:Oracle .
+mmmarc:Privacy a owl:Class ; rdfs:label "Privacy"@en ; skos:definition "The Rights of a User to keep their Personal Profile secret."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Privacy .
+mmmarc:Process a owl:Class ; rdfs:label "Process"@en ; skos:definition "An instance of a Program running in a Device or in the computing platform underpinning an M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Process .
+mmmarc:App a owl:Class ; rdfs:label "App"@en ; skos:definition "An application-specific Program executed on a Device."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Process ;
+    skos:relatedMatch mmm:App .
+mmmarc:Actuator a owl:Class ; rdfs:label "Actuator"@en ; skos:definition "The component of a Device able to convert Data into information for the Universe"@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Process ;
+    skos:relatedMatch mmm:Actuator .
+mmmarc:Sensor a owl:Class ; rdfs:label "Sensor"@en ; skos:definition "The component of a Device able to capture information from the Universe and convert it into Data and Metadata."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Process .
+mmmarc:Service a owl:Class ; rdfs:label "Service"@en ; skos:definition "A Process that can be called to provide specific Functionalities."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Process ;
+    skos:relatedMatch mmm:Service .
+mmmarc:Authoring a owl:Class ; rdfs:label "Authoring"@en ; skos:definition "A Service enabling the creation of Items."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Process .
+mmmarc:User a owl:Class ; rdfs:label "User"@en ; skos:definition "A Process representing a Registered human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    rdfs:subClassOf mmmarc:Process ;
+    skos:relatedMatch mmm:User .
+mmmarc:Profile a owl:Class ; rdfs:label "Profile"@en ; skos:definition "A set of base standards and/or their subsets."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:FunctionalProfile a owl:Class ; rdfs:label "Functional Profile"@en ; skos:definition "The set of Functionalities offered by a Metaverse Profile."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:ProfileLevel a owl:Class ; rdfs:label "Profile Level"@en ; skos:definition "A subdivision of a Profile indicating the completeness of the user experience provided by the Profile."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:TechnologyProfile a owl:Class ; rdfs:label "Technology Profile"@en ; skos:definition "The set of Technologies offered by a Metaverse Profile."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Registration a owl:Class ; rdfs:label "Registration"@en ; skos:definition "The process whereby a human provides a subset of Personal Data to an M-Instance/Environment to obtain an Account and be authorised to deploy their Processes and Personae."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Rendering a owl:Class ; rdfs:label "Rendering"@en ; skos:definition "The process of making an Item perceptible by human senses."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:Representation a owl:Class ; rdfs:label "Representation"@en ; skos:definition "Data in an M-Instance representing an entity of a U-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:SenseOfAgency a owl:Class ; rdfs:label "Sense of Agency"@en ; skos:definition "The subjective awareness of being able to decide, execute, and control one's own actions in an M-Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:SenseOfAgency .
+mmmarc:SenseOfEmbodiment a owl:Class ; rdfs:label "Sense of Embodiment"@en ; skos:definition "The engagement of senses to form a complete M-Instance Experience."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:SenseOfEmbodiment .
+mmmarc:SenseOfPresence a owl:Class ; rdfs:label "Sense of Presence"@en ; skos:definition "The feeling of being in an M-Instance with other Digital Humans for real."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:SenseOfPresence .
+mmmarc:SocialGraph a owl:Class ; rdfs:label "Social Graph"@en ; skos:definition "A representation of a User’s network of connections with Items, M-Locations, and Processes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:FungibleToken a owl:Class ; rdfs:label "Fungible Token"@en ; skos:definition "A representation of an Asset that is interchangeable with other Assets of the same type."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:NonFungibleToken a owl:Class ; rdfs:label "Non-Fungible Token"@en ; skos:definition "(NFT) A unique digital identifier of an Asset that: - Cannot be copied (i.e., a copy is known to be a copy), substituted, or subdivided.- Is recorded in a digital ledger. - Is used to certify Object authenticity and ownership."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:TrustLessSystem a owl:Class ; rdfs:label "Trust-less system"@en ; skos:definition "A system allowing a User to make reliable Transactions without trusting or knowing the parties the User makes Transactions with."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:TrustLessSystem .
+mmmarc:Universe a owl:Class ; rdfs:label "Universe"@en ; skos:definition "The physical world."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:Universe .
+mmmarc:UniverseLocation a owl:Class ; rdfs:label "Universe Location"@en ; skos:definition "(U-Location) A region of the Universe with Space-Time attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> .
+mmmarc:UseCase a owl:Class ; rdfs:label "Use Case"@en ; skos:definition "An example of how an application domain can be supported by an MMM-ARC and MMM-TEC."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:UseCase .
+mmmarc:UserKeys a owl:Class ; rdfs:label "User Keys"@en ; skos:definition "The pair of public and private keys where the public key is used to encrypt, and the private key is used to both encrypt and decrypt Data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:UserKeys .
+mmmarc:DecentralisedUserIdentifier a owl:Class ; rdfs:label "Decentralised User Identifier"@en ; skos:definition "An Identifier that enables the verifiable association with a human without requiring a centralised registry."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedUserIdentifier .
+mmmarc:SelfSovereignUserIdentifier a owl:Class ; rdfs:label "Self-Sovereign User Identifier"@en ; skos:definition "A Decentralised Identifier derived from the human’s Public Key owned and managed directly by the human based on the knowledge of their own Private Key, e.g., stored in the Crypto Wallet enabled by the Blockchain underpinning the M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/> ;
+    skos:relatedMatch mmm:SelfSovereignUserIdentifier .
+
+

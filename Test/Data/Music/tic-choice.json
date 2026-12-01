@@ -1,0 +1,338 @@
+{
+  "dataset/test_seen": {
+    "clips": 320,
+    "accuracy": {
+      "rules": 0.253,
+      "v1 rules under 0.8": 0.794,
+      "v1 model when rules silent": 0.866,
+      "v1 model alone": 0.878,
+      "v2 rules under 0.8": 0.759,
+      "v2 model when rules silent": 0.822,
+      "v2 model alone": 0.841
+    },
+    "recall": {
+      "rules": {
+        "none": 0.812,
+        "da": 0.812,
+        "di": 0,
+        "pps": 0.5,
+        "ssv": 0,
+        "esv": 0,
+        "sb": 0,
+        "wf": 0
+      },
+      "v1 rules under 0.8": {
+        "none": 0.833,
+        "da": 0.969,
+        "di": 0.938,
+        "pps": 0.969,
+        "ssv": 0.812,
+        "esv": 0.688,
+        "sb": 0.708,
+        "wf": 0.375
+      },
+      "v1 model when rules silent": {
+        "none": 0.667,
+        "da": 0.969,
+        "di": 0.938,
+        "pps": 1,
+        "ssv": 0.917,
+        "esv": 0.844,
+        "sb": 0.938,
+        "wf": 0.656
+      },
+      "v1 model alone": {
+        "none": 0.708,
+        "da": 0.844,
+        "di": 0.958,
+        "pps": 1,
+        "ssv": 0.938,
+        "esv": 0.875,
+        "sb": 0.979,
+        "wf": 0.688
+      },
+      "v2 rules under 0.8": {
+        "none": 0.729,
+        "da": 0.969,
+        "di": 0.854,
+        "pps": 1,
+        "ssv": 0.792,
+        "esv": 0.719,
+        "sb": 0.646,
+        "wf": 0.375
+      },
+      "v2 model when rules silent": {
+        "none": 0.396,
+        "da": 0.969,
+        "di": 0.917,
+        "pps": 1,
+        "ssv": 0.917,
+        "esv": 0.906,
+        "sb": 0.896,
+        "wf": 0.656
+      },
+      "v2 model alone": {
+        "none": 0.479,
+        "da": 0.875,
+        "di": 0.979,
+        "pps": 1,
+        "ssv": 0.938,
+        "esv": 0.906,
+        "sb": 0.896,
+        "wf": 0.688
+      }
+    }
+  },
+  "dataset/test_unseen": {
+    "clips": 320,
+    "accuracy": {
+      "rules": 0.197,
+      "v1 rules under 0.8": 0.759,
+      "v1 model when rules silent": 0.831,
+      "v1 model alone": 0.85,
+      "v2 rules under 0.8": 0.744,
+      "v2 model when rules silent": 0.831,
+      "v2 model alone": 0.859
+    },
+    "recall": {
+      "rules": {
+        "none": 0.875,
+        "da": 0.656,
+        "di": 0,
+        "pps": 0,
+        "ssv": 0,
+        "esv": 0,
+        "sb": 0,
+        "wf": 0
+      },
+      "v1 rules under 0.8": {
+        "none": 0.812,
+        "da": 0.812,
+        "di": 0.896,
+        "pps": 1,
+        "ssv": 0.812,
+        "esv": 0.719,
+        "sb": 0.667,
+        "wf": 0.281
+      },
+      "v1 model when rules silent": {
+        "none": 0.562,
+        "da": 0.938,
+        "di": 0.917,
+        "pps": 1,
+        "ssv": 0.917,
+        "esv": 0.844,
+        "sb": 0.938,
+        "wf": 0.531
+      },
+      "v1 model alone": {
+        "none": 0.604,
+        "da": 0.719,
+        "di": 1,
+        "pps": 1,
+        "ssv": 0.958,
+        "esv": 0.875,
+        "sb": 0.958,
+        "wf": 0.625
+      },
+      "v2 rules under 0.8": {
+        "none": 0.812,
+        "da": 0.812,
+        "di": 0.854,
+        "pps": 1,
+        "ssv": 0.812,
+        "esv": 0.531,
+        "sb": 0.583,
+        "wf": 0.5
+      },
+      "v2 model when rules silent": {
+        "none": 0.521,
+        "da": 0.969,
+        "di": 0.917,
+        "pps": 1,
+        "ssv": 0.917,
+        "esv": 0.906,
+        "sb": 0.833,
+        "wf": 0.656
+      },
+      "v2 model alone": {
+        "none": 0.604,
+        "da": 0.75,
+        "di": 1,
+        "pps": 1,
+        "ssv": 0.958,
+        "esv": 0.938,
+        "sb": 0.875,
+        "wf": 0.75
+      }
+    }
+  },
+  "dataset-v2/test_seen": {
+    "clips": 320,
+    "accuracy": {
+      "rules": 0.288,
+      "v1 rules under 0.8": 0.756,
+      "v1 model when rules silent": 0.825,
+      "v1 model alone": 0.859,
+      "v2 rules under 0.8": 0.769,
+      "v2 model when rules silent": 0.838,
+      "v2 model alone": 0.875
+    },
+    "recall": {
+      "rules": {
+        "none": 0.854,
+        "da": 0.938,
+        "di": 0,
+        "pps": 0.656,
+        "ssv": 0,
+        "esv": 0,
+        "sb": 0,
+        "wf": 0
+      },
+      "v1 rules under 0.8": {
+        "none": 0.688,
+        "da": 0.969,
+        "di": 0.938,
+        "pps": 1,
+        "ssv": 0.688,
+        "esv": 0.656,
+        "sb": 0.75,
+        "wf": 0.344
+      },
+      "v1 model when rules silent": {
+        "none": 0.458,
+        "da": 1,
+        "di": 0.958,
+        "pps": 1,
+        "ssv": 0.812,
+        "esv": 0.844,
+        "sb": 0.938,
+        "wf": 0.656
+      },
+      "v1 model alone": {
+        "none": 0.5,
+        "da": 1,
+        "di": 1,
+        "pps": 1,
+        "ssv": 0.854,
+        "esv": 0.875,
+        "sb": 0.958,
+        "wf": 0.75
+      },
+      "v2 rules under 0.8": {
+        "none": 0.875,
+        "da": 0.969,
+        "di": 0.917,
+        "pps": 1,
+        "ssv": 0.646,
+        "esv": 0.781,
+        "sb": 0.625,
+        "wf": 0.344
+      },
+      "v2 model when rules silent": {
+        "none": 0.708,
+        "da": 1,
+        "di": 0.917,
+        "pps": 1,
+        "ssv": 0.812,
+        "esv": 0.875,
+        "sb": 0.875,
+        "wf": 0.531
+      },
+      "v2 model alone": {
+        "none": 0.708,
+        "da": 1,
+        "di": 1,
+        "pps": 1,
+        "ssv": 0.854,
+        "esv": 0.906,
+        "sb": 0.917,
+        "wf": 0.625
+      }
+    }
+  },
+  "dataset-v2/test_unseen": {
+    "clips": 320,
+    "accuracy": {
+      "rules": 0.169,
+      "v1 rules under 0.8": 0.734,
+      "v1 model when rules silent": 0.841,
+      "v1 model alone": 0.859,
+      "v2 rules under 0.8": 0.75,
+      "v2 model when rules silent": 0.834,
+      "v2 model alone": 0.856
+    },
+    "recall": {
+      "rules": {
+        "none": 0.833,
+        "da": 0.438,
+        "di": 0,
+        "pps": 0,
+        "ssv": 0,
+        "esv": 0,
+        "sb": 0,
+        "wf": 0
+      },
+      "v1 rules under 0.8": {
+        "none": 0.75,
+        "da": 0.688,
+        "di": 0.896,
+        "pps": 1,
+        "ssv": 0.854,
+        "esv": 0.469,
+        "sb": 0.771,
+        "wf": 0.281
+      },
+      "v1 model when rules silent": {
+        "none": 0.5,
+        "da": 0.875,
+        "di": 0.938,
+        "pps": 1,
+        "ssv": 0.958,
+        "esv": 0.844,
+        "sb": 0.917,
+        "wf": 0.719
+      },
+      "v1 model alone": {
+        "none": 0.521,
+        "da": 0.656,
+        "di": 0.979,
+        "pps": 1,
+        "ssv": 0.979,
+        "esv": 0.938,
+        "sb": 0.979,
+        "wf": 0.812
+      },
+      "v2 rules under 0.8": {
+        "none": 0.792,
+        "da": 0.688,
+        "di": 0.958,
+        "pps": 1,
+        "ssv": 0.792,
+        "esv": 0.562,
+        "sb": 0.688,
+        "wf": 0.406
+      },
+      "v2 model when rules silent": {
+        "none": 0.583,
+        "da": 0.844,
+        "di": 0.958,
+        "pps": 1,
+        "ssv": 0.938,
+        "esv": 0.906,
+        "sb": 0.833,
+        "wf": 0.625
+      },
+      "v2 model alone": {
+        "none": 0.583,
+        "da": 0.656,
+        "di": 1,
+        "pps": 1,
+        "ssv": 1,
+        "esv": 0.969,
+        "sb": 0.917,
+        "wf": 0.688
+      }
+    }
+  }
+}

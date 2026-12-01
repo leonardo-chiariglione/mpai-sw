@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-AIF V3.0 (2026-11-29, the author: "build the AIF ontology and add a chapter to 3.0 after Data Types").
+r"""The ontology of MPAI-AIF V3.0 (2026-11-29; request: "build the AIF ontology and add a chapter to 3.0 after Data Types").
 
 One list of elements gives the OWL file - aif.owl in RDF/XML, aif.ttl the same in Turtle - and the HTML of the chapter "Ontology" of the Technical Specification, so
 that they say the same thing.
@@ -7,12 +7,12 @@ field of an AIF V3.0 schema that carries it. An element with no source in AIF is
 
     python ontologies/AIF/V3.0/make_aif_ontology.py      -> beside it: aif.owl, aif.ttl and aif-ontology.html (the chapter's content)
 
-D:\AI\ontologies is the sibling of D:\AI\schemas (the author, 2026-11-29): the ontologies of the MPAI standards, one folder for each standard and version, as the
+D:\AI\ontologies is the sibling of D:\AI\schemas (decided on 2026-11-29): the ontologies of the MPAI standards, one folder for each standard and version, as the
 schemas. HOST is where that folder is published on the web: the identifiers of the elements begin with it, so it is decided once and kept.
 """
 import html, os
 
-HOST = 'https://ontologies.mpai.community'                     # to be confirmed by the author before publication
+HOST = 'https://ontologies.mpai.community'                     # to be confirmed before publication
 BASE = HOST + '/AIF/V3.0/aif#'
 WEB = 'https://mpai.community/standards/mpai-aif/v3-0/'
 DEF, META, VOC = WEB + 'definitions/', WEB + 'metadata/', 'https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/'
@@ -178,7 +178,7 @@ INDIVIDUALS = [
 ]
 
 # ---- what the ontology found where the vocabulary and the schemas differ (proposals for this draft)
-FINDINGS = []       # 2026-11-29: the six differences found by the first build were fixed in AIF V3.0 (the author: "fix the six differences in AIF V3.0")
+FINDINGS = []       # 2026-11-29: the six differences found by the first build were fixed in AIF V3.0 (request: "fix the six differences in AIF V3.0")
 
 
 def ttl():
@@ -200,7 +200,7 @@ def ttl():
         out.append(' ;\n    '.join(lines) + ' .')
     out.append('')
     for iid, name, cls, d, s, h, extra in INDIVIDUALS:
-        lines = [f'aif:{iid} a owl:NamedIndividual, aif:{cls} ; rdfs:label {q(name)} ; skos:notation {q(name)} ; skos:definition {q(d)} ; dcterms:source {src(s)}']
+        lines = [f'aif:{iid} a owl:NamedIndividual, aif:{cls} ; rdfs:label {q(name)} ; skos:notation {q(name)[:-3]} ; skos:definition {q(d)} ; dcterms:source {src(s)}']
         if h: lines.append(f'rdfs:seeAlso <{h}>')
         lines += [f'aif:{p} aif:{o}' for p, o in extra]
         out.append(' ;\n    '.join(lines) + ' .')

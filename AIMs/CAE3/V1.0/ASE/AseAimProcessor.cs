@@ -259,7 +259,7 @@ public sealed class AseAimProcessor : IAimProcessor
             }
         // THE LOUDNESS OF A SCENE (M3282 UCM-5, the programme): the Audio Scene Descriptors carry no loudness of a Scene, so it is not set here; the Level of each Object is.
         if (data.LUFS is not null)
-            report.NotSupported("LUFS", N(_open), "the loudness of a Scene is not carried by the Audio Scene Descriptors: set the loudness of each Object (Level, or LUFS in a ModifiedObjects entry)");
+            report.NotSupported("LUFS", N(_open), "the loudness of a Scene is not carried by the Audio Scene Descriptors: set the loudness of each Object (LUFS in a ModifiedObjects entry: the Loudness of its Acoustic Profile)");
         if (data.ModifiedObjects is { Objects.Count: > 0 })
             report.NotSupported("ModifiedObjects", N(_open), "what an Object is like is Audio Object Editing's");
         if (data.TranslatedObjects is { Objects.Count: > 0 })

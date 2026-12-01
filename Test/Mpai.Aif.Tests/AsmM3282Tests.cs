@@ -68,8 +68,9 @@ public class AsmM3282Tests
         using var rig = new AsmRig();
         await rig.OpenAudio(AsmRig.Sound("violin", 2));
 
-        // The loudness of an Object is the LUFS of its entry in ModifiedObjects; the Scene tells the one its member has (a Scene holds the version of the Object it was made with).
-        var louder = await Run(rig, new UserCommandRQ { ModifiedObjects = new ObjectChanges { Objects = [new ObjectChange { ObjectID = AsmRig.Ref("violin"), LUFS = -18 }] } });
+        // The Level of an Object (the amplitude of its digital signal, dBFS) is a feature of ChangedObjects; the Scene tells the one its member has (a Scene holds the version of
+        // the Object it was made with). N-58: the LUFS of ModifiedObjects is the Loudness of the Acoustic Profile, not the Level.
+        var louder = await Run(rig, new UserCommandRQ { ChangedObjects = new ObjectChanges { Objects = [new ObjectChange { ObjectID = AsmRig.Ref("violin"), Level = -18 }] } });
         Assert.Equal("Done", louder.UserCommandRS!.Outcome);
         await Run(rig, new UserCommandRQ { AddedObjects = new ObjectPlacements { ObjectID = "stage", Objects = [AsmRig.Put("violin", 1)] } });
         await Run(rig, new UserCommandRQ { MovedObjects = new ObjectMovements { Objects = [new ObjectMovement

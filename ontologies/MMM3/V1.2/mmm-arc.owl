@@ -1,0 +1,1034 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Service">
+    <rdfs:label xml:lang="en">Service</rdfs:label>
+    <skos:definition xml:lang="en">A Process that can be called to provide specific Functionalities.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Process"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Service"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Model">
+    <rdfs:label xml:lang="en">Model</rdfs:label>
+    <skos:definition xml:lang="en">An Object that can be used to spawn other Objects, e.g., by animating them.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#UseCase">
+    <rdfs:label xml:lang="en">Use Case</rdfs:label>
+    <skos:definition xml:lang="en">An example of how an application domain can be supported by an MMM-ARC and MMM-TEC.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#UseCase"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#VirtualHuman">
+    <rdfs:label xml:lang="en">Virtual Human</rdfs:label>
+    <skos:definition xml:lang="en">A computer-created Object that has a human appearance when rendered but is not a Digitised Human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Duty">
+    <rdfs:label xml:lang="en">Duty</rdfs:label>
+    <skos:definition xml:lang="en">A moral or legal obligation to act or behave.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Duty"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Execute">
+    <rdfs:label xml:lang="en">Execute</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Process execute the conditions of a non-executable Contract.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Execute"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Rules">
+    <rdfs:label xml:lang="en">Rules</rdfs:label>
+    <skos:definition xml:lang="en">An Item expressing the terms and conditions under which a Process can perform Action in an M-Instance or M-Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Rules"/>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc">
+    <rdfs:label xml:lang="en">Ontology of MMM-ARC V1.2</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc"/>
+    <owl:versionInfo>1.2</owl:versionInfo>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/"/>
+    <rdfs:comment xml:lang="en">Specified by MMM-ARC V1.2, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MUActuate">
+    <rdfs:label xml:lang="en">MU-Actuate</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Device present an Item available at a Device to a U-Location as Media with a Spatial Attitude.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MUActuate"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Blockchain">
+    <rdfs:label xml:lang="en">Blockchain</rdfs:label>
+    <skos:definition xml:lang="en">A shared immutable ledger stored on a peer-to-peer network of computers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Oracle">
+    <rdfs:label xml:lang="en">Oracle</rdfs:label>
+    <skos:definition xml:lang="en">A Process providing information from a U-Environment to a Blockchain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Process"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Oracle"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Register">
+    <rdfs:label xml:lang="en">Register</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service grant selected Processes of a human the Rights to perform Actions in the M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Register"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Account">
+    <rdfs:label xml:lang="en">Account</rdfs:label>
+    <skos:definition xml:lang="en">An Item that uniquely references a human Registered on the M-Instance managing the Account.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Account"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#NonFungibleToken">
+    <rdfs:label xml:lang="en">Non-Fungible Token</rdfs:label>
+    <skos:definition xml:lang="en">(NFT) A unique digital identifier of an Asset that: - Cannot be copied (i.e., a copy is known to be a copy), substituted, or subdivided.- Is recorded in a digital ledger. - Is used to certify Object authenticity and ownership.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseProcess">
+    <rdfs:label xml:lang="en">Metaverse Process</rdfs:label>
+    <skos:definition xml:lang="en">The instance of a program being executed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Program">
+    <rdfs:label xml:lang="en">Program</rdfs:label>
+    <skos:definition xml:lang="en">An Item containing executable code, e.g., application program.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#HumanObject">
+    <rdfs:label xml:lang="en">Human Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object representing a human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaversePlatformLayer">
+    <rdfs:label xml:lang="en">Metaverse Platform Layer</rdfs:label>
+    <skos:definition xml:lang="en">The set of Services, such as content creation, content discovery, and content access functions that enable an M-Instance to operate.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Privacy">
+    <rdfs:label xml:lang="en">Privacy</rdfs:label>
+    <skos:definition xml:lang="en">The Rights of a User to keep their Personal Profile secret.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Privacy"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseEnablingServiceLayer">
+    <rdfs:label xml:lang="en">Metaverse Enabling Service Layer</rdfs:label>
+    <skos:definition xml:lang="en">The set of Services such as payment, security, identity, privacy, etc. that enable operation of an M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseProfile">
+    <rdfs:label xml:lang="en">Metaverse Profile</rdfs:label>
+    <skos:definition xml:lang="en">A recognised subset of Technologies specified by MMM-ARC and MMM-TEC.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseProfile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseOperator">
+    <rdfs:label xml:lang="en">Metaverse Operator</rdfs:label>
+    <skos:definition xml:lang="en">The entity overseeing the operation of an M-Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseOperator"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseInfrastructureLayer">
+    <rdfs:label xml:lang="en">Metaverse Infrastructure Layer</rdfs:label>
+    <skos:definition xml:lang="en">The set of functions such as network, transport, storage, and (cloud, edge) processing that enable an M-Instance to operate.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Identifier">
+    <rdfs:label xml:lang="en">Identifier</rdfs:label>
+    <skos:definition xml:lang="en">An Item that uniquely references an Item or a Process in an M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Identifier"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Hide">
+    <rdfs:label xml:lang="en">Hide</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service make the ID of an Item unavailable and provide OutRights, e.g., to make the ID available again.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Hide"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MMEmbed">
+    <rdfs:label xml:lang="en">MM-Embed</rdfs:label>
+    <skos:definition xml:lang="en">The Composite Action of requesting that a Service MM-Add and MM-Enable an Item either located at a Service or at an M-Location at a destination M-Location with a Spatial Attitude and provide OutRights to Act on the MM-Embedded Item.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MMEmbed"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Universe">
+    <rdfs:label xml:lang="en">Universe</rdfs:label>
+    <skos:definition xml:lang="en">The physical world.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Universe"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Authenticate">
+    <rdfs:label xml:lang="en">Authenticate</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service confirm that an Item is what it claims to be.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Authenticate"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Coordinates">
+    <rdfs:label xml:lang="en">Coordinates</rdfs:label>
+    <skos:definition xml:lang="en">A set of numbers used to represent a Position in an M-Instance using a coordinate system.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#TrustLessSystem">
+    <rdfs:label xml:lang="en">Trust-less system</rdfs:label>
+    <skos:definition xml:lang="en">A system allowing a User to make reliable Transactions without trusting or knowing the parties the User makes Transactions with.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TrustLessSystem"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Modify">
+    <rdfs:label xml:lang="en">Modify</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service produce a new Item from an existing Item by providing new Data and Metadata with the OutRights to further Act on the new Item.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Modify"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#InformationAndCommunicationTechnologies">
+    <rdfs:label xml:lang="en">Information and Communication Technologies</rdfs:label>
+    <skos:definition xml:lang="en">(ICT) Technologies that enable the processing and distribution of information via the network.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#InformationAndCommunicationTechnologies"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Sensor">
+    <rdfs:label xml:lang="en">Sensor</rdfs:label>
+    <skos:definition xml:lang="en">The component of a Device able to capture information from the Universe and convert it into Data and Metadata.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Process"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SocialAttitude">
+    <rdfs:label xml:lang="en">Social Attitude</rdfs:label>
+    <skos:definition xml:lang="en">A Personal Status Factor representing the internal state of an Entity related to the way it intends to position itself vis-à-vis the Context, e.g., “Respectful”, “Confrontational”, “Soothing”..</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Profile">
+    <rdfs:label xml:lang="en">Profile</rdfs:label>
+    <skos:definition xml:lang="en">A set of base standards and/or their subsets.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#HapticInterface">
+    <rdfs:label xml:lang="en">Haptic Interface</rdfs:label>
+    <skos:definition xml:lang="en">A communication pathway that allows a human to interact with an M-Instance through bodily movements and sensations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#HapticInterface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Data">
+    <rdfs:label xml:lang="en">Data</rdfs:label>
+    <skos:definition xml:lang="en">Information represented in digital form.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Stream">
+    <rdfs:label xml:lang="en">Stream</rdfs:label>
+    <skos:definition xml:lang="en">An Item made by a continuous temporal flow of Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Stream"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Event">
+    <rdfs:label xml:lang="en">Event</rdfs:label>
+    <skos:definition xml:lang="en">An Item that includes selected Entities at an M-Location and their Animations during a period.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Event"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Resolve">
+    <rdfs:label xml:lang="en">Resolve</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service forward a Request-Action or a Response-Action to a Resolution Service in another M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Resolve"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MMEnable">
+    <rdfs:label xml:lang="en">MM-Enable</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service accept requests to MM-Send selected Entities MM-Added at an M-Location or to MM-Embed those selected Entities at a destination M-Location and provide OutRights to act on the M-Entities.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MMEnable"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#RequestAction">
+    <rdfs:label xml:lang="en">Request-Action</rdfs:label>
+    <skos:definition xml:lang="en">An Item of the request to a Process to perform an Action.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Inform">
+    <rdfs:label xml:lang="en">Inform</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service provide information about an Item or Process, such as the Metadata of an Item.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Inform"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#UniverseMetaverseMap">
+    <rdfs:label xml:lang="en">Universe-Metaverse Map</rdfs:label>
+    <skos:definition xml:lang="en">An Item containing a structure establishing a correspondence between U-Locations with M-Locations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#UniverseMetaverseMap"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MUEmbed">
+    <rdfs:label xml:lang="en">MU-Embed</rdfs:label>
+    <skos:definition xml:lang="en">The Composite Action of requesting that: 1. A Service MM-Send selected Entities Embedded at an M-Location to a Device. 2. The Device MU-Actuate the Item received at a U-Location with a Spatial Attitude.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SpeechInterface">
+    <rdfs:label xml:lang="en">Speech Interface</rdfs:label>
+    <skos:definition xml:lang="en">A communication pathway that allows a human to interact with an M-Instance using spoken language.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SpeechInterface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#VisualInterface">
+    <rdfs:label xml:lang="en">Visual Interface</rdfs:label>
+    <skos:definition xml:lang="en">A communication pathway that allows a human to interact with an M-Instance through bodily movements and visual messages.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#VisualInterface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Orientation">
+    <rdfs:label xml:lang="en">Orientation</rdfs:label>
+    <skos:definition xml:lang="en">An Item representing an Object’s orientation, velocity, and acceleration.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#PointOfView">
+    <rdfs:label xml:lang="en">Point of View</rdfs:label>
+    <skos:definition xml:lang="en">The Spatial Attitude of a Persona watching an Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SenseOfAgency">
+    <rdfs:label xml:lang="en">Sense of Agency</rdfs:label>
+    <skos:definition xml:lang="en">The subjective awareness of being able to decide, execute, and control one's own actions in an M-Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SenseOfAgency"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Validate">
+    <rdfs:label xml:lang="en">Validate</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service verify that a Process has the Rights to perform or request a Process to perform an Action on an Item.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Validate"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Post">
+    <rdfs:label xml:lang="en">Post</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Marketplace include an Asset to its repertory of Assets.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Post"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Conversion">
+    <rdfs:label xml:lang="en">Conversion</rdfs:label>
+    <skos:definition xml:lang="en">The process of Modifying the Data of an Item according to a provided Data Qualifier.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Conversion"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#BasicScene">
+    <rdfs:label xml:lang="en">Basic Scene</rdfs:label>
+    <skos:definition xml:lang="en">A hierarchical Composition of Objects having Spatial Attitudes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Scene"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Author">
+    <rdfs:label xml:lang="en">Author</rdfs:label>
+    <skos:definition xml:lang="en">The Action of Calling a Service to obtain an Item with associated OutRights to Act on the Item.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Author"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DecentralisedFinance">
+    <rdfs:label xml:lang="en">Decentralised Finance</rdfs:label>
+    <skos:definition xml:lang="en">(DeFi) A financial technology based on a secure infrastructure of distributed ledgers like those used by crypto currencies.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedFinance"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SocialGraph">
+    <rdfs:label xml:lang="en">Social Graph</rdfs:label>
+    <skos:definition xml:lang="en">A representation of a User’s network of connections with Items, M-Locations, and Processes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#AudioVisualObject">
+    <rdfs:label xml:lang="en">Audio-Visual Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object whose rendering has both Audio and Visual perceptibility attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Object"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#UserKeys">
+    <rdfs:label xml:lang="en">User Keys</rdfs:label>
+    <skos:definition xml:lang="en">The pair of public and private keys where the public key is used to encrypt, and the private key is used to both encrypt and decrypt Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#UserKeys"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#FunctionalRequirement">
+    <rdfs:label xml:lang="en">Functional Requirement</rdfs:label>
+    <skos:definition xml:lang="en">A Functionality that is expected to be provided by an entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Rights">
+    <rdfs:label xml:lang="en">Rights</rdfs:label>
+    <skos:definition xml:lang="en">An Item expressing the authorisation of a Process to perform Actions on Items at M-Locations during a Time and the Rights Level.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Rights"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseTool">
+    <rdfs:label xml:lang="en">Metaverse Tool</rdfs:label>
+    <skos:definition xml:lang="en">A Technology or group of Technologies enabling an M-Instance to provide a Functionality.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseTool"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#PersonalStatus">
+    <rdfs:label xml:lang="en">Personal Status</rdfs:label>
+    <skos:definition xml:lang="en">An Item representing the information internal to a User that characterises their behaviour.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#AutonomousObject">
+    <rdfs:label xml:lang="en">Autonomous Object</rdfs:label>
+    <skos:definition xml:lang="en">A Virtual Object animated by a Process giving it the ability to act (e.g., move, speak, respond, execute) with a degree of autonomy.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#ActivityData">
+    <rdfs:label xml:lang="en">Activity Data</rdfs:label>
+    <skos:definition xml:lang="en">An Item containing the record of all the Process Actions made by a Process.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActivityData"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SenseOfPresence">
+    <rdfs:label xml:lang="en">Sense of Presence</rdfs:label>
+    <skos:definition xml:lang="en">The feeling of being in an M-Instance with other Digital Humans for real.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SenseOfPresence"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MInstance">
+    <rdfs:label xml:lang="en">M-Instance</rdfs:label>
+    <skos:definition xml:lang="en">An implementation of the MMM-ARC and MMM-TEC Technical Specification.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstance"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Track">
+    <rdfs:label xml:lang="en">Track</rdfs:label>
+    <skos:definition xml:lang="en">The Composite Action of requesting that a Service: 1. MM-Embed a Model at an M-Location with a Spatial Attitude. 2. MU-Animate the Model MM-Embedded at an M-Location. 3. MU-Embed specified Entities at the M-Location to a U-Location.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#App">
+    <rdfs:label xml:lang="en">App</rdfs:label>
+    <skos:definition xml:lang="en">An application-specific Program executed on a Device.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Process"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#App"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Interface">
+    <rdfs:label xml:lang="en">Interface</rdfs:label>
+    <skos:definition xml:lang="en">A communication pathway enabling systems to interact.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Interface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Identify">
+    <rdfs:label xml:lang="en">Identify</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service produce an Item from Data &amp; Metadata.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Identify"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#PersonalProfile">
+    <rdfs:label xml:lang="en">Personal Profile</rdfs:label>
+    <skos:definition xml:lang="en">An Item containing a human's Personal Data submitted when Registering with an M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PersonalProfile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Persona">
+    <rdfs:label xml:lang="en">Persona</rdfs:label>
+    <skos:definition xml:lang="en">A Model representing a human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Persona"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SelfSovereignUserIdentifier">
+    <rdfs:label xml:lang="en">Self-Sovereign User Identifier</rdfs:label>
+    <skos:definition xml:lang="en">A Decentralised Identifier derived from the human’s Public Key owned and managed directly by the human based on the knowledge of their own Private Key, e.g., stored in the Crypto Wallet enabled by the Blockchain underpinning the M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SelfSovereignUserIdentifier"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SmartContract">
+    <rdfs:label xml:lang="en">Smart Contract</rdfs:label>
+    <skos:definition xml:lang="en">A Program stored on a Blockchain that runs when activated by an external entity, e.g., a User or another Smart Contract.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Contract"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SmartContract"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#UMEmbed">
+    <rdfs:label xml:lang="en">UM-Embed</rdfs:label>
+    <skos:definition xml:lang="en">The Composite Action of a User requesting: 1. A Device to:1.1.UM-Capture a scene at U-Location. 1.2.MM-Send Data and Device-provided Metadata to a User. 2. A Service to: 2.1.Identify an Item from UM-Sent Data and Metadata. 2.2.MM-Embed the Item at an M-Location with a Spatial Attitude.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MUSend">
+    <rdfs:label xml:lang="en">MU-Send</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Process transmit an Item to a Device or store an Item at an Address.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MUSend"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SpeechObject">
+    <rdfs:label xml:lang="en">Speech Object</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of a sound emitted by the vocal tract of a human or generated by a computer with similar audio characteristics.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Transaction">
+    <rdfs:label xml:lang="en">Transaction</rdfs:label>
+    <skos:definition xml:lang="en">An Item representing: - The Amount, the WalletID and the Rights on an Asset of a User transferring Rights to another User (Sender). - The Amount, the WalletID and the Rights on on the Asset of another User receiving the Rights (Receiver). - Optionally the Amount and the WalletID of the Service Provider facilitating/enabling the Transaction.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Transaction"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Avatar">
+    <rdfs:label xml:lang="en">Avatar</rdfs:label>
+    <skos:definition xml:lang="en">A digital representation of a real or fictitious human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#ULocation">
+    <rdfs:label xml:lang="en">U-Location</rdfs:label>
+    <skos:definition xml:lang="en">An Item representing a region of the Universe with Space-Time attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ULocation"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseOperationModel">
+    <rdfs:label xml:lang="en">Metaverse Operation Model</rdfs:label>
+    <skos:definition xml:lang="en">The components and sequence of steps involved in an M-Instance providing Functionalities.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseOperationModel"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Rendering">
+    <rdfs:label xml:lang="en">Rendering</rdfs:label>
+    <skos:definition xml:lang="en">The process of making an Item perceptible by human senses.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#PersonalData">
+    <rdfs:label xml:lang="en">Personal Data</rdfs:label>
+    <skos:definition xml:lang="en">An Item containing a human’s Personal Profile, Activity Data of their Users, and Personae.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PersonalData"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Authoring">
+    <rdfs:label xml:lang="en">Authoring</rdfs:label>
+    <skos:definition xml:lang="en">A Service enabling the creation of Items.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Process"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#CryptoWallet">
+    <rdfs:label xml:lang="en">Crypto Wallet</rdfs:label>
+    <skos:definition xml:lang="en">Software or hardware holding the Public and Private Keys of a User to enable them to make Transactions by accessing their Account on a Blockchain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Wallet"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#CryptoWallet"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseManager">
+    <rdfs:label xml:lang="en">Metaverse Manager</rdfs:label>
+    <skos:definition xml:lang="en">The entity overseeing the operation of an M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseManager"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#VirtualObject">
+    <rdfs:label xml:lang="en">Virtual Object</rdfs:label>
+    <skos:definition xml:lang="en">A computer-generated Object that is not a Digitised Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseInteroperability">
+    <rdfs:label xml:lang="en">Metaverse Interoperability</rdfs:label>
+    <skos:definition xml:lang="en">The ability of M-Instance A to use data from and as intended by M-Instance B . Interoperability can be Direct or Mediated by a Conversion Service.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseInteroperability"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Amount">
+    <rdfs:label xml:lang="en">Amount</rdfs:label>
+    <skos:definition xml:lang="en">A number expressing a Value in a Currency.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaversePartner">
+    <rdfs:label xml:lang="en">Metaverse Partner</rdfs:label>
+    <skos:definition xml:lang="en">A User participating in activities of a Metaverse Operator (i.e., a business customer of an Operator)</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaversePartner"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Metadata">
+    <rdfs:label xml:lang="en">Metadata</rdfs:label>
+    <skos:definition xml:lang="en">Data about Data, e.g., of a human, a Process, or an Item.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Value">
+    <rdfs:label xml:lang="en">Value</rdfs:label>
+    <skos:definition xml:lang="en">An Amount and the Currency with which the Amount is expressed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Value"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseExperienceLayer">
+    <rdfs:label xml:lang="en">Metaverse Experience Layer</rdfs:label>
+    <skos:definition xml:lang="en">The set of functions, such as Devices, that generate Experiences.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#FungibleToken">
+    <rdfs:label xml:lang="en">Fungible Token</rdfs:label>
+    <skos:definition xml:lang="en">A representation of an Asset that is interchangeable with other Assets of the same type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Convert">
+    <rdfs:label xml:lang="en">Convert</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service Modify an Item according to a provided Data Qualifier.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Convert"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#User">
+    <rdfs:label xml:lang="en">User</rdfs:label>
+    <skos:definition xml:lang="en">A Process representing a Registered human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Process"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#User"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#UMSend">
+    <rdfs:label xml:lang="en">UM-Send</rdfs:label>
+    <skos:definition xml:lang="en">The Action of a Device acquiring Data &amp; Metadata from an Address.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#UMSend"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#VisualObject">
+    <rdfs:label xml:lang="en">Visual Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object perceptible by a visual device or visible to a human when rendered.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Object"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Actuator">
+    <rdfs:label xml:lang="en">Actuator</rdfs:label>
+    <skos:definition xml:lang="en">The component of a Device able to convert Data into information for the Universe</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Process"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Actuator"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseActuator">
+    <rdfs:label xml:lang="en">Metaverse Actuator</rdfs:label>
+    <skos:definition xml:lang="en">A component of a Device able to MU-Embed an Item to a U-Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DataQualifier">
+    <rdfs:label xml:lang="en">Data Qualifier</rdfs:label>
+    <skos:definition xml:lang="en">Data about Data designed for use by a Machine.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Interpret">
+    <rdfs:label xml:lang="en">Interpret</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service provide interpretations of an InItem, such as translation or extraction of Personal Status.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Interpret"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#UMCapture">
+    <rdfs:label xml:lang="en">UM-Capture</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Device capture Media from a scene at a U-Location.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#UMCapture"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DigitalHuman">
+    <rdfs:label xml:lang="en">Digital Human</rdfs:label>
+    <skos:definition xml:lang="en">Either a Digitised or a Virtual Human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SpatialAttitude">
+    <rdfs:label xml:lang="en">Spatial Attitude</rdfs:label>
+    <skos:definition xml:lang="en">An Item representing the Position and Orientation of an Object, and their velocities and accelerations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#UniverseLocation">
+    <rdfs:label xml:lang="en">Universe Location</rdfs:label>
+    <skos:definition xml:lang="en">(U-Location) A region of the Universe with Space-Time attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Certification">
+    <rdfs:label xml:lang="en">Certification</rdfs:label>
+    <skos:definition xml:lang="en">The attestation that a Process or Item has specified characteristics.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Certification"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Address">
+    <rdfs:label xml:lang="en">Address</rdfs:label>
+    <skos:definition xml:lang="en">The URL of a storage facility.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MMSend">
+    <rdfs:label xml:lang="en">MM-Send</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Process forward an Item or Data/Metadata to a Process with appropriate Rights to act on Item or Data/Metadata.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MMSend"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Registration">
+    <rdfs:label xml:lang="en">Registration</rdfs:label>
+    <skos:definition xml:lang="en">The process whereby a human provides a subset of Personal Data to an M-Instance/Environment to obtain an Account and be authorised to deploy their Processes and Personae.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DataFormat">
+    <rdfs:label xml:lang="en">Data Format</rdfs:label>
+    <skos:definition xml:lang="en">The syntax and semantics of Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Entitlement">
+    <rdfs:label xml:lang="en">Entitlement</rdfs:label>
+    <skos:definition xml:lang="en">The state of a User having certain Rights in an M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Level">
+    <rdfs:label xml:lang="en">Level</rdfs:label>
+    <skos:definition xml:lang="en">A type of Right, currently Internal (granted at Registration Time), Acquired (by Process Activity), Granted (by another Process).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseIndustry">
+    <rdfs:label xml:lang="en">Metaverse Industry</rdfs:label>
+    <skos:definition xml:lang="en">The collection of players that support the design, development, deployment, operation, and content and service provisioning to Metaverse Instances.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseIndustry"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DigitisedObject">
+    <rdfs:label xml:lang="en">Digitised Object</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of an object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseEcosystem">
+    <rdfs:label xml:lang="en">Metaverse Ecosystem</rdfs:label>
+    <skos:definition xml:lang="en">The ensemble of entities and rules ensuring that Metaverse Instances operate in the interest of Metaverse Stakeholders.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SenseOfEmbodiment">
+    <rdfs:label xml:lang="en">Sense of Embodiment</rdfs:label>
+    <skos:definition xml:lang="en">The engagement of senses to form a complete M-Instance Experience.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SenseOfEmbodiment"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MMDisable">
+    <rdfs:label xml:lang="en">MM-Disable</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service stop MM-Enabling selected Items Embedded at an M-Location and provide OutRights to Act on the MM-Disabled Entities.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MMDisable"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseInstance">
+    <rdfs:label xml:lang="en">Metaverse Instance</rdfs:label>
+    <skos:definition xml:lang="en">(M-Instance) A set of Processes providing some or all the following functions: 1. To sense data from U-Locations.2. To process the sensed data and produce Data. 3. To produce one or more M-Environments populated by Objects that can be either digitised or virtual, the latter with or without autonomy. 4. To process Objects from the M-Instance or potentially from other M-Instances to affect U- and/or M-Environments using Objects in ways that are: 4.1.Consistent with the goals set for the M-Instance. 4.2.Effected within the capabilities of the M-Instance. 4.3.Complying with the Rules set for the M-Instance and applicable laws.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Interoperability">
+    <rdfs:label xml:lang="en">Interoperability</rdfs:label>
+    <skos:definition xml:lang="en">The ability of an M-Instance to exchange and make use of the data of another M-Instance as intended by the latter M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DigitisedHuman">
+    <rdfs:label xml:lang="en">Digitised Human</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of a human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Media">
+    <rdfs:label xml:lang="en">Media</rdfs:label>
+    <skos:definition xml:lang="en">Data that is: 1. acquired by a Device sensor whose rendering can be perceived by a human. 2. Can be presented and perceived by a human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Ledger">
+    <rdfs:label xml:lang="en">Ledger</rdfs:label>
+    <skos:definition xml:lang="en">An Item containing a list of Transactions involving Assets.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseStakeholder">
+    <rdfs:label xml:lang="en">Metaverse Stakeholder</rdfs:label>
+    <skos:definition xml:lang="en">An entity performing a function aimed at achieving a goal in an M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseStakeholder"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#ProfileLevel">
+    <rdfs:label xml:lang="en">Profile Level</rdfs:label>
+    <skos:definition xml:lang="en">A subdivision of a Profile indicating the completeness of the user experience provided by the Profile.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DecentralisedAutonomousOrganisation">
+    <rdfs:label xml:lang="en">Decentralised Autonomous Organisation</rdfs:label>
+    <skos:definition xml:lang="en">(DAO) An organisation without centralised leadership, where the main governing rules are typically encoded by means of a Smart Contract.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedAutonomousOrganisation"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Asset">
+    <rdfs:label xml:lang="en">Asset</rdfs:label>
+    <skos:definition xml:lang="en">An Item that may be the object of a Transaction. It may be MM-Embedded at an M-Location or Posted to a Service.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Asset"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Provenance">
+    <rdfs:label xml:lang="en">Provenance</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type containing the list of all Transactions executed on an Asset, first and last included.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Provenance"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Device">
+    <rdfs:label xml:lang="en">Device</rdfs:label>
+    <skos:definition xml:lang="en">Equipment enabling: - A U-Environment to interact with an M-Instance and/or- An M-Instance to interact with a U-Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Device"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#AudioObject">
+    <rdfs:label xml:lang="en">Audio Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object perceptible by a hearing device or audible to a human when rendered.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Object"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MMAdd">
+    <rdfs:label xml:lang="en">MM-Add</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service add an Item at an M-Location with a Spatial Attitude and provide OutRights to Act on the MM-Added Item.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MMAdd"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DecentralisedUserIdentifier">
+    <rdfs:label xml:lang="en">Decentralised User Identifier</rdfs:label>
+    <skos:definition xml:lang="en">An Identifier that enables the verifiable association with a human without requiring a centralised registry.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedUserIdentifier"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#SpaceTime">
+    <rdfs:label xml:lang="en">Space-Time</rdfs:label>
+    <skos:definition xml:lang="en">An Item representing the combined digital representation of space and time.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#ObjectType">
+    <rdfs:label xml:lang="en">Object Type</rdfs:label>
+    <skos:definition xml:lang="en">One of Audio, Visual, Haptic, Olfaction, and Gustation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Emotion">
+    <rdfs:label xml:lang="en">Emotion</rdfs:label>
+    <skos:definition xml:lang="en">The representation of a User’s Personal Status that results from its interaction with an environment, such as “Angry”, “Sad”, “Determined”.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DecentralisedSystem">
+    <rdfs:label xml:lang="en">Decentralised System</rdfs:label>
+    <skos:definition xml:lang="en">A set of dApps enabling a group of Users to make decisions without a centralised entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedSystem"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#CompositeObject">
+    <rdfs:label xml:lang="en">Composite Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object that includes more than one Object Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#ResponseAction">
+    <rdfs:label xml:lang="en">Response-Action</rdfs:label>
+    <skos:definition xml:lang="en">An Item containing the response of a Process to a Request-Action.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MMAnimate">
+    <rdfs:label xml:lang="en">MM-Animate</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service change the features of a Model MM-Embedded at an M-Location with a Stream and provide the OutRights to Act on the MM-Animated Item.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MMAnimate"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MLocation">
+    <rdfs:label xml:lang="en">M-Location</rdfs:label>
+    <skos:definition xml:lang="en">A region of an M-Instance with Space-Time attributes that is exposed as further subdivided.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MLocation"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Transact">
+    <rdfs:label xml:lang="en">Transact</rdfs:label>
+    <skos:definition xml:lang="en">The Action of a User 1 (“sender”) requesting that a Service: 1. Assign Rights on an Asset to User2 (“receiver”). 2. Cause: 2.1.Wallet1 of User1 to be increased by Value1. 2.2.Wallet2 of User2 to be decreased by Value2. 2.3.Wallet3 of the Service enabling/facilitating the Transaction to be increased by Value3 (optionally).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Transact"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#TechnologyProfile">
+    <rdfs:label xml:lang="en">Technology Profile</rdfs:label>
+    <skos:definition xml:lang="en">The set of Technologies offered by a Metaverse Profile.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Governance">
+    <rdfs:label xml:lang="en">Governance</rdfs:label>
+    <skos:definition xml:lang="en">The action or manner of directing and controlling actors of the Metaverse Ecosystem.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Governance"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Message">
+    <rdfs:label xml:lang="en">Message</rdfs:label>
+    <skos:definition xml:lang="en">An Item containing application-specific Data MM-Sent by a Source Process to a Destination Process.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Message"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MEnvironment">
+    <rdfs:label xml:lang="en">M-Environment</rdfs:label>
+    <skos:definition xml:lang="en">An administratively identified subset of an M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MEnvironment"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DataMdata">
+    <rdfs:label xml:lang="en">DataMdata</rdfs:label>
+    <skos:definition xml:lang="en">The combination of Data and Metadata that is not (yet) an Item.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#HapticObject">
+    <rdfs:label xml:lang="en">Haptic Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object with the haptic features of an object able to be rendered to provide haptic sensations in a human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Discover">
+    <rdfs:label xml:lang="en">Discover</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service provide information about Items or Processes satisfying the conditions expressed in the request.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Discover"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DecentralisedApplication">
+    <rdfs:label xml:lang="en">Decentralised Application</rdfs:label>
+    <skos:definition xml:lang="en">(dApp) A Process that runs on a decentralised computing system.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedApplication"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#FunctionalProfile">
+    <rdfs:label xml:lang="en">Functional Profile</rdfs:label>
+    <skos:definition xml:lang="en">The set of Functionalities offered by a Metaverse Profile.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Capabilities">
+    <rdfs:label xml:lang="en">Capabilities</rdfs:label>
+    <skos:definition xml:lang="en">(E-Capabilities) An Item expressing the capabilities of an M-Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Capabilities"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#UMAnimate">
+    <rdfs:label xml:lang="en">UM-Animate</rdfs:label>
+    <skos:definition xml:lang="en">The Composite Action of a User requesting: 1. A Device to1.1.UM-Capture an animation stream extracted from a scene at a U-Location. 1.2.UM-Send the animation stream and Metadata to a User. 2. A Service to Identify the Animation Stream. 3. A Service to MM-Animate the Model MM-Embedded at the M-Location using the Animation Stream.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#BrainComputerInterface">
+    <rdfs:label xml:lang="en">Brain-Computer Interface</rdfs:label>
+    <skos:definition xml:lang="en">(BCI) A communication pathway that allows a human to interact with an M-Instance by sensing and processing the electrical activity of the brain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BrainComputerInterface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Representation">
+    <rdfs:label xml:lang="en">Representation</rdfs:label>
+    <skos:definition xml:lang="en">Data in an M-Instance representing an entity of a U-Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Position">
+    <rdfs:label xml:lang="en">Position</rdfs:label>
+    <skos:definition xml:lang="en">The Coordinates of a point in a Metaverse Environment using a Coordinate system.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#MetaverseTechnology">
+    <rdfs:label xml:lang="en">Metaverse Technology</rdfs:label>
+    <skos:definition xml:lang="en">A structured application of scientific and/or technical methods that supports a Functionality.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseTechnology"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Currency">
+    <rdfs:label xml:lang="en">Currency</rdfs:label>
+    <skos:definition xml:lang="en">A medium of exchange enabling Transactions.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#DigitalObject">
+    <rdfs:label xml:lang="en">Digital Object</rdfs:label>
+    <skos:definition xml:lang="en">A Digitised or a Virtual Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Change">
+    <rdfs:label xml:lang="en">Change</rdfs:label>
+    <skos:definition xml:lang="en">The Action of requesting that a Service modify the Rights of a User and provide OutRights, e.g., to further Change the Rights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Time">
+    <rdfs:label xml:lang="en">Time</rdfs:label>
+    <skos:definition xml:lang="en">An Item representing the measure of time.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#ConnectedAutonomousVehicle">
+    <rdfs:label xml:lang="en">Connected Autonomous Vehicle</rdfs:label>
+    <skos:definition xml:lang="en">(CAV) A vehicle able to autonomously reach a U-Location by using its own sensing and processing capabilities to generate an M-Instance, sharing its M-Instance with other CAVs and issuing actuation commands to its Motion Actuation Subsystem.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Wallet">
+    <rdfs:label xml:lang="en">Wallet</rdfs:label>
+    <skos:definition xml:lang="en">A container of Values.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Wallet"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Scene">
+    <rdfs:label xml:lang="en">Scene</rdfs:label>
+    <skos:definition xml:lang="en">A hierarchical Composition of Objects and Scenes having Spatial Attitudes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Process">
+    <rdfs:label xml:lang="en">Process</rdfs:label>
+    <skos:definition xml:lang="en">An instance of a Program running in a Device or in the computing platform underpinning an M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Process"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item">
+    <rdfs:label xml:lang="en">Item</rdfs:label>
+    <skos:definition xml:lang="en">Data and Metadata supported and identified by an M-Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Action">
+    <rdfs:label xml:lang="en">Action</rdfs:label>
+    <skos:definition xml:lang="en">A Functionality provided by a Process.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Object">
+    <rdfs:label xml:lang="en">Object</rdfs:label>
+    <skos:definition xml:lang="en">An Item with at least one of Audio, Visual, or Haptic perceptibility attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Contract">
+    <rdfs:label xml:lang="en">Contract</rdfs:label>
+    <skos:definition xml:lang="en">An Item expressing terms and conditions or a Program that is activated when terms and conditions are met.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/arc/v1-2/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM3/V1.2/mmm-arc#Item"/>
+  </owl:Class>
+</rdf:RDF>

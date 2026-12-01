@@ -1,4 +1,4 @@
-r"""The ontology of XRV-LTP V1.0 (2026-11-29, the author: "XRV-LTP must have a broad ontology. it is all of Hollywood"; "the P of LTP stands for Performance. That is the
+r"""The ontology of XRV-LTP V1.0 (2026-11-29; request: "XRV-LTP must have a broad ontology. it is all of Hollywood"; "the P of LTP stands for Performance. That is the
 target of the ontology"; "Yes, build it").
 
 One list of elements gives the OWL file - xrv.owl in RDF/XML, xrv.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
@@ -9,7 +9,7 @@ Real and Virtual Environment") is the performance as event, close to F31 Perform
 PerformingArtsEvent / TheaterEvent; the Script ("a machine-readable functional description of the entire show performance") is its plan, close to E29 Design or
 Procedure of CIDOC CRM (LRMoo 1.1.1 no longer has F25 Performance Plan); performers, operators and participants are its actors and audience; the XR Venue, its Real and
 Virtual Environments, its place. Those identifiers are referenced (skos:closeMatch, skos:relatedMatch); nothing is copied. MovieLabs' Ontology for Media Creation
-is kept for CAE-ASM (the author).
+is kept for CAE-ASM.
 
 The ontology imports those of MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-PTF V1.0 and MPAI-MMC V2.5 (Personal Status and its Factors), which XRV-LTP references and whose
 Data Types its schemas take (dcterms:requires); Data Types that no ontology covers (AIH Biometric Data and Brainwaves, CVE Light Source, TFA Qualifiers) are

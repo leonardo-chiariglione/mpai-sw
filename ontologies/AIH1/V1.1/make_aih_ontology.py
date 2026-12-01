@@ -1,4 +1,4 @@
-r"""The ontology of AIH-HSP V1.1 (2026-11-29, the author: "build the AIH ontology in the V1.1 version", after the review of its taxonomies).
+r"""The ontology of AIH-HSP V1.1 (2026-11-29; request: "build the AIH ontology in the V1.1 version", after the review of its taxonomies).
 
 One list of elements gives the OWL file - aih.owl in RDF/XML, aih.ttl the same in Turtle - and the HTML of the chapter "Ontology" of the Technical Specification, so
 that they say the same thing. Built as the ontology of MPAI-AIF V3.0 (ontologies\AIF\V3.0\make_aif_ontology.py).
@@ -14,7 +14,7 @@ is referenced by its identifier (skos:closeMatch or skos:relatedMatch); nothing 
 """
 import html, os
 
-HOST = 'https://ontologies.mpai.community'                     # as for MPAI-AIF V3.0 (the author, 2026-11-29: the site will exist tomorrow and the author uploads there)
+HOST = 'https://ontologies.mpai.community'                     # as for MPAI-AIF V3.0 (decided on 2026-11-29: the files are uploaded there)
 BASE = HOST + '/AIH1/V1.1/aih#'
 WEB = 'https://mpai.community/standards/mpai-aih/hsp/v1-1/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'

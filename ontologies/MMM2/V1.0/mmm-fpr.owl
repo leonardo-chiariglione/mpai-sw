@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#VisualObject">
+    <rdfs:label xml:lang="en">Visual Object</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of an object captured by an electromagnetic or high-frequency audio signal or a computer-generated or that can be rendered to and perceived by a human eye.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Avatar">
+    <rdfs:label xml:lang="en">Avatar</rdfs:label>
+    <skos:definition xml:lang="en">A rendered Digital Human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Transaction">
+    <rdfs:label xml:lang="en">Transaction</rdfs:label>
+    <skos:definition xml:lang="en">The operation that changes the state of the Account of one or more Users and potentially of the Service enabling the Transaction.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Transaction"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Sense">
+    <rdfs:label xml:lang="en">Sense</rdfs:label>
+    <skos:definition xml:lang="en">Stream from a Device to a Location.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#ObjectModel">
+    <rdfs:label xml:lang="en">Object Model</rdfs:label>
+    <skos:definition xml:lang="en">An Object representing the features of an object that can be Animated by a Stream.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DecentralisedFinance">
+    <rdfs:label xml:lang="en">Decentralised Finance</rdfs:label>
+    <skos:definition xml:lang="en">(DeFi) A financial technology based on a secure infrastructure of distributed ledgers like those used by crypto currencies.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedFinance"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DecentralisedUserIdentifier">
+    <rdfs:label xml:lang="en">Decentralised User Identifier</rdfs:label>
+    <skos:definition xml:lang="en">An Identifier that enables the verifiable association with a User without requiring a centralised registry.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedUserIdentifier"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Scene">
+    <rdfs:label xml:lang="en">Scene</rdfs:label>
+    <skos:definition xml:lang="en">A dynamic composition of Objects described by Time and Spatial Attitudes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#TrustLessSystem">
+    <rdfs:label xml:lang="en">Trust-less system</rdfs:label>
+    <skos:definition xml:lang="en">A system allowing a User to make reliable Transactions without trusting or knowing the parties the User makes Transactions with.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TrustLessSystem"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Time">
+    <rdfs:label xml:lang="en">Time</rdfs:label>
+    <skos:definition xml:lang="en">Data represented by YYYY/MM/DDThh:mm:ss.SSS. Any of Y, M, D, h, m, s, and S are represented by a decimal digit. T is a separator.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Persona">
+    <rdfs:label xml:lang="en">Persona</rdfs:label>
+    <skos:definition xml:lang="en">The Model of a Digital Human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Persona"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SpeechInterface">
+    <rdfs:label xml:lang="en">Speech Interface</rdfs:label>
+    <skos:definition xml:lang="en">A communication pathway that allows a human to interact with a Metaverse Instance using spoken language.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SpeechInterface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#PersonalStatus">
+    <rdfs:label xml:lang="en">Personal Status</rdfs:label>
+    <skos:definition xml:lang="en">The representation of the information internal to a User characterising their behaviour.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Location">
+    <rdfs:label xml:lang="en">Location</rdfs:label>
+    <skos:definition xml:lang="en">An Identifiable portion of a Metaverse Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Render">
+    <rdfs:label xml:lang="en">Render</rdfs:label>
+    <skos:definition xml:lang="en">Make perceptible an Entity and surrounding Objects at a Location.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Render"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#HapticObject">
+    <rdfs:label xml:lang="en">Haptic Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object with the haptic features of an object able to be rendered to provide haptic sensations in a human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Address">
+    <rdfs:label xml:lang="en">Address</rdfs:label>
+    <skos:definition xml:lang="en">A URL.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Post">
+    <rdfs:label xml:lang="en">Post</rdfs:label>
+    <skos:definition xml:lang="en">Set or modify Asset-related Metadata to an Entity, and optionally submit an Asset to a Marketplace.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Post"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DecentralisedSystem">
+    <rdfs:label xml:lang="en">Decentralised System</rdfs:label>
+    <skos:definition xml:lang="en">A set of dApps enabling a group of Users to make decisions without a centralised entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedSystem"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#UserData">
+    <rdfs:label xml:lang="en">User Data</rdfs:label>
+    <skos:definition xml:lang="en">Data generated by a User while in a Metaverse Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Transact">
+    <rdfs:label xml:lang="en">Transact</rdfs:label>
+    <skos:definition xml:lang="en">Decrease Wallet1 by an Amount, increase Wallet2 by a possibly different Amount, and assign Rights to the holder of Wallet1.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Transact"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#CommonMetaverseSpecifications">
+    <rdfs:label xml:lang="en">Common Metaverse Specifications</rdfs:label>
+    <skos:definition xml:lang="en">(CMS) The collection of standards specifying the technologies enabling Metaverse Interoperability including recognised Profiles.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseFunctionality">
+    <rdfs:label xml:lang="en">Metaverse Functionality</rdfs:label>
+    <skos:definition xml:lang="en">The ability of a Metaverse Instance to perform actions tthat further the goals set by the Metaverse Manager for the Metaverse Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseSpecifications">
+    <rdfs:label xml:lang="en">Metaverse Specifications</rdfs:label>
+    <skos:definition xml:lang="en">(CMS) A collection of standards specifying the technologies enabling Metaverse Interoperability.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Store">
+    <rdfs:label xml:lang="en">Store</rdfs:label>
+    <skos:definition xml:lang="en">Store an Entity at an Address.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Entitlement">
+    <rdfs:label xml:lang="en">Entitlement</rdfs:label>
+    <skos:definition xml:lang="en">The state of a User having certain Rights in a Metaverse Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Environment">
+    <rdfs:label xml:lang="en">Environment</rdfs:label>
+    <skos:definition xml:lang="en">A portion of a Metaverse Instance for which an Account holds.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Rights">
+    <rdfs:label xml:lang="en">Rights</rdfs:label>
+    <skos:definition xml:lang="en">Data expressing the ability of a User to perform an Action on an Asset in a Metaverse Instance or Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Rights"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Data">
+    <rdfs:label xml:lang="en">Data</rdfs:label>
+    <skos:definition xml:lang="en">Information represented in digital form.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseInfrastructureLayer">
+    <rdfs:label xml:lang="en">Metaverse Infrastructure Layer</rdfs:label>
+    <skos:definition xml:lang="en">The set of functions such as network, transport, storage, and (cloud, edge) processing that enable a Metaverse Instance to operate.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Ban">
+    <rdfs:label xml:lang="en">Ban</rdfs:label>
+    <skos:definition xml:lang="en">Disable the Account of a User.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseEcosystem">
+    <rdfs:label xml:lang="en">Metaverse Ecosystem</rdfs:label>
+    <skos:definition xml:lang="en">The ensemble of entities and rules ensuring that Metaverse Instances operate in the interest of Metaverse Stakeholders.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DigitalObject">
+    <rdfs:label xml:lang="en">Digital Object</rdfs:label>
+    <skos:definition xml:lang="en">A Digitised or a Virtual Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#VisualInterface">
+    <rdfs:label xml:lang="en">Visual Interface</rdfs:label>
+    <skos:definition xml:lang="en">A communication pathway that allows a human to interact with a Metaverse Instance through bodily movements and visual messages.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#VisualInterface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Metadata">
+    <rdfs:label xml:lang="en">Metadata</rdfs:label>
+    <skos:definition xml:lang="en">An attribute of Data, e.g., of a User, an Environment, an Object, or a Service.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Metaverse">
+    <rdfs:label xml:lang="en">Metaverse</rdfs:label>
+    <skos:definition xml:lang="en">A collection of digital environments that are implementations of Common Metaverse Specification Profiles; it is populated by Digital Objects that are representations of either real Objects – called Digitised – or computer-generated Objects – called Virtual – or both.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseProcess">
+    <rdfs:label xml:lang="en">Metaverse Process</rdfs:label>
+    <skos:definition xml:lang="en">The instance of a program being executed.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Move">
+    <rdfs:label xml:lang="en">Move</rdfs:label>
+    <skos:definition xml:lang="en">Stream an Entity from Location1 to Location2.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Register">
+    <rdfs:label xml:lang="en">Register</rdfs:label>
+    <skos:definition xml:lang="en">Open an Account with a Metaverse Instance or Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Register"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Value">
+    <rdfs:label xml:lang="en">Value</rdfs:label>
+    <skos:definition xml:lang="en">The decimal number expressing the Currency units of an Amount.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Value"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#AudioObject">
+    <rdfs:label xml:lang="en">Audio Object</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of an object or a computer-generated Object that can be rendered to and perceived by a human ear.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#VirtualObject">
+    <rdfs:label xml:lang="en">Virtual Object</rdfs:label>
+    <skos:definition xml:lang="en">A computer-generated Object that is not a Digitised Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Wallet">
+    <rdfs:label xml:lang="en">Wallet</rdfs:label>
+    <skos:definition xml:lang="en">A container of Currency units.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Wallet"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseIndustry">
+    <rdfs:label xml:lang="en">Metaverse Industry</rdfs:label>
+    <skos:definition xml:lang="en">The collection of players that support the design, development, deployment, operation, and content and service provisioning to Metaverse Instances.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseIndustry"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Provenance">
+    <rdfs:label xml:lang="en">Provenance</rdfs:label>
+    <skos:definition xml:lang="en">The Transactions executed on an Asset starting from the first and including the last.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Provenance"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseState">
+    <rdfs:label xml:lang="en">Metaverse State</rdfs:label>
+    <skos:definition xml:lang="en">The set of values and stored data of a Metaverse Instance at a given time.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseState"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseProfile">
+    <rdfs:label xml:lang="en">Metaverse Profile</rdfs:label>
+    <skos:definition xml:lang="en">A recognised subset of the Functionalities (Functionality Profile) or Technologies (Technology Profile) specified by the Common Metaverse Specifications.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseProfile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseActuator">
+    <rdfs:label xml:lang="en">Metaverse Actuator</rdfs:label>
+    <skos:definition xml:lang="en">A Device able to Render Data from a Metaverse Instance in a Metaverse Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseTool">
+    <rdfs:label xml:lang="en">Metaverse Tool</rdfs:label>
+    <skos:definition xml:lang="en">A Technology or group of Technologies enabling a Metaverse Instance to provide a Functionality.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseTool"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Blockchain">
+    <rdfs:label xml:lang="en">Blockchain</rdfs:label>
+    <skos:definition xml:lang="en">A shared immutable ledger stored on a peer-to-peer network of computers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SocialGraph">
+    <rdfs:label xml:lang="en">Social Graph</rdfs:label>
+    <skos:definition xml:lang="en">Data representing the network of connections of a User with Users, Entities, Locations, and Services.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#CryptoWallet">
+    <rdfs:label xml:lang="en">Crypto Wallet</rdfs:label>
+    <skos:definition xml:lang="en">Software or hardware holding the Public and Private Keys of a User to enable them to make Transactions by accessing their Account on a Blockchain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#CryptoWallet"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#ObjectType">
+    <rdfs:label xml:lang="en">Object Type</rdfs:label>
+    <skos:definition xml:lang="en">One of Audio, Visual, Haptic, Olfaction, and Gustation.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Object">
+    <rdfs:label xml:lang="en">Object</rdfs:label>
+    <skos:definition xml:lang="en">Data that can be used by a Process or Service, e.g., animated and rendered to cause an Experience.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Position">
+    <rdfs:label xml:lang="en">Position</rdfs:label>
+    <skos:definition xml:lang="en">The x,y,z coordinates of an Object with respect to a Cartesiam set of coordinates in a Metaverse Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Entity">
+    <rdfs:label xml:lang="en">Entity</rdfs:label>
+    <skos:definition xml:lang="en">Any of Environment, Event, Experience, Object, Scene, or Stream.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseService">
+    <rdfs:label xml:lang="en">Metaverse Service</rdfs:label>
+    <skos:definition xml:lang="en">A Functionality that enables a User to perform a particular Action in a Metaverse Instance or Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#UseCase">
+    <rdfs:label xml:lang="en">Use Case</rdfs:label>
+    <skos:definition xml:lang="en">A particular example of the use of a Metaverse Instance in an application domain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#UseCase"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DecentralisedApplication">
+    <rdfs:label xml:lang="en">Decentralised Application</rdfs:label>
+    <skos:definition xml:lang="en">(dApp) A Process that runs on a decentralised computing system.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedApplication"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseSensor">
+    <rdfs:label xml:lang="en">Metaverse Sensor</rdfs:label>
+    <skos:definition xml:lang="en">A Device able to inject Data into a Metaverse Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseSensor"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseTechnology">
+    <rdfs:label xml:lang="en">Metaverse Technology</rdfs:label>
+    <skos:definition xml:lang="en">A structured application of scientific and/or technical methods that supports a Functionality.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseTechnology"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#InformationAndCommunicationTechnologies">
+    <rdfs:label xml:lang="en">Information and Communication Technologies</rdfs:label>
+    <skos:definition xml:lang="en">(ICT) Technologies that enable the processing and distribution of information via the network.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#InformationAndCommunicationTechnologies"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseEnvironment">
+    <rdfs:label xml:lang="en">Metaverse Environment</rdfs:label>
+    <skos:definition xml:lang="en">A portion of a Metaverse Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SelfSovereignUserIdentifier">
+    <rdfs:label xml:lang="en">Self-Sovereign User Identifier</rdfs:label>
+    <skos:definition xml:lang="en">A Decentralised Identifier derived from the User's Public Key owned and managed directly by the User based on the knowledge of their own Private Key, e.g., stored in the Crypto Wallet enabled by the Blockchain underpinning the Metaverse Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SelfSovereignUserIdentifier"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DigitisedObject">
+    <rdfs:label xml:lang="en">Digitised Object</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of an object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Authenticate">
+    <rdfs:label xml:lang="en">Authenticate</rdfs:label>
+    <skos:definition xml:lang="en">Determine whether a Device, a User or an Entity is what it states it is.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Authenticate"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Interoperability">
+    <rdfs:label xml:lang="en">Interoperability</rdfs:label>
+    <skos:definition xml:lang="en">The ability of a Metaverse Instance to exchange and make use of Data from another Metaverse Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseInstance">
+    <rdfs:label xml:lang="en">Metaverse Instance</rdfs:label>
+    <skos:definition xml:lang="en">An implementation providing all or a subset of Functionalities.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#UserKeys">
+    <rdfs:label xml:lang="en">User Keys</rdfs:label>
+    <skos:definition xml:lang="en">The pair of public and private keys where the public key is used to encrypt, and the private key is used to both encrypt and decrypt Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#UserKeys"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SenseOfAgency">
+    <rdfs:label xml:lang="en">Sense of Agency</rdfs:label>
+    <skos:definition xml:lang="en">The subjective awareness of being able to decide, execute, and control one's own actions in a Metaverse Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SenseOfAgency"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseEnablingServiceLayer">
+    <rdfs:label xml:lang="en">Metaverse Enabling Service Layer</rdfs:label>
+    <skos:definition xml:lang="en">The set of Services such as payment, security, identity, privacy, etc. that enable operation of a Metaverse Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Governance">
+    <rdfs:label xml:lang="en">Governance</rdfs:label>
+    <skos:definition xml:lang="en">The action or manner of directing and controlling entities of the Metaverse Ecosystem.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Governance"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Amount">
+    <rdfs:label xml:lang="en">Amount</rdfs:label>
+    <skos:definition xml:lang="en">The expression of a Value in a Currency.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Instantiate">
+    <rdfs:label xml:lang="en">Instantiate</rdfs:label>
+    <skos:definition xml:lang="en">Make an Entity available for further Actions.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SpatialAttitude">
+    <rdfs:label xml:lang="en">Spatial Attitude</rdfs:label>
+    <skos:definition xml:lang="en">The Position and Orientation of an Entity, and their derivatives up to the second order.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Destroy">
+    <rdfs:label xml:lang="en">Destroy</rdfs:label>
+    <skos:definition xml:lang="en">Erase an Entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Currency">
+    <rdfs:label xml:lang="en">Currency</rdfs:label>
+    <skos:definition xml:lang="en">A medium of exchange enabling Transactions in a Metaverse Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#PointOfView">
+    <rdfs:label xml:lang="en">Point of View</rdfs:label>
+    <skos:definition xml:lang="en">The Spatial Attitude of a Digital Human watching the Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Animate">
+    <rdfs:label xml:lang="en">Animate</rdfs:label>
+    <skos:definition xml:lang="en">Change the features and/or Spatial Attitude of an Entity by applying a Stream.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Interface">
+    <rdfs:label xml:lang="en">Interface</rdfs:label>
+    <skos:definition xml:lang="en">A communication pathway enabling systems to interact.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Interface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaversePartner">
+    <rdfs:label xml:lang="en">Metaverse Partner</rdfs:label>
+    <skos:definition xml:lang="en">A User participating in activities of a Metaverse Operator (i.e., the business customer of an Operator)</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaversePartner"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Create">
+    <rdfs:label xml:lang="en">Create</rdfs:label>
+    <skos:definition xml:lang="en">Open an Entity creation session.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#BrainComputerInterface">
+    <rdfs:label xml:lang="en">Brain-Computer Interface</rdfs:label>
+    <skos:definition xml:lang="en">(BCI) A communication pathway that allows a human to interact with a Metaverse Instance by sensing and processing the electrical activity of the brain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BrainComputerInterface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#FunctionalProfile">
+    <rdfs:label xml:lang="en">Functional Profile</rdfs:label>
+    <skos:definition xml:lang="en">The grouping of Functionalities offered by a Metaverse Profile.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseOperator">
+    <rdfs:label xml:lang="en">Metaverse Operator</rdfs:label>
+    <skos:definition xml:lang="en">A User engaged in activities using Services a Metaverse Instance (e.g., a vendor, a service provider)</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseOperator"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Discover">
+    <rdfs:label xml:lang="en">Discover</rdfs:label>
+    <skos:definition xml:lang="en">Describe the types and the range of the Entities to be searched and receive Entities satisfying the search criteria, if requested by User.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Discover"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Asset">
+    <rdfs:label xml:lang="en">Asset</rdfs:label>
+    <skos:definition xml:lang="en">An Entity with associated Rights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Asset"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseStakeholder">
+    <rdfs:label xml:lang="en">Metaverse Stakeholder</rdfs:label>
+    <skos:definition xml:lang="en">An entity or a human performing a function aimed at achieving a goal in a Metaverse Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseStakeholder"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Duty">
+    <rdfs:label xml:lang="en">Duty</rdfs:label>
+    <skos:definition xml:lang="en">A moral or legal obligation to act or behave.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Duty"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Account">
+    <rdfs:label xml:lang="en">Account</rdfs:label>
+    <skos:definition xml:lang="en">A dataset that unequivocally identifies a User. A User may have more than one Account.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Account"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SenseOfPresence">
+    <rdfs:label xml:lang="en">Sense of Presence</rdfs:label>
+    <skos:definition xml:lang="en">The feeling of being in a Metaverse Environment with other Digital Humans for real.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SenseOfPresence"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Representation">
+    <rdfs:label xml:lang="en">Representation</rdfs:label>
+    <skos:definition xml:lang="en">Data that represent an entity of a Universe Environment in a Metaverse Instance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Select">
+    <rdfs:label xml:lang="en">Select</rdfs:label>
+    <skos:definition xml:lang="en">Single out Objects from an Entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#NonFungibleToken">
+    <rdfs:label xml:lang="en">Non-Fungible Token</rdfs:label>
+    <skos:definition xml:lang="en">(NFT) A unique digital identifier of an Asset that: - Cannot be copied (i.e., a copy is known to be a copy), substituted, or subdivided. - Is recorded in a digital ledger. - Is used to certify Object authenticity and ownership.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#TermsOfService">
+    <rdfs:label xml:lang="en">Terms of Service</rdfs:label>
+    <skos:definition xml:lang="en">Data expressing the terms under which a User operates in a Metaverse Instance or Environment and the obligations undertaken by them.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Remove">
+    <rdfs:label xml:lang="en">Remove</rdfs:label>
+    <skos:definition xml:lang="en">Take out an Entity from a Location.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr">
+    <rdfs:label xml:lang="en">Ontology of MMM-FPR V1.0</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/"/>
+    <rdfs:comment xml:lang="en">Specified by MMM-FPR V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Functionality">
+    <rdfs:label xml:lang="en">Functionality</rdfs:label>
+    <skos:definition xml:lang="en">An attribute of a Metaverse Instance expected to be enabled by a Common Metaverse Specifications Tool.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Functionality"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#HapticInterface">
+    <rdfs:label xml:lang="en">Haptic Interface</rdfs:label>
+    <skos:definition xml:lang="en">A communication pathway that allows a human to interact with a Metaverse Instance through bodily movements and sensations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#HapticInterface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaversePlatformLayer">
+    <rdfs:label xml:lang="en">Metaverse Platform Layer</rdfs:label>
+    <skos:definition xml:lang="en">The set of Services, such as content creation, content discovery, and content access functions that enable a Metaverse Instance to operate.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DigitalHuman">
+    <rdfs:label xml:lang="en">Digital Human</rdfs:label>
+    <skos:definition xml:lang="en">Either a Digitised or a Virtual Human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#FungibleToken">
+    <rdfs:label xml:lang="en">Fungible Token</rdfs:label>
+    <skos:definition xml:lang="en">A representation of an Asset that is interchangeable with other Assets of the same type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#UserProfile">
+    <rdfs:label xml:lang="en">User Profile</rdfs:label>
+    <skos:definition xml:lang="en">Data associated with a Metaverse User.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SmartContract">
+    <rdfs:label xml:lang="en">Smart Contract</rdfs:label>
+    <skos:definition xml:lang="en">A Program stored on a Blockchain that runs when activated by an external entity, e.g., a User or another Smart Contract.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SmartContract"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DigitisedHuman">
+    <rdfs:label xml:lang="en">Digitised Human</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of a human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DataFormat">
+    <rdfs:label xml:lang="en">Data Format</rdfs:label>
+    <skos:definition xml:lang="en">The syntax and semantics of Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Universe">
+    <rdfs:label xml:lang="en">Universe</rdfs:label>
+    <skos:definition xml:lang="en">The physical world.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Universe"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#CompositeObject">
+    <rdfs:label xml:lang="en">Composite Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object that includes more than one Object Type.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#VirtualHuman">
+    <rdfs:label xml:lang="en">Virtual Human</rdfs:label>
+    <skos:definition xml:lang="en">A computer-created Object that has a human appearance when rendered but is not a Digitised Human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DecentralisedAutonomousOrganisation">
+    <rdfs:label xml:lang="en">Decentralised Autonomous Organisation</rdfs:label>
+    <skos:definition xml:lang="en">(DAO) An organisation without centralised leadership, where the main governing rules are typically encoded by means of a Smart Contract.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedAutonomousOrganisation"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Experience">
+    <rdfs:label xml:lang="en">Experience</rdfs:label>
+    <skos:definition xml:lang="en">The Data perceived by and the Interactions of a User with the Entities of an Event.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#ConnectedAutonomousVehicle">
+    <rdfs:label xml:lang="en">Connected Autonomous Vehicle</rdfs:label>
+    <skos:definition xml:lang="en">(CAV) A vehicle able to autonomously reach a geographical position by using its own sensing, processing, and actuation capabilities and by exchanging information with other CAVs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Stream">
+    <rdfs:label xml:lang="en">Stream</rdfs:label>
+    <skos:definition xml:lang="en">A continuous flow of Data from a Device or Location to another Device or Location.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Stream"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#DataType">
+    <rdfs:label xml:lang="en">Data Type</rdfs:label>
+    <skos:definition xml:lang="en">Data characterised by its Format.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Orientation">
+    <rdfs:label xml:lang="en">Orientation</rdfs:label>
+    <skos:definition xml:lang="en">The set of the 3 roll, pitch, yaw angles of the principal axis (x) of a Rendered Object, its y axis (right-to-left) and its z axis (pointing up).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SocialAttitude">
+    <rdfs:label xml:lang="en">Social Attitude</rdfs:label>
+    <skos:definition xml:lang="en">The representation of a User’s Personal Status related to the way the User intends to position vis-à-vis a Metaverse Environment, e.g., “Respectful”, “Confrontational”, “Soothing”.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Emotion">
+    <rdfs:label xml:lang="en">Emotion</rdfs:label>
+    <skos:definition xml:lang="en">The representation of a User’s Personal Status that results from their interaction with an Environment, such as “Angry”, “Sad”, “Determined”.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#HumanObject">
+    <rdfs:label xml:lang="en">Human Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object representing a human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Actuate">
+    <rdfs:label xml:lang="en">Actuate</rdfs:label>
+    <skos:definition xml:lang="en">Stream an Entity from a Location to a Device.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Identifier">
+    <rdfs:label xml:lang="en">Identifier</rdfs:label>
+    <skos:definition xml:lang="en">Data establishing an association with a single instance of a Data Type. An identifiable Entity may be Identified by more than one Identifier.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Identifier"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Interpret">
+    <rdfs:label xml:lang="en">Interpret</rdfs:label>
+    <skos:definition xml:lang="en">Request and receive information about an Entity or a User.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Interpret"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#TechnologyProfile">
+    <rdfs:label xml:lang="en">Technology Profile</rdfs:label>
+    <skos:definition xml:lang="en">The grouping of Technologies offered by a Metaverse Profile.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Compose">
+    <rdfs:label xml:lang="en">Compose</rdfs:label>
+    <skos:definition xml:lang="en">Combine different Entities with their Spatial Attitudes into a Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Oracle">
+    <rdfs:label xml:lang="en">Oracle</rdfs:label>
+    <skos:definition xml:lang="en">A Service providing information from a Universe Environment to a Blockchain.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Oracle"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#MetaverseExperienceLayer">
+    <rdfs:label xml:lang="en">Metaverse Experience Layer</rdfs:label>
+    <skos:definition xml:lang="en">The set of functions, such as Devices, that generate Experiences.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Device">
+    <rdfs:label xml:lang="en">Device</rdfs:label>
+    <skos:definition xml:lang="en">Equipment used to Sense and/or Actuate a Universe Environment allowing: - A Universe Environment to interact with a Metaverse Instance or - A Metaverse Instance to interact with a Universe Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Device"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Edit">
+    <rdfs:label xml:lang="en">Edit</rdfs:label>
+    <skos:definition xml:lang="en">Modify the Metadata of an Entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#CognitiveState">
+    <rdfs:label xml:lang="en">Cognitive State</rdfs:label>
+    <skos:definition xml:lang="en">The representation of a User’s Personal Status that reflects the way they understand the Environment, such as “Confused”, “Dubious”, “Convinced”.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SenseOfEmbodiment">
+    <rdfs:label xml:lang="en">Sense of Embodiment</rdfs:label>
+    <skos:definition xml:lang="en">The engagement of senses to form a complete Environment Experience.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SenseOfEmbodiment"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#User">
+    <rdfs:label xml:lang="en">User</rdfs:label>
+    <skos:definition xml:lang="en">Either a Digitised Human driven by a human, or else a Virtual Human driven by a Process.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#User"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#SpeechObject">
+    <rdfs:label xml:lang="en">Speech Object</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of a sound emitted by the vocal tract of a human or generated by a computer with similar audio characteristics.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Event">
+    <rdfs:label xml:lang="en">Event</rdfs:label>
+    <skos:definition xml:lang="en">The Data of the recording of a Location, its Objects and their Animations starting from Start Time until End Time.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Event"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#AutonomousObject">
+    <rdfs:label xml:lang="en">Autonomous Object</rdfs:label>
+    <skos:definition xml:lang="en">A Virtual Object with the ability to act (e.g., move, speak, respond, execute) with a degree of autonomy.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Interact">
+    <rdfs:label xml:lang="en">Interact</rdfs:label>
+    <skos:definition xml:lang="en">Act on a Metaverse Environment and receive stimuli.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Privacy">
+    <rdfs:label xml:lang="en">Privacy</rdfs:label>
+    <skos:definition xml:lang="en">The Rights of a User to keep their personal data secret.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Privacy"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MMM2/V1.0/mmm-fpr#Action">
+    <rdfs:label xml:lang="en">Action</rdfs:label>
+    <skos:definition xml:lang="en">An operation affecting User, Entity, Asset, Device, Service, and User.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/fpr/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
+  </owl:Class>
+</rdf:RDF>

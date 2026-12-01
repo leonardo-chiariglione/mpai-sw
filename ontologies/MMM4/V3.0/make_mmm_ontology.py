@@ -1,4 +1,4 @@
-r"""The ontology of MMM-TEC V3.0 (2026-11-29, the author: "build the MMM ontology").
+r"""The ontology of MMM-TEC V3.0 (made on 2026-11-29; request: "build the MMM ontology"; the review of its classes of 2026-11-30 applied the same day and in N-55).
 
 One list of elements gives the OWL file - mmm.owl in RDF/XML, mmm.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 
@@ -20,8 +20,10 @@ Where a concept of another ontology is close, it is given by its identifier (sko
 
     python ontologies/MMM4/V3.0/make_mmm_ontology.py      -> beside it: mmm.ttl, mmm.owl and mmm-ontology.html (the chapter's content)
 """
-import html, json, os, re
+import html, json, os, re, sys
 import rdflib
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
+import measurement as msr   # the measurement annotation, shared by the MPAI ontologies (N-57)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
@@ -101,6 +103,7 @@ cls('Action', [], '', DEF)
 cls('Process', [], '', DEF)
 for group, sub, dfn in GROUPS:
     if not dfn: continue
+    if group == 'Human' and sub is None: continue      # the Human of MPAI-OSD (Table 6, with the definition of MMM-TEC)
     name = fullname(group, sub)
     if group == 'Item' and sub in OWNED_ITEMS: OWNED.append((sub, OWNED_ITEMS[sub], dfn)); continue
     if group == 'Item' and sub in MMC_ITEMS: OWNED.append((sub, MMC_ITEMS[sub], dfn)); continue
@@ -200,8 +203,8 @@ def P(i, *ps):
         if p not in CLASSES[i]['parents']: CLASSES[i]['parents'].append(p)
 def M(i, *ms): CLASSES[i]['matches'] += [m for m in ms if m not in CLASSES[i]['matches']]
 P('MInstance', 'osd:VirtualSpace'); CLASSES['MInstance']['alt'] += METAVERSE_INSTANCE; CLASSES['MInstance']['altname'] = 'Metaverse Instance'; P('MLocation', 'osd:Location'); P('BasicMLocation', 'MLocation'); P('ULocation', 'osd:Location'); P('BasicULocation', 'ULocation')
-P('Persona', 'Item')   # the author, 2026-11-30: 'A Persona IS an Item' (in MMM there are only Processes and Items)
-# the author, 2026-11-30: Human, User - A Process representing a Human, Persona - A 3D Model used to render a User (the Definitions page updated the same day)
+P('Persona', 'Item')   # in MMM there are only Processes and Items (ARCH below): a Persona is a 3D Model (Definitions), an Item
+# Human, User ("A Process representing a Human") and Persona ("A 3D Model used to render a User") as the Definitions page says since 2026-11-30 (sources\mmm-tables.json refreshed in N-55)
 CLASSES['User']['dfn'] = 'A Process representing a Human.'; CLASSES['User']['src'] = DEF
 CLASSES['Persona']['dfn'] = 'A 3D Model used to render a User.'; CLASSES['Persona']['src'] = DEF
 P('Asset', 'Item'); P('Certificate', 'Item'); P('BasicCertificate', 'Certificate'); P('SimpleCertificate', 'Certificate'); P('SimpleContract', 'ContractObject')
@@ -292,7 +295,7 @@ rel('hasLevel', 'has Level', 'Rights', 'Level', 'A Right is Internal (granted at
 rel('appliesTo', 'applies to', 'Rules', 'ProcessKind', 'A Rule includes a Process type, a deontic verb and a Process Action.')
 rel('prohibits', 'prohibits', 'Penalty', 'Action', 'A Penalty is the set of Actions and Process Actions a Process is prohibited from performing as a result of its non-compliance.')
 rel('representsHuman', 'represents', 'User', 'osd:Human', 'A User is a Process representing a Human.')
-rel('hasPersona', 'has Persona', 'User', 'Persona', 'A Persona is a 3D Model used to render a User: Human - User - Persona. A User may have many Personae, all its own.', CHOICE + ': the author, 2026-11-30, "there is a hierarchy: human-User-Persona"')
+rel('hasPersona', 'has Persona', 'User', 'Persona', 'A Persona is "A 3D Model used to render a User" and a User is "A Process representing a Human" (Definitions): Human - User - Persona.')
 rel('displays', 'displays', 'Persona', 'mmc:PersonalStatus', 'MM-PropertyChange modifies the characteristics of an Item, displaying a specific Personal Status if the Item is a Persona.')
 rel('referencesHuman', 'references', 'Account', 'osd:Human', 'An Account uniquely references a human registered with an M-Instance.')
 rel('includesProfile', 'includes', 'Account', 'PersonalProfile', 'An Account includes the IDs of the human\'s Personal Profile, Processes and their Internal Rights.')
@@ -346,27 +349,40 @@ for k, v in PERCEPTION.items():
     if k not in {o[0] for o in OWNED}: OWNED.append((k, v, ''))
 OWNED.append(('Human', 'osd:Human', 'A human being in the Universe. The Account references it; a User is a Process representing a Human; a Persona is a 3D Model used to render a User.'))
 
-# ---- the author, 2026-11-30 (on the classes that were neither Items nor Processes): "A Process (e.g., a User) does things (Action) or asks another process to do the
-# thing for it" (a Process Action); the value lists of the schemas are "a status, a state, an attribute of an Item"; "Stream is an Item, a sequence of something";
-# "User Keys are keys held by user"; "M-Instance Profile a Profile of an M-Instance"; Token, Non-Fungible Token, Entitlement are "human language" (not elements).
-AUTHOR = CHOICE + ': the author, 2026-11-30'
-cls('Item Attribute', [], 'A status, a state or an attribute of an Item: the value lists of the schemas give its values.', AUTHOR, 'term', cid_='ItemAttribute')
+# ---- only Processes and Items (review of 2026-11-30, N-55): every element is a Process, an Item, an Action a Process performs or asks another Process to perform,
+# or an Item Attribute; the sources are the passages of MMM-TEC V3.0 that say so (Architecture and Operation, Process Actions, Rules, Definitions).
+ARCH = WEB + 'architecture-and-operation/'
+RULES = DT + 'rules/'
+ONLY_PI = ('In MMM there are only Processes and Items: "An M-Instance is populated by Processes", which perform Actions "Applied on: Processes, and/or Items" '
+           '(Architecture and Operation); a Process that lacks the Capabilities or Rights to perform an Action "can request Process2" to perform it (Process Actions).')
+ATTR = CHOICE + ': what can be said of an Item is open-ended'
+cls('Item Attribute', [], 'Any status, state or attribute that can be said of an Item - of a table, that it is square or circular, brown or white, occupied or free, has 4 legs or 6. '
+    'It is open-ended; the value lists of the schemas are some of them.', ATTR, 'term', cid_='ItemAttribute')
 for c in list(CLASSES.values()):
     if c['group'] == 'value' and c['id'] != 'ItemAttribute': P(c['id'], 'ItemAttribute')
-P('Stream', 'Item'); P('UserKeys', 'Item'); P('MInstanceProfile', 'Item')
+# Items and Processes the Definitions themselves state (each class keeps the Definitions as its source)
+P('Stream', 'Item'); P('Command', 'Item')        # "A Item used to effect ... changes"; MM-Anim: "with a Stream or Command Item"
+P('UserKeys', 'Item')                            # "The pair of public and private keys": the keys a User holds, as data
+P('MInstanceProfile', 'Item', 'MetaverseProfile')  # the Profile of an M-Instance: "the Profile implemented by the M-Instance" (Rules)
+P('DigitalTwin', 'Item')                         # "The replica of an object or scene to the Metaverse as an Item"
+P('AnalogueTwin', 'RItem'); P('Twin', 'Item')   # Twin: its two kinds are Items; "The replica of an Item to the Universe as an R-Item"
+P('Oracle', 'Service')                           # "A Service providing U-Environment information to a Blockchain"
+P('MetaversePartner', 'User')                    # "A User participating in activities of a Metaverse Operator"
+P('Render', 'Action')                            # "The action of creating an R-Item"
+CLASSES['MInstanceProfile']['src'] = DEF; CLASSES['MInstanceProfile']['dfn'] = 'The Profile of an M-Instance: the Profile (Definitions: "A recognised subset of the Functionalities ... or Technologies ... specified by the Common Metaverse Specifications") that the M-Instance implements; its values are those of the Profiles schema.'
+CLASSES['UserKeys']['dfn'] = CLASSES['UserKeys']['dfn'] + ' An Item: the keys a User holds, as data.'
+# Token, Fungible Token, Non-Fungible Token and Entitlement: the Definitions define them for the reader, in human language; they are not elements of the ontology
 HUMAN_LANGUAGE = [CLASSES[k]['name'] for k in ('Token', 'FungibleToken', 'NonFungibleToken', 'Entitlement') if k in CLASSES]
 for k in ('Token', 'FungibleToken', 'NonFungibleToken', 'Entitlement'): CLASSES.pop(k, None)
-rel('asksToPerform', 'asks', 'Process', 'ProcessAction', 'A Process does things itself (it performs Actions) or asks another Process to do the thing for it, with a Process Action.', AUTHOR)
-rel('askedOf', 'is asked of', 'ProcessAction', 'Process', 'The Process that a Process Action asks to perform the Action.', AUTHOR)
-rel('attributeOf', 'is an attribute of', 'ItemAttribute', 'Item', 'A status, a state or an attribute is of an Item.', AUTHOR)
-rel('holdsKeys', 'holds', 'User', 'UserKeys', 'User Keys are the keys held by a User.', AUTHOR)
-rel('profileOf', 'is the Profile of', 'MInstanceProfile', 'MInstance', 'An M-Instance Profile is a Profile of an M-Instance.', AUTHOR)
-# the author, 2026-11-30: "the requesting Process has the Right to get the request performed or acquires the Right to request. but there are Rules (the law of the
-# metaverse) that may not allow the Requesting process to get its request accepted" - as in the real world: you do something for me and I pay you for it.
-rel('requiresRight', 'requires the Right of the requester', 'ProcessAction', 'Rights', 'A Process Action is performed only if the requesting Process has the Right to get it performed: a Right it holds (Internal or Granted) or acquires; without it the response is InsRights.', AUTHOR)
-rel('acquiredThrough', 'is acquired through', 'Rights', 'Transaction', 'A Process acquires a Right (Level Acquired) by its activity, for instance a Transaction in which it pays a Value to the Process that performs the Action (InsValue when the Value is not enough); a Licence describes the Rights so agreed.', AUTHOR)
-rel('mustBeAllowedBy', 'must be allowed by', 'ProcessAction', 'Rules', 'The Rules of the M-Instance - the law of the metaverse - may not allow a Process Action to be accepted, whatever the Rights of the requesting Process.', AUTHOR)
-rel('rulesOf', 'are the Rules of', 'Rules', 'MInstance', 'The Rules are those of an M-Instance: each M-Instance has its own.', AUTHOR)
+rel('asksToPerform', 'asks', 'Process', 'ProcessAction', 'A Process performs Actions itself or, if it "does not have the necessary Capabilities and/or Rights to perform an Action", "can request Process2, that has the necessary Capabilities and Rights, to perform the Action" (Process Actions), with a Process Action.', PA)
+rel('askedOf', 'is asked of', 'ProcessAction', 'Process', 'The Process that a Process Action asks to perform the Action: "The Action that Process1 requests Process2 to perform" (Process Actions, Table 1).', PA)
+rel('attributeOf', 'is an attribute of', 'ItemAttribute', 'Item', 'A status, a state or an attribute is of an Item; what can be said of an Item is open-ended.', ATTR)
+rel('holdsKeys', 'holds', 'User', 'UserKeys', 'User Keys are "The pair of public and private keys" of a User; the Self-Sovereign User Identifier is "derived from the User\'s Public Key" (Definitions).')
+rel('profileOf', 'is the Profile of', 'MInstanceProfile', 'MInstance', 'An M-Instance Profile is "the Profile implemented by the M-Instance" (Rules), a Profile as the Definitions define it.', RULES)
+rel('requiresRight', 'requires the Right of the requester', 'ProcessAction', 'Rights', 'Processes act "Based on: The M-Instance or M-Environment Rules and their own Rights" (Architecture and Operation); a Process Action is not performed (PA Status "InsRights") when "the requesting Process may not obtain the requested Rights" (Process Actions).', PA)
+rel('acquiredThrough', 'is acquired through', 'Rights', 'Transaction', 'A Right may be "Acquired, e.g., obtained on the initiative of the Process"; a request "may follow a Transaction of a Value (i.e., an Amount in a Currency) to the Wallet of the requested Process" (Architecture and Operation); the Process Action is not performed (PA Status "InsValue") when "a Wallet referenced in the Transaction has insufficient funds" (Process Actions).', ARCH)
+rel('mustBeAllowedBy', 'must be allowed by', 'ProcessAction', 'Rules', '"A Process Action shall be evaluated against the Rules in force at the Time at which it was requested" (Rules): the Rules of the M-Instance may not allow it, whatever the Rights of the requesting Process.', RULES)
+rel('rulesOf', 'are the Rules of', 'Rules', 'MInstance', '"The Rules of an M-Instance include the economic rules of the M-Instance"; the Rules of an M-Environment are "the same as, or included in" them (Rules).', RULES)
 def _up(i, seen=None):
     seen = set() if seen is None else seen
     for p in CLASSES.get(i, {}).get('parents', []):
@@ -374,11 +390,41 @@ def _up(i, seen=None):
     return seen
 NEITHER = sorted(c['name'] for c in CLASSES.values() if c['id'] not in ('Item', 'Process', 'Action', 'ItemAttribute') and not ({'Item', 'Process', 'Action', 'ItemAttribute'} & _up(c['id'])))
 
+# ---- the Event extended for the conditions of an A-User (N-57, 2026-12-01: pages Event and Basic Event of MMM-TEC V3.0, schemas Event.json and BasicEvent.json)
+BEVPAGE, EVTPAGE = DT + 'basic-event/', DT + 'event/'
+CLASSES['Event']['dfn'] = ('A Basic Event or a (possibly nested) combination of Events and Basic Events, with a Condition: the characters If followed by Time - a single Time, '
+                           'or a Time Expression with its recurrence rule - and a Persistence.')
+CLASSES['Event']['src'] = EVTPAGE
+cls('Basic Event', ['Item'], 'One or two Action-Process Actions (APA) combined by a Logic Operator, possibly within a time window, or a Comparison of an Attribute of an Item or a State with a Value.',
+    BEVPAGE, 'dt', cid_='BasicEvent', notation='MMM-BEV', holder=SCH + 'data/BasicEvent.json')
+cls('Action-Process Action', ['Action'], 'An Action, done by a Process on its own, or a Process Action, done because another Process requested it: the same happening.', BEVPAGE, 'term', cid_='APA', notation='APA')
+cls('Comparison', [], 'Attribute Operator Value Unit on an Item or a State: holds while the value of the Attribute compares so with the Value.', BEVPAGE, 'term', holder=SCH + 'data/BasicEvent.json')
+cls('Label', [], 'A name for the value that fills an open field of a Basic Event; the value is given with the Event when the Event is met.', BEVPAGE, 'term', cid_='EventLabel', holder=SCH + 'data/BasicEvent.json')
+cls('Persistence', [], 'How long an Event holds: Once, the first time it is met; Every time, at every occurrence; Until, at every occurrence until an Expiry.', EVTPAGE, 'value', holder=SCH + 'data/Event.json')
+cls('Comparison Operator', [], 'The operator of a Comparison.', BEVPAGE, 'value', cid_='ComparisonOperator', holder=SCH + 'data/BasicEvent.json')
+for v in ('Once', 'Every time', 'Until'): INDIVIDUALS.append(dict(id='Persistence' + cid(v), name=v, cls='Persistence', holder=SCH + 'data/Event.json'))
+for v, n in (('>', 'Greater'), ('>=', 'GreaterOrEqual'), ('<', 'Less'), ('<=', 'LessOrEqual'), ('=', 'Equal'), ('!=', 'NotEqual')):
+    INDIVIDUALS.append(dict(id='ComparisonOperator' + n, name=v, cls='ComparisonOperator', holder=SCH + 'data/BasicEvent.json'))
+rel('hasBasicEvent', 'has Basic Event', 'Event', 'BasicEvent', 'An Event contains a Basic Event, or a structure of Events and Basic Events.', EVTPAGE)
+rel('namesAPA', 'names', 'BasicEvent', 'APA', 'A Basic Event names one or two APAs, combined by a Logic Operator; a field of an APA left open matches any value.', BEVPAGE)
+rel('hasComparison', 'has Comparison', 'BasicEvent', 'Comparison', 'A Basic Event can be a Comparison of an Attribute with a Value.', BEVPAGE)
+rel('comparesAttribute', 'compares', 'Comparison', 'ItemAttribute', 'A Comparison compares an Attribute of an Item or a State with a Value, as the measurement annotation of the Attribute allows.', BEVPAGE)
+rel('labels', 'labels', 'EventLabel', 'BasicEvent', 'A Label names the value that fills an open field of a Basic Event; the Event met gives the value.', BEVPAGE)
+
+# ---- the measurable Attributes (N-57 item 8): the Item Attributes of the door Domain Knowledge (Apps\PGM\AUA\Access\DoorDomainKnowledge.json)
+MEASURES = [
+    msr.annotate('mmm:ItemPropertyNameOpenState', 'OpenState (Item Property)', 'whether an Item is open', None, msr.NAMED, 'MMM-IPR Item Property: Name OpenState, Value Open or Closed',
+                 'the M-Instance, which performs the Property Change a Process requests; perceived by an MM-Capture of the M-Location'),
+    msr.annotate('mmm:ItemPropertyNameLockState', 'LockState (Item Property)', 'whether an Item is locked', None, msr.NAMED, 'MMM-IPR Item Property: Name LockState, Value Locked or Unlocked',
+                 'the M-Instance, which performs the Property Change a Process requests; perceived by an MM-Capture of the M-Location'),
+]
+
 FINDINGS = [
-    ('Classes of MMM', 'In MMM there are only Processes and Items (the author). The Actions are what a Process performs or asks another Process to perform; the value lists are attributes of an Item; '
-     'Persona, Stream, User Keys and M-Instance Profile are Items. ' + ', '.join(HUMAN_LANGUAGE) + ' are words of human language, not elements of the ontology: the Definitions define them. '
-     f'{len(NEITHER)} terms of the Definitions are still neither: ' + ', '.join(NEITHER) + '. The Definitions are to be cleaned by the author: many are stale or words of human language; '
-     'Metaverse Manager and Metaverse are needed; the Universe is, strictly speaking, not part of the metaverse.'),
+    ('Event', 'The Event and the Basic Event are extended for the conditions of an A-User (M3336 4): APAs (the acronym APA is not used elsewhere by MPAI), open fields with Labels, negation in a time window, Comparisons, recurrence and Persistence. How a Comparison on a State is assessed is not said (the State is not yet an Item of MMM-TEC), nor who matches the APAs of an Event. OpenState and LockState are annotated as named values (= and != only).'),
+    ('Classes of MMM', ONLY_PI + ' The Actions are what a Process performs or asks another Process to perform; an Item Attribute is what can be said of an Item. '
+     'As their definitions say, Persona, Stream, Command, User Keys, M-Instance Profile and Digital Twin are Items, Analogue Twin an R-Item, Oracle a Service, Metaverse Partner a User and Render an Action. '
+     + ', '.join(HUMAN_LANGUAGE) + ' are defined by the Definitions for the reader, in human language; they are not elements of the ontology. '
+     f'{len(NEITHER)} terms of the Definitions are neither a Process nor an Item in their definitions: ' + ', '.join(NEITHER) + '.'),
     ('Definitions', 'Account, Capabilities, M-Instance and Wallet are defined twice, in different words (Account and M-Instance also as Items); Universe-Metaverse Map is defined both as "Universe - Metaverse Map" and as an Item; Device both as a Term and as a Process; Level is both a type of Right and a subdivision of a Profile (here Rights Level and Metaverse Level).'),
     ('Actions', 'The Definitions define the Actions Inform, MM-Disable, MM-Embed and MM-Enable, which have no Process Action in V3.0, and MM-Anim, MM-PropertyChange and Change, which V3.0 calls MM-Animate, Property Change and Rights Change; they do not define License, MM-Capture, MU-Add, MU-Animate, MU-Move and UM-Actuate, which V3.0 specifies (their definitions here are those of their pages). Actuator speaks of MU-Render, Command and Stream of MU-Anim.'),
     ('Services', 'The Definitions name the Service an Action requests (Location, Identification, Rights, ExIm, Registration, Communication ...); the Process Action pages name it differently (Locate, Identity Manage, Rights Manage, Import, Export, Register, Communicate ...).'),
@@ -399,10 +445,10 @@ def ttl():
     lit = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
     src = lambda s: f'<{s}>' if s.startswith('http') else q(s)
     out = [f'@prefix mmm: <{BASE}> .'] + [f'@prefix {k}: <{v}> .' for k, v in EXT.items()] + ['@prefix owl: <http://www.w3.org/2002/07/owl#> .', '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .',
-           '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
+           '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', msr.PREFIX, '',
            f'<{BASE[:-1]}> a owl:Ontology ; rdfs:label "Ontology of MMM-TEC V3.0"@en ; owl:versionIRI <{BASE[:-1]}> ; owl:versionInfo "3.0" ;',
            '    ' + ' ; '.join(f'owl:imports <{EXT[k][:-1]}>' for k in IMPORTED) + ' ;',
-           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-MMC V2.5 and CAE-ASM V1.0; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
+           f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MMM-TEC V3.0, chapter Ontology. It imports the ontologies of MPAI-OSD V1.5, MPAI-PAF V1.6, MPAI-MMC V2.5 and CAE-ASM V1.0; terms of W3C ODRL, PROV-O, DPV, SOSA, ORG, Verifiable Credentials, OGC GeoSPARQL and schema.org are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why. ' + ONLY_PI.replace('"', '\\"') + '"@en .', '']
     for c in CLASSES.values():
         L = [f'mmm:{c["id"]} a owl:Class ; rdfs:label {q(c["name"])} ; skos:definition {q(c["dfn"])} ; dcterms:source {src(c["src"])}'] + [f'rdfs:subClassOf {t(p)}' for p in c['parents']]
         if c.get('alias'): L.append(f'skos:altLabel {q(c["alias"])}')
@@ -425,6 +471,7 @@ def ttl():
         if i['holder']: L.append(f'rdfs:seeAlso <{i["holder"]}>')
         if i.get('match'): L.append(f'skos:closeMatch {t(i["match"])}')
         out.append(' ;\n    '.join(L) + ' .')
+    out += ['', msr.declarations(), *MEASURES]
     return '\n'.join(out) + '\n'
 
 
@@ -451,9 +498,10 @@ def chapter():
     def row(c): return [e(c['name']) + (f' ({e(c["notation"])})' if c['notation'] else ''), ', '.join(nm(p) for p in c['parents']), e(c['dfn']), src(c['src']), '; '.join(nm(o) for _, o in c['matches'])]
     H = ['Class', 'Is a', 'Definition', 'Source', 'Close to']
     order = lambda grp: sorted((c for c in CLASSES.values() if c['group'] == grp), key=lambda c: c['name'].lower())
-    parts = ['<p>MMM-TEC V3.0 specifies the ontology of Table 1 to Table 7: the Terms of its Definitions, its Process Actions, its Data Types, their relations and the values of its schemas. '
+    parts = ['<p>MMM-TEC V3.0 specifies the ontology of Table 1 to Table 8: the Terms of its Definitions, its Process Actions, its Data Types, their relations and the values of its schemas. '
              'Every element has a definition and the source of that definition in this Technical Specification. An element marked <em>MPAI choice</em> has no definition of its own in this '
              'Technical Specification; the reason is given.</p>',
+             '<p>' + e(ONLY_PI) + ' Every class of the ontology is therefore a Process, an Item, an Action or an Item Attribute, except the terms that Table 7 lists.</p>',
              '<p>Processes - Apps, Devices, Services and Users - perform Actions on Items in M-Instances, as their Rights let them and under the Rules of the M-Instance; Items go from the Universe '
              'to the Metaverse and back; Assets are posted, licensed and transacted with Values in Wallets. The Objects, Scenes, Locations and the Space-Time Data Types are of MPAI-OSD V1.5, the '
              'Avatar and the Animation Object of MPAI-PAF V1.6, Personal Status, its Factors and the Summary of MPAI-MMC V2.5, the Acoustic Profile and the Audio Source of CAE-ASM V1.0: '
@@ -475,6 +523,7 @@ def chapter():
     parts.append(table('Table 5 – The values', ['Class', 'Definition', 'Values', 'Source'], [[e(c['name']), e(c['dfn']), ', '.join(vals.get(c['id'], [])), src(c['src'])] for c in order('value')]))
     parts.append(table('Table 6 – The terms MMM-TEC uses that other Standards own', ['Term', 'Owner', 'Definition in MMM-TEC'], [[e(a), nm(b), e(d)] for a, b, d in OWNED]))
     parts.append(table('Table 7 – What the ontology found', ['Element', 'Finding'], [[e(a), e(b)] for a, b in FINDINGS]))
+    parts.append(msr.table_html('Table 8 – The measurable Attributes'))
     return '\n'.join(parts)
 
 

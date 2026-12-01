@@ -320,7 +320,7 @@ public sealed class AoeAimProcessor : IAimProcessor
                     if (profile is null) { report.Failed("ModifiedObjects", N(_open), $"the Module keeps no Acoustic Profile named \"{wanted.AcousticProfileID}\""); continue; }
                     if (!wanted.Reference) _aoe.Profiles.Keep(wanted);
                 }
-                _open = _aoe.EditObjectProperties(_open, level: entry.LUFS, acousticProfile: profile).AssetId;
+                _open = _aoe.EditObjectProperties(_open, acousticProfile: profile, loudness: entry.LUFS).AssetId;   // the LUFS is the Loudness of the Acoustic Profile, not the Level (N-58)
                 report.Done("ModifiedObjects", N(_open), N(_open));
             }
     }

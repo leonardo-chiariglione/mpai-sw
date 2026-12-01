@@ -39,7 +39,13 @@ public sealed class PgmProvider : IAimProvider
         var behaviours = List(BplAim.BehavioursSetting);
         return aimName switch
         {
-            "1PGM-AUC-V1.0-I01" => new AucAim(aimName, Ports(aimName)) { FunctionLevel = Number(AucAim.LevelSetting) ?? 1, Persona = persona },
+            // The Rights of the A-User's User in the M-Instance (a file of the Access: MMM-RGT-V3.0 Rights and the Process Actions they name; a relative path is of the repository)
+            "1PGM-AUC-V1.0-I01" => new AucAim(aimName, Ports(aimName))
+            {
+                FunctionLevel = Number(AucAim.LevelSetting) ?? 1, Persona = persona,
+                Rights = settings.TryGetValue(AucAim.RightsSetting, out var rf) && rf.Length > 0 && System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, rf) is var rff && System.IO.File.Exists(rff)
+                    ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(rff)) as System.Text.Json.Nodes.JsonArray : null
+            },
             "1PGM-CXT-V1.0-I01" => new CxtAim(aimName, Ports(aimName), _recogniser) { Asd = (AsdAim)Make("1PGM-ASD-V1.0-I01", settings) },
             "1PGM-ASD-V1.0-I01" => new AsdAim(aimName, Ports(aimName)),
             "1PGM-PRC-V1.0-I01" => new PrcAim(aimName, Ports(aimName)) { Items = List(PrcAim.ItemsSetting) ?? ["doors", "window", "table", "lamp"], MLocations = List(PrcAim.MLocationsSetting) ?? [], PersonaBehaviours = behaviours ?? Communicative.Behaviours },

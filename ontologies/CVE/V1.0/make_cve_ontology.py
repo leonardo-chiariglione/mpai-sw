@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-CVE V1.0 (2026-11-30, the author: "build the CVE ontology" - "V1.0").
+r"""The ontology of MPAI-CVE V1.0 (2026-11-30; request: "build the CVE ontology" - "V1.0").
 
 One list of elements gives the OWL file - cve.owl in RDF/XML, cve.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 

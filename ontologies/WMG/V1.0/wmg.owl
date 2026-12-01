@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#AISystem">
+    <rdfs:label xml:lang="en">AI System</rdfs:label>
+    <skos:definition xml:lang="en">A machine able to infer from input Data how to generate outputs relevant to its function.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg">
+    <rdfs:label xml:lang="en">Ontology of MPAI-WMG V1.0</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/WMG/V1.0/wmg"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/"/>
+    <rdfs:comment xml:lang="en">Specified by MPAI-WMG V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#Model">
+    <rdfs:label xml:lang="en">Model</rdfs:label>
+    <skos:definition xml:lang="en">A component of an AI System that produces outputs by making inferences from inputs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#Prompt">
+    <rdfs:label xml:lang="en">Prompt</rdfs:label>
+    <skos:definition xml:lang="en">Inputs to a generative AI system describing the task the system is requested to perform, such as respond to question.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#DataAugmentation">
+    <rdfs:label xml:lang="en">Data augmentation</rdfs:label>
+    <skos:definition xml:lang="en">A technique that increasing the training dataset with new training examples obtained by altering some features of the original training dataset.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#NeuralNetwork">
+    <rdfs:label xml:lang="en">Neural Network</rdfs:label>
+    <skos:definition xml:lang="en">A set layers of simple processing elements connected by weighted links with adjustable weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#LargeLanguageModel">
+    <rdfs:label xml:lang="en">Large Language Model</rdfs:label>
+    <skos:definition xml:lang="en">An machine learning technique to train an AI System on extremely large datasets to make it able to understand and generate natural language.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#TrainingData">
+    <rdfs:label xml:lang="en">Training data</rdfs:label>
+    <skos:definition xml:lang="en">Data used for training an AI system, e.g., by determining the weights of a neural network through fitting its learnable parameters.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#SmallLanguageModel">
+    <rdfs:label xml:lang="en">Small Language Model</rdfs:label>
+    <skos:definition xml:lang="en">A Language Model characterised by smaller values of the model's neural network size, the number of parameters, and the volume of data it is trained on.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#FederatedLearning">
+    <rdfs:label xml:lang="en">Federated learning</rdfs:label>
+    <skos:definition xml:lang="en">A machine learning technique that trains algorithms collaboratively keeping the Data in edge devices.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#AdaptiveLearning">
+    <rdfs:label xml:lang="en">Adaptive learning</rdfs:label>
+    <skos:definition xml:lang="en">The characteristic of an AI system that can change its behaviour as a result of the processing of input Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#NaturalLanguageProcessing">
+    <rdfs:label xml:lang="en">Natural language processing</rdfs:label>
+    <skos:definition xml:lang="en">The processing, analysis, and generation of human language by machine.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#ReinforcementLearning">
+    <rdfs:label xml:lang="en">Reinforcement learning</rdfs:label>
+    <skos:definition xml:lang="en">A process that enables a machine to optimise its behaviour in an environment by maximising the advantage earned of its actions.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#LossFunction">
+    <rdfs:label xml:lang="en">Loss function</rdfs:label>
+    <skos:definition xml:lang="en">A function used in training that produces a quantitative assessment of an AI system producing an output.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/WMG/V1.0/wmg#MachineLearning">
+    <rdfs:label xml:lang="en">Machine Learning</rdfs:label>
+    <skos:definition xml:lang="en">Techniques that make a system capable of learning how to perform a task from data without explicitly programming it.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-wmg/v1-0/definitions/"/>
+  </owl:Class>
+</rdf:RDF>

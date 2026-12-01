@@ -1,0 +1,13 @@
+{ "Header":          "MMM-EVT-V3.0",
+  "MInstanceID":     "MI1",
+  "EventID":         "EVT-BellRang",
+  "DescrMetadata":   "Any User rings at the Porch; met at the time given, by the User Visitor (the value of the label who), so that what follows can say 'Visitor is at the door'.",
+  "BasicEvent":      { "Header":        "MMM-BEV-V3.0",
+                       "BasicEventID":  "BEV-BellRang",
+                       "APA1":          { "Action": "MM-Add",
+                                          "Actor":     { "Type": "https://ontologies.mpai.community/MMM4/V3.0/mmm#User", "Label": "who" },
+                                          "MLocation": { "ID": "Porch" } } },
+  "Condition":       { "If": "If", "Persistence": { "Kind": "Once" } },
+  "Met":             { "Time":     { "Header": "OSD-STM-V1.5", "SimpleTimeID": "STM-Met",
+                                     "SimpleTimeData": [ { "FlagsByte": 3, "StartTime": 1796083200000, "EndTime": 1796083200000, "AccuracyMode": "single", "AccuracyPlusMinus": 1 } ] },
+                       "Bindings": [ { "Label": "who", "Value": "Visitor" } ] } }

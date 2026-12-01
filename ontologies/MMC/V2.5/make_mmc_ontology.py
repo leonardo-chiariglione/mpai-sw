@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-MMC V2.5 (2026-11-29, the author: "build the MMC ontology. look at the many use cases to identify sources").
+r"""The ontology of MPAI-MMC V2.5 (2026-11-29; request: "build the MMC ontology. look at the many use cases to identify sources").
 
 One list of elements gives the OWL file - mmc.owl in RDF/XML, mmc.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 

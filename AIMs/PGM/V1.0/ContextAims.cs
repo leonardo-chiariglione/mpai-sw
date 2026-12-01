@@ -128,6 +128,9 @@ public sealed class PrcAim : PgmAim
 {
     private readonly string _descriptors, _request, _historyIn, _query, _prompt, _queryOut, _response, _historyOut;
     private JsonObject? _cxd, _pendingRequest;
+    // The Process Actions A-User Control allows (the Actions of its AUC-PRC Request, from the Rights of the A-User's User - N-56): the Repertoire of the PC Prompt.
+    private string[] _repertoire = ["Property Change", "MM-Animate"];
+    private static JsonArray Repertoire(string[] allowed) => new(allowed.Select(a => (JsonNode)a).ToArray());
 
     // The Items of the Space that may be Targets (setting Space.Items) and the Behaviours of the Persona (setting Persona.Behaviours): configuration of the implementation.
     public const string ItemsSetting = "Space.Items";
@@ -147,7 +150,11 @@ public sealed class PrcAim : PgmAim
     {
         var outputs = new List<(string, JsonNode?)>();
         if (Read(message, _descriptors) is { } cxd) _cxd = cxd;
-        if (Read(message, _request) is { } rq && Auc.IsRequest(rq)) _pendingRequest = rq;
+        if (Read(message, _request) is { } rq && Auc.IsRequest(rq))
+        {
+            _pendingRequest = rq;
+            if ((rq["Actions"]?["Allowed"] as JsonArray)?.Select(x => (string?)x).Where(x => x is not null).Select(x => x!).ToArray() is { Length: > 0 } allowed) _repertoire = allowed;
+        }
 
         if (Read(message, _query) is { } q && (string?)q["Mode"] == Auc.Request)
         {
@@ -155,7 +162,7 @@ public sealed class PrcAim : PgmAim
             answer["Kind"] = (string?)q["Kind"] ?? "action_context";
             answer["Representation"] = new JsonObject
             {
-                ["ActionContext"] = new JsonObject { ["Repertoire"] = new JsonArray("Property Change", "MM-Animate"), ["MaxSteps"] = 3 }
+                ["ActionContext"] = new JsonObject { ["Repertoire"] = Repertoire(_repertoire), ["MaxSteps"] = AucAim.MaxSteps }
             };
             outputs.Add((_queryOut, answer));
         }
@@ -176,7 +183,7 @@ public sealed class PrcAim : PgmAim
             // of its repertoire).
             prompt["ActionContext"] = new JsonObject
             {
-                ["Repertoire"] = new JsonArray("Property Change", "MM-Animate"), ["MaxSteps"] = 3,
+                ["Repertoire"] = Repertoire(_repertoire), ["MaxSteps"] = AucAim.MaxSteps,
                 ["Items"] = new JsonArray(Items.Select(i => (JsonNode)i).ToArray()),
                 ["MLocations"] = new JsonArray(MLocations.Select(l => (JsonNode)l).ToArray()),
                 ["Functions"] = new JsonArray(Communicative.Functions.Select(f => (JsonNode)f).ToArray()),

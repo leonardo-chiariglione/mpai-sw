@@ -1,0 +1,224 @@
+@prefix mmmfnc: <https://ontologies.mpai.community/MMM1/V1.0/mmm-fnc#> .
+@prefix mmm: <https://ontologies.mpai.community/MMM4/V3.0/mmm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/MMM1/V1.0/mmm-fnc> a owl:Ontology ; rdfs:label "Ontology of MMM-FNC V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/MMM1/V1.0/mmm-fnc> ; owl:versionInfo "1.0" ;
+    dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/> ; rdfs:comment "Specified by MMM-FNC V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+mmmfnc:Action a owl:Class ; rdfs:label "Action"@en ; skos:definition "An operation affecting User, Entity, Asset, Device, Service, and User."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Action .
+mmmfnc:Avatar a owl:Class ; rdfs:label "Avatar"@en ; skos:definition "A rendered Digital Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Blockchain a owl:Class ; rdfs:label "Blockchain"@en ; skos:definition "A shared immutable ledger stored on a peer-to-peer network of computers."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:CommonMetaverseSpecifications a owl:Class ; rdfs:label "Common Metaverse Specifications"@en ; skos:definition "(CMS) The collection of standards specifying the technologies enabling Metaverse Interoperability including recognised Profiles."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:ConnectedAutonomousVehicle a owl:Class ; rdfs:label "Connected Autonomous Vehicle"@en ; skos:definition "(CAV) A vehicle able to autonomously reach a geographical position by using its own sensing, processing, and actuation capabilities and by exchanging information with other CAVs."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Data a owl:Class ; rdfs:label "Data"@en ; skos:definition "Information represented in digital form."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:DataFormat a owl:Class ; rdfs:label "Data Format"@en ; skos:definition "The syntax and semantics of Data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:DataType a owl:Class ; rdfs:label "Data Type"@en ; skos:definition "Data characterised by its Format."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:DecentralisedApplication a owl:Class ; rdfs:label "Decentralised Application"@en ; skos:definition "(dApp) A Process that runs on a decentralised computing system."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedApplication .
+mmmfnc:DecentralisedAutonomousOrganisation a owl:Class ; rdfs:label "Decentralised Autonomous Organisation"@en ; skos:definition "(DAO) An organisation without centralised leadership, where the main governing rules are typically encoded by means of a Smart Contract."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedAutonomousOrganisation .
+mmmfnc:DecentralisedFinance a owl:Class ; rdfs:label "Decentralised Finance"@en ; skos:definition "(DeFi) A financial technology based on a secure infrastructure of distributed ledgers like those used by crypto currencies."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedFinance .
+mmmfnc:DecentralisedSystem a owl:Class ; rdfs:label "Decentralised System"@en ; skos:definition "A set of dApps enabling a group of Users to make decisions without a centralised entity."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedSystem .
+mmmfnc:Device a owl:Class ; rdfs:label "Device"@en ; skos:definition "Equipment used to Sense and/or Actuate a Universe Environment allowing: - A Universe Environment to interact with a Metaverse Instance or - A Metaverse Instance to interact with a Universe Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Device .
+mmmfnc:Duty a owl:Class ; rdfs:label "Duty"@en ; skos:definition "A moral or legal obligation to act or behave."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Duty .
+mmmfnc:Entitlement a owl:Class ; rdfs:label "Entitlement"@en ; skos:definition "The state of a User having certain Rights in a Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Functionality a owl:Class ; rdfs:label "Functionality"@en ; skos:definition "An attribute of a Metaverse Instance expected to be enabled by a Common Metaverse Specifications Tool."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Functionality .
+mmmfnc:DigitalHuman a owl:Class ; rdfs:label "Digital Human"@en ; skos:definition "Either a Digitised or a Virtual Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:DigitisedHuman a owl:Class ; rdfs:label "Digitised Human"@en ; skos:definition "The digital representation of a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:VirtualHuman a owl:Class ; rdfs:label "Virtual Human"@en ; skos:definition "A computer-created Object that has a human appearance when rendered but is not a Digitised Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Governance a owl:Class ; rdfs:label "Governance"@en ; skos:definition "The action or manner of directing and controlling entities of the Metaverse Ecosystem."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Governance .
+mmmfnc:InformationAndCommunicationTechnologies a owl:Class ; rdfs:label "Information and Communication Technologies"@en ; skos:definition "(ICT) Technologies that enable the processing and distribution of information via the network."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:InformationAndCommunicationTechnologies .
+mmmfnc:Interface a owl:Class ; rdfs:label "Interface"@en ; skos:definition "A communication pathway enabling systems to interact."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Interface .
+mmmfnc:BrainComputerInterface a owl:Class ; rdfs:label "Brain-Computer Interface"@en ; skos:definition "(BCI) A communication pathway that allows a human to interact with a Metaverse Instance by sensing and processing the electrical activity of the brain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:BrainComputerInterface .
+mmmfnc:HapticInterface a owl:Class ; rdfs:label "Haptic Interface"@en ; skos:definition "A communication pathway that allows a human to interact with a Metaverse Instance through bodily movements and sensations."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:HapticInterface .
+mmmfnc:SpeechInterface a owl:Class ; rdfs:label "Speech Interface"@en ; skos:definition "A communication pathway that allows a human to interact with a Metaverse Instance using spoken language."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:SpeechInterface .
+mmmfnc:VisualInterface a owl:Class ; rdfs:label "Visual Interface"@en ; skos:definition "A communication pathway that allows a human to interact with a Metaverse Instance through bodily movements and visual messages."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:VisualInterface .
+mmmfnc:Interoperability a owl:Class ; rdfs:label "Interoperability"@en ; skos:definition "The ability of a Metaverse Instance to exchange and make use of Data from another Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Metadata a owl:Class ; rdfs:label "Metadata"@en ; skos:definition "An attribute of Data, e.g., of a User, an Environment, an Object, or a Service."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Metaverse a owl:Class ; rdfs:label "Metaverse"@en ; skos:definition "A collection of digital environments that are implementations of Common Metaverse Specification Profiles; it is populated by Digital Objects that are representations of either real Objects – called Digitised – or computer-generated Objects – called Virtual – or both."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseActuator a owl:Class ; rdfs:label "Metaverse Actuator"@en ; skos:definition "A Device able to Render Data from a Metaverse Instance in a Metaverse Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseEcosystem a owl:Class ; rdfs:label "Metaverse Ecosystem"@en ; skos:definition "The ensemble of entities and rules ensuring that Metaverse Instances operate in the interest of Metaverse Stakeholders."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseEnablingServiceLayer a owl:Class ; rdfs:label "Metaverse Enabling Service Layer"@en ; skos:definition "The set of Services such as payment, security, identity, privacy, etc. that enable operation of a Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseEnvironment a owl:Class ; rdfs:label "Metaverse Environment"@en ; skos:definition "A portion of a Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseExperienceLayer a owl:Class ; rdfs:label "Metaverse Experience Layer"@en ; skos:definition "The set of functions, such as Devices, that generate Experiences."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseFunctionality a owl:Class ; rdfs:label "Metaverse Functionality"@en ; skos:definition "The ability of a Metaverse Instance to perform actions tthat further the goals set by the Metaverse Manager for the Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseIndustry a owl:Class ; rdfs:label "Metaverse Industry"@en ; skos:definition "The collection of players that support the design, development, deployment, operation, and content and service provisioning to Metaverse Instances."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:MetaverseIndustry .
+mmmfnc:MetaverseInstance a owl:Class ; rdfs:label "Metaverse Instance"@en ; skos:definition "An implementation providing all or a subset of Functionalities."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseInfrastructureLayer a owl:Class ; rdfs:label "Metaverse Infrastructure Layer"@en ; skos:definition "The set of functions such as network, transport, storage, and (cloud, edge) processing that enable a Metaverse Instance to operate."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseOperator a owl:Class ; rdfs:label "Metaverse Operator"@en ; skos:definition "A User engaged in activities using Services a Metaverse Instance (e.g., a vendor, a service provider)"@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:MetaverseOperator .
+mmmfnc:MetaversePartner a owl:Class ; rdfs:label "Metaverse Partner"@en ; skos:definition "A User participating in activities of a Metaverse Operator (i.e., the business customer of an Operator)"@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:MetaversePartner .
+mmmfnc:MetaversePlatformLayer a owl:Class ; rdfs:label "Metaverse Platform Layer"@en ; skos:definition "The set of Services, such as content creation, content discovery, and content access functions that enable a Metaverse Instance to operate."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseProcess a owl:Class ; rdfs:label "Metaverse Process"@en ; skos:definition "The instance of a program being executed."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseProfile a owl:Class ; rdfs:label "Metaverse Profile"@en ; skos:definition "A recognised subset of the Functionalities (Functionality Profile) or Technologies (Technology Profile) specified by the Common Metaverse Specifications."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:MetaverseProfile .
+mmmfnc:MetaverseSensor a owl:Class ; rdfs:label "Metaverse Sensor"@en ; skos:definition "A Device able to inject Data into a Metaverse Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:MetaverseSensor .
+mmmfnc:MetaverseService a owl:Class ; rdfs:label "Metaverse Service"@en ; skos:definition "A Functionality that enables a User to perform a particular Action in a Metaverse Instance or Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseSpecifications a owl:Class ; rdfs:label "Metaverse Specifications"@en ; skos:definition "(CMS) A collection of standards specifying the technologies enabling Metaverse Interoperability."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:MetaverseStakeholder a owl:Class ; rdfs:label "Metaverse Stakeholder"@en ; skos:definition "An entity or a human performing a function aimed at achieving a goal in a Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:MetaverseStakeholder .
+mmmfnc:MetaverseState a owl:Class ; rdfs:label "Metaverse State"@en ; skos:definition "The set of values and stored data of a Metaverse Instance at a given time."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:MetaverseState .
+mmmfnc:MetaverseTool a owl:Class ; rdfs:label "Metaverse Tool"@en ; skos:definition "A Technology or group of Technologies enabling a Metaverse Instance to provide a Functionality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:MetaverseTool .
+mmmfnc:MetaverseTechnology a owl:Class ; rdfs:label "Metaverse Technology"@en ; skos:definition "A structured application of scientific and/or technical methods that supports a Functionality."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:MetaverseTechnology .
+mmmfnc:AudioObject a owl:Class ; rdfs:label "Audio Object"@en ; skos:definition "The digital representation of an object or a computer-generated Object that can be rendered to and perceived by a human ear."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:AutonomousObject a owl:Class ; rdfs:label "Autonomous Object"@en ; skos:definition "A Virtual Object with the ability to act (e.g., move, speak, respond, execute) with a degree of autonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:CompositeObject a owl:Class ; rdfs:label "Composite Object"@en ; skos:definition "An Object that includes more than one Object Type."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:DigitalObject a owl:Class ; rdfs:label "Digital Object"@en ; skos:definition "A Digitised or a Virtual Object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:DigitisedObject a owl:Class ; rdfs:label "Digitised Object"@en ; skos:definition "The digital representation of an object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:HapticObject a owl:Class ; rdfs:label "Haptic Object"@en ; skos:definition "An Object with the haptic features of an object able to be rendered to provide haptic sensations in a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:HumanObject a owl:Class ; rdfs:label "Human Object"@en ; skos:definition "An Object representing a human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:SpeechObject a owl:Class ; rdfs:label "Speech Object"@en ; skos:definition "The digital representation of a sound emitted by the vocal tract of a human or generated by a computer with similar audio characteristics."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:ObjectType a owl:Class ; rdfs:label "Object Type"@en ; skos:definition "One of Audio, Visual, Haptic, Olfaction, and Gustation."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:VirtualObject a owl:Class ; rdfs:label "Virtual Object"@en ; skos:definition "A computer-generated Object that is not a Digitised Object."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:VisualObject a owl:Class ; rdfs:label "Visual Object"@en ; skos:definition "The digital representation of an object captured by an electromagnetic or high-frequency audio signal or a computer-generated or that can be rendered to and perceived by a human eye."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Oracle a owl:Class ; rdfs:label "Oracle"@en ; skos:definition "A Service providing information from a Universe Environment to a Blockchain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Oracle .
+mmmfnc:Privacy a owl:Class ; rdfs:label "Privacy"@en ; skos:definition "The Rights of a User to keep their personal data secret."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Privacy .
+mmmfnc:FunctionalProfile a owl:Class ; rdfs:label "Functional Profile"@en ; skos:definition "The grouping of Functionalities offered by a Metaverse Profile."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:TechnologyProfile a owl:Class ; rdfs:label "Technology Profile"@en ; skos:definition "The grouping of Technologies offered by a Metaverse Profile."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Representation a owl:Class ; rdfs:label "Representation"@en ; skos:definition "Data that represent an entity of a Universe Environment in a Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:SenseOfAgency a owl:Class ; rdfs:label "Sense of Agency"@en ; skos:definition "The subjective awareness of being able to decide, execute, and control one's own actions in a Metaverse Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:SenseOfAgency .
+mmmfnc:SenseOfEmbodiment a owl:Class ; rdfs:label "Sense of Embodiment"@en ; skos:definition "The engagement of senses to form a complete Environment Experience."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:SenseOfEmbodiment .
+mmmfnc:SenseOfPresence a owl:Class ; rdfs:label "Sense of Presence"@en ; skos:definition "The feeling of being in a Metaverse Environment with other Digital Humans for real."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:SenseOfPresence .
+mmmfnc:SmartContract a owl:Class ; rdfs:label "Smart Contract"@en ; skos:definition "A Program stored on a Blockchain that runs when activated by an external entity, e.g., a User or another Smart Contract."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:SmartContract .
+mmmfnc:FungibleToken a owl:Class ; rdfs:label "Fungible Token"@en ; skos:definition "A representation of an Asset that is interchangeable with other Assets of the same type."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:NonFungibleToken a owl:Class ; rdfs:label "Non-Fungible Token"@en ; skos:definition "(NFT) A unique digital identifier of an Asset that: - Cannot be copied (i.e., a copy is known to be a copy), substituted, or subdivided. - Is recorded in a digital ledger. - Is used to certify Object authenticity and ownership."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:TrustLessSystem a owl:Class ; rdfs:label "Trust-less system"@en ; skos:definition "A system allowing a User to make reliable Transactions without trusting or knowing the parties the User makes Transactions with."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:TrustLessSystem .
+mmmfnc:Universe a owl:Class ; rdfs:label "Universe"@en ; skos:definition "The physical world."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Universe .
+mmmfnc:UseCase a owl:Class ; rdfs:label "Use Case"@en ; skos:definition "A particular example of the use of a Metaverse Instance in an application domain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:UseCase .
+mmmfnc:UserKeys a owl:Class ; rdfs:label "User Keys"@en ; skos:definition "The pair of public and private keys where the public key is used to encrypt, and the private key is used to both encrypt and decrypt Data."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:UserKeys .
+mmmfnc:DecentralisedUserIdentifier a owl:Class ; rdfs:label "Decentralised User Identifier"@en ; skos:definition "An Identifier that enables the verifiable association with a User without requiring a centralised registry."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:DecentralisedUserIdentifier .
+mmmfnc:SelfSovereignUserIdentifier a owl:Class ; rdfs:label "Self-Sovereign User Identifier"@en ; skos:definition "A Decentralised Identifier derived from the User's Public Key owned and managed directly by the User based on the knowledge of their own Private Key, e.g., stored in the Crypto Wallet enabled by the Blockchain underpinning the Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:SelfSovereignUserIdentifier .
+mmmfnc:CryptoWallet a owl:Class ; rdfs:label "Crypto Wallet"@en ; skos:definition "Software or hardware holding the Public and Private Keys of a User to enable them to make Transactions by accessing their Account on a Blockchain."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:CryptoWallet .
+mmmfnc:Account a owl:Class ; rdfs:label "Account"@en ; skos:definition "A dataset that unequivocally identifies a User. A User may have more than one Account."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Account .
+mmmfnc:Address a owl:Class ; rdfs:label "Address"@en ; skos:definition "A URL."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Amount a owl:Class ; rdfs:label "Amount"@en ; skos:definition "The expression of a Value in a Currency."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Asset a owl:Class ; rdfs:label "Asset"@en ; skos:definition "An Entity with associated Rights."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Asset .
+mmmfnc:CognitiveState a owl:Class ; rdfs:label "Cognitive State"@en ; skos:definition "The representation of a User’s Personal Status that reflects the way they understand the Environment, such as “Confused”, “Dubious”, “Convinced”."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Currency a owl:Class ; rdfs:label "Currency"@en ; skos:definition "A medium of exchange enabling Transactions in a Metaverse Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Emotion a owl:Class ; rdfs:label "Emotion"@en ; skos:definition "The representation of a User’s Personal Status that results from their interaction with an Environment, such as “Angry”, “Sad”, “Determined”."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Entity a owl:Class ; rdfs:label "Entity"@en ; skos:definition "Any of Environment, Event, Experience, Object, Scene, or Stream."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Environment a owl:Class ; rdfs:label "Environment"@en ; skos:definition "A portion of a Metaverse Instance for which an Account holds."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Event a owl:Class ; rdfs:label "Event"@en ; skos:definition "The Data of the recording of a Location, its Objects and their Animations starting from Start Time until End Time."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Event .
+mmmfnc:Experience a owl:Class ; rdfs:label "Experience"@en ; skos:definition "The Data perceived by and the Interactions of a User with the Entities of an Event."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Identifier a owl:Class ; rdfs:label "Identifier"@en ; skos:definition "Data establishing an association with a single instance of a Data Type. An identifiable Entity may be Identified by more than one Identifier."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Identifier .
+mmmfnc:Location a owl:Class ; rdfs:label "Location"@en ; skos:definition "An Identifiable portion of a Metaverse Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Object a owl:Class ; rdfs:label "Object"@en ; skos:definition "Data that can be used by a Process or Service, e.g., animated and rendered to cause an Experience."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:ObjectModel a owl:Class ; rdfs:label "Object Model"@en ; skos:definition "An Object representing the features of an object that can be Animated by a Stream."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Orientation a owl:Class ; rdfs:label "Orientation"@en ; skos:definition "The set of the 3 roll, pitch, yaw angles of the principal axis (x) of a Rendered Object, its y axis (right-to-left) and its z axis (pointing up)."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Persona a owl:Class ; rdfs:label "Persona"@en ; skos:definition "The Model of a Digital Human."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Persona .
+mmmfnc:PersonalStatus a owl:Class ; rdfs:label "Personal Status"@en ; skos:definition "The representation of the information internal to a User characterising their behaviour."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:PointOfView a owl:Class ; rdfs:label "Point of View"@en ; skos:definition "The Spatial Attitude of a Digital Human watching the Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Position a owl:Class ; rdfs:label "Position"@en ; skos:definition "The x,y,z coordinates of an Object with respect to a Cartesiam set of coordinates in a Metaverse Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Provenance a owl:Class ; rdfs:label "Provenance"@en ; skos:definition "The Transactions executed on an Asset starting from the first and including the last."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Provenance .
+mmmfnc:Rights a owl:Class ; rdfs:label "Rights"@en ; skos:definition "Data expressing the ability of a User to perform an Action on an Asset in a Metaverse Instance or Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Rights .
+mmmfnc:Scene a owl:Class ; rdfs:label "Scene"@en ; skos:definition "A dynamic composition of Objects described by Time and Spatial Attitudes."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:SocialAttitude a owl:Class ; rdfs:label "Social Attitude"@en ; skos:definition "The representation of a User’s Personal Status related to the way the User intends to position vis-à-vis a Metaverse Environment, e.g., “Respectful”, “Confrontational”, “Soothing”."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:SocialGraph a owl:Class ; rdfs:label "Social Graph"@en ; skos:definition "Data representing the network of connections of a User with Users, Entities, Locations, and Services."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:SpatialAttitude a owl:Class ; rdfs:label "Spatial Attitude"@en ; skos:definition "The Position and Orientation of an Entity, and their derivatives up to the second order."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Stream a owl:Class ; rdfs:label "Stream"@en ; skos:definition "A continuous flow of Data from a Device or Location to another Device or Location."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Stream .
+mmmfnc:TermsOfService a owl:Class ; rdfs:label "Terms of Service"@en ; skos:definition "Data expressing the terms under which a User operates in a Metaverse Instance or Environment and the obligations undertaken by them."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Time a owl:Class ; rdfs:label "Time"@en ; skos:definition "Data represented by YYYY/MM/DDThh:mm:ss.SSS. Any of Y, M, D, h, m, s, and S are represented by a decimal digit. T is a separator."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Transaction a owl:Class ; rdfs:label "Transaction"@en ; skos:definition "The operation that changes the state of the Account of one or more Users and potentially of the Service enabling the Transaction."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Transaction .
+mmmfnc:User a owl:Class ; rdfs:label "User"@en ; skos:definition "Either a Digitised Human driven by a human, or else a Virtual Human driven by a Process."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:User .
+mmmfnc:UserData a owl:Class ; rdfs:label "User Data"@en ; skos:definition "Data generated by a User while in a Metaverse Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:UserProfile a owl:Class ; rdfs:label "User Profile"@en ; skos:definition "Data associated with a Metaverse User."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> .
+mmmfnc:Value a owl:Class ; rdfs:label "Value"@en ; skos:definition "The decimal number expressing the Currency units of an Amount."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Value .
+mmmfnc:Wallet a owl:Class ; rdfs:label "Wallet"@en ; skos:definition "A container of Currency units."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    skos:relatedMatch mmm:Wallet .
+mmmfnc:Actuate a owl:Class ; rdfs:label "Actuate"@en ; skos:definition "Stream an Entity from a Location to a Device."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Animate a owl:Class ; rdfs:label "Animate"@en ; skos:definition "Change the features and/or Spatial Attitude of an Entity by applying a Stream."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Authenticate a owl:Class ; rdfs:label "Authenticate"@en ; skos:definition "Determine whether a Device, a User or an Entity is what it states it is."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action ;
+    skos:relatedMatch mmm:Authenticate .
+mmmfnc:Ban a owl:Class ; rdfs:label "Ban"@en ; skos:definition "Disable the Account of a User."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Compose a owl:Class ; rdfs:label "Compose"@en ; skos:definition "Combine different Entities with their Spatial Attitudes into a Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Create a owl:Class ; rdfs:label "Create"@en ; skos:definition "Open an Entity creation session."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Destroy a owl:Class ; rdfs:label "Destroy"@en ; skos:definition "Erase an Entity."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Discover a owl:Class ; rdfs:label "Discover"@en ; skos:definition "Describe the types and the range of the Entities to be searched and receive Entities satisfying the search criteria, if requested by User."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action ;
+    skos:relatedMatch mmm:Discover .
+mmmfnc:Edit a owl:Class ; rdfs:label "Edit"@en ; skos:definition "Modify the Metadata of an Entity."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Instantiate a owl:Class ; rdfs:label "Instantiate"@en ; skos:definition "Make an Entity available for further Actions."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Interact a owl:Class ; rdfs:label "Interact"@en ; skos:definition "Act on a Metaverse Environment and receive stimuli."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Interpret a owl:Class ; rdfs:label "Interpret"@en ; skos:definition "Request and receive information about an Entity or a User."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action ;
+    skos:relatedMatch mmm:Interpret .
+mmmfnc:Move a owl:Class ; rdfs:label "Move"@en ; skos:definition "Stream an Entity from Location1 to Location2."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Post a owl:Class ; rdfs:label "Post"@en ; skos:definition "Set or modify Asset-related Metadata to an Entity, and optionally submit an Asset to a Marketplace."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action ;
+    skos:relatedMatch mmm:Post .
+mmmfnc:Register a owl:Class ; rdfs:label "Register"@en ; skos:definition "Open an Account with a Metaverse Instance or Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action ;
+    skos:relatedMatch mmm:Register .
+mmmfnc:Remove a owl:Class ; rdfs:label "Remove"@en ; skos:definition "Take out an Entity from a Location."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Render a owl:Class ; rdfs:label "Render"@en ; skos:definition "Make perceptible an Entity and surrounding Objects at a Location."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action ;
+    skos:relatedMatch mmm:Render .
+mmmfnc:Select a owl:Class ; rdfs:label "Select"@en ; skos:definition "Single out Objects from an Entity."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Sense a owl:Class ; rdfs:label "Sense"@en ; skos:definition "Stream from a Device to a Location."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Store a owl:Class ; rdfs:label "Store"@en ; skos:definition "Store an Entity at an Address."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action .
+mmmfnc:Transact a owl:Class ; rdfs:label "Transact"@en ; skos:definition "Decrease Wallet1 by an Amount, increase Wallet2 by a possibly different Amount, and assign Rights to the holder of Wallet1."@en ; dcterms:source <https://mpai.community/standards/mpai-mmm/fnc/v1-0/definitions/> ;
+    rdfs:subClassOf mmmfnc:Action ;
+    skos:relatedMatch mmm:Transact .
+
+

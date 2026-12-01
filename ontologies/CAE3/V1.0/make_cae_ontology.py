@@ -1,4 +1,4 @@
-r"""The ontology of CAE-ASM V1.0 (2026-11-29, the author: "now do the CAE-ASM ontology with MovieLabs OMC").
+r"""The ontology of CAE-ASM V1.0 (2026-11-29; request: "now do the CAE-ASM ontology with MovieLabs OMC").
 
 One list of elements gives the OWL file - cae.owl in RDF/XML, cae.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 
@@ -14,8 +14,10 @@ skos:closeMatch / skos:relatedMatch with the OMC identifier; nothing of OMC is c
 
     python ontologies/CAE3/V1.0/make_cae_ontology.py      -> beside it: cae.ttl, cae.owl and cae-ontology.html (the chapter's content)
 """
-import html, json, os, re
+import html, json, os, re, sys
 import rdflib
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
+import measurement as msr   # the measurement annotation, shared by the MPAI ontologies (N-57)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
@@ -64,6 +66,9 @@ cls('Version', 'Version', [], 'What an edit makes: every edit of an Object or a 
 cls('Wall', 'Wall', [], 'A face of a Right Parallelepiped of a Closed Space - Floor, Ceiling, Front, Back, Left or Right - with its Material, as the Acoustic Profile of a Scene gives it.',
     CHOICE + ': the Wall of the Acoustic Profile schema', SCH + 'data/AcousticProfile.json')
 cls('Loudness', 'Loudness', [], 'The integrated loudness of a Scene (the programme) or of an Object, in LUFS, as specified by ITU-R BS.1770.', DT + 'user-command/')
+# N-57 9 (b): the sound pressure level at a position and orientation, a DERIVED Attribute (M3336 7: LUFS is relative to digital full scale, not a pressure in the air)
+cls('SoundPressureLevel', 'Sound Pressure Level', [], 'The sound pressure level, in dB SPL, at a listening point - a position and an orientation - computed from the Audio Objects that sound there: the source level of each, the distance and the direction from the source to the listening point, the Directional Patterns of the source and the acoustics of the room; several sources add by energy.',
+    CHOICE + ': M3336 7, a derived Attribute; no Data Type carries a sound pressure level at a position')
 
 # ---- 2 the Data Types
 cls('AcousticProfile', 'Acoustic Profile', [], pdef('acoustic-profile'), DT + 'acoustic-profile/', SCH + 'data/AcousticProfile.json', 'CAE-ACP', [],
@@ -157,7 +162,19 @@ OWNED = [('Audio Object', 'osd:AudioObject'), ('Audio Qualifier', TFA + 'AudioQu
          ('Closed Space', 'osd:ClosedSpace'), ('Material', 'osd:Material'), ('Multimodal Object', 'osd:MultimodalObject'), ('Multimodal Scene Descriptors', 'osd:MultimodalSceneDescriptors'),
          ('Port', 'aif:Port'), ('Speech Object', 'osd:SpeechObject'), ('Speech Scene Descriptors', 'osd:SpeechSceneDescriptors'), ('User Agent', 'aif:UserAgent')]
 
+# ---- the measurable Attributes (N-57 item 8 and 9 b)
+MEASURES = [
+    msr.annotate('cae:Loudness', 'Loudness of an Object (Acoustic Profile)', 'loudness (perceptual, integrated)', 'LUFS', msr.ORDERED, 'CAE-ACP Acoustic Profile, $defs/Object/Loudness',
+                 'PGM-CXT Context Description, on a Request of A-User Control (AUC-CXT Audio Properties Loudness); CAE-ASM: Audio Scene Editing'),
+    msr.annotate('cae:SoundPressureLevel', 'Sound Pressure Level (derived)', 'sound pressure level at a listening point', 'dB SPL', msr.ORDERED, 'none: computed',
+                 None, ['osd:SourceLevel', 'osd:SpaceTime', 'cae:DirectionalPatterns', 'cae:SceneAcousticProfile'],
+                 'for each Audio Object sounding at the listening point: its source level (dB SPL at 1 m) less 20 log10 of its distance in metres, plus the gain of its Directional '
+                 'Patterns towards the listening point (the Space-Time of the source and of the point give distance and direction); beyond the critical distance of the room '
+                 '(from its volume and reverberation time, Acoustic Profile of the Scene) the reverberant level takes over; the levels of the sources add by energy: 10 log10 of the sum of 10^(L/10).'),
+]
+
 FINDINGS = [
+    ('Measurable Attributes', 'No Data Type gives a sound pressure level (dB SPL) at a position: it is a derived Attribute (Table 8). The Level of the Basic Audio Object of MPAI-OSD V1.5 is the amplitude of the digital signal in dBFS (its schema says so in a description; it has no unit field); the perceived loudness is the Loudness of the Acoustic Profile. The visual side of Context Description is not checked.'),
     ('Data Types', 'The Data Types page says CAE-ASM specifies three Data Types (Acoustic Profile, Audio Scene Reference, User Command); its Table lists a fourth, Audio Source (CAE-AUS), without a JSON link, although AudioSource.json exists. Audio Scene Reference has no page.'),
     ('CAE-AUS', 'The acronym CAE-AUS names both the Data Type Audio Source and the AIM Audio Segmentation.'),
     ('Audio Scene Delivery', 'The page with slug audio-scene-delivery is titled Audio Scene Delivery but holds the text of Audio Scene Editing and links AudioSceneEditing.json; the AI Modules table does not list it.'),
@@ -181,7 +198,7 @@ def ttl():
     lit = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
     src = lambda s: f'<{s}>' if s.startswith('http') else q(s)
     out = [f'@prefix cae: <{BASE}> .'] + [f'@prefix {k}: <{v}> .' for k, v in EXT.items()] + ['@prefix owl: <http://www.w3.org/2002/07/owl#> .', '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .',
-           '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
+           '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', msr.PREFIX, '',
            f'<{BASE[:-1]}> a owl:Ontology ; rdfs:label "Ontology of CAE-ASM V1.0"@en ; owl:versionIRI <{BASE[:-1]}> ; owl:versionInfo "1.0" ;',
            '    ' + ' ; '.join(f'owl:imports <{EXT[k][:-1]}>' for k in IMPORTED) + ' ;',
            f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by CAE-ASM V1.0, chapter Ontology. It imports the ontologies of MPAI-AIF V3.0, MPAI-OSD V1.5, MPAI-PTF V1.0 and MPAI-UNT V1.0; concepts of the Ontology for Media Creation (OMC) v2.8 of MovieLabs are referenced by their identifiers. Every element has its source; elements marked MPAI choice say why."@en .', '']
@@ -206,6 +223,7 @@ def ttl():
     out.append('')
     for s, p, o, why in MAPPINGS:
         out.append(f'{s} skos:{p} {o} .')
+    out += ['', msr.declarations(), *MEASURES]
     return '\n'.join(out) + '\n'
 
 
@@ -234,7 +252,7 @@ def chapter():
         r = [e(c['name']) + (f' ({e(c["notation"])})' if c['notation'] else ''), ', '.join(nm(p) for p in c['parents']), e(c['dfn']), src(c['src']), '; '.join(f'{nm(o)}' for _, o in c['matches'])]
         if with_req: r.append(', '.join(nm(o) for o in c['requires']))
         return r
-    parts = ['<p>CAE-ASM V1.0 specifies the ontology of Table 1 to Table 7: the terms of its Definitions, its Data Types, its AIMs, their relations and the values of its schemas. '
+    parts = ['<p>CAE-ASM V1.0 specifies the ontology of Table 1 to Table 8: the terms of its Definitions, its Data Types, its AIMs, their relations and the values of its schemas. '
              'Every element has a definition, the source of that definition in this Technical Specification and, where it has one, the schema that carries it. '
              'An element marked <em>MPAI choice</em> has no definition of its own in this Technical Specification; the reason is given.</p>',
              '<p>The Objects and Scenes that CAE-ASM manages are Data Types of MPAI-OSD V1.5, the AIMs and the User Agent are concepts of MPAI-AIF V3.0, the Data Exchange Metadata '
@@ -261,6 +279,7 @@ def chapter():
                        [[e(term), nm(owner), '; '.join(nm(o) for s, p, o, w in MAPPINGS if s == owner), e(next((w for s, p, o, w in MAPPINGS if s == owner), ''))] for term, owner in OWNED] +
                        [[e(words(s.split(':')[1])), nm(s), nm(o), e(w)] for s, p, o, w in MAPPINGS if s not in {o2 for _, o2 in OWNED}]))
     parts.append(table('Table 7 – What the ontology found', ['Element', 'Finding'], [[e(a), e(b)] for a, b in FINDINGS]))
+    parts.append(msr.table_html('Table 8 – The measurable Attributes', lambda x: nm(x)))
     return '\n'.join(parts)
 
 

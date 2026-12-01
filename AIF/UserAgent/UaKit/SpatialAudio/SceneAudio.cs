@@ -43,7 +43,8 @@ public static class SceneAudio
         return segment.TimeUnit switch { "01" => segment.StartTime / 1e3, "10" => segment.StartTime / 1e6, "11" => segment.StartTime / 1e9, _ => segment.StartTime };
     }
 
-    // How loud a sound is, in LUFS - the mean power of its samples (the K-weighting left out): the unit a Level and a Loudness are given in.
+    // How loud a sound is, in LUFS - the mean power of its samples (the K-weighting left out): the unit of the Loudness of an Acoustic Profile. (The Level of a Basic Audio Object
+    // is the amplitude of its digital signal, in dBFS: not a loudness - N-58, 2026-12-01.)
     public static double Lufs(float[] mono)
     {
         if (mono.Length == 0) return -70;
@@ -52,14 +53,15 @@ public static class SceneAudio
         return s < 1e-12 ? -70 : -0.691 + 10 * Math.Log10(s);
     }
 
-    // A SOUND AS ITS ACOUSTIC PROFILE SAYS IT IS: as loud as its Loudness (in LUFS; the object's Level where the profile gives none), and within its Frequency Range.
+    // A SOUND AS ITS ACOUSTIC PROFILE SAYS IT IS: as loud as its Loudness (in LUFS), and within its Frequency Range. Where the profile gives no Loudness the sound is left
+    // as it is: the Level of the Basic Audio Object, in dBFS, is not a loudness (N-58, 2026-12-01).
     // The gain is set from the sound as it is, and the range then takes away what is outside it.
     public static float[] WithLevel(BasicAudioObject bao, float[] mono, int rate = 48000)
     {
         if (mono.Length == 0) return mono;
         var properties = bao.BasicAudioObjectProperties; var profile = properties?.AcousticProfile;
         var sound = mono;
-        if ((profile?.Loudness ?? properties?.Level) is { } target)
+        if (profile?.Loudness is { } target)
         {
             var gain = (float)Math.Clamp(Math.Pow(10, (target - Lufs(mono)) / 20), 0.03, 30);
             sound = new float[mono.Length];

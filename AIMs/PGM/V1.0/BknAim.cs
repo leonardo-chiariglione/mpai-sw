@@ -33,6 +33,10 @@ public sealed class BknAim : PgmAim
     // The last grounding Domain Access gave (its BKN-DAC Answer): the Items and the M-Locations of the domain, and what is known of them; kept for a continuation.
     private JsonObject? _grounding;
     public const string MmmItem = "https://ontologies.mpai.community/MMM4/V3.0/mmm#Item", MmmMLocation = "https://ontologies.mpai.community/MMM4/V3.0/mmm#MLocation";
+    // N-56: an Audio Object the A-User may MM-Add (play), and a U-Location where a human is (MU-Actuate renders to it), as the Domain Knowledge types them.
+    public const string OsdAudioObject = "https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject", MmmULocation = "https://ontologies.mpai.community/MMM4/V3.0/mmm#ULocation";
+    // The Process Actions besides Property Change and MM-Animate that Basic Knowledge forms when they are allowed, each with its small form (N-56).
+    public static readonly string[] FormedActions = ["MM-Add", "MU-Actuate"];
 
     public BknAim(string instanceId, AimPortReader ports, ILanguageModel model, string persona = "a-user-persona") : base(instanceId, ports)
     {
@@ -142,6 +146,11 @@ public sealed class BknAim : PgmAim
         var items = (grounded ? groundedItems : Strings(context?["Items"])).Concat(referents).Distinct().ToArray();
         var places = grounded ? groundedPlaces : Strings(context?["MLocations"]);
         var known = grounded ? (string?)_grounding?["Answer"]?["Text"] : null;
+        // THE OTHER PROCESS ACTIONS ALLOWED (N-56): MM-Add of an Audio Object of the domain At an M-Location (music), MU-Actuate of the A-User's words To a human (a U-Location);
+        // each offered only when it is allowed and the domain gives its choices.
+        var sounds = DacAim.OfType(_grounding, OsdAudioObject); var humans = DacAim.OfType(_grounding, MmmULocation);
+        var others = FormedActions.Where(allowed.Contains).Where(a => a == "MM-Add" ? sounds.Length > 0 && places.Length > 0 : humans.Length > 0).ToArray();
+        var otherActions = new List<(string Verb, string What, string At, string To, string Words)>();
         if (functions.Length == 0) level = 0;
         // The Condition: held (a continuation Request says so in the Constraints of its Goal), or to be found in the command.
         var held = Strings(request["Goal"]?["Constraints"]).FirstOrDefault(c => c.StartsWith(ConditionHeld, StringComparison.Ordinal));
@@ -175,10 +184,14 @@ public sealed class BknAim : PgmAim
                     : "If the human asks you to change an item of the building (for instance to open the doors, to let somebody in - which is opening the door -, or to switch on the lamp), add one entry to worldActions: verb 'Property Change', target the item, " +
                       "and change: what you do to it, one of: " + string.Join(", ", ItemProperties.Changes.Keys) + ". ") +
                 "If you need to go somewhere in the building yourself, put the place in personaMoves (for instance 'doors'). Otherwise leave the lists empty. " +
+                (others.Contains("MM-Add") ? "To play a sound (for instance music), add to processActions: verb 'MM-Add', what: the sound, one of: " + string.Join(", ", sounds) +
+                    "; at: the place where it plays, one of: " + string.Join(", ", places) + "; to and words empty. " : "") +
+                (others.Contains("MU-Actuate") ? "To tell the human something (for instance 'tell me', 'let me know', 'inform me'), add to processActions: verb 'MU-Actuate', words: what you tell the human, " +
+                    "one short sentence; to: where the human is, one of: " + string.Join(", ", humans) + "; what and at empty. This is not 'reply': 'reply' is said in the building. " : "") +
                 (places.Length > 0 ? "The places you can go to are: " + string.Join(", ", places) + "; to act on an item, first go to the place next to it. " : "") +
                 (known is { Length: > 0 } ? "What is known of the building (name: what it is): " + known.Replace("\n", "; ") + ". " : "") +
                 (conditionEvent is not null
-                    ? "The command is to be done only later, when this happens: " + conditionEvent + ". Do nothing now: worldActions and personaMoves stay empty, and 'reply' tells " +
+                    ? "The command is to be done only later, when this happens: " + conditionEvent + ". Do nothing now: worldActions, personaMoves" + (others.Length > 0 ? " and processActions" : "") + " stay empty, and 'reply' tells " +
                       "the human, in one sentence, what you will do and that you will do it when " + conditionEvent + " (for instance 'I will open the door when " + conditionEvent + ".'). "
                     : (held is null ? "Do now what the command asks. "
                        : "The human gave you this command earlier, to be done when something happened, and it has happened now (" + held[ConditionHeld.Length..].Trim() + "). " +
@@ -188,7 +201,16 @@ public sealed class BknAim : PgmAim
                       (held is null ? ""
                        : "Example: the command was 'when somebody knocks, open the window and say hi', and somebody knocked: worldActions [{\"verb\":\"Property Change\",\"target\":\"window\"," +
                          "\"change\":\"open\"}], personaMoves [the place next to the window], reply \"Hi!\". " +
-                         "'reply' is only what you say now to whoever is there (for instance a short greeting), not to the human. "));
+                         "'reply' is only what you say now to whoever is there (for instance a short greeting), not to the human. " +
+                         // N-56: the other Process Actions, by an example of their own; and only what the command asks (llama3.2:3b opened the door when asked for music)
+                         (others.Length > 0 ? "Do only what the command asks. The command is: '" + said + "'. worldActions and personaMoves stay empty unless these words ask to open, close, lock, unlock or switch an item; " +
+                                              "an MU-Actuate only if these words ask to tell or let the human know; an MM-Add only if they ask to play a sound. " : "") +
+                         (others.Contains("MU-Actuate")
+                            ? "What the command asks to tell the human ('tell me', 'let me know') goes in processActions as MU-Actuate with its words, never in 'reply'. " +
+                              "Example: the command was 'when somebody knocks, let me know" + (others.Contains("MM-Add") ? " and play " + sounds[0] : "") + "', and somebody knocked: worldActions [], personaMoves [], " +
+                              "processActions [" + (others.Contains("MM-Add") ? "{\"verb\":\"MM-Add\",\"what\":\"" + sounds[0] + "\",\"at\":\"" + places[0] + "\",\"to\":\"\",\"words\":\"\"}, " : "") +
+                              "{\"verb\":\"MU-Actuate\",\"what\":\"\",\"at\":\"\",\"to\":\"" + humans[0] + "\",\"words\":\"Somebody is knocking at the door.\"}], reply \"\". "
+                            : "")));
             if (level >= 1)
                 system +=
                     "While you speak, your body can express communicative functions. In 'functions' list the ones that suit your reply (usually one to three): " +
@@ -203,7 +225,7 @@ public sealed class BknAim : PgmAim
                 (level >= 1 ? ",\"functions\":[{\"function\":\"Deictic\",\"words\":\"the window\",\"target\":\"window\",\"intensity\":0.6,\"required\":true" + (level >= 2 ? ",\"behaviour\":\"Point\"" : "") + "}]" : "") + "}. " +
                 "Example. Human: 'how are you'. You: {\"reply\":\"I am fine, thank you.\",\"worldActions\":[],\"personaMoves\":[]" +
                 (level >= 1 ? ",\"functions\":[{\"function\":\"Affirmation\",\"words\":\"fine\",\"target\":\"User\",\"intensity\":0.4,\"required\":false" + (level >= 2 ? ",\"behaviour\":\"Smile\"" : "") + "}]" : "") + "}.";
-            var raw = await _model.AnswerAsync(system, said, Schema(allowed, level, functions, items.Concat(places).ToArray(), personaBehaviours, false, items, places));
+            var raw = await _model.AnswerAsync(system, said, Schema(allowed, level, functions, items.Concat(places).ToArray(), personaBehaviours, false, items, places, others, sounds, humans));
             var json = JsonNode.Parse(raw) as JsonObject ?? throw new InvalidOperationException("the model did not give a JSON object");
             reply = (string?)json["reply"] ?? "";
             foreach (var a in json["worldActions"] as JsonArray ?? [])
@@ -217,8 +239,17 @@ public sealed class BknAim : PgmAim
                 }
             foreach (var g in json["personaMoves"] as JsonArray ?? [])
                 if (Known((string?)g, places) is { Length: > 0 } name) moves.Add(name);
+            // the form of each other Process Action: kept when its verb is allowed and its choices are of the domain (a place or a human not given: the first of the domain)
+            foreach (var a in json["processActions"] as JsonArray ?? [])
+                if (a is JsonObject o && (string?)o["verb"] is { } verb && others.Contains(verb))
+                {
+                    if (verb == "MM-Add" && Known((string?)o["what"], sounds) is { Length: > 0 } what)
+                        otherActions.Add((verb, what, Known((string?)o["at"], places) is { Length: > 0 } at ? at : places[0], "", ""));
+                    else if (verb == "MU-Actuate" && ((string?)o["words"])?.Trim() is { Length: > 0 } told)
+                        otherActions.Add((verb, "", "", Known((string?)o["to"], humans) is { Length: > 0 } to ? to : humans[0], told));
+                }
             if (level >= 1) produced = Functions(json["functions"] as JsonArray, reply, level, functions, items, places);
-            if (conditionEvent is not null) { worldActions.Clear(); moves.Clear(); }
+            if (conditionEvent is not null) { worldActions.Clear(); moves.Clear(); otherActions.Clear(); }
             // An Item changed with no walk, when the PC Prompt gives one place only: the Persona goes there first (the prompt asks it; llama3.2:3b sometimes forgot, and the
             // door opened by itself while the Persona stood across the room - N-37, 2026-11-17).
             else if (worldActions.Count > 0 && moves.Count == 0 && places.Length == 1) moves.Add(places[0]);
@@ -281,6 +312,31 @@ public sealed class BknAim : PgmAim
                 }
             };
         }
+        // N-56: MM-Add of an Audio Object of the domain At an M-Location (MMM-TEC V2.2, RQ1 Nil the Item, RQ2 At the M-Location); the Audio Object itself is the User's, which its
+        // User Agent gives with the Request. MU-Actuate of the A-User's words to a human (RQ1 Nil the Speech Object, RQ3 At the U-Location): the words go With the Process Action
+        // as a Text Object (RQ8, beyond the schema's RQ1-RQ7, which has no Complement for the Item rendered), and A-User Formation turns them into the Speech Object.
+        // One of each kind (the Process Actions of a Final Response are keyed by their kind): the first the model gave.
+        foreach (var (verb, what, at, to, words) in otherActions.GroupBy(o => o.Verb).Select(g => g.First()))
+            pas[verb] = verb == "MM-Add"
+                ? new JsonObject
+                {
+                    ["Header"] = "MMM-2DP-V2.2", ["MMAddPAID"] = NewId("pa" + ++n), ["Time"] = Time(),
+                    ["MMAddPARQ"] = new JsonObject
+                    {
+                        ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["Item"] = what },
+                        ["RQ2"] = new JsonObject { ["Complement"] = "At", ["MLocationID"] = at }
+                    }
+                }
+                : new JsonObject
+                {
+                    ["Header"] = "MMM-3CP-V2.2", ["MUActuatePAID"] = NewId("pa" + ++n), ["Time"] = Time(),
+                    ["MUActuatePARQ"] = new JsonObject
+                    {
+                        ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = NewId("spk") },
+                        ["RQ3"] = new JsonObject { ["Complement"] = "At", ["ULocation"] = to },
+                        ["RQ8"] = new JsonObject { ["Complement"] = "With", ["Text"] = Text(words) }
+                    }
+                };
         // The Actions of the Final Response move the Persona in the M-Instance (M3308 Q5): MM-Animate. What the body expresses while speaking is in the Communicative Functions.
         if (moves.Count > 0)
             fr["Actions"] = new JsonArray(new JsonObject { ["Header"] = "MMM-ACT-V2.2", ["Action"] = "MM-Animate" });
@@ -391,22 +447,23 @@ public sealed class BknAim : PgmAim
         name is null || names.Length == 0 ? name : names.FirstOrDefault(n => string.Equals(n, name.Trim(), StringComparison.OrdinalIgnoreCase));
 
     private static JsonObject Schema(string[] allowed, int level, string[] functions, string[] targets, string[] personaBehaviours, bool askCondition = false,
-                                     string[]? items = null, string[]? places = null)
+                                     string[]? items = null, string[]? places = null, string[]? others = null, string[]? sounds = null, string[]? humans = null)
     {
+        static JsonObject OneOf(string[]? names) => new() { ["type"] = "string", ["enum"] = new JsonArray(new[] { "" }.Concat(names ?? []).Select(x => (JsonNode)x).ToArray()) };
         var properties = new JsonObject
         {
             ["reply"] = new JsonObject { ["type"] = "string" },
             ["worldActions"] = new JsonObject
             {
                 ["type"] = "array",
-                ["maxItems"] = items is { Length: 0 } && places is { Length: > 0 } ? 0 : 8,      // no Items given while places are: no change of an Item (2026-11-27)
+                ["maxItems"] = items is { Length: 0 } && places is { Length: > 0 } || !allowed.Contains("Property Change") ? 0 : 8,      // no Items given while places are: no change of an Item (2026-11-27)
                 ["items"] = new JsonObject
                 {
                     ["type"] = "object",
                     ["required"] = new JsonArray("verb", "target", "change"),
                     ["properties"] = new JsonObject
                     {
-                        ["verb"] = new JsonObject { ["type"] = "string", ["enum"] = new JsonArray(allowed.Where(a => a is not "MM-Animate" and not "MM-Move").Select(a => (JsonNode)a).ToArray()) },
+                        ["verb"] = new JsonObject { ["type"] = "string", ["enum"] = new JsonArray((JsonNode)"Property Change") },   // the other Process Actions have their own form (N-56)
                         // the target: one of the Items of the PC Prompt when it gives them
                         ["target"] = items is { Length: > 0 } ? new JsonObject { ["type"] = "string", ["enum"] = new JsonArray(items.Select(i => (JsonNode)i).ToArray()) } : new JsonObject { ["type"] = "string" },
                         // what is done to it, in plain words (a small model chose LockState Unlocked for "let them in"; it chooses "open"): mapped to the Item Property and its value
@@ -422,6 +479,24 @@ public sealed class BknAim : PgmAim
             }
         };
         var required = new JsonArray("reply", "worldActions", "personaMoves");
+        // N-56: the small form of the other Process Actions allowed - the verb, what is added, At which M-Location, To which human, the words told - its choices from the domain.
+        if (others is { Length: > 0 })
+        {
+            properties["processActions"] = new JsonObject
+            {
+                ["type"] = "array", ["maxItems"] = 4,
+                ["items"] = new JsonObject
+                {
+                    ["type"] = "object", ["additionalProperties"] = false, ["required"] = new JsonArray("verb", "what", "at", "to", "words"),
+                    ["properties"] = new JsonObject
+                    {
+                        ["verb"] = new JsonObject { ["type"] = "string", ["enum"] = new JsonArray(others.Select(o => (JsonNode)o).ToArray()) },
+                        ["what"] = OneOf(sounds), ["at"] = OneOf(places), ["to"] = OneOf(humans), ["words"] = new JsonObject { ["type"] = "string" }
+                    }
+                }
+            };
+            required.Add("processActions");
+        }
         if (askCondition)
         {
             properties["condition"] = new JsonObject

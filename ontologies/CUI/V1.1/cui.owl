@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#DiscontinuityAndDefaultPrediction">
+    <rdfs:label xml:lang="en">Discontinuity and Default Prediction</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs Company Performance Prediction: Computes 1. The Default Probability in the Prediction Horizon. 2. The Organisational Model Index.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberRisk">
+    <rdfs:label xml:lang="en">Cyber Risk</rdfs:label>
+    <skos:definition xml:lang="en">Risk of financial loss, disruption, or damage, caused by the failure of the digital technologies due to unauthorised access, use, disclosure, disruption, modification, or destruction of the systems.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberRisk"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#BusinessDiscontinuity">
+    <rdfs:label xml:lang="en">Business Discontinuity</rdfs:label>
+    <skos:definition xml:lang="en">An interruption of the operations of a company for a period of time less than 2% of the Prediction Horizon.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#BusinessDiscontinuity"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#SeismicRisk">
+    <rdfs:label xml:lang="en">Seismic Risk</rdfs:label>
+    <skos:definition xml:lang="en">The measure of the possible losses associated with the behavior of a building or structure in likely earthquakes [8].</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SeismicRisk"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskAssessment">
+    <rdfs:label xml:lang="en">Risk Assessment</rdfs:label>
+    <skos:definition xml:lang="en">Attributes indicating the internal company assessment to identify and measure potential or existing Vertical Risks, and their impact on Business Continuity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskAssessment"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskMatrixGeneration">
+    <rdfs:label xml:lang="en">Risk Matrix Generation</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs Company Performance Prediction: Builds the Risk Matrix.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#FinancialStatement">
+    <rdfs:label xml:lang="en">Financial Statement</rdfs:label>
+    <skos:definition xml:lang="en">Data produced based on a set of accounting principles driving maintenance and reporting of company accounts so that financial statements can be consistent, transparent, and comparable across companies.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#PredictionResultPerturbation">
+    <rdfs:label xml:lang="en">Prediction Result Perturbation</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs Company Performance Prediction: Computes the Business Discontinuity Probability in the Prediction Horizon by perturbing the Governance Features and Financial Features.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#CompanyPerformancePrediction">
+    <rdfs:label xml:lang="en">Company Performance Prediction</rdfs:label>
+    <skos:definition xml:lang="en">The AI Workflow of MPAI-CUI V1.1 that predicts the performance of a company from its financial and governance data and its risk assessment; an AI Workflow is a Composite AIM in MPAI-AIF V3.0.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
+    <skos:notation>CUI-CPP</skos:notation>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/CUI/V1.1/cui">
+    <rdfs:label xml:lang="en">Ontology of MPAI-CUI V1.1</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/CUI/V1.1/cui"/>
+    <owl:versionInfo>1.1</owl:versionInfo>
+    <owl:imports rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif"/>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/"/>
+    <rdfs:comment xml:lang="en">Specified by MPAI-CUI V1.1, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskMatrix">
+    <rdfs:label xml:lang="en">Risk Matrix</rdfs:label>
+    <skos:definition xml:lang="en">Table composed of two rows for the risks (cyber and seismic) and four columns for the characteristics (occurrence, business impact, gravity and risk retention) as evaluated by the company.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#FinancialDataAssessment">
+    <rdfs:label xml:lang="en">Financial Data Assessment</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs Company Performance Prediction: Computes the Financial Features.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#GovernanceDataAssessment">
+    <rdfs:label xml:lang="en">Governance Data Assessment</rdfs:label>
+    <skos:definition xml:lang="en">In AIWs Company Performance Prediction: Computes the Governance Features.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/ai-workflows/company-performance-prediction/"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#VerticalRisk">
+    <rdfs:label xml:lang="en">Vertical Risk</rdfs:label>
+    <skos:definition xml:lang="en">A risk that must be understood in a specific context/domain of the business.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#VerticalRisk"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#CompanyDefault">
+    <rdfs:label xml:lang="en">Company Default</rdfs:label>
+    <skos:definition xml:lang="en">The status of a company who has failed to make full and timely payments on its obligations.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CompanyDefault"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#GovernanceFeatures">
+    <rdfs:label xml:lang="en">Governance Features</rdfs:label>
+    <skos:definition xml:lang="en">A set of indexes/parameters that are used to assess the adequacy of the organisational model.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#FinancialFeatures">
+    <rdfs:label xml:lang="en">Financial Features</rdfs:label>
+    <skos:definition xml:lang="en">A set of indexes and ratios computed using financial statement data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/v1-1/definitions/"/>
+  </owl:Class>
+</rdf:RDF>

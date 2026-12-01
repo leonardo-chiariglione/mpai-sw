@@ -1,0 +1,11 @@
+{ "Header":          "MMM-EVT-V3.0",
+  "MInstanceID":     "MI1",
+  "EventID":         "EVT-EnteringTheHall",
+  "DescrMetadata":   "Every time any User's Persona enters the Hall, by an Action of its own or on request (an APA of either Kind): 'every time someone enters the Hall'. The Persona is labelled who.",
+  "BasicEvent":      { "Header":        "MMM-BEV-V3.0",
+                       "BasicEventID":  "BEV-EnteringTheHall",
+                       "APA1":          { "Kind": "Either", "Action": "MM-Animate",
+                                          "Actor":     { "Type": "https://ontologies.mpai.community/MMM4/V3.0/mmm#User" },
+                                          "Item":      { "Type": "https://ontologies.mpai.community/MMM4/V3.0/mmm#Persona", "Label": "who" },
+                                          "MLocation": { "ID": "Hall" } } },
+  "Condition":       { "If": "If", "Persistence": { "Kind": "Every time" } } }

@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-OSD V1.5 (2026-11-29, the author: "maybe it should be better to find ontologies for OSD and PAF, then do CAV" - "Yes, start with OSD").
+r"""The ontology of MPAI-OSD V1.5 (2026-11-29; request: "maybe it should be better to find ontologies for OSD and PAF, then do CAV" - "Yes, start with OSD").
 
 One list of elements gives the OWL file - osd.owl in RDF/XML, osd.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 Built as the ontologies of MPAI-AIF V3.0, AIH-HSP V1.1, CUI-CPP V2.1 and MPAI-PTF V1.0.
@@ -17,7 +17,9 @@ by MPAI-TFA, which has no ontology yet: it is named here and points to MPAI-TFA.
 
     python ontologies/OSD/V1.5/make_osd_ontology.py      -> beside it: osd.owl, osd.ttl and osd-ontology.html (the chapter's content)
 """
-import html, json, os, re
+import html, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
+import measurement as msr   # the measurement annotation, shared by the MPAI ontologies (N-57)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOST = 'https://ontologies.mpai.community'
@@ -227,7 +229,7 @@ INDIVIDUALS = [(i, n, c, d, s, h, ([('closerThan', 'ProximityLevel' + ORDER['Pro
                                    [('higherThan', 'SalienceLevel' + re.sub(r'[^A-Za-z0-9]', '', ORDER['SalienceLevel'][ORDER['SalienceLevel'].index(n) + 1].title()))] if c == ['SalienceLevel'] and n in ORDER['SalienceLevel'][:-1] else x), m)
                for i, n, c, d, s, h, x, m in INDIVIDUALS]
 
-# ---- the AIMs (2026-11-30, the author: "build the OSD ontology"): from the 45 AIM schemas and the AIM pages read into sources\osd-aim-pages.json
+# ---- the AIMs (2026-11-30; request: "build the OSD ontology"): from the 45 AIM schemas and the AIM pages read into sources\osd-aim-pages.json
 AIMWEB = WEB + 'ai-modules/'
 AIMSCH = 'https://schemas.mpai.community/OSD/V1.5/AIMs/'
 AIMPAGES = json.load(open(os.path.join(HERE, 'sources', 'osd-aim-pages.json'), encoding='utf-8'))['pages']
@@ -270,7 +272,20 @@ SEEONLY = sum(1 for f in os.listdir(os.path.join(HERE, '..', '..', '..', 'schema
 NOTINTABLE = [f'{x["name"]} ({x["acr"]})' for x in AIMS if x['acr'] not in {a for a, n in TABLE}]
 
 # ---- what the ontology found in the pages and schemas of MPAI-OSD V1.5 (in the chapter; nothing is changed)
+# ---- the measurable Attributes of the Basic Audio Object (N-57 item 8 and 9 b)
+cls('BasicAudioObjectLevel', 'Level of a Basic Audio Object', [], 'The digital signal amplitude of a Basic Audio Object, in dBFS: a level relative to the digital full scale, not a loudness.', page('basic-audio-object'), SCH + 'BasicAudioObject.json', 'Level')
+cls('SourceLevel', 'Source Level', [], 'The sound pressure level that an Audio Object produces in the air at a reference distance of 1 m from it, in dB SPL: what turns the loudness of its digital signal into a pressure in the air. '
+    'It is carried by the generic field Attributes of the Basic Audio Object.', CHOICE + ': M3336 7, the source level of an Audio Object; no field of the Basic Audio Object carries it', SCH + 'BasicAudioObject.json')
+MEASURES = [
+    msr.annotate('osd:BasicAudioObjectLevel', 'Level (Basic Audio Object)', 'digital signal amplitude', 'dBFS', msr.ORDERED, 'OSD-BAO Basic Audio Object, BasicAudioObjectProperties/Level',
+                 'whatever produces the Basic Audio Object (an Audio Scene Description, an editing AIM)'),
+    msr.annotate('osd:SourceLevel', 'Source Level (Audio Object)', 'sound pressure level at 1 m from the source', 'dB SPL', msr.ORDERED,
+                 'OSD-BAO Basic Audio Object, BasicAudioObjectProperties/Attributes (Attribute https://ontologies.mpai.community/OSD/V1.5/osd#SourceLevel)',
+                 'whoever makes the Audio Object, or an AIM that estimates it; no MPAI AIM produces it yet'),
+]
+
 FINDINGS = [
+    ('Measurable Attributes', 'The Level of the Basic Audio Object is the amplitude of the digital signal in dBFS: the web page says so and the schema says the same in a description; it has no unit field. The perceived loudness, in LUFS, is the Loudness of the Acoustic Profile of CAE-ASM. A sound pressure level at a position is a derived Attribute (CAE-ASM ontology).'),
     ('Pages', 'Two empty pages "Template" and "Template 2" are published among the Data Types; Space-Time and Temporal Cue are published twice (space-time-2, temporal-cue-2 - the latter defined as a spatial cue); Bounding Box is published both among the Data Types and at the root of V1.5.'),
     ('Syntax links', 'Location and Visual Profile link schemas that do not exist; Audio Proximity Class links none. (The wrong links of Basic Multimodal Scene Geometry, Basic Offline Map Scene Geometry, Basic RADAR Object, Scene Descriptors and Range Constraint were corrected on 2026-11-30.)'),
     ('Schemas without a page', 'CoordinateTypes has no page and no Header.'),
@@ -292,7 +307,7 @@ def t(x, prefix='osd'):
 
 def ttl():
     out = [f'@prefix osd: <{BASE}> .'] + [f'@prefix {k}: <{v}> .' for k, v in EXT.items()] + ['@prefix owl: <http://www.w3.org/2002/07/owl#> .', '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .',
-           '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
+           '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', msr.PREFIX, '',
            f'<{BASE[:-1]}> a owl:Ontology ; rdfs:label "Ontology of MPAI-OSD V1.5"@en ; owl:versionIRI <{BASE[:-1]}> ; owl:versionInfo "1.5" ;',
            f'    owl:imports <{EXT["aif"][:-1]}> ;',
            f'    dcterms:source <{WEB}> ; rdfs:comment "Specified by MPAI-OSD V1.5, chapter Ontology. It imports the ontology of MPAI-AIF V3.0 (the AIMs). Every element has its source; elements marked MPAI choice say why. W3C OWL-Time, SOSA and OGC GeoSPARQL terms are referenced by their identifiers."@en .', '']
@@ -318,13 +333,14 @@ def ttl():
         if h: lines.append(f'rdfs:seeAlso <{h}>')
         lines += [f'osd:{p} osd:{o}' for p, o in extra] + [f'skos:{p} {t(o)}' for p, o in m]
         out.append(' ;\n    '.join(lines) + ' .')
+    out += ['', msr.declarations(), *MEASURES]
     return '\n'.join(out) + '\n'
 
 
 def owl():
     from xml.sax.saxutils import escape as x, quoteattr as qa
     ns = {'rdf': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#', 'rdfs': 'http://www.w3.org/2000/01/rdf-schema#', 'owl': 'http://www.w3.org/2002/07/owl#',
-          'skos': 'http://www.w3.org/2004/02/skos/core#', 'dcterms': 'http://purl.org/dc/terms/', 'osd': BASE}
+          'skos': 'http://www.w3.org/2004/02/skos/core#', 'dcterms': 'http://purl.org/dc/terms/', 'osd': BASE, 'msr': msr.NS}
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rdf:RDF ' + ' '.join(f'xmlns:{k}="{v}"' for k, v in ns.items()) + '>',
            f'  <owl:Ontology rdf:about="{BASE[:-1]}">', '    <rdfs:label xml:lang="en">Ontology of MPAI-OSD V1.5</rdfs:label>',
            f'    <owl:versionIRI rdf:resource="{BASE[:-1]}"/>', '    <owl:versionInfo>1.5</owl:versionInfo>', f'    <owl:imports rdf:resource="{EXT["aif"][:-1]}"/>', f'    <dcterms:source rdf:resource="{WEB}"/>',
@@ -348,6 +364,7 @@ def owl():
     for iid, name, classes, d, s, h, extra, m in INDIVIDUALS:
         out += [f'  <owl:NamedIndividual rdf:about={qa(BASE + iid)}>'] + [f'    <rdf:type rdf:resource={qa(ref(c))}/>' for c in classes] + [f'    <skos:notation>{x(name)}</skos:notation>']
         out += common(name, d, s, h, m) + [f'    <osd:{p} rdf:resource={qa(BASE + o)}/>' for p, o in extra] + ['  </owl:NamedIndividual>']
+    out += msr.owl_xml(lambda c: BASE + c.split(':', 1)[1] if c.startswith('osd:') else ref(c))
     return '\n'.join(out + ['</rdf:RDF>']) + '\n'
 
 
@@ -372,7 +389,7 @@ def chapter():
     medium = {'Medium'} | {m[0] for m in MEDIA}
     values = {v[0] for v in VALUES}
     kinds = {'PerceptibleEntity', 'BasicPerceptibleEntity', 'BasicObject', 'Object', 'BasicSceneDescriptors', 'SceneDescriptors', 'BasicSceneGeometry', 'SceneGeometry', 'BasicEventDescriptors', 'EventDescriptors', 'EnhancedSceneDescriptors'}
-    parts = ['<p>MPAI-OSD V1.5 specifies the ontology of Table 1 to Table 8: the terms of its Definitions, the kinds and the media of its Data Types, the concepts of space and time, '
+    parts = ['<p>MPAI-OSD V1.5 specifies the ontology of Table 1 to Table 9: the terms of its Definitions, the kinds and the media of its Data Types, the concepts of space and time, '
              'what is said about Objects and Scenes, their relations, the values of the schemas that name concepts, and its AIMs. '
              'Every element has a definition, the source of that definition in this Technical Specification and, where it has one, the Data Type of MPAI-OSD V1.5 that carries it. '
              'An element marked <em>MPAI choice</em> has no definition of its own in this Technical Specification; the reason is given.</p>',
@@ -408,6 +425,7 @@ def chapter():
     parts.append(table('Table 7 – The AIMs', ['AIM', 'Is a', 'Function', 'Source', 'Sub-AIMs', 'Data Types at its Ports'],
                        [[e(a['name']) + f' ({e(a["acr"])})', nm('aif:CompositeAIM' if a['subs'] else 'aif:BasicAIM'), e(a['d']), src(a['src']), e(', '.join(a['subs'])), io(a)] for a in sorted(AIMS, key=lambda a: a['name'])]))
     parts.append(table('Table 8 – What the ontology found in the pages and schemas of MPAI-OSD V1.5', ['Element', 'Finding'], [[e(a), e(b)] for a, b in FINDINGS]))
+    parts.append(msr.table_html('Table 9 – The measurable Attributes'))
     return '\n'.join(parts)
 
 

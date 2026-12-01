@@ -1,0 +1,20 @@
+[
+  { "Header": "MMM-RGT-V3.0", "MInstanceID": "MI1", "RightsID": "Rights-Host-Door",
+    "RightsData": [
+      { "DeonticVerb": "May", "Level": "Internal",
+        "PAIDOrPA": [ { "ProcessActionID": "PA-Host-Walk" }, { "ProcessActionID": "PA-Host-Door" }, { "ProcessActionID": "PA-Host-Play" }, { "ProcessActionID": "PA-Host-Tell" } ] }
+    ],
+    "DescrMetadata": "The Rights of the Host User in the door M-Instance (AllApps/MMM/Server/DoorUseCase.cs): to animate its Persona, to change the Item Properties of its door, to add its Audio Objects to its room, to render to its human. Internal: the Host holds the Room, the Door, its Persona and its Audio Objects." },
+  { "Header": "MMM-2AP-V3.0", "MInstanceID": "MI1", "MMAnimatePAID": "PA-Host-Walk",
+    "Time": { "Header": "OSD-STM-V1.5", "SimpleTimeID": "PA-Host-Walk-T", "SimpleTimeData": [ { "FlagsByte": 3, "StartTime": 1767254400000, "EndTime": 1767254400000, "AccuracyMode": "single", "AccuracyPlusMinus": 1 } ] },
+    "MMAnimatePARQ": { "RQ1": { "Complement": "Nil", "ItemID": "HostPersona" } } },
+  { "Header": "MMM-PCP-V3.0", "MInstanceID": "MI1", "PropertyChangePAID": "PA-Host-Door",
+    "Time": { "Header": "OSD-STM-V1.5", "SimpleTimeID": "PA-Host-Door-T", "SimpleTimeData": [ { "FlagsByte": 3, "StartTime": 1767254400000, "EndTime": 1767254400000, "AccuracyMode": "single", "AccuracyPlusMinus": 1 } ] },
+    "PropertyChangePARQ": { "RQ1": { "Complement": "Nil", "ItemID": "Door" } } },
+  { "Header": "MMM-2DP-V3.0", "MInstanceID": "MI1", "MMAddPAID": "PA-Host-Play",
+    "Time": { "Header": "OSD-STM-V1.5", "SimpleTimeID": "PA-Host-Play-T", "SimpleTimeData": [ { "FlagsByte": 3, "StartTime": 1767254400000, "EndTime": 1767254400000, "AccuracyMode": "single", "AccuracyPlusMinus": 1 } ] },
+    "MMAddPARQ": { "RQ2": { "Complement": "At", "MLocationID": "Room" } } },
+  { "Header": "MMM-3CP-V3.0", "MInstanceID": "MI1", "MUActuatePAID": "PA-Host-Tell",
+    "Time": { "Header": "OSD-STM-V1.5", "SimpleTimeID": "PA-Host-Tell-T", "SimpleTimeData": [ { "FlagsByte": 3, "StartTime": 1767254400000, "EndTime": 1767254400000, "AccuracyMode": "single", "AccuracyPlusMinus": 1 } ] },
+    "MUActuatePARQ": { "RQ3": { "Complement": "At", "ULocation": "ULocHuman" } } }
+]

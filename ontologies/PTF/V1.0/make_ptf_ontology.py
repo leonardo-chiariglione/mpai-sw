@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-PTF V1.0 (2026-11-29, the author: "do the same with PTF V1.0, but pay attention to what you have already done in AIF concerning security").
+r"""The ontology of MPAI-PTF V1.0 (2026-11-29; request: "do the same with PTF V1.0, but pay attention to what you have already done in AIF concerning security").
 
 One list of elements gives the OWL file - ptf.owl in RDF/XML, ptf.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 Built as the ontologies of MPAI-AIF V3.0, AIH-HSP V1.1 and CUI-CPP V2.1.

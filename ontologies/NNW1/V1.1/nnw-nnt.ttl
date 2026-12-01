@@ -1,0 +1,65 @@
+@prefix nnwnnt: <https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt> a owl:Ontology ; rdfs:label "Ontology of NNW-NNT V1.1"@en ; owl:versionIRI <https://ontologies.mpai.community/NNW1/V1.1/nnw-nnt> ; owl:versionInfo "1.1" ;
+    owl:imports <https://ontologies.mpai.community/AIF/V3.0/aif> ;
+    dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/> ; rdfs:comment "Specified by NNW-NNT V1.1, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+nnwnnt:ActiveTraceabilityMethod a owl:Class ; rdfs:label "Active Traceability Method"@en ; skos:definition "A Traceability Method that alters the Neural Network (NN) Weights."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:AlgorithmicIntegrity a owl:Class ; rdfs:label "Algorithmic Integrity"@en ; skos:definition "The equivalence of the Traceability Data extracted from a modified NN and those extracted from an unmodified NN."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:ComputationalCost a owl:Class ; rdfs:label "Computational Cost"@en ; skos:definition "The cost of injecting, Detecting, Decoding or Matching Traceability Data."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Detection a owl:Class ; rdfs:label "Detection"@en ; skos:definition "The process of finding the presence of a known watermark in a NN."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Decoding a owl:Class ; rdfs:label "Decoding"@en ; skos:definition "The process of extracting the Payload from a watermarked NN."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Extraction a owl:Class ; rdfs:label "Extraction"@en ; skos:definition "The process of computing the fingerprint from an NN."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Imperceptibility a owl:Class ; rdfs:label "Imperceptibility"@en ; skos:definition "A difference in the performance of an NN before and after the watermark embedding process."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Matching a owl:Class ; rdfs:label "Matching"@en ; skos:definition "The process of finding a fingerprint in a database that correspond to the fingerprint computed from an NN."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Means a owl:Class ; rdfs:label "Means"@en ; skos:definition "Procedure, tools, dataset or dataset characteristics used to evaluate one or more of Computational Cost, Imperceptibility, or Robustness of a NN Traceability method."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Modification a owl:Class ; rdfs:label "Modification"@en ; skos:definition "The result of an attack performed during NN Traceability testing."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:NeuralNetwork a owl:Class ; rdfs:label "Neural Network"@en ; skos:definition "or Artificial Neural Network, a set of interconnected data processing nodes whose connections are affected by Weights."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:NNFingerprintingMethod a owl:Class ; rdfs:label "NN Fingerprinting Method"@en ; skos:definition "A NN Passive Traceability method that extracts NN identification data from the NN Weights and matches it to a known repository."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:NNTraceability a owl:Class ; rdfs:label "NN Traceability"@en ; skos:definition "The possibility to identify the source and/or a potential Modification of a NN."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:NNWatermarkingMethod a owl:Class ; rdfs:label "NN Watermarking Method"@en ; skos:definition "A NN Active Traceability method that injects Traceability Data into the Weights or the activation function of a NN to subsequently enable a Decoder/Detector to decode/detect the injected Traceability Data."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Parameter a owl:Class ; rdfs:label "Parameter"@en ; skos:definition "A set of values characterizing Type and Intensity of a Modification, as used in Table 1 ."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:PassiveTraceabilityMethod a owl:Class ; rdfs:label "Passive Traceability Method"@en ; skos:definition "A Traceability Method that does not alter the NN Weights."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Payload a owl:Class ; rdfs:label "Payload"@en ; skos:definition "The Symbols carried by a watermark."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Robustness a owl:Class ; rdfs:label "Robustness"@en ; skos:definition "The ability of a NN Traceability method to withstand a Modification in terms of Detection, Decoding or Matching capability."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:SecretKey a owl:Class ; rdfs:label "Secret Key"@en ; skos:definition "The data that the Traceability method requires to be kept secret."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Symbol a owl:Class ; rdfs:label "Symbol"@en ; skos:definition "A binary, numerical, or string element in a Payload."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Tester a owl:Class ; rdfs:label "Tester"@en ; skos:definition "The user who evaluates a NN Traceability Method according to this Technical Specification."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Traceability a owl:Class ; rdfs:label "Traceability"@en ; skos:definition "The possibility to trace the origin of data."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:TraceabilityData a owl:Class ; rdfs:label "Traceability Data"@en ; skos:definition "The data to be inserted by the Active Traceability method or the result of the application of a Detection algorithm to an NN for a Passive Traceability Method."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:Weight a owl:Class ; rdfs:label "Weight"@en ; skos:definition "The value used to multiply the connection between two nodes of a NN."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/definitions/> .
+nnwnnt:AIMTrainer a owl:Class ; rdfs:label "AIM Trainer"@en ; skos:definition "In AIWs With Training Imperceptibility: Trains the AIM using training dataset. In AIWs No Training Imperceptibility: Trains the AIM using training dataset."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:Comparator a owl:Class ; rdfs:label "Comparator"@en ; skos:definition "In AIWs With Inference Robustness: Compares the retrieved payload to the original payload. In AIWs No Inference Robustness: Compares the retrieved payload to the original payload."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:ModificationModule a owl:Class ; rdfs:label "Modification module"@en ; skos:definition "In AIWs With Inference Robustness: Modifies the parameters of the watermarked AIM. In AIWs No Inference Robustness: Modifies the parameters of the watermarked AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:ModifiedAIM a owl:Class ; rdfs:label "Modified AIM"@en ; skos:definition "In AIWs With Inference Robustness: Produces inference using the testing dataset and the modified parameters."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:NIRWatermarkDecoder a owl:Class ; rdfs:label "NIR Watermark Decoder"@en ; skos:definition "In AIWs No Inference Robustness: Retrieves the payload using the watermarking method."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/no-inference-robustness/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:NTIWatermarkEmbedder a owl:Class ; rdfs:label "NTI Watermark Embedder"@en ; skos:definition "In AIWs No Training Imperceptibility: Produces watermarked parameters."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/no-training-imperceptibility/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:UnwatermarkedAIM a owl:Class ; rdfs:label "Unwatermarked AIM"@en ; skos:definition "In AIWs With Training Imperceptibility: Produces an inference using unwatermarked parameters and testing dataset. In AIWs No Training Imperceptibility: Produces an inference using unwatermarked parameters and testing dataset."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:WIRWatermarkDecoder a owl:Class ; rdfs:label "WIR Watermark Decoder"@en ; skos:definition "In AIWs With Inference Robustness: Retrieves the payload using the watermarking method."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:WTIWatermarkEmbedder a owl:Class ; rdfs:label "WTI Watermark Embedder"@en ; skos:definition "In AIWs With Training Imperceptibility: Produces watermarked parameters."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:WatermarkedAIM a owl:Class ; rdfs:label "Watermarked AIM"@en ; skos:definition "In AIWs With Training Imperceptibility: Produces an inference using watermarked parameters and testing dataset. In AIWs No Training Imperceptibility: Produces an inference using watermarked parameters and testing dataset."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/> ;
+    rdfs:subClassOf aif:AIM .
+nnwnnt:NoTrainingImperceptibility a owl:Class ; rdfs:label "No Training Imperceptibility"@en ; skos:definition "The AI Workflow No Training Imperceptibility of NNW-NNT V1.1, a Composite AIM in MPAI-AIF V3.0."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/no-training-imperceptibility/> ;
+    rdfs:subClassOf aif:CompositeAIM .
+nnwnnt:WithTrainingImperceptibility a owl:Class ; rdfs:label "With Training Imperceptibility"@en ; skos:definition "The AI Workflow With Training Imperceptibility of NNW-NNT V1.1, a Composite AIM in MPAI-AIF V3.0."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-training-imperceptibility/> ;
+    rdfs:subClassOf aif:CompositeAIM .
+nnwnnt:NoInferenceRobustness a owl:Class ; rdfs:label "No Inference Robustness"@en ; skos:definition "The AI Workflow No Inference Robustness of NNW-NNT V1.1, a Composite AIM in MPAI-AIF V3.0."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/no-inference-robustness/> ;
+    rdfs:subClassOf aif:CompositeAIM .
+nnwnnt:WithInferenceRobustness a owl:Class ; rdfs:label "With Inference Robustness"@en ; skos:definition "The AI Workflow With Inference Robustness of NNW-NNT V1.1, a Composite AIM in MPAI-AIF V3.0."@en ; dcterms:source <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-workflows/with-inference-robustness/> ;
+    rdfs:subClassOf aif:CompositeAIM .
+
+

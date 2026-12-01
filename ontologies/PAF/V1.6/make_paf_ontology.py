@@ -1,4 +1,4 @@
-r"""The ontology of MPAI-PAF V1.6 (2026-11-29, the author: "Yes, do PAF" - after OSD, before CAV).
+r"""The ontology of MPAI-PAF V1.6 (2026-11-29; request: "Yes, do PAF" - after OSD, before CAV).
 
 One list of elements gives the OWL file - paf.owl in RDF/XML, paf.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 Built as the ontology of MPAI-OSD V1.5, which it imports: the Portable Avatar is made of OSD Data Types (Space-Time, Spatial Attitude, Selector, Text and Speech

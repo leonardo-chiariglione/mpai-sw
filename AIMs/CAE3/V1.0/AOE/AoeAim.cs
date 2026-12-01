@@ -227,7 +227,8 @@ public sealed class AoeAim
         bool? perceptStatus = null,
         AcousticProfile? acousticProfile = null,
         InstanceIdentifier? identifier = null,
-        PointOfView? listenerPointOfView = null)
+        PointOfView? listenerPointOfView = null,
+        double? loudness = null)
     {
         if (!IsBasic(id))
             throw new InvalidOperationException("The Module keeps no such Basic Audio Object.");
@@ -240,7 +241,8 @@ public sealed class AoeAim
             BasicAudioObjectSpaceTime = existingProps.BasicAudioObjectSpaceTime,
             Level = level ?? existingProps.Level,
             PerceptStatus = perceptStatus ?? existingProps.PerceptStatus,
-            AcousticProfile = acousticProfile ?? existingProps.AcousticProfile,
+            // the loudness, in LUFS, is the Loudness of the Acoustic Profile; the Level is the amplitude of the digital signal, in dBFS (N-58, 2026-12-01)
+            AcousticProfile = WithLoudness(acousticProfile ?? existingProps.AcousticProfile, loudness, id),
             BasicAudioObjectIdentifier = identifier ?? existingProps.BasicAudioObjectIdentifier
         };
 
@@ -266,12 +268,22 @@ public sealed class AoeAim
     }
 
     // THE PROPERTIES OF AN OBJECT, whether Basic or Full (the author, 2026/11/08: everything in ASM is Full, a Basic Object is the case of one part). A Basic Audio Object is edited as
-    // EditBasicObjectProperties does. A Full Audio Object has its Level and its Acoustic Profile on EACH Basic Audio Object it holds, at any depth (the simplest reading: the loudness or the
+    // EditBasicObjectProperties does. A Full Audio Object has its Level and its Acoustic Profile on EACH Basic Audio Object it holds, at any depth (the simplest reading: the level, the loudness or the
     // room of an Object is that of every sound in it), and the point of view the listener stands at on the Audio Object itself. Each Basic Audio Object, and each Audio Object above it, is a
     // new version under its name; the name of the Object.
-    public RepositoryAsset EditObjectProperties(string id, double? level = null, AcousticProfile? acousticProfile = null, PointOfView? listenerPointOfView = null)
+    // An Acoustic Profile with its Loudness set (in LUFS): the one given or kept, or a new one of the Object when it has none.
+    private static AcousticProfile? WithLoudness(AcousticProfile? profile, double? loudness, string id)
     {
-        if (IsBasic(id)) return EditBasicObjectProperties(id, level: level, acousticProfile: acousticProfile, listenerPointOfView: listenerPointOfView);
+        if (loudness is null) return profile;
+        if (profile is null) return new AcousticProfile { AcousticProfileID = "ACP-" + id, Loudness = loudness };
+        var o = System.Text.Json.Nodes.JsonNode.Parse(Serialize(profile))!.AsObject();
+        o["Loudness"] = loudness;
+        return Deserialize<AcousticProfile>(System.Text.Encoding.UTF8.GetBytes(o.ToJsonString()));
+    }
+
+    public RepositoryAsset EditObjectProperties(string id, double? level = null, AcousticProfile? acousticProfile = null, PointOfView? listenerPointOfView = null, double? loudness = null)
+    {
+        if (IsBasic(id)) return EditBasicObjectProperties(id, level: level, acousticProfile: acousticProfile, listenerPointOfView: listenerPointOfView, loudness: loudness);
         if (!IsFull(id)) throw new InvalidOperationException("The Module keeps no such Object.");
         var auo = Deserialize<AudioObject>(store.Get(Kinds.AudioObject, id)!);
         var basics = new List<BasicAudioObjectEntry>();
@@ -279,13 +291,13 @@ public sealed class AoeAim
         foreach (var e in auo.BasicAudioObjects ?? [])
         {
             var child = e.BAObjectIDOrBAObject?.BasicAudioObjectID ?? throw new InvalidOperationException("The Audio Object names a sound it does not hold.");
-            if (level is not null || acousticProfile is not null) EditBasicObjectProperties(child, level: level, acousticProfile: acousticProfile);
+            if (level is not null || acousticProfile is not null || loudness is not null) EditBasicObjectProperties(child, level: level, acousticProfile: acousticProfile, loudness: loudness);
             basics.Add(new BasicAudioObjectEntry { BasicAudioObjectSpaceTime = e.BasicAudioObjectSpaceTime, BAObjectIDOrBAObject = IdStubBao(child) });
         }
         foreach (var e in auo.SubAudioObjects ?? [])
         {
             var child = e.SubAObjectIDOrSubAObject?.AudioObjectID ?? throw new InvalidOperationException("The Audio Object names an Audio Object it does not hold.");
-            if (level is not null || acousticProfile is not null) EditObjectProperties(child, level, acousticProfile);
+            if (level is not null || acousticProfile is not null || loudness is not null) EditObjectProperties(child, level, acousticProfile, loudness: loudness);
             subs.Add(new SubAudioObjectEntry { SubAudioObjectSpaceTime = e.SubAudioObjectSpaceTime, SubAObjectIDOrSubAObject = IdStubAuo(child) });
         }
         store.Write(Kinds.AudioObject, id, Serialize(new AudioObject
@@ -326,7 +338,7 @@ public sealed class AoeAim
         if (wrong.Count > 0)
             return (null, $"{string.Join(", ", wrong)} {(wrong.Count == 1 ? "is" : "are")} not {(basic ? "a feature of a Basic Audio Object (it is of an Audio Object)" : "a feature of an Audio Object (it is of a Basic Audio Object)")}");
         if (change.Name is not null && NameBook.Clean(change.Name) is null) return (null, "Name: the new name is empty");
-        if (change.Level is { } level && (double.IsNaN(level) || double.IsInfinity(level))) return (null, "Level: a number (LUFS) is required");
+        if (change.Level is { } level && (double.IsNaN(level) || double.IsInfinity(level))) return (null, "Level: a number (dBFS) is required");
         // The Acoustic Profile of the Object, in full (and then kept under its identifier) or the identifier of a kept one.
         var profile = change.AcousticProfile;
         if (profile is { Reference: true })

@@ -28,7 +28,9 @@ internal sealed class PgmRig
         var map = new Dictionary<string, Json.Schema.JsonSchema>();
         foreach (var (path, schema) in all)
         {
-            if (!path.Contains(Path.DirectorySeparatorChar + "data" + Path.DirectorySeparatorChar) || Path.GetFileName(path).StartsWith("Any")) continue;   // the Data Types, not the wrappers
+            // the Data Types, not the wrappers; and the Process Actions of MMM-TEC (actions\, N-56: the Process Actions a Rights names)
+            if (!(path.Contains(Path.DirectorySeparatorChar + "data" + Path.DirectorySeparatorChar) || path.Contains(Path.DirectorySeparatorChar + "actions" + Path.DirectorySeparatorChar))
+                || Path.GetFileName(path).StartsWith("Any")) continue;
             JsonNode? node;
             try { node = JsonNode.Parse(File.ReadAllText(path)); } catch { continue; }
             foreach (var candidate in new[] { node }.Concat(node?["allOf"] as JsonArray ?? []))

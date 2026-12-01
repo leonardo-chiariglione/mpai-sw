@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv">
+    <rdfs:label xml:lang="en">Ontology of EVC-UFV V1.0</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/"/>
+    <rdfs:comment xml:lang="en">Specified by EVC-UFV V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Inference">
+    <rdfs:label xml:lang="en">Inference</rdfs:label>
+    <skos:definition xml:lang="en">The process of running a Model on an input to produce an output .</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#DataAugmentation">
+    <rdfs:label xml:lang="en">Data Augmentation</rdfs:label>
+    <skos:definition xml:lang="en">A technique that increasing the training dataset with new training examples obtained by altering some features of the original training dataset.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#SaliencyValue">
+    <rdfs:label xml:lang="en">Saliency Value</rdfs:label>
+    <skos:definition xml:lang="en">A value representing the ability of an image or a video frame to grab the attention of a human.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#LossFunction">
+    <rdfs:label xml:lang="en">Loss function</rdfs:label>
+    <skos:definition xml:lang="en">A mathematical function that measures the distance between the output of a Machine Learning Model and the actual value .</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#LearningSparsity">
+    <rdfs:label xml:lang="en">Learning Sparsity</rdfs:label>
+    <skos:definition xml:lang="en">Learning strategy to detect the most relevant features of a Model in the set of all the Model features for a particular learning task.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#DeepLearning">
+    <rdfs:label xml:lang="en">Deep Learning</rdfs:label>
+    <skos:definition xml:lang="en">A type of Machine Learning that uses artificial Neural Networks with many Layers to learn patterns from data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#LearningRate">
+    <rdfs:label xml:lang="en">Learning Rate</rdfs:label>
+    <skos:definition xml:lang="en">A value linked to the step size at each iteration toward a minimum of the Loss Function.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Layer">
+    <rdfs:label xml:lang="en">Layer</rdfs:label>
+    <skos:definition xml:lang="en">A set of parameters at a particular depth in Neural Network.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#FineTuning">
+    <rdfs:label xml:lang="en">Fine Tuning</rdfs:label>
+    <skos:definition xml:lang="en">The Process of re-training a model trained on a dataset A on a new dataset B.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ResidualUnit">
+    <rdfs:label xml:lang="en">Residual Unit</rdfs:label>
+    <skos:definition xml:lang="en">(RU) A set of alternate ReLU and Convolutional Layer.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#FeatureMaps">
+    <rdfs:label xml:lang="en">Feature maps</rdfs:label>
+    <skos:definition xml:lang="en">The outputs of convolutional layers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Training">
+    <rdfs:label xml:lang="en">Training</rdfs:label>
+    <skos:definition xml:lang="en">The process of letting a Model experience examples of inputs that the Trained Model might experience or outputs that the Trained Model should produce, or both.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#TrainingSet">
+    <rdfs:label xml:lang="en">Training Set</rdfs:label>
+    <skos:definition xml:lang="en">The dataset used to train a Model.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Dilation">
+    <rdfs:label xml:lang="en">Dilation</rdfs:label>
+    <skos:definition xml:lang="en">A technique for expanding a convolutional kernel by inserting holes or gaps between its elements.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#PruningRecovery">
+    <rdfs:label xml:lang="en">Pruning Recovery</rdfs:label>
+    <skos:definition xml:lang="en">A method that involves retraining a pruned neural network to regain any lost accuracy.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Patch">
+    <rdfs:label xml:lang="en">Patch</rdfs:label>
+    <skos:definition xml:lang="en">A squared subset of a frame, whose size if often multiple of 2, used to define the square size (e.g., 8x8, 16x16, 32x32).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Pruning">
+    <rdfs:label xml:lang="en">Pruning</rdfs:label>
+    <skos:definition xml:lang="en">The process of removing less important parameters (like weights or neurons) from a neural network to reduce its size and computational requirements, while retaining the model performance.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Validation">
+    <rdfs:label xml:lang="en">Validation</rdfs:label>
+    <skos:definition xml:lang="en">The process of evaluating a Trained Model on a dataset (called Validation Set) that the Model has not experienced during training.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#VideoFrame">
+    <rdfs:label xml:lang="en">Video Frame</rdfs:label>
+    <skos:definition xml:lang="en">An image drawn from for the sequences of images composing a video.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#MachineLearning">
+    <rdfs:label xml:lang="en">Machine Learning</rdfs:label>
+    <skos:definition xml:lang="en">A class of algorithms that enable computers to learn from data thus enabling them to make predictions called inferences from new data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#PreTrainedModel">
+    <rdfs:label xml:lang="en">Pre-trained Model</rdfs:label>
+    <skos:definition xml:lang="en">A Model that has been trained on a Dataset possibly of a different from the one in which the Model has to be used.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#InitialNumberOfParameters">
+    <rdfs:label xml:lang="en">Initial Number of Parameters</rdfs:label>
+    <skos:definition xml:lang="en">The number of parameters of the unpruned Model.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Channel">
+    <rdfs:label xml:lang="en">Channel</rdfs:label>
+    <skos:definition xml:lang="en">A single slice of data along the depth of the tensor. For example, in an image, depth is a single channel of the colour space.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#InputOutputDecomposition">
+    <rdfs:label xml:lang="en">Input/Output Decomposition</rdfs:label>
+    <skos:definition xml:lang="en">The process of breaking down complex input data into simpler, more manageable components or features, and then using these to generate meaningful outputs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#MaximumPruningRatio">
+    <rdfs:label xml:lang="en">Maximum Pruning Ratio</rdfs:label>
+    <skos:definition xml:lang="en">The highest percentage of a neural network's parameters (weights, neurons, or connections) that can be removed without causing a significant performance drop.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#PruningTarget">
+    <rdfs:label xml:lang="en">Pruning Target</rdfs:label>
+    <skos:definition xml:lang="en">The percentage of the Model parameters - computed with reference to to the Initial Number of Parameters - be be pruned.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ResidualFunction">
+    <rdfs:label xml:lang="en">Residual Function</rdfs:label>
+    <skos:definition xml:lang="en">A function that provides the difference between the input and the desired output of a layer or a stack of layers.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Block">
+    <rdfs:label xml:lang="en">Block</rdfs:label>
+    <skos:definition xml:lang="en">A fundamental component or module within a neural network architecture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ResidualBlock">
+    <rdfs:label xml:lang="en">Residual Block</rdfs:label>
+    <skos:definition xml:lang="en">A Block composed of concatenated DRLM modules where each module is followed by a Concatenation and Convolutional Layer.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#DeepLearningModel">
+    <rdfs:label xml:lang="en">Deep Learning Model</rdfs:label>
+    <skos:definition xml:lang="en">An algorithm that is implemented with a multi-Layered Neural Network.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#LaplacianAttentionUnit">
+    <rdfs:label xml:lang="en">Laplacian Attention Unit</rdfs:label>
+    <skos:definition xml:lang="en">(LC) A set of Convolutional Layers with a square filter size and Dilation that is greater than or equal the filter size.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#PruningGrowingRegularisation">
+    <rdfs:label xml:lang="en">Pruning Growing Regularisation</rdfs:label>
+    <skos:definition xml:lang="en">A technique that sets the unimportant weights to zero before eventually removing them.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#PreTraining">
+    <rdfs:label xml:lang="en">Pre-training</rdfs:label>
+    <skos:definition xml:lang="en">A phase of Neural Network Model Training where a model is trained on an often-generic dataset to allow it to learn a more generic representation of the task.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#UnstructuredPruning">
+    <rdfs:label xml:lang="en">Unstructured Pruning</rdfs:label>
+    <skos:definition xml:lang="en">Unstructured Pruning focuses on removing single redundant neurons. However, creating a sparse model representation which does not compute faster in common hardware.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Importance">
+    <rdfs:label xml:lang="en">Importance</rdfs:label>
+    <skos:definition xml:lang="en">The arithmetic mean of all Parameters of the Channel.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#VisualResolution">
+    <rdfs:label xml:lang="en">Visual Resolution</rdfs:label>
+    <skos:definition xml:lang="en">The dimension in pixels, expressed as width × height (e.g., 1920×1080), indicating how many pixels make up an image or a video frame.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#DenselyResidualLaplacianModule">
+    <rdfs:label xml:lang="en">Densely Residual Laplacian Module</rdfs:label>
+    <skos:definition xml:lang="en">(DRLM) A set of RUs where each RU is followed by a Concatenation Layer.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#DenselyResidualLaplacianNetwork">
+    <rdfs:label xml:lang="en">Densely Residual Laplacian Network</rdfs:label>
+    <skos:definition xml:lang="en">A Deep Learning Model that combines dense connections, residual learning, and Laplacian pyramids to enhance image restoration tasks like super-resolution and denoising.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#DownSampling">
+    <rdfs:label xml:lang="en">Down-Sampling</rdfs:label>
+    <skos:definition xml:lang="en">The process of reducing the Visual Resolution .</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#SuperResolution">
+    <rdfs:label xml:lang="en">Super Resolution</rdfs:label>
+    <skos:definition xml:lang="en">The technique enabling the generation of High-Resolution Visual Data from a low-Resolution one.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ModelRecoveryPhase">
+    <rdfs:label xml:lang="en">Model Recovery Phase</rdfs:label>
+    <skos:definition xml:lang="en">A training procedure applied after Pruning to recover part of the performance lost because of a Pruning Algorithm was applied.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Epoch">
+    <rdfs:label xml:lang="en">Epoch</rdfs:label>
+    <skos:definition xml:lang="en">The total number of iterations of all the Training data in one cycle for training a Machine Learning Model.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#StructuredPruning">
+    <rdfs:label xml:lang="en">Structured Pruning</rdfs:label>
+    <skos:definition xml:lang="en">A method that removes entire components like neurons, filters, or channels, resulting in a smaller dense model architecture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#LaplacianPyramid">
+    <rdfs:label xml:lang="en">Laplacian Pyramid</rdfs:label>
+    <skos:definition xml:lang="en">A representation of an image that uses the difference between the application of a Gaussian Filter and the image at different resolution values.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#UpSampling">
+    <rdfs:label xml:lang="en">Up-Sampling</rdfs:label>
+    <skos:definition xml:lang="en">The process of increasing the Visual Resolution .</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#NeuralNetwork">
+    <rdfs:label xml:lang="en">Neural Network</rdfs:label>
+    <skos:definition xml:lang="en">(Also Artificial Neural Network), A set of interconnected data processing nodes whose input and output connections are affected by Weights.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#MachineLearningModel">
+    <rdfs:label xml:lang="en">Machine Learning Model</rdfs:label>
+    <skos:definition xml:lang="en">An algorithm able to identify patterns or make predictions on datasets not experienced before.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ResidualNeuralNetwork">
+    <rdfs:label xml:lang="en">Residual Neural Network</rdfs:label>
+    <skos:definition xml:lang="en">(ResNet) A Neural Network whose Layers learn Residual Functions with reference to the inputs to each Layer.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#PruningGroup">
+    <rdfs:label xml:lang="en">Pruning Group</rdfs:label>
+    <skos:definition xml:lang="en">A group of decompositions that include those dependent on each other and subject to joint pruning.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ActivationFunction">
+    <rdfs:label xml:lang="en">Activation Function</rdfs:label>
+    <skos:definition xml:lang="en">A mathematical function determining whether a neuron should be activated based on the input to the neuron.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ConcatenationLayer">
+    <rdfs:label xml:lang="en">Concatenation Layer</rdfs:label>
+    <skos:definition xml:lang="en">The process of combining multiple layers into a single tensor.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Parameter">
+    <rdfs:label xml:lang="en">Parameter</rdfs:label>
+    <skos:definition xml:lang="en">The multiplier of the input to a Neural Network neuron learned via Training.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ConvolutionalLayer">
+    <rdfs:label xml:lang="en">Convolutional Layer</rdfs:label>
+    <skos:definition xml:lang="en">A Layer of Neural Network Model that applies a convolutional filter over the input.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#LearningBasedPruning">
+    <rdfs:label xml:lang="en">Learning-Based Pruning</rdfs:label>
+    <skos:definition xml:lang="en">A set of Pruning techniques which require variations of learning in order to be implemented.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#DependencyGraph">
+    <rdfs:label xml:lang="en">Dependency Graph</rdfs:label>
+    <skos:definition xml:lang="en">(DepGraph) a framework to simplify the Structured Pruning operation of neural networks.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ValidationSet">
+    <rdfs:label xml:lang="en">Validation Set</rdfs:label>
+    <skos:definition xml:lang="en">The data set used to check the performance of a Model to know when to stop the Training.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#Neuron">
+    <rdfs:label xml:lang="en">Neuron</rdfs:label>
+    <skos:definition xml:lang="en">A data processing node in a Neural Network.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#RectifiedLinearUnit">
+    <rdfs:label xml:lang="en">Rectified Linear Unit</rdfs:label>
+    <skos:definition xml:lang="en">(ReLU) An Activation Function whose output is the input if it is positive and zero otherwise.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#ValidationScore">
+    <rdfs:label xml:lang="en">Validation Score</rdfs:label>
+    <skos:definition xml:lang="en">The error of a Model on the Validation Set.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/EVC1/V1.0/evc-ufv#PerformanceCriterion">
+    <rdfs:label xml:lang="en">Performance Criterion</rdfs:label>
+    <skos:definition xml:lang="en">The percentage ratio of the Pruned Model and the unpruned Model that is considered acceptable.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-evc/ufv/v1-0/definitions/"/>
+  </owl:Class>
+</rdf:RDF>

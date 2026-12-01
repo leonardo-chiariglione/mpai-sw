@@ -61,7 +61,7 @@ public class RevocationAimTests
             string command = ports.Input("CAE-UCM-V1.0"), objectOut = ports.Output("OSD-AUO-V1.5"), report = ports.Output("CAE-UCM-V1.0");
 
             // An Object is known by its name, which every version keeps: the versions are told apart by what they hold.
-            double? Level(JsonNode? auo) => (double?)Bao(auo)["BasicAudioObjectProperties"]?["Level"];
+            double? Level(JsonNode? auo) => (double?)Bao(auo)["BasicAudioObjectProperties"]?["AcousticProfile"]?["Loudness"];   // the loudness: the Loudness of the Acoustic Profile (N-58)
             aoeAim.CreateObject(Sound("music"));
             var opened = Opened(aoeAim, "music");
             Assert.Equal("music", (string)Bao(opened)["BasicAudioObjectID"]!);

@@ -1,0 +1,82 @@
+@prefix prf: <https://ontologies.mpai.community/PRF/V1.0/prf#> .
+@prefix aif: <https://ontologies.mpai.community/AIF/V3.0/aif#> .
+@prefix mmc: <https://ontologies.mpai.community/MMC/V2.5/mmc#> .
+@prefix osd: <https://ontologies.mpai.community/OSD/V1.5/osd#> .
+@prefix paf: <https://ontologies.mpai.community/PAF/V1.6/paf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/PRF/V1.0/prf> a owl:Ontology ; rdfs:label "Ontology of MPAI-PRF V1.0"@en ; owl:versionIRI <https://ontologies.mpai.community/PRF/V1.0/prf> ; owl:versionInfo "1.0" ;
+    dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/> ; rdfs:comment "Specified by MPAI-PRF V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why."@en .
+
+prf:AIModuleAIM a owl:Class ; rdfs:label "AI Module (AIM)"@en ; skos:definition "A data processing component performing a Function by processing AIM-specific Input Data and producing AIM-specific Output Data."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch aif:AIM .
+prf:AIModuleAttribute a owl:Class ; rdfs:label "AI Module Attribute"@en ; skos:definition "A type of input Data or an output Data or a functionality, such as the ability to translate."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:BasicAIModule a owl:Class ; rdfs:label "Basic AI Module"@en ; skos:definition "An AIM that does not aggregate other AIMs."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:CompositeAIModule a owl:Class ; rdfs:label "Composite AI Module"@en ; skos:definition "An AIM aggregating more than one AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:AIModuleProfile a owl:Class ; rdfs:label "AI Module Profile"@en ; skos:definition "The label that uniquely identifies a set of Attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:AIModuleSubAttributes a owl:Class ; rdfs:label "AI Module Sub-Attributes"@en ; skos:definition "A Characteristic of an Attribute, e.g., media or language."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:Avatar a owl:Class ; rdfs:label "Avatar"@en ; skos:definition "An Object rendered to represent a Human of a Machine in a virtual space."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch paf:Avatar .
+prf:AvatarModel a owl:Class ; rdfs:label "Avatar Model"@en ; skos:definition "An inanimate Avatar exposing animation interfaces."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:PortableAvatar a owl:Class ; rdfs:label "Portable Avatar"@en ; skos:definition "A Data Type including Avatar ID, Time, Visual Environment, Spatial Attitude, Avatar Model, Body Descriptors, Face Descriptors, Language Preference, Speech Coding, Speech Data, Text, and Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch paf:PortableAvatar .
+prf:Body a owl:Class ; rdfs:label "Body"@en ; skos:definition "A digital representation of a human body."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch paf:Body .
+prf:BodyDescriptors a owl:Class ; rdfs:label "Body Descriptors"@en ; skos:definition "A Data Type representing the features of an Entity’s Body."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch paf:BodyDescriptors .
+prf:BodyObject a owl:Class ; rdfs:label "Body Object"@en ; skos:definition "A Data Type representing the body of an Entity, head included, face excluded."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:Context a owl:Class ; rdfs:label "Context"@en ; skos:definition "Information surrounding an Entity and providing additional insight into the information the Entity communicates."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch mmc:Context .
+prf:Data a owl:Class ; rdfs:label "Data"@en ; skos:definition "Information in digital form."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:Data .
+prf:DataFormat a owl:Class ; rdfs:label "Data Format"@en ; skos:definition "A standard representation of Data."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:DataFormat .
+prf:DataType a owl:Class ; rdfs:label "Data Type"@en ; skos:definition "An instance of Data with a specific Data Format"@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch aif:DataType .
+prf:Entity a owl:Class ; rdfs:label "Entity"@en ; skos:definition "A human digitally represented as a Digitised Human in a Virtual Environment or a Virtual Human in a Virtual Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch mmc:Entity .
+prf:Face a owl:Class ; rdfs:label "Face"@en ; skos:definition "A digital representation of a human face."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch paf:Face .
+prf:FaceDescriptors a owl:Class ; rdfs:label "Face Descriptors"@en ; skos:definition "A Data Type representing the motion and conveying information on the Personal Status of the face of a human or an avatar."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch paf:FaceDescriptors .
+prf:FaceObject a owl:Class ; rdfs:label "Face Object"@en ; skos:definition "A Data Type representing the face of an Entity."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:Factor a owl:Class ; rdfs:label "Factor"@en ; skos:definition "One of Cognitive State, Emotion, and Social Attitude"@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch mmc:Factor .
+prf:Modality a owl:Class ; rdfs:label "Modality"@en ; skos:definition "One of Text, Speech, Face, or Gesture."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch mmc:Modality .
+prf:Object a owl:Class ; rdfs:label "Object"@en ; skos:definition "Data that can be rendered to cause an Experience."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:Object .
+prf:AudioObject a owl:Class ; rdfs:label "Audio Object"@en ; skos:definition "A Data Type representing an object or a computer-generated Object that can be rendered to and perceived by a human ear."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:AudioObject .
+prf:AudioVisualObject a owl:Class ; rdfs:label "Audio-Visual Object"@en ; skos:definition "An Object composed of Audio and Visual Objects sharing the same Spatial Attitude."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:ObjectInstance a owl:Class ; rdfs:label "Object Instance"@en ; skos:definition "The instance of an Audio Object."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:VisualObject a owl:Class ; rdfs:label "Visual Object"@en ; skos:definition "The digital representation of an object captured by an electromagnetic or high-frequency audio signal or computer-generated that can be rendered to and perceived by a human eye."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:VisualObject .
+prf:PersonalStatus a owl:Class ; rdfs:label "Personal Status"@en ; skos:definition "A Data Type representing the ensemble of information internal to a person expressed by 3 Factors (Cognitive State, Emotion, Social Attitude) conveyed by one or more Modalities (Text, Speech, Face, and Gesture)."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch mmc:PersonalStatus .
+prf:PointOfView a owl:Class ; rdfs:label "Point of View"@en ; skos:definition "The Spatial Attitude of an Entity user looking at an Environment."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:PointOfView .
+prf:SceneDescriptors a owl:Class ; rdfs:label "Scene Descriptors"@en ; skos:definition "The digital representation of the features of a scene."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:SceneDescriptors .
+prf:AudioSceneDescriptors a owl:Class ; rdfs:label "Audio Scene Descriptors"@en ; skos:definition "A Data Type representing the Audio Objects and their spatial arrangement in an Audio Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:AudioSceneDescriptors .
+prf:AudioVisualSceneDescriptors a owl:Class ; rdfs:label "Audio-Visual Scene Descriptors"@en ; skos:definition "A Data Type representing the Audio-Visual Objects and their spatial arrangement in an Audio-Visual Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:VisualSceneDescriptors a owl:Class ; rdfs:label "Visual Scene Descriptors"@en ; skos:definition "A Data Type representing the Visual Objects and their spatial arrangement in a Visual Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:VisualSceneDescriptors .
+prf:Speech a owl:Class ; rdfs:label "Speech"@en ; skos:definition "Digital representation of analogue speech sampled at a frequency between 8 kHz and 96 kHz with a number of bits/sample of 8, 16 or 24, and non-linear and linear quantisation or compressed. Data with characteristics of Speech may be synthetically produced."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:Speech .
+prf:SpeechDescriptors a owl:Class ; rdfs:label "Speech Descriptors"@en ; skos:definition "A Data Type representing information elements incorporated in a Speech Segment, e.g., personal identity, Personal Status, additional factors such as vocal tension, creakiness, whispery quality, etc."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:SpeechModel a owl:Class ; rdfs:label "Speech Model"@en ; skos:definition "A Neural Network trained to generate utterances with specific Speech Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:SpeechObject a owl:Class ; rdfs:label "Speech Object"@en ; skos:definition "An Object described by Speech Descriptors."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:SpeechObject .
+prf:Text a owl:Class ; rdfs:label "Text"@en ; skos:definition "A series of characters drawn from a finite alphabet of a Character Set."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:Text .
+prf:TextDescriptors a owl:Class ; rdfs:label "Text Descriptors"@en ; skos:definition "A Data Type including the digital representation of the features of Text."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+prf:TextObject a owl:Class ; rdfs:label "Text Object"@en ; skos:definition "A string of Text."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> ;
+    skos:relatedMatch osd:TextObject .
+prf:RecognisedText a owl:Class ; rdfs:label "Recognised Text"@en ; skos:definition "The Text produced by the Automatic Speech Recognition AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-prf/v1-0/definitions/> .
+
+

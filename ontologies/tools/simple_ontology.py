@@ -17,7 +17,10 @@ MPAI = {'aif': ('AIF/V3.0/aif', 'MPAI-AIF', 'https://mpai.community/standards/mp
         'cae': ('CAE3/V1.0/cae', 'CAE-ASM', 'https://mpai.community/standards/mpai-cae/asm/v1-0/ontology/'),
         'unt': ('UNT/V1.0/unt', 'MPAI-UNT', 'https://mpai.community/standards/mpai-unt/v1-0/ontology/'),
         'mmm': ('MMM4/V3.0/mmm', 'MMM-TEC', 'https://mpai.community/standards/mpai-mmm/tec/v3-0/ontology/'),
-        'paf': ('PAF/V1.6/paf', 'MPAI-PAF', 'https://mpai.community/standards/mpai-paf/v1-6/ontology/')}
+        'paf': ('PAF/V1.6/paf', 'MPAI-PAF', 'https://mpai.community/standards/mpai-paf/v1-6/ontology/'),
+        'mmc': ('MMC/V2.5/mmc', 'MPAI-MMC', 'https://mpai.community/standards/mpai-mmc/v2-5/ontology/'),
+        'cav': ('CAV2/V2.0/cav', 'CAV-TEC', 'https://mpai.community/standards/mpai-cav/tec/v2-0/ontology/'),
+        'cui': ('CUI1/V2.1/cui', 'CUI-CPP', 'https://mpai.community/standards/mpai-cui/cpp/v2-1/ontology/')}
 CHOICE = 'MPAI choice'
 
 def flat(t): return re.sub(r'\s+', ' ', (t or '').replace('\n', ' ')).replace('‑', '-').replace('­', '').strip()
@@ -43,6 +46,55 @@ def definitions(page):
         i += 1
     return out
 
+def tables(page):
+    """The tables of a page, from its HTML: for each table its rows, for each row the text of its cells (2026-11-30, N-55: multi-line cells stay one definition)."""
+    out = []
+    for tb in re.findall(r'<table.*?</table>', page.get('html', ''), re.S | re.I):
+        rows = []
+        for tr in re.findall(r'<tr.*?</tr>', tb, re.S | re.I):
+            cells = [flat(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<br\s*/?>|</p>|</li>', ' ', c)))) for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, re.S | re.I)]
+            if any(cells): rows.append(cells)
+        out.append(rows)
+    return out
+
+def definitions_html(page, which=0):
+    """The Terms table of a Definitions page read from its HTML: {term: definition}; a "- X" row under "Y" is "Y X"."""
+    out, last = {}, None
+    for r in tables(page)[which]:
+        if len(r) < 2 or not r[0] or r[0].lower() in ('term', 'terms', 'term(s)'): continue
+        a, b = r[0], r[1]
+        if re.match(r'^[–-]\s*', a) and last:
+            out[last + ' ' + re.sub(r'^[–-]\s*', '', a)] = b; continue
+        last = a
+        if b: out[a] = b
+    return out
+
+def load_pages(here, name):
+    """The published pages read into sources/<name>-pages.json, by slug."""
+    return {p['slug']: p for p in json.load(open(os.path.join(here, 'sources', name + '-pages.json'), encoding='utf-8'))['pages'] if p.get('status', 'publish') == 'publish'}
+
+def aim_rows(page):
+    """The rows of the tables "AIM | Function" of a page: [name, function, ...]."""
+    out = []
+    for t in tables(page):
+        if t and len(t[0]) >= 2 and t[0][0].strip().lower() in ('aim', 'aims', 'ai module', 'ai modules', 'name of aim') and t[0][1].strip().lower().startswith('function'):
+            out += [r for r in t[1:] if len(r) >= 2 and r[0] and r[0].lower() not in ('aim', 'aims')]
+    return out
+
+_LAB = {}
+def same_name(keys, rel='relatedMatch'):
+    """A term_rule helper: the class with the same name in the current ontologies of other MPAI standards (keys of MPAI)."""
+    for k in keys:
+        if k in _LAB: continue
+        g = rdflib.Graph().parse(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', *MPAI[k][0].split('/')) + '.ttl')
+        _LAB[k] = {}
+        for s_, o in g.subject_objects(rdflib.RDFS.label):
+            if (s_, rdflib.RDF.type, rdflib.OWL.Class) in g and '#' in str(s_): _LAB[k].setdefault(str(o).lower(), str(s_).split('#')[1])
+    def f(term):
+        t = re.sub(r'\s*\([^)]*\)$', '', term).strip().lower()
+        return [(rel, f'{k}:{_LAB[k][t]}') for k in keys if t in _LAB[k]]
+    return f
+
 def pagedef(page):
     t = flat(page['text'])
     m = re.search(r'1\s+(?:Definition|Functions?)\s+(?!2 )(.+?)(?:\s2\s+(?:Functional Requirements|Reference Model)|$)', t)
@@ -60,7 +112,7 @@ def build(C):
     def ref(x): return EXT[x.split(':')[0]] + x.split(':', 1)[1] if ext(x) else BASE + x
     SRC = json.load(open(os.path.join(here, 'sources', name + '-pages.json'), encoding='utf-8'))
     PAGES = {p['slug']: p for p in SRC['pages'] if p.get('status', 'publish') == 'publish'}
-    WEB = C['web']; DEF = WEB + 'definitions/'
+    WEB = C['web']; DEF = C.get('def_url', WEB + 'definitions/')
     CLASSES, RELATIONS, VALUES, FIND = {}, [], [], list(C.get('findings', []))
     def cls(nm, parents=(), dfn='', src=DEF, group='term', cid_=None, notation=None, holder=None, matches=()):
         i = cid_ or cid(nm)
@@ -69,12 +121,14 @@ def build(C):
         return i
     for a in C.get('classes', []): cls(*a[:4], **(a[4] if len(a) > 4 else {}))
     # 1 the Terms of the Definitions
-    if 'definitions' in PAGES:
-        for term, d in definitions(PAGES['definitions']).items():
+    DS = C.get('def_slug', 'definitions')
+    if DS in PAGES:
+        for term, d in (definitions_html(PAGES[DS], C.get('def_table', 0)) if C.get('def_parser') == 'html' else definitions(PAGES[DS])).items():
             if term in C.get('skip_terms', ()): continue
             owned = C.get('owned_terms', {}).get(term)
             if owned: continue
-            cls(C.get('rename_terms', {}).get(term, term), C.get('term_parents', {}).get(term, []), d, DEF, matches=C.get('term_matches', {}).get(term, []), cid_=C.get('term_ids', {}).get(term))
+            rule = C.get('term_rule', lambda t, d: ([], []))(term, d)
+            cls(C.get('rename_terms', {}).get(term, term), C.get('term_parents', {}).get(term, rule[0]), d, DEF, matches=C.get('term_matches', {}).get(term, rule[1]), cid_=C.get('term_ids', {}).get(term))
     # 2 the Data Types: pages under data-types, schemas of the folder
     sch = C.get('schemas')
     dts = {}

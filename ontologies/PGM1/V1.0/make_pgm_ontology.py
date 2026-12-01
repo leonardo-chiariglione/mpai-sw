@@ -1,4 +1,4 @@
-r"""The ontology of PGM-AUA V1.0 (2026-11-29, the author: "PGM-AUA is the next target. It should reference the MMM Ontology but it should specify one of itself").
+r"""The ontology of PGM-AUA V1.0 (2026-11-29; request: "PGM-AUA is the next target. It should reference the MMM Ontology but it should specify one of itself").
 
 One list of elements gives the OWL file - pgm.owl in RDF/XML, pgm.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 

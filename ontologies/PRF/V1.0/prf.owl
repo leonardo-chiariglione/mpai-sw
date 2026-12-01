@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Object">
+    <rdfs:label xml:lang="en">Object</rdfs:label>
+    <skos:definition xml:lang="en">Data that can be rendered to cause an Experience.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Object"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Speech">
+    <rdfs:label xml:lang="en">Speech</rdfs:label>
+    <skos:definition xml:lang="en">Digital representation of analogue speech sampled at a frequency between 8 kHz and 96 kHz with a number of bits/sample of 8, 16 or 24, and non-linear and linear quantisation or compressed. Data with characteristics of Speech may be synthetically produced.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Speech"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#AudioVisualObject">
+    <rdfs:label xml:lang="en">Audio-Visual Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object composed of Audio and Visual Objects sharing the same Spatial Attitude.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#TextObject">
+    <rdfs:label xml:lang="en">Text Object</rdfs:label>
+    <skos:definition xml:lang="en">A string of Text.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#TextObject"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#ObjectInstance">
+    <rdfs:label xml:lang="en">Object Instance</rdfs:label>
+    <skos:definition xml:lang="en">The instance of an Audio Object.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#AIModuleAttribute">
+    <rdfs:label xml:lang="en">AI Module Attribute</rdfs:label>
+    <skos:definition xml:lang="en">A type of input Data or an output Data or a functionality, such as the ability to translate.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#PointOfView">
+    <rdfs:label xml:lang="en">Point of View</rdfs:label>
+    <skos:definition xml:lang="en">The Spatial Attitude of an Entity user looking at an Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#RecognisedText">
+    <rdfs:label xml:lang="en">Recognised Text</rdfs:label>
+    <skos:definition xml:lang="en">The Text produced by the Automatic Speech Recognition AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#VisualObject">
+    <rdfs:label xml:lang="en">Visual Object</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of an object captured by an electromagnetic or high-frequency audio signal or computer-generated that can be rendered to and perceived by a human eye.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#VisualObject"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#SpeechDescriptors">
+    <rdfs:label xml:lang="en">Speech Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing information elements incorporated in a Speech Segment, e.g., personal identity, Personal Status, additional factors such as vocal tension, creakiness, whispery quality, etc.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#DataType">
+    <rdfs:label xml:lang="en">Data Type</rdfs:label>
+    <skos:definition xml:lang="en">An instance of Data with a specific Data Format</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#VisualSceneDescriptors">
+    <rdfs:label xml:lang="en">Visual Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the Visual Objects and their spatial arrangement in a Visual Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#VisualSceneDescriptors"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Context">
+    <rdfs:label xml:lang="en">Context</rdfs:label>
+    <skos:definition xml:lang="en">Information surrounding an Entity and providing additional insight into the information the Entity communicates.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Context"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Data">
+    <rdfs:label xml:lang="en">Data</rdfs:label>
+    <skos:definition xml:lang="en">Information in digital form.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Data"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#AudioVisualSceneDescriptors">
+    <rdfs:label xml:lang="en">Audio-Visual Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the Audio-Visual Objects and their spatial arrangement in an Audio-Visual Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#BodyDescriptors">
+    <rdfs:label xml:lang="en">Body Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the features of an Entity’s Body.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#BodyDescriptors"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#SpeechModel">
+    <rdfs:label xml:lang="en">Speech Model</rdfs:label>
+    <skos:definition xml:lang="en">A Neural Network trained to generate utterances with specific Speech Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Modality">
+    <rdfs:label xml:lang="en">Modality</rdfs:label>
+    <skos:definition xml:lang="en">One of Text, Speech, Face, or Gesture.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Modality"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Face">
+    <rdfs:label xml:lang="en">Face</rdfs:label>
+    <skos:definition xml:lang="en">A digital representation of a human face.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Face"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#CompositeAIModule">
+    <rdfs:label xml:lang="en">Composite AI Module</rdfs:label>
+    <skos:definition xml:lang="en">An AIM aggregating more than one AIM.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf">
+    <rdfs:label xml:lang="en">Ontology of MPAI-PRF V1.0</rdfs:label>
+    <owl:versionIRI rdf:resource="https://ontologies.mpai.community/PRF/V1.0/prf"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/"/>
+    <rdfs:comment xml:lang="en">Specified by MPAI-PRF V1.0, chapter Ontology. Every element has its source; elements marked MPAI choice say why.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#AudioSceneDescriptors">
+    <rdfs:label xml:lang="en">Audio Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the Audio Objects and their spatial arrangement in an Audio Scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioSceneDescriptors"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#PortableAvatar">
+    <rdfs:label xml:lang="en">Portable Avatar</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including Avatar ID, Time, Visual Environment, Spatial Attitude, Avatar Model, Body Descriptors, Face Descriptors, Language Preference, Speech Coding, Speech Data, Text, and Personal Status.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Avatar">
+    <rdfs:label xml:lang="en">Avatar</rdfs:label>
+    <skos:definition xml:lang="en">An Object rendered to represent a Human of a Machine in a virtual space.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Avatar"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#AvatarModel">
+    <rdfs:label xml:lang="en">Avatar Model</rdfs:label>
+    <skos:definition xml:lang="en">An inanimate Avatar exposing animation interfaces.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Factor">
+    <rdfs:label xml:lang="en">Factor</rdfs:label>
+    <skos:definition xml:lang="en">One of Cognitive State, Emotion, and Social Attitude</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Factor"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Text">
+    <rdfs:label xml:lang="en">Text</rdfs:label>
+    <skos:definition xml:lang="en">A series of characters drawn from a finite alphabet of a Character Set.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Text"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#FaceDescriptors">
+    <rdfs:label xml:lang="en">Face Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the motion and conveying information on the Personal Status of the face of a human or an avatar.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#FaceDescriptors"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#DataFormat">
+    <rdfs:label xml:lang="en">Data Format</rdfs:label>
+    <skos:definition xml:lang="en">A standard representation of Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataFormat"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#AIModuleSubAttributes">
+    <rdfs:label xml:lang="en">AI Module Sub-Attributes</rdfs:label>
+    <skos:definition xml:lang="en">A Characteristic of an Attribute, e.g., media or language.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Entity">
+    <rdfs:label xml:lang="en">Entity</rdfs:label>
+    <skos:definition xml:lang="en">A human digitally represented as a Digitised Human in a Virtual Environment or a Virtual Human in a Virtual Environment.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Entity"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#SceneDescriptors">
+    <rdfs:label xml:lang="en">Scene Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">The digital representation of the features of a scene.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SceneDescriptors"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#BasicAIModule">
+    <rdfs:label xml:lang="en">Basic AI Module</rdfs:label>
+    <skos:definition xml:lang="en">An AIM that does not aggregate other AIMs.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#AudioObject">
+    <rdfs:label xml:lang="en">Audio Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing an object or a computer-generated Object that can be rendered to and perceived by a human ear.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#TextDescriptors">
+    <rdfs:label xml:lang="en">Text Descriptors</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type including the digital representation of the features of Text.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#SpeechObject">
+    <rdfs:label xml:lang="en">Speech Object</rdfs:label>
+    <skos:definition xml:lang="en">An Object described by Speech Descriptors.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpeechObject"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#PersonalStatus">
+    <rdfs:label xml:lang="en">Personal Status</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the ensemble of information internal to a person expressed by 3 Factors (Cognitive State, Emotion, Social Attitude) conveyed by one or more Modalities (Text, Speech, Face, and Gesture).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#AIModuleProfile">
+    <rdfs:label xml:lang="en">AI Module Profile</rdfs:label>
+    <skos:definition xml:lang="en">The label that uniquely identifies a set of Attributes.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#Body">
+    <rdfs:label xml:lang="en">Body</rdfs:label>
+    <skos:definition xml:lang="en">A digital representation of a human body.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Body"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#AIModuleAIM">
+    <rdfs:label xml:lang="en">AI Module (AIM)</rdfs:label>
+    <skos:definition xml:lang="en">A data processing component performing a Function by processing AIM-specific Input Data and producing AIM-specific Output Data.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+    <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIM"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#BodyObject">
+    <rdfs:label xml:lang="en">Body Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the body of an Entity, head included, face excluded.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PRF/V1.0/prf#FaceObject">
+    <rdfs:label xml:lang="en">Face Object</rdfs:label>
+    <skos:definition xml:lang="en">A Data Type representing the face of an Entity.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-prf/v1-0/definitions/"/>
+  </owl:Class>
+</rdf:RDF>
