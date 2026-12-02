@@ -15,6 +15,7 @@
     "EgoRemoteAMSMessageSpaceTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this Ego-Remote AMS Message applies." },
 
     "CAVIdentifier":                { "type": "string", "description": "Identifier of the CAV sending this message." },
+    "SenderKind":                   { "type": "string", "enum": [ "Vehicle", "Roadside Unit", "Other" ], "default": "Vehicle", "description": "Kind of the sender of this message. If absent, Vehicle." },
 
     "Message":                      { "oneOf": [
                                     { "$ref": "#/$defs/RequestMessage" },
@@ -41,9 +42,16 @@
 
     "AMSAlertMessage":              { "type": "object", "additionalProperties": false, "required": [ "EgoCAVID", "AMSAlertID" ], "properties": {
       "EgoCAVID":                   { "type": "string", "description": "Identifier of the Ego CAV sending the alert." },
-      "AMSAlertID":                 { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json", "description": "Alert type: one of Ambulance, Authority, Health, Evacuation." },
+      "AMSAlertID":                 { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json", "description": "Alert type: one of Ambulance, Police, Authority, Health, Evacuation." },
       "CAVState":                   { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/CAVState.json", "description": "Appropriate subset of the CAV State." },
-      "RoadState":                  { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/RoadState.json", "description": "Appropriate subset of the Road State." } } },
+      "RoadState":                  { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/RoadState.json", "description": "Appropriate subset of the Road State." },
+      "PriorityRequest":            { "type": "object", "additionalProperties": false, "required": [ "Siren", "Lights", "RightOfWay" ],
+                                      "description": "Request of an Ambulance or Police alert to the receivers. Present only if AMSAlertID is Ambulance or Police. Honoured only if the message is signed by an authorised sender (DataXMData).", "properties": {
+        "Siren":                    { "type": "boolean", "description": "Whether the siren of the sender is on." },
+        "Lights":                   { "type": "boolean", "description": "Whether the emergency lights of the sender are on." },
+        "RightOfWay":               { "type": "boolean", "description": "Whether the sender asks the receivers for right of way." } } } },
+      "if":                         { "required": [ "PriorityRequest" ] },
+      "then":                       { "properties": { "AMSAlertID": { "enum": [ "Ambulance", "Police" ] } } } },
 
     "ResponseMessage":              { "type": "object", "additionalProperties": false, "required": [ "RemoteCAVID", "RemoteFED" ], "properties": {
       "RemoteCAVID":                { "type": "string", "description": "Identifier of the Remote CAV providing the response." },
@@ -52,4 +60,10 @@
 
     "ReceiverInfoMessage":          { "type": "object", "additionalProperties": false, "required": [ "EgoCAVID", "AcceptReject" ], "properties": {
       "EgoCAVID":                   { "type": "string", "description": "Identifier of the requesting Ego CAV." },
-      "AcceptReject":               { "type": "string", "enum": [ "Accept", "Reject" ], "description": "Whether the Remote AMS accepts or rejects the Ego CAV's intended Trajectory." } } } } }
+      "AcceptReject":               { "type": "string", "enum": [ "Accept", "Reject" ], "description": "Whether the Remote AMS accepts or rejects the Ego CAV's intended Trajectory." },
+      "Reason":                     { "type": "string", "enum": [ "Conflict", "Blocked", "Priority", "Other" ], "description": "Why the Remote AMS rejects the Trajectory; present only if AcceptReject is Reject. Conflict: a road user would come too near. Blocked: the Trajectory enters a place that is closed or occupied. Priority: an emergency vehicle has priority." },
+      "TimeToConflict":             { "type": "number", "minimum": 0, "description": "Time (s) from the time of the message to the predicted conflict, if Reason is Conflict." },
+      "LookAheadTime":              { "type": "number", "exclusiveMinimum": 0, "description": "Look-ahead time (s) of the prediction that led to the rejection." },
+      "PredictionModel":            { "type": "string", "description": "Name of the model that made the prediction, for instance constant velocity, constant turn rate or intended path." } },
+      "if":                         { "required": [ "Reason" ] },
+      "then":                       { "properties": { "AcceptReject": { "const": "Reject" } } } } } }

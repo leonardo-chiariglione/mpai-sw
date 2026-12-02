@@ -2567,3 +2567,22 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 
 ## 2026-12-01 CAE-USC V2.5 Ontology page: column widths proportional to characters
 - Page 48346: in each of its 7 tables the width of each column is proportional to the number of characters in it (heading plus cell text, markup excluded); table-layout fixed. make_cae_usc_ontology.py does it (table()). No change of content.
+
+## 2026-12-02 CAV-TEC V2.0 Ego-Remote AMS Message (page 44006): changes in red, schemas not yet changed
+- Web page https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ego-remote-ams-message/: the text changed by the review is red (Definition and Functional Requirements now cover the five message types and the Roadside Unit as a CAV; a Bout sentence: a CAV may give the flow as a Bout, shall accept both forms, an AMS Alert is always an ordinary instance; new fields SenderKind (Vehicle, Roadside Unit, Other; default Vehicle) and AMSAlertMessage.PriorityRequest {Siren, Lights, RightOfWay}).
+- To do when the red text is accepted: EgoRemoteAMSMessage.json (CAV2/V2.0) gets SenderKind and PriorityRequest; Trajectory.json (CAV-TRJ) gets a MassUncertainty number (the standard deviation of Mass, kg) next to Mass in each segment, and CAVState.VehicleMass the same; the Trajectory page likewise. The MKG and the ontology of CAV-TEC V2.0 follow.
+
+## 2026-12-02 CAV-TEC V2.0: schemas and pages changed (red text on the pages until accepted)
+- Schemas (CAV2/V2.0/data; upload set Downloads/Upload-2026-12-02/services): Trajectory.json MassUncertainty (kg, standard deviation); CAVState.json VehicleMassUncertainty; AMSAlertMessageIDs.json adds Police; EgoRemoteAMSMessage.json: SenderKind (Vehicle, Roadside Unit, Other), AMSAlertMessage.PriorityRequest {Siren, Lights, RightOfWay} only for Ambulance or Police, ReceiverInfoMessage Reason (Conflict, Blocked, Priority, Other), TimeToConflict, LookAheadTime, PredictionModel (Reason only with Reject).
+- Pages (red): Ego-Remote AMS Message (44006), Trajectory (47978), CAV State (44004), AMS Alert Message IDs (47988).
+- Open: how a receiver knows a sender may send an Ambulance or Police alert (PTF credentials carry no role); Mass and uncertainty in OSD Object Spatial Attitude (decision); the ontology of CAV-TEC V2.0 gets the value Police when regenerated.
+- Tests: RemoteEndToEndTests.Step5TwoCavs fails (collision with and without the exchange) also without these changes.
+
+## 2026-12-02 CAV-TEC V2.0 Vehicle Types: Train added
+- VehicleTypes.json (CAV2/V2.0/data) adds Train (after Tanker); page 47993 shows it in red; in the upload set. Mass and uncertainty in OSD Object Spatial Attitude: decided NO (CAV-TRJ carries them, OSD untouched). The ontology of CAV-TEC V2.0 gets Train and Police when regenerated.
+
+## 2026-12-02 PTF V1.0 Entitlements; CAV-TEC V2.0 alert rule (red on the pages until accepted)
+- PTF: InstanceCredential.json gets optional Entitlements (array of identifiers, each defined by the standard that uses it); TrustAnchor.json Policies gets AllowedEntitlements. Pages 40353 (Instance Credential) and 40378 (Trust Anchor), red. No city or country in PTF.
+- CAV-TEC: Entitlements CAV-ALERT-AMBULANCE and CAV-ALERT-POLICE (page 47988); a receiver honours a Priority Request only if the signature verifies, the sender's credential lists the Entitlement and its Issuer is a Trust Anchor that allows it (page 44006).
+- Ontologies: CAV-TEC V2.0 regenerated (adds the values Police and Train); the PTF ontology does not yet model Entitlements/AllowedEntitlements.
+- Tests: loops.json and cav-status.json record the AMS loop (RSP and AMS Memory exchange AMS Data, by design; the AMS declares Continuous execution).

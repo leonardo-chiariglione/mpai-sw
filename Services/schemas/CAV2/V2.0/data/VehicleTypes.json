@@ -4,4 +4,4 @@
   "type":   "string",
   "enum":   [ "AgriculturalVehicle", "Bicycle", "Bus", "Car", "Caravan", "Carwithcaravan", "Carwithtrailer",
               "Constructionormaintenancevehicle", "Lorry", "Moped", "Motorcycle", "Motorcyclewithsidecar", "Motorscooter",
-              "Tanker", "Trailer", "Van", "Anyvehicle" ] }
+              "Tanker", "Train", "Trailer", "Van", "Anyvehicle" ] }

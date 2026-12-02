@@ -26,6 +26,7 @@
     "Policies":                   { "type": "object", "description": "Constraints on what the trust anchor is allowed to issue.", "additionalProperties": false, "properties": {
       "AllowedAIMInstances":      { "type": "array", "items": { "type": "string", "description": "AIM instance classes or identifiers allowed by this trust anchor." } },
       "AllowedProcessInstances":  { "type": "array", "items": { "type": "string", "description": "Process instance classes or IDs allowed by this trust anchor." } },
+      "AllowedEntitlements":    { "type": "array", "items": { "type": "string", "description": "Entitlement identifiers this trust anchor may grant in the Instance Credentials it issues." } },
       "AllowedAlgorithms":        { "type": "array", "items": { "type": "string", "description": "Algorithm identifiers from the Security Algorithm Taxonomy." } },
       "MaxCredentialLifetime":    { "type": "string", "description": "Optional maximum validity duration for issued credentials (ISO 8601 duration)." } } },
 

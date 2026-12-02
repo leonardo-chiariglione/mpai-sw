@@ -16,6 +16,7 @@
     "Trajectory":           { "type": "array", "description": "Data in the Trajectory.",
                               "items": { "type": "object", "additionalProperties": false, "properties": {
       "Mass":               { "type": "number", "description": "The mass in kg of the object whose trajectory is described." },
+      "MassUncertainty":    { "type": "number", "minimum": 0, "description": "Standard deviation in kg of the Mass." },
       "Confidence":         { "type": "number", "minimum": 0, "maximum": 1, "description": "How likely it is that the CAV will be at the Expected Space-Time." },
       "ExpectedSpaceTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json", "description": "Expected Spatial Attitude and Time of a Trajectory segment." },
       "ActualSpaceTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json", "description": "Actual Spatial Attitude and Time of a Trajectory segment." } } } },

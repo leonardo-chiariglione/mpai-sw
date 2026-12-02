@@ -1148,6 +1148,8 @@ cav:delays a owl:ObjectProperty ; rdfs:label "delays"@en ; skos:definition "A tr
     rdfs:range cav:ArrivalTime .
 cav:isPartOf a owl:ObjectProperty ; rdfs:label "is part of"@en ; skos:definition ""@en ; dcterms:source "MPAI choice"@en .
 
+cav:AMSAlertMessageIDPolice a owl:NamedIndividual, cav:AMSAlertMessageIDs ; rdfs:label "Police"@en ; skos:notation "Police" ; skos:definition "The value \"Police\" of AMSAlertMessageIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json> .
 cav:AMSAlertMessageIDAuthority a owl:NamedIndividual, cav:AMSAlertMessageIDs ; rdfs:label "Authority"@en ; skos:notation "Authority" ; skos:definition "The value \"Authority\" of AMSAlertMessageIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> ;
     rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json> .
 cav:AMSAlertMessageIDHealth a owl:NamedIndividual, cav:AMSAlertMessageIDs ; rdfs:label "Health"@en ; skos:notation "Health" ; skos:definition "The value \"Health\" of AMSAlertMessageIDs."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> ;
@@ -1267,6 +1269,8 @@ cav:VehicleTypeMotorcyclewithsidecar a owl:NamedIndividual, cav:VehicleTypes ; r
 cav:VehicleTypeMotorscooter a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Motorscooter"@en ; skos:notation "Motorscooter" ; skos:definition "The value \"Motorscooter\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
     rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
 cav:VehicleTypeTanker a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Tanker"@en ; skos:notation "Tanker" ; skos:definition "The value \"Tanker\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
+    rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
+cav:VehicleTypeTrain a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Train"@en ; skos:notation "Train" ; skos:definition "The value \"Train\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
     rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .
 cav:VehicleTypeTrailer a owl:NamedIndividual, cav:VehicleTypes ; rdfs:label "Trailer"@en ; skos:notation "Trailer" ; skos:definition "The value \"Trailer\" of VehicleTypes."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/> ;
     rdfs:seeAlso <https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json> .

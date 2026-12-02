@@ -35,7 +35,8 @@
         "MotorTorque":          { "type": "number", "description": "Available motor torque (N·m)." },
         "GearRatio":            { "type": "number", "description": "Current gear ratio." },
         "WheelRadius":          { "type": "number", "description": "Wheel radius (m)." },
-        "VehicleMass":          { "type": "number", "description": "Vehicle mass (kg)." } } },
+        "VehicleMass":          { "type": "number", "description": "Vehicle mass (kg)." },
+        "VehicleMassUncertainty": { "type": "number", "minimum": 0, "description": "Standard deviation of the vehicle mass (kg)." } } },
 
       "WheelResponsiveness":    { "type": "object", "additionalProperties": false, "description": "Traction effectiveness, slip behaviour, rotational anomalies, and mechanical integrity.",
                                   "properties": {
