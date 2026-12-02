@@ -561,6 +561,8 @@ string MeetingArgs(Run run)
     if (run.Given.TryGetValue("Mode", out var m)) a.Add(m == "written" ? "-Written" : "-Spoken");
     // HOW THE GUESTS REACH IT (2026-11-30): the Tailscale network (the default), or a public https address of a Cloudflare quick tunnel that anybody with the link can open
     if (run.Given.TryGetValue("Via", out var via) && via is "tailscale" or "cloudflare") a.Add($"-Via {via}");
+    // Over Cloudflare the guests have no Tailscale and the chair may have none: no join page (it is a Tailscale Funnel; asking Funnel could wait for the Tailscale console) - the address is sent by the chair (2026-12-02).
+    if (run.Given.TryGetValue("Via", out var viaCf) && viaCf == "cloudflare") a.Add("-Join none");
     return string.Join(" ", a);
 }
 
