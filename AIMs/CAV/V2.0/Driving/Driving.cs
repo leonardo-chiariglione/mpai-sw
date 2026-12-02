@@ -32,6 +32,14 @@ public sealed class Driver
     private bool _egoGivesWay, _entering;
     private string? _egoLaneId;
     private string? _headingTo;                                // N-20: the lane the CAV last chose to be in (its own, or the one it changes to)
+    // MAKING WAY TO AN EMERGENCY VEHICLE (G-1, 2026-12-02; Geneva 1949 Art. 11): one with siren and lights on, coming up behind on the CAV's lane, is given the way by keeping to the edge of the road, keeping
+    // the speed, not stopping. KeepToSide: -1 the right (traffic keeps right), +1 the left. The edge of the road lies RoadEdgeBeyondLane beyond the lane's edge (an assumption: the shoulder). Both are set by the
+    // traffic rules of the jurisdiction.
+    public const string MakeWay = "make way to the edge";
+    public int KeepToSide { get; init; } = -1;
+    public double RoadEdgeBeyondLane { get; init; } = 1.0;
+    public double EdgeClearance { get; init; } = 0.3;            // the CAV's side stays this far inside the edge of the road
+    public double MakeWayRange { get; init; } = 150;             // an emergency vehicle behind within this distance is made way for
     public double LaneCommitment { get; init; } = 6.0;         // N-20: score kept for finishing in that lane (no flipping between lanes)
 
     public double EgoLength { get; init; } = 4.6;
@@ -95,6 +103,10 @@ public sealed class Driver
         var results = new List<(PathOption O, double A, double Desired, double Progress, string? Limit)>();
         var alternatives = new List<string>();
         var dropBack = DropBack(scene, options, relevant);
+        // MAKING WAY: the emergency vehicle behind is not a road user to keep clear of by braking or by the lane's centre: it passes in the room the CAV makes, and braking in front of it is the way to be hit.
+        // Everything else is kept clear of as always.
+        var emergency = scene.RoadUsers.Where(u => u.Emergency).Select(u => u.Id).ToHashSet();
+        var relevantWithoutTheEmergency = relevant.Where(p => !emergency.Contains(p.RoadUserId)).ToList();
         foreach (var o in options)
         {
             double vDes = DesiredSpeed(o, ego.Speed);
@@ -106,7 +118,7 @@ public sealed class Driver
             foreach (var a in Accelerations().Where(a => a <= desired + 1e-9).OrderByDescending(a => a).Prepend(desired))
             {
                 checkedCount++;
-                var hit = Conflict(o.Path, ego.Speed, a, relevant, vDes, ego.Position, ego.Heading, o.MustReach);
+                var hit = Conflict(o.Path, ego.Speed, a, o.Label == MakeWay ? relevantWithoutTheEmergency : relevant, vDes, ego.Position, ego.Heading, o.MustReach);
                 if (hit is null) { chosen = a; break; }
                 limit ??= hit;
             }
@@ -278,6 +290,14 @@ public sealed class Driver
         }
         list.Add(new PathOption("keep lane", Build(keepLine, s0, d0, _ => 0, Math.Max(10, 2 * ego.Speed)), null, 0, keepCap));
 
+        // an emergency vehicle coming from behind on this lane: the CAV keeps to the edge of the road (the way eases there from where it is), at the speed it has
+        if (scene.RoadUsers.Any(u => u.Emergency && IsComingFromBehind(u, keepLine, s0)))
+        {
+            double dEdge = KeepToSide * (lane.Width / 2 + RoadEdgeBeyondLane - EgoWidth / 2 - EdgeClearance);
+            double ramp = Math.Clamp(1.0 * ego.Speed, 8, 25);
+            list.Add(new PathOption(MakeWay, Build(keepLine, s0, d0, _ => dEdge, ramp), null, -50, Math.Min(keepCap, Math.Max(ego.Speed, 1))));
+        }
+
         // a lane change to a lane beside, same direction
         foreach (var (side, other) in new[] { ("left", lane.Left), ("right", lane.Right) })
         {
@@ -328,6 +348,12 @@ public sealed class Driver
             }
         }
         return list;
+    }
+
+    private bool IsComingFromBehind(DescribedRoadUser u, Polyline line, double s0)
+    {
+        var (s, d) = line.Project(u.Position);
+        return s < s0 && s0 - s <= MakeWayRange && Math.Abs(d) < 4 && u.Velocity.Dot(Vec2.FromHeading(line.HeadingAt(s))) > 0;
     }
 
     private static double Smooth(double x) { x = Math.Clamp(x, 0, 1); return x * x * (3 - 2 * x); }

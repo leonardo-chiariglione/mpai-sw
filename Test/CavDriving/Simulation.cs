@@ -27,6 +27,7 @@ public sealed class Scenario
     public double MaxTime { get; init; } = 90;
     public Dictionary<string, object> Parameters { get; init; } = [];
     public int Seed { get; init; } = 1;
+    public Action<World>? OnStep { get; init; }                  // called after every step: a test reads the world as it goes (the ambulance tests)
 }
 
 public sealed class World
@@ -63,7 +64,7 @@ public sealed class Sensor(double range = 150, double positionNoise = 0.15, doub
             var f = Vec2.FromHeading(a.Heading) * (a.Length / 2 * 0.8);
             if (!(Visible(ego.Position, a.Position, blockers, a) || Visible(ego.Position, a.Position + f, blockers, a) || Visible(ego.Position, a.Position - f, blockers, a))) continue;
             var p = a.Position + new Vec2(Gauss(rng) * positionNoise, Gauss(rng) * positionNoise);
-            dets.Add(new Detection(a.Kind, p, a.Heading + Gauss(rng) * headingNoise, a.Length, a.Width, a.Indicator));
+            dets.Add(new Detection(a.Kind, p, a.Heading + Gauss(rng) * headingNoise, a.Length, a.Width, a.Indicator, a.Emergency));
         }
         var vis = new Dictionary<string, (double, double)>();
         var staticBlockers = blockers.Where(b => b.A is null || b.A.Parked || b.A.V < 0.1).ToList();
@@ -162,6 +163,7 @@ public sealed class Simulation
             ego.Speed = v1;
 
             foreach (var a in sc.Agents) a.Step(world, Dt);
+            sc.OnStep?.Invoke(world);
 
             // the truth: gaps and collisions
             foreach (var a in sc.Agents)

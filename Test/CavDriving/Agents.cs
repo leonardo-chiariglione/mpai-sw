@@ -17,6 +17,7 @@ public sealed class Agent
     public double V { get; set; }
     public double DesiredSpeed { get; set; } = 13.9;
     public int Indicator { get; set; }
+    public bool Emergency { get; init; }          // an emergency vehicle with siren and lights on (the ambulance tests, G-1 to G-5)
     public bool Parked { get; init; }             // never moves
     public double A { get; private set; }
 

@@ -4,7 +4,7 @@ public enum RoadUserKind { Car, Truck, Cyclist, Pedestrian, Obstacle }
 
 // WHAT THE CAV SENSES at one instant (what the Environment Sensing Subsystem would give): its own pose, the things it detects
 // (no identity: the description keeps them apart), and how far it sees along each lane near it.
-public sealed record Detection(RoadUserKind Kind, Vec2 Position, double Heading, double Length, double Width, int Indicator = 0);
+public sealed record Detection(RoadUserKind Kind, Vec2 Position, double Heading, double Length, double Width, int Indicator = 0, bool Emergency = false);
 
 public sealed record SensorFrame(double Time, Vec2 EgoPosition, double EgoHeading, double EgoSpeed, IReadOnlyList<Detection> Detections,
                                  IReadOnlyDictionary<string, (double From, double To)> LaneVisibility);
@@ -12,7 +12,7 @@ public sealed record SensorFrame(double Time, Vec2 EgoPosition, double EgoHeadin
 // STEP 1 - THE SCENE. A road user as the CAV describes it: what it is, where it is, how it moves, on which lane.
 public sealed record DescribedRoadUser(int Id, RoadUserKind Kind, Vec2 Position, Vec2 Velocity, double Heading, double Acceleration,
                                        double Length, double Width, string? LaneId, double S, double D, double LateralSpeed,
-                                       int Indicator, bool Stationary, double SeenFor, double SteadyLateralSpeed = 0)
+                                       int Indicator, bool Stationary, double SeenFor, double SteadyLateralSpeed = 0, bool Emergency = false)
 {
     public double Speed => Velocity.Length;
     public bool Vulnerable => Kind is RoadUserKind.Pedestrian or RoadUserKind.Cyclist;
@@ -43,7 +43,7 @@ public sealed class SceneDescriber(RoadMap map)
     private sealed class Track
     {
         public int Id; public RoadUserKind Kind; public Vec2 P; public Vec2 V; public Vec2 A; public double Heading;
-        public double Length, Width; public int Indicator; public double FirstSeen, LastSeen; public double LateralSpeed;
+        public double Length, Width; public int Indicator; public bool Emergency; public double FirstSeen, LastSeen; public double LateralSpeed;
         public double? LastD; public string? LastLane; public int Updates; public Vec2 Measured;
         public List<(double T, Vec2 P)> Seen = [];                                    // the measured positions of the last SteadyWindow s
     }
@@ -100,13 +100,13 @@ public sealed class SceneDescriber(RoadMap map)
             var am = t.A.Length; if (am > 10) t.A = t.A * (10 / am);
             // a vehicle's heading is sensed (its box); a pedestrian's is that of its motion
             t.Heading = d.Kind == RoadUserKind.Pedestrian && t.V.Length > 0.3 ? t.V.Heading : d.Heading;
-            t.Length = d.Length; t.Width = d.Width; t.Indicator = d.Indicator; t.LastSeen = f.Time;
+            t.Length = d.Length; t.Width = d.Width; t.Indicator = d.Indicator; t.Emergency = d.Emergency; t.LastSeen = f.Time;
         }
         for (int i = 0; i < f.Detections.Count; i++)
         {
             if (usedD.Contains(i)) continue;
             var d = f.Detections[i];
-            _tracks.Add(new Track { Id = _next++, Kind = d.Kind, P = d.Position, Measured = d.Position, V = new(0, 0), A = new(0, 0), Heading = d.Heading, Length = d.Length, Width = d.Width, Indicator = d.Indicator, FirstSeen = f.Time, LastSeen = f.Time, Seen = [(f.Time, d.Position)] });
+            _tracks.Add(new Track { Id = _next++, Kind = d.Kind, P = d.Position, Measured = d.Position, V = new(0, 0), A = new(0, 0), Heading = d.Heading, Length = d.Length, Width = d.Width, Indicator = d.Indicator, Emergency = d.Emergency, FirstSeen = f.Time, LastSeen = f.Time, Seen = [(f.Time, d.Position)] });
         }
         _tracks.RemoveAll(t => f.Time - t.LastSeen > KeepUnseen);
 
@@ -127,7 +127,7 @@ public sealed class SceneDescriber(RoadMap map)
             double along = t.V.Length > 0.5 ? t.A.Dot(t.V.Unit) : 0;
             double steady = m.Lane is not null && !stationary ? Steady(t, m.Lane) : 0;
             users.Add(new DescribedRoadUser(t.Id, t.Kind, t.P, stationary ? new(0, 0) : t.V, t.Heading, stationary ? 0 : along, t.Length, t.Width,
-                                            m.Lane?.Id, m.S, m.D, t.LateralSpeed, t.Indicator, stationary, f.Time - t.FirstSeen, steady));
+                                            m.Lane?.Id, m.S, m.D, t.LateralSpeed, t.Indicator, stationary, f.Time - t.FirstSeen, steady, t.Emergency));
         }
 
         // hidden areas: a stationary vehicle that is NOT on a lane (parked next to it) hides a strip of pavement and road
