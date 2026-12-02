@@ -1,0 +1,138 @@
+﻿AIH-HSP V1.1 - federated learning, narrated - SECURE MODE (a root of trust and a Security API for each party)
+THIS IS A SIMULATION OF THE PLATFORM: synthetic chest-like images, a small network trained from random weights, components called directly (no Controller, no AIM host),
+the Store is the test one. What is real and what is not: see the table at the end.
+
+== The Secure Mode: each party starts its root of trust (a simulated TPM 2.0) and its Security API; the Back End enrols the Front Ends
+   Back End: TPM at port 2501, its code measured (11 files), its Security API opened: True
+   Alice's Front End: TPM at port 2511, Security API opened: True; enrolled by the Back End (its TPM's identity key and its signing key, ECDSA P-256)
+   Bruno's Front End: TPM at port 2521, Security API opened: True; enrolled by the Back End (its TPM's identity key and its signing key, ECDSA P-256)
+   Chiara's Front End: TPM at port 2531, Security API opened: True; enrolled by the Back End (its TPM's identity key and its signing key, ECDSA P-256)
+
+== The Back End makes its first model: the network and the final layer trained together on 200 neutral cases, the watermark inserted during the training (DWI)
+   During-Training Watermark Insertion (NNW-DWI): NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection; 256 weights of the network set by the mark and kept while the network was trained; the key stays with the Back End
+   NOTICE: The NoConstraint watermarking method and its code is made available here by Institut Mines-Telecom for demonstration purposes. Any other use, notably any commercial or industrial use of the software, shall be subject to specific and written agreement with Institut Mines Telecom.
+   the watermark key is a persistent key of the Back End's Security API (sealed to its code); its value goes into the Back End's Storage, sealed, where DWI and WEX read it at the Locator's KeyReference
+   accuracy on the fixed check set of 200 cases: 65%
+
+== ROUND 1: the Back End uploads an AIM with its model to the Store
+   the model it publishes: mark present: strength 3.98, threshold 1.05, correlation 1.0000 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection) (no mark is put on it: it carries the one inserted during training)
+   the Store validated and published the AIM hbe1AIH-NNM-V1.1-I01: every End User downloads this same AIM (BUILT; the Store is the test one)
+
+== Three End Users download the AIM and train the network and the final layer on their own images (which stay)
+   Alice: 100 own images kept in the End User's storage; accuracy on later own cases 74% -> 85%; model version v1 kept
+      signed by Alice's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+      ON THE WAY (shown on purpose): a copy of Alice's update with one weight changed also reaches the Back End, with the same signature
+   Bruno: 100 own images kept in the End User's storage; accuracy on later own cases 51% -> 72%; model version v1 kept
+      signed by Bruno's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+   Chiara: 100 own images kept in the End User's storage; accuracy on later own cases 68% -> 88%; model version v1 kept
+      signed by Chiara's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+
+== The Back End receives the trained AIMs and checks that each was made from its model
+   SECURE: the Back End first checks each update's Attestation token (approved code, its challenge) and signature (the Front End it enrolled); the averaging does not use the sender.
+   an update from Alice: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.31 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.98, threshold 1.05, correlation 0.9999 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   REFUSED, an update from Alice (a copy changed on the way): the signature of the update does not verify (InvalidSignature)
+   an update from Bruno: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.33 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.98, threshold 1.05, correlation 0.9999 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   an update from Chiara: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.29 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.98, threshold 1.05, correlation 0.9999 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   accepted: 3 models combined by federated averaging (FedAvg, McMahan et al. 2017; the network and the final layer), weighted by their number of cases (300); on the fixed set: 65% (the published model: 65%)
+   the averaged model: mark present: strength 3.98, threshold 1.05, correlation 0.9999 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection)
+
+== ROUND 2: the Back End uploads an AIM with its model to the Store
+   the model it publishes: mark present: strength 3.98, threshold 1.05, correlation 0.9999 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection) (no mark is put on it: it carries the one inserted during training)
+   the Store validated and published the AIM hbe1AIH-NNM-V1.1-I02: every End User downloads this same AIM (BUILT; the Store is the test one)
+
+== Three End Users download the AIM and train the network and the final layer on their own images (which stay)
+   Alice: 150 own images kept in the End User's storage; accuracy on later own cases 53% -> 94%; model version v2 kept
+      signed by Alice's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+   Bruno: 150 own images kept in the End User's storage; accuracy on later own cases 67% -> 72%; model version v2 kept
+      signed by Bruno's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+   Chiara: 150 own images kept in the End User's storage; accuracy on later own cases 81% -> 94%; model version v2 kept
+      signed by Chiara's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+   Chiara's Front End starts again with ALTERED code (Mpai.Aih.Hfl.dll measured with another SHA-256): its Security API opened: False
+      its vault does not open: The Security API did not generate its key: NotTrusted.
+      it sends an update all the same (a copy of the model it sent before), unsigned: its signing key is under the sealed master key, with its token over the Back End's challenge
+
+== The Back End receives the trained AIMs and checks that each was made from its model
+   SECURE: the Back End first checks each update's Attestation token (approved code, its challenge) and signature (the Front End it enrolled); the averaging does not use the sender.
+   an update from Alice: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.50 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.98, threshold 1.05, correlation 0.9997 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   an update from Bruno: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.35 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.98, threshold 1.05, correlation 0.9996 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   an update from Chiara: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.33 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.98, threshold 1.05, correlation 0.9997 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   REFUSED, an update from Chiara (from altered code): the token: Mpai.Aih.Hfl.dll is not the code approved (altered)
+   Chiara's Front End starts again with the approved code: its Security API opened: True; its vault opens again
+   accepted: 3 models combined by federated averaging (FedAvg, McMahan et al. 2017; the network and the final layer), weighted by their number of cases (450); on the fixed set: 65% (the published model: 65%)
+   the averaged model: mark present: strength 3.98, threshold 1.05, correlation 0.9998 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection)
+
+== ROUND 3: the Back End uploads an AIM with its model to the Store
+   the model it publishes: mark present: strength 3.98, threshold 1.05, correlation 0.9998 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection) (no mark is put on it: it carries the one inserted during training)
+   the Store validated and published the AIM hbe1AIH-NNM-V1.1-I03: every End User downloads this same AIM (BUILT; the Store is the test one)
+
+== Three End Users download the AIM and train the network and the final layer on their own images (which stay)
+   Alice: 200 own images kept in the End User's storage; accuracy on later own cases 55% -> 95%; model version v3 kept
+      signed by Alice's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+   Bruno: 200 own images kept in the End User's storage; accuracy on later own cases 66% -> 83%; model version v3 kept
+      signed by Bruno's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+   Chiara: 200 own images kept in the End User's storage; accuracy on later own cases 82% -> 89%; model version v3 kept
+      signed by Chiara's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+
+== The Back End receives the trained AIMs and checks that each was made from its model
+   SECURE: the Back End first checks each update's Attestation token (approved code, its challenge) and signature (the Front End it enrolled); the averaging does not use the sender.
+   an update from Alice: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.35 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.97, threshold 1.05, correlation 0.9993 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   an update from Bruno: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.33 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.97, threshold 1.05, correlation 0.9993 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   an update from Chiara: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.34 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.97, threshold 1.05, correlation 0.9994 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   accepted: 3 models combined by federated averaging (FedAvg, McMahan et al. 2017; the network and the final layer), weighted by their number of cases (600); on the fixed set: 66% (the published model: 65%)
+   the averaged model: mark present: strength 3.97, threshold 1.05, correlation 0.9996 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection)
+
+== ROUND 4: the Back End uploads an AIM with its model to the Store
+   the model it publishes: mark present: strength 3.97, threshold 1.05, correlation 0.9996 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection) (no mark is put on it: it carries the one inserted during training)
+   the Store validated and published the AIM hbe1AIH-NNM-V1.1-I04: every End User downloads this same AIM (BUILT; the Store is the test one)
+
+== Three End Users download the AIM and train the network and the final layer on their own images (which stay)
+   Alice: 250 own images kept in the End User's storage; accuracy on later own cases 54% -> 98%; model version v4 kept
+      signed by Alice's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+   Bruno: 250 own images kept in the End User's storage; accuracy on later own cases 72% -> 93%; model version v4 kept
+      signed by Bruno's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+   Chiara: 250 own images kept in the End User's storage; accuracy on later own cases 86% -> 96%; model version v4 kept
+      signed by Chiara's Front End (ECDSA P-256, 64 bytes) and sent with its Attestation token over the Back End's challenge
+
+== The Back End receives the trained AIMs and checks that each was made from its model
+   SECURE: the Back End first checks each update's Attestation token (approved code, its challenge) and signature (the Front End it enrolled); the averaging does not use the sender.
+   an update from Alice: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.32 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.97, threshold 1.05, correlation 0.9990 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   an update from Bruno: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.39 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.97, threshold 1.05, correlation 0.9988 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   an update from Chiara: its token proves approved code over the Back End's challenge; its signature verifies
+   a trained AIM (moved 0.29 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.97, threshold 1.05, correlation 0.9989 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   accepted: 3 models combined by federated averaging (FedAvg, McMahan et al. 2017; the network and the final layer), weighted by their number of cases (750); on the fixed set: 72% (the published model: 66%)
+   the averaged model: mark present: strength 3.97, threshold 1.05, correlation 0.9991 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection)
+
+== What is in the End Users' storage
+   762 values in the three vaults; an NN Model readable in clear in 0 of them (sealed: AES-256-GCM under a key of the vault's Owner)
+
+== Known problems of federated learning, and what this demo does about each
+   Problem                                      Status      How
+   Images leave the End User                    BUILT       only the model (network and final layer) and the number of cases leave; images stay in the End User's storage
+   A poisoned or extreme update                 BUILT       size, finite values and a distance limit before averaging
+   A bad result of averaging                    BUILT       evaluation on a fixed set; the old version is kept and the refusal recorded
+   Unequal numbers of cases                     BUILT       average weighted by the number of cases (count in the second Data item)
+   Who sent a model is used against the sender  NOT BUILT   the Back End now knows the sender (it checks its token and signature); the averaging does not use it
+   A model from code that is not approved       BUILT       Attestation token (MPAI_AIFAT_Get_Token) over the Back End's challenge, checked against the approved code; else refused
+   A model changed on the way, or not sent by   BUILT       ECDSA P-256 signature by a persistent key of the Front End's Security API, verified by the Back End's
+   a Front End the Back End enrolled
+   Images and models in clear in the vault      BUILT       the vault sealed (AES-256-GCM) under a key of its Owner; it opens only with the approved code
+   The watermark key in the code or in a file   BUILT       a persistent key of the Back End's Security API, sealed to its code
+   Roots of trust                               SIMULATED   the TPM 2.0 reference simulator in WSL, one per party; the Front Ends are enrolled directly
+   A trained AIM not made from the Back End's   BUILT       the Back End's watermark (NoConstraint, IMT), inserted while it trains its first model (DWI); WEX on every trained AIM; without the mark, refused
+   Real chest images and a real network         SIMULATED   synthetic images; a small network whose starting weights are random, trained by the Back End and the End Users
+   Controllers, Modules and AIM hosts           SIMULATED   the components are called directly here; the first-slice demo runs them as Controllers
+   Leakage through the model's weights          PLANNED     noise (differential privacy) is not added
+   Server sees each End User's update           PLANNED     secure aggregation is not built
+
+Done.

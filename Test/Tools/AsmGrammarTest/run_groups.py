@@ -33,7 +33,8 @@ def restore(row):
     if row['group'] == 'DeletedObjects' and 'violin' in words: return [f'load violin {SOUND}', 'wait 3', 'say put violin at x 1 y 2']
     if row['group'] == 'DeletedObjects' and 'speech1' in words: return [f'loadspeech speech1 {SPEECH}', 'wait 3', 'say put speech1 at x -1 y 2']
     # a translation takes the original's place (the window takes it out and puts the translation where it was): the original is put back; a sound is not translated
-    if row['group'] == 'TranslatedObjects': return ['say put speech1 at x -1 y 2'] if 'speech1' in words else []
+    # (2026-12-02: the original is no longer kept after a translation, and "undo that" does not bring it back: it is loaded again)
+    if row['group'] == 'TranslatedObjects': return [f'loadspeech speech1 {SPEECH}', 'wait 3', 'say put speech1 at x -1 y 2'] if 'speech1' in row['sentence'] else []
     return ['say ' + UNDO] if changes_the_names(row) else []
 
 def chunks(rows):

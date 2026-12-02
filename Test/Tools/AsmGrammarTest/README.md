@@ -12,3 +12,7 @@ Every rule of the grammar of Audio Scene Management, said to the ASM window, wit
 The route works since 2026-12-01: a Controller made without a Controller for each user (AsmController) recorded the started Module under its name only, and every call by the instance key the server gave it found no Module (NotStarted). Fixed in `Apps\MAS\Service\src\ControllerApiRunner.cs` (StartInstance and Stop).
 
 The judgments of the refusal reasons are in `judge.py` (adjudicate); they are to be revised when the AIMs change. The window writes to the same `asm-ua.log` as the person's window: run it when the person is not using ASM.
+
+## Since 2026-12-02 (N-60): run_isolated.py
+
+`python -I run_isolated.py` replaces steps 2 and 3: it starts the local Controller itself (127.0.0.1:5871, a new storage folder under `route\`, its output in `route\storage-*.out.txt`), runs the chunks of run_groups.py, and starts the Controller afresh after a sentence whose "undo that" stops the Module (a rename of speech1, a deletion of a scene) or whenever the Controller reports StopModule; each scene deletion is run alone (DeletedObjects-S1..S8). Two undos stop the whole Module (an AIM DEGRADED, OnDegraded StopModule): see Test\Results\2026-12-02\asm-grammar-test.md. After a translation of speech1 the tool loads speech1 again (a translation no longer keeps the original, and "undo that" does not bring it back).

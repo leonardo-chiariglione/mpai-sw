@@ -1,0 +1,321 @@
+> mode text
+  (mode: text)
+> load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+  HEARD:  
+  ANSWER: I put violin at the centre. Drag it, or tell me where.
+  STATUS: Sent: violin.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (5.6 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+  HEARD:  
+  ANSWER: I put speech1 at the centre. Drag it, or tell me where. To translate it, say: translate speech1 into French.
+  STATUS: Sent: speech1.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); kept and not in the scene: speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (4.1 s)
+  SPOKEN: no
+  PASS
+> say make a room 6 by 4 metres
+  HEARD:  make a room 6 by 4 metres
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.6 s)
+  SPOKEN: no
+  PASS
+> say put violin at x 1 y 2
+  HEARD:  put violin at x 1 y 2
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.5 s)
+  SPOKEN: no
+  PASS
+> say put speech1 at x -1 y 2
+  HEARD:  put speech1 at x -1 y 2
+  ANSWER: Done: put speech1 in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.1 s)
+  SPOKEN: no
+  PASS
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); in the scene speech1 (-1, 2, 0).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.1 s)
+  SPOKEN: no
+  PASS
+> say delete the acoustic profile x
+  HEARD:  delete the acoustic profile x
+  ANSWER: The Acoustic Profile is shown in the panel.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.1 s)
+  SPOKEN: no
+  PASS
+> say undo that
+  HEARD:  undo that
+  ANSWER: Done: undid that.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say delete acoustic profile x
+  HEARD:  delete acoustic profile x
+  ANSWER: The Acoustic Profile is shown in the panel.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.2 s)
+  SPOKEN: no
+  PASS
+> say undo that
+  HEARD:  undo that
+  ANSWER: Done: undid that.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.2 s)
+  SPOKEN: no
+  PASS
+> say delete the scene called x
+  HEARD:  delete the scene called x
+  ANSWER: Done: deleted x.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.2 s)
+  SPOKEN: no
+  PASS
+> say undo that
+  HEARD:  undo that
+  ANSWER: Done: deleted x.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say delete scene x
+  HEARD:  delete scene x
+  ANSWER: Done: deleted x.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.5 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say undo that
+  HEARD:  undo that
+  ANSWER: Done: deleted x.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say delete the x scene
+  HEARD:  delete the x scene
+  ANSWER: Done: deleted x.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say undo that
+  HEARD:  undo that
+  ANSWER: Done: deleted x.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say delete x scene
+  HEARD:  delete x scene
+  ANSWER: Done: deleted x.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.5 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say undo that
+  HEARD:  undo that
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (65.8 s)
+  SPOKEN: no
+  PASS
+> say remove the scene called x
+  HEARD:  remove the scene called x
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say undo that
+  HEARD:  undo that
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.5 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say remove scene x
+  HEARD:  remove scene x
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say undo that
+  HEARD:  undo that
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say remove the x scene
+  HEARD:  remove the x scene
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say undo that
+  HEARD:  undo that
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say remove x scene
+  HEARD:  remove x scene
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say undo that
+  HEARD:  undo that
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say delete the violin from the store
+  HEARD:  delete the violin from the store
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+  HEARD:  delete the violin from the store
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: Sent: violin.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> wait 3
+> say put violin at x 1 y 2
+  HEARD:  put violin at x 1 y 2
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say delete violin
+  HEARD:  delete violin
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+  HEARD:  delete violin
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: Sent: violin.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.5 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> wait 3
+> say put violin at x 1 y 2
+  HEARD:  put violin at x 1 y 2
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.5 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say delete the speech1 from the store
+  HEARD:  delete the speech1 from the store
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+  HEARD:  delete the speech1 from the store
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: Sent: speech1.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> wait 3
+> say put speech1 at x -1 y 2
+  HEARD:  put speech1 at x -1 y 2
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> say delete speech1
+  HEARD:  delete speech1
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+  HEARD:  delete speech1
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: Sent: speech1.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+> wait 3
+> say put speech1 at x -1 y 2
+  HEARD:  put speech1 at x -1 y 2
+  ANSWER: Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+  STATUS: No written answer came: say it again.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (91.6 s)
+  SPOKEN: no
+  FAIL (no answer in 90 s)
+26 FAILED

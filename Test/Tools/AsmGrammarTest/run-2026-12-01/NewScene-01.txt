@@ -1,0 +1,12 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say start new scene called x
+say new scene x

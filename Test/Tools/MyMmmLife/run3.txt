@@ -1,0 +1,40 @@
+before: {'sounds': 0, 'Anna': 'Apt-Hall', 'LivingDoor': 'Open', 'StudioDoor': 'Open', 'Leo': 'Apt-Hall', 'LeonardoChiariglione': 'Apt-Studio-S1', 'FrontDoor': 'Open'}
+--- walks
+PASS Leo to the living room: Leo <- "go to the living room" -> ['walking to the living room'] (25 s) Leo at Apt-Living, expected Apt-Living
+PASS Anna to the studio: Anna <- "go to the studio" -> ['walking to the studio'] (22 s) Anna at Apt-Studio, expected Apt-Studio
+PASS Leo to the entrance hall: Leo <- "walk to the entrance hall" -> ['walking to the entrance hall'] (24 s) Leo at Apt-Hall, expected Apt-Hall
+PASS Anna comes to me: Anna <- "come to the studio" -> ['walking to the studio', 'I am coming to the studio.'] (7 s) Anna at Apt-Studio, expected Apt-Studio
+--- doors
+PASS Leo closes the front door: Leo <- "close the front door" -> ['walking to the entrance hall', 'the front door: closed', 'The front door is now closed.'] (24 s) FrontDoor is Closed, expected Closed
+PASS Leo opens the front door: Leo <- "open the front door" -> ['walking to the entrance hall', 'the front door: open', 'The front door is now open.'] (11 s) FrontDoor is Open, expected Open
+PASS Anna closes the studio door: Anna <- "close the studio door" -> ['walking to the studio', 'the studio door: closed', 'The studio door is now closed.'] (26 s) StudioDoor is Closed, expected Closed
+PASS Anna opens the studio door: Anna <- "open the studio door" -> ['walking to the studio', 'the studio door: open', 'The studio door is now open.'] (11 s) StudioDoor is Open, expected Open
+--- bell
+PASS Leo closes the front door (setup): Leo <- "close the front door" -> ['walking to the entrance hall', 'the front door: closed', 'The front door is now closed.'] (9 s) FrontDoor is Closed, expected Closed
+PASS Anna to the studio (setup): Anna <- "go to the studio" -> ['walking to the studio', 'Let me go to the studio.'] (7 s) 
+PASS Anna waits for the bell: Anna <- "when the bell rings, go to the front door and open it" -> ['All right: when the bell rings, I will go to the front door and open it.'] (34 s) 
+PASS Leo rings the bell: Leo <- "ring the bell" -> ['ringing the bell', 'The doorbell is ringing.'] (25 s) 
+PASS Anna hears the bell: ['walking to the entrance hall', 'the front door: open'] {'sounds': 1, 'Anna': 'Apt-Hall', 'LivingDoor': 'Open', 'StudioDoor': 'Open', 'Leo': 'Apt-Hall', 'LeonardoChiariglione': 'Apt-Studio-S1', 'FrontDoor': 'Open'}
+--- knock
+PASS Leo closes the front door (setup): Leo <- "close the front door" -> ['walking to the entrance hall', 'the front door: closed', 'The front door is now closed.'] (12 s) FrontDoor is Closed, expected Closed
+PASS Anna to the living room (setup): Anna <- "go to the living room" -> ['walking to the living room'] (7 s) 
+PASS Anna waits for a knock: Anna <- "if somebody knocks, open the front door" -> ['All right: when somebody knocks, I will open the front door.'] (18 s) 
+PASS Leo knocks: Leo <- "knock at the door" -> ['knocking', 'Knock, knock!'] (26 s) 
+PASS Anna hears the knock: ['walking to the entrance hall', 'the front door: open'] {'sounds': 2, 'Anna': 'Apt-Hall', 'LivingDoor': 'Open', 'StudioDoor': 'Open', 'Leo': 'Apt-Hall', 'LeonardoChiariglione': 'Apt-Studio-S1', 'FrontDoor': 'Open'}
+--- tellme
+PASS Anna to the studio (setup): Anna <- "go to the studio" -> ['walking to the studio'] (7 s) 
+PASS Anna tells me at the bell: Anna <- "when the bell rings, tell me" -> ['All right: when the bell rings, I will tell you.'] (28 s) 
+PASS Leo rings the bell: Leo <- "ring the bell" -> ['ringing the bell', 'The doorbell is ringing.'] (11 s) 
+PASS Anna tells: ['The bell rings.']
+--- odd
+PASS Leo: impossible: Leo <- "fly to the moon" -> ["We can't fly to the moon yet."] (38 s) changed: []
+PASS Leo: negation: Leo <- "don't open the door" -> ['The door remains closed.'] (21 s) changed: []
+PASS Leo: greeting: Leo <- "hello Leo, how are you?" -> ['I am fine, thank you.'] (21 s) changed: []
+PASS Anna: question: Anna <- "where are you?" -> ['I am in the entrance hall of the Apartment.'] (19 s) 
+PASS Leo: two bells: Leo <- "ring the bell twice" -> ['ringing the bell', 'The doorbell is ringing.'] (10 s) 
+--- polite
+PASS Leo: please, living room: Leo <- "Leo, could you please go to the living room?" -> ['walking to the living room', 'I am going to the living room now.'] (12 s) Leo at Apt-Living, expected Apt-Living
+PASS Leo: back to the hall: Leo <- "go back to the hall" -> ['walking to the entrance hall'] (7 s) Leo at Apt-Hall, expected Apt-Hall
+PASS Anna: let in: Anna <- "let in whoever is at the front door" -> ['walking to the entrance hall', 'the front door: open', 'Please, come in.'] (26 s) FrontDoor is Open, expected Open
+report: D:\AI\Test\Results\2026-12-01\mylife-demo-tests.md
+PASSED 30 of 30

@@ -1,0 +1,56 @@
+[
+ {
+  "rule": 121,
+  "group": "DeliveredObject",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "play the scene",
+  "command": "{\"UserCommandRQ\": {\"DeliveredObject\": \"stage\"}}"
+ },
+ {
+  "rule": 121,
+  "group": "DeliveredObject",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "play",
+  "command": "{\"UserCommandRQ\": {\"DeliveredObject\": \"stage\"}}"
+ },
+ {
+  "rule": 122,
+  "group": "DeliveredObject",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "play the violin",
+  "command": "{\"UserCommandRQ\": {\"DeliveredObject\": \"{name}\"}}"
+ },
+ {
+  "rule": 122,
+  "group": "DeliveredObject",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "play violin",
+  "command": "{\"UserCommandRQ\": {\"DeliveredObject\": \"{name}\"}}"
+ },
+ {
+  "rule": 122,
+  "group": "DeliveredObject",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "play the speech1",
+  "command": "{\"UserCommandRQ\": {\"DeliveredObject\": \"{name}\"}}"
+ },
+ {
+  "rule": 122,
+  "group": "DeliveredObject",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "play speech1",
+  "command": "{\"UserCommandRQ\": {\"DeliveredObject\": \"{name}\"}}"
+ }
+]

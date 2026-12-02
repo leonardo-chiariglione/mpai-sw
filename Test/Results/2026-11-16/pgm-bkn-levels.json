@@ -1,11 +1,11 @@
 {
   "Model": "mpai-014912763a85",
-  "Made": "2026-11-23 02:19",
+  "Made": "2026-12-02 07:55",
   "Runs": [
     {
       "Sentence": "go and open the doors",
       "LevelRequested": 0,
-      "RunSeconds": 5.6,
+      "RunSeconds": 21.6,
       "Invalid": [],
       "Reply": "The doors are now open.",
       "Words": [
@@ -54,7 +54,7 @@
     {
       "Sentence": "go and open the doors",
       "LevelRequested": 1,
-      "RunSeconds": 5,
+      "RunSeconds": 38.4,
       "Invalid": [],
       "Reply": "The doors are now open.",
       "Words": [
@@ -156,7 +156,7 @@
     {
       "Sentence": "go and open the doors",
       "LevelRequested": 2,
-      "RunSeconds": 5.2,
+      "RunSeconds": 47.6,
       "Invalid": [],
       "Reply": "The doors are now open.",
       "Words": [
@@ -263,7 +263,7 @@
     {
       "Sentence": "hello! who are you?",
       "LevelRequested": 0,
-      "RunSeconds": 2.9,
+      "RunSeconds": 4.6,
       "Invalid": [],
       "Reply": "I am your autonomous assistant in this metaverse building.",
       "Words": [
@@ -332,7 +332,7 @@
     {
       "Sentence": "hello! who are you?",
       "LevelRequested": 1,
-      "RunSeconds": 4.5,
+      "RunSeconds": 7,
       "Invalid": [],
       "Reply": "I am your assistant in this metaverse building.",
       "Words": [
@@ -443,7 +443,7 @@
     {
       "Sentence": "hello! who are you?",
       "LevelRequested": 2,
-      "RunSeconds": 4.3,
+      "RunSeconds": 39.5,
       "Invalid": [],
       "Reply": "I am your assistant in this metaverse building.",
       "Words": [
@@ -559,42 +559,47 @@
     {
       "Sentence": "is the lamp on the table?",
       "LevelRequested": 0,
-      "RunSeconds": 2.4,
+      "RunSeconds": 19.9,
       "Invalid": [],
-      "Reply": "The lamp is on the table.",
+      "Reply": "Yes, the lamp is on the table.",
       "Words": [
         {
-          "Word": "The",
+          "Word": "Yes,",
           "Start": 0,
-          "End": 0.247
-        },
-        {
-          "Word": "lamp",
-          "Start": 0.247,
-          "End": 0.556
-        },
-        {
-          "Word": "is",
-          "Start": 0.556,
-          "End": 0.741
-        },
-        {
-          "Word": "on",
-          "Start": 0.741,
-          "End": 0.926
+          "End": 0.364
         },
         {
           "Word": "the",
-          "Start": 0.926,
-          "End": 1.173
+          "Start": 0.364,
+          "End": 0.606
+        },
+        {
+          "Word": "lamp",
+          "Start": 0.606,
+          "End": 0.909
+        },
+        {
+          "Word": "is",
+          "Start": 0.909,
+          "End": 1.091
+        },
+        {
+          "Word": "on",
+          "Start": 1.091,
+          "End": 1.273
+        },
+        {
+          "Word": "the",
+          "Start": 1.273,
+          "End": 1.515
         },
         {
           "Word": "table.",
-          "Start": 1.173,
-          "End": 1.667
+          "Start": 1.515,
+          "End": 2
         }
       ],
-      "SpeechSeconds": 1.67,
+      "SpeechSeconds": 2,
       "FunctionsOutcome": {
         "LevelRequested": 0,
         "LevelProduced": 0,
@@ -613,47 +618,52 @@
     {
       "Sentence": "is the lamp on the table?",
       "LevelRequested": 1,
-      "RunSeconds": 7.8,
+      "RunSeconds": 12,
       "Invalid": [],
-      "Reply": "The lamp is on the table.",
+      "Reply": "Yes, the lamp is on the table.",
       "Words": [
         {
-          "Word": "The",
+          "Word": "Yes,",
           "Start": 0,
-          "End": 0.247
-        },
-        {
-          "Word": "lamp",
-          "Start": 0.247,
-          "End": 0.556
-        },
-        {
-          "Word": "is",
-          "Start": 0.556,
-          "End": 0.741
-        },
-        {
-          "Word": "on",
-          "Start": 0.741,
-          "End": 0.926
+          "End": 0.364
         },
         {
           "Word": "the",
-          "Start": 0.926,
-          "End": 1.173
+          "Start": 0.364,
+          "End": 0.606
+        },
+        {
+          "Word": "lamp",
+          "Start": 0.606,
+          "End": 0.909
+        },
+        {
+          "Word": "is",
+          "Start": 0.909,
+          "End": 1.091
+        },
+        {
+          "Word": "on",
+          "Start": 1.091,
+          "End": 1.273
+        },
+        {
+          "Word": "the",
+          "Start": 1.273,
+          "End": 1.515
         },
         {
           "Word": "table.",
-          "Start": 1.173,
-          "End": 1.667
+          "Start": 1.515,
+          "End": 2
         }
       ],
-      "SpeechSeconds": 1.67,
+      "SpeechSeconds": 2,
       "FunctionsOutcome": {
         "LevelRequested": 1,
         "LevelProduced": 1,
         "LevelDeclared": 2,
-        "FunctionCount": 2
+        "FunctionCount": 3
       },
       "Functions": [
         {
@@ -665,8 +675,8 @@
           },
           "Anchor": {
             "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
+            "FirstWord": 1,
+            "LastWord": 2
           },
           "Intensity": 0.6,
           "Requirement": "Required"
@@ -680,11 +690,25 @@
           },
           "Anchor": {
             "Position": "During",
-            "FirstWord": 4,
-            "LastWord": 5
+            "FirstWord": 5,
+            "LastWord": 6
           },
           "Intensity": 0.6,
           "Requirement": "Required"
+        },
+        {
+          "FunctionID": "f3",
+          "Function": "Affirmation",
+          "Target": {
+            "Kind": "User"
+          },
+          "Anchor": {
+            "Position": "During",
+            "FirstWord": 0,
+            "LastWord": 0
+          },
+          "Intensity": 0.4,
+          "Requirement": "Optional"
         }
       ],
       "Plan": [
@@ -697,8 +721,8 @@
           },
           "Anchor": {
             "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
+            "FirstWord": 1,
+            "LastWord": 2
           },
           "Intensity": 0.6,
           "Requirement": "Required",
@@ -709,9 +733,9 @@
             "Amplitude": 0.72
           },
           "Times": {
-            "Start": 0,
-            "Peak": 0.124,
-            "End": 0.756
+            "Start": 0.164,
+            "Peak": 0.485,
+            "End": 1.109
           }
         },
         {
@@ -723,8 +747,8 @@
           },
           "Anchor": {
             "Position": "During",
-            "FirstWord": 4,
-            "LastWord": 5
+            "FirstWord": 5,
+            "LastWord": 6
           },
           "Intensity": 0.6,
           "Requirement": "Required",
@@ -735,9 +759,34 @@
             "Amplitude": 0.72
           },
           "Times": {
-            "Start": 0.726,
-            "Peak": 1.05,
-            "End": 1.867
+            "Start": 1.073,
+            "Peak": 1.394,
+            "End": 2.2
+          }
+        },
+        {
+          "FunctionID": "f3",
+          "Function": "Affirmation",
+          "Target": {
+            "Kind": "User"
+          },
+          "Anchor": {
+            "Position": "During",
+            "FirstWord": 0,
+            "LastWord": 0
+          },
+          "Intensity": 0.4,
+          "Requirement": "Optional",
+          "Behaviour": {
+            "Name": "Nod",
+            "BodyPart": "Head",
+            "TowardsTarget": true,
+            "Amplitude": 0.58
+          },
+          "Times": {
+            "Start": 0,
+            "Peak": 0.182,
+            "End": 0.564
           }
         }
       ],
@@ -751,6 +800,11 @@
           "FunctionID": "f2",
           "Status": "Realised",
           "Behaviour": "Point"
+        },
+        {
+          "FunctionID": "f3",
+          "Status": "Realised",
+          "Behaviour": "Nod"
         }
       ],
       "ProcessActions": [],
@@ -759,96 +813,83 @@
       "FaceAnimation": null,
       "BodyAnimation": [
         {
-          "Data": "Point RightHand 0.00-0.76 peak 0.12 amplitude 0.72 towards lamp (Deictic f1)"
+          "Data": "Point RightHand 0.16-1.11 peak 0.49 amplitude 0.72 towards lamp (Deictic f1)"
         },
         {
-          "Data": "Point RightHand 0.73-1.87 peak 1.05 amplitude 0.72 towards table (Deictic f2)"
+          "Data": "Point RightHand 1.07-2.20 peak 1.39 amplitude 0.72 towards table (Deictic f2)"
+        },
+        {
+          "Data": "Nod Head 0.00-0.56 peak 0.18 amplitude 0.58 towards User (Affirmation f3)"
         }
       ]
     },
     {
       "Sentence": "is the lamp on the table?",
       "LevelRequested": 2,
-      "RunSeconds": 6.9,
+      "RunSeconds": 10.6,
       "Invalid": [],
-      "Reply": "The lamp is on the table.",
+      "Reply": "Yes, the lamp is on the table.",
       "Words": [
         {
-          "Word": "The",
+          "Word": "Yes,",
           "Start": 0,
-          "End": 0.247
-        },
-        {
-          "Word": "lamp",
-          "Start": 0.247,
-          "End": 0.556
-        },
-        {
-          "Word": "is",
-          "Start": 0.556,
-          "End": 0.741
-        },
-        {
-          "Word": "on",
-          "Start": 0.741,
-          "End": 0.926
+          "End": 0.364
         },
         {
           "Word": "the",
-          "Start": 0.926,
-          "End": 1.173
+          "Start": 0.364,
+          "End": 0.606
+        },
+        {
+          "Word": "lamp",
+          "Start": 0.606,
+          "End": 0.909
+        },
+        {
+          "Word": "is",
+          "Start": 0.909,
+          "End": 1.091
+        },
+        {
+          "Word": "on",
+          "Start": 1.091,
+          "End": 1.273
+        },
+        {
+          "Word": "the",
+          "Start": 1.273,
+          "End": 1.515
         },
         {
           "Word": "table.",
-          "Start": 1.173,
-          "End": 1.667
+          "Start": 1.515,
+          "End": 2
         }
       ],
-      "SpeechSeconds": 1.67,
+      "SpeechSeconds": 2,
       "FunctionsOutcome": {
         "LevelRequested": 2,
         "LevelProduced": 2,
         "LevelDeclared": 2,
-        "FunctionCount": 2
+        "FunctionCount": 1
       },
       "Functions": [
         {
           "FunctionID": "f1",
-          "Function": "Deictic",
+          "Function": "Affirmation",
           "Target": {
-            "Kind": "Item",
-            "ID": "lamp"
+            "Kind": "User"
           },
           "Anchor": {
             "Position": "During",
             "FirstWord": 0,
-            "LastWord": 1
+            "LastWord": 0
           },
-          "Intensity": 0.6,
-          "Requirement": "Required",
+          "Intensity": 0.4,
+          "Requirement": "Optional",
           "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
-            "TowardsTarget": true
-          }
-        },
-        {
-          "FunctionID": "f2",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "table"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 4,
-            "LastWord": 5
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required",
-          "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
+            "Name": "Nod",
+            "BodyPart": "Head",
             "TowardsTarget": true
           }
         }
@@ -856,54 +897,27 @@
       "Plan": [
         {
           "FunctionID": "f1",
-          "Function": "Deictic",
+          "Function": "Affirmation",
           "Target": {
-            "Kind": "Item",
-            "ID": "lamp"
+            "Kind": "User"
           },
           "Anchor": {
             "Position": "During",
             "FirstWord": 0,
-            "LastWord": 1
+            "LastWord": 0
           },
-          "Intensity": 0.6,
-          "Requirement": "Required",
+          "Intensity": 0.4,
+          "Requirement": "Optional",
           "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
+            "Name": "Nod",
+            "BodyPart": "Head",
             "TowardsTarget": true,
-            "Amplitude": 0.72
+            "Amplitude": 0.58
           },
           "Times": {
             "Start": 0,
-            "Peak": 0.124,
-            "End": 0.756
-          }
-        },
-        {
-          "FunctionID": "f2",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "table"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 4,
-            "LastWord": 5
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required",
-          "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
-            "TowardsTarget": true,
-            "Amplitude": 0.72
-          },
-          "Times": {
-            "Start": 0.726,
-            "Peak": 1.05,
-            "End": 1.867
+            "Peak": 0.182,
+            "End": 0.564
           }
         }
       ],
@@ -911,12 +925,7 @@
         {
           "FunctionID": "f1",
           "Status": "Realised",
-          "Behaviour": "Point"
-        },
-        {
-          "FunctionID": "f2",
-          "Status": "Realised",
-          "Behaviour": "Point"
+          "Behaviour": "Nod"
         }
       ],
       "ProcessActions": [],
@@ -925,17 +934,14 @@
       "FaceAnimation": null,
       "BodyAnimation": [
         {
-          "Data": "Point RightHand 0.00-0.76 peak 0.12 amplitude 0.72 towards lamp (Deictic f1)"
-        },
-        {
-          "Data": "Point RightHand 0.73-1.87 peak 1.05 amplitude 0.72 towards table (Deictic f2)"
+          "Data": "Nod Head 0.00-0.56 peak 0.18 amplitude 0.58 towards User (Affirmation f1)"
         }
       ]
     },
     {
       "Sentence": "close the window, it is cold",
       "LevelRequested": 0,
-      "RunSeconds": 3.6,
+      "RunSeconds": 24.5,
       "Invalid": [],
       "Reply": "The window is now closed.",
       "Words": [
@@ -984,7 +990,7 @@
     {
       "Sentence": "close the window, it is cold",
       "LevelRequested": 1,
-      "RunSeconds": 6.9,
+      "RunSeconds": 25,
       "Invalid": [],
       "Reply": "The window is now closed.",
       "Words": [
@@ -1086,7 +1092,7 @@
     {
       "Sentence": "close the window, it is cold",
       "LevelRequested": 2,
-      "RunSeconds": 8.1,
+      "RunSeconds": 8.8,
       "Invalid": [],
       "Reply": "The window is now closed.",
       "Words": [
@@ -1193,7 +1199,7 @@
     {
       "Sentence": "no, stop, wait a moment",
       "LevelRequested": 0,
-      "RunSeconds": 4.8,
+      "RunSeconds": 2.4,
       "Invalid": [],
       "Reply": "Okay, I\u0027ll wait.",
       "Words": [
@@ -1232,37 +1238,47 @@
     {
       "Sentence": "no, stop, wait a moment",
       "LevelRequested": 1,
-      "RunSeconds": 4.9,
+      "RunSeconds": 7,
       "Invalid": [],
-      "Reply": "Okay, let\u0027s take a moment.",
+      "Reply": "Okay, let me think for a moment.",
       "Words": [
         {
           "Word": "Okay,",
           "Start": 0,
-          "End": 0.433
+          "End": 0.427
         },
         {
-          "Word": "let\u0027s",
-          "Start": 0.433,
-          "End": 0.743
+          "Word": "let",
+          "Start": 0.427,
+          "End": 0.67
         },
         {
-          "Word": "take",
-          "Start": 0.743,
-          "End": 1.052
+          "Word": "me",
+          "Start": 0.67,
+          "End": 0.853
+        },
+        {
+          "Word": "think",
+          "Start": 0.853,
+          "End": 1.219
+        },
+        {
+          "Word": "for",
+          "Start": 1.219,
+          "End": 1.463
         },
         {
           "Word": "a",
-          "Start": 1.052,
-          "End": 1.176
+          "Start": 1.463,
+          "End": 1.585
         },
         {
           "Word": "moment.",
-          "Start": 1.176,
-          "End": 1.733
+          "Start": 1.585,
+          "End": 2.133
         }
       ],
-      "SpeechSeconds": 1.73,
+      "SpeechSeconds": 2.13,
       "FunctionsOutcome": {
         "LevelRequested": 1,
         "LevelProduced": 1,
@@ -1275,8 +1291,8 @@
           "Function": "Stop",
           "Anchor": {
             "Position": "During",
-            "FirstWord": 3,
-            "LastWord": 4
+            "FirstWord": 5,
+            "LastWord": 6
           },
           "Intensity": 0.8,
           "Requirement": "Required"
@@ -1288,8 +1304,8 @@
           "Function": "Stop",
           "Anchor": {
             "Position": "During",
-            "FirstWord": 3,
-            "LastWord": 4
+            "FirstWord": 5,
+            "LastWord": 6
           },
           "Intensity": 0.8,
           "Requirement": "Required",
@@ -1300,9 +1316,9 @@
             "Amplitude": 0.86
           },
           "Times": {
-            "Start": 0.852,
-            "Peak": 1.114,
-            "End": 1.933
+            "Start": 1.263,
+            "Peak": 1.524,
+            "End": 2.333
           }
         }
       ],
@@ -1319,14 +1335,14 @@
       "FaceAnimation": null,
       "BodyAnimation": [
         {
-          "Data": "StopPalm RightHand 0.85-1.93 peak 1.11 amplitude 0.86 (Stop f1)"
+          "Data": "StopPalm RightHand 1.26-2.33 peak 1.52 amplitude 0.86 (Stop f1)"
         }
       ]
     },
     {
       "Sentence": "no, stop, wait a moment",
       "LevelRequested": 2,
-      "RunSeconds": 21.9,
+      "RunSeconds": 7.4,
       "Invalid": [],
       "Reply": "Wait a moment, please.",
       "Words": [

@@ -1,0 +1,846 @@
+03:20:22.879  [window] microphone off
+03:20:22.880  [status] Text: type and press Enter.
+03:20:23.011  [status] Wait while the avatar loads.
+03:20:26.370  [status] Wait while the audio scene module starts. The first time takes a minute.
+03:20:26.473  [workflow] workflow ASM-VCI over 1CAE-ASM-V1.0-I01
+03:20:26.541  [workflow] [C] started 1CAE-ASM-V1.0-I01
+03:20:26.543  [window] microphone off
+03:20:26.543  [status] Text: type and press Enter.
+03:20:26.543  [status] Ready.
+03:20:26.551  [workflow] device "Voice": stream Voice (OSD-BSO-V1.5)
+03:20:26.552  [workflow] device "SoundIn": stream ObjectCommand (CAE-UCM-V1.0)
+03:20:26.552  [workflow] device "SceneCommand": stream SceneCommand (CAE-UCM-V1.0:2)
+03:20:26.552  [workflow] device "SpeechCommand": stream SpeechCommand (CAE-UCM-V1.0:3)
+03:20:26.552  [workflow] device "SpeechSceneCommand": stream SpeechSceneCommand (CAE-UCM-V1.0:4)
+03:20:26.552  [workflow] device "SceneIn": stream OpenScene (OSD-ASD-V1.5)
+03:20:26.552  [workflow] device "TypedIn": stream TypedText (OSD-BTO-V1.5)
+03:20:26.553  [workflow] device "Heard": deliver Heard (OSD-BTO-V1.5)
+03:20:26.553  [workflow] device "ReplyText": deliver ResponseText (OSD-BTO-V1.5:2)
+03:20:26.553  [workflow] device "ReplySpeech": deliver ResponseSpeech (OSD-BSO-V1.5)
+03:20:26.553  [workflow] device "Scene": deliver Scene (OSD-ASD-V1.5)
+03:20:26.553  [workflow] device "Unused": deliver ObjectOut (OSD-AUO-V1.5), deliver MultimodalOut (OSD-MSD-V1.5)
+03:20:26.553  [workflow] device "ObjectReport": deliver ObjectReport (CAE-UCM-V1.0)
+03:20:26.554  [workflow] device "SceneReport": deliver SceneReport (CAE-UCM-V1.0:2)
+03:20:26.554  [workflow] device "SpeechOut": deliver SpeechOut (OSD-SPO-V1.5)
+03:20:26.554  [workflow] device "SpeechScene": deliver SpeechSceneOut (OSD-SSD-V1.5)
+03:20:26.554  [workflow] device "SpeechReport": deliver SpeechReport (CAE-UCM-V1.0:3)
+03:20:26.554  [workflow] device "SpeechSceneRep": deliver SpeechSceneRep (CAE-UCM-V1.0:4)
+03:20:26.554  [workflow] device "MultimodalRep": deliver MultimodalRep (CAE-UCM-V1.0:5)
+03:20:26.592  [workflow] [C] take OSD-BTO-V1.5:1
+03:20:26.677  [avatar page] navigation completed: success=True, Unknown
+03:20:26.677  [avatar page] 200 https://cavapp.local/cav-avatar.glb
+03:20:26.754  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"9d30ccb4-0964-4923-8311-5a051a3b286d","BasicTextData":[{"Data":"Hello. Spe...
+03:20:26.755  [window] answer shown (and to be spoken): Hello. Speak to the audio scene, or type, and press Enter. To bring in a sound, press Load a sound.
+03:20:26.756  [status] Ready.
+03:20:26.773  [avatar page] request failed: {"canceled":false,"errorText":"net::ERR_FILE_NOT_FOUND","requestId":"34244.13","timestamp":901396.806015,"type":"Other"}
+03:20:27.362  [device giving CAE-UCM-V1.0] d61e4ee3 RQ {"ListedObjects":{"Kind":"All"}}
+03:20:27.362  [device giving CAE-UCM-V1.0] d61e4ee3 RQ {"ListedObjects":{"Kind":"Audio Scene"}}
+03:20:27.362  [device giving CAE-UCM-V1.0] d61e4ee3 RQ {"ListedObjects":{"Kind":"All"}}
+03:20:27.363  [device giving CAE-UCM-V1.0] d61e4ee3 RQ {"ListedObjects":{"Kind":"All"}}
+03:20:27.558  [device SpeechReport] delivered CAE-UCM-V1.0: d61e4ee3 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:20:27.561  [window] a list came: 1 item(s), kinds Basic Speech Object
+03:20:27.568  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:27.578  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:27.647  [device SpeechSceneRep] delivered CAE-UCM-V1.0: d61e4ee3 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Speech Scene","MemberObjectIDs":["speech1"]}]}
+03:20:27.647  [window] a list came: 1 item(s), kinds Speech Scene
+03:20:27.661  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:27.665  [device ObjectReport] delivered CAE-UCM-V1.0: d61e4ee3 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:20:27.666  [window] a list came: 1 item(s), kinds Basic Audio Object
+03:20:27.667  [window] speech scene: 1 speech segment(s): speech1
+03:20:27.670  [window] speech scene listener: 0, 0, facing 0
+03:20:27.689  [device SceneReport] delivered CAE-UCM-V1.0: d61e4ee3 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"]}]}
+03:20:27.690  [window] a list came: 1 item(s), kinds Audio Scene
+03:20:27.691  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:27.738  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:27.743  [avatar page] the Face is loaded (3.4 s)
+03:20:27.775  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:27.799  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:27.819  [window] the scene open is now x
+03:20:27.858  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:27.978  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:27.989  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:28.033  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:28.549  [window] mode: text
+03:20:28.549  [window] microphone off
+03:20:28.549  [status] Text: type and press Enter.
+03:20:29.870  [window] the session before left 1 scene(s) (of them 1 Speech Scene(s)), 1 sound(s) and 1 speech segment(s) that were not saved: deleted
+03:20:29.872  [device giving CAE-UCM-V1.0] 233ed289 RQ {"DeletedObjects":{"Objects":[{"ObjectID":"x"}]}}
+03:20:29.885  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 233ed289 RS {"Outcome":"Done","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Done"}]}
+03:20:30.772  [device giving CAE-UCM-V1.0] 1acb3f62 RQ {"DeletedObjects":{"Objects":[{"ObjectID":"violin"}]}}
+03:20:30.790  [device ObjectReport] delivered CAE-UCM-V1.0: 1acb3f62 RS {"Outcome":"Done","Actions":[{"Action":"DeletedObjects","ObjectID":"violin","Outcome":"Done"}]}
+03:20:30.790  [window] report on an object command: 685 bytes
+03:20:31.672  [device giving CAE-UCM-V1.0] a0fcb264 RQ {"DeletedObjects":{"Objects":[{"ObjectID":"speech1"}]}}
+03:20:31.692  [device SpeechReport] delivered CAE-UCM-V1.0: a0fcb264 RS {"Outcome":"Done","Actions":[{"Action":"DeletedObjects","ObjectID":"speech1","Outcome":"Done"}]}
+03:20:32.649  [device giving CAE-UCM-V1.0] 179212a3 RQ {"AcquiredObject":{"Header":"OSD-BAO-V1.5","BasicAudioObjectID":"violin","BasicAudioObjectData":[{"$dataKind":"inline","Data":"UklGRiRMHQBXQVZFZm10IBAAAAABAAIAgLsAAADuAgAEABAAZGF0YQBMHQAAAAAA/v/\u002B//3//f/8//z/\u002B//7//v/\u002B//6//r/\u002Bf/5//j/\u002BP/3//f/9v/2//X/9f/z//P/8v/y//D/8P/u/\u002B7/7P/s/\u002Bn/6f/l/\u002BX/4P/g/9r/2v/S/9L/yf/J/7//v/\u002B0/7T/qf\u002Bp/53/nf\u002BR/5H/hf\u002BF/3r/ev9x/3H/af9p/2P/Y/9e/17/XP9c/1v/W/9c/1z/Xv9e/2H/Yf9i/2L/ZP9k/2b/Zv9p/2n/a/9r/27/bv9y/3L/dv92/3v/e/\u002BA/4D/hP\u002BE/4r/iv\u002BR/5H/mP\u002BY/6H/of\u002Bo/6j/sP\u002Bw/7j/uP/B/8H/y//L/9X/1f/d/93/4//j/\u002Bn/6f/w//D/9v/2//z//P8CAAIACAAIAA0ADQATABMAGwAbACUAJQAwADAAPwA/AFIAUgBqAGoAiACIAKkAqQDKAMoA6gDqAAgBCAEkASQBPwE/AVkBWQFxAXEBhgGGAZsBmwGxAbEBygHKAeMB4wH6AfoBEAIQAiQCJAI2AjYCRgJGAlQCVAJfAl8CawJrAnYCdgKBAoECiwKLApMCkwKdAp0CqQKpArkCuQLIAsgC1ALUAt4C3gLlAuUC6QLpAukC6QLnAucC3QLdAs8CzwLFAsUCvwK/Ar8CvwLCAsICxwLHAssCywLRAtEC2ALYAuEC4QLnAucC7ALsAvEC8QLzAvMC9AL0AvEC8QLqAuoC3wLfAtIC0gLAAsACqwKrApYClgKAAoACaQJpAlgCWAJIAkgCNgI2Ah8CHwIFAgUC5wHnAcUBxQGiAaIBfwF/AVYBVgEsASwBAgECAdkA2QC2ALYAkQCRAHAAcABQAFAAMAAwABQAFAD9//3/6f/p/9r/2v/Q/9D/zf/N/9H/0f/V/9X/2//b/97/3v/d/93/2P/Y/83/zf\u002B\u002B/77/rf\u002Bt/5z/nP\u002BO/47/fv9\u002B/2r/av9T/1P/Of85/x3/Hf/9/v3\u002B2f7Z/rT\u002BtP6P/o/\u002Bbf5t/k3\u002BTf4v/i/\u002BEv4S/vX99f3W/db9u/27/Z/9n/2A/YD9X/1f/T79Pv0h/SH9A/0D/eL84vzC/ML8o/yj/Ij8iPxy/HL8XPxc/Ev8S/w9/D38Mvwy/C/8L/w6/Dr8TfxN/GP8Y/x5/Hn8lfyV/LP8s/zQ/ND87Pzs/AP9A/0a/Rr9LP0s/Tj9OP0//T/9Qf1B/Tj9OP0n/Sf9FP0U/f/8//zo/Oj8zPzM/Kj8qPx7/Hv8TfxN/Bv8G/zn\u002B\u002Bf7svuy\u002B3n7efs/\u002Bz/7CPsI\u002B9T61Pqs\u002Bqz6kPqQ\u002Bn/6f/p4\u002Bnj6evp6\u002BoX6hfqU\u002BpT6p/qn\u002BsD6wPri\u002BuL6B/sH\u002Byv7K/tS\u002B1L7evt6\u002B6r7qvvw\u002B/D7Ovw6/In8ifza/Nr8JP0k/Wf9Z/2p/an94P3g/Qn\u002BCf4b/hv\u002BG/4b/hf\u002BF/4U/hT\u002BF/4X/hn\u002BGf4W/hb\u002BDP4M/gH\u002BAf73/ff96v3q/eH94f3o/ej99v32/Q/\u002BD/42/jb\u002BYf5h/pD\u002BkP7I/sj\u002BBv8G/0P/Q/99/33/tv\u002B2//L/8v8yADIAbwBvAKwArADcANwA/QD9AA0BDQEQARABDwEPAQ0BDQEFAQUB/gD\u002BAP0A/QD/AP8ABgEGARUBFQEmASYBNAE0AT8BPwFJAUkBVAFUAWABYAFvAW8BhwGHAagBqAHOAc4B\u002BQH5ASkCKQJgAmACmgKaAtAC0AICAwIDLQMtA08DTwNtA20DiAOIA5oDmgOfA58DngOeA5gDmAOPA48DgwODA3sDewNyA3IDaANoA2sDawN9A30DmwObA8YDxgP8A/wDMQQxBG0EbQSsBKwE6gTqBCMFIwVaBVoFlAWUBc0FzQUEBgQGOwY7BnIGcganBqcG4QbhBiAHIAdZB1kHjAeMB7kHuQfjB\u002BMHDwgPCDMIMwhKCEoIUghSCFEIUQhLCEsIQwhDCDsIOwgvCC8ICwgLCOAH4Ae4B7gHhQeFB04HTgcTBxMH0QbRBpYGlgZuBm4GVwZXBloGWgZnBmcGawZrBnEGcQZyBnIGbgZuBmIGYgZJBkkGJgYmBvgF\u002BAXGBcYFmQWZBW4FbgVBBUEFEgUSBegE6AS2BLYEfwR/BEYERgQJBAkEzAPMA5IDkgNTA1MDDwMPA8MCwwJsAmwCHgIeAtMB0wGZAZkBZgFmATUBNQEMAQwB6wDrANQA1AC8ALwAkQCRAFEAUQAAAAAApf\u002Bl/1H/Uf8A/wD/uP64/m3\u002Bbf4h/iH\u002B1/3X/Y/9j/1Q/VD9HP0c/ev86/zB/MH8nvye/HX8dfxE/ET8EvwS/Nj72PuN\u002B437L/sv\u002B7z6vPow\u002BjD6m/mb\u002BQ35DfmF\u002BIX4AvgC\u002BIf3h/cM9wz3jvaO9g72DvaL9Yv1B/UH9YL0gvT78/vzdPN08/Hy8fJ18nXyAvIC8qPxo/FX8VfxIPEg8QjxCPEB8QHxEfER8TfxN/Fx8XHxuvG68QzyDPJi8mLyy/LL8jvzO/PH88fzaPRo9Pv0\u002B/SQ9ZD1HfYd9q...
+03:20:32.649  [status] Sent: violin.
+03:20:32.851  [device ObjectReport] delivered CAE-UCM-V1.0: 179212a3 RS {"Outcome":"Done","Actions":[{"Action":"AcquiredObject","ObjectID":"violin","Outcome":"Done"}]}
+03:20:32.851  [window] report on an object command: 685 bytes, waiting for the report on violin
+03:20:32.852  [window] the sound violin is placed at the centre
+03:20:32.928  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:33.069  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:33.099  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:33.219  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:33.554  [window] the window says: I put violin at the centre. Drag it, or tell me where.
+03:20:38.074  [device giving CAE-UCM-V1.0] d70c8fe7 RQ {"AcquiredObject":{"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"speech1","BasicSpeechObjectTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"38cead05-12b5-4697-b641-9f3a4234ded0","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091638.07,"EndTime":1796091638.07,"AccuracyMode":"single","AccuracyPlusMinus":0,"TimeType":true,"TimeUnit":"00"}]},"Data":"UklGRpjUAgBXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YXTUAgD6/wIAAQAAAPv/AAD4//v/\u002B/8CAAYAAAD///3//v8BAAAABQAIAAcAAwAHAAAABgAEAAQABgAEAAQA/v8FAAEA/v8HAAQAAAD7/wAA//8GAAIACQAJAAQAAQAKAAEACAAIAPv/AAAFAAkABAAEAP3//v8RAAkA/f8CAAgAEgAGAAUACgABAAQABwABAAgAAgAHAAkABgAQAAkABAAIAAgACQAGAA8ABgAIAAwAAgACAAYACAANAAoACQAEAAYABAACAAEAAAADAP//AwAHAA0ADQD//wQABwAPAAAACAAFAAYA/P/\u002B/wAAAAAHAAAAAQAAAAgABQAHAAgACAAIAAQABgADAAMAAwADAAsABgAAAPv/CgAIAPf/AwACAAUAAgAFAPv/\u002B/8KAAsA\u002Bf///wcABQASAAoA\u002B/8CAAQAAgACAAEAAAD//wEAAAAFAAgABAAGAAYABQACAAMAAgABAAEABwAGAAgABwADAAMABQD//wEAAQABAPz/AQD\u002B//v////6/wAAAAD2//b/9f/4//n/9//5//7/AQAHAAAAAgD8//j//f////7/9/8OAAUAAAAFAAAAAgACAA4AAgAGAPj/7//8//7/9//9//3/\u002B/8EAAUAAQABAAsA//8KAAcA9P/9//X/\u002BP8AAP///v8AAP7///8AAPv/\u002B//7//b//P8HAAcABgAGAA8AAwADAAAA\u002Bv8CAAIACgAAAAMABQABAAQAAAADAAEAAAAHAAUABwAHAAcACAAKAAoACwAMAAoACwAJAAwADQANAA0ACQAKAAYACwAHAAcACQAJAAwADQAMAAgABwAJAAoABgAHAAcACAAEAAcABQAEAAMAAgAHAAQACQAGAAsADAALAAcACQAKAAcABgAGAAcABwAGAAcABgAFAAkACwABAAEABQAEAAIAAAACAAMAAgADAAQABAADAAEAAQAAAAMAAwAGAAcABgAKAAsADgALAAUAAgADAAAABgAGAAYACgALAAUAAwAFAAUAAgAEAAQABAAFAAUABwAFAAUABgAFAAUAAQAKAAcABwAAAAAAAQAEAAQABwAMAAcABgABAAMA//8IAAQA/P/9/wIACAAAAAUAAgAGAP//AgADAAUACAAHAAcABwAHAAYAAAAGAAcAAQAJAAkAAAD///T/7v///wAAAwAFAAMAAgAAAAIAAwAEAAMABAAGAAUAAAD//wgABgAEAAsACAAOAA0ACwAGAAgACAAJAP3//f8GAAwABAAFAAEAAgAEAAUABgAHAAoABgAAAAQACAACAAcABQAFAAUAAAD\u002B//3//////wUACAAHAAYACAAHAAUABgAGAAQAAAAFAAgABgAHAAcACAAHAAYABAALAAcACgAFAAAA/f/3/wQAAAACAAMA6v/y/xIAFQACAAQACQAFAAAA//8AAAIAAAACAPv//f//////AQD8//j/\u002B/8CAAAA/v/9//7/AAACAAQAAwAHAAYAAgABAAMABgACAAIAAgAHAAgAAQAGAAQACwADAAYACAAKAAQABgAFAAQAAwADAAUAAwAFAAQABAAAAAQAAAD//wcADgAQABEADgAGAAgADgAMAAUAAgAGAAUABAAGAAYABQAAAAMABAADAAAAAgAEAAcAAAABAAYABgAGAAkAAQADAAgABAAFAAEAAAD8//z//f8AAP7//v///wEAAwAEAAcABgAEAAMABwAFAAgAAwAFAAUABAADAAQAAwAEAAYABAAGAAYABgAHAAkACgAGAA0ACwALAAgAAgAHAAgACQAGAAUABAAAAAEAEAALAAwADgALABEACwANAAYACgAGAAgADwANAA0ACAAOAA4ACwAPAAQABwAPABEADAD\u002B/wkADQD8/wIABwAHAAAABQAEAAQABgAEAAoADQAPABEADQAKAAgACAADAAYAAwANAAoAAwADAAgADAAHAAEA\u002BP8IAA0AAgAGABAACAAEAAMA///9/wEA/v/\u002B/wUA//8FAAcABAAAAAcABwANAAQAAgABAAAABAABAAcABgAEAAEAAwACAAMABAADAAMAAAABAAQAAAAAAP///////wAABwAGAAsACwAKAAgACAAAAAQAAAAAAAAA/P8BAPz/\u002B/8AAAIAAQACAAAAAAABAAYAAwACAAYABAADAAYABwAEAAkAAQABAAAA\u002B//\u002B//z/BAABAAQAAwACAAIAAQADAAEAAgAHAAYABAADAAMABQADAAQABAAHAAUAAwAEAAYAAQAEAAQABwABAAIAAAACAPr/9v/7//j/CwAHAAAABQANAAsADAAQAAQABQAHAAoABAAFAAYABQAAAAAAAAABAPv/\u002B///////BAD9/wkACAAGAAkA\u002B//5/wQACAAFAAkAAgAFAAAABAAEAAUAAgAHAAIAAgAIAAYA\u002Bf////v///8EAAAABAACAAkABgAFAAAAAAD8//n/\u002Bv/6//z//f////v////4/wAA//8AAAAA\u002B/8AAPv...
+03:20:38.075  [status] Sent: speech1.
+03:20:38.101  [device SpeechReport] delivered CAE-UCM-V1.0: d70c8fe7 RS {"Outcome":"Done","Actions":[{"Action":"AcquiredObject","ObjectID":"speech1","Outcome":"Done"}]}
+03:20:38.101  [window] speech segment speech1: Loaded speech1.
+03:20:38.101  [window] the sound speech1 is placed at the centre
+03:20:38.101  [window] the window says: I put speech1 at the centre. Drag it, or tell me where. To translate it, say: translate speech1 into French.
+03:20:38.108  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:38.109  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:42.688  [window] Enter pressed, text: what is in the scene
+03:20:42.693  [status] Thinking...
+03:20:42.694  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"34429111-785d-49a7-bc39-c3a1ef38f25b","BasicTextData":[{"Data":"what is in...
+03:20:42.715  [device MultimodalRep] delivered CAE-UCM-V1.0: ffa5a761-921a-413a-8500-f29d2469c6f1 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:42.799  [device SpeechSceneRep] delivered CAE-UCM-V1.0: ffa5a761-921a-413a-8500-f29d2469c6f1 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:42.874  [device SpeechReport] delivered CAE-UCM-V1.0: ffa5a761-921a-413a-8500-f29d2469c6f1 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:20:42.881  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:42.882  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:42.892  [device ObjectReport] delivered CAE-UCM-V1.0: ffa5a761-921a-413a-8500-f29d2469c6f1 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:20:42.892  [window] report on an object command: 769 bytes
+03:20:42.987  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:42.996  [device SceneReport] delivered CAE-UCM-V1.0: ffa5a761-921a-413a-8500-f29d2469c6f1 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"]}]}
+03:20:43.006  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 28960609-4f90-485b-893c-201ceb8af06b RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:43.016  [device MultimodalRep] delivered CAE-UCM-V1.0: 28960609-4f90-485b-893c-201ceb8af06b RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:43.084  [device SpeechReport] delivered CAE-UCM-V1.0: 28960609-4f90-485b-893c-201ceb8af06b RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:43.092  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:43.093  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:43.100  [device ObjectReport] delivered CAE-UCM-V1.0: 28960609-4f90-485b-893c-201ceb8af06b RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:43.101  [window] report on an object command: 732 bytes
+03:20:43.117  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:43.147  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:43.182  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:43.246  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:43.353  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:43.363  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:43.399  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:43.416  [device SceneReport] delivered CAE-UCM-V1.0: 28960609-4f90-485b-893c-201ceb8af06b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"8aa78a4c-5e01-475b-b07d-6ec479253e2e","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:20:43.463  [device MultimodalRep] delivered CAE-UCM-V1.0: 14f6f505-13c4-4882-80c5-22ad630e9047 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:43.463  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 14f6f505-13c4-4882-80c5-22ad630e9047 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:43.512  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:43.521  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:43.542  [device SpeechReport] delivered CAE-UCM-V1.0: 14f6f505-13c4-4882-80c5-22ad630e9047 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:43.549  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:43.550  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:43.559  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:43.638  [device ObjectReport] delivered CAE-UCM-V1.0: 14f6f505-13c4-4882-80c5-22ad630e9047 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:43.638  [window] report on an object command: 732 bytes
+03:20:43.695  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:43.755  [device SceneReport] delivered CAE-UCM-V1.0: 14f6f505-13c4-4882-80c5-22ad630e9047 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"8aa78a4c-5e01-475b-b07d-6ec479253e2e","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:20:43.771  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"bf052662-1046-4b1b-8aa9-957ce895cd0b","BasicTextData":[{"Data":"In the sce...
+03:20:43.771  [window] answer shown (and to be spoken): In the scene violin (1, 2, 0); kept and not in the scene: speech1.
+03:20:43.771  [status] Ready.
+03:20:43.849  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:43.861  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:43.864  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 2b175bf7-08f6-487a-a401-5b5f983966f7 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:43.881  [device SpeechReport] delivered CAE-UCM-V1.0: 2b175bf7-08f6-487a-a401-5b5f983966f7 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:20:43.892  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:43.893  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:43.908  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:43.919  [device ObjectReport] delivered CAE-UCM-V1.0: 2b175bf7-08f6-487a-a401-5b5f983966f7 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:20:43.920  [window] report on an object command: 769 bytes
+03:20:44.002  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:44.048  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:44.057  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:44.096  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:44.154  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"81002578-35eb-4c75-9925-ba202a2a71cb","BasicSpeechObjectTime":{"Header":...
+03:20:44.159  [window] shape of a speech: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"81002578-35eb-4c75-9925-ba202a2a71cb","BasicSpeechObjectTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"d34b898a-5b6f-43a1-b073-ac02761fea3b","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091644.133,"EndTime":1796091644.133,"AccuracyMode":"single","AccuracyPlusMinus":0,"TimeType":true,"TimeUnit":"00"}]},"Data":"...","SpeechQualifier":{"Header":"TFA-SPQ-V1.5","SpeechQualifierID":"42cb36e9-10a2-4e2a-ba80-0b07f545e7d5","Format":{"ContentFormats":{"RawData":{"Header":"TFA-PCM-V1.5","SamplingFrequency":22050,"Precision":16}},"TransportFormats":{"FileFormat":"WAV"}},"Attributes":{"Source":"Synthetic","Metadata":{"Language":{"LanguageCode":"en-US","LanguageFormat":"BCP 47"},"SpeakerProperties":{"SpeakerType":"Agent","SpeakerCount":1}}}},"DescrMetadata":"In the scene violin (1, 2, 0); kept and not in the scene: speech1."}
+03:20:44.160  [window] text mode: the answer is written, not said
+03:20:44.259  [device SceneReport] delivered CAE-UCM-V1.0: 2b175bf7-08f6-487a-a401-5b5f983966f7 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"]}]}
+03:20:44.268  [device SpeechSceneRep] delivered CAE-UCM-V1.0: e1bfbe6a-d31a-4c09-8128-4d7f09aeb7fe RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:44.279  [device MultimodalRep] delivered CAE-UCM-V1.0: e1bfbe6a-d31a-4c09-8128-4d7f09aeb7fe RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:44.388  [device SpeechReport] delivered CAE-UCM-V1.0: e1bfbe6a-d31a-4c09-8128-4d7f09aeb7fe RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:44.397  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:44.398  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:44.409  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:44.417  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:44.451  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:44.484  [device ObjectReport] delivered CAE-UCM-V1.0: e1bfbe6a-d31a-4c09-8128-4d7f09aeb7fe RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:44.484  [window] report on an object command: 732 bytes
+03:20:44.544  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:44.589  [device SceneReport] delivered CAE-UCM-V1.0: e1bfbe6a-d31a-4c09-8128-4d7f09aeb7fe RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"8aa78a4c-5e01-475b-b07d-6ec479253e2e","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:20:44.656  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:44.665  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:44.699  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:44.882  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:44.891  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:44.925  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:46.391  [window] Enter pressed, text: make a room 6 by 4 metres
+03:20:46.393  [status] Thinking...
+03:20:46.394  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"700c30d8-1259-4025-9949-0142d0b8ad3e","BasicTextData":[{"Data":"make a roo...
+03:20:46.428  [device MultimodalRep] delivered CAE-UCM-V1.0: ffdd87c3-7731-4d6b-95f9-8f4c27bba1b5 RS {"Outcome":"Ignored","Actions":[]}
+03:20:46.429  [device SpeechSceneRep] delivered CAE-UCM-V1.0: ffdd87c3-7731-4d6b-95f9-8f4c27bba1b5 RS {"Outcome":"Ignored","Actions":[]}
+03:20:46.504  [device SpeechReport] delivered CAE-UCM-V1.0: ffdd87c3-7731-4d6b-95f9-8f4c27bba1b5 RS {"Outcome":"Ignored","Actions":[]}
+03:20:46.511  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:46.512  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:46.520  [device ObjectReport] delivered CAE-UCM-V1.0: ffdd87c3-7731-4d6b-95f9-8f4c27bba1b5 RS {"Outcome":"Ignored","Actions":[]}
+03:20:46.520  [window] report on an object command: 620 bytes
+03:20:46.579  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:47.064  [device SceneReport] delivered CAE-UCM-V1.0: ffdd87c3-7731-4d6b-95f9-8f4c27bba1b5 RS {"Outcome":"Done","Actions":[{"Action":"ClosedSpace","ObjectID":"x","Outcome":"Done","ResultID":"x"}]}
+03:20:47.080  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"b10d1f6c-ad07-46b0-8096-2c853ca82f8c","BasicTextData":[{"Data":"Done: buil...
+03:20:47.080  [window] answer shown (and to be spoken): Done: built the room.
+03:20:47.081  [status] Ready.
+03:20:47.171  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 7606e4fd-a877-484d-a5f7-93124ff1e4a3 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:47.172  [device MultimodalRep] delivered CAE-UCM-V1.0: 7606e4fd-a877-484d-a5f7-93124ff1e4a3 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:47.172  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:47.183  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:47.190  [device SpeechReport] delivered CAE-UCM-V1.0: 7606e4fd-a877-484d-a5f7-93124ff1e4a3 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:20:47.200  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:47.201  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:47.207  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"b964ef6c-5422-42cc-ae26-0d79dbde1f42","BasicSpeechObjectTime":{"Header":...
+03:20:47.207  [window] text mode: the answer is written, not said
+03:20:47.218  [device ObjectReport] delivered CAE-UCM-V1.0: 7606e4fd-a877-484d-a5f7-93124ff1e4a3 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:20:47.218  [window] report on an object command: 769 bytes
+03:20:47.225  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:47.281  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:47.332  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:47.341  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:47.374  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:47.498  [device SceneReport] delivered CAE-UCM-V1.0: 7606e4fd-a877-484d-a5f7-93124ff1e4a3 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"]}]}
+03:20:47.508  [device SpeechSceneRep] delivered CAE-UCM-V1.0: daabc886-83d4-4773-aec2-48faf743551f RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:47.516  [device MultimodalRep] delivered CAE-UCM-V1.0: daabc886-83d4-4773-aec2-48faf743551f RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:47.580  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:47.588  [device SpeechReport] delivered CAE-UCM-V1.0: daabc886-83d4-4773-aec2-48faf743551f RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:47.590  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:47.597  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:47.598  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:47.626  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:47.687  [device ObjectReport] delivered CAE-UCM-V1.0: daabc886-83d4-4773-aec2-48faf743551f RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:47.688  [window] report on an object command: 732 bytes
+03:20:47.736  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:47.792  [device SceneReport] delivered CAE-UCM-V1.0: daabc886-83d4-4773-aec2-48faf743551f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"8aa78a4c-5e01-475b-b07d-6ec479253e2e","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:20:47.865  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:47.873  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:47.908  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:48.019  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:48.029  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:48.066  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:49.627  [window] Enter pressed, text: put violin at x 1 y 2
+03:20:49.629  [status] Thinking...
+03:20:49.630  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"eade3449-e0df-4b2b-be0e-4f188c2d86e2","BasicTextData":[{"Data":"put violin...
+03:20:49.689  [device SpeechSceneRep] delivered CAE-UCM-V1.0: b244cb62-c0fc-4f39-b05f-30b1bfa373f5 RS {"Outcome":"Failed","Actions":[{"Action":"MovedObjects","ObjectID":"violin","Outcome":"Failed","Reason":"no Basic Speech Scene is open"}]}
+03:20:49.689  [device MultimodalRep] delivered CAE-UCM-V1.0: b244cb62-c0fc-4f39-b05f-30b1bfa373f5 RS {"Outcome":"Failed","Actions":[{"Action":"MovedObjects","ObjectID":"violin","Outcome":"Failed","Reason":"no Multimodal Scene is open"}]}
+03:20:49.765  [device SpeechReport] delivered CAE-UCM-V1.0: b244cb62-c0fc-4f39-b05f-30b1bfa373f5 RS {"Outcome":"Failed","Actions":[{"Action":"MovedObjects","ObjectID":"speech1","Outcome":"NotSupported","Reason":"where an Object is in a Scene is Speech Scene Editing\u0027s"}]}
+03:20:49.772  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:49.773  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:49.782  [device ObjectReport] delivered CAE-UCM-V1.0: b244cb62-c0fc-4f39-b05f-30b1bfa373f5 RS {"Outcome":"Failed","Actions":[{"Action":"MovedObjects","ObjectID":"violin","Outcome":"NotSupported","Reason":"where an Object is in a Scene is Audio Scene Editing\u0027s"}]}
+03:20:49.782  [window] report on an object command: 760 bytes
+03:20:49.835  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:50.424  [device SceneReport] delivered CAE-UCM-V1.0: b244cb62-c0fc-4f39-b05f-30b1bfa373f5 RS {"Outcome":"Done","Actions":[{"Action":"MovedObjects","ObjectID":"violin","Outcome":"Done","ResultID":"x"}]}
+03:20:50.434  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"4e903627-0755-4364-8a5c-e7db4072ec4c","BasicTextData":[{"Data":"Done: upda...
+03:20:50.434  [window] answer shown (and to be spoken): Done: updated violin.
+03:20:50.434  [status] Ready.
+03:20:50.506  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:50.515  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:50.530  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 059ca2b7-898c-4cd4-a116-3d78980f8b2e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:50.533  [device MultimodalRep] delivered CAE-UCM-V1.0: 059ca2b7-898c-4cd4-a116-3d78980f8b2e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:50.555  [device SpeechReport] delivered CAE-UCM-V1.0: 059ca2b7-898c-4cd4-a116-3d78980f8b2e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:20:50.559  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:50.566  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:50.568  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:50.569  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"ff41b757-6f89-4ece-a16b-ae3a6a3f9427","BasicSpeechObjectTime":{"Header":...
+03:20:50.569  [window] text mode: the answer is written, not said
+03:20:50.782  [device ObjectReport] delivered CAE-UCM-V1.0: 059ca2b7-898c-4cd4-a116-3d78980f8b2e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:20:50.783  [window] report on an object command: 769 bytes
+03:20:50.826  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:50.834  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:50.844  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:50.877  [device SceneReport] delivered CAE-UCM-V1.0: 059ca2b7-898c-4cd4-a116-3d78980f8b2e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"]}]}
+03:20:50.883  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:50.888  [device SpeechSceneRep] delivered CAE-UCM-V1.0: d4f76a54-d3d2-4162-b57d-7ae8644353b1 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:50.900  [device MultimodalRep] delivered CAE-UCM-V1.0: d4f76a54-d3d2-4162-b57d-7ae8644353b1 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:50.966  [device SpeechReport] delivered CAE-UCM-V1.0: d4f76a54-d3d2-4162-b57d-7ae8644353b1 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:50.974  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:50.975  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:50.992  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:51.001  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:51.034  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:51.065  [device ObjectReport] delivered CAE-UCM-V1.0: d4f76a54-d3d2-4162-b57d-7ae8644353b1 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:51.065  [window] report on an object command: 732 bytes
+03:20:51.131  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:51.170  [device SceneReport] delivered CAE-UCM-V1.0: d4f76a54-d3d2-4162-b57d-7ae8644353b1 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"68b4948e-1240-4756-8d28-9bc60bab58c4","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:20:51.241  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:51.249  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:51.289  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:51.399  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:51.409  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:51.448  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:52.978  [window] Enter pressed, text: put speech1 at x -1 y 2
+03:20:52.980  [status] Thinking...
+03:20:52.981  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"d4eb217e-07bc-4b0d-8b9b-b972e4e01258","BasicTextData":[{"Data":"put speech...
+03:20:53.114  [device MultimodalRep] delivered CAE-UCM-V1.0: {"Header":"CAE-UCM-V1.0","UserCommandID":"577ea1ef-3f09-4cbf-8589-60b220fbbdf9","UserCommandTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"0d1cd923-ad5d-495f-9dd0-db3b8c7ec553","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091653.03,"EndTime":1796091653.03,"AccuracyMode":"single","AccuracyPlusMinus":0}]},"UserCommandRS":{"ReportTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"187cf681-292a-4dd9-a0c9-5b07a334ce0f","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091653.109,"EndTime":1796091653.109,"AccuracyMode":"single","AccuracyPlusMinus":0,"TimeType":true,"TimeUnit":"00"}]},"Outcome":"Failed","Actions":[{"Action":"AddedObjects","ObjectID":"speech1","Outcome":"Failed","Reason":"a name is needed for the Multimodal Scene that is made: the command gives it in ObjectID"}]}}
+03:20:53.131  [device ObjectReport] delivered CAE-UCM-V1.0: 577ea1ef-3f09-4cbf-8589-60b220fbbdf9 RS {"Outcome":"Ignored","Actions":[]}
+03:20:53.131  [window] report on an object command: 618 bytes
+03:20:53.185  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:53.193  [device SpeechReport] delivered CAE-UCM-V1.0: {"Header":"CAE-UCM-V1.0","UserCommandID":"577ea1ef-3f09-4cbf-8589-60b220fbbdf9","UserCommandTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"0d1cd923-ad5d-495f-9dd0-db3b8c7ec553","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091653.03,"EndTime":1796091653.03,"AccuracyMode":"single","AccuracyPlusMinus":0}]},"UserCommandRS":{"ReportTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"8dc9a32e-1849-4f1e-9a53-1cbcc52c3a6a","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091653.031,"EndTime":1796091653.031,"AccuracyMode":"single","AccuracyPlusMinus":0,"TimeType":true,"TimeUnit":"00"}]},"Outcome":"Failed","Actions":[{"Action":"AddedObjects","ObjectID":"speech1","Outcome":"NotSupported","Reason":"where an Object is in a Scene is Speech Scene Editing\u0027s"}]}}
+03:20:53.201  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:53.203  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:53.293  [device SpeechSceneRep] delivered CAE-UCM-V1.0: {"Header":"CAE-UCM-V1.0","UserCommandID":"577ea1ef-3f09-4cbf-8589-60b220fbbdf9","UserCommandTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"0d1cd923-ad5d-495f-9dd0-db3b8c7ec553","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091653.03,"EndTime":1796091653.03,"AccuracyMode":"single","AccuracyPlusMinus":0}]},"UserCommandRS":{"ReportTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"db502bf7-f7fb-4e85-bb60-b24fe60b9e45","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091653.284,"EndTime":1796091653.284,"AccuracyMode":"single","AccuracyPlusMinus":0,"TimeType":true,"TimeUnit":"00"}]},"Outcome":"Done","Actions":[{"Action":"AddedObjects","ObjectID":"speech1","Outcome":"Done","ResultID":"x"}]}}
+03:20:53.303  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:53.313  [device SceneReport] delivered CAE-UCM-V1.0: {"Header":"CAE-UCM-V1.0","UserCommandID":"577ea1ef-3f09-4cbf-8589-60b220fbbdf9","UserCommandTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"0d1cd923-ad5d-495f-9dd0-db3b8c7ec553","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091653.03,"EndTime":1796091653.03,"AccuracyMode":"single","AccuracyPlusMinus":0}]},"UserCommandRS":{"ReportTime":{"Header":"OSD-STM-V1.5","SimpleTimeID":"64d7c0a4-4511-4296-b684-a3acc8c55557","SimpleTimeData":[{"FlagsByte":1,"StartTime":1796091653.104,"EndTime":1796091653.104,"AccuracyMode":"single","AccuracyPlusMinus":0,"TimeType":true,"TimeUnit":"00"}]},"Outcome":"Failed","Actions":[{"Action":"AddedObjects","ObjectID":"speech1","Outcome":"Failed","Reason":"a Basic Audio Scene holds Basic Audio Objects, named by their names"}]}}
+03:20:53.323  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:53.324  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"f3f2eb6b-1b27-424a-aaa9-0bbcaaf01d24","BasicTextData":[{"Data":"Done: put ...
+03:20:53.324  [window] answer shown (and to be spoken): Done: put speech1 in the scene.
+03:20:53.325  [status] Ready.
+03:20:53.402  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:53.413  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:53.419  [device MultimodalRep] delivered CAE-UCM-V1.0: 0ada1524-1d85-4e00-8b93-4362edabe069 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:53.435  [device SpeechReport] delivered CAE-UCM-V1.0: 0ada1524-1d85-4e00-8b93-4362edabe069 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:20:53.442  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 0ada1524-1d85-4e00-8b93-4362edabe069 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Speech Scene","MemberObjectIDs":["speech1"]}]}
+03:20:53.447  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:53.448  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:53.457  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:53.459  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:53.477  [device ObjectReport] delivered CAE-UCM-V1.0: 0ada1524-1d85-4e00-8b93-4362edabe069 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:20:53.477  [window] report on an object command: 769 bytes
+03:20:53.484  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:53.519  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"32b84c93-e355-465f-acc6-5340308f18e1","BasicSpeechObjectTime":{"Header":...
+03:20:53.519  [window] text mode: the answer is written, not said
+03:20:53.553  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:53.585  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:53.595  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:53.628  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:53.760  [device SceneReport] delivered CAE-UCM-V1.0: 0ada1524-1d85-4e00-8b93-4362edabe069 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"]}]}
+03:20:53.846  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:53.856  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:53.859  [device MultimodalRep] delivered CAE-UCM-V1.0: 9f1ac654-296e-4eef-b5f3-7554ac6daad7 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:53.890  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:53.942  [device SpeechReport] delivered CAE-UCM-V1.0: 9f1ac654-296e-4eef-b5f3-7554ac6daad7 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:53.949  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:53.950  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:53.956  [device ObjectReport] delivered CAE-UCM-V1.0: 9f1ac654-296e-4eef-b5f3-7554ac6daad7 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:53.956  [window] report on an object command: 732 bytes
+03:20:54.008  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:54.021  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 9f1ac654-296e-4eef-b5f3-7554ac6daad7 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:54.033  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:54.051  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:54.143  [device SceneReport] delivered CAE-UCM-V1.0: 9f1ac654-296e-4eef-b5f3-7554ac6daad7 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"68b4948e-1240-4756-8d28-9bc60bab58c4","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:20:54.212  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:54.220  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:54.255  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:54.354  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:54.364  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:54.402  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:55.899  [window] Enter pressed, text: what is in the scene
+03:20:55.900  [status] Thinking...
+03:20:55.901  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"03edc4fd-ef99-4767-a7a3-df480ad84683","BasicTextData":[{"Data":"what is in...
+03:20:55.983  [device MultimodalRep] delivered CAE-UCM-V1.0: 4f2bd296-b93d-40ae-962c-d9f7f0ae3404 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:56.075  [device ObjectReport] delivered CAE-UCM-V1.0: 4f2bd296-b93d-40ae-962c-d9f7f0ae3404 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:56.076  [window] report on an object command: 730 bytes
+03:20:56.132  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:56.139  [device SpeechReport] delivered CAE-UCM-V1.0: 4f2bd296-b93d-40ae-962c-d9f7f0ae3404 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:56.144  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 4f2bd296-b93d-40ae-962c-d9f7f0ae3404 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:56.149  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:56.150  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:56.156  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:56.173  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:56.269  [device SceneReport] delivered CAE-UCM-V1.0: 4f2bd296-b93d-40ae-962c-d9f7f0ae3404 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"68b4948e-1240-4756-8d28-9bc60bab58c4","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:20:56.271  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"4f7878dc-e212-4ecc-a5a5-ef0d142c4f78","BasicTextData":[{"Data":"In the sce...
+03:20:56.272  [window] answer shown (and to be spoken): In the scene violin (1, 2, 0); in the scene speech1.
+03:20:56.272  [status] Ready.
+03:20:56.346  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:56.360  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:56.368  [device MultimodalRep] delivered CAE-UCM-V1.0: 65449887-0f27-46cc-8afa-8775b7206371 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:56.389  [device SpeechReport] delivered CAE-UCM-V1.0: 65449887-0f27-46cc-8afa-8775b7206371 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:20:56.394  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 65449887-0f27-46cc-8afa-8775b7206371 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Speech Scene","MemberObjectIDs":["speech1"]}]}
+03:20:56.402  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:56.403  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:56.411  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:56.413  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:56.425  [device ObjectReport] delivered CAE-UCM-V1.0: 65449887-0f27-46cc-8afa-8775b7206371 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:20:56.426  [window] report on an object command: 767 bytes
+03:20:56.437  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:56.503  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:56.549  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:56.561  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:56.596  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"c9cf0092-8ff0-499d-9ac8-1952368af5fa","BasicSpeechObjectTime":{"Header":...
+03:20:56.596  [window] text mode: the answer is written, not said
+03:20:56.604  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:56.743  [device SceneReport] delivered CAE-UCM-V1.0: 65449887-0f27-46cc-8afa-8775b7206371 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"]}]}
+03:20:56.764  [device MultimodalRep] delivered CAE-UCM-V1.0: 6e9e8ce6-4e54-44a5-b1cf-d01a2eb1fecf RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:56.828  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:56.838  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:56.876  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:56.911  [device SpeechReport] delivered CAE-UCM-V1.0: 6e9e8ce6-4e54-44a5-b1cf-d01a2eb1fecf RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:56.919  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 6e9e8ce6-4e54-44a5-b1cf-d01a2eb1fecf RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:56.919  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:56.921  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:56.928  [device ObjectReport] delivered CAE-UCM-V1.0: 6e9e8ce6-4e54-44a5-b1cf-d01a2eb1fecf RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:56.928  [window] report on an object command: 732 bytes
+03:20:56.932  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:56.950  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:56.988  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:57.040  [device SceneReport] delivered CAE-UCM-V1.0: 6e9e8ce6-4e54-44a5-b1cf-d01a2eb1fecf RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"68b4948e-1240-4756-8d28-9bc60bab58c4","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:20:57.108  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:57.117  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:57.151  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:57.272  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:57.282  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:57.319  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:58.813  [window] Enter pressed, text: delete the acoustic profile x
+03:20:58.813  [status] Thinking...
+03:20:58.814  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"d5531e8a-186b-4503-a814-54bc4e814266","BasicTextData":[{"Data":"delete the...
+03:20:58.852  [device MultimodalRep] delivered CAE-UCM-V1.0: 6719eb05-f100-4981-a3b6-62f78977faef RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Acoustic Profiles are listed by Audio Scene Editing"}]}
+03:20:58.858  [device SpeechReport] delivered CAE-UCM-V1.0: 6719eb05-f100-4981-a3b6-62f78977faef RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Acoustic Profiles are listed by Audio Scene Editing"}]}
+03:20:58.866  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:58.867  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:58.870  [device ObjectReport] delivered CAE-UCM-V1.0: 6719eb05-f100-4981-a3b6-62f78977faef RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Acoustic Profiles are listed by Audio Scene Editing"}]}
+03:20:58.870  [window] report on an object command: 737 bytes
+03:20:58.921  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:59.005  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 6719eb05-f100-4981-a3b6-62f78977faef RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Acoustic Profiles are listed by Audio Scene Editing"}]}
+03:20:59.017  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:59.165  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:59.192  [device SceneReport] delivered CAE-UCM-V1.0: 6719eb05-f100-4981-a3b6-62f78977faef RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Acoustic Profile","AcousticProfile":{"Header":"CAE-ACP-V1.0","AcousticProfileID":"walls","Reflectivity":[{"EarlyReflectionTime":1,"LateReflectionTime":3}],"Reverberation":[{"EDT":2}],"Diffusion":0.3,"Absorption":0.3,"Doppler":[{"IndirectSound":2}],"Walls":[{"RightParallelepipedID":"room","Face":"Floor","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"floor absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Ceiling","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"ceiling absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Left","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall left absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Right","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall right absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Front","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall front absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Back","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall back absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]}]}}]}
+03:20:59.192  [window] the acoustic profile listed: {"Header":"CAE-ACP-V1.0","AcousticProfileID":"walls","Reflectivity":[{"EarlyReflectionTime":1,"LateReflectionTime":3}],"Reverberation":[{"EDT":2}],"Diffusion":0.3,"Absorption":0.3,"Doppler":[{"IndirectSound":2}],"Walls":[{"RightParallelepipedID":"room","Face":"Floor","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"floor absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Ceiling","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"ceiling absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Left","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall left absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Right","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall right absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Front","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall front absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Back","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall back absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]}]}
+03:20:59.197  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"fc40caa9-c21e-4faa-ae8e-cc53d059924c","BasicTextData":[{"Data":"The Acoust...
+03:20:59.198  [window] answer shown (and to be spoken): The Acoustic Profile is shown in the panel.
+03:20:59.239  [status] Ready.
+03:20:59.284  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:59.295  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:59.298  [device MultimodalRep] delivered CAE-UCM-V1.0: 5f7e8feb-260a-4e9b-ba9c-ba7af8227f3b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:20:59.320  [device SpeechReport] delivered CAE-UCM-V1.0: 5f7e8feb-260a-4e9b-ba9c-ba7af8227f3b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:20:59.322  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 5f7e8feb-260a-4e9b-ba9c-ba7af8227f3b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Speech Scene","MemberObjectIDs":["speech1"]}]}
+03:20:59.331  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:59.332  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:59.337  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:59.341  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:59.356  [device ObjectReport] delivered CAE-UCM-V1.0: 5f7e8feb-260a-4e9b-ba9c-ba7af8227f3b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:20:59.356  [window] report on an object command: 769 bytes
+03:20:59.364  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:59.415  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"75ab79e8-c02b-47be-9fca-23efce15077a","BasicSpeechObjectTime":{"Header":...
+03:20:59.416  [window] text mode: the answer is written, not said
+03:20:59.443  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:59.467  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:59.475  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:59.509  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:59.641  [device SceneReport] delivered CAE-UCM-V1.0: 5f7e8feb-260a-4e9b-ba9c-ba7af8227f3b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"]}]}
+03:20:59.654  [device SpeechReport] delivered CAE-UCM-V1.0: 104a91c0-24e7-477e-9374-1f81790ea7b4 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:59.661  [device MultimodalRep] delivered CAE-UCM-V1.0: 104a91c0-24e7-477e-9374-1f81790ea7b4 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:59.662  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:20:59.663  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:20:59.715  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:20:59.723  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:20:59.750  [device ObjectReport] delivered CAE-UCM-V1.0: 104a91c0-24e7-477e-9374-1f81790ea7b4 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:59.750  [window] report on an object command: 732 bytes
+03:20:59.759  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:20:59.809  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:20:59.813  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 104a91c0-24e7-477e-9374-1f81790ea7b4 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:20:59.825  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:59.843  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:20:59.936  [device SceneReport] delivered CAE-UCM-V1.0: 104a91c0-24e7-477e-9374-1f81790ea7b4 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"68b4948e-1240-4756-8d28-9bc60bab58c4","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:21:00.004  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:21:00.013  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:21:00.054  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:21:00.265  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:21:00.273  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:21:00.306  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:21:01.841  [window] Enter pressed, text: delete acoustic profile x
+03:21:01.841  [status] Thinking...
+03:21:01.841  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"5fc6503c-7ca3-4aec-b16e-f4e33301dc46","BasicTextData":[{"Data":"delete aco...
+03:21:01.868  [device MultimodalRep] delivered CAE-UCM-V1.0: 1289d81a-be2c-47da-b18d-2d782e1e0142 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Acoustic Profiles are listed by Audio Scene Editing"}]}
+03:21:01.871  [device SpeechReport] delivered CAE-UCM-V1.0: 1289d81a-be2c-47da-b18d-2d782e1e0142 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Acoustic Profiles are listed by Audio Scene Editing"}]}
+03:21:01.880  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:01.880  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:01.889  [device ObjectReport] delivered CAE-UCM-V1.0: 1289d81a-be2c-47da-b18d-2d782e1e0142 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Acoustic Profiles are listed by Audio Scene Editing"}]}
+03:21:01.889  [window] report on an object command: 737 bytes
+03:21:01.939  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:02.099  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 1289d81a-be2c-47da-b18d-2d782e1e0142 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Acoustic Profiles are listed by Audio Scene Editing"}]}
+03:21:02.112  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:21:02.191  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:21:02.216  [device SceneReport] delivered CAE-UCM-V1.0: 1289d81a-be2c-47da-b18d-2d782e1e0142 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Acoustic Profile","AcousticProfile":{"Header":"CAE-ACP-V1.0","AcousticProfileID":"walls","Reflectivity":[{"EarlyReflectionTime":1,"LateReflectionTime":3}],"Reverberation":[{"EDT":2}],"Diffusion":0.3,"Absorption":0.3,"Doppler":[{"IndirectSound":2}],"Walls":[{"RightParallelepipedID":"room","Face":"Floor","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"floor absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Ceiling","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"ceiling absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Left","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall left absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Right","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall right absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Front","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall front absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Back","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall back absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]}]}}]}
+03:21:02.216  [window] the acoustic profile listed: {"Header":"CAE-ACP-V1.0","AcousticProfileID":"walls","Reflectivity":[{"EarlyReflectionTime":1,"LateReflectionTime":3}],"Reverberation":[{"EDT":2}],"Diffusion":0.3,"Absorption":0.3,"Doppler":[{"IndirectSound":2}],"Walls":[{"RightParallelepipedID":"room","Face":"Floor","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"floor absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Ceiling","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"ceiling absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Left","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall left absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Right","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall right absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Front","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall front absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]},{"RightParallelepipedID":"room","Face":"Back","MaterialIDOrMaterial":[{"Header":"OSD-MTR-V1.5","MaterialID":"wall back absorbing","Acoustic":{"Absorption":[{"FrequencyHz":1000,"Fraction":0.3}]}}]}]}
+03:21:02.226  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"769e1c08-c7f7-466a-a62d-71ecd6d11321","BasicTextData":[{"Data":"The Acoust...
+03:21:02.226  [window] answer shown (and to be spoken): The Acoustic Profile is shown in the panel.
+03:21:02.227  [status] Ready.
+03:21:02.297  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:21:02.308  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:21:02.319  [device MultimodalRep] delivered CAE-UCM-V1.0: 1a7f18e7-4e19-41b7-b46a-8e475645e618 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:02.343  [device SpeechReport] delivered CAE-UCM-V1.0: 1a7f18e7-4e19-41b7-b46a-8e475645e618 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:02.345  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 1a7f18e7-4e19-41b7-b46a-8e475645e618 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Speech Scene","MemberObjectIDs":["speech1"]}]}
+03:21:02.354  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:02.355  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:02.359  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:21:02.363  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:21:02.380  [device ObjectReport] delivered CAE-UCM-V1.0: 1a7f18e7-4e19-41b7-b46a-8e475645e618 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:21:02.380  [window] report on an object command: 767 bytes
+03:21:02.388  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:21:02.462  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"ba5ef2bb-ffdf-4e38-94cc-96cb8b8321a9","BasicSpeechObjectTime":{"Header":...
+03:21:02.462  [window] text mode: the answer is written, not said
+03:21:02.472  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:02.494  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:21:02.503  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:21:02.537  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:21:02.693  [device SceneReport] delivered CAE-UCM-V1.0: 1a7f18e7-4e19-41b7-b46a-8e475645e618 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"]}]}
+03:21:02.713  [device MultimodalRep] delivered CAE-UCM-V1.0: 47762620-e64e-4ef3-a360-beec9de33ca1 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:02.730  [device ObjectReport] delivered CAE-UCM-V1.0: 47762620-e64e-4ef3-a360-beec9de33ca1 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:02.730  [window] report on an object command: 732 bytes
+03:21:02.769  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:21:02.779  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:21:02.790  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:02.797  [device SpeechReport] delivered CAE-UCM-V1.0: 47762620-e64e-4ef3-a360-beec9de33ca1 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:02.805  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:02.806  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:02.816  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:21:02.875  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 47762620-e64e-4ef3-a360-beec9de33ca1 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:02.897  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:21:02.914  [device SpeechScene] delivered OSD-SSD-V1.5: {"Header":"OSD-SSD-V1.5","MInstanceID":"ASM","SpeechSceneDescriptorsID":"x","SpeechSceneDescriptorsSpaceTime":{"Header":...
+03:21:03.013  [device SceneReport] delivered CAE-UCM-V1.0: 47762620-e64e-4ef3-a360-beec9de33ca1 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"x","Kind":"Audio Scene","MemberObjectIDs":["violin"],"Duration":10,"ObjectCount":1,"Members":[{"ObjectID":"violin","PoV":{"Header":"OSD-OSA-V1.5","ObjectSpatialAttitudeID":"a328bcef-f33d-4f96-b9f9-2785341fae8a","Position":{"Header":"OSD-OPS-V1.5","PositionID":"68b4948e-1240-4756-8d28-9bc60bab58c4","CartPosition":[1,2,0]},"Orientation":{"Header":"OSD-OOR-V1.5","OrientationID":"eafcb4db-7261-485e-9c94-77f78b15d273","Orientation":[0,0,180]}}}]}]}
+03:21:03.094  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:21:03.104  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:21:03.143  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:21:03.246  [device Scene] delivered OSD-ASD-V1.5: {"Header":"OSD-ASD-V1.5","MInstanceID":"ASM","AudioSceneDescriptorsID":"x","AudioSceneDescriptorsSpaceTime":{"Header":"O...
+03:21:03.254  [window] the scene as heard: room 6 x 4 x 2.5, absorption 0.3, time 0.33 s
+03:21:03.287  [window] scene: 1 sound(s), room 6 x 4 m, ceiling 2.5 m
+03:21:04.763  [window] Enter pressed, text: delete the scene called x
+03:21:04.763  [status] Thinking...
+03:21:04.764  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"c801c5e9-3603-4752-b354-163cd6a69721","BasicTextData":[{"Data":"delete the...
+03:21:04.809  [device SpeechReport] delivered CAE-UCM-V1.0: 66bf20e4-2715-4eb9-a3dc-8c73218df535 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Object of that name"}]}
+03:21:04.817  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:04.818  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:04.830  [device ObjectReport] delivered CAE-UCM-V1.0: 66bf20e4-2715-4eb9-a3dc-8c73218df535 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Object of that name"}]}
+03:21:04.830  [window] report on an object command: 737 bytes
+03:21:04.882  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:04.892  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 66bf20e4-2715-4eb9-a3dc-8c73218df535 RS {"Outcome":"Done","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Done"}]}
+03:21:04.963  [device MultimodalRep] delivered CAE-UCM-V1.0: 66bf20e4-2715-4eb9-a3dc-8c73218df535 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:05.298  [device SceneReport] delivered CAE-UCM-V1.0: 66bf20e4-2715-4eb9-a3dc-8c73218df535 RS {"Outcome":"Done","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Done"}]}
+03:21:05.309  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"e41333e8-b9ed-4b33-a6eb-a73514c31c83","BasicTextData":[{"Data":"Done: dele...
+03:21:05.310  [window] answer shown (and to be spoken): Done: deleted x.
+03:21:05.310  [status] Ready.
+03:21:05.312  [device SceneReport] delivered CAE-UCM-V1.0: b0d67b72-eedc-481b-836e-bdb0226893ae RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:05.313  [device MultimodalRep] delivered CAE-UCM-V1.0: b0d67b72-eedc-481b-836e-bdb0226893ae RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:05.313  [device SpeechSceneRep] delivered CAE-UCM-V1.0: b0d67b72-eedc-481b-836e-bdb0226893ae RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:05.317  [device SpeechReport] delivered CAE-UCM-V1.0: b0d67b72-eedc-481b-836e-bdb0226893ae RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:05.327  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:05.328  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:05.347  [device ObjectReport] delivered CAE-UCM-V1.0: b0d67b72-eedc-481b-836e-bdb0226893ae RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:21:05.348  [window] report on an object command: 769 bytes
+03:21:05.358  [device MultimodalRep] delivered CAE-UCM-V1.0: 8f6957f7-02cd-41ec-bed1-a29b09dca9a4 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:05.360  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 8f6957f7-02cd-41ec-bed1-a29b09dca9a4 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:05.362  [device SceneReport] delivered CAE-UCM-V1.0: 8f6957f7-02cd-41ec-bed1-a29b09dca9a4 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:05.366  [device SpeechReport] delivered CAE-UCM-V1.0: 8f6957f7-02cd-41ec-bed1-a29b09dca9a4 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:05.375  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:05.377  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:05.387  [device ObjectReport] delivered CAE-UCM-V1.0: 8f6957f7-02cd-41ec-bed1-a29b09dca9a4 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:05.387  [window] report on an object command: 732 bytes
+03:21:05.418  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:05.441  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"46b298c0-56d7-4bac-8678-e245b304979b","BasicSpeechObjectTime":{"Header":...
+03:21:05.442  [window] text mode: the answer is written, not said
+03:21:05.476  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:06.925  [window] Enter pressed, text: delete scene x
+03:21:06.926  [status] Thinking...
+03:21:06.926  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"4f99e5a9-3549-4455-a746-229189c5f906","BasicTextData":[{"Data":"delete sce...
+03:21:06.972  [device MultimodalRep] delivered CAE-UCM-V1.0: 1ac4cf78-e98e-41f2-a9d2-3ef095829ac3 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:06.975  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 1ac4cf78-e98e-41f2-a9d2-3ef095829ac3 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Scene of that name"}]}
+03:21:06.977  [device SpeechReport] delivered CAE-UCM-V1.0: 1ac4cf78-e98e-41f2-a9d2-3ef095829ac3 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Object of that name"}]}
+03:21:06.978  [device SceneReport] delivered CAE-UCM-V1.0: 1ac4cf78-e98e-41f2-a9d2-3ef095829ac3 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:06.984  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:06.985  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:06.991  [device ObjectReport] delivered CAE-UCM-V1.0: 1ac4cf78-e98e-41f2-a9d2-3ef095829ac3 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Object of that name"}]}
+03:21:06.991  [window] report on an object command: 737 bytes
+03:21:07.000  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"e190fa85-f9d1-4593-ba82-a5bf6a67009c","BasicTextData":[{"Data":"I could no...
+03:21:07.001  [window] answer shown (and to be spoken): I could not do that: the Module keeps no Multimodal Scene of that name.
+03:21:07.001  [status] Ready.
+03:21:07.003  [device SceneReport] delivered CAE-UCM-V1.0: e8663001-dad2-4c10-8957-e600e2dbaa8b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:07.005  [device SpeechSceneRep] delivered CAE-UCM-V1.0: e8663001-dad2-4c10-8957-e600e2dbaa8b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:07.005  [device MultimodalRep] delivered CAE-UCM-V1.0: e8663001-dad2-4c10-8957-e600e2dbaa8b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:07.007  [device SpeechReport] delivered CAE-UCM-V1.0: e8663001-dad2-4c10-8957-e600e2dbaa8b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:07.015  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:07.017  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:07.042  [device ObjectReport] delivered CAE-UCM-V1.0: e8663001-dad2-4c10-8957-e600e2dbaa8b RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:21:07.042  [window] report on an object command: 769 bytes
+03:21:07.057  [device SpeechSceneRep] delivered CAE-UCM-V1.0: b078afe9-ef26-45dd-84d7-2f237a92b5c5 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:07.058  [device MultimodalRep] delivered CAE-UCM-V1.0: b078afe9-ef26-45dd-84d7-2f237a92b5c5 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:07.059  [device SceneReport] delivered CAE-UCM-V1.0: b078afe9-ef26-45dd-84d7-2f237a92b5c5 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:07.061  [device SpeechReport] delivered CAE-UCM-V1.0: b078afe9-ef26-45dd-84d7-2f237a92b5c5 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:07.070  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:07.071  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:07.080  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:07.085  [device ObjectReport] delivered CAE-UCM-V1.0: b078afe9-ef26-45dd-84d7-2f237a92b5c5 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:07.086  [window] report on an object command: 732 bytes
+03:21:07.154  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:07.217  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:07.308  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"79437ee4-bee6-48c0-ada1-58a710d77812","BasicSpeechObjectTime":{"Header":...
+03:21:07.308  [window] text mode: the answer is written, not said
+03:21:08.539  [window] Enter pressed, text: delete the x scene
+03:21:08.540  [status] Thinking...
+03:21:08.541  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"b08b2fb8-713b-42b7-85e3-d311abf85ff0","BasicTextData":[{"Data":"delete the...
+03:21:08.599  [device MultimodalRep] delivered CAE-UCM-V1.0: 9786d4a2-870f-48b1-a353-31ad2dcbc920 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:08.601  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 9786d4a2-870f-48b1-a353-31ad2dcbc920 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Scene of that name"}]}
+03:21:08.602  [device SceneReport] delivered CAE-UCM-V1.0: 9786d4a2-870f-48b1-a353-31ad2dcbc920 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:08.605  [device SpeechReport] delivered CAE-UCM-V1.0: 9786d4a2-870f-48b1-a353-31ad2dcbc920 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Object of that name"}]}
+03:21:08.614  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:08.615  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:08.620  [device ObjectReport] delivered CAE-UCM-V1.0: 9786d4a2-870f-48b1-a353-31ad2dcbc920 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Object of that name"}]}
+03:21:08.620  [window] report on an object command: 737 bytes
+03:21:08.628  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"4b893dfb-ac84-482a-8f4b-8143e03dfb0c","BasicTextData":[{"Data":"I could no...
+03:21:08.628  [window] answer shown (and to be spoken): I could not do that: the Module keeps no Multimodal Scene of that name.
+03:21:08.628  [status] Ready.
+03:21:08.632  [device SpeechSceneRep] delivered CAE-UCM-V1.0: e4caa953-05b4-4710-9f08-4e287925d40f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:08.632  [device SceneReport] delivered CAE-UCM-V1.0: e4caa953-05b4-4710-9f08-4e287925d40f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:08.633  [device MultimodalRep] delivered CAE-UCM-V1.0: e4caa953-05b4-4710-9f08-4e287925d40f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:08.639  [device SpeechReport] delivered CAE-UCM-V1.0: e4caa953-05b4-4710-9f08-4e287925d40f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:08.649  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:08.650  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:08.669  [device ObjectReport] delivered CAE-UCM-V1.0: e4caa953-05b4-4710-9f08-4e287925d40f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:21:08.669  [window] report on an object command: 769 bytes
+03:21:08.682  [device MultimodalRep] delivered CAE-UCM-V1.0: d42ae3a7-b107-4d12-8543-816e2fd26eab RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:08.682  [device SpeechSceneRep] delivered CAE-UCM-V1.0: d42ae3a7-b107-4d12-8543-816e2fd26eab RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:08.683  [device SceneReport] delivered CAE-UCM-V1.0: d42ae3a7-b107-4d12-8543-816e2fd26eab RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:08.685  [device SpeechReport] delivered CAE-UCM-V1.0: d42ae3a7-b107-4d12-8543-816e2fd26eab RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:08.688  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:08.695  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:08.696  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:08.706  [device ObjectReport] delivered CAE-UCM-V1.0: d42ae3a7-b107-4d12-8543-816e2fd26eab RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:08.706  [window] report on an object command: 732 bytes
+03:21:08.755  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:08.830  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:08.932  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"b60cb970-368c-4740-a5cc-0fded8a692a1","BasicSpeechObjectTime":{"Header":...
+03:21:08.932  [window] text mode: the answer is written, not said
+03:21:10.152  [window] Enter pressed, text: delete x scene
+03:21:10.152  [status] Thinking...
+03:21:10.152  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"e5601719-4532-43e6-a233-fb9e7e66c029","BasicTextData":[{"Data":"delete x s...
+03:21:10.203  [device MultimodalRep] delivered CAE-UCM-V1.0: 83352199-535b-4f10-830e-1256fd2e6051 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:10.205  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 83352199-535b-4f10-830e-1256fd2e6051 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Scene of that name"}]}
+03:21:10.205  [device SceneReport] delivered CAE-UCM-V1.0: 83352199-535b-4f10-830e-1256fd2e6051 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:10.207  [device SpeechReport] delivered CAE-UCM-V1.0: 83352199-535b-4f10-830e-1256fd2e6051 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Object of that name"}]}
+03:21:10.215  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:10.216  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:10.224  [device ObjectReport] delivered CAE-UCM-V1.0: 83352199-535b-4f10-830e-1256fd2e6051 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Object of that name"}]}
+03:21:10.225  [window] report on an object command: 737 bytes
+03:21:10.235  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"db55915d-47ea-4fa5-b691-1117d24fd1e0","BasicTextData":[{"Data":"I could no...
+03:21:10.235  [window] answer shown (and to be spoken): I could not do that: the Module keeps no Multimodal Scene of that name.
+03:21:10.236  [status] Ready.
+03:21:10.239  [device SceneReport] delivered CAE-UCM-V1.0: eca82a42-c3f0-48b0-970d-59b14819fb90 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:10.241  [device SpeechSceneRep] delivered CAE-UCM-V1.0: eca82a42-c3f0-48b0-970d-59b14819fb90 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:10.246  [device MultimodalRep] delivered CAE-UCM-V1.0: eca82a42-c3f0-48b0-970d-59b14819fb90 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:10.248  [device SpeechReport] delivered CAE-UCM-V1.0: eca82a42-c3f0-48b0-970d-59b14819fb90 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:10.259  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:10.261  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:10.283  [device ObjectReport] delivered CAE-UCM-V1.0: eca82a42-c3f0-48b0-970d-59b14819fb90 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:21:10.284  [window] report on an object command: 767 bytes
+03:21:10.296  [device MultimodalRep] delivered CAE-UCM-V1.0: ef35eab9-3aeb-4928-a283-c6793940460e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:10.297  [device SpeechSceneRep] delivered CAE-UCM-V1.0: ef35eab9-3aeb-4928-a283-c6793940460e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:10.298  [device SceneReport] delivered CAE-UCM-V1.0: ef35eab9-3aeb-4928-a283-c6793940460e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:10.299  [device SpeechReport] delivered CAE-UCM-V1.0: ef35eab9-3aeb-4928-a283-c6793940460e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:10.306  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:10.309  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:10.310  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:10.324  [device ObjectReport] delivered CAE-UCM-V1.0: ef35eab9-3aeb-4928-a283-c6793940460e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:10.324  [window] report on an object command: 730 bytes
+03:21:10.377  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:10.451  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:10.529  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"1d29cd7d-8afd-44c9-b6d2-8cf5f7a26926","BasicSpeechObjectTime":{"Header":...
+03:21:10.529  [window] text mode: the answer is written, not said
+03:21:11.770  [window] Enter pressed, text: remove the scene called x
+03:21:11.771  [status] Thinking...
+03:21:11.772  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"7409f022-f0f4-4c10-aee4-461688a57d86","BasicTextData":[{"Data":"remove the...
+03:21:12.062  [device MultimodalRep] delivered CAE-UCM-V1.0: 3b3454fc-5eef-4eb8-aa29-fafc09782e80 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:12.063  [device SpeechReport] delivered CAE-UCM-V1.0: 3b3454fc-5eef-4eb8-aa29-fafc09782e80 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Object of that name"}]}
+03:21:12.063  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 3b3454fc-5eef-4eb8-aa29-fafc09782e80 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Scene of that name"}]}
+03:21:12.064  [device SceneReport] delivered CAE-UCM-V1.0: 3b3454fc-5eef-4eb8-aa29-fafc09782e80 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:12.071  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:12.071  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:12.085  [device ObjectReport] delivered CAE-UCM-V1.0: 3b3454fc-5eef-4eb8-aa29-fafc09782e80 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Object of that name"}]}
+03:21:12.086  [window] report on an object command: 737 bytes
+03:21:12.095  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"1dab63ad-2411-4607-9856-627883d56411","BasicTextData":[{"Data":"I could no...
+03:21:12.095  [window] answer shown (and to be spoken): I could not do that: the Module keeps no Multimodal Scene of that name.
+03:21:12.095  [status] Ready.
+03:21:12.096  [device SceneReport] delivered CAE-UCM-V1.0: d809579e-1259-4dfd-8268-9a632d26e3d0 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:12.097  [device MultimodalRep] delivered CAE-UCM-V1.0: d809579e-1259-4dfd-8268-9a632d26e3d0 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:12.099  [device SpeechSceneRep] delivered CAE-UCM-V1.0: d809579e-1259-4dfd-8268-9a632d26e3d0 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:12.105  [device SpeechReport] delivered CAE-UCM-V1.0: d809579e-1259-4dfd-8268-9a632d26e3d0 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:12.115  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:12.116  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:12.141  [device ObjectReport] delivered CAE-UCM-V1.0: d809579e-1259-4dfd-8268-9a632d26e3d0 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:21:12.141  [window] report on an object command: 767 bytes
+03:21:12.154  [device MultimodalRep] delivered CAE-UCM-V1.0: d4fd96b1-f7aa-4bfe-a114-00757ead2d68 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:12.154  [device SpeechSceneRep] delivered CAE-UCM-V1.0: d4fd96b1-f7aa-4bfe-a114-00757ead2d68 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:12.155  [device SceneReport] delivered CAE-UCM-V1.0: d4fd96b1-f7aa-4bfe-a114-00757ead2d68 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:12.157  [device SpeechReport] delivered CAE-UCM-V1.0: d4fd96b1-f7aa-4bfe-a114-00757ead2d68 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:12.158  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:12.167  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:12.169  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:12.183  [device ObjectReport] delivered CAE-UCM-V1.0: d4fd96b1-f7aa-4bfe-a114-00757ead2d68 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:12.184  [window] report on an object command: 732 bytes
+03:21:12.225  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:12.291  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:12.395  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"09949bda-dd9b-448a-b9a8-84008ada35c3","BasicSpeechObjectTime":{"Header":...
+03:21:12.396  [window] text mode: the answer is written, not said
+03:21:13.712  [window] Enter pressed, text: remove scene x
+03:21:13.713  [status] Thinking...
+03:21:13.714  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"f4a461f3-5400-4b16-993f-e75205cf08d1","BasicTextData":[{"Data":"remove sce...
+03:21:13.766  [device MultimodalRep] delivered CAE-UCM-V1.0: b6aa4710-5040-4829-8a08-84a33108ec72 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:13.771  [device SceneReport] delivered CAE-UCM-V1.0: b6aa4710-5040-4829-8a08-84a33108ec72 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:13.771  [device SpeechReport] delivered CAE-UCM-V1.0: b6aa4710-5040-4829-8a08-84a33108ec72 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Object of that name"}]}
+03:21:13.780  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:13.781  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:13.790  [device ObjectReport] delivered CAE-UCM-V1.0: b6aa4710-5040-4829-8a08-84a33108ec72 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Object of that name"}]}
+03:21:13.790  [window] report on an object command: 735 bytes
+03:21:13.800  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"1e1528ef-a0ce-4719-8b99-ad75b7ae9f92","BasicTextData":[{"Data":"I could no...
+03:21:13.801  [window] answer shown (and to be spoken): I could not do that: the Module keeps no Multimodal Scene of that name.
+03:21:13.801  [status] Ready.
+03:21:13.806  [device MultimodalRep] delivered CAE-UCM-V1.0: 81a829b8-7a94-40e0-ba52-e107edead058 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:13.806  [device SceneReport] delivered CAE-UCM-V1.0: 81a829b8-7a94-40e0-ba52-e107edead058 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:13.808  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 81a829b8-7a94-40e0-ba52-e107edead058 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:13.811  [device SpeechReport] delivered CAE-UCM-V1.0: 81a829b8-7a94-40e0-ba52-e107edead058 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:13.821  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:13.822  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:13.851  [device ObjectReport] delivered CAE-UCM-V1.0: 81a829b8-7a94-40e0-ba52-e107edead058 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:21:13.852  [window] report on an object command: 769 bytes
+03:21:13.855  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:13.863  [device MultimodalRep] delivered CAE-UCM-V1.0: 5403b59d-364e-407d-b665-d738311025db RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:13.866  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 5403b59d-364e-407d-b665-d738311025db RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:13.866  [device SceneReport] delivered CAE-UCM-V1.0: 5403b59d-364e-407d-b665-d738311025db RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:13.870  [device SpeechReport] delivered CAE-UCM-V1.0: 5403b59d-364e-407d-b665-d738311025db RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:13.881  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:13.882  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:13.895  [device ObjectReport] delivered CAE-UCM-V1.0: 5403b59d-364e-407d-b665-d738311025db RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:13.896  [window] report on an object command: 732 bytes
+03:21:13.936  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:14.011  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:14.097  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"a3117690-ec08-4a3d-b17d-426269ca9c20","BasicSpeechObjectTime":{"Header":...
+03:21:14.097  [window] text mode: the answer is written, not said
+03:21:15.331  [window] Enter pressed, text: remove the x scene
+03:21:15.333  [status] Thinking...
+03:21:15.334  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"c63a5350-5970-4208-a643-aa331fed0eb4","BasicTextData":[{"Data":"remove the...
+03:21:15.382  [device MultimodalRep] delivered CAE-UCM-V1.0: e4cafdcb-3825-4e84-b83d-450cd22cd9e6 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:15.385  [device SpeechSceneRep] delivered CAE-UCM-V1.0: e4cafdcb-3825-4e84-b83d-450cd22cd9e6 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Scene of that name"}]}
+03:21:15.386  [device SceneReport] delivered CAE-UCM-V1.0: e4cafdcb-3825-4e84-b83d-450cd22cd9e6 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:15.388  [device SpeechReport] delivered CAE-UCM-V1.0: e4cafdcb-3825-4e84-b83d-450cd22cd9e6 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Object of that name"}]}
+03:21:15.395  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:15.397  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:15.405  [device ObjectReport] delivered CAE-UCM-V1.0: e4cafdcb-3825-4e84-b83d-450cd22cd9e6 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Object of that name"}]}
+03:21:15.405  [window] report on an object command: 737 bytes
+03:21:15.414  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"b312c859-1025-423b-91ec-f09727e9ed45","BasicTextData":[{"Data":"I could no...
+03:21:15.414  [window] answer shown (and to be spoken): I could not do that: the Module keeps no Multimodal Scene of that name.
+03:21:15.415  [status] Ready.
+03:21:15.416  [device SceneReport] delivered CAE-UCM-V1.0: 3f56808a-40c5-493f-9c19-27a88609d720 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:15.417  [device MultimodalRep] delivered CAE-UCM-V1.0: 3f56808a-40c5-493f-9c19-27a88609d720 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:15.417  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 3f56808a-40c5-493f-9c19-27a88609d720 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:15.424  [device SpeechReport] delivered CAE-UCM-V1.0: 3f56808a-40c5-493f-9c19-27a88609d720 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:15.432  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:15.433  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:15.459  [device ObjectReport] delivered CAE-UCM-V1.0: 3f56808a-40c5-493f-9c19-27a88609d720 RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:21:15.459  [window] report on an object command: 769 bytes
+03:21:15.472  [device MultimodalRep] delivered CAE-UCM-V1.0: 0b5cadd5-9a32-439f-92f7-685b0747f76d RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:15.473  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 0b5cadd5-9a32-439f-92f7-685b0747f76d RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:15.474  [device SceneReport] delivered CAE-UCM-V1.0: 0b5cadd5-9a32-439f-92f7-685b0747f76d RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:15.475  [device SpeechReport] delivered CAE-UCM-V1.0: 0b5cadd5-9a32-439f-92f7-685b0747f76d RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:15.481  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:15.487  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:15.488  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:15.505  [device ObjectReport] delivered CAE-UCM-V1.0: 0b5cadd5-9a32-439f-92f7-685b0747f76d RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:15.505  [window] report on an object command: 732 bytes
+03:21:15.554  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:15.622  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:15.723  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"93fa3273-55f6-401a-9a4a-7fd18074ba6c","BasicSpeechObjectTime":{"Header":...
+03:21:15.723  [window] text mode: the answer is written, not said
+03:21:16.943  [window] Enter pressed, text: remove x scene
+03:21:16.945  [status] Thinking...
+03:21:16.946  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"75d3e82a-f9f6-49a5-8376-fa5314b6c06d","BasicTextData":[{"Data":"remove x s...
+03:21:17.020  [device MultimodalRep] delivered CAE-UCM-V1.0: 3eec7138-5847-48ad-8d08-a53e009825ec RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:17.020  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 3eec7138-5847-48ad-8d08-a53e009825ec RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Scene of that name"}]}
+03:21:17.024  [device SceneReport] delivered CAE-UCM-V1.0: 3eec7138-5847-48ad-8d08-a53e009825ec RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:17.024  [device SpeechReport] delivered CAE-UCM-V1.0: 3eec7138-5847-48ad-8d08-a53e009825ec RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Speech Object of that name"}]}
+03:21:17.032  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:17.033  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:17.045  [device ObjectReport] delivered CAE-UCM-V1.0: 3eec7138-5847-48ad-8d08-a53e009825ec RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Object of that name"}]}
+03:21:17.045  [window] report on an object command: 737 bytes
+03:21:17.052  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"eb2a22b6-39e7-4c54-ab4d-9792ed78b0e7","BasicTextData":[{"Data":"I could no...
+03:21:17.052  [window] answer shown (and to be spoken): I could not do that: the Module keeps no Multimodal Scene of that name.
+03:21:17.052  [status] Ready.
+03:21:17.057  [device SpeechSceneRep] delivered CAE-UCM-V1.0: c93fea17-6374-4205-a788-1a408b06542d RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:17.058  [device MultimodalRep] delivered CAE-UCM-V1.0: c93fea17-6374-4205-a788-1a408b06542d RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:17.060  [device SceneReport] delivered CAE-UCM-V1.0: c93fea17-6374-4205-a788-1a408b06542d RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:17.065  [device SpeechReport] delivered CAE-UCM-V1.0: c93fea17-6374-4205-a788-1a408b06542d RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:17.078  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:17.080  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:17.105  [device ObjectReport] delivered CAE-UCM-V1.0: c93fea17-6374-4205-a788-1a408b06542d RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"violin","Kind":"Basic Audio Object","Duration":10,"ChildCount":0,"Version":1}]}
+03:21:17.105  [window] report on an object command: 769 bytes
+03:21:17.113  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:17.116  [device MultimodalRep] delivered CAE-UCM-V1.0: 2453ee62-9ad5-4e61-ac58-e234ce82bc37 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:17.117  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 2453ee62-9ad5-4e61-ac58-e234ce82bc37 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:17.118  [device SceneReport] delivered CAE-UCM-V1.0: 2453ee62-9ad5-4e61-ac58-e234ce82bc37 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:17.119  [device SpeechReport] delivered CAE-UCM-V1.0: 2453ee62-9ad5-4e61-ac58-e234ce82bc37 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:17.129  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:17.130  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:17.147  [device ObjectReport] delivered CAE-UCM-V1.0: 2453ee62-9ad5-4e61-ac58-e234ce82bc37 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:17.148  [window] report on an object command: 732 bytes
+03:21:17.183  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:17.256  [device Unused] delivered OSD-AUO-V1.5: {"Header":"OSD-AUO-V1.5","MInstanceID":"ASM","AudioObjectID":"violin","AudioObjectSpaceTime":{"Header":"OSD-SPT-V1.5","S...
+03:21:17.355  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"668bb618-66c0-47fa-a16c-38e896df89a3","BasicSpeechObjectTime":{"Header":...
+03:21:17.355  [window] text mode: the answer is written, not said
+03:21:18.670  [window] Enter pressed, text: delete the violin from the store
+03:21:18.671  [status] Thinking...
+03:21:18.672  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"0fb9ff55-a7f4-49d5-8ff7-f0cf2d07c777","BasicTextData":[{"Data":"delete the...
+03:21:18.742  [device MultimodalRep] delivered CAE-UCM-V1.0: 5ec8c15a-baf1-44b4-8805-2d2c1270c5c6 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"violin","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:18.744  [device SceneReport] delivered CAE-UCM-V1.0: 5ec8c15a-baf1-44b4-8805-2d2c1270c5c6 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"violin","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:18.745  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 5ec8c15a-baf1-44b4-8805-2d2c1270c5c6 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"violin","Outcome":"Failed","Reason":"the Module keeps no Speech Scene of that name"}]}
+03:21:18.746  [device SpeechReport] delivered CAE-UCM-V1.0: 5ec8c15a-baf1-44b4-8805-2d2c1270c5c6 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"violin","Outcome":"Failed","Reason":"the Module keeps no Speech Object of that name"}]}
+03:21:18.748  [device ObjectReport] delivered CAE-UCM-V1.0: 5ec8c15a-baf1-44b4-8805-2d2c1270c5c6 RS {"Outcome":"Done","Actions":[{"Action":"DeletedObjects","ObjectID":"violin","Outcome":"Done"}]}
+03:21:18.748  [window] report on an object command: 681 bytes
+03:21:18.754  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:18.755  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:18.756  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"f2b903f8-e4cd-4833-8632-afbd69a22da4","BasicTextData":[{"Data":"Done: dele...
+03:21:18.757  [window] answer shown (and to be spoken): Done: deleted violin.
+03:21:18.757  [status] Ready.
+03:21:18.760  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 01e50a22-0053-4b12-934c-e77ec927a92f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:18.761  [device ObjectReport] delivered CAE-UCM-V1.0: 01e50a22-0053-4b12-934c-e77ec927a92f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:18.761  [window] report on an object command: 679 bytes
+03:21:18.762  [device MultimodalRep] delivered CAE-UCM-V1.0: 01e50a22-0053-4b12-934c-e77ec927a92f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:18.766  [device SpeechReport] delivered CAE-UCM-V1.0: 01e50a22-0053-4b12-934c-e77ec927a92f RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[{"ObjectID":"speech1","Kind":"Basic Speech Object","Duration":4.205442,"ChildCount":0,"Version":1}]}
+03:21:18.775  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:18.776  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:18.777  [device MultimodalRep] delivered CAE-UCM-V1.0: 470d0e89-8b97-4492-9d8f-a4890e09e17e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:18.778  [device ObjectReport] delivered CAE-UCM-V1.0: 470d0e89-8b97-4492-9d8f-a4890e09e17e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:18.778  [window] report on an object command: 732 bytes
+03:21:18.779  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 470d0e89-8b97-4492-9d8f-a4890e09e17e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:18.780  [device SceneReport] delivered CAE-UCM-V1.0: 470d0e89-8b97-4492-9d8f-a4890e09e17e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:18.781  [device SpeechReport] delivered CAE-UCM-V1.0: 470d0e89-8b97-4492-9d8f-a4890e09e17e RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:18.792  [device SpeechOut] delivered OSD-SPO-V1.5: {"Header":"OSD-SPO-V1.5","SpeechObjectID":"speech1","SpeechObjectSpaceTime":{"Header":"OSD-SPT-V1.5","SpaceTimeID":"","T...
+03:21:18.793  [window] speech speech1 as the Module holds it: 185504 bytes, hash 98B9EB50E794
+03:21:18.880  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"df73c46c-de84-4272-8ea2-0566c5ae12c6","BasicSpeechObjectTime":{"Header":...
+03:21:18.881  [window] text mode: the answer is written, not said
+03:21:20.285  [window] Enter pressed, text: delete violin
+03:21:20.286  [status] Thinking...
+03:21:20.286  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"3e40eff6-3b7e-421f-9bda-67716dd98473","BasicTextData":[{"Data":"delete vio...
+03:21:20.324  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"1bb7a8c6-aa7f-4bc2-98a4-a3ed0b1fc686","BasicTextData":[{"Data":"Which obje...
+03:21:20.324  [window] answer shown (and to be spoken): Which object do you mean?
+03:21:20.324  [status] Ready.
+03:21:20.436  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"3d7ef5ff-ecca-4005-9c3b-7df45202f6ff","BasicSpeechObjectTime":{"Header":...
+03:21:20.436  [window] text mode: the answer is written, not said
+03:21:21.899  [window] Enter pressed, text: delete the speech1 from the store
+03:21:21.899  [status] Thinking...
+03:21:21.899  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"0b61738b-4400-4854-9f3f-1bf95412a1ec","BasicTextData":[{"Data":"delete the...
+03:21:21.942  [device MultimodalRep] delivered CAE-UCM-V1.0: 85edeb28-7eb0-47eb-9352-95ae8f7a4b51 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"speech1","Outcome":"Failed","Reason":"the Module keeps no Multimodal Scene of that name"}]}
+03:21:21.942  [device ObjectReport] delivered CAE-UCM-V1.0: 85edeb28-7eb0-47eb-9352-95ae8f7a4b51 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"speech1","Outcome":"Failed","Reason":"the Module keeps no Audio Object of that name"}]}
+03:21:21.943  [window] report on an object command: 743 bytes
+03:21:21.944  [device SpeechSceneRep] delivered CAE-UCM-V1.0: 85edeb28-7eb0-47eb-9352-95ae8f7a4b51 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"speech1","Outcome":"Failed","Reason":"the Module keeps no Speech Scene of that name"}]}
+03:21:21.945  [device SceneReport] delivered CAE-UCM-V1.0: 85edeb28-7eb0-47eb-9352-95ae8f7a4b51 RS {"Outcome":"Failed","Actions":[{"Action":"DeletedObjects","ObjectID":"speech1","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:21.946  [device SpeechReport] delivered CAE-UCM-V1.0: 85edeb28-7eb0-47eb-9352-95ae8f7a4b51 RS {"Outcome":"Done","Actions":[{"Action":"DeletedObjects","ObjectID":"speech1","Outcome":"Done"}]}
+03:21:21.956  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"e01a3ec7-4d00-4520-94be-0ff44b2aaf58","BasicTextData":[{"Data":"Done: dele...
+03:21:21.956  [window] answer shown (and to be spoken): Done: deleted speech1.
+03:21:21.956  [status] Ready.
+03:21:21.957  [device ObjectReport] delivered CAE-UCM-V1.0: d544b748-d9b7-47af-a0ee-3a3b7148292e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:21.957  [window] report on an object command: 679 bytes
+03:21:21.958  [device SpeechSceneRep] delivered CAE-UCM-V1.0: d544b748-d9b7-47af-a0ee-3a3b7148292e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:21.958  [device MultimodalRep] delivered CAE-UCM-V1.0: d544b748-d9b7-47af-a0ee-3a3b7148292e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:21.962  [device SceneReport] delivered CAE-UCM-V1.0: d544b748-d9b7-47af-a0ee-3a3b7148292e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:21.963  [device SpeechReport] delivered CAE-UCM-V1.0: d544b748-d9b7-47af-a0ee-3a3b7148292e RS {"Outcome":"Done","Actions":[{"Action":"ListedObjects","Outcome":"Done"}],"ListedObjects":[]}
+03:21:21.970  [device SpeechReport] delivered CAE-UCM-V1.0: d8561992-58b4-485d-933c-56968bbe9820 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:21.970  [device ObjectReport] delivered CAE-UCM-V1.0: d8561992-58b4-485d-933c-56968bbe9820 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:21.970  [window] report on an object command: 732 bytes
+03:21:21.971  [device SpeechSceneRep] delivered CAE-UCM-V1.0: d8561992-58b4-485d-933c-56968bbe9820 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:21.971  [device MultimodalRep] delivered CAE-UCM-V1.0: d8561992-58b4-485d-933c-56968bbe9820 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","Outcome":"NotSupported","Reason":"the Audio Scenes are listed by Audio Scene Editing"}]}
+03:21:21.972  [device SceneReport] delivered CAE-UCM-V1.0: d8561992-58b4-485d-933c-56968bbe9820 RS {"Outcome":"Failed","Actions":[{"Action":"ListedObjects","ObjectID":"x","Outcome":"Failed","Reason":"the Module keeps no Audio Scene of that name"}]}
+03:21:22.078  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"6d807720-97cb-402f-bf30-f66241abc24f","BasicSpeechObjectTime":{"Header":...
+03:21:22.079  [window] text mode: the answer is written, not said
+03:21:23.513  [window] Enter pressed, text: delete speech1
+03:21:23.514  [status] Thinking...
+03:21:23.515  [device giving OSD-BTO-V1.5] {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"3136412c-8428-4067-a42e-35e9b8edcf81","BasicTextData":[{"Data":"delete spe...
+03:21:23.589  [device ReplyText] delivered OSD-BTO-V1.5: {"Header":"OSD-BTO-V1.5","BasicTextObjectID":"9c69a4af-91cb-4268-a81d-c801b518d5d4","BasicTextData":[{"Data":"I did not ...
+03:21:23.589  [window] answer shown (and to be spoken): I did not understand "delete speech1". Try: place a room of 4 by 4 metres, or ask what is in the scene.
+03:21:23.589  [status] Ready.
+03:21:24.060  [device ReplySpeech] delivered OSD-BSO-V1.5: {"Header":"OSD-BSO-V1.5","BasicSpeechObjectID":"a474aa5b-4b81-418d-aaa2-fcc99b65df65","BasicSpeechObjectTime":{"Header":...
+03:21:24.061  [window] text mode: the answer is written, not said

@@ -1,0 +1,146 @@
+[
+ {
+  "rule": 203,
+  "group": "ModifiedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the frequency range of the violin to from 4 hz second and 3 hz",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"FrequencyRange\": {\"MinFrequencyHz\": \"{a}\", \"MaxFrequencyHz\": \"{b}\"}}}]}}}"
+ },
+ {
+  "rule": 203,
+  "group": "ModifiedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set frequency range of violin 4 3",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"FrequencyRange\": {\"MinFrequencyHz\": \"{a}\", \"MaxFrequencyHz\": \"{b}\"}}}]}}}"
+ },
+ {
+  "rule": 203,
+  "group": "ModifiedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the frequency range of the speech1 to from 4 hz second and 3 hz",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"FrequencyRange\": {\"MinFrequencyHz\": \"{a}\", \"MaxFrequencyHz\": \"{b}\"}}}]}}}"
+ },
+ {
+  "rule": 203,
+  "group": "ModifiedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set frequency range of speech1 4 3",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"FrequencyRange\": {\"MinFrequencyHz\": \"{a}\", \"MaxFrequencyHz\": \"{b}\"}}}]}}}"
+ },
+ {
+  "rule": 204,
+  "group": "ModifiedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's frequency range to from 4 hz second and 3 hz",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"FrequencyRange\": {\"MinFrequencyHz\": \"{a}\", \"MaxFrequencyHz\": \"{b}\"}}}]}}}"
+ },
+ {
+  "rule": 204,
+  "group": "ModifiedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's frequency range 4 3",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"FrequencyRange\": {\"MinFrequencyHz\": \"{a}\", \"MaxFrequencyHz\": \"{b}\"}}}]}}}"
+ },
+ {
+  "rule": 204,
+  "group": "ModifiedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's frequency range to from 4 hz second and 3 hz",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"FrequencyRange\": {\"MinFrequencyHz\": \"{a}\", \"MaxFrequencyHz\": \"{b}\"}}}]}}}"
+ },
+ {
+  "rule": 204,
+  "group": "ModifiedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's frequency range 4 3",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"FrequencyRange\": {\"MinFrequencyHz\": \"{a}\", \"MaxFrequencyHz\": \"{b}\"}}}]}}}"
+ },
+ {
+  "rule": 205,
+  "group": "ModifiedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the profile loudness of the violin to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"Loudness\": \"{v}\"}}]}}}"
+ },
+ {
+  "rule": 205,
+  "group": "ModifiedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set profile loudness of violin -20",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"Loudness\": \"{v}\"}}]}}}"
+ },
+ {
+  "rule": 205,
+  "group": "ModifiedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the profile loudness of the speech1 to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"Loudness\": \"{v}\"}}]}}}"
+ },
+ {
+  "rule": 205,
+  "group": "ModifiedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set profile loudness of speech1 -20",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"Loudness\": \"{v}\"}}]}}}"
+ },
+ {
+  "rule": 206,
+  "group": "ModifiedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's profile loudness to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"Loudness\": \"{v}\"}}]}}}"
+ },
+ {
+  "rule": 206,
+  "group": "ModifiedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's profile loudness -20",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"Loudness\": \"{v}\"}}]}}}"
+ },
+ {
+  "rule": 206,
+  "group": "ModifiedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's profile loudness to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"Loudness\": \"{v}\"}}]}}}"
+ },
+ {
+  "rule": 206,
+  "group": "ModifiedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's profile loudness -20",
+  "command": "{\"UserCommandRQ\": {\"ModifiedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"AcousticProfile\": {\"AcousticProfileID\": \"{name}\", \"Loudness\": \"{v}\"}}]}}}"
+ }
+]

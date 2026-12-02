@@ -40,11 +40,13 @@
     "Participants":           { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {
       "MetaName":             { "type": "string" },
       "Nickname":             { "type": "string" },
+      "ParticipantID":        { "type": "object", "additionalProperties": false, "properties": { "Real": { "type": "string" }, "Virtual": { "type": "string" } } },
       "Mnemonic":             { "type": "string" } } } },
 
     "Operators":              { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {
       "Consoles":             { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {
         "Name":               { "type": "string" },
+        "ConsoleID":          { "type": "object", "additionalProperties": false, "properties": { "Real": { "type": "string" }, "Virtual": { "type": "string" } } },
         "Mnemonic":           { "type": "string" } } } } } } },
 
     "CueList":                { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/CueList.json#/properties/CueListData" },

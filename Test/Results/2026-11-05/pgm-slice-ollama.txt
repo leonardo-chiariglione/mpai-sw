@@ -186,3 +186,87 @@ llama3.2:3b	run 3	8.99 s	ok | said "I am going to open the doors now." | actions
 mpai-014912763a85	run 1	38.12 s	ok | said "The doors are now open." | actions 
 mpai-014912763a85	run 2	31.97 s	ok | said "The doors are now open." | actions 
 mpai-014912763a85	run 3	17.25 s	ok | said "The doors are now open." | actions 
+--- 2026-11-24T01:36:07
+mpai-014912763a85	run 1	4.68 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	3.22 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	3.17 s	ok | said "The doors are now open." | actions 
+--- 2026-11-24T02:55:41
+mpai-014912763a85	run 1	6.62 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	6.94 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	7.20 s	ok | said "The doors are now open." | actions 
+--- 2026-11-25T02:34:28
+mpai-014912763a85	run 1	64.72 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	23.44 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	24.50 s	ok | said "The doors are now open." | actions 
+--- 2026-11-27T01:43:43
+mpai-014912763a85	run 1	8.22 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	4.51 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	4.96 s	ok | said "The doors are now open." | actions 
+--- 2026-11-27T17:44:36
+mpai-014912763a85	run 1	14.95 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	13.79 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	10.25 s	ok | said "The doors are now open." | actions 
+--- 2026-11-27T18:33:31
+mpai-014912763a85	run 1	33.35 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	32.53 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	23.60 s	ok | said "The doors are now open." | actions 
+--- 2026-11-28T21:44:44
+mpai-014912763a85	run 1	11.27 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	9.63 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	3.47 s	ok | said "The doors are now open." | actions 
+--- 2026-11-28T21:46:34
+mpai-014912763a85	run 1	5.80 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	13.76 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	3.07 s	ok | said "The doors are now open." | actions 
+--- 2026-11-29T19:15:52
+mpai-014912763a85	run 1	25.01 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	23.40 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	26.33 s	ok | said "The doors are now open." | actions 
+--- 2026-11-30T11:50:09
+mpai-014912763a85	run 1	11.88 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	8.02 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	3.00 s	ok | said "The doors are now open." | actions 
+--- 2026-11-30T11:52:31
+mpai-014912763a85	run 1	4.42 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	4.31 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	5.34 s	ok | said "The doors are now open." | actions 
+--- 2026-12-01T00:15:25
+mpai-014912763a85	run 1	7.44 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	5.91 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	5.69 s	ok | said "The doors are now open." | actions 
+--- 2026-12-01T00:22:03
+mpai-014912763a85	run 1	13.66 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	16.18 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	17.54 s	ok | said "The doors are now open." | actions 
+--- 2026-12-01T00:34:15
+mpai-014912763a85	run 1	6.63 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	5.67 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	5.72 s	ok | said "The doors are now open." | actions 
+--- 2026-12-01T04:13:06
+mpai-014912763a85	run 1	49.94 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	69.98 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	40.98 s	ok | said "The doors are now open." | actions 
+--- 2026-12-01T13:12:35
+mpai-014912763a85	run 1	21.94 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	8.17 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	28.79 s	ok | said "The doors are now open." | actions 
+--- 2026-12-01T13:14:26
+mpai-014912763a85	run 1	7.89 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	12.23 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	17.24 s	ok | said "The doors are now open." | actions 
+--- 2026-12-01T13:24:43
+mpai-014912763a85	run 1	14.04 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	21.12 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	29.56 s	ok | said "The doors are now open." | actions 
+--- 2026-12-01T14:16:19
+mpai-014912763a85	run 1	12.77 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	21.17 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	24.22 s	ok | said "The doors are now open." | actions 
+--- 2026-12-01T17:50:58
+mpai-014912763a85	run 1	5.39 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	3.51 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	3.85 s	ok | said "The doors are now open." | actions 
+--- 2026-12-02T07:52:19
+mpai-014912763a85	run 1	19.21 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 2	35.37 s	ok | said "The doors are now open." | actions 
+mpai-014912763a85	run 3	44.76 s	ok | said "The doors are now open." | actions 

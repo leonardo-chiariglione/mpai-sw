@@ -1,0 +1,94 @@
+﻿AIH-HSP V1.1 - federated learning, narrated
+THIS IS A SIMULATION OF THE PLATFORM: synthetic chest-like images, a small network trained from random weights, components called directly (no Controller, no AIM host),
+the Store is the test one. What is real and what is not: see the table at the end.
+
+== The Back End makes its first model: the network and the final layer trained together on 200 neutral cases, the watermark inserted during the training (DWI)
+   During-Training Watermark Insertion (NNW-DWI): NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection; 256 weights of the network set by the mark and kept while the network was trained; the key stays with the Back End
+   NOTICE: The NoConstraint watermarking method and its code is made available here by Institut Mines-Telecom for demonstration purposes. Any other use, notably any commercial or industrial use of the software, shall be subject to specific and written agreement with Institut Mines Telecom.
+   accuracy on the fixed check set of 200 cases: 68%
+
+== ROUND 1: the Back End uploads an AIM with its model to the Store
+   the model it publishes: mark present: strength 3.99, threshold 1.05, correlation 1.0000 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection) (no mark is put on it: it carries the one inserted during training)
+   the Store validated and published the AIM hbe1AIH-NNM-V1.1-I01: every End User downloads this same AIM (BUILT; the Store is the test one)
+
+== Three End Users download the AIM and train the network and the final layer on their own images (which stay)
+   Alice: 100 own images kept in the End User's storage; accuracy on later own cases 76% -> 88%; model version v1 kept
+   Bruno: 100 own images kept in the End User's storage; accuracy on later own cases 52% -> 80%; model version v1 kept
+   Chiara: 100 own images kept in the End User's storage; accuracy on later own cases 66% -> 86%; model version v1 kept
+
+== The Back End receives the trained AIMs and checks that each was made from its model
+   SIMULATED: the models arrive without a sender shown. The Controllers still sign their answers (not simulated here); the Back End's code never reads who sent a model.
+   a trained AIM (moved 0.31 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9999 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   a trained AIM (moved 0.28 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9999 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   a trained AIM (moved 0.26 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9999 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   accepted: 3 models combined by federated averaging (FedAvg, McMahan et al. 2017; the network and the final layer), weighted by their number of cases (300); on the fixed set: 69% (the published model: 68%)
+   the averaged model: mark present: strength 3.99, threshold 1.05, correlation 1.0000 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection)
+
+== ROUND 2: the Back End uploads an AIM with its model to the Store
+   the model it publishes: mark present: strength 3.99, threshold 1.05, correlation 1.0000 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection) (no mark is put on it: it carries the one inserted during training)
+   the Store validated and published the AIM hbe1AIH-NNM-V1.1-I02: every End User downloads this same AIM (BUILT; the Store is the test one)
+
+== Three End Users download the AIM and train the network and the final layer on their own images (which stay)
+   Alice: 150 own images kept in the End User's storage; accuracy on later own cases 54% -> 96%; model version v2 kept
+   Bruno: 150 own images kept in the End User's storage; accuracy on later own cases 73% -> 88%; model version v2 kept
+   Chiara: 150 own images kept in the End User's storage; accuracy on later own cases 81% -> 88%; model version v2 kept
+
+== The Back End receives the trained AIMs and checks that each was made from its model
+   SIMULATED: the models arrive without a sender shown. The Controllers still sign their answers (not simulated here); the Back End's code never reads who sent a model.
+   a trained AIM (moved 0.58 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9998 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   a trained AIM (moved 0.33 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9997 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   a trained AIM (moved 0.34 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9997 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   REFUSED (result, round 2): the new model's accuracy 60.0% is more than 5.0% below the old model's 69.0%.
+   the result was refused: the Back End's model stays as it was
+
+== ROUND 3: the Back End uploads an AIM with its model to the Store
+   the model it publishes: mark present: strength 3.99, threshold 1.05, correlation 1.0000 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection) (no mark is put on it: it carries the one inserted during training)
+   the Store validated and published the AIM hbe1AIH-NNM-V1.1-I03: every End User downloads this same AIM (BUILT; the Store is the test one)
+
+== Three End Users download the AIM and train the network and the final layer on their own images (which stay)
+   Alice: 200 own images kept in the End User's storage; accuracy on later own cases 55% -> 95%; model version v3 kept
+   Bruno: 200 own images kept in the End User's storage; accuracy on later own cases 68% -> 91%; model version v3 kept
+   Chiara: 200 own images kept in the End User's storage; accuracy on later own cases 84% -> 92%; model version v3 kept
+
+== The Back End receives the trained AIMs and checks that each was made from its model
+   SIMULATED: the models arrive without a sender shown. The Controllers still sign their answers (not simulated here); the Back End's code never reads who sent a model.
+   a trained AIM (moved 0.60 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9997 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   a trained AIM (moved 0.34 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9996 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   a trained AIM (moved 0.38 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9995 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   accepted: 3 models combined by federated averaging (FedAvg, McMahan et al. 2017; the network and the final layer), weighted by their number of cases (600); on the fixed set: 66% (the published model: 69%)
+   the averaged model: mark present: strength 3.99, threshold 1.05, correlation 0.9998 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection)
+
+== ROUND 4: the Back End uploads an AIM with its model to the Store
+   the model it publishes: mark present: strength 3.99, threshold 1.05, correlation 0.9998 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection) (no mark is put on it: it carries the one inserted during training)
+   the Store validated and published the AIM hbe1AIH-NNM-V1.1-I04: every End User downloads this same AIM (BUILT; the Store is the test one)
+
+== Three End Users download the AIM and train the network and the final layer on their own images (which stay)
+   Alice: 250 own images kept in the End User's storage; accuracy on later own cases 51% -> 98%; model version v4 kept
+   Bruno: 250 own images kept in the End User's storage; accuracy on later own cases 72% -> 88%; model version v4 kept
+   Chiara: 250 own images kept in the End User's storage; accuracy on later own cases 79% -> 94%; model version v4 kept
+
+== The Back End receives the trained AIMs and checks that each was made from its model
+   SIMULATED: the models arrive without a sender shown. The Controllers still sign their answers (not simulated here); the Back End's code never reads who sent a model.
+   a trained AIM (moved 0.44 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9993 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   a trained AIM (moved 0.39 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9992 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   a trained AIM (moved 0.41 from the published model): watermark FOUND - made from the Back End's model, taken (mark present: strength 3.99, threshold 1.05, correlation 0.9992 (NCT - No-Constraint Traceability (IMT): 16 bits, 16 values a bit, Pearson detection))
+   REFUSED (result, round 4): the new model's loss 1.682 is more than 0.100 above the old model's 1.234.
+   the result was refused: the Back End's model stays as it was
+
+== What is in the End Users' storage
+   762 values in the three vaults; an NN Model readable in clear in 12 of them (the Basic mode keeps them in clear)
+
+== Known problems of federated learning, and what this demo does about each
+   Problem                                      Status      How
+   Images leave the End User                    BUILT       only the model (network and final layer) and the number of cases leave; images stay in the End User's storage
+   A poisoned or extreme update                 BUILT       size, finite values and a distance limit before averaging
+   A bad result of averaging                    BUILT       evaluation on a fixed set; the old version is kept and the refusal recorded
+   Unequal numbers of cases                     BUILT       average weighted by the number of cases (count in the second Data item)
+   Who sent a model is used against the sender  SIMULATED   the Back End's code never reads the sender (the Controllers still sign)
+   A trained AIM not made from the Back End's   BUILT       the Back End's watermark (NoConstraint, IMT), inserted while it trains its first model (DWI); WEX on every trained AIM; without the mark, refused
+   Real chest images and a real network         SIMULATED   synthetic images; a small network whose starting weights are random, trained by the Back End and the End Users
+   Controllers, Modules and AIM hosts           SIMULATED   the components are called directly here; the first-slice demo runs them as Controllers
+   Leakage through the model's weights          PLANNED     noise (differential privacy) is not added
+   Server sees each End User's update           PLANNED     secure aggregation is not built
+
+Done.

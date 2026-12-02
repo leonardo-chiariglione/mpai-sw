@@ -1,4 +1,4 @@
-# MMM summary on the real models (llama3.2:3b on Ollama, Piper) - 2026-11-28 12:35
+# MMM summary on the real models (llama3.2:3b on Ollama, Piper) - 2026-11-28 15:34
 
 Test: Test\Mpai.Aif.Tests\MmmSummaryRealModelTests.cs. The minutes (what the ASR Service would have recognised; line 4 is noise):
 
@@ -11,14 +11,14 @@ Test: Test\Mpai.Aif.Tests\MmmSummaryRealModelTests.cs. The minutes (what the ASR
 - Bruno: Should we also show the chest X-ray experiment?
 - Anna: Let us talk about that next time, it is not ready.
 
-## English, written (9.6 s)
+## English, written (35.1 s)
 
 Discussed: Anna discussed the date of the webinar on federated learning, Bruno suggested the 23rd of November, and they agreed on the time.
 Decisions: The webinar is on the 23rd of November at 16 hours.
 Actions: Bruno will prepare the slides on the fall detection results and send them to Anna by Friday.
 Open: None
 
-## French, written (8.0 s)
+## French, written (7.9 s)
 
 Discusse : Anna a discuté de la date du webinar sur l'apprentissage distribué, Bruno a suggéré le 23 novembre, et ils ont convenu de l'heure.
 Décisions : Le webinar aura lieu le 23 novembre à 16 heures.
@@ -32,7 +32,7 @@ Decisions: The webinar is on the 23rd of November at 16 hours.
 Actions: Bruno will prepare the slides on the fall detection results and send them to Anna by Friday.
 Open: None
 
-## Italian, spoken (14.6 s)
+## Italian, spoken (14.7 s)
 
 Discusso: Anna ha discusso la data del webinar sul learning federato, Bruno ha suggerito il 23 novembre e si sono accordati sull'orario.
 Decisioni: Il webinar si terrà il 23 novembre alle 16 ore.
@@ -46,4 +46,4 @@ Decisions: The webinar is on the 23rd of November at 16 hours.
 Actions: Bruno will prepare the slides on the fall detection results and send them to Anna by Friday.
 Open: None
 
-Spoken: mmm-summary-real-model-it.wav, 18.9 s.
+Spoken: mmm-summary-real-model-it.wav, 19.3 s.

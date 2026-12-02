@@ -27,7 +27,7 @@
         "VisualBehaviour":        { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/VisualBehaviour.json" },
         "PersonalStatus":         { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json" },
 
-        "Brainwaves": { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json" },
+        "Brainwaves":             { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json" },
 
         "BiometricData":          { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json" },
         "ControlObject":          { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/ControlObject.json" } } } },
@@ -42,14 +42,14 @@
         "ParticipantPercentage":  { "type": "number", "minimum": 0, "maximum": 100 },
 
       "BiometricData":            { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json" },
-        "BiometricSynchrony":    { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/BiometricSynchrony.json" },
-        "Brainwaves": { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json" },
+        "BiometricSynchrony":     { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/BiometricSynchrony.json" },
+        "Brainwaves":             { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json" },
 
         "AudioBehaviour":         { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/AudioBehaviour.json" },
         "VisualBehaviour":        { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/VisualBehaviour.json" },
 
         "Participants":           { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "VEParticipantID" ], "properties": {
-          "VEParticipantID":        { "type": "string" },
+          "VEParticipantID":      { "type": "string" },
           "DistanceFromCentroid": { "type": "number", "minimum": 0 } } } } } } } } },
 
     "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },

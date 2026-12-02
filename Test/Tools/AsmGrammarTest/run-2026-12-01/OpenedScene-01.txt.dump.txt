@@ -1,0 +1,93 @@
+> mode text
+  (mode: text)
+> load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+  HEARD:  
+  ANSWER: I put violin at the centre. Drag it, or tell me where.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at -1, 2, 0, facing 180, no room
+  (9.5 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+  HEARD:  
+  ANSWER: I put speech1 at the centre. Drag it, or tell me where. To translate it, say: translate speech1 into French.
+  STATUS: Sent: speech1.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at -1, 2, 0, facing 180, no room
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (0, 0, 0); kept and not in the scene: speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at -1, 2, 0, facing 180, no room
+  (3.3 s)
+  SPOKEN: no
+  PASS
+> say make a room 6 by 4 metres
+  HEARD:  make a room 6 by 4 metres
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say put violin at x 1 y 2
+  HEARD:  put violin at x 1 y 2
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say put speech1 at x -1 y 2
+  HEARD:  put speech1 at x -1 y 2
+  ANSWER: I could not do that: a Basic Audio Scene holds Basic Audio Objects, named by their names.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); kept and not in the scene: speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say open me the scene called x
+  HEARD:  open me the scene called x
+  ANSWER: Done: opened the scene x.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.4 s)
+  SPOKEN: no
+  PASS
+> say open scene x
+  HEARD:  open scene x
+  ANSWER: Done: opened the scene x.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.4 s)
+  SPOKEN: no
+  PASS
+> say open me the x scene
+  HEARD:  open me the x scene
+  ANSWER: Done: opened the scene x.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.4 s)
+  SPOKEN: no
+  PASS
+> say open x scene
+  HEARD:  open x scene
+  ANSWER: Done: opened the scene x.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+ALL PASS

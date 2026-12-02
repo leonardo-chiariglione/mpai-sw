@@ -1,0 +1,24 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say delete the acoustic profile x
+say delete acoustic profile x
+say delete the scene called x
+say delete scene x
+say delete the x scene
+say delete x scene
+say remove the scene called x
+say remove scene x
+say remove the x scene
+say remove x scene
+say delete the violin from the store
+say delete violin
+say delete the speech1 from the store
+say delete speech1

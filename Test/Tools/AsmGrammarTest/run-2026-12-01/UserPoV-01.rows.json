@@ -1,0 +1,182 @@
+[
+ {
+  "rule": 0,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "move me at x 1 metre and y 2 metre and facing at 90 degree",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 0,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "move me x 1 y 2 facing 90",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 1,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "move me at x 1 metre and y 2 metre",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 1,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "move me x 1 y 2",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 2,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "move me to the centre",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 2,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "move me centre",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 3,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "let me listen from the centre",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 3,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "let me listen centre",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 4,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "turn me round by 90 degree",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 4,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "turn me by 90",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 5,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "turn me round to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 5,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "turn me 90",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 6,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "face to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 6,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "face 90",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 207,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set my position to x 1 metre and y 2 metre",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 207,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "set my position x 1 y 2",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 208,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set my position to 1 and 2 metre",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 208,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "set my position 1 2",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 209,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set my orientation to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ },
+ {
+  "rule": 209,
+  "group": "UserPoV",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "set my orientation 90",
+  "command": "{\"UserCommandRQ\": {\"UserPoV\": {\"PointOfViewID\": \"listener\", \"CartPosition\": [\"{lx}\", \"{ly}\", 0], \"Orientation\": [0, 0, \"{lg}\"]}}}"
+ }
+]

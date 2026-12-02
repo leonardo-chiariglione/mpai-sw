@@ -1,0 +1,830 @@
+[
+ {
+  "rule": 104,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the level of the violin to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{l}\"}]}}}"
+ },
+ {
+  "rule": 104,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set violin -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{l}\"}]}}}"
+ },
+ {
+  "rule": 104,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the level of the speech1 to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{l}\"}]}}}"
+ },
+ {
+  "rule": 104,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set speech1 -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{l}\"}]}}}"
+ },
+ {
+  "rule": 105,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the violin level to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{l}\"}]}}}"
+ },
+ {
+  "rule": 105,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set violin -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{l}\"}]}}}"
+ },
+ {
+  "rule": 105,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the speech1 level to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{l}\"}]}}}"
+ },
+ {
+  "rule": 105,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set speech1 -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{l}\"}]}}}"
+ },
+ {
+  "rule": 113,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "rename the violin as be x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 113,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "rename violin as x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 113,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "rename the speech1 as be x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 113,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "rename speech1 as x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 183,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the level of the violin to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 183,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set level of violin -20",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 183,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the level of the speech1 to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 183,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set level of speech1 -20",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 184,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's level to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 184,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's level -20",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 184,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's level to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 184,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's level -20",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 185,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the name of the violin to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 185,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set name of violin x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 185,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the name of the speech1 to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 185,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set name of speech1 x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 186,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's name to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 186,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's name x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 186,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's name to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 186,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's name x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 187,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the description of the violin to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DescrMetadata\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 187,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set description of violin x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DescrMetadata\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 187,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the description of the speech1 to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DescrMetadata\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 187,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set description of speech1 x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DescrMetadata\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 188,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's description to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DescrMetadata\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 188,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's description x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DescrMetadata\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 188,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's description to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DescrMetadata\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 188,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's description x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DescrMetadata\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 189,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the device of the violin to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DeviceID\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 189,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set device of violin x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DeviceID\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 189,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the device of the speech1 to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DeviceID\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 189,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set device of speech1 x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DeviceID\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 190,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's device to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DeviceID\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 190,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's device x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DeviceID\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 190,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's device to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DeviceID\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 190,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's device x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"DeviceID\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 191,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the percept status of the violin to on",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": true}]}}}"
+ },
+ {
+  "rule": 191,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set percept status of violin on",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": true}]}}}"
+ },
+ {
+  "rule": 191,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the percept status of the speech1 to on",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": true}]}}}"
+ },
+ {
+  "rule": 191,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set percept status of speech1 on",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": true}]}}}"
+ },
+ {
+  "rule": 192,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's percept status to on",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": true}]}}}"
+ },
+ {
+  "rule": 192,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's percept status on",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": true}]}}}"
+ },
+ {
+  "rule": 192,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's percept status to on",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": true}]}}}"
+ },
+ {
+  "rule": 192,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's percept status on",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": true}]}}}"
+ },
+ {
+  "rule": 193,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the percept status of the violin to off",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": false}]}}}"
+ },
+ {
+  "rule": 193,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set percept status of violin off",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": false}]}}}"
+ },
+ {
+  "rule": 193,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the percept status of the speech1 to off",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": false}]}}}"
+ },
+ {
+  "rule": 193,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set percept status of speech1 off",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": false}]}}}"
+ },
+ {
+  "rule": 194,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's percept status to off",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": false}]}}}"
+ },
+ {
+  "rule": 194,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's percept status off",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": false}]}}}"
+ },
+ {
+  "rule": 194,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's percept status to off",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": false}]}}}"
+ },
+ {
+  "rule": 194,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's percept status off",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"PerceptStatus\": false}]}}}"
+ },
+ {
+  "rule": 195,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the own time of the violin to from 1 second and 3",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Time\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeType\": false, \"TimeUnit\": \"00\"}]}}]}}}"
+ },
+ {
+  "rule": 195,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set own time of violin 1 3",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Time\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeType\": false, \"TimeUnit\": \"00\"}]}}]}}}"
+ },
+ {
+  "rule": 195,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the own time of the speech1 to from 1 second and 3",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Time\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeType\": false, \"TimeUnit\": \"00\"}]}}]}}}"
+ },
+ {
+  "rule": 195,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set own time of speech1 1 3",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Time\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeType\": false, \"TimeUnit\": \"00\"}]}}]}}}"
+ },
+ {
+  "rule": 196,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's own time to from 1 second and 3",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Time\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeType\": false, \"TimeUnit\": \"00\"}]}}]}}}"
+ },
+ {
+  "rule": 196,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's own time 1 3",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Time\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeType\": false, \"TimeUnit\": \"00\"}]}}]}}}"
+ },
+ {
+  "rule": 196,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's own time to from 1 second and 3",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Time\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeType\": false, \"TimeUnit\": \"00\"}]}}]}}}"
+ },
+ {
+  "rule": 196,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's own time 1 3",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Time\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeType\": false, \"TimeUnit\": \"00\"}]}}]}}}"
+ },
+ {
+  "rule": 197,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the point of view of the violin to x 1 metre and y 2 metre and z 0 metre",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 197,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set point of view of violin x 1 y 2 z 0",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 197,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the point of view of the speech1 to x 1 metre and y 2 metre and z 0 metre",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 197,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set point of view of speech1 x 1 y 2 z 0",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 198,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's point of view to x 1 metre and y 2 metre and z 0 metre",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 198,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's point of view x 1 y 2 z 0",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 198,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's point of view to x 1 metre and y 2 metre and z 0 metre",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 198,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's point of view x 1 y 2 z 0",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 199,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the point of view of the violin to 1 and 2 and 0 metre",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 199,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set point of view of violin 1 2 0",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 199,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the point of view of the speech1 to 1 and 2 and 0 metre",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 199,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set point of view of speech1 1 2 0",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 200,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's point of view to 1 and 2 and 0 metre",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 200,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's point of view 1 2 0",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 200,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's point of view to 1 and 2 and 0 metre",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 200,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's point of view 1 2 0",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"UserPoV\": {\"Header\": \"OSD-OPV-V1.5\", \"PointOfViewID\": \"{name}\", \"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"], \"Orientation\": [0, 0, 0]}}]}}}"
+ },
+ {
+  "rule": 201,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the parent of the violin to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"ParentAudioObjectIDs\": [\"{text}\"]}]}}}"
+ },
+ {
+  "rule": 201,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set parent of violin x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"ParentAudioObjectIDs\": [\"{text}\"]}]}}}"
+ },
+ {
+  "rule": 201,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the parent of the speech1 to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"ParentAudioObjectIDs\": [\"{text}\"]}]}}}"
+ },
+ {
+  "rule": 201,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set parent of speech1 x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"ParentAudioObjectIDs\": [\"{text}\"]}]}}}"
+ },
+ {
+  "rule": 202,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's parent to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"ParentAudioObjectIDs\": [\"{text}\"]}]}}}"
+ },
+ {
+  "rule": 202,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's parent x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"ParentAudioObjectIDs\": [\"{text}\"]}]}}}"
+ },
+ {
+  "rule": 202,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's parent to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"ParentAudioObjectIDs\": [\"{text}\"]}]}}}"
+ },
+ {
+  "rule": 202,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's parent x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"ParentAudioObjectIDs\": [\"{text}\"]}]}}}"
+ }
+]

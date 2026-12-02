@@ -1,0 +1,925 @@
+> mode text
+  (mode: text)
+> load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+  HEARD:  
+  ANSWER: I put violin at the centre. Drag it, or tell me where.
+  STATUS: Sent: violin.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (5.3 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+  HEARD:  
+  ANSWER: I put speech1 at the centre. Drag it, or tell me where. To translate it, say: translate speech1 into French.
+  STATUS: Sent: speech1.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); kept and not in the scene: speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.2 s)
+  SPOKEN: no
+  PASS
+> say make a room 6 by 4 metres
+  HEARD:  make a room 6 by 4 metres
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say put violin at x 1 y 2
+  HEARD:  put violin at x 1 y 2
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say put speech1 at x -1 y 2
+  HEARD:  put speech1 at x -1 y 2
+  ANSWER: Done: put speech1 in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.1 s)
+  SPOKEN: no
+  PASS
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); in the scene speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in english
+  HEARD:  translate the violin in english
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say translate violin english
+  HEARD:  translate violin english
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in english
+  HEARD:  translate the speech1 in english
+  ANSWER: Done: put speech1-en in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (17.1 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 english
+  HEARD:  translate speech1 english
+  ANSWER: I put speech1-en where speech1 was, at x -1, y 2, z 0.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate english the violin
+  HEARD:  translate english the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate english violin
+  HEARD:  translate english violin
+  ANSWER: Done: translated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say translate english the speech1
+  HEARD:  translate english the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate english speech1
+  HEARD:  translate english speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate it in english
+  HEARD:  translate it in english
+  ANSWER: Done: put speech1-en 2 in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (6.3 s)
+  SPOKEN: no
+  PASS
+> say translate it english
+  HEARD:  translate it english
+  ANSWER: Done: put speech1-en 2-en in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (6.2 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in english
+  HEARD:  translate the violin in english
+  ANSWER: I put speech1-en 2-en where speech1-en 2 was, at x -1, y 2, z 0.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate violin english
+  HEARD:  translate violin english
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in english
+  HEARD:  translate the speech1 in english
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 english
+  HEARD:  translate speech1 english
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say translate english the violin
+  HEARD:  translate english the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate english violin
+  HEARD:  translate english violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say translate english the speech1
+  HEARD:  translate english the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate english speech1
+  HEARD:  translate english speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in french
+  HEARD:  translate the violin in french
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate violin french
+  HEARD:  translate violin french
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in french
+  HEARD:  translate the speech1 in french
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 french
+  HEARD:  translate speech1 french
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate french the violin
+  HEARD:  translate french the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate french violin
+  HEARD:  translate french violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate french the speech1
+  HEARD:  translate french the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate french speech1
+  HEARD:  translate french speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-en at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate it in french
+  HEARD:  translate it in french
+  ANSWER: Done: put speech1-en 2-fr in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (7.7 s)
+  SPOKEN: no
+  PASS
+> say translate it french
+  HEARD:  translate it french
+  ANSWER: Done: translated speech1-en 2-fr.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (1.9 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in french
+  HEARD:  translate the violin in french
+  ANSWER: I put speech1-en 2-fr 2 where speech1-en 2-fr was, at x -1, y 2, z 0.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (5.3 s)
+  SPOKEN: no
+  PASS
+> say translate violin french
+  HEARD:  translate violin french
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in french
+  HEARD:  translate the speech1 in french
+  ANSWER: In the scene violin (1, 2, 0); kept and not in the scene: speech1-en 2.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 french
+  HEARD:  translate speech1 french
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate french the violin
+  HEARD:  translate french the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate french violin
+  HEARD:  translate french violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate french the speech1
+  HEARD:  translate french the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate french speech1
+  HEARD:  translate french speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in german
+  HEARD:  translate the violin in german
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say translate violin german
+  HEARD:  translate violin german
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in german
+  HEARD:  translate the speech1 in german
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 german
+  HEARD:  translate speech1 german
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate german the violin
+  HEARD:  translate german the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate german violin
+  HEARD:  translate german violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate german the speech1
+  HEARD:  translate german the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate german speech1
+  HEARD:  translate german speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate it in german
+  HEARD:  translate it in german
+  ANSWER: Done: put speech1-en 2-fr 2-de in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (7.5 s)
+  SPOKEN: no
+  PASS
+> say translate it german
+  HEARD:  translate it german
+  ANSWER: Done: put speech1-en 2-fr 2-de 2 in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (6.8 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in german
+  HEARD:  translate the violin in german
+  ANSWER: I put speech1-en 2-fr 2-de 2 where speech1-en 2-fr 2-de was, at x -1, y 2, z 0.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate violin german
+  HEARD:  translate violin german
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in german
+  HEARD:  translate the speech1 in german
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 german
+  HEARD:  translate speech1 german
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate german the violin
+  HEARD:  translate german the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate german violin
+  HEARD:  translate german violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate german the speech1
+  HEARD:  translate german the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate german speech1
+  HEARD:  translate german speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in spanish
+  HEARD:  translate the violin in spanish
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate violin spanish
+  HEARD:  translate violin spanish
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in spanish
+  HEARD:  translate the speech1 in spanish
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 spanish
+  HEARD:  translate speech1 spanish
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate spanish the violin
+  HEARD:  translate spanish the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate spanish violin
+  HEARD:  translate spanish violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate spanish the speech1
+  HEARD:  translate spanish the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate spanish speech1
+  HEARD:  translate spanish speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate it in spanish
+  HEARD:  translate it in spanish
+  ANSWER: Done: put speech1-en 2-fr 2-de 2-es in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (7.6 s)
+  SPOKEN: no
+  PASS
+> say translate it spanish
+  HEARD:  translate it spanish
+  ANSWER: Done: translated speech1-en 2-fr 2-de 2-es.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.1 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in spanish
+  HEARD:  translate the violin in spanish
+  ANSWER: Done: put speech1-en 2-fr 2-de 2-es 2 in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (5.1 s)
+  SPOKEN: no
+  PASS
+> say translate violin spanish
+  HEARD:  translate violin spanish
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in spanish
+  HEARD:  translate the speech1 in spanish
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 spanish
+  HEARD:  translate speech1 spanish
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say translate spanish the violin
+  HEARD:  translate spanish the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate spanish violin
+  HEARD:  translate spanish violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate spanish the speech1
+  HEARD:  translate spanish the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate spanish speech1
+  HEARD:  translate spanish speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in portuguese
+  HEARD:  translate the violin in portuguese
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate violin portuguese
+  HEARD:  translate violin portuguese
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in portuguese
+  HEARD:  translate the speech1 in portuguese
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 portuguese
+  HEARD:  translate speech1 portuguese
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate portuguese the violin
+  HEARD:  translate portuguese the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate portuguese violin
+  HEARD:  translate portuguese violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say translate portuguese the speech1
+  HEARD:  translate portuguese the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate portuguese speech1
+  HEARD:  translate portuguese speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate it in portuguese
+  HEARD:  translate it in portuguese
+  ANSWER: Done: put speech1-en 2-fr 2-de 2-es 2-pt in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (7.6 s)
+  SPOKEN: no
+  PASS
+> say translate it portuguese
+  HEARD:  translate it portuguese
+  ANSWER: Done: translated speech1-en 2-fr 2-de 2-es 2-pt.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (1.9 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in portuguese
+  HEARD:  translate the violin in portuguese
+  ANSWER: I put speech1-en 2-fr 2-de 2-es 2-pt 2 where speech1-en 2-fr 2-de 2-es 2-pt was, at x -1, y 2, z 0.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (5.3 s)
+  SPOKEN: no
+  PASS
+> say translate violin portuguese
+  HEARD:  translate violin portuguese
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in portuguese
+  HEARD:  translate the speech1 in portuguese
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 portuguese
+  HEARD:  translate speech1 portuguese
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say translate portuguese the violin
+  HEARD:  translate portuguese the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate portuguese violin
+  HEARD:  translate portuguese violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate portuguese the speech1
+  HEARD:  translate portuguese the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate portuguese speech1
+  HEARD:  translate portuguese speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in italian
+  HEARD:  translate the violin in italian
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate violin italian
+  HEARD:  translate violin italian
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in italian
+  HEARD:  translate the speech1 in italian
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 italian
+  HEARD:  translate speech1 italian
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate italian the violin
+  HEARD:  translate italian the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate italian violin
+  HEARD:  translate italian violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate italian the speech1
+  HEARD:  translate italian the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate italian speech1
+  HEARD:  translate italian speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.2 s)
+  SPOKEN: no
+  PASS
+> say translate it in italian
+  HEARD:  translate it in italian
+  ANSWER: Done: put speech1-en 2-fr 2-de 2-es 2-pt 2-it in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (7.9 s)
+  SPOKEN: no
+  PASS
+> say translate it italian
+  HEARD:  translate it italian
+  ANSWER: Done: translated speech1-en 2-fr 2-de 2-es 2-pt 2-it.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.1 s)
+  SPOKEN: no
+  PASS
+> say translate the violin in italian
+  HEARD:  translate the violin in italian
+  ANSWER: Done: put speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (5.1 s)
+  SPOKEN: no
+  PASS
+> say translate violin italian
+  HEARD:  translate violin italian
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate the speech1 in italian
+  HEARD:  translate the speech1 in italian
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate speech1 italian
+  HEARD:  translate speech1 italian
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate italian the violin
+  HEARD:  translate italian the violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say translate italian violin
+  HEARD:  translate italian violin
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate italian the speech1
+  HEARD:  translate italian the speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.5 s)
+  SPOKEN: no
+  PASS
+> say translate italian speech1
+  HEARD:  translate italian speech1
+  ANSWER: I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+ALL PASS

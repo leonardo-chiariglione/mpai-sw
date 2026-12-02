@@ -1,0 +1,974 @@
+[
+ {
+  "rule": 718,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the violin in english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 718,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate violin english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 718,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the speech1 in english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 718,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate speech1 english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 719,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate english the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 719,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate english violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 719,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate english the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 719,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate english speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 720,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "translate it in english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 720,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "translate it english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 721,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the violin in english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 721,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate violin english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 721,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the speech1 in english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 721,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate speech1 english",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 722,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate english the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 722,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate english violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 722,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate english the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 722,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate english speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"en\"}}}}}]}}}"
+ },
+ {
+  "rule": 723,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the violin in french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 723,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate violin french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 723,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the speech1 in french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 723,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate speech1 french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 724,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate french the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 724,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate french violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 724,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate french the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 724,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate french speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 725,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "translate it in french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 725,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "translate it french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 726,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the violin in french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 726,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate violin french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 726,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the speech1 in french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 726,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate speech1 french",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 727,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate french the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 727,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate french violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 727,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate french the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 727,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate french speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"fr\"}}}}}]}}}"
+ },
+ {
+  "rule": 728,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the violin in german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 728,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate violin german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 728,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the speech1 in german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 728,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate speech1 german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 729,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate german the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 729,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate german violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 729,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate german the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 729,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate german speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 730,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "translate it in german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 730,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "translate it german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 731,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the violin in german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 731,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate violin german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 731,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the speech1 in german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 731,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate speech1 german",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 732,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate german the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 732,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate german violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 732,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate german the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 732,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate german speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"de\"}}}}}]}}}"
+ },
+ {
+  "rule": 733,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the violin in spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 733,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate violin spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 733,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the speech1 in spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 733,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate speech1 spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 734,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate spanish the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 734,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate spanish violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 734,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate spanish the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 734,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate spanish speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 735,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "translate it in spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 735,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "translate it spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 736,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the violin in spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 736,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate violin spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 736,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the speech1 in spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 736,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate speech1 spanish",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 737,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate spanish the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 737,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate spanish violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 737,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate spanish the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 737,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate spanish speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"es\"}}}}}]}}}"
+ },
+ {
+  "rule": 738,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the violin in portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 738,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate violin portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 738,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the speech1 in portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 738,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate speech1 portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 739,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate portuguese the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 739,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate portuguese violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 739,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate portuguese the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 739,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate portuguese speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 740,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "translate it in portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 740,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "translate it portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 741,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the violin in portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 741,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate violin portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 741,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the speech1 in portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 741,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate speech1 portuguese",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 742,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate portuguese the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 742,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate portuguese violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 742,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate portuguese the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 742,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate portuguese speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"pt\"}}}}}]}}}"
+ },
+ {
+  "rule": 743,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the violin in italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 743,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate violin italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 743,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate the speech1 in italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 743,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate speech1 italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 744,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate italian the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 744,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate italian violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 744,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "translate italian the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 744,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "translate italian speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 745,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "translate it in italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 745,
+  "group": "TranslatedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "translate it italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 746,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the violin in italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 746,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate violin italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 746,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate the speech1 in italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 746,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate speech1 italian",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 747,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "translate italian the violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 747,
+  "group": "TranslatedObjects",
+  "kind": "sound",
+  "names": null,
+  "form": "short",
+  "sentence": "translate italian violin",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 747,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "translate italian the speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ },
+ {
+  "rule": 747,
+  "group": "TranslatedObjects",
+  "kind": "speech",
+  "names": null,
+  "form": "short",
+  "sentence": "translate italian speech1",
+  "command": "{\"UserCommandRQ\": {\"TranslatedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"SpeechQualifier\": {\"Header\": \"TFA-SPQ-V1.5\", \"SpeechQualifierID\": \"translated\", \"SubTypes\": {}, \"Formats\": {}, \"Attributes\": {\"Metadata\": {\"Language\": {\"LanguageFormat\": \"ISO 639-1\", \"LanguageCode\": \"it\"}}}}}]}}}"
+ }
+]

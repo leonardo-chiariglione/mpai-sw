@@ -1,0 +1,11 @@
+START AihEthereumNodeTests.TheContractOnANodeFollowsTheSameRulesAsTheTestLedger 05:10:24
+END AihEthereumNodeTests.TheContractOnANodeFollowsTheSameRulesAsTheTestLedger rc=0 13s Total tests: 1      Passed: 1 
+START AihEthereumNodeTests.AuditingAndLicenceChangeAreOnlyTheOwners 05:10:37
+END AihEthereumNodeTests.AuditingAndLicenceChangeAreOnlyTheOwners rc=0 4s Total tests: 1      Passed: 1 
+START AihCxrPerPatientTests.TheExperimentRunsOnASmallSubset 05:10:41
+END AihCxrPerPatientTests.TheExperimentRunsOnASmallSubset rc=0 15s Total tests: 1      Passed: 1 
+START AihCxrRoundTests.TheFirstRoundOnAllTheImages 05:10:56
+END AihCxrRoundTests.TheFirstRoundOnAllTheImages rc=0 83s Total tests: 1      Passed: 1 
+START AihCxrPerPatientTests.ExperimentOneOnAllTheImages 05:12:19
+END AihCxrPerPatientTests.ExperimentOneOnAllTheImages rc=0 1614s Total tests: 1      Passed: 1 
+ALLDONE

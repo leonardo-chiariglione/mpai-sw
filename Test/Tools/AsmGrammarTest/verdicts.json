@@ -150,7 +150,7 @@
   "sentence": "bring in the speech1 here",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1 in the scene."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 17,
@@ -159,7 +159,7 @@
   "sentence": "speech1 here",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1 in the scene."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 18,
@@ -186,7 +186,7 @@
   "sentence": "bring in the speech1 here",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1 in the scene."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 18,
@@ -195,16 +195,16 @@
   "sentence": "speech1 here",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1 in the scene."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 19,
   "kind": "none",
   "group": "AddedObjects",
   "sentence": "bring in it here",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: a Basic Audio Scene holds Basic Audio Objects, named by their names; where an Object is in a Scene is Speech Scene Editing's."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 19,
@@ -213,7 +213,7 @@
   "sentence": "here",
   "verdict": "ERROR",
   "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"here\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "answer": "I did not understand \"here\". Try: put the speech1 at x 2, y 1, or place a room of 4 by 4 metres."
  },
  {
   "rule": 48,
@@ -238,18 +238,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the right",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 48,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 1 right",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 49,
@@ -274,18 +274,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the right by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 49,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 right 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 50,
@@ -310,18 +310,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the left",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 50,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 1 left",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 51,
@@ -346,18 +346,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the left by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: built the room."
  },
  {
   "rule": 51,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 left 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 52,
@@ -382,18 +382,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the forward",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 52,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 1 forward",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 53,
@@ -418,18 +418,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the forward by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 53,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 forward 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 54,
@@ -454,18 +454,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the back",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 54,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 1 back",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 55,
@@ -474,7 +474,7 @@
   "sentence": "bring in the violin to the back by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1 in the scene."
+  "answer": "Done: updated violin."
  },
  {
   "rule": 55,
@@ -490,18 +490,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the back by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 55,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 back 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 56,
@@ -526,18 +526,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the up",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 56,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 1 up",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 57,
@@ -562,18 +562,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the up by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 57,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 up 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 58,
@@ -598,18 +598,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the down",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 58,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 1 down",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 59,
@@ -634,18 +634,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the down by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 59,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 down 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 60,
@@ -654,7 +654,7 @@
   "sentence": "bring in it by 1 a metre to the right",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 60,
@@ -663,7 +663,7 @@
   "sentence": "1 right",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 61,
@@ -672,7 +672,7 @@
   "sentence": "bring in it to the right by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 61,
@@ -681,7 +681,7 @@
   "sentence": "right 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 62,
@@ -690,7 +690,7 @@
   "sentence": "bring in it by 1 a metre to the left",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 62,
@@ -699,7 +699,7 @@
   "sentence": "1 left",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 63,
@@ -708,7 +708,7 @@
   "sentence": "bring in it to the left by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 63,
@@ -717,7 +717,7 @@
   "sentence": "left 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 64,
@@ -726,7 +726,7 @@
   "sentence": "bring in it by 1 a metre to the forward",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 64,
@@ -735,7 +735,7 @@
   "sentence": "1 forward",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 65,
@@ -744,7 +744,7 @@
   "sentence": "bring in it to the forward by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 65,
@@ -753,7 +753,7 @@
   "sentence": "forward 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 66,
@@ -762,7 +762,7 @@
   "sentence": "bring in it by 1 a metre to the back",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 66,
@@ -771,7 +771,7 @@
   "sentence": "1 back",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 67,
@@ -780,7 +780,7 @@
   "sentence": "bring in it to the back by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 67,
@@ -789,7 +789,7 @@
   "sentence": "back 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 68,
@@ -798,7 +798,7 @@
   "sentence": "bring in it by 1 a metre to the up",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 68,
@@ -807,7 +807,7 @@
   "sentence": "1 up",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 69,
@@ -816,7 +816,7 @@
   "sentence": "bring in it to the up by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 69,
@@ -825,7 +825,7 @@
   "sentence": "up 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 70,
@@ -834,7 +834,7 @@
   "sentence": "bring in it by 1 a metre to the down",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 70,
@@ -843,7 +843,7 @@
   "sentence": "1 down",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 71,
@@ -852,7 +852,7 @@
   "sentence": "bring in it to the down by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 71,
@@ -861,7 +861,7 @@
   "sentence": "down 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 88,
@@ -931,9 +931,9 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "speech1 x 1 y 2 z 0",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"speech1 x 1 y 2 z 0\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 90,
@@ -967,9 +967,9 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "speech1 x 1 y 2",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"speech1 x 1 y 2\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 91,
@@ -1077,7 +1077,7 @@
   "sentence": "at 1 2",
   "verdict": "ERROR",
   "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"at 1 2\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "answer": "I did not understand \"at 1 2\". Try: put the speech1 at x 2, y 1, or place a room of 4 by 4 metres."
  },
  {
   "rule": 135,
@@ -1318,18 +1318,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the right",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 153,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 right",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 154,
@@ -1354,18 +1354,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the left",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 154,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 left",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 155,
@@ -1390,18 +1390,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the forward",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 155,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 forward",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated violin."
  },
  {
   "rule": 156,
@@ -1426,18 +1426,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the back",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 156,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 back",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 157,
@@ -1462,18 +1462,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the up",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 157,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 up",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 158,
@@ -1498,18 +1498,18 @@
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in the speech1 to the down",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 158,
   "kind": "speech",
   "group": "AddedObjects",
   "sentence": "bring in speech1 down",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 159,
@@ -1518,7 +1518,7 @@
   "sentence": "bring in it to the right",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 159,
@@ -1527,7 +1527,7 @@
   "sentence": "right",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 160,
@@ -1536,7 +1536,7 @@
   "sentence": "bring in it to the left",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 160,
@@ -1545,7 +1545,7 @@
   "sentence": "left",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 161,
@@ -1554,7 +1554,7 @@
   "sentence": "bring in it to the forward",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 161,
@@ -1563,7 +1563,7 @@
   "sentence": "forward",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 162,
@@ -1572,7 +1572,7 @@
   "sentence": "bring in it to the back",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 162,
@@ -1581,7 +1581,7 @@
   "sentence": "back",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 163,
@@ -1590,7 +1590,7 @@
   "sentence": "bring in it to the up",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 163,
@@ -1599,7 +1599,7 @@
   "sentence": "up",
   "verdict": "ERROR",
   "why": "no answer",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 164,
@@ -1608,7 +1608,7 @@
   "sentence": "bring in it to the down",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 164,
@@ -1617,13 +1617,13 @@
   "sentence": "down",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 172,
   "kind": "none",
   "group": "AddedObjects",
-  "sentence": "place square room4 metre by 3",
+  "sentence": "place square room 4 metre by 3",
   "verdict": "DONE",
   "why": "",
   "answer": "Done: built the room."
@@ -1632,7 +1632,7 @@
   "rule": 172,
   "kind": "none",
   "group": "AddedObjects",
-  "sentence": "place room4 by 3",
+  "sentence": "place room 4 by 3",
   "verdict": "DONE",
   "why": "",
   "answer": "Done: built the room."
@@ -1733,8 +1733,8 @@
   "group": "ChangedObjects",
   "sentence": "set the level of the speech1 to -20 lufs",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "Level is not a feature of a Basic Speech Object."
  },
  {
   "rule": 104,
@@ -1742,8 +1742,8 @@
   "group": "ChangedObjects",
   "sentence": "set speech1 -20 lufs",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "Level is not a feature of a Basic Speech Object."
  },
  {
   "rule": 105,
@@ -1769,8 +1769,8 @@
   "group": "ChangedObjects",
   "sentence": "set the speech1 level to -20 lufs",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "Level is not a feature of a Basic Speech Object."
  },
  {
   "rule": 105,
@@ -1778,8 +1778,8 @@
   "group": "ChangedObjects",
   "sentence": "set speech1 -20 lufs",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "Level is not a feature of a Basic Speech Object."
  },
  {
   "rule": 113,
@@ -1795,45 +1795,45 @@
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "rename violin as x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 113,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "rename the speech1 as be x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 113,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "rename speech1 as x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 183,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the level of the violin to -20 lufs",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 183,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set level of violin -20",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 183,
@@ -1841,8 +1841,8 @@
   "group": "ChangedObjects",
   "sentence": "set the level of the speech1 to -20 lufs",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "Level is not a feature of a Basic Speech Object."
  },
  {
   "rule": 183,
@@ -1850,26 +1850,26 @@
   "group": "ChangedObjects",
   "sentence": "set level of speech1 -20",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "Level is not a feature of a Basic Speech Object."
  },
  {
   "rule": 184,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's level to -20 lufs",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 184,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's level -20",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 184,
@@ -1877,8 +1877,8 @@
   "group": "ChangedObjects",
   "sentence": "set the speech1's level to -20 lufs",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "Level is not a feature of a Basic Speech Object."
  },
  {
   "rule": 184,
@@ -1886,170 +1886,170 @@
   "group": "ChangedObjects",
   "sentence": "speech1's level -20",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "Level is not a feature of a Basic Speech Object."
  },
  {
   "rule": 185,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the name of the violin to x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 185,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set name of violin x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 185,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the name of the speech1 to x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 185,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set name of speech1 x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 186,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's name to x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 186,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's name x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 186,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the speech1's name to x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 186,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "speech1's name x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 187,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the description of the violin to x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 187,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set description of violin x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 187,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the description of the speech1 to x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 187,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set description of speech1 x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 188,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's description to x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 188,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's description x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 188,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the speech1's description to x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 188,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "speech1's description x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 189,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the device of the violin to x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 189,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set device of violin x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 189,
@@ -2057,8 +2057,8 @@
   "group": "ChangedObjects",
   "sentence": "set the device of the speech1 to x",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "DeviceID is not a feature of a Basic Speech Object."
  },
  {
   "rule": 189,
@@ -2066,26 +2066,26 @@
   "group": "ChangedObjects",
   "sentence": "set device of speech1 x",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "DeviceID is not a feature of a Basic Speech Object."
  },
  {
   "rule": 190,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's device to x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 190,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's device x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 190,
@@ -2093,8 +2093,8 @@
   "group": "ChangedObjects",
   "sentence": "set the speech1's device to x",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "DeviceID is not a feature of a Basic Speech Object."
  },
  {
   "rule": 190,
@@ -2102,440 +2102,440 @@
   "group": "ChangedObjects",
   "sentence": "speech1's device x",
   "verdict": "REFUSED",
-  "why": "holds: a Basic Speech Object has no Level and no DeviceID (the words \"nothing to change\" do not say so)",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "why": "holds: a Basic Speech Object has no Level, DeviceID, Audio Qualifier or Acoustic Profile",
+  "answer": "DeviceID is not a feature of a Basic Speech Object."
  },
  {
   "rule": 191,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the percept status of the violin to on",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 191,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set percept status of violin on",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 191,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the percept status of the speech1 to on",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 191,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set percept status of speech1 on",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 192,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's percept status to on",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 192,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's percept status on",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 192,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the speech1's percept status to on",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 192,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "speech1's percept status on",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 193,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the percept status of the violin to off",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 193,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set percept status of violin off",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 193,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the percept status of the speech1 to off",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 193,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set percept status of speech1 off",
-  "verdict": "REFUSED",
-  "why": "I could not do that: no such Basic Speech Object.",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 194,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's percept status to off",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 194,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's percept status off",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 194,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the speech1's percept status to off",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 194,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "speech1's percept status off",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 195,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the own time of the violin to from 1 second and 3",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 195,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set own time of violin 1 3",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 195,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the own time of the speech1 to from 1 second and 3",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 195,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set own time of speech1 1 3",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 196,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's own time to from 1 second and 3",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "DeviceID is not a feature of a Basic Speech Object.",
+  "answer": "DeviceID is not a feature of a Basic Speech Object."
  },
  {
   "rule": 196,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's own time 1 3",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 196,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the speech1's own time to from 1 second and 3",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 196,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "speech1's own time 1 3",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 197,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the point of view of the violin to x 1 metre and y 2 metre and z 0 metre",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 197,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set point of view of violin x 1 y 2 z 0",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 197,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the point of view of the speech1 to x 1 metre and y 2 metre and z 0 metre",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 197,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set point of view of speech1 x 1 y 2 z 0",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set point of view of speech1 x 1 y 2 z 0\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 198,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's point of view to x 1 metre and y 2 metre and z 0 metre",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 198,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's point of view x 1 y 2 z 0",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 198,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the speech1's point of view to x 1 metre and y 2 metre and z 0 metre",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 198,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "speech1's point of view x 1 y 2 z 0",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 199,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the point of view of the violin to 1 and 2 and 0 metre",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 199,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set point of view of violin 1 2 0",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 199,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the point of view of the speech1 to 1 and 2 and 0 metre",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 199,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set point of view of speech1 1 2 0",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 200,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's point of view to 1 and 2 and 0 metre",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 200,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's point of view 1 2 0",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed violin."
  },
  {
   "rule": 200,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the speech1's point of view to 1 and 2 and 0 metre",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 200,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "speech1's point of view 1 2 0",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 201,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the parent of the violin to x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object).",
+  "answer": "ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object)."
  },
  {
   "rule": 201,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set parent of violin x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object).",
+  "answer": "ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object)."
  },
  {
   "rule": 201,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the parent of the speech1 to x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 201,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set parent of speech1 x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 202,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "set the violin's parent to x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object).",
+  "answer": "ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object)."
  },
  {
   "rule": 202,
   "kind": "sound",
   "group": "ChangedObjects",
   "sentence": "violin's parent x",
-  "verdict": "ERROR",
-  "why": "the refusal of the speech AIM reaches the person for a sound: the feature of a sound is Audio Object Editing's, which did not answer",
-  "answer": "I could not do that: no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object).",
+  "answer": "ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object)."
  },
  {
   "rule": 202,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "set the speech1's parent to x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 202,
   "kind": "speech",
   "group": "ChangedObjects",
   "sentence": "speech1's parent x",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: a Basic Speech Object has this feature (name, parent, point of view, percept status, time or description), and \"nothing to change\" is said",
-  "answer": "I could not do that: nothing to change: a Speech Qualifier or a Spatial Attitude is required."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: changed speech1."
  },
  {
   "rule": 29,
@@ -2556,13 +2556,49 @@
   "answer": "The Acoustic Profile is shown in the panel."
  },
  {
+  "rule": 112,
+  "kind": "sound",
+  "group": "DeletedObjects",
+  "sentence": "delete the violin from the store",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: deleted violin; it was in the scene stage and is gone from it too."
+ },
+ {
+  "rule": 112,
+  "kind": "sound",
+  "group": "DeletedObjects",
+  "sentence": "delete violin",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: deleted violin; it was in the scene stage and is gone from it too."
+ },
+ {
+  "rule": 112,
+  "kind": "speech",
+  "group": "DeletedObjects",
+  "sentence": "delete the speech1 from the store",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: deleted speech1."
+ },
+ {
+  "rule": 112,
+  "kind": "speech",
+  "group": "DeletedObjects",
+  "sentence": "delete speech1",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: deleted speech1."
+ },
+ {
   "rule": 106,
   "kind": "none",
   "group": "DeletedObjects",
   "sentence": "delete the scene called x",
-  "verdict": "DONE",
-  "why": "",
-  "answer": "Done: deleted x."
+  "verdict": "REFUSED",
+  "why": "holds: there is no scene named x (only Multimodal Scene Editing says so, for its own kind of scene)",
+  "answer": "I could not do that: the Module keeps no Multimodal Scene of that name."
  },
  {
   "rule": 106,
@@ -2628,49 +2664,13 @@
   "answer": "I could not do that: the Module keeps no Multimodal Scene of that name."
  },
  {
-  "rule": 112,
-  "kind": "sound",
-  "group": "DeletedObjects",
-  "sentence": "delete the violin from the store",
-  "verdict": "DONE",
-  "why": "",
-  "answer": "Done: deleted violin."
- },
- {
-  "rule": 112,
-  "kind": "sound",
-  "group": "DeletedObjects",
-  "sentence": "delete violin",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Which object do you mean?"
- },
- {
-  "rule": 112,
-  "kind": "speech",
-  "group": "DeletedObjects",
-  "sentence": "delete the speech1 from the store",
-  "verdict": "DONE",
-  "why": "",
-  "answer": "Done: deleted speech1."
- },
- {
-  "rule": 112,
-  "kind": "speech",
-  "group": "DeletedObjects",
-  "sentence": "delete speech1",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"delete speech1\". Try: place a room of 4 by 4 metres, or ask what is in the scene."
- },
- {
   "rule": 121,
   "kind": "none",
   "group": "DeliveredObject",
   "sentence": "play the scene",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: played x."
+  "answer": "Done: played stage."
  },
  {
   "rule": 121,
@@ -2679,7 +2679,7 @@
   "sentence": "play",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: played x."
+  "answer": "Done: played stage."
  },
  {
   "rule": 122,
@@ -2704,18 +2704,18 @@
   "kind": "speech",
   "group": "DeliveredObject",
   "sentence": "play the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is in the scene (the Speech Scene); \"play\" looks for it among the sounds only",
-  "answer": "That sound is not in the scene. Put it in the scene first."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: played speech1."
  },
  {
   "rule": 122,
   "kind": "speech",
   "group": "DeliveredObject",
   "sentence": "play speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is in the scene (the Speech Scene); \"play\" looks for it among the sounds only",
-  "answer": "That sound is not in the scene. Put it in the scene first."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: played speech1."
  },
  {
   "rule": 203,
@@ -2740,18 +2740,18 @@
   "kind": "speech",
   "group": "ModifiedObjects",
   "sentence": "set the frequency range of the speech1 to from 4 hz second and 3 hz",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: what an Object is like is its Object Editing's; a Speech Object has no Acoustic Profile to modify; what an Object is like is Speech Object Editing's."
+  "verdict": "REFUSED",
+  "why": "I could not do that: what an Object is like is its Object Editing's.",
+  "answer": "I could not do that: what an Object is like is its Object Editing's."
  },
  {
   "rule": 203,
   "kind": "speech",
   "group": "ModifiedObjects",
   "sentence": "set frequency range of speech1 4 3",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: what an Object is like is its Object Editing's; a Speech Object has no Acoustic Profile to modify; what an Object is like is Speech Object Editing's."
+  "verdict": "REFUSED",
+  "why": "I could not do that: what an Object is like is its Object Editing's.",
+  "answer": "I could not do that: what an Object is like is its Object Editing's."
  },
  {
   "rule": 204,
@@ -2776,18 +2776,18 @@
   "kind": "speech",
   "group": "ModifiedObjects",
   "sentence": "set the speech1's frequency range to from 4 hz second and 3 hz",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: what an Object is like is its Object Editing's; a Speech Object has no Acoustic Profile to modify; what an Object is like is Speech Object Editing's."
+  "verdict": "REFUSED",
+  "why": "I could not do that: what an Object is like is its Object Editing's.",
+  "answer": "I could not do that: what an Object is like is its Object Editing's."
  },
  {
   "rule": 204,
   "kind": "speech",
   "group": "ModifiedObjects",
   "sentence": "speech1's frequency range 4 3",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: what an Object is like is its Object Editing's; a Speech Object has no Acoustic Profile to modify; what an Object is like is Speech Object Editing's."
+  "verdict": "REFUSED",
+  "why": "I could not do that: what an Object is like is its Object Editing's.",
+  "answer": "I could not do that: what an Object is like is its Object Editing's."
  },
  {
   "rule": 205,
@@ -2812,18 +2812,18 @@
   "kind": "speech",
   "group": "ModifiedObjects",
   "sentence": "set the profile loudness of the speech1 to -20 lufs",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: what an Object is like is its Object Editing's; a Speech Object has no Acoustic Profile to modify; what an Object is like is Speech Object Editing's."
+  "verdict": "REFUSED",
+  "why": "I could not do that: what an Object is like is its Object Editing's.",
+  "answer": "I could not do that: what an Object is like is its Object Editing's."
  },
  {
   "rule": 205,
   "kind": "speech",
   "group": "ModifiedObjects",
   "sentence": "set profile loudness of speech1 -20",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: what an Object is like is its Object Editing's; a Speech Object has no Acoustic Profile to modify; what an Object is like is Speech Object Editing's."
+  "verdict": "REFUSED",
+  "why": "I could not do that: what an Object is like is its Object Editing's.",
+  "answer": "I could not do that: what an Object is like is its Object Editing's."
  },
  {
   "rule": 206,
@@ -2848,18 +2848,18 @@
   "kind": "speech",
   "group": "ModifiedObjects",
   "sentence": "set the speech1's profile loudness to -20 lufs",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: what an Object is like is its Object Editing's; a Speech Object has no Acoustic Profile to modify; what an Object is like is Speech Object Editing's."
+  "verdict": "REFUSED",
+  "why": "I could not do that: what an Object is like is its Object Editing's.",
+  "answer": "I could not do that: what an Object is like is its Object Editing's."
  },
  {
   "rule": 206,
   "kind": "speech",
   "group": "ModifiedObjects",
   "sentence": "speech1's profile loudness -20",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: what an Object is like is its Object Editing's; a Speech Object has no Acoustic Profile to modify; what an Object is like is Speech Object Editing's."
+  "verdict": "REFUSED",
+  "why": "I could not do that: what an Object is like is its Object Editing's.",
+  "answer": "I could not do that: what an Object is like is its Object Editing's."
  },
  {
   "rule": 25,
@@ -2904,7 +2904,7 @@
   "sentence": "apply x to the scene",
   "verdict": "ERROR",
   "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"apply x to the scene\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "answer": "I did not understand \"apply x to the scene\". Try: put the speech1 at x 2, y 1, or place a room of 4 by 4 metres."
  },
  {
   "rule": 28,
@@ -3000,37 +3000,37 @@
   "rule": 118,
   "kind": "none",
   "group": "ModifiedScene",
-  "sentence": "please play it on the 5x1 output",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"please play it on the 5x1 output\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "sentence": "please play it on the 5.1 output",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: set the acoustics of the room."
  },
  {
   "rule": 118,
   "kind": "none",
   "group": "ModifiedScene",
-  "sentence": "play 5x1",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"play 5x1\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "sentence": "play 5.1",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: set the acoustics of the room."
  },
  {
   "rule": 119,
   "kind": "none",
   "group": "ModifiedScene",
-  "sentence": "please play it on the 7x1 output",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"please play it on the 7x1 output\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "sentence": "please play it on the 7.1 output",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: set the acoustics of the room."
  },
  {
   "rule": 119,
   "kind": "none",
   "group": "ModifiedScene",
-  "sentence": "play 7x1",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"play 7x1\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "sentence": "play 7.1",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: set the acoustics of the room."
  },
  {
   "rule": 214,
@@ -3163,18 +3163,18 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the wall doppler direct sound factor of the wall to 2",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the wall doppler direct sound factor of the wall to 2\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - direct sound factor: 2 should be at most 1."
  },
  {
   "rule": 221,
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "doppler direct sound factor 2",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"doppler direct sound factor 2\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - direct sound factor: 2 should be at most 1."
  },
  {
   "rule": 222,
@@ -3775,9 +3775,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the floor west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the floor west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 255,
@@ -4369,9 +4369,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the ceiling west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "How big is the room? For example: 4 by 4 metres, ceiling 3."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 288,
@@ -4963,9 +4963,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the left wall west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the left wall west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 321,
@@ -5557,9 +5557,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the right wall west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the right wall west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 354,
@@ -6151,9 +6151,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the front wall west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the front wall west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 387,
@@ -6745,9 +6745,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the back wall west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the back wall west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 420,
@@ -7339,9 +7339,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the west wall west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the west wall west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 453,
@@ -7933,9 +7933,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the east wall west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the east wall west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 486,
@@ -8527,9 +8527,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the north wall west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the north wall west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 519,
@@ -9121,9 +9121,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the south wall west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the south wall west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 552,
@@ -9715,9 +9715,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the walls west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the walls west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 585,
@@ -10309,9 +10309,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the wall left west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the wall left west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 618,
@@ -10903,9 +10903,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the wall right west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the wall right west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 651,
@@ -11497,9 +11497,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the wall front west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the wall front west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 684,
@@ -12091,9 +12091,9 @@
   "kind": "none",
   "group": "ModifiedScene",
   "sentence": "set the wall back west surface absorption to 90",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set the wall back west surface absorption to 90\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "REFUSED",
+  "why": "holds: the value the sentence gives is outside what the schema allows, and the answer says which and why",
+  "answer": "I understood, but that value cannot be used - fraction: 90 should be at most 1."
  },
  {
   "rule": 717,
@@ -12129,7 +12129,7 @@
   "sentence": "bring in the speech1 here",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1 in the scene."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 16,
@@ -12138,13 +12138,13 @@
   "sentence": "speech1 here",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1 in the scene."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 30,
   "kind": "sound",
   "group": "MovedObjects",
-  "sentence": "set the start time of the violin is1 second4 second",
+  "sentence": "set the start time of the violin is 1 second 4 second",
   "verdict": "ERROR",
   "why": "asked back for what the sentence says (the rule gives the command)",
   "answer": "When does it end? For example: start at 1, end at 4 seconds."
@@ -12153,7 +12153,16 @@
   "rule": 30,
   "kind": "sound",
   "group": "MovedObjects",
-  "sentence": "start of violin is14",
+  "sentence": "start of violin is 1 to 4",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated violin."
+ },
+ {
+  "rule": 30,
+  "kind": "speech",
+  "group": "MovedObjects",
+  "sentence": "set the start time of the speech1 is 1 second 4 second",
   "verdict": "ERROR",
   "why": "asked back for what the sentence says (the rule gives the command)",
   "answer": "When does it end? For example: start at 1, end at 4 seconds."
@@ -12162,25 +12171,16 @@
   "rule": 30,
   "kind": "speech",
   "group": "MovedObjects",
-  "sentence": "set the start time of the speech1 is1 second4 second",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "When does it end? For example: start at 1, end at 4 seconds."
- },
- {
-  "rule": 30,
-  "kind": "speech",
-  "group": "MovedObjects",
-  "sentence": "start of speech1 is14",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "When does it end? For example: start at 1, end at 4 seconds."
+  "sentence": "start of speech1 is 1 to 4",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 31,
   "kind": "sound",
   "group": "MovedObjects",
-  "sentence": "set the end time of the violin is4 second1 second",
+  "sentence": "set the end time of the violin is 4 second 1 second",
   "verdict": "ERROR",
   "why": "asked back for what the sentence says (the rule gives the command)",
   "answer": "When does it start? For example: start at 1, end at 4 seconds."
@@ -12189,7 +12189,7 @@
   "rule": 31,
   "kind": "sound",
   "group": "MovedObjects",
-  "sentence": "end of violin is41",
+  "sentence": "end of violin is 4 to 1",
   "verdict": "ERROR",
   "why": "asked back for what the sentence says (the rule gives the command)",
   "answer": "When does it start? For example: start at 1, end at 4 seconds."
@@ -12198,7 +12198,7 @@
   "rule": 31,
   "kind": "speech",
   "group": "MovedObjects",
-  "sentence": "set the end time of the speech1 is4 second1 second",
+  "sentence": "set the end time of the speech1 is 4 second 1 second",
   "verdict": "ERROR",
   "why": "asked back for what the sentence says (the rule gives the command)",
   "answer": "When does it start? For example: start at 1, end at 4 seconds."
@@ -12207,7 +12207,7 @@
   "rule": 31,
   "kind": "speech",
   "group": "MovedObjects",
-  "sentence": "end of speech1 is41",
+  "sentence": "end of speech1 is 4 to 1",
   "verdict": "ERROR",
   "why": "asked back for what the sentence says (the rule gives the command)",
   "answer": "When does it start? For example: start at 1, end at 4 seconds."
@@ -12216,7 +12216,7 @@
   "rule": 32,
   "kind": "sound",
   "group": "MovedObjects",
-  "sentence": "set the violin duration1 second4 second",
+  "sentence": "set the violin duration 1 second 4 second",
   "verdict": "DONE",
   "why": "",
   "answer": "Done: updated violin."
@@ -12225,7 +12225,7 @@
   "rule": 32,
   "kind": "sound",
   "group": "MovedObjects",
-  "sentence": "violin duration14",
+  "sentence": "violin duration 1 to 4",
   "verdict": "DONE",
   "why": "",
   "answer": "Done: updated violin."
@@ -12234,7 +12234,7 @@
   "rule": 32,
   "kind": "speech",
   "group": "MovedObjects",
-  "sentence": "set the speech1 duration1 second4 second",
+  "sentence": "set the speech1 duration 1 second 4 second",
   "verdict": "DONE",
   "why": "",
   "answer": "Done: updated speech1."
@@ -12243,7 +12243,7 @@
   "rule": 32,
   "kind": "speech",
   "group": "MovedObjects",
-  "sentence": "speech1 duration14",
+  "sentence": "speech1 duration 1 to 4",
   "verdict": "DONE",
   "why": "",
   "answer": "Done: updated speech1."
@@ -12252,7 +12252,7 @@
   "rule": 33,
   "kind": "sound",
   "group": "MovedObjects",
-  "sentence": "set the violin last start1 second4 second",
+  "sentence": "set the violin last start 1 second 4 second",
   "verdict": "ERROR",
   "why": "asked back for what the sentence says (the rule gives the command)",
   "answer": "When does it end? For example: start at 1, end at 4 seconds."
@@ -12261,7 +12261,16 @@
   "rule": 33,
   "kind": "sound",
   "group": "MovedObjects",
-  "sentence": "violin start14",
+  "sentence": "violin start 1 to 4",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated violin."
+ },
+ {
+  "rule": 33,
+  "kind": "speech",
+  "group": "MovedObjects",
+  "sentence": "set the speech1 last start 1 second 4 second",
   "verdict": "ERROR",
   "why": "asked back for what the sentence says (the rule gives the command)",
   "answer": "When does it end? For example: start at 1, end at 4 seconds."
@@ -12270,19 +12279,10 @@
   "rule": 33,
   "kind": "speech",
   "group": "MovedObjects",
-  "sentence": "set the speech1 last start1 second4 second",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "When does it end? For example: start at 1, end at 4 seconds."
- },
- {
-  "rule": 33,
-  "kind": "speech",
-  "group": "MovedObjects",
-  "sentence": "speech1 start14",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "When does it end? For example: start at 1, end at 4 seconds."
+  "sentence": "speech1 start 1 to 4",
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 34,
@@ -12379,18 +12379,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the right",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 36,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 1 right",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 37,
@@ -12415,18 +12415,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the right by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 37,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 right 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 38,
@@ -12451,18 +12451,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the left",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 38,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 1 left",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 39,
@@ -12487,9 +12487,9 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the left by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 39,
@@ -12498,7 +12498,7 @@
   "sentence": "bring in speech1 left 1",
   "verdict": "ERROR",
   "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "answer": "When does it end? For example: start at 1, end at 4 seconds."
  },
  {
   "rule": 40,
@@ -12523,18 +12523,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the forward",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 40,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 1 forward",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 41,
@@ -12559,18 +12559,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the forward by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 41,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 forward 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 42,
@@ -12595,18 +12595,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the back",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 42,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 1 back",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 43,
@@ -12631,18 +12631,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the back by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 43,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 back 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 44,
@@ -12667,18 +12667,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the up",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 44,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 1 up",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 45,
@@ -12703,18 +12703,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the up by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 45,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 up 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 46,
@@ -12739,18 +12739,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 by 1 a metre to the down",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 46,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 1 down",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 47,
@@ -12775,18 +12775,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the down by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 47,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 down 1",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 72,
@@ -12795,7 +12795,7 @@
   "sentence": "move it by 1 a metre to the right",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 72,
@@ -12804,7 +12804,7 @@
   "sentence": "1 right",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 73,
@@ -12813,7 +12813,7 @@
   "sentence": "move it to the right by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 73,
@@ -12822,7 +12822,7 @@
   "sentence": "right 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 74,
@@ -12831,7 +12831,7 @@
   "sentence": "move it by 1 a metre to the left",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 74,
@@ -12840,7 +12840,7 @@
   "sentence": "1 left",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 75,
@@ -12849,7 +12849,7 @@
   "sentence": "move it to the left by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 75,
@@ -12858,7 +12858,7 @@
   "sentence": "left 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 76,
@@ -12867,7 +12867,7 @@
   "sentence": "move it by 1 a metre to the forward",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 76,
@@ -12876,7 +12876,7 @@
   "sentence": "1 forward",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 77,
@@ -12885,7 +12885,7 @@
   "sentence": "move it to the forward by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 77,
@@ -12894,7 +12894,7 @@
   "sentence": "forward 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 78,
@@ -12903,7 +12903,7 @@
   "sentence": "move it by 1 a metre to the back",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 78,
@@ -12912,7 +12912,7 @@
   "sentence": "1 back",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 79,
@@ -12921,7 +12921,7 @@
   "sentence": "move it to the back by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 79,
@@ -12930,7 +12930,7 @@
   "sentence": "back 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 80,
@@ -12939,7 +12939,7 @@
   "sentence": "move it by 1 a metre to the up",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 80,
@@ -12948,7 +12948,7 @@
   "sentence": "1 up",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 81,
@@ -12957,7 +12957,7 @@
   "sentence": "move it to the up by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 81,
@@ -12966,7 +12966,7 @@
   "sentence": "up 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 82,
@@ -12975,7 +12975,7 @@
   "sentence": "move it by 1 a metre to the down",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 82,
@@ -12984,7 +12984,7 @@
   "sentence": "1 down",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 83,
@@ -12993,7 +12993,7 @@
   "sentence": "move it to the down by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 83,
@@ -13002,7 +13002,7 @@
   "sentence": "down 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 84,
@@ -13072,9 +13072,9 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "speech1 x 1 y 2 z 0",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"speech1 x 1 y 2 z 0\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 86,
@@ -13108,9 +13108,9 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "speech1 x 1 y 2",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"speech1 x 1 y 2\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 87,
@@ -13333,9 +13333,9 @@
   "kind": "none",
   "group": "MovedObjects",
   "sentence": "raise it up by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Which object do you mean?"
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 123,
@@ -13344,16 +13344,16 @@
   "sentence": "1",
   "verdict": "ERROR",
   "why": "no answer",
-  "answer": "Which object do you mean?"
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 124,
   "kind": "none",
   "group": "MovedObjects",
   "sentence": "lower it down by 1 a metre",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Which object do you mean?"
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated violin."
  },
  {
   "rule": 124,
@@ -13362,7 +13362,7 @@
   "sentence": "1",
   "verdict": "ERROR",
   "why": "no answer",
-  "answer": "Which object do you mean?"
+  "answer": "Done: updated violin."
  },
  {
   "rule": 125,
@@ -13389,16 +13389,16 @@
   "sentence": "raise the speech1 up by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "By how much, as a number? For example: move the violin 2 metres to the right, or put the violin at x 2, y 1."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 125,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "raise speech1 1",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"raise speech1 1\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 126,
@@ -13425,16 +13425,16 @@
   "sentence": "lower the speech1 down by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "By how much, as a number? For example: move the violin 2 metres to the right, or put the violin at x 2, y 1."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 126,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "lower speech1 1",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"lower speech1 1\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 127,
@@ -13443,7 +13443,7 @@
   "sentence": "bring it closer to me by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 127,
@@ -13452,7 +13452,7 @@
   "sentence": "closer 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 128,
@@ -13461,7 +13461,7 @@
   "sentence": "bring it farther away to me by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 128,
@@ -13470,7 +13470,7 @@
   "sentence": "farther 1",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 129,
@@ -13497,16 +13497,16 @@
   "sentence": "bring the speech1 closer to me by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "By how much, as a number? For example: move the violin 2 metres to the right, or put the violin at x 2, y 1."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 129,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring speech1 closer 1",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"bring speech1 closer 1\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 130,
@@ -13533,16 +13533,16 @@
   "sentence": "bring the speech1 farther away to me by 1 a metre",
   "verdict": "DONE",
   "why": "",
-  "answer": "By how much, as a number? For example: move the violin 2 metres to the right, or put the violin at x 2, y 1."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 130,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring speech1 farther 1",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"bring speech1 farther 1\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 131,
@@ -13783,18 +13783,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the right",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 147,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 right",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 148,
@@ -13819,18 +13819,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the left",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 148,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 left",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 149,
@@ -13855,18 +13855,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the forward",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 149,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 forward",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 150,
@@ -13891,18 +13891,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the back",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 150,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 back",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 151,
@@ -13927,18 +13927,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the up",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 151,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 up",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 152,
@@ -13963,18 +13963,18 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in the speech1 to the down",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 152,
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "bring in speech1 down",
-  "verdict": "ERROR",
-  "why": "asked back for what the sentence says (the rule gives the command)",
-  "answer": "Where do you want to put it? For example: x 2, y 1."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 165,
@@ -13983,7 +13983,7 @@
   "sentence": "move it to the right",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 165,
@@ -13992,7 +13992,7 @@
   "sentence": "right",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 166,
@@ -14001,7 +14001,7 @@
   "sentence": "move it to the left",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 166,
@@ -14010,7 +14010,7 @@
   "sentence": "left",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 167,
@@ -14019,7 +14019,7 @@
   "sentence": "move it to the forward",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 167,
@@ -14028,7 +14028,7 @@
   "sentence": "forward",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 168,
@@ -14037,7 +14037,7 @@
   "sentence": "move it to the back",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 168,
@@ -14046,7 +14046,7 @@
   "sentence": "back",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 169,
@@ -14055,7 +14055,7 @@
   "sentence": "move it to the up",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 169,
@@ -14064,7 +14064,7 @@
   "sentence": "up",
   "verdict": "ERROR",
   "why": "no answer",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 170,
@@ -14073,7 +14073,7 @@
   "sentence": "move it to the down",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 170,
@@ -14082,7 +14082,7 @@
   "sentence": "down",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: updated violin."
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 175,
@@ -14116,9 +14116,9 @@
   "kind": "speech",
   "group": "MovedObjects",
   "sentence": "set position of speech1 x 1 y 2 z 0",
-  "verdict": "ERROR",
-  "why": "a sentence of the grammar not understood",
-  "answer": "I did not understand \"set position of speech1 x 1 y 2 z 0\". Try: put the violin at x 2, y 1, or place a room of 4 by 4 metres."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: updated speech1."
  },
  {
   "rule": 176,
@@ -14442,7 +14442,7 @@
   "sentence": "new scene x",
   "verdict": "DONE",
   "why": "",
-  "answer": "A scene with that name already exists. Choose another name."
+  "answer": "Done: started the scene x."
  },
  {
   "rule": 21,
@@ -14485,9 +14485,9 @@
   "kind": "sound",
   "group": "RemovedObjects",
   "sentence": "remove the violin from the scene",
-  "verdict": "ERROR",
-  "why": "the wrong AIM answers: the object is in the Audio or the Speech Scene, Multimodal Scene Editing refuses for a Multimodal Scene",
-  "answer": "I could not do that: the Module keeps no Multimodal Scene of that name."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: took violin out of the scene."
  },
  {
   "rule": 110,
@@ -14503,9 +14503,9 @@
   "kind": "speech",
   "group": "RemovedObjects",
   "sentence": "remove the speech1 from the scene",
-  "verdict": "ERROR",
-  "why": "the wrong AIM answers: the object is in the Audio or the Speech Scene, Multimodal Scene Editing refuses for a Multimodal Scene",
-  "answer": "I could not do that: the Module keeps no Multimodal Scene of that name."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: took speech1 out of the scene."
  },
  {
   "rule": 110,
@@ -14521,36 +14521,36 @@
   "kind": "sound",
   "group": "RemovedObjects",
   "sentence": "remove the violin from the scene",
-  "verdict": "ERROR",
-  "why": "the wrong AIM answers: the object is in the Audio or the Speech Scene, Multimodal Scene Editing refuses for a Multimodal Scene",
-  "answer": "I could not do that: the Module keeps no Multimodal Scene of that name."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: took violin out of the scene."
  },
  {
   "rule": 111,
   "kind": "sound",
   "group": "RemovedObjects",
   "sentence": "remove violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: That sound is not in the scene. Put it in the scene first; where an Object is in a Scene is Speech Scene Editing's."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: took violin out of the scene."
  },
  {
   "rule": 111,
   "kind": "speech",
   "group": "RemovedObjects",
   "sentence": "remove the speech1 from the scene",
-  "verdict": "ERROR",
-  "why": "the wrong AIM answers: the object is in the Audio or the Speech Scene, Multimodal Scene Editing refuses for a Multimodal Scene",
-  "answer": "I could not do that: the Module keeps no Multimodal Scene of that name."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: took speech1 out of the scene."
  },
  {
   "rule": 111,
   "kind": "speech",
   "group": "RemovedObjects",
   "sentence": "remove speech1",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined",
-  "answer": "I could not do that: That sound is not in the scene. Put it in the scene first; where an Object is in a Scene is Audio Scene Editing's."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: took speech1 out of the scene."
  },
  {
   "rule": 120,
@@ -14575,18 +14575,18 @@
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in english",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 718,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin english",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 718,
@@ -14604,22 +14604,31 @@
   "sentence": "translate speech1 english",
   "verdict": "DONE",
   "why": "",
-  "answer": "I put speech1-en where speech1 was, at x -1, y 2, z 0."
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 719,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate english the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 719,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate english violin",
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
+ },
+ {
+  "rule": 719,
+  "kind": "speech",
+  "group": "TranslatedObjects",
+  "sentence": "translate english the speech1",
   "verdict": "DONE",
   "why": "",
   "answer": "Done: translated speech1."
@@ -14628,19 +14637,10 @@
   "rule": 719,
   "kind": "speech",
   "group": "TranslatedObjects",
-  "sentence": "translate english the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
- },
- {
-  "rule": 719,
-  "kind": "speech",
-  "group": "TranslatedObjects",
   "sentence": "translate english speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 720,
@@ -14649,7 +14649,7 @@
   "sentence": "translate it in english",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1-en 2 in the scene."
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 720,
@@ -14658,7 +14658,7 @@
   "sentence": "translate it english",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1-en 2-en in the scene."
+  "answer": "Done: put speech1-en 2 in the scene."
  },
  {
   "rule": 721,
@@ -14667,16 +14667,16 @@
   "sentence": "translate the violin in english",
   "verdict": "DONE",
   "why": "",
-  "answer": "I put speech1-en 2-en where speech1-en 2 was, at x -1, y 2, z 0."
+  "answer": "I put speech1-en 2 where speech1-en was, at x -1, y 2, z 0."
  },
  {
   "rule": 721,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin english",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 721,
@@ -14684,125 +14684,125 @@
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in english",
   "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "why": "the reason does not hold: speech1 is a speech segment",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 721,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 english",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: put speech1-en in the scene."
  },
  {
   "rule": 722,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate english the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 722,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate english violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 722,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate english the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 722,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate english speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 723,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in french",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 723,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin french",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 723,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in french",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: put speech1-fr in the scene."
  },
  {
   "rule": 723,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 french",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 724,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate french the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 724,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate french violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 724,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate french the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 724,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate french speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 725,
@@ -14811,7 +14811,7 @@
   "sentence": "translate it in french",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1-en 2-fr in the scene."
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 725,
@@ -14820,151 +14820,151 @@
   "sentence": "translate it french",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: translated speech1-en 2-fr."
+  "answer": "Done: put speech1-fr 2 in the scene."
  },
  {
   "rule": 726,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in french",
-  "verdict": "DONE",
-  "why": "",
-  "answer": "I put speech1-en 2-fr 2 where speech1-en 2-fr was, at x -1, y 2, z 0."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 726,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin french",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 726,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in french",
-  "verdict": "DONE",
-  "why": "",
-  "answer": "In the scene violin (1, 2, 0); kept and not in the scene: speech1-en 2."
+  "verdict": "ERROR",
+  "why": "the reason does not hold: speech1 is a speech segment",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 726,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 french",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "I put speech1-fr where speech1 was, at x -1, y 2, z 0."
  },
  {
   "rule": 727,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate french the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 727,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate french violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 727,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate french the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 727,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate french speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 728,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in german",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 728,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin german",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 728,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in german",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "I put speech1-de where speech1 was, at x -1, y 2, z 0."
  },
  {
   "rule": 728,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 german",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 729,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate german the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 729,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate german violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 729,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate german the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 729,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate german speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 730,
@@ -14973,7 +14973,7 @@
   "sentence": "translate it in german",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1-en 2-fr 2-de in the scene."
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 730,
@@ -14982,25 +14982,25 @@
   "sentence": "translate it german",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1-en 2-fr 2-de 2 in the scene."
+  "answer": "I put speech1-de 2 where speech1-de was, at x -1, y 2, z 0."
  },
  {
   "rule": 731,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in german",
-  "verdict": "DONE",
-  "why": "",
-  "answer": "I put speech1-en 2-fr 2-de 2 where speech1-en 2-fr 2-de was, at x -1, y 2, z 0."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 731,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin german",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 731,
@@ -15008,125 +15008,125 @@
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in german",
   "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "why": "the reason does not hold: speech1 is a speech segment",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 731,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 german",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: put speech1-de in the scene."
  },
  {
   "rule": 732,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate german the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 732,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate german violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 732,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate german the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 732,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate german speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 733,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in spanish",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 733,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin spanish",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 733,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in spanish",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "I put speech1-es where speech1 was, at x -1, y 2, z 0."
  },
  {
   "rule": 733,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 spanish",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 734,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate spanish the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 734,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate spanish violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 734,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate spanish the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 734,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate spanish speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 735,
@@ -15135,7 +15135,7 @@
   "sentence": "translate it in spanish",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1-en 2-fr 2-de 2-es in the scene."
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 735,
@@ -15144,25 +15144,25 @@
   "sentence": "translate it spanish",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: translated speech1-en 2-fr 2-de 2-es."
+  "answer": "I put speech1-es 2 where speech1-es was, at x -1, y 2, z 0."
  },
  {
   "rule": 736,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in spanish",
-  "verdict": "DONE",
-  "why": "",
-  "answer": "Done: put speech1-en 2-fr 2-de 2-es 2 in the scene."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 736,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin spanish",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 736,
@@ -15170,125 +15170,125 @@
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in spanish",
   "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "why": "the reason does not hold: speech1 is a speech segment",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 736,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 spanish",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "I put speech1-es where speech1 was, at x -1, y 2, z 0."
  },
  {
   "rule": 737,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate spanish the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 737,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate spanish violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 737,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate spanish the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 737,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate spanish speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 738,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in portuguese",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 738,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin portuguese",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 738,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in portuguese",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "I put speech1-pt where speech1 was, at x -1, y 2, z 0."
  },
  {
   "rule": 738,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 portuguese",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 739,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate portuguese the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 739,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate portuguese violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 739,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate portuguese the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 739,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate portuguese speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 740,
@@ -15297,7 +15297,7 @@
   "sentence": "translate it in portuguese",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1-en 2-fr 2-de 2-es 2-pt in the scene."
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 740,
@@ -15306,25 +15306,25 @@
   "sentence": "translate it portuguese",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: translated speech1-en 2-fr 2-de 2-es 2-pt."
+  "answer": "I put speech1-pt 2 where speech1-pt was, at x -1, y 2, z 0."
  },
  {
   "rule": 741,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in portuguese",
-  "verdict": "DONE",
-  "why": "",
-  "answer": "I put speech1-en 2-fr 2-de 2-es 2-pt 2 where speech1-en 2-fr 2-de 2-es 2-pt was, at x -1, y 2, z 0."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 741,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin portuguese",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 741,
@@ -15332,125 +15332,125 @@
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in portuguese",
   "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "why": "the reason does not hold: speech1 is a speech segment",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 741,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 portuguese",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "I put speech1-pt where speech1 was, at x -1, y 2, z 0."
  },
  {
   "rule": 742,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate portuguese the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 742,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate portuguese violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 742,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate portuguese the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 742,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate portuguese speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 743,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in italian",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 743,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin italian",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 743,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in italian",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "I put speech1-it where speech1 was, at x -1, y 2, z 0."
  },
  {
   "rule": 743,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 italian",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 744,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate italian the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 744,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate italian violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 744,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate italian the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 744,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate italian speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 745,
@@ -15459,7 +15459,7 @@
   "sentence": "translate it in italian",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: put speech1-en 2-fr 2-de 2-es 2-pt 2-it in the scene."
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 745,
@@ -15468,25 +15468,25 @@
   "sentence": "translate it italian",
   "verdict": "DONE",
   "why": "",
-  "answer": "Done: translated speech1-en 2-fr 2-de 2-es 2-pt 2-it."
+  "answer": "I put speech1-it 2 where speech1-it was, at x -1, y 2, z 0."
  },
  {
   "rule": 746,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate the violin in italian",
-  "verdict": "DONE",
-  "why": "",
-  "answer": "Done: put speech1-en 2-fr 2-de 2-es 2-pt 2-it 2 in the scene."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 746,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate violin italian",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 746,
@@ -15494,53 +15494,53 @@
   "group": "TranslatedObjects",
   "sentence": "translate the speech1 in italian",
   "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "why": "the reason does not hold: speech1 is a speech segment",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 746,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate speech1 italian",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "I put speech1-it where speech1 was, at x -1, y 2, z 0."
  },
  {
   "rule": 747,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate italian the violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 747,
   "kind": "sound",
   "group": "TranslatedObjects",
   "sentence": "translate italian violin",
-  "verdict": "ERROR",
-  "why": "the refusals of two AIMs joined (a sound is not speech: Speech Scene Editing says so; Speech Object Editing adds that it has no such object)",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "REFUSED",
+  "why": "holds: a sound is not speech, and only speech is translated",
+  "answer": "That is not a speech segment: only speech is translated."
  },
  {
   "rule": 747,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate italian the speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 747,
   "kind": "speech",
   "group": "TranslatedObjects",
   "sentence": "translate italian speech1",
-  "verdict": "ERROR",
-  "why": "the reason does not hold: speech1 is a Basic Speech Object, loaded and in the scene, yet Speech Object Editing says \"no such Basic Speech Object\"",
-  "answer": "I could not do that: speech is translated by Speech Object Editing; no such Basic Speech Object."
+  "verdict": "DONE",
+  "why": "",
+  "answer": "Done: translated speech1."
  },
  {
   "rule": 0,

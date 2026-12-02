@@ -1,0 +1,118 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say translate the violin in english
+say translate violin english
+say translate the speech1 in english
+say translate speech1 english
+say translate english the violin
+say translate english violin
+say translate english the speech1
+say translate english speech1
+say translate it in english
+say translate it english
+say translate the violin in english
+say translate violin english
+say translate the speech1 in english
+say translate speech1 english
+say translate english the violin
+say translate english violin
+say translate english the speech1
+say translate english speech1
+say translate the violin in french
+say translate violin french
+say translate the speech1 in french
+say translate speech1 french
+say translate french the violin
+say translate french violin
+say translate french the speech1
+say translate french speech1
+say translate it in french
+say translate it french
+say translate the violin in french
+say translate violin french
+say translate the speech1 in french
+say translate speech1 french
+say translate french the violin
+say translate french violin
+say translate french the speech1
+say translate french speech1
+say translate the violin in german
+say translate violin german
+say translate the speech1 in german
+say translate speech1 german
+say translate german the violin
+say translate german violin
+say translate german the speech1
+say translate german speech1
+say translate it in german
+say translate it german
+say translate the violin in german
+say translate violin german
+say translate the speech1 in german
+say translate speech1 german
+say translate german the violin
+say translate german violin
+say translate german the speech1
+say translate german speech1
+say translate the violin in spanish
+say translate violin spanish
+say translate the speech1 in spanish
+say translate speech1 spanish
+say translate spanish the violin
+say translate spanish violin
+say translate spanish the speech1
+say translate spanish speech1
+say translate it in spanish
+say translate it spanish
+say translate the violin in spanish
+say translate violin spanish
+say translate the speech1 in spanish
+say translate speech1 spanish
+say translate spanish the violin
+say translate spanish violin
+say translate spanish the speech1
+say translate spanish speech1
+say translate the violin in portuguese
+say translate violin portuguese
+say translate the speech1 in portuguese
+say translate speech1 portuguese
+say translate portuguese the violin
+say translate portuguese violin
+say translate portuguese the speech1
+say translate portuguese speech1
+say translate it in portuguese
+say translate it portuguese
+say translate the violin in portuguese
+say translate violin portuguese
+say translate the speech1 in portuguese
+say translate speech1 portuguese
+say translate portuguese the violin
+say translate portuguese violin
+say translate portuguese the speech1
+say translate portuguese speech1
+say translate the violin in italian
+say translate violin italian
+say translate the speech1 in italian
+say translate speech1 italian
+say translate italian the violin
+say translate italian violin
+say translate italian the speech1
+say translate italian speech1
+say translate it in italian
+say translate it italian
+say translate the violin in italian
+say translate violin italian
+say translate the speech1 in italian
+say translate speech1 italian
+say translate italian the violin
+say translate italian violin
+say translate italian the speech1
+say translate italian speech1

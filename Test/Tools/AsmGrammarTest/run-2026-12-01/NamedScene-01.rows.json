@@ -1,0 +1,56 @@
+[
+ {
+  "rule": 23,
+  "group": "NamedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "please save it scene as x",
+  "command": "{\"UserCommandRQ\": {\"NamedScene\": \"{newname}\"}}"
+ },
+ {
+  "rule": 23,
+  "group": "NamedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "save scene x",
+  "command": "{\"UserCommandRQ\": {\"NamedScene\": \"{newname}\"}}"
+ },
+ {
+  "rule": 24,
+  "group": "NamedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "please save it as x",
+  "command": "{\"UserCommandRQ\": {\"NamedScene\": \"{newname}\"}}"
+ },
+ {
+  "rule": 24,
+  "group": "NamedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "save as x",
+  "command": "{\"UserCommandRQ\": {\"NamedScene\": \"{newname}\"}}"
+ },
+ {
+  "rule": 210,
+  "group": "NamedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the scene's name to x",
+  "command": "{\"UserCommandRQ\": {\"NamedScene\": \"{newname}\"}}"
+ },
+ {
+  "rule": 210,
+  "group": "NamedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "set scene's name x",
+  "command": "{\"UserCommandRQ\": {\"NamedScene\": \"{newname}\"}}"
+ }
+]

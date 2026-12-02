@@ -166,3 +166,94 @@ This is user friendly, it's very attractive and children can use it as well as t
 play with it.
 And this comes with different colors, different shapes. | And this child interface has minimized.
 valid against the schema: valid
+--- 2026-11-24T03:06:24: AMI IS1009c 10:00 +30 s, 150 frames at 5/s, 30.0 s of sound
+run: 417.6 s
+AIMs: 1CAE-AUS-V1.0-I01 Alive; 1CVE-VCD-V1.0-I01 Alive; 1MMC-ASR-V2.5-I02 Alive; 1MMC-SIR-V2.5-I02 Alive; 1OSD-BSS-V1.5-I01 Alive; 1OSD-BVS-V1.5-I01 Alive; 1OSD-FBO-V1.5-I01 Alive; 1OSD-IDR-V1.5-I01 Alive; 1OSD-MED-V1.5-I01 Alive; 1OSD-MSM-V1.5-I01 Alive; 1PAF-FIR-V1.6-I02 Alive
+exceptions/errors of AIMs: 0
+Event Descriptors: 3 scenes: 2 of speech, 1 of pictures
+voices given by SIR: 2
+faces in the MEV: 119; by person: unregistered-2 57, unregistered-1 30, unregistered-3 30, unregistered-4 2
+utterances: 2; with their time: 2; with a speaker: 2; with their words: 2; with a position: 0; voice-face alignments: 0
+texts: Now this is an interface for a remote which a child can use.
+This is user friendly, it's very attractive and children can use it as well as they can
+play with it.
+And this comes with different colors, different shapes. | And this child interface has minimized.
+valid against the schema: valid
+--- 2026-11-25T01:59:58: AMI IS1009c 10:00 +30 s, 150 frames at 5/s, 30.0 s of sound
+run: 416.0 s
+AIMs: 1CAE-AUS-V1.0-I01 Alive; 1CVE-VCD-V1.0-I01 Alive; 1MMC-ASR-V2.5-I02 Alive; 1MMC-SIR-V2.5-I02 Alive; 1OSD-BSS-V1.5-I01 Alive; 1OSD-BVS-V1.5-I01 Alive; 1OSD-FBO-V1.5-I01 Alive; 1OSD-IDR-V1.5-I01 Alive; 1OSD-MED-V1.5-I01 Alive; 1OSD-MSM-V1.5-I01 Alive; 1PAF-FIR-V1.6-I02 Alive
+exceptions/errors of AIMs: 0
+Event Descriptors: 3 scenes: 2 of speech, 1 of pictures
+voices given by SIR: 2
+faces in the MEV: 119; by person: unregistered-2 57, unregistered-1 30, unregistered-3 30, unregistered-4 2
+utterances: 2; with their time: 2; with a speaker: 2; with their words: 2; with a position: 0; voice-face alignments: 0
+texts: Now this is an interface for a remote which a child can use.
+This is user friendly, it's very attractive and children can use it as well as they can
+play with it.
+And this comes with different colors, different shapes. | And this child interface has minimized.
+valid against the schema: valid
+--- 2026-11-27T01:37:27: AMI IS1009c 10:00 +30 s, 150 frames at 5/s, 30.0 s of sound
+run: 314.4 s
+AIMs: 1CAE-AUS-V1.0-I01 Alive; 1CVE-VCD-V1.0-I01 Alive; 1MMC-ASR-V2.5-I02 Alive; 1MMC-SIR-V2.5-I02 Alive; 1OSD-BSS-V1.5-I01 Alive; 1OSD-BVS-V1.5-I01 Alive; 1OSD-FBO-V1.5-I01 Alive; 1OSD-IDR-V1.5-I01 Alive; 1OSD-MED-V1.5-I01 Alive; 1OSD-MSM-V1.5-I01 Alive; 1PAF-FIR-V1.6-I02 Alive
+exceptions/errors of AIMs: 0
+Event Descriptors: 3 scenes: 2 of speech, 1 of pictures
+voices given by SIR: 2
+faces in the MEV: 119; by person: unregistered-2 57, unregistered-1 30, unregistered-3 30, unregistered-4 2
+utterances: 2; with their time: 2; with a speaker: 2; with their words: 2; with a position: 0; voice-face alignments: 0
+texts: Now this is an interface for a remote which a child can use.
+This is user friendly, it's very attractive and children can use it as well as they can
+play with it.
+And this comes with different colors, different shapes. | And this child interface has minimized.
+valid against the schema: valid
+--- 2026-11-29T14:30:20: AMI IS1009c 10:00 +30 s, 150 frames at 5/s, 30.0 s of sound
+run: 378.8 s
+AIMs: 1CAE-AUS-V1.0-I01 Alive; 1CVE-VCD-V1.0-I01 Alive; 1MMC-ASR-V2.5-I02 Alive; 1MMC-SIR-V2.5-I02 Alive; 1OSD-BSS-V1.5-I01 Alive; 1OSD-BVS-V1.5-I01 Alive; 1OSD-FBO-V1.5-I01 Alive; 1OSD-IDR-V1.5-I01 Alive; 1OSD-MED-V1.5-I01 Alive; 1OSD-MSM-V1.5-I01 Alive; 1PAF-FIR-V1.6-I02 Alive
+exceptions/errors of AIMs: 0
+Event Descriptors: 3 scenes: 2 of speech, 1 of pictures
+voices given by SIR: 2
+faces in the MEV: 119; by person: unregistered-2 57, unregistered-1 30, unregistered-3 30, unregistered-4 2
+utterances: 2; with their time: 2; with a speaker: 2; with their words: 2; with a position: 0; voice-face alignments: 0
+texts: Now this is an interface for a remote which a child can use.
+This is user friendly, it's very attractive and children can use it as well as they can
+play with it.
+And this comes with different colors, different shapes. | And this child interface has minimized.
+valid against the schema: valid
+--- 2026-11-29T19:31:13: AMI IS1009c 10:00 +30 s, 150 frames at 5/s, 30.0 s of sound
+run: 227.9 s
+AIMs: 1CAE-AUS-V1.0-I01 Alive; 1CVE-VCD-V1.0-I01 Alive; 1MMC-ASR-V2.5-I02 Alive; 1MMC-SIR-V2.5-I02 Alive; 1OSD-BSS-V1.5-I01 Alive; 1OSD-BVS-V1.5-I01 Alive; 1OSD-FBO-V1.5-I01 Alive; 1OSD-IDR-V1.5-I01 Alive; 1OSD-MED-V1.5-I01 Alive; 1OSD-MSM-V1.5-I01 Alive; 1PAF-FIR-V1.6-I02 Alive
+exceptions/errors of AIMs: 0
+Event Descriptors: 3 scenes: 2 of speech, 1 of pictures
+voices given by SIR: 2
+faces in the MEV: 119; by person: unregistered-2 57, unregistered-1 30, unregistered-3 30, unregistered-4 2
+utterances: 2; with their time: 2; with a speaker: 2; with their words: 2; with a position: 0; voice-face alignments: 0
+texts: Now this is an interface for a remote which a child can use.
+This is user friendly, it's very attractive and children can use it as well as they can
+play with it.
+And this comes with different colors, different shapes. | And this child interface has minimized.
+valid against the schema: valid
+--- 2026-12-01T03:52:23: AMI IS1009c 10:00 +30 s, 150 frames at 5/s, 30.0 s of sound
+run: 336.8 s
+AIMs: 1CAE-AUS-V1.0-I01 Alive; 1CVE-VCD-V1.0-I01 Alive; 1MMC-ASR-V2.5-I02 Alive; 1MMC-SIR-V2.5-I02 Alive; 1OSD-BSS-V1.5-I01 Alive; 1OSD-BVS-V1.5-I01 Alive; 1OSD-FBO-V1.5-I01 Alive; 1OSD-IDR-V1.5-I01 Alive; 1OSD-MED-V1.5-I01 Alive; 1OSD-MSM-V1.5-I01 Alive; 1PAF-FIR-V1.6-I02 Alive
+exceptions/errors of AIMs: 0
+Event Descriptors: 3 scenes: 2 of speech, 1 of pictures
+voices given by SIR: 2
+faces in the MEV: 119; by person: unregistered-2 57, unregistered-1 30, unregistered-3 30, unregistered-4 2
+utterances: 2; with their time: 2; with a speaker: 2; with their words: 2; with a position: 0; voice-face alignments: 0
+texts: Now this is an interface for a remote which a child can use.
+This is user friendly, it's very attractive and children can use it as well as they can
+play with it.
+And this comes with different colors, different shapes. | And this child interface has minimized.
+valid against the schema: valid
+--- 2026-12-02T08:00:07: AMI IS1009c 10:00 +30 s, 150 frames at 5/s, 30.0 s of sound
+run: 230.1 s
+AIMs: 1CAE-AUS-V1.0-I01 Alive; 1CVE-VCD-V1.0-I01 Alive; 1MMC-ASR-V2.5-I02 Alive; 1MMC-SIR-V2.5-I02 Alive; 1OSD-BSS-V1.5-I01 Alive; 1OSD-BVS-V1.5-I01 Alive; 1OSD-FBO-V1.5-I01 Alive; 1OSD-IDR-V1.5-I01 Alive; 1OSD-MED-V1.5-I01 Alive; 1OSD-MSM-V1.5-I01 Alive; 1PAF-FIR-V1.6-I02 Alive
+exceptions/errors of AIMs: 0
+Event Descriptors: 3 scenes: 2 of speech, 1 of pictures
+voices given by SIR: 2
+faces in the MEV: 119; by person: unregistered-2 57, unregistered-1 30, unregistered-3 30, unregistered-4 2
+utterances: 2; with their time: 2; with a speaker: 2; with their words: 2; with a position: 0; voice-face alignments: 0
+texts: Now this is an interface for a remote which a child can use.
+This is user friendly, it's very attractive and children can use it as well as they can
+play with it.
+And this comes with different colors, different shapes. | And this child interface has minimized.
+valid against the schema: valid
