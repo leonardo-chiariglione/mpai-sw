@@ -1,0 +1,317 @@
+[
+ {
+  "rule": 1000,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "give the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1000,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "give the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1001,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "give me the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1001,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "give me the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1002,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "give all the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1002,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "give all the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1003,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "give me all the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1003,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "give me all the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1004,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "list the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1004,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "list the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1005,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "list all the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1005,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "list all the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1006,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "show the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1006,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "show the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1007,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "show me the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1007,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "show me the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1008,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "show all the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1008,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "show all the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1009,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "show me all the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1009,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "show me all the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1010,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "tell me all the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1010,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "tell me all the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1011,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "what are all the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1011,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "what are all the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1012,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "display the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1012,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "display the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1013,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "what are the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1013,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "what are the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1014,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "tell me the properties of violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1014,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "tell me the properties of speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1015,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "describe violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1015,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "describe speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1016,
+  "group": "PropertiesOf",
+  "kind": "sound",
+  "names": null,
+  "form": "full",
+  "sentence": "give the properties of the sound violin",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1017,
+  "group": "PropertiesOf",
+  "kind": "speech",
+  "names": null,
+  "form": "full",
+  "sentence": "give the properties of the speech speech1",
+  "command": "(all the properties of the sound: Context.PropertiesOf)"
+ },
+ {
+  "rule": 1018,
+  "group": "PropertiesOf",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "give the properties of pluto",
+  "command": "(not in the scene: Context.PropertiesOf.NotASound)"
+ }
+]

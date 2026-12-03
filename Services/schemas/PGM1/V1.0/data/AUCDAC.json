@@ -1,5 +1,5 @@
 { "$schema":                   "https://json-schema.org/draft/2020-12/schema",
-  "$id":                       "https://schemas.mpai.community/PGM1/V1.0/data/AUCDAC.json",
+  "$id":                       "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCDAC.json",
   "title":                     "AUC-DAC V1.0",
   "description":               "The Data Type exchanged between A-User Control (AUC) and Domain Access (DAC). It has two modes, told apart by Mode: Request (RQ), sent by AUC to DAC (previously DAC Directive), and Response (RS), sent by DAC to AUC (previously DAC Status). Domain Access provides domain semantics for capture-level grounding and for reasoning, without perception or reasoning of its own. A-User Control drives it at operation level and may ask it to validate the feasibility of an intended behaviour. A failure of an external source is reported so that AUC can decide. Every Request is answered by a Response.",
   "type":                      "object",
@@ -14,7 +14,7 @@
     "UEnvironment":            { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":               { "type": "string", "description": "Identifier of the A-User session." },
     "AUCDACID":                { "type": "string", "description": "Identifier of this Request or Response." },
-    "AUCDACTime":              { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "AUCDACTime":              { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Timeout":                 { "type": "integer", "exclusiveMinimum": 0,
                                  "description": "Request only. The time, in milliseconds from the time of the Request, within which the Response shall be received. When it elapses without a Response, A-User Control treats the Request as not answered and the AIM shall not act on it any more." },
 
@@ -51,8 +51,8 @@
     "Goal":                    { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Request only. Binding as to the objective and the constraints.", "properties": {
       "Objective":             { "type": "string" },
       "Constraints":           { "type": "array", "items": { "type": "string" } },
-      "Condition":             { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":               { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":             { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":               { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "DomainContext":           { "type": "object", "additionalProperties": false, "required": [ "DomainType", "DomainInstance" ], "description": "In a Request: The domain in which interpretation must occur. in a Response: The domain context used.", "properties": {
       "DomainType":            { "type": "string" },
@@ -86,8 +86,8 @@
     "GoalUnderstood":          { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Response only. The goal as the AIM understood it.", "properties": {
       "Objective":             { "type": "string" },
       "Constraints":           { "type": "array", "items": { "type": "string" } },
-      "Condition":             { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":               { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":             { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":               { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "Fulfilment":              { "type": "object", "additionalProperties": false, "description": "Response only. Fulfilment of the requested operations.", "properties": {
       "ResolveAmbiguities":    { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
@@ -110,7 +110,7 @@
       "RequestID":             { "type": "string" },
       "Kind":                  { "type": "string", "enum": [ "transient", "permanent" ] } } } },
 
-    "DataXMData":              { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":              { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":           { "type": "string", "maxLength": 2048 } },
   "allOf":                     [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Instruction", "Exchange", "Goal", "DomainContext" ], "properties": { "RequestID": false, "Outcome": false, "Reason": false, "StorageOutcome": false, "GoalUnderstood": false, "Fulfilment": false, "FeasibilityResult": false, "ServiceFailures": false } } },
   { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Goal": false, "Operations": false, "Serving": false, "Feasibility": false, "Sources": false } } },

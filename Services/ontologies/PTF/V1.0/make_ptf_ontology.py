@@ -19,7 +19,7 @@ AIF = HOST + '/AIF/V3.0/aif#'
 WEB = 'https://mpai.community/standards/mpai-ptf/v1-0/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
 SAT, SET, STT, TOT, CIR = (DT + s + '/' for s in ('security-algorithm-taxonomy', 'security-evidence-taxonomy', 'security-technology-taxonomy', 'trust-operation-taxonomy', 'cryptographic-instance-role-taxonomy'))
-SCH = 'https://schemas.mpai.community/PTF/V1.0/data/'
+SCH = 'https://services.mpai.community/schemas/PTF/V1.0/data/'
 AIFWEB = 'https://mpai.community/standards/mpai-aif/v3-0/'
 CHOICE = 'MPAI choice'
 

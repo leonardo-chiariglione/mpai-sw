@@ -40,12 +40,12 @@ cae:OpenScene a owl:Class ; rdfs:label "Open Scene"@en ; skos:definition "The on
 cae:Version a owl:Class ; rdfs:label "Version"@en ; skos:definition "What an edit makes: every edit of an Object or a Scene is a new version, which has the name of the Object or Scene edited; a deletion removes the Object or Scene with all its versions."@en ; dcterms:source "MPAI choice: named by the Architecture (\"Every edit is a new version\")"@en ;
     skos:closeMatch omc:VersionInfo .
 cae:Wall a owl:Class ; rdfs:label "Wall"@en ; skos:definition "A face of a Right Parallelepiped of a Closed Space - Floor, Ceiling, Front, Back, Left or Right - with its Material, as the Acoustic Profile of a Scene gives it."@en ; dcterms:source "MPAI choice: the Wall of the Acoustic Profile schema"@en ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:Loudness a owl:Class ; rdfs:label "Loudness"@en ; skos:definition "The integrated loudness of a Scene (the programme) or of an Object, in LUFS, as specified by ITU-R BS.1770."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> .
 cae:SoundPressureLevel a owl:Class ; rdfs:label "Sound Pressure Level"@en ; skos:definition "The sound pressure level, in dB SPL, at a listening point - a position and an orientation - computed from the Audio Objects that sound there: the source level of each, the distance and the direction from the source to the listening point, the Directional Patterns of the source and the acoustics of the room; several sources add by energy."@en ; dcterms:source "MPAI choice: M3336 7, a derived Attribute; no Data Type carries a sound pressure level at a position"@en .
 cae:AcousticProfile a owl:Class ; rdfs:label "Acoustic Profile"@en ; skos:definition "Acoustic Profile (CAE-ACP) is data describing the acoustic characteristics of an Object or of a Scene. The Acoustic Profile of an Object includes its frequency range, spectrogram, loudness and directional patterns; the Acoustic Profile of a Scene includes its reflectivity, reverberation, diffusion, absorption and Doppler effect. It enables interoperable analysis, rendering, and interpretation of the acoustic properties of Objects and Scenes. A Data Type that refers to an Acoustic Profile refers to the one it has: the Object part or the Scene part."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
     skos:notation "CAE-ACP" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> ;
     dcterms:requires osd:SimpleTime ;
     dcterms:requires osd:Plot ;
     dcterms:requires osd:Material ;
@@ -53,13 +53,13 @@ cae:AcousticProfile a owl:Class ; rdfs:label "Acoustic Profile"@en ; skos:defini
     dcterms:requires ptf:DataExchangeMetadata .
 cae:ObjectAcousticProfile a owl:Class ; rdfs:label "Acoustic Profile of an Object"@en ; skos:definition "The Acoustic Profile of a Basic Object: its frequency range, spectrogram, loudness and Directional Patterns."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
     rdfs:subClassOf cae:AcousticProfile ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:SceneAcousticProfile a owl:Class ; rdfs:label "Acoustic Profile of a Scene"@en ; skos:definition "The Acoustic Profile of a Basic Scene: its reflectivity, reverberation, diffusion, absorption and Doppler effect."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
     rdfs:subClassOf cae:AcousticProfile ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:AudioSource a owl:Class ; rdfs:label "Audio Source"@en ; skos:definition "A Data Type representing an audio source and its characteristics."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/audio-source/> ;
     skos:notation "CAE-AUS" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AudioSource.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AudioSource.json> ;
     skos:relatedMatch omc:AudioObjectMetadata ;
     dcterms:requires osd:SpaceTime ;
     dcterms:requires osd:Plot ;
@@ -67,12 +67,12 @@ cae:AudioSource a owl:Class ; rdfs:label "Audio Source"@en ; skos:definition "A 
     dcterms:requires ptf:DataExchangeMetadata .
 cae:AudioSceneReference a owl:Class ; rdfs:label "Audio Scene Reference"@en ; skos:definition "A polynomial of a variable - the sine or the cosine of an angle - given as an array of terms, each with its coefficient and exponent."@en ; dcterms:source "MPAI choice: no page; from the schema (\"Polynomial as an array of terms for Model\")"@en ;
     skos:notation "CAE-ASR" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AudioSceneReference.json> ;
     dcterms:requires osd:Time ;
     dcterms:requires ptf:DataExchangeMetadata .
 cae:UserCommand a owl:Class ; rdfs:label "User Command"@en ; skos:definition "User Command (CAE-UCM) is End User’s data enabling editing and control of an Audio or Visual Scene: a request (UserCommandRQ), input to the AIM that executes it, or the response to it (UserCommandRS), output by that AIM under the same UserCommandID. It is one Data Type: exactly one of the two is present. A request specifies navigation, remixing, spatial positioning, change of the features of Objects, substitution, motion, listing, and acoustic environment modifications of Objects and Scenes. Objects and Scenes are identified by the name the User gave them."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
     skos:notation "CAE-UCM" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> ;
     dcterms:requires osd:SimpleTime ;
     dcterms:requires osd:PointOfView ;
     dcterms:requires osd:SpatialAttitude ;
@@ -82,71 +82,71 @@ cae:UserCommand a owl:Class ; rdfs:label "User Command"@en ; skos:definition "Us
     dcterms:requires osd:SpeechObject ;
     dcterms:requires osd:ThreeDModelObject ;
     dcterms:requires osd:VisualObject ;
-    dcterms:requires <https://schemas.mpai.community/TFA/V1.5/data/AudioQualifier.json> ;
-    dcterms:requires <https://schemas.mpai.community/TFA/V1.5/data/SpeechQualifier.json> ;
-    dcterms:requires <https://schemas.mpai.community/TFA/V1.5/data/AnyQualifier.json> ;
+    dcterms:requires <https://services.mpai.community/schemas/TFA/V1.5/data/AudioQualifier.json> ;
+    dcterms:requires <https://services.mpai.community/schemas/TFA/V1.5/data/SpeechQualifier.json> ;
+    dcterms:requires <https://services.mpai.community/schemas/TFA/V1.5/data/AnyQualifier.json> ;
     dcterms:requires ptf:DataExchangeMetadata .
 cae:UserCommandRQ a owl:Class ; rdfs:label "User Command request"@en ; skos:definition "A request (UserCommandRQ): input to the AIM that executes it. Every amount in a request is a number the request carries; Objects and Scenes are identified by the name the User gave them."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
     rdfs:subClassOf cae:UserCommand ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandRS a owl:Class ; rdfs:label "User Command response"@en ; skos:definition "The response (UserCommandRS) to a request, output by the AIM that executed it under the same UserCommandID: how each action of the request was executed."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
     rdfs:subClassOf cae:UserCommand ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:AudioSceneManagement a owl:Class ; rdfs:label "Audio Scene Management"@en ; skos:definition "The Composite AIM that receives User Commands, optionally via a Text/Speech interface; edits Audio Objects, Audio Scenes, Speech Objects and Speech Scenes, as each User Command requests; composes Audio Scenes and Speech Scenes into a Multimodal Scene; answers each User Command with a response that says how each of its actions was executed; renders Objects and Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/scope/> ;
     rdfs:subClassOf aif:CompositeAIM ;
     skos:notation "CAE-ASM" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/AIMs/AudioSceneManager.json> ;
-    dcterms:requires <https://schemas.mpai.community/MMC/V2.5/AIMs/VoiceCommandInterface.json> ;
-    dcterms:requires <https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechObjectEditing.json> ;
-    dcterms:requires <https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechSceneEditing.json> ;
-    dcterms:requires <https://schemas.mpai.community/MMC/V2.5/AIMs/TextAndSpeechTranslation.json> ;
-    dcterms:requires <https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalSceneEditing.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/AIMs/AudioSceneManager.json> ;
+    dcterms:requires <https://services.mpai.community/schemas/MMC/V2.5/AIMs/VoiceCommandInterface.json> ;
+    dcterms:requires <https://services.mpai.community/schemas/MMC/V2.5/AIMs/SpeechObjectEditing.json> ;
+    dcterms:requires <https://services.mpai.community/schemas/MMC/V2.5/AIMs/SpeechSceneEditing.json> ;
+    dcterms:requires <https://services.mpai.community/schemas/MMC/V2.5/AIMs/TextAndSpeechTranslation.json> ;
+    dcterms:requires <https://services.mpai.community/schemas/OSD/V1.5/AIMs/MultimodalSceneEditing.json> .
 cae:AudioObjectEditing a owl:Class ; rdfs:label "Audio Object Editing"@en ; skos:definition "Audio Object Editing (CAE-AOE) edits the open Audio Object as a User Command requests, shall change only the features that the User Command schema lists, and shall output the open Audio Object and the response to the User Command."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/scope/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "CAE-AOE" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/AIMs/AudioObjectEditing.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/AIMs/AudioObjectEditing.json> .
 cae:AudioSceneEditing a owl:Class ; rdfs:label "Audio Scene Editing"@en ; skos:definition "Audio Scene Editing (CAE-ASE) composes and edits the open Audio Scene as a User Command requests, shall add, move, change and remove Audio Objects in it at the positions and orientations the User Command gives as numbers, and shall output the open Audio Scene Descriptors and the response to the User Command."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/scope/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "CAE-ASE" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/AIMs/AudioSceneEditing.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/AIMs/AudioSceneEditing.json> .
 cae:AcousticEnvironmentAnalysis a owl:Class ; rdfs:label "Acoustic Environment Analysis"@en ; skos:definition "The Acoustic Environment Analysis (CAE‑AEA) AI Module derives an Acoustic Profile describing the environmental acoustic characteristics of an audio scene from its Audio Scene Descriptors by Inferring reflectivity and reverberation characteristics of the environment Estimating diffusion and absorption properties Determining environmental acoustic conditions affecting sound propagation Producing a new Acoustic Profile of the scene The module is analytical and generative, producing environmental descriptors rather than modifying existing ones."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/acoustic-environment-analysis/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "CAE-AEA" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/AIMs/AcousticEnvironmentAnalysis.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/AIMs/AcousticEnvironmentAnalysis.json> .
 cae:AudioSegmentation a owl:Class ; rdfs:label "Audio Segmentation"@en ; skos:definition "The Audio Segmentation (CAE-AUS) AIM provides the speech segments that correspond to the different speakers of an input utterance, the start and end times of the segments and the Speech Overlap of each segment: it receives the Speech File, identifies the Speech Time, extracts the target Speech Objects and detects the Speech Overlap. Each Speech Object includes a Speaker Turn, i.e., one or more adjacent utterances from the same Speaker."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-segmentation/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "CAE-AUS" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/AIMs/AudioSegmentation.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/AIMs/AudioSegmentation.json> .
 cae:AudioObjectAcquisition a owl:Class ; rdfs:label "Audio Object Acquisition"@en ; skos:definition "Audio Object Acquisition (CAE-AOA) specifies the UA Unit that acquires Audio Objects. Audio Object Acquisition captures audio at 48 kHz. A captured sound is a single sound: what it captures is a Basic Audio Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-object-acquisition/> ;
     rdfs:subClassOf cae:AcquisitionUnit ;
     skos:notation "CAE-AOA" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectAcquisition.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/Units/AudioObjectAcquisition.json> ;
     skos:relatedMatch omc:AudioCapture .
 cae:AudioObjectDelivery a owl:Class ; rdfs:label "Audio Object Delivery"@en ; skos:definition "The UA Unit that delivers Audio Objects and Audio Scene Descriptors (Scope). Audio Object Delivery plays: a Basic Audio Object as it is or, when it states a User Point of View, heard from there, its Directional Patterns counting; an Audio Object as a Scene of its Basic Audio Objects, heard from its User Point of View; a Basic Audio Scene Descriptors or an Audio Scene Descriptors by Spatial Rendering from its User Point of View – each member from its own, if it has one: each source attenuated by distance and air, weighted by its Directional Patterns, and placed by direction, binaurally or on a loudspeaker layout."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/ai-modules/audio-object-delivery/> ;
     rdfs:subClassOf cae:DeliveryUnit ;
     skos:notation "CAE-AOD" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectDelivery.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/Units/AudioObjectDelivery.json> .
 cae:UserCommandAction a owl:Class ; rdfs:label "User Command Action"@en ; skos:definition "An action of a User Command request, which the response reports."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:CommandOutcome a owl:Class ; rdfs:label "Command Outcome"@en ; skos:definition "How a User Command request as a whole was executed."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ActionOutcome a owl:Class ; rdfs:label "Action Outcome"@en ; skos:definition "How one action of a User Command request was executed."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKind a owl:Class ; rdfs:label "Listed Kind"@en ; skos:definition "A kind of what a User Command lists."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ChannelCount a owl:Class ; rdfs:label "Channel Count"@en ; skos:definition "The number of loudspeaker channels of a Multichannel rendering of a Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> ;
     skos:relatedMatch omc:AudioChannel .
 cae:WallFace a owl:Class ; rdfs:label "Wall Face"@en ; skos:definition "Which face of a Right Parallelepiped of a Closed Space a Wall is."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:ObjectAcousticFeature a owl:Class ; rdfs:label "Acoustic feature of an Object"@en ; skos:definition "What the Acoustic Profile of an Object gives."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:SceneAcousticFeature a owl:Class ; rdfs:label "Acoustic feature of a Scene"@en ; skos:definition "What the Acoustic Profile of a Scene gives."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:ReverberationTime a owl:Class ; rdfs:label "Reverberation Time"@en ; skos:definition "The time for the sound energy of a Scene to decay by 60 dB, measured over a decay of 60, 30 or 20 dB."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:PolynomialVariable a owl:Class ; rdfs:label "Polynomial Variable"@en ; skos:definition "The variable of the polynomial of an Audio Scene Reference."@en ; dcterms:source "MPAI choice: no page; from the schema"@en ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AudioSceneReference.json> .
 
 cae:represents a owl:ObjectProperty ; rdfs:label "represents"@en ; skos:definition "An Audio Scene is the digital representation of a sound field for a defined region of Space and interval of Time."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
     rdfs:domain cae:AudioScene ;
@@ -213,126 +213,126 @@ cae:AudioSceneManagement dcterms:hasPart cae:AudioObjectEditing .
 cae:AudioSceneManagement dcterms:hasPart cae:AudioSceneEditing .
 
 cae:UserCommandActionUserPoV a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "UserPoV"@en ; skos:notation "UserPoV" ; skos:definition "The value \"UserPoV\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionLUFS a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "LUFS"@en ; skos:notation "LUFS" ; skos:definition "The value \"LUFS\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionRevokedUserCommandID a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "RevokedUserCommandID"@en ; skos:notation "RevokedUserCommandID" ; skos:definition "The value \"RevokedUserCommandID\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionAcquiredObject a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "AcquiredObject"@en ; skos:notation "AcquiredObject" ; skos:definition "The value \"AcquiredObject\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionDeliveredObject a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "DeliveredObject"@en ; skos:notation "DeliveredObject" ; skos:definition "The value \"DeliveredObject\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionAddedObjects a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "AddedObjects"@en ; skos:notation "AddedObjects" ; skos:definition "The value \"AddedObjects\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionRemovedObjects a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "RemovedObjects"@en ; skos:notation "RemovedObjects" ; skos:definition "The value \"RemovedObjects\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionDeletedObjects a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "DeletedObjects"@en ; skos:notation "DeletedObjects" ; skos:definition "The value \"DeletedObjects\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionMovedObjects a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "MovedObjects"@en ; skos:notation "MovedObjects" ; skos:definition "The value \"MovedObjects\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionChangedObjects a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "ChangedObjects"@en ; skos:notation "ChangedObjects" ; skos:definition "The value \"ChangedObjects\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionModifiedObjects a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "ModifiedObjects"@en ; skos:notation "ModifiedObjects" ; skos:definition "The value \"ModifiedObjects\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionClosedSpace a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "ClosedSpace"@en ; skos:notation "ClosedSpace" ; skos:definition "The value \"ClosedSpace\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionModifiedScene a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "ModifiedScene"@en ; skos:notation "ModifiedScene" ; skos:definition "The value \"ModifiedScene\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionTranslatedObjects a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "TranslatedObjects"@en ; skos:notation "TranslatedObjects" ; skos:definition "The value \"TranslatedObjects\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionListedObjects a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "ListedObjects"@en ; skos:notation "ListedObjects" ; skos:definition "The value \"ListedObjects\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionNewScene a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "NewScene"@en ; skos:notation "NewScene" ; skos:definition "The value \"NewScene\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionOpenedScene a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "OpenedScene"@en ; skos:notation "OpenedScene" ; skos:definition "The value \"OpenedScene\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionNamedScene a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "NamedScene"@en ; skos:notation "NamedScene" ; skos:definition "The value \"NamedScene\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:UserCommandActionClosedScene a owl:NamedIndividual, cae:UserCommandAction ; rdfs:label "ClosedScene"@en ; skos:notation "ClosedScene" ; skos:definition "The value \"ClosedScene\" of User Command Action."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:CommandOutcomeDone a owl:NamedIndividual, cae:CommandOutcome ; rdfs:label "Done"@en ; skos:notation "Done" ; skos:definition "The value \"Done\" of Command Outcome."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:CommandOutcomePartly a owl:NamedIndividual, cae:CommandOutcome ; rdfs:label "Partly"@en ; skos:notation "Partly" ; skos:definition "The value \"Partly\" of Command Outcome."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:CommandOutcomeFailed a owl:NamedIndividual, cae:CommandOutcome ; rdfs:label "Failed"@en ; skos:notation "Failed" ; skos:definition "The value \"Failed\" of Command Outcome."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:CommandOutcomeIgnored a owl:NamedIndividual, cae:CommandOutcome ; rdfs:label "Ignored"@en ; skos:notation "Ignored" ; skos:definition "The value \"Ignored\" of Command Outcome."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ActionOutcomeDone a owl:NamedIndividual, cae:ActionOutcome ; rdfs:label "Done"@en ; skos:notation "Done" ; skos:definition "The value \"Done\" of Action Outcome."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ActionOutcomeFailed a owl:NamedIndividual, cae:ActionOutcome ; rdfs:label "Failed"@en ; skos:notation "Failed" ; skos:definition "The value \"Failed\" of Action Outcome."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ActionOutcomeNotSupported a owl:NamedIndividual, cae:ActionOutcome ; rdfs:label "NotSupported"@en ; skos:notation "NotSupported" ; skos:definition "The value \"NotSupported\" of Action Outcome."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindAudioObject a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Audio Object"@en ; skos:notation "Audio Object" ; skos:definition "The value \"Audio Object\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindBasicAudioObject a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Basic Audio Object"@en ; skos:notation "Basic Audio Object" ; skos:definition "The value \"Basic Audio Object\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindSpeechObject a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Speech Object"@en ; skos:notation "Speech Object" ; skos:definition "The value \"Speech Object\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindBasicSpeechObject a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Basic Speech Object"@en ; skos:notation "Basic Speech Object" ; skos:definition "The value \"Basic Speech Object\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindAudioScene a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Audio Scene"@en ; skos:notation "Audio Scene" ; skos:definition "The value \"Audio Scene\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindSpeechScene a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Speech Scene"@en ; skos:notation "Speech Scene" ; skos:definition "The value \"Speech Scene\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindMultimodalScene a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Multimodal Scene"@en ; skos:notation "Multimodal Scene" ; skos:definition "The value \"Multimodal Scene\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindAcousticProfile a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Acoustic Profile"@en ; skos:notation "Acoustic Profile" ; skos:definition "The value \"Acoustic Profile\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindListener a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Listener"@en ; skos:notation "Listener" ; skos:definition "The value \"Listener\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> ;
     skos:relatedMatch cae:UserPointOfView .
 cae:ListedKindClosedSpace a owl:NamedIndividual, cae:ListedKind ; rdfs:label "Closed Space"@en ; skos:notation "Closed Space" ; skos:definition "The value \"Closed Space\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ListedKindAll a owl:NamedIndividual, cae:ListedKind ; rdfs:label "All"@en ; skos:notation "All" ; skos:definition "The value \"All\" of Listed Kind."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ChannelCount4 a owl:NamedIndividual, cae:ChannelCount ; rdfs:label "4"@en ; skos:notation "4" ; skos:definition "The value \"4\" of Channel Count."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ChannelCount6 a owl:NamedIndividual, cae:ChannelCount ; rdfs:label "6"@en ; skos:notation "6" ; skos:definition "The value \"6\" of Channel Count."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:ChannelCount8 a owl:NamedIndividual, cae:ChannelCount ; rdfs:label "8"@en ; skos:notation "8" ; skos:definition "The value \"8\" of Channel Count."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/user-command/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json> .
 cae:WallFaceFloor a owl:NamedIndividual, cae:WallFace ; rdfs:label "Floor"@en ; skos:notation "Floor" ; skos:definition "The value \"Floor\" of Wall Face."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:WallFaceCeiling a owl:NamedIndividual, cae:WallFace ; rdfs:label "Ceiling"@en ; skos:notation "Ceiling" ; skos:definition "The value \"Ceiling\" of Wall Face."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:WallFaceFront a owl:NamedIndividual, cae:WallFace ; rdfs:label "Front"@en ; skos:notation "Front" ; skos:definition "The value \"Front\" of Wall Face."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:WallFaceBack a owl:NamedIndividual, cae:WallFace ; rdfs:label "Back"@en ; skos:notation "Back" ; skos:definition "The value \"Back\" of Wall Face."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:WallFaceLeft a owl:NamedIndividual, cae:WallFace ; rdfs:label "Left"@en ; skos:notation "Left" ; skos:definition "The value \"Left\" of Wall Face."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:WallFaceRight a owl:NamedIndividual, cae:WallFace ; rdfs:label "Right"@en ; skos:notation "Right" ; skos:definition "The value \"Right\" of Wall Face."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:ObjectAcousticFeatureFrequencyRange a owl:NamedIndividual, cae:ObjectAcousticFeature ; rdfs:label "Frequency range"@en ; skos:notation "Frequency range" ; skos:definition "The value \"Frequency range\" of Acoustic feature of an Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:ObjectAcousticFeatureSpectrogram a owl:NamedIndividual, cae:ObjectAcousticFeature ; rdfs:label "Spectrogram"@en ; skos:notation "Spectrogram" ; skos:definition "The value \"Spectrogram\" of Acoustic feature of an Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:ObjectAcousticFeatureLoudness a owl:NamedIndividual, cae:ObjectAcousticFeature ; rdfs:label "Loudness"@en ; skos:notation "Loudness" ; skos:definition "The value \"Loudness\" of Acoustic feature of an Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:ObjectAcousticFeatureDirectionalPatterns a owl:NamedIndividual, cae:ObjectAcousticFeature ; rdfs:label "Directional Patterns"@en ; skos:notation "Directional Patterns" ; skos:definition "The value \"Directional Patterns\" of Acoustic feature of an Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:SceneAcousticFeatureReflectivity a owl:NamedIndividual, cae:SceneAcousticFeature ; rdfs:label "Reflectivity"@en ; skos:notation "Reflectivity" ; skos:definition "The value \"Reflectivity\" of Acoustic feature of a Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:SceneAcousticFeatureReverberation a owl:NamedIndividual, cae:SceneAcousticFeature ; rdfs:label "Reverberation"@en ; skos:notation "Reverberation" ; skos:definition "The value \"Reverberation\" of Acoustic feature of a Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:SceneAcousticFeatureDiffusion a owl:NamedIndividual, cae:SceneAcousticFeature ; rdfs:label "Diffusion"@en ; skos:notation "Diffusion" ; skos:definition "The value \"Diffusion\" of Acoustic feature of a Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:SceneAcousticFeatureAbsorption a owl:NamedIndividual, cae:SceneAcousticFeature ; rdfs:label "Absorption"@en ; skos:notation "Absorption" ; skos:definition "The value \"Absorption\" of Acoustic feature of a Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:SceneAcousticFeatureDoppler a owl:NamedIndividual, cae:SceneAcousticFeature ; rdfs:label "Doppler"@en ; skos:notation "Doppler" ; skos:definition "The value \"Doppler\" of Acoustic feature of a Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:ReverberationTimeRT60 a owl:NamedIndividual, cae:ReverberationTime ; rdfs:label "RT60"@en ; skos:notation "RT60" ; skos:definition "The value \"RT60\" of Reverberation Time."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:ReverberationTimeRT30 a owl:NamedIndividual, cae:ReverberationTime ; rdfs:label "RT30"@en ; skos:notation "RT30" ; skos:definition "The value \"RT30\" of Reverberation Time."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:ReverberationTimeRT20 a owl:NamedIndividual, cae:ReverberationTime ; rdfs:label "RT20"@en ; skos:notation "RT20" ; skos:definition "The value \"RT20\" of Reverberation Time."@en ; dcterms:source <https://mpai.community/standards/mpai-cae/asm/v1-0/data-types/acoustic-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json> .
 cae:PolynomialVariableAngleSine a owl:NamedIndividual, cae:PolynomialVariable ; rdfs:label "AngleSine"@en ; skos:notation "AngleSine" ; skos:definition "The value \"AngleSine\" of Polynomial Variable."@en ; dcterms:source "MPAI choice: no page; from the schema"@en ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AudioSceneReference.json> .
 cae:PolynomialVariableAngleCosine a owl:NamedIndividual, cae:PolynomialVariable ; rdfs:label "AngleCosine"@en ; skos:notation "AngleCosine" ; skos:definition "The value \"AngleCosine\" of Polynomial Variable."@en ; dcterms:source "MPAI choice: no page; from the schema"@en ;
-    rdfs:seeAlso <https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CAE3/V1.0/data/AudioSceneReference.json> .
 
 osd:BasicAudioObject skos:relatedMatch omc:Audio .
 osd:AudioObject skos:relatedMatch omc:AudioObject .

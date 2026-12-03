@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json",
+  "$id":                    "https://services.mpai.community/schemas/MAS/V1.1/data/AIMDescription.json",
   "title":                  "AIM Description V1.1",
   "type":                   "object",
   "required":               [ "Header", "Identifier", "Ports" ],
@@ -32,5 +32,5 @@
       "Type":               { "type": "string", "enum": [ "Specification", "Manual", "Tutorial", "Video" ] },
       "URI":                { "type": "string", "format": "uri" } } } },
 
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048, "description": "Descriptive Metadata." } } }

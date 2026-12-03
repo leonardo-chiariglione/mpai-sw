@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/OSD/V1.5/data/TemporalCue.json",
+  "$id":                  "https://services.mpai.community/schemas/OSD/V1.5/data/TemporalCue.json",
   "title":                "Temporal Cue V1.5",
   "description":          "Represents a time-related signal aligned with SimpleTime",
   "type":                 "object",
@@ -11,11 +11,11 @@
     "MInstanceID":        { "type": "string" },
     "EnvironmentID":      { "type": "string" },
     "TemporalCueID":      { "type": "string" },
-    "TemporalCueTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "TemporalCueTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "CueType":            { "description": "Nature of the temporal cue", "type": "string", "enum": ["absolute", "relative", "keyword", "range"] },
 
-    "SimpleTimeRef":      { "description": "Reference to SimpleTime structure for absolute or range cues", "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "SimpleTimeRef":      { "description": "Reference to SimpleTime structure for absolute or range cues", "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "RelativeExpression": { "type": "string", "pattern": "^(\\+\\d+[smhd]|in \\d+ (seconds|minutes|hours|days))$",
                             "description": "Relative time (e.g., '+2h', 'in 3 days')" },
@@ -24,7 +24,7 @@
 
     "Confidence":         { "description": "Confidence in temp cue interpret. ", "type": "number", "minimum": 0, "maximum": 1 },
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "type": "string", "maxLength": 2048 } },
 
   "oneOf": [

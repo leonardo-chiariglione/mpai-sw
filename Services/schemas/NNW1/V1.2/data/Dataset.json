@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/NNW1/V1.2/data/Dataset.json",
+  "$id":                  "https://services.mpai.community/schemas/NNW1/V1.2/data/Dataset.json",
   "title":                "Dataset V1.2",
   "description":          "A dataset, for training or for testing a Module: the role is the port.",
   "type":                 "object",
@@ -11,10 +11,10 @@
     "MInstanceID":        { "type": "string" },
     "UEnvironmentID":     { "type": "string" },
     "DatasetID":          { "type": "string", "minLength": 1 },
-    "DatasetTime":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "DatasetTime":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "DatasetData":        { "type": "string", "contentEncoding": "base64",
                             "description": "The dataset, as bytes encoded in base64." },
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

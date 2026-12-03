@@ -16,33 +16,33 @@
 
 cve:VisualProfile a owl:Class ; rdfs:label "Visual Profile"@en ; skos:definition "Visual Profile (CVE-VSP): How an Object or a Scene looks, as the Acoustic Profile says how it sounds. An Object’s: its colour, metalness, roughness, transparency and emission – what it looks like wherever it is (#/$defs/Object). A Scene’s: its light sources, its ambient light and its atmosphere – what the space does to what is seen in it (#/$defs/Scene). A Data Type refers to the one it has. Like the Acoustic Profile, it belongs to Basic Objects and Basic Scenes."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/> ;
     skos:notation "CVE-VSP" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json> ;
     skos:exactMatch osd:VisualProfile ;
     skos:relatedMatch cae:AcousticProfile .
 cve:ObjectVisualProfile a owl:Class ; rdfs:label "Visual Profile of an Object"@en ; skos:definition "How an Object looks wherever it is: its colour under white light, its metalness, its roughness, its transparency and the light it emits."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/> ;
     rdfs:subClassOf cve:VisualProfile ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Object> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Object> ;
     skos:closeMatch x3d:PhysicalMaterial .
 cve:SceneVisualProfile a owl:Class ; rdfs:label "Visual Profile of a Scene"@en ; skos:definition "What the space does to what is seen in it: its Light Sources, its ambient light and its atmosphere."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/> ;
     rdfs:subClassOf cve:VisualProfile ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Scene> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Scene> .
 cve:LightSource a owl:Class ; rdfs:label "Light Source"@en ; skos:definition "A Data Type representing a light source and its characteristics."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/data-types/light-source/> ;
     skos:notation "CVE-LTS" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/LightSource.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/LightSource.json> ;
     skos:closeMatch x3d:X3DLightNode .
 cve:ColourObject a owl:Class ; rdfs:label "Colour Object"@en ; skos:definition "The representation of colour information with added optional Qualifier."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/data-types/colour-object/> ;
     rdfs:subClassOf osd:DataObject ;
     skos:notation "CVE-CLO" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/ColourObject.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/ColourObject.json> ;
     skos:relatedMatch x3d:Color .
 cve:AmbientLight a owl:Class ; rdfs:label "Ambient Light"@en ; skos:definition "The light reaching every point of a Scene from no particular direction, with its colour and its illuminance (in lux)."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Scene> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Scene> ;
     skos:relatedMatch x3d:ambientIntensity .
 cve:Atmosphere a owl:Class ; rdfs:label "Atmosphere"@en ; skos:definition "What the air of a Scene does to the light: the distance (in metres) at which an object can still be seen and the colour of the fog."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Scene> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Scene> ;
     skos:closeMatch x3d:Fog .
 cve:Emission a owl:Class ; rdfs:label "Emission"@en ; skos:definition "The light an Object itself gives, with its colour and its luminance (in candela per square metre)."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/definitions/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Object> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Object> ;
     skos:relatedMatch x3d:emissiveColor .
 cve:SceneChange a owl:Class ; rdfs:label "Scene Change"@en ; skos:definition "The time at which a video frame is sufficiently different from the preceding ones to signal a change of scene."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/definitions/> .
 cve:Taxonomy a owl:Class ; rdfs:label "Taxonomy"@en ; skos:definition "A hierarchical classification of objects, against which a Visual Instance Identifier identifies a Visual Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/definitions/> .
@@ -51,43 +51,43 @@ cve:VisualInstanceIdentifier a owl:Class ; rdfs:label "Visual Instance Identifie
 cve:VisualObjectAcquisition a owl:Class ; rdfs:label "Visual Object Acquisition"@en ; skos:definition "The Unit that acquires Visual Objects from the real world and provides them, and the Scene Descriptors of what it acquires: a camera gives a Basic Visual Object, a source on a disk or a network a Basic or a full Visual Object, and Basic or full Scene Descriptors. It is not an AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-acquisition/> ;
     rdfs:subClassOf unt:AcquisitionUnit ;
     skos:notation "CVE-VOA" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/Units/VisualObjectAcquisition.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/Units/VisualObjectAcquisition.json> .
 cve:VisualObjectDelivery a owl:Class ; rdfs:label "Visual Object Delivery"@en ; skos:definition "The Unit that delivers Visual Objects, and the Scene Descriptors, to the real world through a display, and may write or send them to a disk or a network, Basic or full. It is not an AIM."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-delivery/> ;
     rdfs:subClassOf unt:DeliveryUnit ;
     skos:notation "CVE-VOD" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/Units/VisualObjectDelivery.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/Units/VisualObjectDelivery.json> .
 cve:DirectVisualIdentification a owl:Class ; rdfs:label "Direct Visual Identification"@en ; skos:definition "The Direct Visual Identification (CVE-DVI) AIM receives a Visual Object and produces a Taxonomy-based identifier of an input Visual Object using the Point of View of a human body pointing to the Visual Object: Receives Visual Object An individual Visual Object or a Visual Object containing individual Visual Objects. Produces Visual Visual ID That identifies the Visual Object or a Visual Object contained in the input Visual Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/direct-visual-identification/> ;
     rdfs:subClassOf aif:CompositeAIM ;
     skos:notation "CVE-DVI" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/AIMs/DirectVisualIdentification.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/AIMs/DirectVisualIdentification.json> .
 cve:VisualChangeDetection a owl:Class ; rdfs:label "Visual Change Detection"@en ; skos:definition "Visual Change Detection (CVE-VCD) receives a Visual Object, detects scene cuts/transitions, and produces as output, for each scene change, the first changed image and the time of change: Receives Basic Visual Object (OSD-BVO) The video. Detects Scene cuts/transitions In the input video at a time a video frame is sufficiently different from preceding ones to signal a change. Produces Basic Visual Object (OSD-BVO) The first changed image of each scene, set by external parameters. Each image carries its time and the time of the last frame before the change."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-change-detection/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "CVE-VCD" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/AIMs/VisualChangeDetection.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualChangeDetection.json> .
 cve:VisualDirectionIdentification a owl:Class ; rdfs:label "Visual Direction Identification"@en ; skos:definition "The Visual Direction Identification (CVE-VDI) AIM identifies the Point of View signaled by the index finger or a human body in a space described by Basic Visual Scene Descriptors: Receives Basic Visual Scene Descriptors The Descriptors of the Visual Scene Body Descriptors The Descriptors of a Body. Produces Point of View The direction of a line traversing a point of the forefinger of the Entity."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-direction-identification/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "CVE-VDI" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/AIMs/VisualDirectionIdentification.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualDirectionIdentification.json> .
 cve:VisualInstanceIdentification a owl:Class ; rdfs:label "Visual Instance Identification"@en ; skos:definition "The Visual Instance Identification (CVE-VII) AIM receives a Visual Object provides the identifier of the Visual Object based on a Taxonomy: Receives Visual Object To be identified. Produces An Instance ID Identifying an element of a set of Visual Objects belonging to a level in a taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-instance-identification/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "CVE-VII" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/AIMs/VisualInstanceIdentification.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualInstanceIdentification.json> .
 cve:VisualObjectIdentification a owl:Class ; rdfs:label "Visual Object Identification"@en ; skos:definition "The Visual Object Identification (CVE-VOI) AIM produces the Identifier, based on a Taxonomy, of a Visual Object of a Visual Scene, described by its Basic Visual Scene Descriptors, that is crossed by a Point of View: Receives Basic Visual Scene Descriptors The Descriptors of the Visual Scene. Visual Objects The Objects in the Scene. Body Descriptors Descriptors of the Body indicating the object. Produces Visual Instance ID Identifying a Visual Object in the Scene that belongs to some level in a taxonomy."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-identification/> ;
     rdfs:subClassOf aif:CompositeAIM ;
     skos:notation "CVE-VOI" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/AIMs/VisualObjectIdentification.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualObjectIdentification.json> .
 cve:VisualObjectIdentificationByBody a owl:Class ; rdfs:label "Visual Object Identification by Body"@en ; skos:definition "The Visual Object Identification by Body (CVE-VOB) AIM receives a Visual Scene described by its Basic Visual Scene Descriptors and two Visual Objects – a Body Object and a generic Visual Object. The CVE-VOB AIM finds the Point of View indicated by the index finger of the Body Object and produces the Identifier – based on a Taxonomy – of the generic Visual Object that is crossed by the Point of View: Receives Visual Object Known to be a Body Object. Visual Object A generic Visual Object to be identified. Basic Visual Scene Descriptors Descriptors of the Visual Scene that includes the two Visual Objects. Processes Body Object To identify the Visual Body’s index finger."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-identification-by-body/> ;
     rdfs:subClassOf aif:CompositeAIM ;
     skos:notation "CVE-VOB" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/AIMs/VisualObjectIdentificationByBody.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualObjectIdentificationByBody.json> .
 cve:VisualSceneObjectIdentification a owl:Class ; rdfs:label "Visual Scene Object Identification"@en ; skos:definition "The Visual Scene Object Identification (CVE-VSI) AIM types the Visual Objects of a Visual Scene. For each Visual Object of the Basic Visual Scene it finds out whether the object has a face, tags the Visual Object Type of the object’s Visual Qualifier – Face if a face is detected, Object otherwise – and provides the re-qualified Basic Visual Object. Face Recognition and Visual Instance Identification each act on their own type. Receives Visual Scene Descriptors The Basic Visual Scene whose Visual Objects are to be typed. Processes Visual Object Each Visual Object of the Scene, for the presence of a face."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-scene-object-identification/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "CVE-VSI" ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/AIMs/VisualSceneObjectIdentification.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualSceneObjectIdentification.json> .
 cve:LightSourceType a owl:Class ; rdfs:label "Light Source Type"@en ; skos:definition "The kind of a Light Source."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/data-types/light-source/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/LightSource.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/LightSource.json> .
 cve:SurfaceProperty a owl:Class ; rdfs:label "Surface Property"@en ; skos:definition "What the Visual Profile of an Object states of its surface."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Object> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Object> .
 cve:VisualObjectType a owl:Class ; rdfs:label "Visual Object Type"@en ; skos:definition "The type Visual Scene Object Identification tags in the Visual Qualifier of a Visual Object."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-scene-object-identification/> .
 
 cve:profileOf a owl:ObjectProperty ; rdfs:label "is the Visual Profile of"@en ; skos:definition "Like the Acoustic Profile, the Visual Profile belongs to Basic Objects and Basic Scenes: a Data Type refers to the one it has."@en ; dcterms:source <https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/> ;

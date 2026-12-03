@@ -1,6 +1,6 @@
 {
   "$schema":                        "https://json-schema.org/draft/2020-12/schema",
-  "$id":                            "https://schemas.mpai.community/TFA/V1.5/data/MedicalImagingQualifier.json",
+  "$id":                            "https://services.mpai.community/schemas/TFA/V1.5/data/MedicalImagingQualifier.json",
   "title":                          "Medical Imaging Qualifier V1.5",
   "description":                    "Specifies Sub-Types, Formats, and Attributes of medical imaging data.",
   "type":                           "object",
@@ -13,7 +13,7 @@
     "MInstanceID":                  { "type": "string" },
     "UEnvironmentID":               { "type": "string" },
     "MedicalImagingQualID":         { "type": "string" },
-    "MedicalImagingQualTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "MedicalImagingQualTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SubTypes":                     { "type": "object", "additionalProperties": false, "required": [ "SubType" ], "properties": {
       "SubTypeGroup":               { "type": "string", "description": "The group the Sub-Type belongs to.", "enum": [ "X-Ray", "ComputedTomography", "MagneticResonanceImaging", "Ultrasound", "NuclearMedicine", "OpticalImaging" ] },
@@ -85,5 +85,5 @@
       "LabelSet": { "type": "string", "description": "The name of the label set, when the Coding System is DatasetLabelSet (a data set's own labels, e.g. NIH ChestX-ray14)." },
       "Where": { "type": "object", "additionalProperties": false, "description": "Where in the image: a region (pixels, from the top-left corner) and, for a volume or a series, the slice or the frame.", "properties": { "X": { "type": "number" }, "Y": { "type": "number" }, "Width": { "type": "number", "minimum": 0 }, "Height": { "type": "number", "minimum": 0 }, "Slice": { "type": "integer", "minimum": 0 }, "Frame": { "type": "integer", "minimum": 0 } } } } } },
 
-    "DataXMData":                   { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                   { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                { "type": "string", "maxLength": 2048 } } }

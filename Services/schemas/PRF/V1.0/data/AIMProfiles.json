@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/PRF/V1.0/data/AIMProfiles.json",
+  "$id":                    "https://services.mpai.community/schemas/PRF/V1.0/data/AIMProfiles.json",
   "title":                  "AIMProfiles",
   "type":                   "object",
   "properties":             {

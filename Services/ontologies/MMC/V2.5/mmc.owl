@@ -13,7 +13,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-to-text-translation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-TTT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/TextToTextTranslation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/TextToTextTranslation.json"/>
     <skos:relatedMatch rdf:resource="http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#Translation"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#TextAndSpeechTranslation">
@@ -22,7 +22,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-and-speech-translation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-TST</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/TextAndSpeechTranslation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/TextAndSpeechTranslation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateTermHopefulOptimistic">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateTerm"/>
@@ -46,7 +46,7 @@
     <rdfs:label xml:lang="en">ID Recognition Context</rdfs:label>
     <skos:definition xml:lang="en">ID Recognition Context specifies the set of formally identified conditions under which identity recognition evidence (e.g. face, speech, voiceprint) is observed, interpreted, and reconciled. ID Recognition Context is used to constrain identity association and reconciliation decisions by explicitly delimiting where, when, and under which recognition-relevant conditions identity hypotheses are considered applicable.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/id-recognition-context/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/IDRecognitionContext.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/IDRecognitionContext.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermHelpless">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -152,7 +152,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/answer-to-question-module/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-AQM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/AnswerToQuestionModule.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/AnswerToQuestionModule.json"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Answer"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTermContent">
@@ -176,7 +176,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-question-answering/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-MQA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/MultimodalQuestionAnswering.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/MultimodalQuestionAnswering.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#AudioSegmentation">
     <rdfs:label xml:lang="en">Audio Segmentation</rdfs:label>
@@ -222,7 +222,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-object-editing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-SOE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechObjectEditing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/SpeechObjectEditing.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SpeechSceneEditing">
     <rdfs:label xml:lang="en">Speech Scene Editing</rdfs:label>
@@ -230,7 +230,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-scene-editing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-SSE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechSceneEditing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/SpeechSceneEditing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermSubversiveUndermining">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -244,7 +244,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Factor"/>
     <skos:notation>MMC-EEM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Emotion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json"/>
     <skos:closeMatch rdf:resource="http://www.gsi.upm.es/ontologies/onyx/ns#Emotion"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermDishonestDeceitful">
@@ -311,14 +311,14 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/optical-character-recognition/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-OCR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/OpticalCharacterRecognition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/OpticalCharacterRecognition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EntityPersonalStatus">
     <rdfs:label xml:lang="en">Entity Personal Status</rdfs:label>
     <skos:definition xml:lang="en">The Personal Status of an Entity, with its four Modalities.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: the schema EntityPersonalStatus.json has no page</dcterms:source>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/EntityPersonalStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/EntityPersonalStatus.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#JustificationPerception">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Justification"/>
@@ -331,7 +331,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Factor"/>
     <skos:notation>MMC-ESA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/SocialAttitude.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#hasContent">
     <rdfs:label xml:lang="en">has content</rdfs:label>
@@ -364,7 +364,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-personal-status/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
     <skos:notation>MMC-SPS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/SpeechPersonalStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/SpeechPersonalStatus.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SpeechPersonalStatusExtraction">
     <rdfs:label xml:lang="en">Speech Personal Status Extraction</rdfs:label>
@@ -372,7 +372,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-personal-status-extraction/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-SPE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechPersonalStatusExtraction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/SpeechPersonalStatusExtraction.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermHonestSincere">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -392,7 +392,7 @@
     <skos:definition xml:lang="en">The digital representation of discourse relations and their arguments — semantic links between situations such as events, states, and propositions — designed to enable structured interpretation of discourse and explicit specification of relation types and argument roles across modalities (according to ISO 24617-8:2016).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/semantic-relations-in-discourse/"/>
     <skos:notation>MMC-SRD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/SemanticRelationsInDiscourse.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/SemanticRelationsInDiscourse.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#overlapsIn">
     <rdfs:label xml:lang="en">overlaps in</rdfs:label>
@@ -458,7 +458,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/personal-status-extraction/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-PSE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/PersonalStatusExtraction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/PersonalStatusExtraction.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#turnOf">
     <rdfs:label xml:lang="en">is a turn of</rdfs:label>
@@ -514,7 +514,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/ps-text-interpretation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-PTI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/PSTextInterpretation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/PSTextInterpretation.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SpeechRate">
     <rdfs:label xml:lang="en">Speech Rate</rdfs:label>
@@ -533,7 +533,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/face-personal-status/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
     <skos:notation>MMC-FPS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/FacePersonalStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/FacePersonalStatus.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#TextToSpeechWithDescriptors">
     <rdfs:label xml:lang="en">Text-to-Speech with Descriptors</rdfs:label>
@@ -541,7 +541,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-to-speech-with-descriptors/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-TSD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/TextToSpeechWithDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/TextToSpeechWithDescriptors.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#VideoLipAnimation">
     <rdfs:label xml:lang="en">Video Lip Animation</rdfs:label>
@@ -549,7 +549,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/video-lip-animation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-VLA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/VideoLipAnimation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/VideoLipAnimation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTermResentfulDisgruntled">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTerm"/>
@@ -570,7 +570,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/automatic-speech-recognition/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-ASR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/AutomaticSpeechRecognition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/AutomaticSpeechRecognition.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#rendersAs">
     <rdfs:label xml:lang="en">answers with</rdfs:label>
@@ -584,7 +584,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/answer-to-multimodal-question/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-AMQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/AnswerToMultimodalQuestion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/AnswerToMultimodalQuestion.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermSarcastic">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -623,7 +623,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-translation-with-descriptors/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-STD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/SpeechTranslationWithDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/SpeechTranslationWithDescriptors.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermDiscouragedDejected">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -644,7 +644,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/voice-command-interface/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-VCI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/VoiceCommandInterface.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/VoiceCommandInterface.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateTermExpectantAnticipating">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateTerm"/>
@@ -677,7 +677,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Factor"/>
     <skos:notation>MMC-ECS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#AffectiveMultimodalConversation">
     <rdfs:label xml:lang="en">Affective Multimodal Conversation</rdfs:label>
@@ -685,7 +685,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/affective-multimodal-conversation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-AMC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/AffectiveMultimodalConversation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/AffectiveMultimodalConversation.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#TextPersonalStatus">
     <rdfs:label xml:lang="en">Text Personal Status</rdfs:label>
@@ -693,7 +693,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-personal-status/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
     <skos:notation>MMC-TPS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/TextPersonalStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/TextPersonalStatus.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#summarises">
     <rdfs:label xml:lang="en">summarises</rdfs:label>
@@ -713,7 +713,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/domain-knowledge-retrieval/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-DKR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/DomainKnowledgeRetrieval.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/DomainKnowledgeRetrieval.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#describesSpeech">
     <rdfs:label xml:lang="en">describes</rdfs:label>
@@ -764,7 +764,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/column-text-selection/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-CTS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/ColumnTextSelection.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/ColumnTextSelection.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#JSONInterface">
     <rdfs:label xml:lang="en">JSON Interface</rdfs:label>
@@ -772,7 +772,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/json-interface/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-JSI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/JSONInterface.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/JSONInterface.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#DigitalRepresentation">
     <rdfs:label xml:lang="en">Digital Representation</rdfs:label>
@@ -811,7 +811,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/body-personal-status/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
     <skos:notation>MMC-BPS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/BodyPersonalStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/BodyPersonalStatus.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#ModalityText">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#Modality"/>
@@ -856,7 +856,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/summary-creation-module/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-SCM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/SummaryCreationModule.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/SummaryCreationModule.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermForwardPresumptuous">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -932,7 +932,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/intent/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#MentalState"/>
     <skos:notation>MMC-EIT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Intent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Intent.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermMercilessRuthless">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -946,7 +946,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/personal-status-demultiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-PDX</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/PersonalStatusDemultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/PersonalStatusDemultiplexing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTermTerrified">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTerm"/>
@@ -992,7 +992,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-to-speech/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-TTS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/TextToSpeech.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/TextToSpeech.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#representsEntity">
     <rdfs:label xml:lang="en">represents</rdfs:label>
@@ -1142,7 +1142,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speaker-identity-recognition/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-SIR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/SpeakerIdentityRecognition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/SpeakerIdentityRecognition.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#IntentCategoryInformational">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#IntentCategory"/>
@@ -1173,7 +1173,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/ps-speech-interpretation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-PSI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/PSSpeechInterpretation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/PSSpeechInterpretation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermInspired">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -1194,7 +1194,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/conversation-about-a-scene/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-CAS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/ConversationAboutAScene.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/ConversationAboutAScene.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermKind">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -1220,7 +1220,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-translation-service/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-MTS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/MultimodalTranslationService.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/MultimodalTranslationService.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#MultimodalConversationAvatar">
     <rdfs:label xml:lang="en">Multimodal Conversation Avatar</rdfs:label>
@@ -1228,7 +1228,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-conversation-avatar/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-MCA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/MultimodalConversationAvatar.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/MultimodalConversationAvatar.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermCommandingDomineering">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -1248,7 +1248,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/multimodal-emotion-fusion/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-MEF</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/MultimodalEmotionFusion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/MultimodalEmotionFusion.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#NewspaperReading">
     <rdfs:label xml:lang="en">Newspaper Reading</rdfs:label>
@@ -1256,7 +1256,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/newspaper-reading/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-NPR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/NewspaperReading.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/NewspaperReading.json"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Newspaper"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#GoalActionTypeInform">
@@ -1277,7 +1277,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/generative-speech-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-GSD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/GenerativeSpeechDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/GenerativeSpeechDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTermLonely">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTerm"/>
@@ -1290,7 +1290,7 @@
     <skos:definition xml:lang="en">The digital representation of discourse segments and their associated content structures —semantic and pragmatic entities and their interrelations — designed to enable structured interpretation of discourse and explicit mapping between presentation of discourse and abstract meaning across modalities (according to ISO/TS 24617-5:2014).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/discourse-structure-representation/"/>
     <skos:notation>MMC-DSR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/DiscourseStructureRepresentation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/DiscourseStructureRepresentation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateTermAstounded">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateTerm"/>
@@ -1311,7 +1311,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-text-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-ETD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/EntityTextDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/EntityTextDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTermGuiltyRemorsefulSorry">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTerm"/>
@@ -1355,7 +1355,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/conversation-with-personal-status/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-CPS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/ConversationWithPersonalStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/ConversationWithPersonalStatus.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTermBitter">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTerm"/>
@@ -1576,7 +1576,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/question-analysis-module/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-QAM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/QuestionAnalysisModule.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/QuestionAnalysisModule.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermSubmissive">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -1590,7 +1590,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/personal-status-multiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-PMX</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/PersonalStatusMultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/PersonalStatusMultiplexing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermContemptuous">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -1684,7 +1684,7 @@
     <rdfs:label xml:lang="en">Predicate Role Mapping</rdfs:label>
     <skos:definition xml:lang="en">The digital representation of predicates and their associated semantic roles – covering participants, contextual parameters, and relationships – designed to enable consistent interpretation of events and states, and to support precise, extensible binding of roles (according to ISO 24617-4:2014).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/predicate-role-mapping/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/PredicateRoleMapping.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/PredicateRoleMapping.json"/>
     <skos:relatedMatch rdf:resource="http://premon.fbk.eu/ontology/core#SemanticRole"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#RefinedText">
@@ -1704,7 +1704,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/generative-text-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-GTD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/GenerativeTextDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/GenerativeTextDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EpistemicStatusBelieved">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EpistemicStatus"/>
@@ -1833,7 +1833,7 @@
     <rdfs:label xml:lang="en">Personality Profile</rdfs:label>
     <skos:definition xml:lang="en">The digital representation of an Entity’s psychological trait configuration, expressed through a standardised framework (Big Five, HEXACO, extended models). It encapsulates both stable dispositions (traits and facets) and contextual overlays (dynamic states, situational modifiers), enabling adaptive interpretation and behavioural prediction.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/personality-profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/PersonalityProfile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/PersonalityProfile.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermBrazen">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -1859,7 +1859,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/natural-language-understanding/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-NLU</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/NaturalLanguageUnderstanding.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/NaturalLanguageUnderstanding.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTermRespectful">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm"/>
@@ -1873,7 +1873,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-speech-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-ESD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/EntitySpeechDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/EntitySpeechDescription.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#Instance">
     <rdfs:label xml:lang="en">Instance</rdfs:label>
@@ -1904,7 +1904,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/conversation-with-emotion/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>MMC-CWE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/ConversationWithEmotion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/ConversationWithEmotion.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateTermStartled">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateTerm"/>
@@ -1986,7 +1986,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-and-image-query/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-TIQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/TextAndImageQuery.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/TextAndImageQuery.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#PropositionModalityPossible">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PropositionModality"/>
@@ -2066,28 +2066,28 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/goal/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#MentalState"/>
     <skos:notation>MMC-GOA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Desire.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Desire.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#Intention">
     <rdfs:label xml:lang="en">Intention</rdfs:label>
     <skos:definition xml:lang="en">The result of analysis of the goal of an input question.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/definitions/"/>
     <skos:notation>MMC-INT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Intention.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Intention.json"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Question"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionTerm">
     <rdfs:label xml:lang="en">Emotion Label</rdfs:label>
     <skos:definition xml:lang="en">A general or specific adjectival label of a Emotion Category.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Emotion.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Emotion.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#HCIMemoryData">
     <rdfs:label xml:lang="en">HCI Memory Data</rdfs:label>
     <skos:definition xml:lang="en">A Data Type representing a turn of a dialogue between a user and a machine, as Entity Dialogue Processing (MMC-EDP) gives it to be recorded: in a Connected Autonomous Vehicle, the HCI Data that HCI Memory (CAV-HMM) keeps.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/hci-memory-data/"/>
     <skos:notation>MMC-HMD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/HCIMemoryData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/HCIMemoryData.json"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Message"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Conversation"/>
   </owl:Class>
@@ -2096,7 +2096,7 @@
     <skos:definition xml:lang="en">The ensemble of information internal to a person, including Emotion, Cognitive State, and Attitude.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/definitions/"/>
     <skos:notation>MMC-EPS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/PersonalStatus.json"/>
     <skos:relatedMatch rdf:resource="http://www.gsi.upm.es/ontologies/onyx/ns#EmotionSet"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EntityState">
@@ -2104,7 +2104,7 @@
     <skos:definition xml:lang="en">A digital representation of the mental state of an Entity based on the Theory of Mind principle. It models Beliefs, Intentions, Goals, and Knowledge. An Entity State can be Assigned (by a human or another Entity if the Entity is artificial). Inferred (regardless of the human/artificial distinction, for both the inferrer and the inferee). Entity is one of: A Process rendered as a Virtual Human. A Human or a rendered Digital Human.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/entity-state/"/>
     <skos:notation>MMC-EST</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/EntityState.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/EntityState.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#Modality">
     <rdfs:label xml:lang="en">Modality</rdfs:label>
@@ -2122,14 +2122,14 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/knowledge/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#MentalState"/>
     <skos:notation>MMC-EKN</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Knowledge.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SpeechOverlap">
     <rdfs:label xml:lang="en">Speech Overlap</rdfs:label>
     <skos:definition xml:lang="en">A Data Type representing information of a Speech Object overlapping utterances and their duration.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-overlap/"/>
     <skos:notation>MMC-SOL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/SpeechOverlap.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/SpeechOverlap.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeCategoryExpectation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeCategory"/>
@@ -2151,7 +2151,7 @@
     <skos:definition xml:lang="en">Text Descriptors Object (MMC-TDO) is a Data Type of MPAI-MMC V2.5.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-descriptors/"/>
     <skos:notation>MMC-TDO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/TextDescriptorsObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/TextDescriptorsObject.json"/>
     <skos:relatedMatch rdf:resource="http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#Annotation"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionCategoryAnger">
@@ -2165,21 +2165,21 @@
     <skos:definition xml:lang="en">Text Word (MMC-TXW) is a Data Type: A word of a Text, with the time it spans and the confidence with which it was recognised.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-word/"/>
     <skos:notation>MMC-TXW</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/TextWord.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/TextWord.json"/>
     <skos:closeMatch rdf:resource="http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#Word"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionCategory">
     <rdfs:label xml:lang="en">Emotion Category</rdfs:label>
     <skos:definition xml:lang="en">A category of Emotion, with its general and specific adjectival labels.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Emotion.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Emotion.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#DomainKnowledge">
     <rdfs:label xml:lang="en">Domain Knowledge</rdfs:label>
     <skos:definition xml:lang="en">A Data Type representing what is known of a domain, as items of text: the knowledge that extends the general knowledge of the language model of a machine to the domain in which it operates. It is given by who knows the domain (for a Connected Autonomous Vehicle, the Autonomous Motion Subsystem, from its Offline Map) or is data of the Access of an implementation, and is what Domain Knowledge Retrieval (MMC-DKR) searches and gives.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/domain-knowledge/"/>
     <skos:notation>MMC-DKN</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/DomainKnowledge.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/DomainKnowledge.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#MentalState">
     <rdfs:label xml:lang="en">Mental State</rdfs:label>
@@ -2191,7 +2191,7 @@
     <skos:definition xml:lang="en">The digital representation of temporal entities, events, and their relations – observable realisations of events – designed to support semantic annotation of dialogue, text, and multimodal content (according to ISO 24617-2:202).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/time-event-expression/"/>
     <skos:notation>MMC-TEE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/TimeEventExpression.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/TimeEventExpression.json"/>
     <skos:relatedMatch rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateCategoryAttention">
@@ -2202,14 +2202,14 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#Justification">
     <rdfs:label xml:lang="en">Justification</rdfs:label>
     <skos:definition xml:lang="en">How a piece of Knowledge is justified.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Knowledge.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Knowledge.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeTerm">
     <rdfs:label xml:lang="en">Social Attitude Label</rdfs:label>
     <skos:definition xml:lang="en">A general or specific adjectival label of a Social Attitude Category.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/SocialAttitude.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/SocialAttitude.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeCategoryCooperation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeCategory"/>
@@ -2227,7 +2227,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-dialogue-processing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>MMC-EDP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/AIMs/EntityDialogueProcessing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/AIMs/EntityDialogueProcessing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeCategoryExtroversionIntroversion">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeCategory"/>
@@ -2239,7 +2239,7 @@
     <skos:definition xml:lang="en">Text Segment (MMC-TXS) is a Data Type: A segment of a Text, made of Text Words, with the time it spans and the confidence with which it was recognised.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/text-segment/"/>
     <skos:notation>MMC-TXS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/TextSegment.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/TextSegment.json"/>
     <skos:relatedMatch rdf:resource="http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#Sentence"/>
     <skos:relatedMatch rdf:resource="http://persistence.uni-leipzig.org/nlp2rdf/ontologies/nif-core#Phrase"/>
   </owl:Class>
@@ -2259,7 +2259,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/belief/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#MentalState"/>
     <skos:notation>MMC-EBL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Belief.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Belief.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeCategorySelfEsteem">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeCategory"/>
@@ -2287,7 +2287,7 @@
     <skos:definition xml:lang="en">An abridged outline of the content of the utterance(s) of one or more Users possibly including their Personal Statuses.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/definitions/"/>
     <skos:notation>MMC-SUM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Summary.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Summary.json"/>
     <skos:relatedMatch rdf:resource="https://schema.org/CreativeWork"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SpeechDescriptorsObject">
@@ -2295,7 +2295,7 @@
     <skos:definition xml:lang="en">Speech Descriptors Object (MMC-SDO) is a Data Type of MPAI-MMC V2.5.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-descriptors-object/"/>
     <skos:notation>MMC-SDO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/SpeechDescriptorsObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/SpeechDescriptorsObject.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionCategorySadness">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionCategory"/>
@@ -2306,33 +2306,33 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#PropositionModality">
     <rdfs:label xml:lang="en">Proposition Modality</rdfs:label>
     <skos:definition xml:lang="en">The modality of a Proposition.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Proposition.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Proposition.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Proposition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Proposition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#TimeEventRelation">
     <rdfs:label xml:lang="en">Time Event Relation</rdfs:label>
     <skos:definition xml:lang="en">The digital representation of temporal entities, events, and their relations – semantic links between two or more entities (events or times) that specify how they are connected – designed to support semantic annotation of multimodal and linguistic content (according to ISO 24617-1:2012).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/time-event-relation/"/>
     <skos:notation>MMC-TER</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/TimeEventRelation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/TimeEventRelation.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#SocialAttitudeCategory">
     <rdfs:label xml:lang="en">Social Attitude Category</rdfs:label>
     <skos:definition xml:lang="en">A category of Social Attitude, with its general and specific adjectival labels.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/SocialAttitude.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/SocialAttitude.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/SocialAttitude.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#MotivationType">
     <rdfs:label xml:lang="en">Motivation Type</rdfs:label>
     <skos:definition xml:lang="en">The type of a Motivation.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Motivation.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Motivation.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Motivation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Motivation.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#PredicateCategory">
     <rdfs:label xml:lang="en">Predicate Category</rdfs:label>
     <skos:definition xml:lang="en">The category of the predicate of a Proposition.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Proposition.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Proposition.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Proposition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Proposition.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateCategorySurprise">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateCategory"/>
@@ -2343,21 +2343,21 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#GoalActionType">
     <rdfs:label xml:lang="en">Goal Action Type</rdfs:label>
     <skos:definition xml:lang="en">The type of action of the Objective of a Goal.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Goal.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Goal.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Goal.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Goal.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateTerm">
     <rdfs:label xml:lang="en">Cognitive State Label</rdfs:label>
     <skos:definition xml:lang="en">A general or specific adjectival label of a Cognitive State Category.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#Proposition">
     <rdfs:label xml:lang="en">Proposition</rdfs:label>
     <skos:definition xml:lang="en">Proposition is the digital representation of the content of a belief or knowledge statement. It encodes the semantic components of “who/what, does/is/has what, under which conditions” in a machine-readable form. Proposition may include the following: Subject The entity or concept the belief refers to (e.g., “Alice”, “Car”, “Trust”). SubjectType Classification of the subject: PhysicalObject, Entity, or Concept. PredicateCategory High-level category of the relation between subject and object: State, Action, Property, Ownership, Capability. PredicateClass Specific relation type within the category: is, has, can, located_in, performs. Object The value or entity linked to the subject via the predicate (e.g., “blue”, “Room42”). ObjectType Classification of the object: Value, Entity, or Concept. Domain Contextual domain of the proposition: PhysicalWorld, SocialContext, Self, OtherEntity, Task. TemporalContext Time reference for the proposition (e.g., now, past, future). SpatialContext Spatial attitude or location reference (linked to SpatialAttitude.json). Modality Modal qualifier expressing necessity or possibility: must, may, possible, necessary.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/proposition/"/>
     <skos:notation>MMC-PRP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Proposition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Proposition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#Factor">
     <rdfs:label xml:lang="en">Factor</rdfs:label>
@@ -2368,20 +2368,20 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EpistemicStatus">
     <rdfs:label xml:lang="en">Epistemic Status</rdfs:label>
     <skos:definition xml:lang="en">The epistemic status of a piece of Knowledge.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Knowledge.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Knowledge.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#IntentCategory">
     <rdfs:label xml:lang="en">Intent Category</rdfs:label>
     <skos:definition xml:lang="en">The category of an Intent.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Intent.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Intent.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Intent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Intent.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#CognitiveStateCategory">
     <rdfs:label xml:lang="en">Cognitive State Category</rdfs:label>
     <skos:definition xml:lang="en">A category of Cognitive State, with its general and specific adjectival labels.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#Motivation">
     <rdfs:label xml:lang="en">Motivation</rdfs:label>
@@ -2389,7 +2389,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmc/v2-5/data-types/motivation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#MentalState"/>
     <skos:notation>MMC-MOT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMC/V2.5/data/Motivation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMC/V2.5/data/Motivation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionCategoryCalmness">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EmotionCategory"/>

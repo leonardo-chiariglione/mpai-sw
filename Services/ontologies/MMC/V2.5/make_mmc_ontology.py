@@ -32,7 +32,7 @@ EXTNAME = {'onyx': 'Onyx', 'eml': 'EmotionML', 'nif': 'NIF', 'lvont': 'Lexvo', '
 IMPORTED = ('aif', 'osd', 'paf')
 WEB = 'https://mpai.community/standards/mpai-mmc/v2-5/'
 DEF, DT, AIM = WEB + 'definitions/', WEB + 'data-types/', WEB + 'ai-modules/'
-SCH = 'https://schemas.mpai.community/MMC/V2.5/'
+SCH = 'https://services.mpai.community/schemas/MMC/V2.5/'
 CHOICE = 'MPAI choice'
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'mmc-pages.json'), encoding='utf-8'))

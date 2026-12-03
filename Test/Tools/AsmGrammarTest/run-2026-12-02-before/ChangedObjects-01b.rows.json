@@ -1,0 +1,11 @@
+[
+ {
+  "rule": 113,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "rename speech1 as x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ }
+]

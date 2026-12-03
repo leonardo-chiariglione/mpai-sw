@@ -519,7 +519,7 @@
     <skos:definition xml:lang="en">AIM Description describes an AIM, Basic or Composite, implementation in terms of Identifier, Types, Ports and Documentation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
     <skos:notation>MAS-AID</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MAS/V1.1/data/AIMDescription.json"/>
     <skos:relatedMatch rdf:resource="http://www.daml.org/services/owl-s/1.2/Profile.owl#Profile"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#ContentType">
@@ -541,7 +541,7 @@
     <rdfs:label xml:lang="en">Port Direction</rdfs:label>
     <skos:definition xml:lang="en">The direction of the communication flow of a Port of an AIM Description.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MAS/V1.1/data/AIMDescription.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#TransportLayerSecurity">
     <rdfs:label xml:lang="en">Transport Layer Security</rdfs:label>
@@ -621,7 +621,7 @@
     <rdfs:label xml:lang="en">Documentation Type</rdfs:label>
     <skos:definition xml:lang="en">The type of a document an AIM Description references.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MAS/V1.1/data/AIMDescription.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MAS/V1.1/mas#AIMBundle">
     <rdfs:label xml:lang="en">AIM Bundle</rdfs:label>

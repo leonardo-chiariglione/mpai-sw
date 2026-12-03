@@ -49,7 +49,7 @@ relations = [('describes', 'describes', 'AIPassport', 'AISystem', 'An AI Passpor
              ('hasQualifier', 'has Qualifier', 'MLModelObject', 'tfa:MLModelQualifier', 'An ML Model Object may have an ML Model Qualifier (MPAI-TFA).', WEB + 'data-types/ml-model-object/')]
 C = dict(
     here=HERE, name='aip', prefix='aip', folder='AIP', version='V1.0', web=WEB, label='MPAI-AIP V1.0', short='MPAI-AIP V1.0',
-    schemas=os.path.join(ROOT, 'Services', 'schemas', 'AIP', 'V1.0'), schema_web='https://schemas.mpai.community/AIP/V1.0/', imports=['mas', 'tfa'],
+    schemas=os.path.join(ROOT, 'Services', 'schemas', 'AIP', 'V1.0'), schema_web='https://services.mpai.community/schemas/AIP/V1.0/', imports=['mas', 'tfa'],
     scope='the Terms of its Definitions, the entries of the AI Passport section by section, its Taxonomies, its Data Types and their relations.',
     intro='MPAI-AIP V1.0 is a Working Draft (0.1, 2026/11/23): its open points are marked Under discussion and its Taxonomies have no entries yet. The AI Passport describes an AI System; where the AI System is an AIM, '
           'its identifier and Ports are those of the AIM Description of MPAI-MAS V1.1, and the ML Model Qualifier is that of MPAI-TFA V1.5.',

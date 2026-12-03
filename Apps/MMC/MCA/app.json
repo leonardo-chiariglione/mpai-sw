@@ -35,5 +35,5 @@
         "microphone",
         "typed text"
     ],
-    "Keeps": "The conversation's memory, for this conversation only; nothing once it ends."
+    "Keeps": "Nothing: the conversation's memory lasts only while the conversation does."
 }

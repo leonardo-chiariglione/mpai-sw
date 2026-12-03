@@ -54,7 +54,7 @@ public static class RuleGrammar
         text = Regex.Replace(text, @"(?<![\p{L}\d.])(\d+(?:\.\d+)?)\s*x\s*(\d)", "$1 by $2");      // "4x4" is "4 by 4" - a number of its own, not the end of a name ("speech1 x 1 y 2", 2026-12-01)
         text = Regex.Replace(text, @"\bfor (?=metres?\b)", "four ");                         // a recogniser writes "for metres" for "four metres", "to metres" for "two metres"
         text = Regex.Replace(text, @"\b(?:to|too) (?=metres?\b)", "two ");
-        text = Regex.Replace(text, @"\b([xyz]) (?:to|too)\b", "$1 two");                  // a recogniser writes "x to" for "x 2", "y for" for "y 4"
+        text = Regex.Replace(text, @"\b([xyz]) (?:to|too)\b(?!\s+(?:the|a|an)\b)", "$1 two");                  // a recogniser writes "x to" for "x 2", "y for" for "y 4" - not "x to the scene" (N-69: a profile named x)
         text = Regex.Replace(text, @"\b([xyz]) for\b", "$1 four");
         // A RECOGNISER'S PUNCTUATION IS NOT THE PERSON'S: a full stop between two parts of one sentence, "x = 2" for "x 2", "plays" for "place".
         text = Regex.Replace(text, @"(?<!\d)\.(?!\d)", " ").Replace("=", " ");

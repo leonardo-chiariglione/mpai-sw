@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceIdentity.json",
+  "$id":                          "https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceIdentity.json",
   "title":                        "Cryptographic Instance Identity V1.0",
   "description":                  "ID for a unique cryptographic instance.",
   "type":                         "object",
@@ -14,7 +14,7 @@
     "CryptographicInstanceTime":  { "type": "string" },
     "CryptographicBinding":       { "type": "object", "required": [ "PublicKey" ], "additionalProperties": false, "properties": {
       "PublicKey":                { "type": "object", "required": [ "Algorithm", "KeyValue" ], "additionalProperties": false, "properties": {
-        "Algorithm":              { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature",
+        "Algorithm":              { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature",
                                     "description": "Signature algorithm identifier from the Security Algorithm Taxonomy." },
 
         "KeyEncoding":            { "type": "string", "enum": [ "raw", "spki", "jwk" ], "description": "Encoding of the public key material", "default": "raw" },
@@ -36,7 +36,7 @@
 
     "Integrity":                  { "type": "object", "required": [ "Fingerprint" ], "additionalProperties": false, "dependentRequired": { "Signature": [ "KeyID" ] }, "properties": {
       "Fingerprint":              { "type": "object", "description": "Fingerprint of the cryptographic ID from the Security Algo.", "required": [ "Algorithm", "Value" ], "additionalProperties": false, "properties": {
-        "Algorithm":              { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash",
+        "Algorithm":              { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash",
                                     "description": "Hash algorithm identifier from the Security Algorithm Taxonomy." },
 
         "Value":                  { "type": "string", "description": "Canonical fingerprint value encoded as hex or base64url." } } },
@@ -46,5 +46,5 @@
 
       "KeyID":                    { "type": "string", "description": "Identifier of the key that verifies the Signature; the key's identity states its algorithm." } } },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":              { "type": "string", "maxLength": 2048 } } }

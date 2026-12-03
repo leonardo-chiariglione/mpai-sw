@@ -1,5 +1,5 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id":     "https://schemas.mpai.community/TFA/V1.5/formats/DiscoveryFormats.json",
+  "$id":     "https://services.mpai.community/schemas/TFA/V1.5/formats/DiscoveryFormats.json",
   "title": "Discovery Formats V1.5", "type": "string", "oneOf": [
     { "const": "OGC API Records",              "description": "REST API for discovering metadata records/catalogs of geospatial resources." },
     { "const": "STAC",                         "description": "SpatioTemporal Asset Catalogs: JSON catalog, collection, item, and searchable API." },

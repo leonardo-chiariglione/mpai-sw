@@ -347,6 +347,68 @@
       "display"
     ]
   },
+  "PropertiesOf": {
+    "Description": "ALL THE PROPERTIES OF A SOUND TOGETHER (N-67, 2026-12-03): a sentence that begins with one of the Phrases and then names a sound (after one of Before, if said) is answered with every property of that sound, one line each: those of Context.Describe, then the Extra ones (the name; what the listing of the scene does not give is not set). What follows a phrase and is in NotSounds is not a sound: those sentences keep the meaning they have (the room, the acoustic profile). A name that is not in the scene is answered with NotASound.",
+    "Phrases": [
+      "give the properties of",
+      "give me the properties of",
+      "give all the properties of",
+      "give me all the properties of",
+      "list the properties of",
+      "list all the properties of",
+      "show the properties of",
+      "show me the properties of",
+      "show all the properties of",
+      "show me all the properties of",
+      "tell me all the properties of",
+      "what are all the properties of",
+      "display the properties of",
+      "what are the properties of",
+      "tell me the properties of",
+      "describe"
+    ],
+    "Before": [
+      "the sound",
+      "the speech",
+      "sound",
+      "speech"
+    ],
+    "NotSounds": [
+      "the scene",
+      "scene",
+      "the room",
+      "room",
+      "the walls",
+      "walls",
+      "the acoustic profile",
+      "acoustic profile",
+      "the acoustics",
+      "the closed space",
+      "the listener",
+      "listener",
+      "me",
+      "myself"
+    ],
+    "Extra": [
+      {
+        "Label": "name",
+        "Is": "name"
+      },
+      {
+        "Label": "loudness of its Acoustic Profile"
+      },
+      {
+        "Label": "frequency range"
+      },
+      {
+        "Label": "sounding"
+      },
+      {
+        "Label": "parent"
+      }
+    ],
+    "NotASound": "There is no sound called {name}. The sounds in the scene are: {names}."
+  },
   "Listings": [
     {
       "Phrases": [
@@ -478,9 +540,9 @@
         "show the properties of the room",
         "list the room properties",
         "show the room properties",
-        "acoustic profile",
-        "acoustic properties",
-        "room acoustics",
+        "^acoustic profile",
+        "^acoustic properties",
+        "^room acoustics",
         "show the room acoustics",
         "list the room acoustics"
       ],
@@ -534,7 +596,7 @@
       }
     }
   ],
-  "ProfileId": "walls",
+  "ProfileId": "Room",
   "Profiles": {
     "Apply": [
       "apply",

@@ -1,5 +1,5 @@
 { "$schema":               "https://json-schema.org/draft/2020-12/schema",
-  "$id":                   "https://schemas.mpai.community/PGM1/V1.0/data/InteractionHistory.json",
+  "$id":                   "https://services.mpai.community/schemas/PGM1/V1.0/data/InteractionHistory.json",
   "title":                 "Interaction History V1.0",
   "description":           "The Data Type exchanged between any AIM of the A-User and Private Storage, through the Controller, for the content of earlier captures and turns of the session. It has two modes, told apart by Mode: Request (RQ), that states what is to be read and what is to be written, and Response (RS), that returns the content read and the outcome of the writes. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. All access is under the rules set by A-User Control.",
   "type":                  "object",
@@ -14,7 +14,7 @@
     "UEnvironment":        { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":           { "type": "string", "description": "Identifier of the A-User session." },
     "ExchangeID":          { "type": "string", "description": "Identifier of this Request or Response." },
-    "ExchangeTime":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "ExchangeTime":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "RequestID":           { "type": "string", "description": "Response only. ID of the Request this Response answers." },
     "CaptureIndex":        { "type": "integer", "minimum": 0, "description": "Position of the capture within the session to which the exchange refers." },
     "SourceAIM":           { "type": "string", "pattern": "^PGM-[A-Z]{3}-V1\\.0$",
@@ -51,5 +51,5 @@
 
       "Result":            { "type": "string", "enum": [ "written", "not_authorised", "not_attempted" ] } } } },
 
-    "DataXMData":          { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":          { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":       { "type": "string", "maxLength": 2048 } } }

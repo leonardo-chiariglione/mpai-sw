@@ -135,6 +135,9 @@ public sealed class BasicEnvironmentDescription(string instanceId, IReadOnlyDict
                 var next = Math.Max(0, t.Speed - unseenDeceleration * dt);
                 t.X += ((t.Speed + next) / 2 - egoSpeed) * dt;
                 t.Speed = next;
+                // The velocity given out is the one it is moved by: relative to the ego as it is now. Kept at what it was when last seen,
+                // a stopped vehicle's closing speed stayed that of the ego then while the ego braked (N-62: -4.37 m/s at 3 m/s).
+                t.Vx = next - egoSpeed;
             }
         }
 

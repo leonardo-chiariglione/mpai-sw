@@ -12,7 +12,7 @@ KG = 'https://mpai.community/kg/'
 
 # schema address of a node: the address the MKG derived is wrong (2026-11-02, decided by the author)
 SCHEMA = {
-    'datatype/CUI-SRS-V2.0': 'https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json',
+    'datatype/CUI-SRS-V2.0': 'https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json',
 }
 # discontinued: the node and everything that is only about it
 # (PAF-AVC and PAF-VSC V1.6 no longer exist: their ports and every reference go too)

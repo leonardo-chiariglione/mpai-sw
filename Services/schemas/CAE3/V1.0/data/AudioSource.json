@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/CAE3/V1.0/data/AudioSource.json",
+  "$id":                      "https://services.mpai.community/schemas/CAE3/V1.0/data/AudioSource.json",
   "title":                    "Audio Source V1.0",
   "type":                     "object",
   "required":                 ["Header", "MInstanceID", "AudioSourceID", "AudioSourceSpaceTime"],
@@ -11,7 +11,7 @@
     "UEnvironmentID":         { "type": "string" },
     "AudioSourceID":          { "type": "string" },
 
-    "AudioSourceSpaceTime":   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "AudioSourceSpaceTime":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "Timbre":                 { "type": "object", "description": "Characteristics that distinguish different instruments even when they have the same pitch and loudness: Attack, Overtones, Resonance",
                                 "additionalProperties": false, "properties": {      
@@ -22,13 +22,13 @@
 
     "AudioSourceType":        { "type": "array", "items": { "oneOf": [
                               { "type": "object", "required": ["Diffuseness"], "additionalProperties": false, "properties": {
-      "Diffuseness":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Plot.json" } } },
+      "Diffuseness":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Plot.json" } } },
                               { "type": "object", "required": ["DirectionalPatterns"], "additionalProperties": false, "properties": {
-      "DirectionalPatterns":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Plot.json" } } },
+      "DirectionalPatterns":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Plot.json" } } },
                               { "type": "object", "required": ["SizeAndShape"], "additionalProperties": false, "properties": {
         "SizeAndShape":       { "type": "object", "required": ["FreqDirInt", "SizeAndShape"], "additionalProperties": false, "properties": {
-        "FreqDirInt":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Plot.json" },
-        "SizeAndShape":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/3DModelObject.json" } } } } } ] } },
+        "FreqDirInt":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Plot.json" },
+        "SizeAndShape":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/3DModelObject.json" } } } } } ] } },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }

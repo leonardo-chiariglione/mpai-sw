@@ -1,0 +1,22 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say set the violin's orientation to 90 degree
+say violin's orientation 90
+say set the speech1's orientation to 90 degree
+say speech1's orientation 90
+say set the time of the violin to from 1 second and 3
+say set time of violin 1 3
+say set the time of the speech1 to from 1 second and 3
+say set time of speech1 1 3
+say set the violin's time to from 1 second and 3
+say violin's time 1 3
+say set the speech1's time to from 1 second and 3
+say speech1's time 1 3

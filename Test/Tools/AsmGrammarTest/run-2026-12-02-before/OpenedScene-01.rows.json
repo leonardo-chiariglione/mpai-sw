@@ -1,0 +1,38 @@
+[
+ {
+  "rule": 21,
+  "group": "OpenedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "open me the scene called x",
+  "command": "{\"UserCommandRQ\": {\"OpenedScene\": \"{newname}\"}}"
+ },
+ {
+  "rule": 21,
+  "group": "OpenedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "open scene x",
+  "command": "{\"UserCommandRQ\": {\"OpenedScene\": \"{newname}\"}}"
+ },
+ {
+  "rule": 22,
+  "group": "OpenedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "open me the x scene",
+  "command": "{\"UserCommandRQ\": {\"OpenedScene\": \"{newname}\"}}"
+ },
+ {
+  "rule": 22,
+  "group": "OpenedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "open x scene",
+  "command": "{\"UserCommandRQ\": {\"OpenedScene\": \"{newname}\"}}"
+ }
+]

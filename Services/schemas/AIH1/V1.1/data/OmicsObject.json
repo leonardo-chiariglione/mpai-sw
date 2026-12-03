@@ -1,5 +1,5 @@
 { "$schema":            "https://json-schema.org/draft/2020-12/schema",
-  "$id":                "https://schemas.mpai.community/AIH1/V1.1/data/OmicsObject.json",
+  "$id":                "https://services.mpai.community/schemas/AIH1/V1.1/data/OmicsObject.json",
   "title":              "Omics Object V1.1",
   "type":               "object",
   "required":           [ "Header", "OmicsObjectID", "EndUserID", "OmicsObjectTime", "OmicsObjectData",
@@ -10,7 +10,7 @@
     "MInstance":        { "type": "string" },
     "OmicsObjectID":    { "type": "string", "description": "Identifier of the Physiological Signal Object." },
     "EndUserID":        { "type": "string", "description": "ID of End User the PS Data refers to." },
-    "OmicsObjectTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "OmicsObjectTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "OmicsObjectData":  { "type": "array", "items": { "anyOf": [
                         { "type": "object", "properties": { "Data": { "type": "string" } } },
@@ -18,7 +18,7 @@
                                                             "DataURI": { "type": "string", "format": "uri" } } },
                         { "type": "object", "properties": { "ID": { "type": "string" } } } ] } },
 
-    "OmicsQualifier":   { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/OmicsQualifier.json" },
+    "OmicsQualifier":   { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/OmicsQualifier.json" },
 
-    "DataXMData":       { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":       { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":    { "type": "string", "maxLength": 2048 } } }

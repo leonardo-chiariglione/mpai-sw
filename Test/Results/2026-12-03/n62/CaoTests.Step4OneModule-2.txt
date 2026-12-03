@@ -1,0 +1,22 @@
+﻿Test run for D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+dotnet : [xUnit.net 00:06:04.73]     Mpai.Aif.Tests.CaoTests.Step4OneModule [FAIL]
+At line:1 char:439
++ ... ule-2.txt'; dotnet test --no-build --filter "FullyQualifiedName~CaoTe ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([xUnit.net 00:0...neModule [FAIL]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Failed Mpai.Aif.Tests.CaoTests.Step4OneModule [6 m 4 s]
+  Error Message:
+   cav-stage1-cao.json: 1 difference(s) from the recorded state. A new failure is a regression; a new success is accepted with MPAI_UPDATE_EXPECTED=1.
+  the arrival
+    expected: told when asked
+    now:      not arrived
+  Stack Trace:
+     at Mpai.Aif.Tests.Expected.Match(String file, IReadOnlyDictionary`2 actual) in D:\AI\Test\Mpai.Aif.Tests\Expected.cs:line 52
+   at Mpai.Aif.Tests.CaoTests.Step4OneModule() in D:\AI\Test\Mpai.Aif.Tests\CaoTests.cs:line 170
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 6 m 4 s - Mpai.Aif.Tests.dll (net10.0)

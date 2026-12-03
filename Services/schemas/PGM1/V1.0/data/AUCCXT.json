@@ -1,5 +1,5 @@
 { "$schema":                                 "https://json-schema.org/draft/2020-12/schema",
-  "$id":                                     "https://schemas.mpai.community/PGM1/V1.0/data/AUCCXT.json",
+  "$id":                                     "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCCXT.json",
   "title":                                   "AUC-CXT V1.0",
   "description":                             "The Data Type exchanged between A-User Control (AUC) and Context Description (CXT). It has two modes, told apart by Mode: Request (RQ), sent by AUC to CXT (previously CXT Directive), and Response (RS), sent by CXT to AUC (previously CXT Status). Context Description is an executor AIM: A-User Control drives the capture and the processing of each medium (Audio, Visual, Text, Speech) and of the User, at property level, whether Context Description is Basic or Composite, and the Response reports the outcome per medium and per property and, where a goal could not be met, the world condition that prevented it. Every Request is answered by a Response.",
   "type":                                    "object",
@@ -16,7 +16,7 @@
     "UEnvironment":                          { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                             { "type": "string", "description": "Identifier of the A-User session." },
     "AUCCXTID":                              { "type": "string", "description": "Identifier of this Request or Response." },
-    "AUCCXTTime":                            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "AUCCXTTime":                            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Timeout":                               { "type": "integer", "exclusiveMinimum": 0,
                                                "description": "Request only. The time, in milliseconds from the time of the Request, within which the Response shall be received. When it elapses without a Response, A-User Control treats the Request as not answered and the AIM shall not act on it any more." },
 
@@ -53,8 +53,8 @@
     "Goal":                                  { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Request only. Binding as to the objective and the constraints.", "properties": {
       "Objective":                           { "type": "string" },
       "Constraints":                         { "type": "array", "items": { "type": "string" } },
-      "Condition":                           { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":                             { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":                           { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":                             { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "CaptureIndex":                          { "type": "integer", "minimum": 0, "description": "Spatial position of the capture within the current session. CaptureIndex of the Request." },
     "Audio":                                 { "type": "object", "additionalProperties": false, "description": "Request only. Control of the capture and of the processing of the Audio (Audio Scene Descriptors).", "properties": {
@@ -62,19 +62,19 @@
         "Requirement":                       { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
         "Priority":                          { "type": "string", "enum": [ "low", "normal", "high" ] },
         "Subject":                           { "type": "object", "additionalProperties": false, "description": "What the capture is directed at.", "properties": {
-          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
+          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
           "Scene":                           { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Objects":                         { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Users":                           { "type": "array", "minItems": 1, "items": { "type": "string" } } } },
 
-        "PointOfView":                       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" },
+        "PointOfView":                       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" },
         "Framing":                           { "type": "object", "additionalProperties": false, "properties": {
           "Region":                          { "type": "string" },
           "TemporalWindow":                  { "type": "string" } } },
 
         "Acquisition":                       { "type": "object", "additionalProperties": false, "properties": {
           "Duration":                        { "type": "number", "minimum": 0 },
-          "Deadline":                        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } } } },
+          "Deadline":                        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } } } },
 
       "Properties":                          { "type": "object", "additionalProperties": false, "description": "The properties to be produced, at property level.", "properties": {
         "ObjectIdentifiers":                 { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
@@ -102,19 +102,19 @@
         "Requirement":                       { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
         "Priority":                          { "type": "string", "enum": [ "low", "normal", "high" ] },
         "Subject":                           { "type": "object", "additionalProperties": false, "description": "What the capture is directed at.", "properties": {
-          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
+          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
           "Scene":                           { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Objects":                         { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Users":                           { "type": "array", "minItems": 1, "items": { "type": "string" } } } },
 
-        "PointOfView":                       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" },
+        "PointOfView":                       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" },
         "Framing":                           { "type": "object", "additionalProperties": false, "properties": {
           "Region":                          { "type": "string" },
           "TemporalWindow":                  { "type": "string" } } },
 
         "Acquisition":                       { "type": "object", "additionalProperties": false, "properties": {
           "Duration":                        { "type": "number", "minimum": 0 },
-          "Deadline":                        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } } } },
+          "Deadline":                        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } } } },
 
       "Properties":                          { "type": "object", "additionalProperties": false, "description": "The properties to be produced, at property level.", "properties": {
         "ObjectIdentifiers":                 { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
@@ -135,19 +135,19 @@
         "Requirement":                       { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
         "Priority":                          { "type": "string", "enum": [ "low", "normal", "high" ] },
         "Subject":                           { "type": "object", "additionalProperties": false, "description": "What the capture is directed at.", "properties": {
-          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
+          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
           "Scene":                           { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Objects":                         { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Users":                           { "type": "array", "minItems": 1, "items": { "type": "string" } } } },
 
-        "PointOfView":                       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" },
+        "PointOfView":                       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" },
         "Framing":                           { "type": "object", "additionalProperties": false, "properties": {
           "Region":                          { "type": "string" },
           "TemporalWindow":                  { "type": "string" } } },
 
         "Acquisition":                       { "type": "object", "additionalProperties": false, "properties": {
           "Duration":                        { "type": "number", "minimum": 0 },
-          "Deadline":                        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } } } },
+          "Deadline":                        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } } } },
 
       "Properties":                          { "type": "object", "additionalProperties": false, "description": "The properties to be produced, at property level.", "properties": {
         "TextObject":                        { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
@@ -158,19 +158,19 @@
         "Requirement":                       { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
         "Priority":                          { "type": "string", "enum": [ "low", "normal", "high" ] },
         "Subject":                           { "type": "object", "additionalProperties": false, "description": "What the capture is directed at.", "properties": {
-          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
+          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
           "Scene":                           { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Objects":                         { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Users":                           { "type": "array", "minItems": 1, "items": { "type": "string" } } } },
 
-        "PointOfView":                       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" },
+        "PointOfView":                       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" },
         "Framing":                           { "type": "object", "additionalProperties": false, "properties": {
           "Region":                          { "type": "string" },
           "TemporalWindow":                  { "type": "string" } } },
 
         "Acquisition":                       { "type": "object", "additionalProperties": false, "properties": {
           "Duration":                        { "type": "number", "minimum": 0 },
-          "Deadline":                        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } } } },
+          "Deadline":                        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } } } },
 
       "Properties":                          { "type": "object", "additionalProperties": false, "description": "The properties to be produced, at property level.", "properties": {
         "SpeechDescriptors":                 { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
@@ -185,19 +185,19 @@
         "Requirement":                       { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
         "Priority":                          { "type": "string", "enum": [ "low", "normal", "high" ] },
         "Subject":                           { "type": "object", "additionalProperties": false, "description": "What the capture is directed at.", "properties": {
-          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
+          "MLocation":                       { "type": "array", "minItems": 1, "items": { "oneOf": [ { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleLocation.json" }, { "type": "string" } ] } },
           "Scene":                           { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Objects":                         { "type": "array", "minItems": 1, "items": { "type": "string" } },
           "Users":                           { "type": "array", "minItems": 1, "items": { "type": "string" } } } },
 
-        "PointOfView":                       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" },
+        "PointOfView":                       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" },
         "Framing":                           { "type": "object", "additionalProperties": false, "properties": {
           "Region":                          { "type": "string" },
           "TemporalWindow":                  { "type": "string" } } },
 
         "Acquisition":                       { "type": "object", "additionalProperties": false, "properties": {
           "Duration":                        { "type": "number", "minimum": 0 },
-          "Deadline":                        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } } } },
+          "Deadline":                        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } } } },
 
       "Properties":                          { "type": "object", "additionalProperties": false, "description": "The properties to be produced, at property level.", "properties": {
         "HarmonisedMultimodalContext":       { "type": "string", "enum": [ "required", "optional", "not_requested" ] },
@@ -215,8 +215,8 @@
     "GoalUnderstood":                        { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Response only. The goal as the AIM understood it.", "properties": {
       "Objective":                           { "type": "string" },
       "Constraints":                         { "type": "array", "items": { "type": "string" } },
-      "Condition":                           { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":                             { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":                           { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":                             { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "ContextDescriptorsID":                  { "type": "string", "description": "Response only. Identifier of the Context Descriptors produced." },
     "UserPresence":                          { "type": "string", "enum": [ "present", "absent", "unknown" ], "description": "Response only." },
@@ -304,7 +304,7 @@
       "ParentIDs":                           { "type": "array", "minItems": 1, "items": { "type": "string" } },
       "ChildIDs":                            { "type": "array", "minItems": 1, "items": { "type": "string" } } } } },
 
-    "DataXMData":                            { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                            { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                         { "type": "string", "maxLength": 2048 },
     "AVA":                                   { "type": "object", "additionalProperties": false, "description": "Request only. The alignment of audio and visual Entities: what is required, the tolerance on positions and the criteria for the Joint Salience (produced only when required).", "properties": {
       "Properties":                          { "type": "object", "additionalProperties": false, "properties": {

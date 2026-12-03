@@ -1,6 +1,6 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$comment":             "https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json",
-  "$id":                  "https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeakModelWithEmotion.json",
+  "$comment":             "https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json",
+  "$id":                  "https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeakModelWithEmotion.json",
   "title":                "Speak Model with Emotion V2.5",
   "Header":               "AIF-AMM-V3.0",
   "AIMType":              "CAE-SME-V2.5",

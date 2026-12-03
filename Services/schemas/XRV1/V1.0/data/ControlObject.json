@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/XRV1/V1.0/data/ControlObject.json",
+  "$id":                      "https://services.mpai.community/schemas/XRV1/V1.0/data/ControlObject.json",
   "title":                    "Control Object V1.0",
   "type":                     "object",
   "additionalProperties":     false,
@@ -10,14 +10,14 @@
     "MInstanceID":           { "type": "string" },
     "UEnvironmentID":        { "type": "string" },
     "ControlObjectID":       { "type": "string" },
-    "ControlObjectTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "ControlObjectTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "ControllerID":          { "type": "string" },
-    "ControllerSpaceTime":   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "ControllerSpaceTime":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "ControlData":           { "type": "string" },
 
-    "ControlQualifier":      { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/ControlQualifier.json" },
+    "ControlQualifier":      { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/ControlQualifier.json" },
 
-    "DataXMData":            { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":            { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":         { "type": "string", "maxLength": 2048 } } }

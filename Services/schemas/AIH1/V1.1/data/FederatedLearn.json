@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/AIH1/V1.1/data/FederatedLearn.json",
+  "$id":                      "https://services.mpai.community/schemas/AIH1/V1.1/data/FederatedLearn.json",
   "title":                    "Federated Learn V1.1",
   "description":              "Schema for federated learning.",
   "type":                     "object",
@@ -12,7 +12,7 @@
     "UEnvironment":           { "type": "string" },
     "EndUserID":              { "type": "string" },
     "FederatedLearnID":       { "type": "string", "description": "Unique ID of the federated learn instance." },
-    "FederatedLearnTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json",
+    "FederatedLearnTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json",
                                 "description": "Timestamp of the federated learn instance." },
 
     "FederatedLearnData":     { "type": "array", "minItems": 1, "description": "A federated learning request or response.", "items": { "oneOf": [
@@ -25,10 +25,10 @@
                               { "type": "object", "required": [ "Response" ], "additionalProperties": false, "properties":  {
       "Response":             { "type": "object", "required": [ "AIHDataID", "PostLearnNNModel" ], "additionalProperties": false,
                                 "properties": {
-        "PostLearnNNModel":   { "$ref": "https://schemas.mpai.community/AIP/V1.0/data/MLModelObject.json",
+        "PostLearnNNModel":   { "$ref": "https://services.mpai.community/schemas/AIP/V1.0/data/MLModelObject.json",
                                 "description": "Post FedLearn model." },
         "PostLearnAIMID":     { "type": "string", "description": "Identifier, in the MPAI Store, of the AIM that wraps the post-learning neural network model, when the Back End has uploaded it." },
         "AIHDataID":          { "type": "string", "description": "ID of the AIH Data used for training." } } } } } ] } },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }

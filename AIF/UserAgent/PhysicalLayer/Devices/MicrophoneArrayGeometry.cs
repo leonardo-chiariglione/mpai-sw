@@ -6,7 +6,7 @@ namespace Mpai.PhysicalLayer;
 
 // =============================================================================
 //  Microphone Array Geometry  (CAE-MAG-V2.5)
-//  Maps schemas.mpai.community/CAE1/V2.5/data/MicrophoneArrayGeometry.json
+//  Maps services.mpai.community/schemas/CAE1/V2.5/data/MicrophoneArrayGeometry.json
 //
 //  Carries the array-level configuration and the per-microphone PointOfView that
 //  the AVS audio pipeline needs to compute Direction-of-Arrival. This is an

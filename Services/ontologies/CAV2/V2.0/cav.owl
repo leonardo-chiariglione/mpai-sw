@@ -12,7 +12,7 @@
     <skos:definition xml:lang="en">Brake Response is the information produced by a physical Brake and transmitted to the Motion Actuation Subsystem (MAS) of a Connected Autonomous Vehicle (CAV). In autonomous-vehicle operation, Brake Response carries not only the result of executing a Brake Command but also additional physical-system measurements required for:motion-prediction and route replanning,safety monitoring and hazard response,diagnostic and maintenance scheduling,subsystem explainability.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-response/"/>
     <skos:notation>CAV-BRR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeResponse.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeResponse.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -35,7 +35,7 @@
     <skos:definition xml:lang="en">Traffic Sign Objects is a Data Type describing the traffic signs found at one or more Locations: each sign as a Perceptible Entity, optionally with the road sign it was recognised as, the Text Objects on it, and priority information.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/traffic-sign-objects/"/>
     <skos:notation>CAV-TSO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/TrafficSignObjects.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/TrafficSignObjects.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#TrafficSignal"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadSign"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#PriorityVehicle"/>
@@ -62,7 +62,7 @@
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#delays">
     <rdfs:label xml:lang="en">delays</rdfs:label>
     <skos:definition xml:lang="en">A traffic jam or hazard delays the arrival.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#ArrivalTime"/>
   </owl:ObjectProperty>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#StopSign">
@@ -100,7 +100,7 @@
     <skos:definition xml:lang="en">Road State is a Data Type describing the current physical, environmental, geometric, and traffic-related conditions of a specific road segment. It provides the information required by MPAI-CAV components to assess the state of the infrastructure relevant to perception, prediction, and decision-making.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/road-state/"/>
     <skos:notation>CAV-RDS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/RoadState.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/RoadState.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Traffic"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadWorks"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#TrafficJam"/>
@@ -118,7 +118,7 @@
     <skos:notation>Normal</skos:notation>
     <skos:definition xml:lang="en">The value "Normal" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStatePrecharge">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -126,14 +126,14 @@
     <skos:notation>PreCharge</skos:notation>
     <skos:definition xml:lang="en">The value "PreCharge" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#TrafficRules">
     <rdfs:label xml:lang="en">Traffic Rules</rdfs:label>
     <skos:definition xml:lang="en">Traffic Rules is a Data Type representing the traffic rules that apply in a U-Environment: the rules of the road of Chapter II of the Convention on Road Traffic (Vienna, 1968), the parameters the Convention leaves to the Contracting Party where the CAV drives, and the road signs and signals (Convention on Road Signs and Signals, Vienna, 1968) with what they require.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/traffic-rules/"/>
     <skos:notation>CAV-TRR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/TrafficRules.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/TrafficRules.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadSign"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#DangerWarningSign"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#PrioritySign"/>
@@ -168,7 +168,7 @@
     <skos:notation>Health</skos:notation>
     <skos:definition xml:lang="en">The value "Health" of AMSAlertMessageIDs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#GiveWaySign">
     <rdfs:label xml:lang="en">GIVE WAY sign</rdfs:label>
@@ -187,7 +187,7 @@
     <skos:notation>OvertemperatureFault</skos:notation>
     <skos:definition xml:lang="en">The value "OvertemperatureFault" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStateNormal">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStates"/>
@@ -195,7 +195,7 @@
     <skos:notation>Normal</skos:notation>
     <skos:definition xml:lang="en">The value "Normal" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#answersWith">
     <rdfs:label xml:lang="en">answers with</rdfs:label>
@@ -210,7 +210,7 @@
     <skos:notation>LowPower</skos:notation>
     <skos:definition xml:lang="en">The value "LowPower" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateElectronicactuatorfault">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -218,7 +218,7 @@
     <skos:notation>ElectronicActuatorFault</skos:notation>
     <skos:definition xml:lang="en">The value "ElectronicActuatorFault" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStateUndervoltagefault">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStates"/>
@@ -226,7 +226,7 @@
     <skos:notation>UndervoltageFault</skos:notation>
     <skos:definition xml:lang="en">The value "UndervoltageFault" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#HazardLights">
     <rdfs:label xml:lang="en">Hazard warning lights</rdfs:label>
@@ -244,14 +244,14 @@
     <skos:notation>Calibration</skos:notation>
     <skos:definition xml:lang="en">The value "Calibration" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WeatherData">
     <rdfs:label xml:lang="en">Weather Data</rdfs:label>
     <skos:definition xml:lang="en">Weather Data is a Data Type representing the meteorological conditions relevant to the operation of a Connected Autonomous Vehicle, including temperature, humidity, pressure, precipitation, wind, fog, and ice.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/weather-data/"/>
     <skos:notation>CAV-WDT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WeatherData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WeatherData.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Weather"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Rain"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Snow"/>
@@ -270,7 +270,7 @@
     <skos:notation>Train</skos:notation>
     <skos:definition xml:lang="en">The value "Train" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStateStopping">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStates"/>
@@ -278,7 +278,7 @@
     <skos:notation>Stopping</skos:notation>
     <skos:definition xml:lang="en">The value "Stopping" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#LightArrow">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#TrafficLightState"/>
@@ -296,7 +296,7 @@
     <skos:definition xml:lang="en">CAV State is a Data Type generated by the Autonomous Motion Subsystem (AMS) that describes the operational condition of the CAV at a specific Time and Position. It is derived from measurements, estimations, and assessments performed inside the CAV using onboard sensing, diagnostics, and monitoring functions.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/cav-state/"/>
     <skos:notation>CAV-CST</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/CAVState.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/CAVState.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Brake"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Battery"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleState"/>
@@ -309,7 +309,7 @@
     <skos:notation>PadWearLimit</skos:notation>
     <skos:definition xml:lang="en">The value "PadWearLimit" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#AttributeLegality">
     <rdfs:label xml:lang="en">Legality</rdfs:label>
@@ -340,7 +340,7 @@
     <skos:notation>Moped</skos:notation>
     <skos:definition xml:lang="en">The value "Moped" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateStuck">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -348,7 +348,7 @@
     <skos:notation>Stuck</skos:notation>
     <skos:definition xml:lang="en">The value "Stuck" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#RouteCommandResume">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RouteCommand"/>
@@ -356,7 +356,7 @@
     <rdfs:label xml:lang="en">Route Command Resume</rdfs:label>
     <skos:notation>Route Command Resume</skos:notation>
     <skos:definition xml:lang="en">The Route Command Resume the HCI gives the AMS.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:hiddenLabel xml:lang="en">continue</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">go on</skos:hiddenLabel>
     <skos:scopeNote xml:lang="en">RouteCommandIDs.json Resume: Resume</skos:scopeNote>
@@ -405,7 +405,7 @@
     <skos:definition xml:lang="en">Data sent by a specific Environment Sensing Technology Scene Description AIM to the AMS's Traffic Obstacle Avoidance AIM because it is considered to hold information to be processed urgently, hence before the full Basic Scene Descriptors Data is computed.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/alert/"/>
     <skos:notation>CAV-ALT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/Alert.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/Alert.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicAudioObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicLiDARObject"/>
@@ -426,7 +426,7 @@
     <skos:definition xml:lang="en">A Message exchanged between the Human-CAV Interaction subsystem of an Ego CAV and that of a Remote CAV in range, carrying what their passengers exchange - a Request or a Response.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ego-remote-hci-message/"/>
     <skos:notation>CAV-ERH</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/EgoRemoteHCIMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/EgoRemoteHCIMessage.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LocationObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -437,14 +437,14 @@
     <skos:notation>CommunicationFault</skos:notation>
     <skos:definition xml:lang="en">The value "CommunicationFault" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadDataType">
     <rdfs:label xml:lang="en">Road</rdfs:label>
     <skos:definition xml:lang="en">Road is a Data Type identifying a road of an Offline Map and the segments composing it. A Road Segment ID - a Road ID and a Segment Number in it - is the way other Data Types, e.g., Road State, refer to a piece of road.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/road/"/>
     <skos:notation>CAV-ROA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/Road.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/Road.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Road"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Carriageway"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Lane"/>
@@ -461,7 +461,7 @@
     <skos:notation>ABSActive</skos:notation>
     <skos:definition xml:lang="en">The value "ABSActive" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStateIdle">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStates"/>
@@ -469,7 +469,7 @@
     <skos:notation>Idle</skos:notation>
     <skos:definition xml:lang="en">The value "Idle" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateSelftest">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -477,7 +477,7 @@
     <skos:notation>SelfTest</skos:notation>
     <skos:definition xml:lang="en">The value "SelfTest" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Parking">
     <rdfs:label xml:lang="en">Parking</rdfs:label>
@@ -494,14 +494,14 @@
     <skos:notation>EmergencyBraking</skos:notation>
     <skos:definition xml:lang="en">The value "EmergencyBraking" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Debris">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Hazard"/>
     <rdfs:label xml:lang="en">Debris</rdfs:label>
     <skos:notation>Debris</skos:notation>
     <skos:definition xml:lang="en">The remains of something that has been destroyed or broken up (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:altLabel xml:lang="en">detritus</skos:altLabel>
     <skos:altLabel xml:lang="en">rubble</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">rubbish on the road</skos:hiddenLabel>
@@ -513,7 +513,7 @@
     <rdfs:label xml:lang="en">Route Command Stop</rdfs:label>
     <skos:notation>Route Command Stop</skos:notation>
     <skos:definition xml:lang="en">The Route Command Stop the HCI gives the AMS.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:hiddenLabel xml:lang="en">end the trip</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">stop</skos:hiddenLabel>
     <skos:scopeNote xml:lang="en">RouteCommandIDs.json Stop: Stop</skos:scopeNote>
@@ -538,7 +538,7 @@
     <skos:notation>CommunicationFault</skos:notation>
     <skos:definition xml:lang="en">The value "CommunicationFault" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateUnavailable">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -546,7 +546,7 @@
     <skos:notation>Unavailable</skos:notation>
     <skos:definition xml:lang="en">The value "Unavailable" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateHydraulicsaturation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -554,7 +554,7 @@
     <skos:notation>HydraulicSaturation</skos:notation>
     <skos:definition xml:lang="en">The value "HydraulicSaturation" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Tunnel">
     <rdfs:label xml:lang="en">Tunnel</rdfs:label>
@@ -568,7 +568,7 @@
     <skos:definition xml:lang="en">Spatial Data is a Data Type produced by the Motion Actuation Subsystem that describes the Spatial Attitude of the Connected Autonomous Vehicle (CAV). It captures positional evolution, motion intensity, and inclination of the CAV in relation to its environment, enabling downstream AIMs to interpret movement, acceleration, and orientation consistently.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/spatial-data/"/>
     <skos:notation>CAV-SPD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/SpatialData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/SpatialData.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Speed"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -609,7 +609,7 @@
     <skos:definition xml:lang="en">A Brake Command is issued by the Motion Actuation Subsystem (MAS) to a Brake of the physical vehicle. It expresses:The desired target velocity after a specified time, as defined by the MPAI-CAV standard.Additional actuator-level command parameters needed by autonomous-vehicle braking systems, such as brake pressure targets, brake force/torque targets, ABS-related constraints, and emergency-braking flags.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-command/"/>
     <skos:notation>CAV-BRC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeCommand.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeCommand.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Brake"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -620,7 +620,7 @@
     <skos:notation>EmergencyOverride</skos:notation>
     <skos:definition xml:lang="en">The value "EmergencyOverride" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#GNSSObject">
     <rdfs:label xml:lang="en">GNSS Object</rdfs:label>
@@ -628,7 +628,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/gnss-object/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
     <skos:notation>CAV-NSO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/GNSSObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/GNSSObject.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -637,7 +637,7 @@
     <skos:definition xml:lang="en">ESS Scene Descriptors collect the Scene Descriptors produced within the Environment Sensing Subsystem.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ess-scene-descriptors/"/>
     <skos:notation>CAV-ESD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/ESSSceneDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/ESSSceneDescriptors.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Sensor"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioSceneDescriptors"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LiDARSceneDescriptors"/>
@@ -652,7 +652,7 @@
     <skos:definition xml:lang="en">Road Signs and Signals is a Data Type representing road signs, signals, and markings as defined by the Vienna Convention on Road Signs and Signals. It classifies the eight categories of road communication present on or near a road segment.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/road-signs-and-signals/"/>
     <skos:notation>CAV-RSS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/RoadSignsAndSignals.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/RoadSignsAndSignals.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#StopLine"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#TrafficSignal"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#DangerWarningSign"/>
@@ -682,7 +682,7 @@
     <rdfs:label xml:lang="en">Route Command Change</rdfs:label>
     <skos:notation>Route Command Change</skos:notation>
     <skos:definition xml:lang="en">The Route Command Change the HCI gives the AMS.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:hiddenLabel xml:lang="en">change the route</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">go another way</skos:hiddenLabel>
     <skos:scopeNote xml:lang="en">RouteCommandIDs.json Change: Change</skos:scopeNote>
@@ -693,7 +693,7 @@
     <skos:notation>Water</skos:notation>
     <skos:definition xml:lang="en">The value "Water" of RouteEnvironmentIDs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateLowbrakefluid">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -701,7 +701,7 @@
     <skos:notation>LowBrakeFluid</skos:notation>
     <skos:definition xml:lang="en">The value "LowBrakeFluid" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateSensorfault">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -709,7 +709,7 @@
     <skos:notation>SensorFault</skos:notation>
     <skos:definition xml:lang="en">The value "SensorFault" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#RouteCommandExecute">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RouteCommand"/>
@@ -717,7 +717,7 @@
     <rdfs:label xml:lang="en">Route Command Execute</rdfs:label>
     <skos:notation>Route Command Execute</skos:notation>
     <skos:definition xml:lang="en">The Route Command Execute the HCI gives the AMS.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:hiddenLabel xml:lang="en">let's go</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">start</skos:hiddenLabel>
     <skos:scopeNote xml:lang="en">RouteCommandIDs.json Execute: Execute</skos:scopeNote>
@@ -728,14 +728,14 @@
     <skos:notation>Wind</skos:notation>
     <skos:definition xml:lang="en">The value "Wind" of RouteEnvironmentIDs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#CAVIdentifier">
     <rdfs:label xml:lang="en">CAV Identifier</rdfs:label>
     <skos:definition xml:lang="en">A CAV Identifier is a Data Type uniquely identifying a CAV instance. The CAV Identifier may be permanent or temporary, depending on the policies of the governing authority.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/cav-identifier/"/>
     <skos:notation>CAV-CID</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/CAVIdentifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/CAVIdentifier.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#CAV"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Vehicle"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -752,7 +752,7 @@
     <skos:notation>Authority</skos:notation>
     <skos:definition xml:lang="en">The value "Authority" of AMSAlertMessageIDs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateDegraded">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -760,7 +760,7 @@
     <skos:notation>Degraded</skos:notation>
     <skos:definition xml:lang="en">The value "Degraded" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Trajectory">
     <rdfs:label xml:lang="en">Trajectory</rdfs:label>
@@ -768,7 +768,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/trajectory/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Trajectory"/>
     <skos:notation>CAV-TRJ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/Trajectory.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/Trajectory.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -785,7 +785,7 @@
     <skos:notation>OvercurrentFault</skos:notation>
     <skos:definition xml:lang="en">The value "OvercurrentFault" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateOverheated">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -793,7 +793,7 @@
     <skos:notation>Overheated</skos:notation>
     <skos:definition xml:lang="en">The value "Overheated" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#LightGreen">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#TrafficLightState"/>
@@ -814,7 +814,7 @@
     <rdfs:label xml:lang="en">Animal on the road</rdfs:label>
     <skos:notation>Animal on the road</skos:notation>
     <skos:definition xml:lang="en">A living organism characterized by voluntary movement (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:altLabel xml:lang="en">animal</skos:altLabel>
     <skos:altLabel xml:lang="en">creature</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">a cat</skos:hiddenLabel>
@@ -828,7 +828,7 @@
     <skos:notation>Pothole</skos:notation>
     <skos:definition xml:lang="en">The value "Pothole" of RouteEnvironmentIDs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypeAgriculturalvehicle">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypes"/>
@@ -836,14 +836,14 @@
     <skos:notation>AgriculturalVehicle</skos:notation>
     <skos:definition xml:lang="en">The value "AgriculturalVehicle" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelResponse">
     <rdfs:label xml:lang="en">Wheel Response</rdfs:label>
     <skos:definition xml:lang="en">Wheel Response is a Data Type representing the measured state and condition of a specific wheel of the Connected Autonomous Vehicle in response to a steering command, including angle, steering rate, actuator load, temperature, and anomaly flags.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-response/"/>
     <skos:notation>CAV-WHR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelResponse.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelResponse.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -877,7 +877,7 @@
     <skos:notation>Caravan</skos:notation>
     <skos:definition xml:lang="en">The value "Caravan" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateCalibration">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -885,14 +885,14 @@
     <skos:notation>Calibration</skos:notation>
     <skos:definition xml:lang="en">The value "Calibration" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#AMSHCIMessage">
     <rdfs:label xml:lang="en">AMS-HCI Message</rdfs:label>
     <skos:definition xml:lang="en">A Message exchanged between the Human-CAV Interaction (HCI) subsystem and the Autonomous Motion Subsystem (AMS) of the same CAV. The same Data Type serves both directions: HCI sends it as a Request, the AMS answers with it as a Response.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-hci-message/"/>
     <skos:notation>CAV-AHM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/AMSHCIMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/AMSHCIMessage.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Failure"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Trip"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Destination"/>
@@ -910,7 +910,7 @@
     <skos:definition xml:lang="en">An Ego-Remote AMS Message is a Message exchanged between the AMS of an Ego CAV and the AMS of a Remote CAV. It enables the Ego CAV to obtain the Remote CAV's interpretation of a portion of its Environment corresponding to the Ego CAV's intended U-Location. The Message may contain:A Request/Response relating to the M-Location corresponding to the intended U-Location.The Trajectory the Ego CAV intends to adopt.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ego-remote-ams-message/"/>
     <skos:notation>CAV-ERA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/EgoRemoteAMSMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/EgoRemoteAMSMessage.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RemoteCAV"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LocationObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -922,7 +922,7 @@
     <skos:notation>Released</skos:notation>
     <skos:definition xml:lang="en">The value "Released" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#connects">
     <rdfs:label xml:lang="en">connects</rdfs:label>
@@ -934,7 +934,7 @@
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#appliesTo">
     <rdfs:label xml:lang="en">applies to</rdfs:label>
     <skos:definition xml:lang="en">A rule binds a kind of road user.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#TrafficRule"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadUserRole"/>
   </owl:ObjectProperty>
@@ -943,7 +943,7 @@
     <skos:definition xml:lang="en">Wheel Command is a Data Type representing a steering command directed to a specific wheel of the Connected Autonomous Vehicle, including the desired angle, steering mode, rate limits, control profile, safety limits, and health awareness information.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-command/"/>
     <skos:notation>CAV-WHC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelCommand.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelCommand.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Wheel"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -980,7 +980,7 @@
     <skos:definition xml:lang="en">A Route is a sequence of Way Points on an Offline Map, each associated with an Estimated Start Time and an Estimated Arrival Time. A Route may also record the Actual Arrival and Departure Times and the corresponding Places where the CAV has stopped or slowed down. The Route serves as a high-level representation of the plan followed by the CAV and the actual progression of the CAV across the Offline Map.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route/"/>
     <skos:notation>CAV-RTE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/Route.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/Route.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadSegment"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Origin"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Destination"/>
@@ -996,7 +996,7 @@
     <skos:notation>Tanker</skos:notation>
     <skos:definition xml:lang="en">The value "Tanker" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#representsConcept">
     <rdfs:label xml:lang="en">represents</rdfs:label>
@@ -1009,7 +1009,7 @@
     <skos:notation>Saturated</skos:notation>
     <skos:definition xml:lang="en">The value "Saturated" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BusStop">
     <rdfs:label xml:lang="en">Bus stop</rdfs:label>
@@ -1024,7 +1024,7 @@
     <skos:notation>PressureDecay</skos:notation>
     <skos:definition xml:lang="en">The value "PressureDecay" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypeMotorscooter">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypes"/>
@@ -1032,7 +1032,7 @@
     <skos:notation>Motorscooter</skos:notation>
     <skos:definition xml:lang="en">The value "Motorscooter" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Door">
     <rdfs:label xml:lang="en">Door</rdfs:label>
@@ -1054,7 +1054,7 @@
     <skos:notation>Trailer</skos:notation>
     <skos:definition xml:lang="en">The value "Trailer" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStatePressurebuildup">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -1062,7 +1062,7 @@
     <skos:notation>PressureBuildUp</skos:notation>
     <skos:definition xml:lang="en">The value "PressureBuildUp" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateNormal">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -1070,7 +1070,7 @@
     <skos:notation>Normal</skos:notation>
     <skos:definition xml:lang="en">The value "Normal" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Illumination">
     <rdfs:label xml:lang="en">Illumination</rdfs:label>
@@ -1092,7 +1092,7 @@
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#commands">
     <rdfs:label xml:lang="en">is commanded by</rdfs:label>
     <skos:definition xml:lang="en">The passenger commands the Route of the trip.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Trip"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RouteCommand"/>
   </owl:ObjectProperty>
@@ -1102,14 +1102,14 @@
     <skos:notation>DeratedThermal</skos:notation>
     <skos:definition xml:lang="en">The value "DeratedThermal" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Flooding">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Hazard"/>
     <rdfs:label xml:lang="en">Flooding</rdfs:label>
     <skos:notation>Flooding</skos:notation>
     <skos:definition xml:lang="en">The rising of a body of water and its overflowing onto normally dry land (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:altLabel xml:lang="en">deluge</skos:altLabel>
     <skos:altLabel xml:lang="en">flood</skos:altLabel>
     <skos:altLabel xml:lang="en">inundation</skos:altLabel>
@@ -1124,7 +1124,7 @@
     <skos:notation>Carwithtrailer</skos:notation>
     <skos:definition xml:lang="en">The value "Carwithtrailer" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypeBus">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypes"/>
@@ -1132,7 +1132,7 @@
     <skos:notation>Bus</skos:notation>
     <skos:definition xml:lang="en">The value "Bus" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateBraking">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -1140,14 +1140,14 @@
     <skos:notation>Braking</skos:notation>
     <skos:definition xml:lang="en">The value "Braking" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorCommand">
     <rdfs:label xml:lang="en">Motor Command</rdfs:label>
     <skos:definition xml:lang="en">A Motor Command is a directive issued by the Motion Actuation Subsystem to a traction or steering motor of a Connected Autonomous Vehicle (CAV). It defines what the motor shall achieve – typically expressed as target velocity, torque, or position – together with when and how to apply the command.MPAI-CAV deployments increasingly rely on motors requiring richer descriptions:Precise torque envelopes.State-dependent limits.Health and temperature awareness.Actuator-side feedback expectations.Safety overrides.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-command/"/>
     <skos:notation>CAV-MRC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorCommand.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorCommand.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Motor"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -1157,7 +1157,7 @@
     <skos:definition xml:lang="en">Road Attributes is a Data Type describing the structural, regulatory, and usage-related characteristics of a Road Segment as required by the Autonomous Motion Subsystem (AMS) for Motion Planning, Risk Assessment, and Trajectory Feasibility analysis.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/road-attributes/"/>
     <skos:notation>CAV-RDA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/RoadAttributes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/RoadAttributes.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Road"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Lane"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Motorway"/>
@@ -1182,7 +1182,7 @@
     <skos:notation>DeratedCurrent</skos:notation>
     <skos:definition xml:lang="en">The value "DeratedCurrent" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#InertialMeasurementUnit">
     <rdfs:label xml:lang="en">Inertial Measurement Unit</rdfs:label>
@@ -1195,7 +1195,7 @@
     <rdfs:label xml:lang="en">Pothole</rdfs:label>
     <skos:notation>Pothole</skos:notation>
     <skos:definition xml:lang="en">A pit or hole produced by wear or weathering (especially in a road surface) (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:altLabel xml:lang="en">chuckhole</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">bumpy</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">hole in the road</skos:hiddenLabel>
@@ -1207,7 +1207,7 @@
     <skos:notation>Hold</skos:notation>
     <skos:definition xml:lang="en">The value "Hold" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#PedestrianCrossing">
     <rdfs:label xml:lang="en">Pedestrian crossing</rdfs:label>
@@ -1241,7 +1241,7 @@
     <skos:notation>Motorcyclewithsidecar</skos:notation>
     <skos:definition xml:lang="en">The value "Motorcyclewithsidecar" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#hasWaypoint">
     <rdfs:label xml:lang="en">has Waypoint</rdfs:label>
@@ -1256,7 +1256,7 @@
     <skos:notation>Carwithcaravan</skos:notation>
     <skos:definition xml:lang="en">The value "Carwithcaravan" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateWheelstopped">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -1264,7 +1264,7 @@
     <skos:notation>WheelStopped</skos:notation>
     <skos:definition xml:lang="en">The value "WheelStopped" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#AMSAlertMessageIDPolice">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#AMSAlertMessageIDs"/>
@@ -1272,7 +1272,7 @@
     <skos:notation>Police</skos:notation>
     <skos:definition xml:lang="en">The value "Police" of AMSAlertMessageIDs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#hasSubsystem">
     <rdfs:label xml:lang="en">has Subsystem</rdfs:label>
@@ -1287,7 +1287,7 @@
     <skos:notation>DeratedVoltage</skos:notation>
     <skos:definition xml:lang="en">The value "DeratedVoltage" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Longitude">
     <rdfs:label xml:lang="en">Longitude</rdfs:label>
@@ -1299,7 +1299,7 @@
     <skos:definition xml:lang="en">An Interaction is a message exchanged between functional components to request or convey Route, Path, or Trajectory information. It includes contextual identifiers and one element representing either a request or a response associated with routing operations.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/interaction/"/>
     <skos:notation>CAV-INT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/Interaction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/Interaction.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Path"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -1310,7 +1310,7 @@
     <skos:notation>LinePressureAnomaly</skos:notation>
     <skos:definition xml:lang="en">The value "LinePressureAnomaly" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#ParkingPlace">
     <rdfs:label xml:lang="en">Parking place</rdfs:label>
@@ -1331,12 +1331,12 @@
     <skos:notation>SelfTest</skos:notation>
     <skos:definition xml:lang="en">The value "SelfTest" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#hasCondition">
     <rdfs:label xml:lang="en">has condition</rdfs:label>
     <skos:definition xml:lang="en">A road segment has a surface condition, weather and hazards at a time.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadSegment"/>
   </owl:ObjectProperty>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateReleased">
@@ -1345,7 +1345,7 @@
     <skos:notation>Released</skos:notation>
     <skos:definition xml:lang="en">The value "Released" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#operates">
     <rdfs:label xml:lang="en">operates</rdfs:label>
@@ -1360,7 +1360,7 @@
     <skos:notation>ServiceMode</skos:notation>
     <skos:definition xml:lang="en">The value "ServiceMode" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypeAnyvehicle">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypes"/>
@@ -1368,7 +1368,7 @@
     <skos:notation>Anyvehicle</skos:notation>
     <skos:definition xml:lang="en">The value "Anyvehicle" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypeLorry">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#VehicleTypes"/>
@@ -1376,7 +1376,7 @@
     <skos:notation>Lorry</skos:notation>
     <skos:definition xml:lang="en">The value "Lorry" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateRegenerativebraking">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -1384,7 +1384,7 @@
     <skos:notation>RegenerativeBraking</skos:notation>
     <skos:definition xml:lang="en">The value "RegenerativeBraking" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#requiresBehaviour">
     <rdfs:label xml:lang="en">requires</rdfs:label>
@@ -1410,7 +1410,7 @@
     <skos:notation>Constructionormaintenancevehicle</skos:notation>
     <skos:definition xml:lang="en">The value "Constructionormaintenancevehicle" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateDeratedthermal">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -1418,7 +1418,7 @@
     <skos:notation>DeratedThermal</skos:notation>
     <skos:definition xml:lang="en">The value "DeratedThermal" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateOverheated">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -1426,7 +1426,7 @@
     <skos:notation>Overheated</skos:notation>
     <skos:definition xml:lang="en">The value "Overheated" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadsideUnit">
     <rdfs:label xml:lang="en">Roadside Unit</rdfs:label>
@@ -1438,14 +1438,14 @@
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#hasStop">
     <rdfs:label xml:lang="en">has stop</rdfs:label>
     <skos:definition xml:lang="en">A trip may have intermediate stops.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Trip"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Stop"/>
   </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#hasOrigin">
     <rdfs:label xml:lang="en">has origin</rdfs:label>
     <skos:definition xml:lang="en">A trip starts at an origin.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Trip"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Origin"/>
   </owl:ObjectProperty>
@@ -1454,7 +1454,7 @@
     <rdfs:label xml:lang="en">Route Command Suspend</rdfs:label>
     <skos:notation>Route Command Suspend</skos:notation>
     <skos:definition xml:lang="en">The Route Command Suspend the HCI gives the AMS.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:hiddenLabel xml:lang="en">pause</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">wait here</skos:hiddenLabel>
     <skos:scopeNote xml:lang="en">RouteCommandIDs.json Suspend: Suspend</skos:scopeNote>
@@ -1465,7 +1465,7 @@
     <skos:notation>Evacuation</skos:notation>
     <skos:definition xml:lang="en">The value "Evacuation" of AMSAlertMessageIDs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#LevelCrossing">
     <rdfs:label xml:lang="en">Level-crossing</rdfs:label>
@@ -1485,7 +1485,7 @@
     <skos:notation>TractionControlActive</skos:notation>
     <skos:definition xml:lang="en">The value "TractionControlActive" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#RouteEnvironmentIDIce">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RouteEnvironmentIDs"/>
@@ -1493,7 +1493,7 @@
     <skos:notation>Ice</skos:notation>
     <skos:definition xml:lang="en">The value "Ice" of RouteEnvironmentIDs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#hasState">
     <rdfs:label xml:lang="en">has state</rdfs:label>
@@ -1507,7 +1507,7 @@
     <skos:definition xml:lang="en">Personal Preferences is a Data Type that includes passenger-specific preferences that enable a Human-CAV Interaction (HCI) Subsystem to access information that facilitates human-HCI interaction. This is particularly useful when the passenger uses a rented CAV, so that the human preferences can be easily communicated to a new CAV.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/personal-preferences/"/>
     <skos:notation>CAV-PPR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/PersonalPreferences.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/PersonalPreferences.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Seat"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Passenger"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -1519,7 +1519,7 @@
     <skos:notation>Degraded</skos:notation>
     <skos:definition xml:lang="en">The value "Degraded" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MotionActuationSubsystem">
     <rdfs:label xml:lang="en">Motion Actuation Subsystem</rdfs:label>
@@ -1534,14 +1534,14 @@
     <skos:notation>Active</skos:notation>
     <skos:definition xml:lang="en">The value "Active" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorResponse">
     <rdfs:label xml:lang="en">Motor Response</rdfs:label>
     <skos:definition xml:lang="en">A Motor Response is the signal produced by a Motor in a Connected Autonomous Vehicle (CAV) after receiving a Motor Command from the Motion Actuation Subsystem. It indicates actual motor behaviour, including achieved velocity, torque, position, operational state, health indicators, thermal status, and anomalies.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-response/"/>
     <skos:notation>CAV-MRP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorResponse.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorResponse.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Speed"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -1552,13 +1552,13 @@
     <skos:notation>Hold</skos:notation>
     <skos:definition xml:lang="en">The value "Hold" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#FailureIDs">
     <rdfs:label xml:lang="en">Failure IDs</rdfs:label>
     <skos:definition xml:lang="en">Failure IDs is the Data Type identifying a CAV equipment failure condition (e.g. battery low, mechanical failure), as reported in the FailureID of the AMS-HCI Message.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/failure-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/FailureIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/FailureIDs.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Battery"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Failure"/>
   </owl:Class>
@@ -1578,7 +1578,7 @@
     <skos:notation>Unavailable</skos:notation>
     <skos:definition xml:lang="en">The value "Unavailable" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateActivesteering">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -1586,7 +1586,7 @@
     <skos:notation>ActiveSteering</skos:notation>
     <skos:definition xml:lang="en">The value "ActiveSteering" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStateSensorfault">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStates"/>
@@ -1594,7 +1594,7 @@
     <skos:notation>SensorFault</skos:notation>
     <skos:definition xml:lang="en">The value "SensorFault" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateDeratedload">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -1602,7 +1602,7 @@
     <skos:notation>DeratedLoad</skos:notation>
     <skos:definition xml:lang="en">The value "DeratedLoad" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateFault">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -1610,7 +1610,7 @@
     <skos:notation>Fault</skos:notation>
     <skos:definition xml:lang="en">The value "Fault" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStateEmergencystop">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#MotorStates"/>
@@ -1618,7 +1618,7 @@
     <skos:notation>EmergencyStop</skos:notation>
     <skos:definition xml:lang="en">The value "EmergencyStop" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#NoEntrySign">
     <rdfs:label xml:lang="en">NO ENTRY sign</rdfs:label>
@@ -1635,7 +1635,7 @@
     <skos:definition xml:lang="en">What a vehicle does when it is commanded - dead time, rise time, the value it settles at, for each surface and speed - as its schema describes it.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: a schema with no page</dcterms:source>
     <skos:notation>CAV-VRV</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleResponseVocabulary.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleResponseVocabulary.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -1645,14 +1645,14 @@
     <skos:notation>LossOfTraction</skos:notation>
     <skos:definition xml:lang="en">The value "LossOfTraction" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#AMSData">
     <rdfs:label xml:lang="en">AMS Data</rdfs:label>
     <skos:definition xml:lang="en">AMS Data is the Data Type representing the information stored by the AMS Memory (CAV-AMM) AIM and made available to authorised external applications requiring access to the AMS recorded operational context.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-data/"/>
     <skos:notation>CAV-AMD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/AMSData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/AMSData.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Path"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -1667,7 +1667,7 @@
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#follows">
     <rdfs:label xml:lang="en">follows</rdfs:label>
     <skos:definition xml:lang="en">A trip is driven along a Route selected by the passenger.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Trip"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Route"/>
   </owl:ObjectProperty>
@@ -1684,7 +1684,7 @@
     <skos:notation>MechanicalStopReached</skos:notation>
     <skos:definition xml:lang="en">The value "MechanicalStopReached" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#hasPart">
     <rdfs:label xml:lang="en">has part</rdfs:label>
@@ -1696,7 +1696,7 @@
     <skos:definition xml:lang="en">Data identifying and describing a human passenger.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/personal-profile/"/>
     <skos:notation>CAV-PPF</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/PersonalProfile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/PersonalProfile.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Passenger"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -1713,7 +1713,7 @@
     <skos:definition xml:lang="en">A Message sent by:The AMS to the MAS requesting it to move the CAV along the specified Trajectory.The MAS to the AMS informing it about the execution of the last AMS-MAS Message.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-mas-message/"/>
     <skos:notation>CAV-AMM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/AMSMASMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/AMSMASMessage.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#DDT"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
@@ -1725,7 +1725,7 @@
     <skos:notation>Offline</skos:notation>
     <skos:definition xml:lang="en">The value "Offline" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStateFault">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#WheelStates"/>
@@ -1733,7 +1733,7 @@
     <skos:notation>Fault</skos:notation>
     <skos:definition xml:lang="en">The value "Fault" of WheelStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Latitude">
     <rdfs:label xml:lang="en">Latitude</rdfs:label>
@@ -1743,7 +1743,7 @@
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#hasDestination">
     <rdfs:label xml:lang="en">has destination</rdfs:label>
     <skos:definition xml:lang="en">A trip ends at a destination.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Trip"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Destination"/>
   </owl:ObjectProperty>
@@ -1760,7 +1760,7 @@
     <skos:notation>Van</skos:notation>
     <skos:definition xml:lang="en">The value "Van" of VehicleTypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#ProperAcceleration">
     <rdfs:label xml:lang="en">Proper Acceleration</rdfs:label>
@@ -1780,7 +1780,7 @@
     <skos:notation>Starting</skos:notation>
     <skos:definition xml:lang="en">The value "Starting" of MotorStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStateCaliperstuck">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#BrakeStates"/>
@@ -1788,7 +1788,7 @@
     <skos:notation>CaliperStuck</skos:notation>
     <skos:definition xml:lang="en">The value "CaliperStuck" of BrakeStates.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Pose">
     <rdfs:label xml:lang="en">Pose</rdfs:label>
@@ -1816,7 +1816,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/full-environment-descriptors/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#EnvironmentDescriptors"/>
     <skos:notation>CAV-FED</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/FullEnvironmentDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/FullEnvironmentDescriptors.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#EgoCAV"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Lane"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -1826,7 +1826,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Wind">
     <rdfs:label xml:lang="en">Wind</rdfs:label>
     <skos:definition xml:lang="en">Air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Weather"/>
     <skos:altLabel xml:lang="en">air current</skos:altLabel>
     <skos:altLabel xml:lang="en">current of air</skos:altLabel>
@@ -1838,7 +1838,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Hazard">
     <rdfs:label xml:lang="en">Hazard</rdfs:label>
     <skos:definition xml:lang="en">Something on the road that endangers driving: pothole, debris, animal, fallen tree, flooding, obstruction, ice patch.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:altLabel xml:lang="en">endangerment</skos:altLabel>
     <skos:altLabel xml:lang="en">jeopardy</skos:altLabel>
     <skos:altLabel xml:lang="en">peril</skos:altLabel>
@@ -1867,7 +1867,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Battery">
     <rdfs:label xml:lang="en">Traction battery</rdfs:label>
     <skos:definition xml:lang="en">The battery that powers the vehicle, with its remaining capacity (percentage) and the range it allows.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#VehiclePart"/>
     <skos:altLabel xml:lang="en">electric battery</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">battery level</skos:hiddenLabel>
@@ -1937,7 +1937,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Fog">
     <rdfs:label xml:lang="en">Fog</rdfs:label>
     <skos:definition xml:lang="en">Droplets of water vapor suspended in the air near the ground (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Weather"/>
     <skos:hiddenLabel xml:lang="en">can't see</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">foggy</skos:hiddenLabel>
@@ -1953,7 +1953,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Stop">
     <rdfs:label xml:lang="en">Stop</rdfs:label>
     <skos:definition xml:lang="en">An intermediate place where the CAV halts on a trip before its destination (OEWN: a brief stay in the course of a journey).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:altLabel xml:lang="en">layover</skos:altLabel>
     <skos:altLabel xml:lang="en">stopover</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">drop my friend first</skos:hiddenLabel>
@@ -1969,7 +1969,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/basic-environment-descriptors/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#EnvironmentDescriptors"/>
     <skos:notation>CAV-BED</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BasicEnvironmentDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BasicEnvironmentDescriptors.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#DirectionIndicator"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Pedestrian"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#BasicMultimodalSceneDescriptors"/>
@@ -1982,7 +1982,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Hail">
     <rdfs:label xml:lang="en">Hail</rdfs:label>
     <skos:definition xml:lang="en">Precipitation of ice pellets when there are strong rising air currents (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Weather"/>
     <skos:hiddenLabel xml:lang="en">hailing</skos:hiddenLabel>
     <skos:scopeNote xml:lang="en">WeatherData.json WeatherData.Hail: Hail</skos:scopeNote>
@@ -1990,7 +1990,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadSurfaceCondition">
     <rdfs:label xml:lang="en">Road surface condition</rdfs:label>
     <skos:definition xml:lang="en">The state of the road surface: wetness, snow depth, ice, oil, and the friction it gives.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:hiddenLabel xml:lang="en">is it safe</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">is the road wet</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">slippery</skos:hiddenLabel>
@@ -2118,7 +2118,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Grip">
     <rdfs:label xml:lang="en">Grip</rdfs:label>
     <skos:definition xml:lang="en">The friction between tyres and road, estimated as a coefficient.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadSurfaceCondition"/>
     <skos:altLabel xml:lang="en">adhesive friction</skos:altLabel>
     <skos:altLabel xml:lang="en">friction</skos:altLabel>
@@ -2142,7 +2142,7 @@
     <rdfs:label xml:lang="en">Route Command IDs</rdfs:label>
     <skos:definition xml:lang="en">Route Command IDs is the Data Type identifying the command to apply to the current Route, as in the RouteCommand of the AMS-HCI Message.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-command-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/RouteCommandIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/RouteCommandIDs.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#PickUpSetDown"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Detour"/>
   </owl:Class>
@@ -2157,7 +2157,7 @@
     <rdfs:label xml:lang="en">Vehicle Types</rdfs:label>
     <skos:definition xml:lang="en">Vehicle Types is the Data Type identifying the type of a vehicle.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/vehicle-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/VehicleTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/VehicleTypes.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Vehicle"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Car"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Taxi"/>
@@ -2168,7 +2168,7 @@
     <rdfs:label xml:lang="en">Route Environment IDs</rdfs:label>
     <skos:definition xml:lang="en">Route Environment IDs is the Data Type identifying a condition of the environment along a Route.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/route-environment-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/RouteEnvironmentIDs.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#PrioritySign">
     <rdfs:label xml:lang="en">Priority sign</rdfs:label>
@@ -2181,12 +2181,12 @@
     <rdfs:label xml:lang="en">Motor States</rdfs:label>
     <skos:definition xml:lang="en">Motor States define the set of operational and fault-related conditions that a Motor may report to the Motion Actuation Subsystem (MAS). They describe the real, physical and control-level behaviour of traction and drive motors used for propulsion and, where applicable, regenerative braking. These states enable the MAS to interpret torque delivery, detect degradation or faults, coordinate traction control, and enforce safety-critical reactions such as derating or emergency stop.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/motor-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/MotorStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/MotorStates.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#RouteStatus">
     <rdfs:label xml:lang="en">Route Status</rdfs:label>
     <skos:definition xml:lang="en">The state of the Route the CAV drives: Executing, Suspended, Stopped, Arrived.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:scopeNote xml:lang="en">AMSHCIMessage AMSMessage.RouteStatus: State of the Route the CAV was commanded to drive</skos:scopeNote>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Motor">
@@ -2221,7 +2221,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Detour">
     <rdfs:label xml:lang="en">Detour</rdfs:label>
     <skos:definition xml:lang="en">A different way taken because the planned one is blocked or slow.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:altLabel xml:lang="en">roundabout way</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">a shortcut</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">another way</skos:hiddenLabel>
@@ -2241,7 +2241,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Rain">
     <rdfs:label xml:lang="en">Rain</rdfs:label>
     <skos:definition xml:lang="en">Water falling in drops from vapor condensed in the atmosphere (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Weather"/>
     <skos:altLabel xml:lang="en">rainfall</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">downpour</skos:hiddenLabel>
@@ -2253,7 +2253,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#TrafficJam">
     <rdfs:label xml:lang="en">Traffic jam</rdfs:label>
     <skos:definition xml:lang="en">A queue of slow or stopped traffic, with its length, severity and the delay it causes.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:altLabel xml:lang="en">congestion</skos:altLabel>
     <skos:altLabel xml:lang="en">snarl-up</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">delay</skos:hiddenLabel>
@@ -2280,7 +2280,7 @@
     <rdfs:label xml:lang="en">Wheel States</rdfs:label>
     <skos:definition xml:lang="en">Wheel States is a Data Type enumerating the operational states of a wheel steering actuator of the Connected Autonomous Vehicle.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/WheelStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#MandatorySign">
     <rdfs:label xml:lang="en">Mandatory sign</rdfs:label>
@@ -2297,7 +2297,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Snow">
     <rdfs:label xml:lang="en">Snow</rdfs:label>
     <skos:definition xml:lang="en">Precipitation falling from clouds in the form of ice crystals (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Weather"/>
     <skos:altLabel xml:lang="en">snowfall</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">snowing</skos:hiddenLabel>
@@ -2307,7 +2307,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Arrival">
     <rdfs:label xml:lang="en">Arrival</rdfs:label>
     <skos:definition xml:lang="en">The CAV reaching the destination of the Route; the estimated arrival time is known for each Way Point.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:scopeNote xml:lang="en">AMSHCIMessage RouteStatus 'Arrived'; Route EstimatedArrDepSpaceTime: Arrived: stopped at the Route's destination</skos:scopeNote>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Sensor">
@@ -2375,7 +2375,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#OutsideTemperature">
     <rdfs:label xml:lang="en">Air temperature</rdfs:label>
     <skos:definition xml:lang="en">The degree of hotness or coldness of a body or environment (corresponding to its molecular activity) (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Weather"/>
     <skos:altLabel xml:lang="en">temperature</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">cold outside</skos:hiddenLabel>
@@ -2386,7 +2386,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Ice">
     <rdfs:label xml:lang="en">Ice</rdfs:label>
     <skos:definition xml:lang="en">Water frozen in the solid state (Open English WordNet).</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#Weather"/>
     <skos:altLabel xml:lang="en">water ice</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">black ice</skos:hiddenLabel>
@@ -2453,7 +2453,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Failure">
     <rdfs:label xml:lang="en">Failure</rdfs:label>
     <skos:definition xml:lang="en">An equipment failure of the CAV the AMS tells the HCI: battery low or mechanics.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <rdfs:seeAlso rdf:resource="https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DDTFallback"/>
     <skos:scopeNote xml:lang="en">FailureIDs.json; AMSHCIMessage AMSMessage.FailureID: Identifier of a CAV equipment failure condition</skos:scopeNote>
   </owl:Class>
@@ -2557,7 +2557,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#ArrivalTime">
     <rdfs:label xml:lang="en">Estimated arrival time</rdfs:label>
     <skos:definition xml:lang="en">The time the CAV is expected to arrive at a Way Point, and so at the destination.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:altLabel xml:lang="en">ETA</skos:altLabel>
     <skos:hiddenLabel xml:lang="en">are we nearly there</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">how long</skos:hiddenLabel>
@@ -2623,7 +2623,7 @@
     <rdfs:label xml:lang="en">AMS Alert Message IDs</rdfs:label>
     <skos:definition xml:lang="en">AMS Alert Message IDs is the Data Type identifying the type of alert that the Autonomous Motion Subsystem of a CAV sends to the Autonomous Motion Subsystems of other CAVs in an AMS Alert Message of the Ego-Remote AMS Message.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/AMSAlertMessageIDs.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/CAV2/V2.0/cav#PriorityVehicle"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Brake">
@@ -2708,7 +2708,7 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#RoadSegment">
     <rdfs:label xml:lang="en">Road Segment</rdfs:label>
     <skos:definition xml:lang="en">A part of a road between two Way Points, identified by its Road, Section and Segment Number, with the lanes in it.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:hiddenLabel xml:lang="en">this part of the road</skos:hiddenLabel>
     <skos:hiddenLabel xml:lang="en">this stretch</skos:hiddenLabel>
     <rdfs:seeAlso rdf:resource="https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadSurfaceCondition"/>
@@ -2755,12 +2755,12 @@
     <rdfs:label xml:lang="en">Brake States</rdfs:label>
     <skos:definition xml:lang="en">Brake States define the set of operational conditions that a Brake may report to the Motion Actuation Subsystem (MAS). They describe real, physical brake behaviour that the MAS needs to interpret braking performance, diagnose issues, and ensure safe autonomous-vehicle operation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/brake-states/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#RouteCommand">
     <rdfs:label xml:lang="en">Route Command</rdfs:label>
     <skos:definition xml:lang="en">A command of the HCI to the AMS on the current Route: Execute, Suspend, Resume, Change, Stop.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAV2/V2.0/data/"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAV2/V2.0/data/"/>
     <skos:scopeNote xml:lang="en">RouteCommandIDs.json: Command to apply to the current Route</skos:scopeNote>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAV2/V2.0/cav#Subsystem">

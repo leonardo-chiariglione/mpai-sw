@@ -127,7 +127,7 @@
     <skos:definition xml:lang="en">A Data Type conveying information about the function, the training and the Data interfaces of a Machine Learning Model.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aip/v1-0/data-types/ml-model-manifest/"/>
     <skos:notation>AIP-MLM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIP/V1.0/data/MLModelManifest.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIP/V1.0/data/MLModelManifest.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIP/V1.0/aip#EntrySocial">
     <rdfs:label xml:lang="en">Social (entry)</rdfs:label>
@@ -320,7 +320,7 @@
     <skos:definition xml:lang="en">A Data Type including the data constituting a Machine Learning Model, which results from the application of training data to a process, and, optionally, an ML Model Qualifier (TFA-MMQ) providing information on Sub-Types, Formats and Attributes of the ML Model.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aip/v1-0/data-types/ml-model-object/"/>
     <skos:notation>AIP-MLO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIP/V1.0/data/MLModelObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIP/V1.0/data/MLModelObject.json"/>
     <skos:exactMatch rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#MLModelObject"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIP/V1.0/aip#SectionUniqueIdentifier">

@@ -1,0 +1,20 @@
+[
+ {
+  "rule": 110,
+  "group": "RemovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "remove violin",
+  "command": "{\"UserCommandRQ\": {\"RemovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\"}]}}}"
+ },
+ {
+  "rule": 110,
+  "group": "RemovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "remove the speech1 from the scene",
+  "command": "{\"UserCommandRQ\": {\"RemovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\"}]}}}"
+ }
+]

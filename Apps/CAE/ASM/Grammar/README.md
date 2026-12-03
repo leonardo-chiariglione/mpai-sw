@@ -19,3 +19,5 @@ the scene by its name, and "it" is the one that waits, else the one spoken of la
 
 The sentences and the commands they come to are recorded in `Test/Expected/asm-grammar.json` (`AsmGrammarTests`): every command is also checked against the schema of the User Command.
 After a change to the grammar: `python compile.py`, run `AsmGrammarTests`, review the differences, accept them with `MPAI_UPDATE_EXPECTED=1`.
+
+A phrase of the Listings that begins with `^` is the whole request, not a part of it (2026-12-03: the bare "acoustic profile" took "apply the acoustic profile Hall" for a listing). `PropertiesOf` (2026-12-03): the sentences that ask for all the properties of a sound ("give the properties of music1"). `ProfileId` is "Room": a property of the room set without a profile name goes to the profile the scene has, or to a new one that ASM names "Room 1", "Room 2" ...; "call the acoustic profile Hall" names it.

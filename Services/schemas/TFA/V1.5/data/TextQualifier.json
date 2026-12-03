@@ -1,4 +1,4 @@
-{ "$id":                    "https://schemas.mpai.community/TFA/V1.5/data/TextQualifier.json",
+{ "$id":                    "https://services.mpai.community/schemas/TFA/V1.5/data/TextQualifier.json",
   "$schema":                "https://json-schema.org/draft/2020-12/schema",
 
   "title":                  "Text Qualifier V1.5",
@@ -12,22 +12,22 @@
     "MInstanceID":          { "type": "string" },
     "UEnvironmentID":       { "type": "string" },
     "TextQualifierID":      { "type": "string" },
-    "TextQualifierTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "TextQualifierTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SubTypes":              { "type": "object" },
 
     "Formats":               { "type": "object", "additionalProperties": false, "properties": {
         "ContentFormat":    { "type": "object", "additionalProperties": false, "properties": {
-        "Static":           { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/TextStaticFormats.json" },
-        "Dynamic":          { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/TextDynamicFormats.json" } } } } },
+        "Static":           { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/TextStaticFormats.json" },
+        "Dynamic":          { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/TextDynamicFormats.json" } } } } },
 
     "Attributes":           { "type": "object", "additionalProperties": false, "properties": {
-      "ObjectIdentifier":   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/InstanceIdentifier.json" },
+      "ObjectIdentifier":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/InstanceIdentifier.json" },
       "TextRole":           { "type": "string", "enum": [ "Prose", "AppName", "Identifier", "Command" ],
                               "description": "The part the text plays, where Formats says how it is written and Language in what tongue. Prose is ordinary text. AppName is the name of an MPAI Application. Identifier names something other than an Application. Command is text to be acted upon rather than read. Absent means unconstrained." },
       "Language":           { "type": "object", "additionalProperties": false, "properties": {
         "LanguageCode":     { "type": "string" },
-        "LanguageFormat":   { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/LanguageFormats.json" } } } } },
+        "LanguageFormat":   { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/LanguageFormats.json" } } } } },
 
-    "DataXMData":     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":  { "type": "string", "maxLength": 2048 } } }

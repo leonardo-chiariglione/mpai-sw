@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/AIH1/V1.1/data/LicenceConfirm.json",
+  "$id":                  "https://services.mpai.community/schemas/AIH1/V1.1/data/LicenceConfirm.json",
   "title":                "Licence Confirm V1.1",
   "description":          "Schema for licence confirm.",
   "type":                 "object",
@@ -12,7 +12,7 @@
     "UEnvironment":       { "type": "string" },
     "EndUserID":          { "type": "string" },
     "LicenceConfirmID":   { "type": "string", "description": "Unique licence confirmation identifier." },
-    "LicenceConfirmTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json",
+    "LicenceConfirmTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json",
                             "description": "Timestamp of  licence confirm." },
 
     "LicenceConfirmData": { "type": "array", "items": { "oneOf": [
@@ -21,12 +21,12 @@
         "Request":        { "type": "object", "required": [ "AIHDataID", "ProcessType", "RequesterID", "Time" ], "additionalProperties": false, "properties": {
           "AIHDataID":    { "type": "string", "description": "Identifier of the AIH data to process." },
           "RequesterID":  { "type": "string", "description": "Identifier of the party that requests the Process Type on the AIH Data and whose compliance with the licence is asked: the End User or a Third-Party User when the Health Back End asks on behalf of AIH Data Processing; the party that performed the operation being audited (the Health Back End) when it asks on behalf of Auditing. EndUserID is the End User the request is made for." },
-          "ProcessType":  { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json#" },
-          "Time":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Request Time." } } } } },
+          "ProcessType":  { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/ProcessTypes.json#" },
+          "Time":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Request Time." } } } } },
 
                           { "type": "object", "required": [ "Response" ], "additionalProperties": false, "properties": {
           "Response":     { "type": "object", "required": [ "Status" ], "additionalProperties": false, "properties": {
             "Status":     { "type": "boolean", "description": "Processing status (true=approved, false=rejected)." } } } } } ] } },
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

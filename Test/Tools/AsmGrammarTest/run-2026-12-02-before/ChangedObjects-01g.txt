@@ -1,0 +1,74 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say set the description of the violin to x
+say set description of violin x
+say set the description of the speech1 to x
+say set description of speech1 x
+say set the violin's description to x
+say violin's description x
+say set the speech1's description to x
+say speech1's description x
+say set the device of the violin to x
+say set device of violin x
+say set the device of the speech1 to x
+say set device of speech1 x
+say set the violin's device to x
+say violin's device x
+say set the speech1's device to x
+say speech1's device x
+say set the percept status of the violin to on
+say set percept status of violin on
+say set the percept status of the speech1 to on
+say set percept status of speech1 on
+say set the violin's percept status to on
+say violin's percept status on
+say set the speech1's percept status to on
+say speech1's percept status on
+say set the percept status of the violin to off
+say set percept status of violin off
+say set the percept status of the speech1 to off
+say set percept status of speech1 off
+say set the violin's percept status to off
+say violin's percept status off
+say set the speech1's percept status to off
+say speech1's percept status off
+say set the own time of the violin to from 1 second and 3
+say set own time of violin 1 3
+say set the own time of the speech1 to from 1 second and 3
+say set own time of speech1 1 3
+say set the violin's own time to from 1 second and 3
+say violin's own time 1 3
+say set the speech1's own time to from 1 second and 3
+say speech1's own time 1 3
+say set the point of view of the violin to x 1 metre and y 2 metre and z 0 metre
+say set point of view of violin x 1 y 2 z 0
+say set the point of view of the speech1 to x 1 metre and y 2 metre and z 0 metre
+say set point of view of speech1 x 1 y 2 z 0
+say set the violin's point of view to x 1 metre and y 2 metre and z 0 metre
+say violin's point of view x 1 y 2 z 0
+say set the speech1's point of view to x 1 metre and y 2 metre and z 0 metre
+say speech1's point of view x 1 y 2 z 0
+say set the point of view of the violin to 1 and 2 and 0 metre
+say set point of view of violin 1 2 0
+say set the point of view of the speech1 to 1 and 2 and 0 metre
+say set point of view of speech1 1 2 0
+say set the violin's point of view to 1 and 2 and 0 metre
+say violin's point of view 1 2 0
+say set the speech1's point of view to 1 and 2 and 0 metre
+say speech1's point of view 1 2 0
+say set the parent of the violin to x
+say set parent of violin x
+say set the parent of the speech1 to x
+say set parent of speech1 x
+say set the violin's parent to x
+say violin's parent x
+say set the speech1's parent to x
+say speech1's parent x

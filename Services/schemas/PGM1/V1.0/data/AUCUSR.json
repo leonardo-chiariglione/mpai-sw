@@ -1,5 +1,5 @@
 { "$schema":                 "https://json-schema.org/draft/2020-12/schema",
-  "$id":                     "https://schemas.mpai.community/PGM1/V1.0/data/AUCUSR.json",
+  "$id":                     "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCUSR.json",
   "title":                   "AUC-USR V1.0",
   "description":             "The Data Type exchanged between A-User Control (AUC) and User State Refinement (USR). It has two modes, told apart by Mode: Request (RQ), sent by AUC to USR (previously USR Directive), and Response (RS), sent by USR to AUC (previously USR Status). User State Refinement is a reasoning AIM: it decides its own conclusion, and says whether it adopted the correction proposed by AUC. A-User Control directs the evidence it may use and the properties it produces, whether it is Basic or Composite. Every Request is answered by a Response.",
   "type":                    "object",
@@ -14,7 +14,7 @@
     "UEnvironment":          { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":             { "type": "string", "description": "Identifier of the A-User session." },
     "AUCUSRID":              { "type": "string", "description": "Identifier of this Request or Response." },
-    "AUCUSRTime":            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "AUCUSRTime":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Timeout":               { "type": "integer", "exclusiveMinimum": 0,
                                "description": "Request only. The time, in milliseconds from the time of the Request, within which the Response shall be received. When it elapses without a Response, A-User Control treats the Request as not answered and the AIM shall not act on it any more." },
 
@@ -52,8 +52,8 @@
     "Goal":                  { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Request only. Binding as to the objective and the constraints.", "properties": {
       "Objective":           { "type": "string" },
       "Constraints":         { "type": "array", "items": { "type": "string" } },
-      "Condition":           { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":             { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":           { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":             { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "Urgency":               { "type": "string", "enum": [ "low", "normal", "high" ], "description": "Request only." },
     "ControlMode":           { "type": "string", "enum": [ "Overseer", "Micromanager" ], "description": "Request only. The mode in which AUC controls User State Refinement." },
@@ -83,14 +83,14 @@
         "Level":             { "type": "number", "minimum": 0, "maximum": 1 },
         "Mode":              { "type": "string" } } },
 
-      "EntityState":         { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/EntityState.json" },
+      "EntityState":         { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/EntityState.json" },
       "Rationale":           { "type": "string", "maxLength": 2048 } } },
 
     "GoalUnderstood":        { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Response only. The goal as the AIM understood it.", "properties": {
       "Objective":           { "type": "string" },
       "Constraints":         { "type": "array", "items": { "type": "string" } },
-      "Condition":           { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":             { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":           { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":             { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "UserStateID":           { "type": "string", "description": "Response only. Identifier of the refined User State sent to Personality Alignment and made available to A-User Formation." },
     "PropertyFulfilment":    { "type": "object", "additionalProperties": false, "description": "Response only. Fulfilment of the requested properties.", "properties": {
@@ -113,7 +113,7 @@
       "Source":              { "type": "string" },
       "Kind":                { "type": "string" } } } },
 
-    "DataXMData":            { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":            { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":         { "type": "string", "maxLength": 2048 } },
   "allOf":                   [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Instruction", "Exchange", "Operation", "Goal" ], "properties": { "RequestID": false, "Outcome": false, "Reason": false, "StorageOutcome": false, "GoalUnderstood": false, "UserStateID": false, "PropertyFulfilment": false, "CorrectionResponse": false, "Engagement": false, "OverrideReport": false, "Provenance": false } } },
   { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood", "Engagement" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Operation": false, "Goal": false, "Urgency": false, "ControlMode": false, "Properties": false, "Evidence": false, "Correction": false, "Override": false } } },

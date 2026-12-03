@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMM4/V3.0/data/Penalties.json",
+  "$id":                      "https://services.mpai.community/schemas/MMM4/V3.0/data/Penalties.json",
   "title":                    "Penalties V3.0",
   "type":                     "object",
   "additionalProperties":     false,
@@ -11,7 +11,7 @@
     "UEnvironmentID":         { "type": "string" },
     "MEnvironmentID":         { "type": "string" },
     "PenaltiesID":            { "type": "string" },
-    "PenaltiesTime":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "PenaltiesTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "PenaltiesData":          { "type": "array", "minItems": 1, "items": { 
                                 "type": "object", "additionalProperties": false, "required": [ "DeonticVerb", "PAIDOrPA", "Level" ], "properties": {
@@ -21,11 +21,11 @@
 
       "PAIDOrPA":             { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "oneOf": [
                               { "type": "object", "additionalProperties": false, "required": [ "ProcessAction" ], "properties": {
-        "ProcessAction":      { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json" } } },
+        "ProcessAction":      { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json" } } },
                               { "type": "object", "additionalProperties": false,"required": [ "ProcessActionID" ], "properties": {
         "ProcessActionID":    { "type": "string" },
 
         "Status":             { "type": "string", "enum": [ "Model", "Final" ], "default": "Model" } } } ] } } } } },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }

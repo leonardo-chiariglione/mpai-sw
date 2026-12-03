@@ -1,0 +1,11 @@
+[
+ {
+  "rule": 110,
+  "group": "RemovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "remove the violin from the scene",
+  "command": "{\"UserCommandRQ\": {\"RemovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\"}]}}}"
+ }
+]

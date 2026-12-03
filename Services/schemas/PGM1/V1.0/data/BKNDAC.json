@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json",
+  "$id":                          "https://services.mpai.community/schemas/PGM1/V1.0/data/BKNDAC.json",
   "title":                        "BKN-DAC V1.0",
   "description":                  "The Data Type exchanged between Basic Knowledge and Domain Access (Deliberative Domain Access) through the Dialogic Semantic Query Interface, implemented with the Model Context Protocol. It has two modes, told apart by Mode: Request (RQ), sent by Basic Knowledge, that asks for domain knowledge (grounding of terms, affordances, constraints, behavioural expectations), for the validation of the feasibility of Process Actions that Basic Knowledge is considering, or for the retention of semantic commitments; and Response (RS), sent by Domain Access. The exchanges of one dialogue are told apart by TurnIndex within the DialogID; Domain Access retains the commitments for the duration of the dialogue.",
   "type":                         "object",
@@ -14,7 +14,7 @@
     "UEnvironment":               { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                  { "type": "string", "description": "Identifier of the A-User session." },
     "QueryID":                    { "type": "string", "description": "Identifier of this Request or Response." },
-    "QueryTime":                  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "QueryTime":                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "RequestID":                  { "type": "string", "description": "Response only. ID of the Request this Response answers." },
     "DialogID":                   { "type": "string",
                                     "description": "Identifier of the dialogue (the Model Context Protocol session) to which the exchange belongs. Semantic commitments are kept for the duration of the dialogue." },
@@ -31,7 +31,7 @@
     "EntityIDs":                  { "type": "array", "items": { "type": "string" }, "description": "Request only. Identifiers of the Entities and Items the Request concerns." },
     "Space":                      { "type": "object", "additionalProperties": false, "description": "Request only. The Space the Request concerns.", "properties": {
       "SpaceID":                  { "type": "string" },
-      "MLocation":                { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleLocation.json" } } },
+      "MLocation":                { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleLocation.json" } } },
 
     "ProcessActions":             { "type": "array", "minItems": 1, "description": "Request only. The Process Actions whose feasibility is to be validated, when Kind is feasibility.", "items": { "type": "object", "additionalProperties": false, "required": [ "Step", "Statement" ], "properties": {
       "Step":                     { "type": "integer", "minimum": 0 },
@@ -83,5 +83,5 @@
       "Request":                  { "type": "string" },
       "Nature":                   { "type": "string", "enum": [ "transient", "permanent" ] } } },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":              { "type": "string", "maxLength": 2048 } } }

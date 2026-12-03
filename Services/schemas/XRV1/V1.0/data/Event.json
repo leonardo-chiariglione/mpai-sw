@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/XRV1/V1.0/data/Event.json",
+  "$id":                      "https://services.mpai.community/schemas/XRV1/V1.0/data/Event.json",
   "title":                    "Event V1.0",
   "type":                     "object",
   "additionalProperties":     false,
@@ -12,28 +12,28 @@
     "UEnvironmentID":        { "type": "string" },
     "EventID":               { "type": "string" },
 
-    "EventTime":             { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "EventTime":             { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
-    "MultimodalSceneDescriptors":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/MultimodalSceneDescriptors.json" },
+    "MultimodalSceneDescriptors":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/MultimodalSceneDescriptors.json" },
 
     "EventData":             { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {
 
-      "PortableAvatar":      { "$ref": "https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json" },
-      "AudioBehaviour":      { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/AudioBehaviour.json" },
-      "VisualBehaviour":     { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/VisualBehaviour.json" },
-      "BiometricData":       { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json" },
+      "PortableAvatar":      { "$ref": "https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json" },
+      "AudioBehaviour":      { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/AudioBehaviour.json" },
+      "VisualBehaviour":     { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/VisualBehaviour.json" },
+      "BiometricData":       { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json" },
       "ControllerData":      { "type": "string" } } } },
 
     "ObjectDynamics":        { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {
 
       "ObjectID":            { "type": "string" },
 
-      "SpatialAttitude":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" },
+      "SpatialAttitude":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" },
 
       "OtherObjects":        { "type": "object", "additionalProperties": false, "properties": {
-        "SpatialAttitude":   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" } } },
+        "SpatialAttitude":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" } } },
 
-      "ControlObject":       { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/ControlObject.json" } } } },
+      "ControlObject":       { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/ControlObject.json" } } } },
 
     "StageSettings":         { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {
       "Set":                 { "type": "string" },
@@ -43,6 +43,6 @@
       "Fire":                { "type": "string" },
       "Pyro":                { "type": "string" } } } },
 
-    "DataXMData":            { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":            { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
 
     "DescrMetadata":         { "type": "string", "maxLength": 2048 } } }

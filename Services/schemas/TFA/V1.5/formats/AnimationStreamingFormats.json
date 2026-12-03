@@ -1,5 +1,5 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id":     "https://schemas.mpai.community/TFA/V1.5/formats/AnimationStreamingFormats.json",
+  "$id":     "https://services.mpai.community/schemas/TFA/V1.5/formats/AnimationStreamingFormats.json",
   "title":   "Animation Streaming Formats V1.5", "type": "string", "oneOf": [
     { "const": "ARKitBlendshapeStream",     "description": "Real-time stream of 52 ARKit facial blendshape coefficients for driving facial animation in animatable 3D models." },
     { "const": "ARCoreFaceStream",          "description": "Google ARCore facial tracking stream including region poses and limited blendshape-like parameters." },

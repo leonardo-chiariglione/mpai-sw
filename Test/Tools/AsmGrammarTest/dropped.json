@@ -24,25 +24,25 @@
   "no match: place square room at the centre of the space the size is of 4 metre at"
  ],
  [
-  171,
+  173,
   "full",
   null,
   "no match: place square room 4 metre by 3"
  ],
  [
-  171,
+  173,
   "short",
   null,
   "no match: place room 4 by 3"
  ],
  [
-  173,
+  175,
   "full",
   null,
   "no match: room is 4 metre by 3"
  ],
  [
-  173,
+  175,
   "short",
   null,
   "no match: room 4 by 3"

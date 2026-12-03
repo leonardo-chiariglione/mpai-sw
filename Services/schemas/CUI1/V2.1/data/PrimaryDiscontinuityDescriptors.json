@@ -1,5 +1,5 @@
 { "$schema":                                    "https://json-schema.org/draft/2020-12/schema",
-  "$id":                                        "https://schemas.mpai.community/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json",
+  "$id":                                        "https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json",
   "title":                                      "PrimaryDiscontinuityDescriptors",
   "type":                                       "object",
   "properties":                                 {
@@ -8,7 +8,7 @@
     "MInstanceID":                              { "type": "string" },
     "UEnvironmentID":                           { "type": "string" },
     "PrimaryDiscontinuityDescriptorsID":        { "type": "string" },
-    "PrimaryDiscontinuityDescriptorsTime":      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "PrimaryDiscontinuityDescriptorsTime":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "PrimaryDiscontinuityDescriptors":          { "type": "array", "items": { "type": "object", "properties": {
         "PrimaryRiskID":                        { "type": "string" },
@@ -18,5 +18,5 @@
             "PrimaryRiskID":                    { "type": "string" },
             "PrimaryRiskDescriptorImpact":      { "type": "number" }  } } } } } },
 
-    "Trace":                                    { "$ref": "https://schemas.mpai.community/AIF/V3.0/data/Trace.json" },
+    "Trace":                                    { "$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/Trace.json" },
     "DescrMetadata":                            { "type": "string" } } }

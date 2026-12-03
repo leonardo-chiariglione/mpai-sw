@@ -1,0 +1,1021 @@
+> mode text
+  (mode: text)
+> load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+  HEARD:  
+  ANSWER: I put violin at the centre. Drag it, or tell me where.
+  STATUS: Sent: violin.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (5.4 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+  HEARD:  
+  ANSWER: I put speech1 at the centre. Drag it, or tell me where. To translate it, say: translate speech1 into French.
+  STATUS: Sent: speech1.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); kept and not in the scene: speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.8 s)
+  SPOKEN: no
+  PASS
+> say make a room 6 by 4 metres
+  HEARD:  make a room 6 by 4 metres
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say put violin at x 1 y 2
+  HEARD:  put violin at x 1 y 2
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say put speech1 at x -1 y 2
+  HEARD:  put speech1 at x -1 y 2
+  ANSWER: Done: put speech1 in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); in the scene speech1 (-1, 2, 0).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove plaster from ceiling
+  HEARD:  remove plaster from ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take the plaster surface off the ceiling west
+  HEARD:  take the plaster surface off the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say take plaster off ceiling
+  HEARD:  take plaster off ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say set the ceiling west material to made of the plaster surface
+  HEARD:  set the ceiling west material to made of the plaster surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say ceiling plaster
+  HEARD:  ceiling plaster
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say cover the ceiling west with the plaster
+  HEARD:  cover the ceiling west with the plaster
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say cover ceiling with plaster
+  HEARD:  cover ceiling with plaster
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say remove the glass surface from the ceiling west
+  HEARD:  remove the glass surface from the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove glass from ceiling
+  HEARD:  remove glass from ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take the glass surface off the ceiling west
+  HEARD:  take the glass surface off the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take glass off ceiling
+  HEARD:  take glass off ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say set the ceiling west material to made of the glass surface
+  HEARD:  set the ceiling west material to made of the glass surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say ceiling glass
+  HEARD:  ceiling glass
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say cover the ceiling west with the glass
+  HEARD:  cover the ceiling west with the glass
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say cover ceiling with glass
+  HEARD:  cover ceiling with glass
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say remove the wood surface from the ceiling west
+  HEARD:  remove the wood surface from the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove wood from ceiling
+  HEARD:  remove wood from ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take the wood surface off the ceiling west
+  HEARD:  take the wood surface off the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take wood off ceiling
+  HEARD:  take wood off ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the ceiling west material to made of the wood surface
+  HEARD:  set the ceiling west material to made of the wood surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say ceiling wood
+  HEARD:  ceiling wood
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say cover the ceiling west with the wood
+  HEARD:  cover the ceiling west with the wood
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover ceiling with wood
+  HEARD:  cover ceiling with wood
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (5.0 s)
+  SPOKEN: no
+  PASS
+> say remove the carpet surface from the ceiling west
+  HEARD:  remove the carpet surface from the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove carpet from ceiling
+  HEARD:  remove carpet from ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say take the carpet surface off the ceiling west
+  HEARD:  take the carpet surface off the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say take carpet off ceiling
+  HEARD:  take carpet off ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say set the ceiling west material to made of the carpet surface
+  HEARD:  set the ceiling west material to made of the carpet surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say ceiling carpet
+  HEARD:  ceiling carpet
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say cover the ceiling west with the carpet
+  HEARD:  cover the ceiling west with the carpet
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover ceiling with carpet
+  HEARD:  cover ceiling with carpet
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say remove the curtain surface from the ceiling west
+  HEARD:  remove the curtain surface from the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say remove curtain from ceiling
+  HEARD:  remove curtain from ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take the curtain surface off the ceiling west
+  HEARD:  take the curtain surface off the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take curtain off ceiling
+  HEARD:  take curtain off ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the ceiling west material to made of the curtain surface
+  HEARD:  set the ceiling west material to made of the curtain surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say ceiling curtain
+  HEARD:  ceiling curtain
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say cover the ceiling west with the curtain
+  HEARD:  cover the ceiling west with the curtain
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say cover ceiling with curtain
+  HEARD:  cover ceiling with curtain
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say remove the foam surface from the ceiling west
+  HEARD:  remove the foam surface from the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say remove foam from ceiling
+  HEARD:  remove foam from ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take the foam surface off the ceiling west
+  HEARD:  take the foam surface off the ceiling west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take foam off ceiling
+  HEARD:  take foam off ceiling
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say set the ceiling west material to made of the foam surface
+  HEARD:  set the ceiling west material to made of the foam surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say ceiling foam
+  HEARD:  ceiling foam
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover the ceiling west with the foam
+  HEARD:  cover the ceiling west with the foam
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover ceiling with foam
+  HEARD:  cover ceiling with foam
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say set the ceiling west surface absorption to 90
+  HEARD:  set the ceiling west surface absorption to 90
+  ANSWER: I understood, but that value cannot be used - fraction: 90 should be at most 1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> say ceiling absorption 0.3
+  HEARD:  ceiling absorption 0.3
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say remove the concrete surface from the left wall west
+  HEARD:  remove the concrete surface from the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove concrete from left wall
+  HEARD:  remove concrete from left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.2 s)
+  SPOKEN: no
+  PASS
+> say take the concrete surface off the left wall west
+  HEARD:  take the concrete surface off the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take concrete off left wall
+  HEARD:  take concrete off left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the left wall west material to made of the concrete surface
+  HEARD:  set the left wall west material to made of the concrete surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say left wall concrete
+  HEARD:  left wall concrete
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say cover the left wall west with the concrete
+  HEARD:  cover the left wall west with the concrete
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say cover left wall with concrete
+  HEARD:  cover left wall with concrete
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove the brick surface from the left wall west
+  HEARD:  remove the brick surface from the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove brick from left wall
+  HEARD:  remove brick from left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say take the brick surface off the left wall west
+  HEARD:  take the brick surface off the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say take brick off left wall
+  HEARD:  take brick off left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say set the left wall west material to made of the brick surface
+  HEARD:  set the left wall west material to made of the brick surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say left wall brick
+  HEARD:  left wall brick
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say cover the left wall west with the brick
+  HEARD:  cover the left wall west with the brick
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say cover left wall with brick
+  HEARD:  cover left wall with brick
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove the plaster surface from the left wall west
+  HEARD:  remove the plaster surface from the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove plaster from left wall
+  HEARD:  remove plaster from left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take the plaster surface off the left wall west
+  HEARD:  take the plaster surface off the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say take plaster off left wall
+  HEARD:  take plaster off left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say set the left wall west material to made of the plaster surface
+  HEARD:  set the left wall west material to made of the plaster surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say left wall plaster
+  HEARD:  left wall plaster
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say cover the left wall west with the plaster
+  HEARD:  cover the left wall west with the plaster
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover left wall with plaster
+  HEARD:  cover left wall with plaster
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say remove the glass surface from the left wall west
+  HEARD:  remove the glass surface from the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say remove glass from left wall
+  HEARD:  remove glass from left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.2 s)
+  SPOKEN: no
+  PASS
+> say take the glass surface off the left wall west
+  HEARD:  take the glass surface off the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say take glass off left wall
+  HEARD:  take glass off left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say set the left wall west material to made of the glass surface
+  HEARD:  set the left wall west material to made of the glass surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say left wall glass
+  HEARD:  left wall glass
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover the left wall west with the glass
+  HEARD:  cover the left wall west with the glass
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover left wall with glass
+  HEARD:  cover left wall with glass
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove the wood surface from the left wall west
+  HEARD:  remove the wood surface from the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove wood from left wall
+  HEARD:  remove wood from left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.2 s)
+  SPOKEN: no
+  PASS
+> say take the wood surface off the left wall west
+  HEARD:  take the wood surface off the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say take wood off left wall
+  HEARD:  take wood off left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the left wall west material to made of the wood surface
+  HEARD:  set the left wall west material to made of the wood surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say left wall wood
+  HEARD:  left wall wood
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say cover the left wall west with the wood
+  HEARD:  cover the left wall west with the wood
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover left wall with wood
+  HEARD:  cover left wall with wood
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.1 s)
+  SPOKEN: no
+  PASS
+> say remove the carpet surface from the left wall west
+  HEARD:  remove the carpet surface from the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove carpet from left wall
+  HEARD:  remove carpet from left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take the carpet surface off the left wall west
+  HEARD:  take the carpet surface off the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say take carpet off left wall
+  HEARD:  take carpet off left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say set the left wall west material to made of the carpet surface
+  HEARD:  set the left wall west material to made of the carpet surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say left wall carpet
+  HEARD:  left wall carpet
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover the left wall west with the carpet
+  HEARD:  cover the left wall west with the carpet
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover left wall with carpet
+  HEARD:  cover left wall with carpet
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove the curtain surface from the left wall west
+  HEARD:  remove the curtain surface from the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say remove curtain from left wall
+  HEARD:  remove curtain from left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.5 s)
+  SPOKEN: no
+  PASS
+> say take the curtain surface off the left wall west
+  HEARD:  take the curtain surface off the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say take curtain off left wall
+  HEARD:  take curtain off left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say set the left wall west material to made of the curtain surface
+  HEARD:  set the left wall west material to made of the curtain surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say left wall curtain
+  HEARD:  left wall curtain
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover the left wall west with the curtain
+  HEARD:  cover the left wall west with the curtain
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say cover left wall with curtain
+  HEARD:  cover left wall with curtain
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say remove the foam surface from the left wall west
+  HEARD:  remove the foam surface from the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say remove foam from left wall
+  HEARD:  remove foam from left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.1 s)
+  SPOKEN: no
+  PASS
+> say take the foam surface off the left wall west
+  HEARD:  take the foam surface off the left wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say take foam off left wall
+  HEARD:  take foam off left wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say set the left wall west material to made of the foam surface
+  HEARD:  set the left wall west material to made of the foam surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say left wall foam
+  HEARD:  left wall foam
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say cover the left wall west with the foam
+  HEARD:  cover the left wall west with the foam
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say cover left wall with foam
+  HEARD:  cover left wall with foam
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the left wall west surface absorption to 90
+  HEARD:  set the left wall west surface absorption to 90
+  ANSWER: I understood, but that value cannot be used - fraction: 90 should be at most 1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> say left wall absorption 0.3
+  HEARD:  left wall absorption 0.3
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say remove the concrete surface from the right wall west
+  HEARD:  remove the concrete surface from the right wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say remove concrete from right wall
+  HEARD:  remove concrete from right wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say take the concrete surface off the right wall west
+  HEARD:  take the concrete surface off the right wall west
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say take concrete off right wall
+  HEARD:  take concrete off right wall
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say set the right wall west material to made of the concrete surface
+  HEARD:  set the right wall west material to made of the concrete surface
+  ANSWER: Done: set the acoustics of the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+ALL PASS

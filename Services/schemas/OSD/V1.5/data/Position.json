@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/OSD/V1.5/data/Position.json",
+  "$id":                    "https://services.mpai.community/schemas/OSD/V1.5/data/Position.json",
   "title":                  "Position V1.5",
   "type":                   "object",
   "additionalProperties":   false,
@@ -11,14 +11,14 @@
     "MInstanceID":          { "type": "string", "description": "Identifier of the M-Instance (Virtual Space) where this Position is defined." },
     "UEnvironmentID":       { "type": "string", "description": "Identifier of the U-Environment (Real Space) where this Position is defined." },
     "PositionID":           { "type": "string", "description": "Unique identifier of this Position instance." },
-    "PositionTime":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time this Position instance was produced." },
+    "PositionTime":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time this Position instance was produced." },
 
-    "PositionSpaceTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this Position applies." },
+    "PositionSpaceTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this Position applies." },
 
     "General":              { "type": "object", "additionalProperties": false, "required": [ "CoordType" ], "description": "General classification data of the Object.", "properties": {
-      "CoordType":          { "$ref": "https://schemas.mpai.community/TFA/V1.5/types/CoordinateTypes.json", "description": "Coordinate type: one of Cartesian, Spherical, Cylindrical, Geodetic, Toroidal." },
-      "ObjectType":         { "$ref": "https://schemas.mpai.community/TFA/V1.5/types/ObjectTypes.json", "description": "Type of the Object: one of Digital Human, Generic." },
-      "MediaType":          { "$ref": "https://schemas.mpai.community/TFA/V1.5/types/MediaTypes.json", "description": "Media type: one of Speech, Audio, Visual, 3D Model, Audio-Visual, Haptic, Smell, RADAR, LiDAR, Ultrasound." } } },
+      "CoordType":          { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/types/CoordinateTypes.json", "description": "Coordinate type: one of Cartesian, Spherical, Cylindrical, Geodetic, Toroidal." },
+      "ObjectType":         { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/types/ObjectTypes.json", "description": "Type of the Object: one of Digital Human, Generic." },
+      "MediaType":          { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/types/MediaTypes.json", "description": "Media type: one of Speech, Audio, Visual, 3D Model, Audio-Visual, Haptic, Smell, RADAR, LiDAR, Ultrasound." } } },
 
     "CartPosition":         { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Cartesian position (X, Y, Z) in metres of the Object's representative point, in the reference frame (by default, ISO 8855: right-handed, X east, Y north, Z up)." },
     "CartPositionAccuracy": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each Cartesian position component (X, Y, Z) in metres." },
@@ -35,7 +35,7 @@
     "SpherAccel":           { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Spherical acceleration (r, φ, θ) in metres/s² and degrees/s²." },
     "SpherAccelAccuracy":   { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each spherical acceleration component (r, φ, θ)." },
 
-    "SpatialQualifier": { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the frame, the axes and their handedness, the units and the conventions of this Position." },
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "SpatialQualifier": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the frame, the axes and their handedness, the units and the conventions of this Position." },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                               "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Position in a trusted data exchange context." },
     "DescrMetadata":        { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Position instance (plain text, max 2048 characters)." } } }

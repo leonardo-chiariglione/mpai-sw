@@ -1,5 +1,5 @@
 { "$schema":                                 "https://json-schema.org/draft/2020-12/schema",
-  "$id":                                     "https://schemas.mpai.community/PGM1/V1.0/data/CrossModalInterpretativeEvidence.json",
+  "$id":                                     "https://services.mpai.community/schemas/PGM1/V1.0/data/CrossModalInterpretativeEvidence.json",
   "title":                                   "Cross-Modal Interpretative Evidence V1.0",
   "description":                             "The readings supported by the evidence of all modalities, in order of confidence, with the established reference bindings and the identified disagreements, produced by Cross-Modal Interpretation. Discounted readings are not discarded.",
   "type":                                    "object",
@@ -13,13 +13,13 @@
     "UEnvironment":                          { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                             { "type": "string", "description": "Identifier of the A-User session." },
     "CrossModalInterpretativeEvidenceID":    { "type": "string", "description": "Identifier of this instance." },
-    "CrossModalInterpretativeEvidenceTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "CrossModalInterpretativeEvidenceTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Readings":                              { "type": "array", "description": "Readings in order of decreasing confidence.", "items": { "type": "object", "additionalProperties": false, "required": [ "Reading", "Confidence" ], "properties": {
       "EntityID":                            { "type": "string" },
       "Reading":                             { "type": "string", "description": "What the evidence supports." },
       "Confidence":                          { "type": "number", "minimum": 0, "maximum": 1, "description": "Confidence, 0 to 1." },
       "Persistence":                         { "type": "string", "enum": [ "momentary", "sustained" ], "description": "Whether the reading is momentary or sustained." },
-      "ChangePoint":                         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+      "ChangePoint":                         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
       "SupportedBy":                         { "type": "array", "items": { "type": "string", "enum": [ "linguistic", "paralinguistic", "behavioural", "expressive", "domain", "history" ] },
                                                "description": "Evidence the reading rests on." } } } },
 
@@ -34,11 +34,11 @@
     "Disagreements":                         { "type": "array", "description": "Disagreements between modalities.", "items": { "type": "object", "additionalProperties": false, "required": [ "Kind" ], "properties": {
       "Modalities":                          { "type": "array", "items": { "type": "string" }, "description": "The modalities that disagree." },
       "Interval":                            { "type": "object", "additionalProperties": false, "description": "Time interval, on the time base of the capture.", "properties": {
-        "StartTime":                         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-        "EndTime":                           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } },
+        "StartTime":                         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+        "EndTime":                           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } },
 
       "Kind":                                { "type": "string", "enum": [ "meaningful", "apparent", "unresolved" ], "description": "Kind of disagreement." },
       "Description":                         { "type": "string", "description": "Description of the reason." } } } },
 
-    "DataXMData":                            { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                            { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                         { "type": "string", "maxLength": 2048 } } }

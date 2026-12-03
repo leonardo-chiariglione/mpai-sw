@@ -65,12 +65,12 @@ mas:SigningMode a owl:Class ; rdfs:label "Signing Mode"@en ; skos:definition "Ho
 mas:ContentType a owl:Class ; rdfs:label "Content Type"@en ; skos:definition "The media type of the data of a Port in the body of a Request or Response: a native JSON object or a compressed JSON object (a Bout Instance)."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/api/> .
 mas:AIMDescription a owl:Class ; rdfs:label "AIM Description"@en ; skos:definition "AIM Description describes an AIM, Basic or Composite, implementation in terms of Identifier, Types, Ports and Documentation."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> ;
     skos:notation "MAS-AID" ;
-    rdfs:seeAlso <https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/MAS/V1.1/data/AIMDescription.json> ;
     skos:relatedMatch profile:Profile .
 mas:PortDirection a owl:Class ; rdfs:label "Port Direction"@en ; skos:definition "The direction of the communication flow of a Port of an AIM Description."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/MAS/V1.1/data/AIMDescription.json> .
 mas:DocumentationType a owl:Class ; rdfs:label "Documentation Type"@en ; skos:definition "The type of a document an AIM Description references."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/data-types/aim-description/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/MAS/V1.1/data/AIMDescription.json> .
 
 mas:offersAccessTo a owl:ObjectProperty ; rdfs:label "offers access to"@en ; skos:definition "MPAI as a Service is a Service offering access to a Service Controller Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-mas/v1-1/definitions/> ;
     rdfs:domain mas:MPAIasAService ;

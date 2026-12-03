@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/CAV2/V2.0/data/SpatialData.json",
+  "$id":                          "https://services.mpai.community/schemas/CAV2/V2.0/data/SpatialData.json",
   "title":                        "Spatial Data V2.0",
   "description":                  "Spatial Data acquired by the devices of the User Agent of the Connected Autonomous Vehicle and given to the Motion Actuation Subsystem. It carries the measures its devices give: any of them may be missing.",
   "type":                         "object",
@@ -9,7 +9,7 @@
 
     "Header":                     { "type": "string", "const": "CAV-SPD-V2.0", "description": "Spatial Data Header – Standard CAV-SPD-Vx.y." },
     "SpatialDataID":              { "type": "string", "description": "Unique identifier of this Spatial Data instance." },
-    "SpaceTime":                  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Spatial Attitude and Time of this Spatial Data instance." },
+    "SpaceTime":                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Spatial Attitude and Time of this Spatial Data instance." },
 
     "SpatialData":                { "type": "object", "additionalProperties": false, "description": "Set of Spatial Data measurements: any of them may be missing.", "properties": {
       "OdometerData":             { "type": "number", "description": "Distance travelled by the CAV, expressed in metres (m)." },
@@ -23,8 +23,8 @@
         "PitchRate":              { "type": "number", "description": "Rate of turn about the lateral axis, in degrees/second (°/s)." },
         "RollRate":               { "type": "number", "description": "Rate of turn about the longitudinal axis, in degrees/second (°/s)." } } } } },
 
-    "SpatialQualifier":           { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the conventions by which the measures of this Spatial Data are to be read: frame, axes, units, sense of rotation." },
+    "SpatialQualifier":           { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the conventions by which the measures of this Spatial Data are to be read: frame, axes, units, sense of rotation." },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                     "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Spatial Data instance in a trusted data exchange context." },
     "DescrMetadata":              { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Spatial Data instance (plain text, max 2048 characters)." } } }

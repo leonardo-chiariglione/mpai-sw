@@ -27,7 +27,7 @@ EXTWEB = {'aif': ('MPAI-AIF', 'https://mpai.community/standards/mpai-aif/v3-0/on
           'mmc': ('MPAI-MMC', 'https://mpai.community/standards/mpai-mmc/v2-5/ontology/'), 'cae': ('CAE-ASM', 'https://mpai.community/standards/mpai-cae/asm/v1-0/ontology/')}
 WEB = 'https://mpai.community/standards/mpai-pgm/aua/v1-0/'
 DEF, DT, AIM, ARCH = WEB + 'definitions/', WEB + 'data-types/', WEB + 'ai-modules/', WEB + 'architecture/'
-SCH = 'https://schemas.mpai.community/PGM1/V1.0/'
+SCH = 'https://services.mpai.community/schemas/PGM1/V1.0/'
 CHOICE = 'MPAI choice'
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'pgm-pages.json'), encoding='utf-8'))

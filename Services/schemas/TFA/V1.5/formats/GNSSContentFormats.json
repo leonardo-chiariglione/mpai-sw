@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id":     "https://schemas.mpai.community/TFA/V1.5/formats/GNSSContentFormats.json",
+  "$id":     "https://services.mpai.community/schemas/TFA/V1.5/formats/GNSSContentFormats.json",
   "title":   "GNSS Content Formats V1.5",
   "type":    "string", "oneOf": [
     { "const": "GPS",

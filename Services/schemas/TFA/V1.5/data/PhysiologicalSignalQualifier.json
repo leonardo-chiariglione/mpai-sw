@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/TFA/V1.5/data/PhysiologicalSignalQualifier.json",
+  "$id":                    "https://services.mpai.community/schemas/TFA/V1.5/data/PhysiologicalSignalQualifier.json",
   "title":                  "Physiological Signal Qualifier V1.5",
   "description":            "Specifies Sub-Types, Formats, ans Attributes of of physiological signals.",
   "type":                   "object",
@@ -11,7 +11,7 @@
     "MInstanceID":          { "type": "string" },
     "UEnvironmentID":       { "type": "string" },
     "PhysiologicalSignalQualifierID":   { "type": "string" },
-    "PhysiologicalSignalQualifierTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "PhysiologicalSignalQualifierTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SubTypes":             { "type": "object", "additionalProperties": false, "required": [ "SubType" ], "properties": {
       "SubTypeGroup":       { "type": "string", "description": "The group the Sub-Type belongs to.", "enum": [ "ECG", "PPG", "EMG", "EOG", "Ventilation", "GSR / EDA", "Blood Pressure Waveform" ] },
@@ -88,5 +88,5 @@
       "LabelSet": { "type": "string", "description": "The name of the label set, when the Coding System is DatasetLabelSet (a data set's own labels, e.g. NIH ChestX-ray14)." },
       "Where": { "type": "object", "additionalProperties": false, "description": "When in the recording (seconds from its start) and in which channels.", "properties": { "Start": { "type": "number", "minimum": 0 }, "End": { "type": "number", "minimum": 0 }, "Channels": { "type": "array", "items": { "type": "string" } } } } } } },
 
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }

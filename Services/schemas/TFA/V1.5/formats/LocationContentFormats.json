@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.mpai.community/TFA/V1.5/formats/LocationContentFormats.json",
+  "$id": "https://services.mpai.community/schemas/TFA/V1.5/formats/LocationContentFormats.json",
   "title": "Location Content Formats V1.5",
   "description": "Enumerates algorithmic/structural spatial content formats used to represent, partition, or index space in mapping and information services.",
   "type": "string", "oneOf": [

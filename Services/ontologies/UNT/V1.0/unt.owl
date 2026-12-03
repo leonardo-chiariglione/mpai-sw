@@ -14,7 +14,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#WeatherUnit"/>
     <skos:notation>UNT-WDA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/WeatherDataAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/WeatherDataAcquisition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#RADARObjectAcquisition">
     <rdfs:label xml:lang="en">RADAR Object Acquisition</rdfs:label>
@@ -23,7 +23,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit"/>
     <skos:notation>UNT-ROA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/RADARObjectAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/RADARObjectAcquisition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#SpeechObjectAcquisition">
     <rdfs:label xml:lang="en">Speech Object Acquisition</rdfs:label>
@@ -32,7 +32,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit"/>
     <skos:notation>UNT-SOA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/SpeechObjectAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/SpeechObjectAcquisition.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#meetsRule">
     <rdfs:label xml:lang="en">meets</rdfs:label>
@@ -48,7 +48,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#PointingUnit"/>
     <skos:notation>UNT-PDA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/PointingDataAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/PointingDataAcquisition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#BrakeMotorWheelActuation">
     <rdfs:label xml:lang="en">Brake-Motor-Wheel Actuation</rdfs:label>
@@ -57,7 +57,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#ActuationUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MotionUnit"/>
     <skos:notation>UNT-BMA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/BrakeMotorWheelActuation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/BrakeMotorWheelActuation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#ActuationSafetyRuleBMA2">
     <rdf:type rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#ActuationSafetyRule"/>
@@ -72,7 +72,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit"/>
     <skos:notation>UNT-TOA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/TextObjectAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/TextObjectAcquisition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#TextObjectDelivery">
     <rdfs:label xml:lang="en">Text Object Delivery</rdfs:label>
@@ -81,7 +81,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#DeliveryUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit"/>
     <skos:notation>UNT-TOD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/TextObjectDelivery.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/TextObjectDelivery.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#ActuationSafetyRuleBMA6">
     <rdf:type rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#ActuationSafetyRule"/>
@@ -98,14 +98,14 @@
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#hasUnitPort">
     <rdfs:label xml:lang="en">has Port</rdfs:label>
     <skos:definition xml:lang="en">A Unit has one or more Ports.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#Unit"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#UnitPort"/>
   </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#portTechnology">
     <rdfs:label xml:lang="en">has Technology</rdfs:label>
     <skos:definition xml:lang="en">A Port is Hardware or Software.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#UnitPort"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#PortTechnology"/>
   </owl:ObjectProperty>
@@ -128,7 +128,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit"/>
     <skos:notation>UNT-UOA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/UltrasoundObjectAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/UltrasoundObjectAcquisition.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#portDataType">
     <rdfs:label xml:lang="en">carries</rdfs:label>
@@ -144,7 +144,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#PointingUnit"/>
     <skos:notation>UNT-POA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/PositionOrientationAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/PositionOrientationAcquisition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#3DModelObjectDelivery">
     <rdfs:label xml:lang="en">3D Model Object Delivery</rdfs:label>
@@ -153,7 +153,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#DeliveryUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit"/>
     <skos:notation>UNT-3OD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/3DModelObjectDelivery.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/3DModelObjectDelivery.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#LiDARObjectAcquisition">
     <rdfs:label xml:lang="en">LiDAR Object Acquisition</rdfs:label>
@@ -162,7 +162,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit"/>
     <skos:notation>UNT-LOA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/LiDARObjectAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/LiDARObjectAcquisition.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#hasOverride">
     <rdfs:label xml:lang="en">is overridden by</rdfs:label>
@@ -178,7 +178,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#SpaceUnit"/>
     <skos:notation>UNT-NSA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/NavigationSatelliteAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/NavigationSatelliteAcquisition.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#describedBy">
     <rdfs:label xml:lang="en">is described by</rdfs:label>
@@ -194,7 +194,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#DeliveryUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit"/>
     <skos:notation>UNT-MOD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/MultimodalObjectDelivery.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/MultimodalObjectDelivery.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#ActuationSafetyRuleBMA1">
     <rdf:type rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#ActuationSafetyRule"/>
@@ -209,7 +209,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#HealthUnit"/>
     <skos:notation>UNT-HDA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/HealthDataAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/HealthDataAcquisition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#SpeechObjectDelivery">
     <rdfs:label xml:lang="en">Speech Object Delivery</rdfs:label>
@@ -218,7 +218,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#DeliveryUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit"/>
     <skos:notation>UNT-SOD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/SpeechObjectDelivery.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/SpeechObjectDelivery.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#facesDevice">
     <rdfs:label xml:lang="en">faces</rdfs:label>
@@ -234,7 +234,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#SpaceUnit"/>
     <skos:notation>UNT-SDA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/Units/SpatialDataAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/Units/SpatialDataAcquisition.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#partOf">
     <rdfs:label xml:lang="en">is part of</rdfs:label>
@@ -328,13 +328,13 @@
     <skos:definition xml:lang="en">A Unit of the Category Motion: the commands to the devices that move a vehicle, and what the devices did.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/v1-0/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#Unit"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#PortTechnology">
     <rdfs:label xml:lang="en">Port Technology</rdfs:label>
     <skos:definition xml:lang="en">What a Port of a Unit faces.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/ExternalPorts"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json#/properties/ExternalPorts"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#PhysicalLayer">
     <rdfs:label xml:lang="en">Physical Layer</rdfs:label>
@@ -346,33 +346,33 @@
     <rdfs:label xml:lang="en">Re-Arm</rdfs:label>
     <skos:definition xml:lang="en">How the Unit takes commands again after it has been in its safe state: only the User Agent re-arms the Unit, on an act of a person; the Module cannot, and the Unit does not re-arm itself.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json#/properties/ReArm"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/ActuationSafety.json#/properties/ReArm"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#HumanOverride">
     <rdfs:label xml:lang="en">Human Override</rdfs:label>
     <skos:definition xml:lang="en">An act of a person on the vehicle - a pedal, a wheel, a button - that always prevails over the commands, and that the Unit reports.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json#/properties/Override"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/ActuationSafety.json#/properties/Override"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#MediaUnit">
     <rdfs:label xml:lang="en">Media Unit</rdfs:label>
     <skos:definition xml:lang="en">A Unit of the Category Media: objects and scenes - audio, speech, text, visual, LiDAR, RADAR, ultrasound, 3D model, multimodal - Basic or full.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/v1-0/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#Unit"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#PointingUnit">
     <rdfs:label xml:lang="en">Pointing Unit</rdfs:label>
     <skos:definition xml:lang="en">A Unit of the Category Pointing: the data of the pointing devices.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/v1-0/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#Unit"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#UnitPort">
     <rdfs:label xml:lang="en">Unit Port</rdfs:label>
     <skos:definition xml:lang="en">A Port of a Unit: its Name, Direction, Data Types, Number, whether it is optional, and its Technology - Hardware where it faces a device, Software where it faces the User Agent, a disk or a network.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/ExternalPorts"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json#/properties/ExternalPorts"/>
     <skos:closeMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#ExternalPort"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit">
@@ -387,7 +387,7 @@
     <skos:definition xml:lang="en">What the Implementer of an Actuation Unit declares for its vehicle: the safe state it takes the vehicle to, when it does so, and the limits it keeps. The rules are fixed by the Specification, the values are the Implementer's.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/"/>
     <skos:notation>UNT-ASD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/ActuationSafety.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#DeliveryUnit">
     <rdfs:label xml:lang="en">Delivery Unit</rdfs:label>
@@ -400,14 +400,14 @@
     <skos:definition xml:lang="en">A Unit of the Category Health: the data of the devices that measure the health of a person.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/v1-0/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#Unit"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#WeatherUnit">
     <rdfs:label xml:lang="en">Weather Unit</rdfs:label>
     <skos:definition xml:lang="en">A Unit of the Category Weather: the data of the devices that measure the weather.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/v1-0/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#Unit"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#ActuationUnit">
     <rdfs:label xml:lang="en">Actuation Unit</rdfs:label>
@@ -420,7 +420,7 @@
     <rdfs:label xml:lang="en">Limits</rdfs:label>
     <skos:definition xml:lang="en">What the vehicle can be asked to do: maximum deceleration, jerk, acceleration, torque, speed, steering angle and steering rate. A command beyond a limit is limited to it, and recorded.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json#/properties/Limits"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/ActuationSafety.json#/properties/Limits"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#Unit">
     <rdfs:label xml:lang="en">Unit</rdfs:label>
@@ -433,13 +433,13 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/v1-0/#4"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Metadata"/>
     <skos:notation>UNT Unit Metadata V1.0</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#SafeState">
     <rdfs:label xml:lang="en">Safe State</rdfs:label>
     <skos:definition xml:lang="en">The state the Unit takes the vehicle to, without the Module, from any state: a controlled stop, in which the vehicle is brought to a standstill within its limits and held.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/brake-motor-wheel-unit/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json#/properties/SafeState"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/ActuationSafety.json#/properties/SafeState"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/UNT/V1.0/unt#ActuationSafetyRule">
     <rdfs:label xml:lang="en">Actuation Safety Rule</rdfs:label>
@@ -451,6 +451,6 @@
     <skos:definition xml:lang="en">A Unit of the Category Space: the data of the devices that measure the position and the motion.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-unt/v1-0/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#Unit"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json#/properties/Category"/>
   </owl:Class>
 </rdf:RDF>

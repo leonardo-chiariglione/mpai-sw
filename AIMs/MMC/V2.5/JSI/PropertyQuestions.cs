@@ -14,7 +14,65 @@ namespace Mpai.Mmc.Jsi;
 // and has a word of a fact.
 public static class PropertyQuestions
 {
-    public sealed record Asked(string Member, IReadOnlyList<string> Labels);
+    public sealed record Asked(string Member, IReadOnlyList<string> Labels)
+    {
+        // Every property together (MatchAll): Member is the name as said, which may name no member of the scene.
+        public bool Everything { get; init; }
+    }
+
+    // ALL THE PROPERTIES OF A SOUND TOGETHER (N-67, 2026-12-03): "give the properties of music1", "describe the sound music1". The words are the application's: Context.PropertiesOf of
+    // its Application Context - Phrases (what comes before the name), Before ("the sound", "the speech"), NotSounds (what follows a phrase and is not a sound: "the room", "the acoustic
+    // profile" - those sentences keep their own meaning), Extra (the facts told after those of Context.Describe), NotASound (what is said of a name that is not in the scene). Null where the
+    // application has none of these, or the sentence is not one of them.
+    public static Asked? MatchAll(string text, ApplicationContext guide, ApplicationState state)
+    {
+        if (guide.Context?["PropertiesOf"] is not JsonObject spec) return null;
+        var lower = Regex.Replace(text.ToLowerInvariant().Replace("’", "'").Trim().TrimEnd('?', '.', '!').Trim(), @"\s+", " ");
+        lower = Regex.Replace(lower, @"^(?:please |can you |could you )", "");
+        lower = Regex.Replace(lower, @",? please$", "");
+        string? rest = null;
+        foreach (var phrase in Strings(spec["Phrases"]).OrderByDescending(p => p.Length))
+            if (lower.StartsWith(phrase + " ", StringComparison.Ordinal)) { rest = lower[(phrase.Length + 1)..].Trim(); break; }
+        if (rest is null) return null;
+        foreach (var before in Strings(spec["Before"]).OrderByDescending(b => b.Length))
+            if (rest.StartsWith(before + " ", StringComparison.Ordinal)) { rest = rest[(before.Length + 1)..].Trim(); break; }
+        if (rest.Length == 0 || Strings(spec["NotSounds"]).Contains(rest)) return null;
+        var member = state.Scenes.SelectMany(s => s.Members).Select(m => m.Name).FirstOrDefault(n => string.Equals(n, rest, StringComparison.OrdinalIgnoreCase));
+        return new Asked(member ?? rest, []) { Everything = true };
+    }
+
+    private static List<string> Strings(JsonNode? node) => (node as JsonArray)?.Select(x => ((string?)x ?? "").ToLowerInvariant()).Where(x => x.Length > 0).ToList() ?? [];
+
+    // Every property of the member, one line each: the facts of Context.Describe in their order (with their unit, or "not set"), then the Extra ones - the name, and what the listing of
+    // the scene does not give ("not set").
+    private static string AnswerAll(Asked asked, ApplicationState state, ApplicationContext guide)
+    {
+        var spec = guide.Context?["PropertiesOf"] as JsonObject;
+        var members = state.Scenes.SelectMany(s => s.Members).ToList();
+        var member = members.LastOrDefault(m => string.Equals(m.Name, asked.Member, StringComparison.OrdinalIgnoreCase));
+        if (member is null)
+        {
+            var names = members.Select(m => m.Name).Distinct(StringComparer.Ordinal).ToList();
+            return ((string?)spec?["NotASound"] ?? "There is no sound called {name}. The sounds in the scene are: {names}.")
+                .Replace("{name}", asked.Member).Replace("{names}", names.Count > 0 ? string.Join(", ", names) : "none");
+        }
+        var lines = new List<string>();
+        foreach (var d in (guide.Context?["Describe"] as JsonArray)?.OfType<JsonObject>() ?? [])
+        {
+            var label = (string?)d["Label"] ?? "";
+            if (label.Length == 0 || lines.Any(l => l.StartsWith(label + ":", StringComparison.Ordinal))) continue;
+            var value = member.Facts.FirstOrDefault(f => f.Label == label).Value;
+            var unit = (string?)d["Unit"] ?? "";
+            lines.Add(value is { Length: > 0 } ? $"{label}: {value}{(unit.Length > 0 ? " " + unit : "")}" : $"{label}: not set");
+        }
+        foreach (var e in (spec?["Extra"] as JsonArray)?.OfType<JsonObject>() ?? [])
+        {
+            var label = (string?)e["Label"] ?? "";
+            if (label.Length == 0) continue;
+            lines.Add((string?)e["Is"] == "name" ? $"{label}: {member.Name}" : $"{label}: not set");
+        }
+        return $"{member.Name}:\n" + string.Join("\n", lines);
+    }
 
     private static readonly Regex Starts = new(@"^\s*(?:please\s+|can you\s+|could you\s+)?(?:what|what's|whats|how|where|when|which|tell me|show me|give me|say|display)\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -46,6 +104,7 @@ public static class PropertyQuestions
     // What is said of it, from the listing the application has just sent: the member, and each fact asked for with its value and unit.
     public static string Answer(Asked asked, ApplicationState state, ApplicationContext guide)
     {
+        if (asked.Everything) return AnswerAll(asked, state, guide);
         var units = Facts(guide).ToDictionary(f => f.Label, f => f.Unit);
         var member = state.Scenes.SelectMany(s => s.Members).LastOrDefault(m => m.Name == asked.Member);
         if (member is null) return $"{asked.Member} is not in the scene.";

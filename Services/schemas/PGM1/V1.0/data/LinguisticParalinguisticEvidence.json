@@ -1,5 +1,5 @@
 { "$schema":                                 "https://json-schema.org/draft/2020-12/schema",
-  "$id":                                     "https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json",
+  "$id":                                     "https://services.mpai.community/schemas/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json",
   "title":                                   "Linguistic-Paralinguistic Evidence V1.0",
   "description":                             "The evidence borne by the content of the utterances of an Entity and by the manner of their delivery, with the agreement between the two, produced by Linguistic-Paralinguistic Analysis. Evidence that cannot be attributed to an Entity is reported but not asserted of any Entity.",
   "type":                                    "object",
@@ -13,13 +13,13 @@
     "UEnvironment":                          { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                             { "type": "string", "description": "Identifier of the A-User session." },
     "LinguisticParalinguisticEvidenceID":    { "type": "string", "description": "Identifier of this instance." },
-    "LinguisticParalinguisticEvidenceTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "LinguisticParalinguisticEvidenceTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Utterances":                            { "type": "array", "description": "The utterances.", "items": { "type": "object", "additionalProperties": false, "required": [ "UtteranceID", "Interval" ], "properties": {
       "UtteranceID":                         { "type": "string" },
       "EntityID":                            { "type": "string", "description": "Entity to which the Harmonised Multimodal Context attributed the utterance; absent if unattributed." },
       "Interval":                            { "type": "object", "additionalProperties": false, "description": "Time interval, on the time base of the capture.", "properties": {
-        "StartTime":                         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-        "EndTime":                           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } },
+        "StartTime":                         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+        "EndTime":                           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } },
 
       "Linguistic":                          { "type": "object", "additionalProperties": false, "description": "Evidence borne by the words of the utterance.", "properties": {
         "Content":                           { "type": "string", "description": "Propositional content." },
@@ -65,5 +65,5 @@
 
       "Confidence":                          { "type": "number", "minimum": 0, "maximum": 1, "description": "Confidence, 0 to 1." } } } },
 
-    "DataXMData":                            { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                            { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                         { "type": "string", "maxLength": 2048 } } }

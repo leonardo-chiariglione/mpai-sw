@@ -1,5 +1,5 @@
 { "$schema":               "https://json-schema.org/draft/2020-12/schema",
-  "$id":                   "https://schemas.mpai.community/PTF/V1.0/data/TrustOperation.json",
+  "$id":                   "https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperation.json",
   "title":                 "Trust Operation V1.0",
   "description":           "Record of a trust-related operation within the PTF framework.",
   "type":                  "object",
@@ -12,8 +12,8 @@
     "MInstanceID":         { "type": "string" },
     "UEnvironmentID":      { "type": "string" },
     "TrustOperationID":    { "type": "string" },
-    "TrustOperationTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
-    "OperationType":       { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json#/properties/OperationType",
+    "TrustOperationTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
+    "OperationType":       { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json#/properties/OperationType",
                              "description": "Operation type identifier from the Trust Operation Taxonomy." },
 
     "TargetType":          { "type": "string", "enum": [ "CII", "InstanceCredential", "ProcessLifecycleCredential", "AttestationEvidence", "PolicyBinding", "Profile", "TrustMessage", "Controller", "ExternalLink", "ExternalMessage", "Payload" ],
@@ -26,6 +26,6 @@
     "Signature":           { "type": "string", "pattern": "^([0-9A-F]{2})+$",
                              "description": "Hexadecimal ASCII-encoded signature over the canonical form (PTF-JSON-CANON-V1) of the object without its Signature, by the key KeyID names." },
 
-    "DataXMData":          { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":          { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":       { "type": "string", "maxLength": 2048 },
     "KeyID":               { "type": "string", "description": "Identifier of the key that verifies the Signature; the key's identity states its algorithm." } } }

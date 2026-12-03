@@ -1,0 +1,20 @@
+[
+ {
+  "rule": 120,
+  "group": "RevokedUserCommandID",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "undo that",
+  "command": "{\"UserCommandRQ\": {\"RevokedUserCommandID\": \"{last}\"}}"
+ },
+ {
+  "rule": 120,
+  "group": "RevokedUserCommandID",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "undo",
+  "command": "{\"UserCommandRQ\": {\"RevokedUserCommandID\": \"{last}\"}}"
+ }
+]

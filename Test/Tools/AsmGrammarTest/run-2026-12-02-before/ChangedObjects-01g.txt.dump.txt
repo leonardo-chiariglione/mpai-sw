@@ -1,0 +1,573 @@
+> mode text
+  (mode: text)
+> load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+  HEARD:  
+  ANSWER: I put violin at the centre. Drag it, or tell me where.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180, no room
+  (6.0 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+  HEARD:  
+  ANSWER: I put speech1 at the centre. Drag it, or tell me where. To translate it, say: translate speech1 into French.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, no room
+  (5.4 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (0, 0, 0); in the scene speech1 (0, 0, 0).
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, no room
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say make a room 6 by 4 metres
+  HEARD:  make a room 6 by 4 metres
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say put violin at x 1 y 2
+  HEARD:  put violin at x 1 y 2
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say put speech1 at x -1 y 2
+  HEARD:  put speech1 at x -1 y 2
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); in the scene speech1 (-1, 2, 0).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the description of the violin to x
+  HEARD:  set the description of the violin to x
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set description of violin x
+  HEARD:  set description of violin x
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set the description of the speech1 to x
+  HEARD:  set the description of the speech1 to x
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set description of speech1 x
+  HEARD:  set description of speech1 x
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say set the violin's description to x
+  HEARD:  set the violin's description to x
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say violin's description x
+  HEARD:  violin's description x
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the speech1's description to x
+  HEARD:  set the speech1's description to x
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say speech1's description x
+  HEARD:  speech1's description x
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set the device of the violin to x
+  HEARD:  set the device of the violin to x
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set device of violin x
+  HEARD:  set device of violin x
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the device of the speech1 to x
+  HEARD:  set the device of the speech1 to x
+  ANSWER: DeviceID is not a feature of a Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set device of speech1 x
+  HEARD:  set device of speech1 x
+  ANSWER: DeviceID is not a feature of a Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set the violin's device to x
+  HEARD:  set the violin's device to x
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say violin's device x
+  HEARD:  violin's device x
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the speech1's device to x
+  HEARD:  set the speech1's device to x
+  ANSWER: DeviceID is not a feature of a Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say speech1's device x
+  HEARD:  speech1's device x
+  ANSWER: DeviceID is not a feature of a Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set the percept status of the violin to on
+  HEARD:  set the percept status of the violin to on
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set percept status of violin on
+  HEARD:  set percept status of violin on
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set the percept status of the speech1 to on
+  HEARD:  set the percept status of the speech1 to on
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set percept status of speech1 on
+  HEARD:  set percept status of speech1 on
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the violin's percept status to on
+  HEARD:  set the violin's percept status to on
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say violin's percept status on
+  HEARD:  violin's percept status on
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the speech1's percept status to on
+  HEARD:  set the speech1's percept status to on
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say speech1's percept status on
+  HEARD:  speech1's percept status on
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the percept status of the violin to off
+  HEARD:  set the percept status of the violin to off
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set percept status of violin off
+  HEARD:  set percept status of violin off
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the percept status of the speech1 to off
+  HEARD:  set the percept status of the speech1 to off
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set percept status of speech1 off
+  HEARD:  set percept status of speech1 off
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set the violin's percept status to off
+  HEARD:  set the violin's percept status to off
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say violin's percept status off
+  HEARD:  violin's percept status off
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the speech1's percept status to off
+  HEARD:  set the speech1's percept status to off
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say speech1's percept status off
+  HEARD:  speech1's percept status off
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set the own time of the violin to from 1 second and 3
+  HEARD:  set the own time of the violin to from 1 second and 3
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set own time of violin 1 3
+  HEARD:  set own time of violin 1 3
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say set the own time of the speech1 to from 1 second and 3
+  HEARD:  set the own time of the speech1 to from 1 second and 3
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set own time of speech1 1 3
+  HEARD:  set own time of speech1 1 3
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set the violin's own time to from 1 second and 3
+  HEARD:  set the violin's own time to from 1 second and 3
+  ANSWER: DeviceID is not a feature of a Basic Speech Object.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say violin's own time 1 3
+  HEARD:  violin's own time 1 3
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set the speech1's own time to from 1 second and 3
+  HEARD:  set the speech1's own time to from 1 second and 3
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say speech1's own time 1 3
+  HEARD:  speech1's own time 1 3
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set the point of view of the violin to x 1 metre and y 2 metre and z 0 metre
+  HEARD:  set the point of view of the violin to x 1 metre and y 2 metre and z 0 metre
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set point of view of violin x 1 y 2 z 0
+  HEARD:  set point of view of violin x 1 y 2 z 0
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set the point of view of the speech1 to x 1 metre and y 2 metre and z 0 metre
+  HEARD:  set the point of view of the speech1 to x 1 metre and y 2 metre and z 0 metre
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set point of view of speech1 x 1 y 2 z 0
+  HEARD:  set point of view of speech1 x 1 y 2 z 0
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set the violin's point of view to x 1 metre and y 2 metre and z 0 metre
+  HEARD:  set the violin's point of view to x 1 metre and y 2 metre and z 0 metre
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say violin's point of view x 1 y 2 z 0
+  HEARD:  violin's point of view x 1 y 2 z 0
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set the speech1's point of view to x 1 metre and y 2 metre and z 0 metre
+  HEARD:  set the speech1's point of view to x 1 metre and y 2 metre and z 0 metre
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say speech1's point of view x 1 y 2 z 0
+  HEARD:  speech1's point of view x 1 y 2 z 0
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set the point of view of the violin to 1 and 2 and 0 metre
+  HEARD:  set the point of view of the violin to 1 and 2 and 0 metre
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set point of view of violin 1 2 0
+  HEARD:  set point of view of violin 1 2 0
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set the point of view of the speech1 to 1 and 2 and 0 metre
+  HEARD:  set the point of view of the speech1 to 1 and 2 and 0 metre
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say set point of view of speech1 1 2 0
+  HEARD:  set point of view of speech1 1 2 0
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set the violin's point of view to 1 and 2 and 0 metre
+  HEARD:  set the violin's point of view to 1 and 2 and 0 metre
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say violin's point of view 1 2 0
+  HEARD:  violin's point of view 1 2 0
+  ANSWER: Done: changed violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the speech1's point of view to 1 and 2 and 0 metre
+  HEARD:  set the speech1's point of view to 1 and 2 and 0 metre
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say speech1's point of view 1 2 0
+  HEARD:  speech1's point of view 1 2 0
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the parent of the violin to x
+  HEARD:  set the parent of the violin to x
+  ANSWER: ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say set parent of violin x
+  HEARD:  set parent of violin x
+  ANSWER: ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the parent of the speech1 to x
+  HEARD:  set the parent of the speech1 to x
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set parent of speech1 x
+  HEARD:  set parent of speech1 x
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say set the violin's parent to x
+  HEARD:  set the violin's parent to x
+  ANSWER: ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say violin's parent x
+  HEARD:  violin's parent x
+  ANSWER: ParentAudioObjectIDs is not a feature of a Basic Audio Object (it is of an Audio Object).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say set the speech1's parent to x
+  HEARD:  set the speech1's parent to x
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say speech1's parent x
+  HEARD:  speech1's parent x
+  ANSWER: Done: changed speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+ALL PASS

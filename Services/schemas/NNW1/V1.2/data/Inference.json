@@ -1,5 +1,5 @@
 { "$schema":               "https://json-schema.org/draft/2020-12/schema",
-  "$id":                   "https://schemas.mpai.community/NNW1/V1.2/data/Inference.json",
+  "$id":                   "https://services.mpai.community/schemas/NNW1/V1.2/data/Inference.json",
   "title":                 "Inference V1.2",
   "description":           "What a Module produces from the testing dataset: the inference of an unwatermarked, a watermarked or a modified Module.",
   "type":                  "object",
@@ -12,7 +12,7 @@
     "MInstanceID":         { "type": "string" },
     "UEnvironmentID":      { "type": "string" },
     "InferenceID":         { "type": "string", "minLength": 1 },
-    "InferenceTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "InferenceTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "InferenceData":       { "type": "string", "contentEncoding": "base64", "description": "What a Module infers, as bytes encoded in base64." },
-    "DataXMData":          { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":          { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":       { "type": "string", "maxLength": 2048 } } }

@@ -1,5 +1,5 @@
 { "$schema":                        "https://json-schema.org/draft/2020-12/schema",
-  "$id":                            "https://schemas.mpai.community/AIH1/V1.1/data/PhysiologicalSignalObject.json",
+  "$id":                            "https://services.mpai.community/schemas/AIH1/V1.1/data/PhysiologicalSignalObject.json",
   "title":                          "Physiological Signal Object V1.1",
   "type":                           "object",
   "required":                       [ "Header", "PhysiologicalSignalObjectID", "EndUserID", "PhysiologicalSignalObjectTime",
@@ -10,7 +10,7 @@
     "MInstance":                    { "type": "string" },
     "PhysiologicalSignalObjectID":  { "type": "string", "description": "Identifier of the Physiological Signal Object." },
     "EndUserID":                    { "type": "string", "description": "ID of End User the PS Data refers to." },
-    "PhysiologicalSignalObjectTime":{ "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "PhysiologicalSignalObjectTime":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "PhysiologicalSignalData":      { "type": "array", "items": { "anyOf": [
                                     { "type": "object", "properties": { "Data": { "type": "string" } } },
@@ -18,8 +18,8 @@
                                                                         "DataURI": { "type": "string", "format": "uri" } } },
                                     { "type": "object", "properties": { "ID": { "type": "string" } } } ] } },
 
-    "PhysiologicalSignalQualifier": { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/PhysiologicalSignalQualifier.json",
+    "PhysiologicalSignalQualifier": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/PhysiologicalSignalQualifier.json",
                                       "description": "Physiological Signal Qualifier." },
 
-    "DataXMData":                   { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                   { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                { "type": "string", "maxLength": 2048 } } }

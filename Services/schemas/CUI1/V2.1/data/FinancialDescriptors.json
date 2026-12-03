@@ -1,5 +1,5 @@
 { "$schema":                        "https://json-schema.org/draft/2020-12/schema",
-  "$id":                             "https://schemas.mpai.community/CUI1/V2.1/data/FinancialDescriptors.json",
+  "$id":                             "https://services.mpai.community/schemas/CUI1/V2.1/data/FinancialDescriptors.json",
   "title":                           "Financial Descriptors V2.1",
   "type":                            "object",
   "required":                        [ "oType" ] ,
@@ -8,7 +8,7 @@
     "MInstanceID":                   {    "type": "string" },
     "UEnvironmentID":                {    "type": "string" },
     "FinancialDescriptorsID":        {    "type": "string" },
-    "FinancialDescriptorsTime":      {    "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "FinancialDescriptorsTime":      {    "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "FinancialDescriptors":          {    "type": "object", "required": [ "AQ" ], "properties": {
       "AQ":                          {    "type": "array", "items": {    "type": "object",
@@ -227,5 +227,5 @@
       "updated_at":                 {    "type": "string", "format": "date-time" } } } } } },
 
     "oType":                        {    "type": "integer" },
-    "DataXMData":                   {    "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                   {    "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                {    "type": "string", "maxLength": 2048 } } }

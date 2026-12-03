@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json",
+  "$id":                    "https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json",
   "title":                  "Transaction V3.0",
   "type":                   "object",
   "required":               [ "Header", "MInstanceID", "MEnvironmentID", "TransactionID", "SenderData", "ReceiverData" ],
@@ -10,7 +10,7 @@
     "MInstanceID":          { "type": "string" },
     "MEnvironmentID":       { "type": "string" },
     "TransactionID":        { "type": "string" },
-    "TransactionTime":      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "TransactionTime":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "AssetID":              { "type": "array", "items": { "oneOf": [
                             { "type": "object", "additionalProperties": false, "required": [ "ItemID" ], "properties": {
@@ -23,7 +23,7 @@
       "SToSPValues":        { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "ServiceID", "WalletID", "Value" ], "properties": {
         "ServiceID":        { "type": "string" },
         "WalletID":         { "type": "string" },
-        "Value":            { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Value.json" } } } },
+        "Value":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Value.json" } } } },
       "SenderRightsID":     { "type": "string" },
       "SenderWalletID":     { "type": "string" } } },
 
@@ -32,7 +32,7 @@
       "RToSValue":          { "type": "array", "items": { "type": "object", "properties": {
         "ServiceID":        { "type": "string" },
         "WalletID":         { "type": "string" },
-        "Value":            { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Value.json" } } } },
+        "Value":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Value.json" } } } },
       "ReceiverRightsID":   { "type": "string" },
       "ReceiverWalletID":   { "type": "string" } } },
 
@@ -43,11 +43,11 @@
       "SPWalletID":         { "type": "string" },
       "SPValue":            { "type": "array", "description": "Optional value exchanged with each SP.", "items": {
                               "type": "object", "additionalProperties": false, "required": [ "Value" ], "properties": {
-        "Value":            { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Value.json" } } } } } } },
+        "Value":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Value.json" } } } } } } },
 
     "TransactionParentID":  { "type": "string" },
 
     "TransactionStatus":    { "type": "string", "enum": [ "Model", "Final", "Pending", "Rejected", "Failed", "Cancelled" ] },
 
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }

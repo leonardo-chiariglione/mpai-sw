@@ -1,4 +1,4 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json",
+  "$id": "https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json",
   "title": "Logic Operators V3.0",
   "type": "string", "enum": [ "AND", "OR", "NAND", "NOR", "XOR", "XNOR", "NOT" ] }

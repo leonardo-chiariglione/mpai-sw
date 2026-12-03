@@ -1,0 +1,24 @@
+﻿Test run for D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+dotnet : [xUnit.net 00:00:04.30]     
+Mpai.Aif.Tests.AsmM3282Tests.AnAcousticProfileGivenInFullIsKeptUnderItsIdentifierAndThenGivenByIt [FAIL]
+At line:1 char:384
++ ... m-jsi.txt'; dotnet test --no-build --filter "(FullyQualifiedName~.Asm ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([xUnit.net 00:0...ivenByIt [FAIL]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Failed Mpai.Aif.Tests.AsmM3282Tests.AnAcousticProfileGivenInFullIsKeptUnderItsIdentifierAndThenGivenByIt [1 s]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "Done"
+Actual:   "Failed"
+           ↑ (pos 0)
+  Stack Trace:
+     at Mpai.Aif.Tests.AsmM3282Tests.AnAcousticProfileGivenInFullIsKeptUnderItsIdentifierAndThenGivenByIt() in D:\AI\Test\Mpai.Aif.Tests\AsmM3282Tests.cs:line 172
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.87]     Mpai.Aif.Tests.AsmVoiceThroughControllerTests.TheControllerStartsTheModuleWithItsVoice [SKIP]
+  Skipped Mpai.Aif.Tests.AsmVoiceThroughControllerTests.TheControllerStartsTheModuleWithItsVoice [1 ms]
+
+Failed!  - Failed:     1, Passed:   223, Skipped:     1, Total:   225, Duration: 36 s - Mpai.Aif.Tests.dll (net10.0)

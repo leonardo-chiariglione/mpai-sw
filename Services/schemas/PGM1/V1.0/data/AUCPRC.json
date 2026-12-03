@@ -1,5 +1,5 @@
 { "$schema":                       "https://json-schema.org/draft/2020-12/schema",
-  "$id":                           "https://schemas.mpai.community/PGM1/V1.0/data/AUCPRC.json",
+  "$id":                           "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCPRC.json",
   "title":                         "AUC-PRC V1.0",
   "description":                   "The Data Type exchanged between A-User Control (AUC) and Prompt Creation (PRC). It has two modes, told apart by Mode: Request (RQ), sent by AUC to PRC (previously PRC Directive), and Response (RS), sent by PRC to AUC (previously PRC Status). Prompt Creation assembles the PC Prompt from Intent, Propositions, Goal and Personality, and does not perform perception, interpretation or reasoning. A-User Control drives each element at property level, whether Prompt Creation is Basic or Composite. Every Request is answered by a Response.",
   "type":                          "object",
@@ -14,7 +14,7 @@
     "UEnvironment":                { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                   { "type": "string", "description": "Identifier of the A-User session." },
     "AUCPRCID":                    { "type": "string", "description": "Identifier of this Request or Response." },
-    "AUCPRCTime":                  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "AUCPRCTime":                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Timeout":                     { "type": "integer", "exclusiveMinimum": 0,
                                      "description": "Request only. The time, in milliseconds from the time of the Request, within which the Response shall be received. When it elapses without a Response, A-User Control treats the Request as not answered and the AIM shall not act on it any more." },
 
@@ -52,8 +52,8 @@
     "Goal":                        { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Request only. Binding as to the objective and the constraints.", "properties": {
       "Objective":                 { "type": "string" },
       "Constraints":               { "type": "array", "items": { "type": "string" } },
-      "Condition":                 { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":                   { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":                 { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":                   { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "ContextDescriptorsID":        { "type": "string", "description": "Request only. Identifier of the Context Descriptors to use." },
     "ModalityAnchors":             { "type": "array", "items": { "type": "string", "enum": [ "Text", "Audio", "Visual", "Speech", "User" ] },
@@ -113,8 +113,8 @@
     "GoalUnderstood":              { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Response only. The goal as the AIM understood it.", "properties": {
       "Objective":                 { "type": "string" },
       "Constraints":               { "type": "array", "items": { "type": "string" } },
-      "Condition":                 { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":                   { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":                 { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":                   { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "PromptState":                 { "type": "string", "enum": [ "ready", "partial", "failed" ], "description": "Response only." },
     "PCPromptID":                  { "type": "string", "description": "Response only. Identifier of the PC Prompt produced." },
@@ -178,7 +178,7 @@
       "Tone":                      { "type": "string" },
       "Pacing":                    { "type": "string", "enum": [ "slow", "steady", "fast" ] } } },
 
-    "DataXMData":                  { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                  { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":               { "type": "string", "maxLength": 2048 } },
   "allOf":                         [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Instruction", "Exchange", "Operation", "Goal" ], "properties": { "RequestID": false, "Outcome": false, "Reason": false, "StorageOutcome": false, "GoalUnderstood": false, "PromptState": false, "PCPromptID": false, "BKNSessionOpened": false, "IntentOutcome": false, "PropositionsOutcome": false, "PromptGoalOutcome": false, "PersonalityOutcome": false, "ActionsOutcome": false, "FramingOutcome": false } } },
   { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood", "PromptState" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Operation": false, "Goal": false, "ContextDescriptorsID": false, "ModalityAnchors": false, "Intent": false, "Propositions": false, "PromptGoal": false, "Personality": false, "Actions": false, "History": false, "Framing": false } } },

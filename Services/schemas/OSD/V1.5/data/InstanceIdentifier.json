@@ -1,5 +1,5 @@
 { "$schema":                       "https://json-schema.org/draft/2020-12/schema",
-  "$id":                           "https://schemas.mpai.community/OSD/V1.5/data/InstanceIdentifier.json",
+  "$id":                           "https://services.mpai.community/schemas/OSD/V1.5/data/InstanceIdentifier.json",
   "title":                         "Instance Identifier V1.5",
   "type":                          "object",
   "additionalProperties":          false,
@@ -11,9 +11,9 @@
     "MInstanceID":                 { "type": "string", "description": "Identifier of the M-Instance (Virtual Space) associated with this Instance Identifier." },
     "UEnvironmentID":              { "type": "string", "description": "Identifier of the U-Environment (Real Space) associated with this Instance Identifier." },
     "InstanceIdentifier":          { "type": "string", "description": "Primary instance identifier, equivalent to the first element of InstanceIdentifierData." },
-    "InstanceTime":                { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time this Instance Identifier was produced." },
+    "InstanceTime":                { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time this Instance Identifier was produced." },
 
-    "InstanceSpaceTime":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json", "description": "Space/Time where/when this Instance is located." },
+    "InstanceSpaceTime":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json", "description": "Space/Time where/when this Instance is located." },
     "ObjectID":                    { "type": "string", "description": "The object to identified." },
     
     "InstanceIdentifierData":      { "type": "array", "minItems": 1,
@@ -33,6 +33,6 @@
 
       "TaxonomyConfidenceLevel":   { "type": "number", "minimum": 0, "maximum": 1, "description": "Confidence level [0..1] of the taxonomy association." } } } },
 
-    "DataXMData":                  { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":                  { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                      "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Instance Identifier in a trusted data exchange context." },
     "DescrMetadata":               { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Instance Identifier (plain text, max 2048 characters)." } } }

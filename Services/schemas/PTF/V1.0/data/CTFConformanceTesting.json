@@ -1,5 +1,5 @@
 { "$schema":                            "https://json-schema.org/draft/2020-12/schema",
-  "$id":                                "https://schemas.mpai.community/PTF/V1.0/data/CTFConformanceTesting.json",
+  "$id":                                "https://services.mpai.community/schemas/PTF/V1.0/data/CTFConformanceTesting.json",
   "title":                              "CTF Conformance Testing V1.0",
   "ConformanceClasses":                 [ "Verifier", "ProcessInstance", "PolicyAuthority" ],
 

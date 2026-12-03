@@ -1,5 +1,5 @@
 { "$schema":            "https://json-schema.org/draft/2020-12/schema",
-  "$id":                "https://schemas.mpai.community/MMC/V2.5/data/Intent.json",
+  "$id":                "https://services.mpai.community/schemas/MMC/V2.5/data/Intent.json",
   "title":              "Intent V2.5",
   "description":        "An Entity’s goal-directed purpose, e.g., an attempt to do something, or an utterance representing a request or an assessment. It can be accompanied by modifiers like urgency and can be either inferred from observation of an Entity or assigned to a virtual Entity.",
   "type":               "object",
@@ -9,7 +9,7 @@
     "MInstanceID":      { "type": "string" },
     "UEnvironmentID":   { "type": "string" },
     "IntentID":         { "type": "string" },
-    "IntentTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "IntentTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "ID":               { "description": "Unique identifier for this intent instance", "type": "string" },
 
@@ -18,7 +18,7 @@
 
       "Category":       { "description": "High-level category of intent", "type": "string", "enum": [ "Informational", "Procedural", "Confirmational",
                           "Expressive", "Spatial", "Meta-Interaction" ],
-                          "$comment": "Link to ontology: https://schemas.mpai.community/ontology/IntentCategories" },
+                          "$comment": "Link to ontology: https://services.mpai.community/schemas/ontology/IntentCategories" },
 
       "Action":         { "description": "Specific intent type within the domain", "type": "string" },
 
@@ -45,10 +45,10 @@
     "Parameters":       { "description": "Optional modifiers refining execution", "type": "object", "properties": {
       "Urgency":        { "description": "Execution urgency", "type": "string", "enum": [ "low", "medium", "high" ] },
       "Confidence":{ "description": "User certainty", "type": "string", "enum": [ "tentative", "neutral", "assertive" ] },
-      "TemporalCue":    { "description": "Time-related signal", "$ref": "https://schemas.mpai.community/OSD/V1.5/data/TemporalCue.json" },
-      "SpatialAnchor":  { "description": "Physical reference", "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" } } },
+      "TemporalCue":    { "description": "Time-related signal", "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/TemporalCue.json" },
+      "SpatialAnchor":  { "description": "Physical reference", "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" } } },
 
     "Confidence":  { "description": "Confidence in intent type inference", "type": "number", "minimum": 0.0, "maximum": 1.0 },
 
-    "DataXMData":       { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":       { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":    { "type": "string", "maxLength": 2048 } } }

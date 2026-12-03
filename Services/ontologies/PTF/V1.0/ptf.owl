@@ -12,7 +12,7 @@
     <rdfs:label xml:lang="en">Process Instance</rdfs:label>
     <skos:definition xml:lang="en">An executable entity performing data processing or AI-based functions whose identity, credentials, and evidence can be verified according to MPAI-PTF; it identifies either an AIM Instance or a Process.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/ProcessInstance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/ProcessInstance.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AIMImplementation"/>
     <skos:notation>PTF-PRI</skos:notation>
   </owl:Class>
@@ -25,7 +25,7 @@
     <rdfs:label xml:lang="en">Cryptographic Instance Identity</rdfs:label>
     <skos:definition xml:lang="en">A structured representation of the cryptographic identity of a Process Instance, including its public key and associated metadata.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceIdentity.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceIdentity.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
     <skos:notation>PTF-CII</skos:notation>
   </owl:Class>
@@ -33,7 +33,7 @@
     <rdfs:label xml:lang="en">Instance Credential</rdfs:label>
     <skos:definition xml:lang="en">A signed object binding a Process Instance's Cryptographic Instance Identity to a Trust Anchor, asserting identity and validity for a defined time period.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/InstanceCredential.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/InstanceCredential.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
     <skos:notation>PTF-ICD</skos:notation>
   </owl:Class>
@@ -41,7 +41,7 @@
     <rdfs:label xml:lang="en">Process Lifecycle Credential</rdfs:label>
     <skos:definition xml:lang="en">A credential that records and attests to the lifecycle state of a specific Process Instance (e.g., Created, Running, Terminated), with issuer, validity, optional supporting evidence, and a digital signature.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/process-lifecycle-credential/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/ProcessLifecycleCredential.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/ProcessLifecycleCredential.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
     <skos:notation>PTF-PLC</skos:notation>
   </owl:Class>
@@ -49,7 +49,7 @@
     <rdfs:label xml:lang="en">Trust Anchor</rdfs:label>
     <skos:definition xml:lang="en">An entity whose public key is trusted to issue or validate Instance Credentials. Trust Anchors form the root of trust in MPAI-PTF.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustAnchor.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustAnchor.json"/>
     <skos:closeMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TrustAuthority"/>
     <skos:notation>PTF-TRA</skos:notation>
   </owl:Class>
@@ -57,7 +57,7 @@
     <rdfs:label xml:lang="en">Attestation Evidence</rdfs:label>
     <skos:definition xml:lang="en">Information describing the state, configuration, or behaviour of a Process Instance, used to support trust decisions; a typed collection of Evidence Items.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/AttestationEvidence.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AttestationService"/>
     <skos:notation>PTF-AEV</skos:notation>
   </owl:Class>
@@ -65,20 +65,20 @@
     <rdfs:label xml:lang="en">Evidence Item</rdfs:label>
     <skos:definition xml:lang="en">A single element of Attestation Evidence, identified by a type defined in the Security Evidence Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/AttestationEvidence.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#PolicyBinding">
     <rdfs:label xml:lang="en">Policy Binding</rdfs:label>
     <skos:definition xml:lang="en">A structured set of requirements defining the trust conditions that a Process Instance must satisfy, including required algorithms, evidence types, attributes, and trust anchors.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/PolicyBinding.json"/>
     <skos:notation>PTF-PBD</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#Profile">
     <rdfs:label xml:lang="en">Profile</rdfs:label>
     <skos:definition xml:lang="en">A subset of MPAI-PTF functionality defining specific requirements for trust establishment in particular environments.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Profile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/Profile.json"/>
     <skos:notation>PTF-PRO</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#BasicProfile">
@@ -99,7 +99,7 @@
     <rdfs:label xml:lang="en">Profile Type</rdfs:label>
     <skos:definition xml:lang="en">The kind of a Profile: Deployment, Capability, Verification or Policy Profile.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Profile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/Profile.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#InteroperabilityLevel">
     <rdfs:label xml:lang="en">Interoperability Level</rdfs:label>
@@ -121,21 +121,21 @@
     <rdfs:label xml:lang="en">Trust Message</rdfs:label>
     <skos:definition xml:lang="en">A signed, structured communication exchanged between entities participating in the MPAI-PTF Trust Framework: a Trust Request or a Trust Response.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-message/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustMessage.json"/>
     <skos:notation>PTF-MSG</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustRequest">
     <rdfs:label xml:lang="en">Trust Request</rdfs:label>
     <skos:definition xml:lang="en">A message sent by a Process Instance containing its identity, credentials, and evidence for evaluation by another Process Instance.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustMessage.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustMessage"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustResponse">
     <rdfs:label xml:lang="en">Trust Response</rdfs:label>
     <skos:definition xml:lang="en">A message containing the result of evaluating a Trust Request, including acceptance, rejection, or conditional trust, and optionally the responder's identity and credentials.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustMessage.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustMessage"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#VerificationPipeline">
@@ -152,7 +152,7 @@
     <rdfs:label xml:lang="en">Trust Operation</rdfs:label>
     <skos:definition xml:lang="en">A structured description of an action performed within the MPAI-PTF Trust Framework that affects trust establishment, verification, or lifecycle management: what occurred, who performed it, when, on what object, and with what outcome.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperation.json"/>
     <skos:notation>PTF-TRO</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#FullTrustEnvironment">
@@ -170,7 +170,7 @@
     <rdfs:label xml:lang="en">Security</rdfs:label>
     <skos:definition xml:lang="en">A set of metadata and cryptographic parameters that ensure the identity, secure transmission, integrity, encryption and timestamps of Data exchanged between AIF components (Modules or AIMs).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Security.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/Security.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#SecurityAbstractionLayer"/>
     <skos:notation>PTF-SEC</skos:notation>
   </owl:Class>
@@ -178,28 +178,28 @@
     <rdfs:label xml:lang="en">Data Exchange Metadata</rdfs:label>
     <skos:definition xml:lang="en">Information related to a data instance - provenance, annotations, authorisations, legal status, security - associated with data exchanged between Process Instances after trust has been established; it does not participate in trust establishment.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/data-exchange-metadata/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json"/>
     <skos:notation>PTF-DEM</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#ErrorCode">
     <rdfs:label xml:lang="en">Error Code</rdfs:label>
     <skos:definition xml:lang="en">An error condition occurring during the execution of PTF components, including trust establishment, verification, and data processing.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/error-code/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/ErrorCode.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/ErrorCode.json"/>
     <skos:notation>PTF-ERR</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm">
     <rdfs:label xml:lang="en">Security Algorithm</rdfs:label>
     <skos:definition xml:lang="en">A cryptographic algorithm permitted for use in MPAI-PTF, referenced by a stable identifier of the Security Algorithm Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json"/>
     <skos:notation>PTF-SAT</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#HashAlgorithm">
     <rdfs:label xml:lang="en">Hash Algorithm</rdfs:label>
     <skos:definition xml:lang="en">An allowed hash algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Hashing"/>
     <skos:notation>Hash</skos:notation>
@@ -208,7 +208,7 @@
     <rdfs:label xml:lang="en">Signature Algorithm</rdfs:label>
     <skos:definition xml:lang="en">An allowed digital signature algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
     <skos:notation>Signature</skos:notation>
   </owl:Class>
@@ -216,7 +216,7 @@
     <rdfs:label xml:lang="en">MAC Algorithm</rdfs:label>
     <skos:definition xml:lang="en">An allowed message authentication code algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
     <skos:notation>MAC</skos:notation>
   </owl:Class>
@@ -224,7 +224,7 @@
     <rdfs:label xml:lang="en">Encryption Algorithm</rdfs:label>
     <skos:definition xml:lang="en">An allowed symmetric encryption algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#SymmetricEncryption"/>
     <skos:notation>Encryption</skos:notation>
@@ -233,7 +233,7 @@
     <rdfs:label xml:lang="en">AEAD Algorithm</rdfs:label>
     <skos:definition xml:lang="en">An allowed authenticated-encryption-with-associated-data algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#SymmetricEncryption"/>
     <skos:notation>AEAD</skos:notation>
@@ -242,7 +242,7 @@
     <rdfs:label xml:lang="en">Key Exchange Algorithm</rdfs:label>
     <skos:definition xml:lang="en">An allowed key-exchange or key-agreement algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#KeyManagement"/>
     <skos:notation>KeyExchange</skos:notation>
@@ -251,7 +251,7 @@
     <rdfs:label xml:lang="en">Hybrid Algorithm</rdfs:label>
     <skos:definition xml:lang="en">An allowed hybrid classical + post-quantum algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
     <skos:notation>Hybrid</skos:notation>
   </owl:Class>
@@ -259,35 +259,35 @@
     <rdfs:label xml:lang="en">Security Technology</rdfs:label>
     <skos:definition xml:lang="en">A class of security technology used within the MPAI-PTF Trust Framework, independent of specific algorithms or implementations; the parent classification layer of the Security Algorithms.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json"/>
     <skos:notation>PTF-STT</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceType">
     <rdfs:label xml:lang="en">Evidence Type</rdfs:label>
     <skos:definition xml:lang="en">A type of evidence supplied by AIMs and Processes during trust establishment and verification, identified by the Security Evidence Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
     <skos:notation>PTF-SET</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceRole">
     <rdfs:label xml:lang="en">Cryptographic Instance Role</rdfs:label>
     <skos:definition xml:lang="en">A role that a Cryptographic Instance Identity may perform within the MPAI-PTF Trust Framework.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
     <skos:notation>PTF-CIR</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustOperationType">
     <rdfs:label xml:lang="en">Trust Operation Type</rdfs:label>
     <skos:definition xml:lang="en">A trust-related operation that may be performed within the MPAI-PTF Trust Framework.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:notation>PTF-TOT</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology">
     <rdfs:label xml:lang="en">Identity Technology</rdfs:label>
     <skos:definition xml:lang="en">Technologies used to establish or verify identity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>Identity</skos:notation>
   </owl:Class>
@@ -295,7 +295,7 @@
     <rdfs:label xml:lang="en">Authentication Technology</rdfs:label>
     <skos:definition xml:lang="en">Technologies used to authenticate an entity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>Authentication</skos:notation>
   </owl:Class>
@@ -303,7 +303,7 @@
     <rdfs:label xml:lang="en">Authorization Technology</rdfs:label>
     <skos:definition xml:lang="en">Technologies used to express or enforce authorization.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>Authorization</skos:notation>
   </owl:Class>
@@ -311,7 +311,7 @@
     <rdfs:label xml:lang="en">Integrity Technology</rdfs:label>
     <skos:definition xml:lang="en">Technologies providing data or message integrity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>Integrity</skos:notation>
   </owl:Class>
@@ -319,7 +319,7 @@
     <rdfs:label xml:lang="en">Confidentiality Technology</rdfs:label>
     <skos:definition xml:lang="en">Technologies providing confidentiality protection.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>Confidentiality</skos:notation>
   </owl:Class>
@@ -327,7 +327,7 @@
     <rdfs:label xml:lang="en">Freshness and Replay Protection Technology</rdfs:label>
     <skos:definition xml:lang="en">Technologies preventing replay attacks and ensuring freshness.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>FreshnessReplayProtection</skos:notation>
   </owl:Class>
@@ -335,7 +335,7 @@
     <rdfs:label xml:lang="en">Attestation Technology</rdfs:label>
     <skos:definition xml:lang="en">Technologies providing attestation of execution environment or system state.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>Attestation</skos:notation>
   </owl:Class>
@@ -343,7 +343,7 @@
     <rdfs:label xml:lang="en">Auditability Technology</rdfs:label>
     <skos:definition xml:lang="en">Technologies supporting tamper-evident auditability.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>Auditability</skos:notation>
   </owl:Class>
@@ -351,7 +351,7 @@
     <rdfs:label xml:lang="en">Infrastructure Abstraction Technology</rdfs:label>
     <skos:definition xml:lang="en">Technologies abstracting or isolating infrastructure environments.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>InfrastructureAbstraction</skos:notation>
   </owl:Class>
@@ -359,7 +359,7 @@
     <rdfs:label xml:lang="en">has identity</rdfs:label>
     <skos:definition xml:lang="en">A Process Instance has a Cryptographic Instance Identity: its public key and associated metadata.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceIdentity.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceIdentity.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProcessInstance"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceIdentity"/>
   </owl:ObjectProperty>
@@ -367,7 +367,7 @@
     <rdfs:label xml:lang="en">binds</rdfs:label>
     <skos:definition xml:lang="en">An Instance Credential binds a Process Instance's Cryptographic Instance Identity to a Trust Anchor.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/InstanceCredential.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/InstanceCredential.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InstanceCredential"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceIdentity"/>
   </owl:ObjectProperty>
@@ -375,7 +375,7 @@
     <rdfs:label xml:lang="en">is issued by</rdfs:label>
     <skos:definition xml:lang="en">An Instance Credential is issued by a Trust Anchor, whose public key is trusted to issue it.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/InstanceCredential.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/InstanceCredential.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InstanceCredential"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustAnchor"/>
   </owl:ObjectProperty>
@@ -383,7 +383,7 @@
     <rdfs:label xml:lang="en">records the lifecycle of</rdfs:label>
     <skos:definition xml:lang="en">A Process Lifecycle Credential records the lifecycle state of a Process Instance.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/process-lifecycle-credential/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/ProcessLifecycleCredential.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/ProcessLifecycleCredential.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProcessLifecycleCredential"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProcessInstance"/>
   </owl:ObjectProperty>
@@ -391,7 +391,7 @@
     <rdfs:label xml:lang="en">describes</rdfs:label>
     <skos:definition xml:lang="en">Attestation Evidence describes the state, configuration, or behaviour of a Process Instance.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/AttestationEvidence.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AttestationEvidence"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProcessInstance"/>
   </owl:ObjectProperty>
@@ -399,7 +399,7 @@
     <rdfs:label xml:lang="en">has Evidence Item</rdfs:label>
     <skos:definition xml:lang="en">Attestation Evidence is a collection of Evidence Items.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/attestation-evidence/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/AttestationEvidence.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AttestationEvidence"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceItem"/>
   </owl:ObjectProperty>
@@ -407,7 +407,7 @@
     <rdfs:label xml:lang="en">is of type</rdfs:label>
     <skos:definition xml:lang="en">An Evidence Item is identified by a type of the Security Evidence Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/AttestationEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/AttestationEvidence.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceItem"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceType"/>
   </owl:ObjectProperty>
@@ -415,7 +415,7 @@
     <rdfs:label xml:lang="en">has role</rdfs:label>
     <skos:definition xml:lang="en">A Cryptographic Instance Identity performs roles in trust, security and attestation operations.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceIdentity.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceIdentity.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceIdentity"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceRole"/>
   </owl:ObjectProperty>
@@ -423,7 +423,7 @@
     <rdfs:label xml:lang="en">uses algorithm</rdfs:label>
     <skos:definition xml:lang="en">A Cryptographic Instance Identity, an Instance Credential or Attestation Evidence declares the algorithms it uses.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceIdentity.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceIdentity.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceIdentity"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
   </owl:ObjectProperty>
@@ -431,7 +431,7 @@
     <rdfs:label xml:lang="en">requires algorithm</rdfs:label>
     <skos:definition xml:lang="en">A Policy Binding (and a Profile) declares the algorithms it requires.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/PolicyBinding.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#PolicyBinding"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
   </owl:ObjectProperty>
@@ -439,7 +439,7 @@
     <rdfs:label xml:lang="en">requires evidence</rdfs:label>
     <skos:definition xml:lang="en">A Policy Binding (and a Profile) declares the evidence types it requires.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/PolicyBinding.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#PolicyBinding"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceType"/>
   </owl:ObjectProperty>
@@ -447,7 +447,7 @@
     <rdfs:label xml:lang="en">requires Trust Anchor</rdfs:label>
     <skos:definition xml:lang="en">A Policy Binding names the Trust Anchors it accepts.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/PolicyBinding.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#PolicyBinding"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustAnchor"/>
   </owl:ObjectProperty>
@@ -455,7 +455,7 @@
     <rdfs:label xml:lang="en">binds a policy to</rdfs:label>
     <skos:definition xml:lang="en">A Policy Binding binds a policy to an AIM Instance, a Process Instance or an Instance Credential.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/policy-binding/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/PolicyBinding.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/PolicyBinding.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#PolicyBinding"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProcessInstance"/>
   </owl:ObjectProperty>
@@ -463,7 +463,7 @@
     <rdfs:label xml:lang="en">is of type</rdfs:label>
     <skos:definition xml:lang="en">A Profile is a Deployment, Capability, Verification or Policy Profile.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Profile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/Profile.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Profile"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProfileType"/>
   </owl:ObjectProperty>
@@ -478,7 +478,7 @@
     <rdfs:label xml:lang="en">carries</rdfs:label>
     <skos:definition xml:lang="en">A Trust Request contains the identity, credentials, and evidence of the requester.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustMessage.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustRequest"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
   </owl:ObjectProperty>
@@ -486,7 +486,7 @@
     <rdfs:label xml:lang="en">carries evidence</rdfs:label>
     <skos:definition xml:lang="en">A Trust Request contains the evidence of the requester.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustMessage.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustRequest"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AttestationEvidence"/>
   </owl:ObjectProperty>
@@ -494,7 +494,7 @@
     <rdfs:label xml:lang="en">answers</rdfs:label>
     <skos:definition xml:lang="en">A Trust Response contains the result of evaluating a Trust Request.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustMessage.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustResponse"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustRequest"/>
   </owl:ObjectProperty>
@@ -516,7 +516,7 @@
     <rdfs:label xml:lang="en">is of type</rdfs:label>
     <skos:definition xml:lang="en">A Trust Operation is of one of the types of the Trust Operation Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperation.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustOperation"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustOperationType"/>
   </owl:ObjectProperty>
@@ -524,7 +524,7 @@
     <rdfs:label xml:lang="en">groups</rdfs:label>
     <skos:definition xml:lang="en">A Security Technology is the parent class of the Security Algorithms that implement it.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
   </owl:ObjectProperty>
@@ -532,7 +532,7 @@
     <rdfs:label xml:lang="en">protects</rdfs:label>
     <skos:definition xml:lang="en">Security ensures the identity, secure transmission, integrity, encryption and timestamps of Data exchanged after trust is established.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Security.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/Security.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Security"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:ObjectProperty>
@@ -554,7 +554,7 @@
     <rdfs:label xml:lang="en">combines</rdfs:label>
     <skos:definition xml:lang="en">A hybrid algorithm combines a classical and a post-quantum algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HybridAlgorithm"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityAlgorithm"/>
   </owl:ObjectProperty>
@@ -564,7 +564,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HASH-SHA256</rdfs:label>
     <skos:definition xml:lang="en">SHA-256 hash algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#HashSha384">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashAlgorithm"/>
@@ -572,7 +572,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HASH-SHA384</rdfs:label>
     <skos:definition xml:lang="en">SHA-384 hash algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#HashSha512">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashAlgorithm"/>
@@ -580,7 +580,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HASH-SHA512</rdfs:label>
     <skos:definition xml:lang="en">SHA-512 hash algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#HashSha3256">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashAlgorithm"/>
@@ -588,7 +588,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HASH-SHA3-256</rdfs:label>
     <skos:definition xml:lang="en">SHA-3-256 hash algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#HashSha3512">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashAlgorithm"/>
@@ -596,7 +596,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HASH-SHA3-512</rdfs:label>
     <skos:definition xml:lang="en">SHA-3-512 hash algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#HashBlake3">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashAlgorithm"/>
@@ -604,7 +604,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HASH-BLAKE3</rdfs:label>
     <skos:definition xml:lang="en">BLAKE3 hash algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#HashCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashAlgorithm"/>
@@ -612,7 +612,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HASH-CUSTOM</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific hash algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#SigEd25519">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SignatureAlgorithm"/>
@@ -620,7 +620,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-SIG-ED25519</rdfs:label>
     <skos:definition xml:lang="en">Ed25519 signature algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#SigEcdsaP256Sha256">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SignatureAlgorithm"/>
@@ -628,7 +628,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-SIG-ECDSA-P256-SHA256</rdfs:label>
     <skos:definition xml:lang="en">ECDSA P-256 with SHA-256.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#SigEcdsaP384Sha384">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SignatureAlgorithm"/>
@@ -636,7 +636,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-SIG-ECDSA-P384-SHA384</rdfs:label>
     <skos:definition xml:lang="en">ECDSA P-384 with SHA-384.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#SigRsaPssSha256">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SignatureAlgorithm"/>
@@ -644,7 +644,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-SIG-RSA-PSS-SHA256</rdfs:label>
     <skos:definition xml:lang="en">RSA-PSS using SHA-256.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#SigRsaPssSha384">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SignatureAlgorithm"/>
@@ -652,7 +652,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-SIG-RSA-PSS-SHA384</rdfs:label>
     <skos:definition xml:lang="en">RSA-PSS using SHA-384.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#SigDilithium2">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SignatureAlgorithm"/>
@@ -660,7 +660,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-SIG-DILITHIUM2</rdfs:label>
     <skos:definition xml:lang="en">Dilithium-2 post-quantum signature algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#SigFalcon512">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SignatureAlgorithm"/>
@@ -668,7 +668,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-SIG-FALCON512</rdfs:label>
     <skos:definition xml:lang="en">Falcon-512 post-quantum signature algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#SigCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SignatureAlgorithm"/>
@@ -676,7 +676,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-SIG-CUSTOM</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific signature algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#MacHmacSha256">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#MACAlgorithm"/>
@@ -684,7 +684,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-MAC-HMAC-SHA256</rdfs:label>
     <skos:definition xml:lang="en">HMAC using SHA-256.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#MacHmacSha384">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#MACAlgorithm"/>
@@ -692,7 +692,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-MAC-HMAC-SHA384</rdfs:label>
     <skos:definition xml:lang="en">HMAC using SHA-384.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#MacCmacAes">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#MACAlgorithm"/>
@@ -700,7 +700,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-MAC-CMAC-AES</rdfs:label>
     <skos:definition xml:lang="en">CMAC using AES.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#MacCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#MACAlgorithm"/>
@@ -708,7 +708,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-MAC-CUSTOM</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific MAC algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/MAC"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EncAes256Cbc">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EncryptionAlgorithm"/>
@@ -716,7 +716,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-ENC-AES-256-CBC</rdfs:label>
     <skos:definition xml:lang="en">AES-256-CBC encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EncAes256Ctr">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EncryptionAlgorithm"/>
@@ -724,7 +724,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-ENC-AES-256-CTR</rdfs:label>
     <skos:definition xml:lang="en">AES-256-CTR encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EncChacha20">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EncryptionAlgorithm"/>
@@ -732,7 +732,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-ENC-CHACHA20</rdfs:label>
     <skos:definition xml:lang="en">ChaCha20 encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EncCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EncryptionAlgorithm"/>
@@ -740,7 +740,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-ENC-CUSTOM</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific encryption algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Encryption"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#AeadAes256Gcm">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AEADAlgorithm"/>
@@ -748,7 +748,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-AEAD-AES-256-GCM</rdfs:label>
     <skos:definition xml:lang="en">AES-256-GCM authenticated encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#AeadChacha20Poly1305">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AEADAlgorithm"/>
@@ -756,7 +756,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-AEAD-CHACHA20-POLY1305</rdfs:label>
     <skos:definition xml:lang="en">ChaCha20-Poly1305 authenticated encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#AeadCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AEADAlgorithm"/>
@@ -764,7 +764,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-AEAD-CUSTOM</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific AEAD algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/AEAD"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#KxX25519">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#KeyExchangeAlgorithm"/>
@@ -772,7 +772,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-KX-X25519</rdfs:label>
     <skos:definition xml:lang="en">X25519 key exchange.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#KxEcdhP256">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#KeyExchangeAlgorithm"/>
@@ -780,7 +780,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-KX-ECDH-P256</rdfs:label>
     <skos:definition xml:lang="en">ECDH using P-256.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#KxEcdhP384">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#KeyExchangeAlgorithm"/>
@@ -788,7 +788,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-KX-ECDH-P384</rdfs:label>
     <skos:definition xml:lang="en">ECDH using P-384.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#KxKyber512">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#KeyExchangeAlgorithm"/>
@@ -796,7 +796,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-KX-KYBER512</rdfs:label>
     <skos:definition xml:lang="en">Kyber-512 post-quantum key encapsulation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#KxCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#KeyExchangeAlgorithm"/>
@@ -804,7 +804,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-KX-CUSTOM</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific key-exchange algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/KeyExchange"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#HybridX25519Kyber512">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HybridAlgorithm"/>
@@ -812,7 +812,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HYBRID-X25519-KYBER512</rdfs:label>
     <skos:definition xml:lang="en">Hybrid X25519 + Kyber-512.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
     <ptf:combines rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#KxX25519"/>
     <ptf:combines rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#KxKyber512"/>
   </owl:NamedIndividual>
@@ -822,7 +822,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HYBRID-ECDH-P256-DILITHIUM2</rdfs:label>
     <skos:definition xml:lang="en">Hybrid ECDH-P256 + Dilithium-2.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
     <ptf:combines rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#KxEcdhP256"/>
     <ptf:combines rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SigDilithium2"/>
   </owl:NamedIndividual>
@@ -832,7 +832,7 @@
     <rdfs:label xml:lang="en">PTF-ALGO-HYBRID-CUSTOM</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific hybrid algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-algorithm-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hybrid"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechPkiX509">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology"/>
@@ -840,7 +840,7 @@
     <rdfs:label xml:lang="en">PKI-X509</rdfs:label>
     <skos:definition xml:lang="en">X.509 Public Key Infrastructure identity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechDidW3c">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology"/>
@@ -848,7 +848,7 @@
     <rdfs:label xml:lang="en">DID-W3C</rdfs:label>
     <skos:definition xml:lang="en">W3C Decentralized Identifier identity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechVerifiableCredentials">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology"/>
@@ -856,7 +856,7 @@
     <rdfs:label xml:lang="en">VerifiableCredentials</rdfs:label>
     <skos:definition xml:lang="en">W3C Verifiable Credentials for identity claims.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSpiffe">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology"/>
@@ -864,7 +864,7 @@
     <rdfs:label xml:lang="en">SPIFFE</rdfs:label>
     <skos:definition xml:lang="en">SPIFFE identity framework.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTpmIdentity">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology"/>
@@ -872,7 +872,7 @@
     <rdfs:label xml:lang="en">TPM-Identity</rdfs:label>
     <skos:definition xml:lang="en">TPM-backed hardware identity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSecureEnclaveIdentity">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology"/>
@@ -880,7 +880,7 @@
     <rdfs:label xml:lang="en">SecureEnclave-Identity</rdfs:label>
     <skos:definition xml:lang="en">Identity derived from hardware secure enclave.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechWebAuthnFido2">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology"/>
@@ -888,7 +888,7 @@
     <rdfs:label xml:lang="en">WebAuthn-FIDO2</rdfs:label>
     <skos:definition xml:lang="en">WebAuthn/FIDO2 identity authentication.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechPskIdentity">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology"/>
@@ -896,7 +896,7 @@
     <rdfs:label xml:lang="en">PSK-Identity</rdfs:label>
     <skos:definition xml:lang="en">Pre-shared key identity method.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechIdentityCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IdentityTechnology"/>
@@ -904,7 +904,7 @@
     <rdfs:label xml:lang="en">Custom</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific identity technology.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Identity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechMtls">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthenticationTechnology"/>
@@ -913,7 +913,7 @@
     <rdfs:label xml:lang="en">mTLS</rdfs:label>
     <skos:definition xml:lang="en">Mutual TLS authentication. Mutual TLS with confidentiality.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CertificateBasedAuthentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechOAuth2">
@@ -922,7 +922,7 @@
     <rdfs:label xml:lang="en">OAuth2</rdfs:label>
     <skos:definition xml:lang="en">OAuth 2.0 authentication.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TokenAuthentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechOpenIDConnect">
@@ -931,7 +931,7 @@
     <rdfs:label xml:lang="en">OpenID-Connect</rdfs:label>
     <skos:definition xml:lang="en">OpenID Connect authentication.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TokenAuthentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechJwtJws">
@@ -940,7 +940,7 @@
     <rdfs:label xml:lang="en">JWT-JWS</rdfs:label>
     <skos:definition xml:lang="en">Authentication via signed JWT/JWS tokens.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TokenAuthentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechKerberos">
@@ -949,7 +949,7 @@
     <rdfs:label xml:lang="en">Kerberos</rdfs:label>
     <skos:definition xml:lang="en">Kerberos ticket-based authentication.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TokenAuthentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSasl">
@@ -958,7 +958,7 @@
     <rdfs:label xml:lang="en">SASL</rdfs:label>
     <skos:definition xml:lang="en">SASL authentication mechanisms.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechHardwareSecurityKeys">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthenticationTechnology"/>
@@ -966,7 +966,7 @@
     <rdfs:label xml:lang="en">HardwareSecurityKeys</rdfs:label>
     <skos:definition xml:lang="en">Hardware key-based authentication (e.g., FIDO/U2F keys).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTpmAttestation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthenticationTechnology"/>
@@ -974,7 +974,7 @@
     <rdfs:label xml:lang="en">TPM-Attestation</rdfs:label>
     <skos:definition xml:lang="en">TPM-based authentication via attestation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTeeAttestation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthenticationTechnology"/>
@@ -982,7 +982,7 @@
     <rdfs:label xml:lang="en">TEE-Attestation</rdfs:label>
     <skos:definition xml:lang="en">Trusted Execution Environment attestation authentication.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechAuthenticationCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthenticationTechnology"/>
@@ -990,7 +990,7 @@
     <rdfs:label xml:lang="en">Custom</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific authentication technology.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authentication"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechOAuth2Scopes">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthorizationTechnology"/>
@@ -998,7 +998,7 @@
     <rdfs:label xml:lang="en">OAuth2-Scopes</rdfs:label>
     <skos:definition xml:lang="en">OAuth 2.0 scope-based authorization.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechOpaRego">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthorizationTechnology"/>
@@ -1006,7 +1006,7 @@
     <rdfs:label xml:lang="en">OPA-Rego</rdfs:label>
     <skos:definition xml:lang="en">Authorization policies defined in OPA Rego.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechXacml">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthorizationTechnology"/>
@@ -1014,7 +1014,7 @@
     <rdfs:label xml:lang="en">XACML</rdfs:label>
     <skos:definition xml:lang="en">XACML authorization framework.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechRbac">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthorizationTechnology"/>
@@ -1022,7 +1022,7 @@
     <rdfs:label xml:lang="en">RBAC</rdfs:label>
     <skos:definition xml:lang="en">Role-Based Access Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechAbac">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthorizationTechnology"/>
@@ -1030,7 +1030,7 @@
     <rdfs:label xml:lang="en">ABAC</rdfs:label>
     <skos:definition xml:lang="en">Attribute-Based Access Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechPbac">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthorizationTechnology"/>
@@ -1038,7 +1038,7 @@
     <rdfs:label xml:lang="en">PBAC</rdfs:label>
     <skos:definition xml:lang="en">Policy-Based Access Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechMicrosegmentation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthorizationTechnology"/>
@@ -1046,7 +1046,7 @@
     <rdfs:label xml:lang="en">Microsegmentation</rdfs:label>
     <skos:definition xml:lang="en">Authorization via microsegmented network boundaries.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechServiceMeshAuthorization">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthorizationTechnology"/>
@@ -1054,7 +1054,7 @@
     <rdfs:label xml:lang="en">ServiceMesh-Authorization</rdfs:label>
     <skos:definition xml:lang="en">Service mesh-enforced authorization.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechAuthorizationCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuthorizationTechnology"/>
@@ -1062,7 +1062,7 @@
     <rdfs:label xml:lang="en">Custom</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific authorization technology.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Authorization"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSha256">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IntegrityTechnology"/>
@@ -1070,7 +1070,7 @@
     <rdfs:label xml:lang="en">SHA-256</rdfs:label>
     <skos:definition xml:lang="en">SHA-256 hashing for integrity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashSha256"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSha384">
@@ -1079,7 +1079,7 @@
     <rdfs:label xml:lang="en">SHA-384</rdfs:label>
     <skos:definition xml:lang="en">SHA-384 hashing for integrity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashSha384"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSha512">
@@ -1088,7 +1088,7 @@
     <rdfs:label xml:lang="en">SHA-512</rdfs:label>
     <skos:definition xml:lang="en">SHA-512 hashing for integrity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashSha512"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechBlake3">
@@ -1097,7 +1097,7 @@
     <rdfs:label xml:lang="en">BLAKE3</rdfs:label>
     <skos:definition xml:lang="en">BLAKE3 hashing for integrity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#HashBlake3"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechHmac">
@@ -1106,7 +1106,7 @@
     <rdfs:label xml:lang="en">HMAC</rdfs:label>
     <skos:definition xml:lang="en">Hash-based Message Authentication Code.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#MacHmacSha256"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#MacHmacSha384"/>
   </owl:NamedIndividual>
@@ -1116,7 +1116,7 @@
     <rdfs:label xml:lang="en">RSA-PSS</rdfs:label>
     <skos:definition xml:lang="en">RSA-PSS signature for integrity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SigRsaPssSha256"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SigRsaPssSha384"/>
   </owl:NamedIndividual>
@@ -1126,7 +1126,7 @@
     <rdfs:label xml:lang="en">ECDSA-P256</rdfs:label>
     <skos:definition xml:lang="en">ECDSA P-256 signature for integrity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SigEcdsaP256Sha256"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechEd25519">
@@ -1135,7 +1135,7 @@
     <rdfs:label xml:lang="en">Ed25519</rdfs:label>
     <skos:definition xml:lang="en">Ed25519 signature for integrity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SigEd25519"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechMerkleTree">
@@ -1144,7 +1144,7 @@
     <rdfs:label xml:lang="en">MerkleTree</rdfs:label>
     <skos:definition xml:lang="en">Merkle tree-based integrity checking.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechAeadIntegrity">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#IntegrityTechnology"/>
@@ -1152,7 +1152,7 @@
     <rdfs:label xml:lang="en">AEAD-Integrity</rdfs:label>
     <skos:definition xml:lang="en">Integrity from AEAD authenticated encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AeadAes256Gcm"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AeadChacha20Poly1305"/>
   </owl:NamedIndividual>
@@ -1162,7 +1162,7 @@
     <rdfs:label xml:lang="en">Custom</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific integrity method.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Integrity"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTls13">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ConfidentialityTechnology"/>
@@ -1170,7 +1170,7 @@
     <rdfs:label xml:lang="en">TLS-1.3</rdfs:label>
     <skos:definition xml:lang="en">TLS 1.3 protocol for confidentiality.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechAes256Gcm">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ConfidentialityTechnology"/>
@@ -1178,7 +1178,7 @@
     <rdfs:label xml:lang="en">AES-256-GCM</rdfs:label>
     <skos:definition xml:lang="en">AES-256-GCM authenticated encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AeadAes256Gcm"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechChaCha20Poly1305">
@@ -1187,7 +1187,7 @@
     <rdfs:label xml:lang="en">ChaCha20-Poly1305</rdfs:label>
     <skos:definition xml:lang="en">ChaCha20-Poly1305 authenticated encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
     <ptf:groupsAlgorithm rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AeadChacha20Poly1305"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechRsaOaep">
@@ -1196,7 +1196,7 @@
     <rdfs:label xml:lang="en">RSA-OAEP</rdfs:label>
     <skos:definition xml:lang="en">RSA-OAEP encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AsymmetricEncryption"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechEndToEndEncryption">
@@ -1205,7 +1205,7 @@
     <rdfs:label xml:lang="en">EndToEndEncryption</rdfs:label>
     <skos:definition xml:lang="en">End-to-end encrypted communication.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTeeConfidentialCompute">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ConfidentialityTechnology"/>
@@ -1213,7 +1213,7 @@
     <rdfs:label xml:lang="en">TEE-ConfidentialCompute</rdfs:label>
     <skos:definition xml:lang="en">Confidential computing inside a TEE.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechHomomorphicEncryption">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ConfidentialityTechnology"/>
@@ -1221,7 +1221,7 @@
     <rdfs:label xml:lang="en">HomomorphicEncryption</rdfs:label>
     <skos:definition xml:lang="en">Confidential computation via homomorphic encryption.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSmpc">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ConfidentialityTechnology"/>
@@ -1229,7 +1229,7 @@
     <rdfs:label xml:lang="en">SMPC</rdfs:label>
     <skos:definition xml:lang="en">Secure multiparty computation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechConfidentialityCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ConfidentialityTechnology"/>
@@ -1237,7 +1237,7 @@
     <rdfs:label xml:lang="en">Custom</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific confidentiality mechanism.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Confidentiality"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechNonces">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#FreshnessReplayProtectionTechnology"/>
@@ -1245,7 +1245,7 @@
     <rdfs:label xml:lang="en">Nonces</rdfs:label>
     <skos:definition xml:lang="en">Replay protection via nonces.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTimestamps">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#FreshnessReplayProtectionTechnology"/>
@@ -1253,7 +1253,7 @@
     <rdfs:label xml:lang="en">Timestamps</rdfs:label>
     <skos:definition xml:lang="en">Replay protection via timestamps.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechMonotonicCounters">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#FreshnessReplayProtectionTechnology"/>
@@ -1261,7 +1261,7 @@
     <rdfs:label xml:lang="en">MonotonicCounters</rdfs:label>
     <skos:definition xml:lang="en">Replay protection with monotonic counters.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSequenceNumbers">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#FreshnessReplayProtectionTechnology"/>
@@ -1269,7 +1269,7 @@
     <rdfs:label xml:lang="en">SequenceNumbers</rdfs:label>
     <skos:definition xml:lang="en">Replay protection via sequence numbers.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechAntiReplayWindows">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#FreshnessReplayProtectionTechnology"/>
@@ -1277,7 +1277,7 @@
     <rdfs:label xml:lang="en">AntiReplayWindows</rdfs:label>
     <skos:definition xml:lang="en">Replay protection via sliding windows.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechChannelBinding">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#FreshnessReplayProtectionTechnology"/>
@@ -1285,7 +1285,7 @@
     <rdfs:label xml:lang="en">ChannelBinding</rdfs:label>
     <skos:definition xml:lang="en">Replay protection via binding data to the channel.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechFreshnessReplayProtectionCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#FreshnessReplayProtectionTechnology"/>
@@ -1293,7 +1293,7 @@
     <rdfs:label xml:lang="en">Custom</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific replay protection technology.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/FreshnessReplayProtection"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTpmRemoteAttestation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AttestationTechnology"/>
@@ -1301,7 +1301,7 @@
     <rdfs:label xml:lang="en">TPM-RemoteAttestation</rdfs:label>
     <skos:definition xml:lang="en">TPM remote attestation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AttestationService"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTeeSgxAttestation">
@@ -1310,7 +1310,7 @@
     <rdfs:label xml:lang="en">TEE-SGX-Attestation</rdfs:label>
     <skos:definition xml:lang="en">Intel SGX attestation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AttestationService"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTeeSevAttestation">
@@ -1319,7 +1319,7 @@
     <rdfs:label xml:lang="en">TEE-SEV-Attestation</rdfs:label>
     <skos:definition xml:lang="en">AMD SEV attestation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AttestationService"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTeeTrustZoneAttestation">
@@ -1328,7 +1328,7 @@
     <rdfs:label xml:lang="en">TEE-TrustZone-Attestation</rdfs:label>
     <skos:definition xml:lang="en">ARM TrustZone attestation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AttestationService"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechRuntimeIntegrityChecks">
@@ -1337,7 +1337,7 @@
     <rdfs:label xml:lang="en">RuntimeIntegrityChecks</rdfs:label>
     <skos:definition xml:lang="en">Runtime integrity verification mechanisms.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechRemoteMeasurementProtocols">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AttestationTechnology"/>
@@ -1345,7 +1345,7 @@
     <rdfs:label xml:lang="en">RemoteMeasurementProtocols</rdfs:label>
     <skos:definition xml:lang="en">Remote measurement-based integrity and attestation protocols.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechAttestationCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AttestationTechnology"/>
@@ -1353,7 +1353,7 @@
     <rdfs:label xml:lang="en">Custom</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific attestation technology.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Attestation"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTamperEvidentLogs">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuditabilityTechnology"/>
@@ -1361,7 +1361,7 @@
     <rdfs:label xml:lang="en">TamperEvidentLogs</rdfs:label>
     <skos:definition xml:lang="en">Logs designed to show tampering.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechWormStorage">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuditabilityTechnology"/>
@@ -1369,7 +1369,7 @@
     <rdfs:label xml:lang="en">WORM-Storage</rdfs:label>
     <skos:definition xml:lang="en">Write-Once-Read-Many immutable storage.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSignedLoggingRfc5848">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuditabilityTechnology"/>
@@ -1377,7 +1377,7 @@
     <rdfs:label xml:lang="en">SignedLogging-RFC5848</rdfs:label>
     <skos:definition xml:lang="en">Signed syslog messages (RFC 5848).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechBlockchainLogging">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuditabilityTechnology"/>
@@ -1385,7 +1385,7 @@
     <rdfs:label xml:lang="en">BlockchainLogging</rdfs:label>
     <skos:definition xml:lang="en">Audit logging anchored in blockchains.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechHashChainedLogs">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuditabilityTechnology"/>
@@ -1393,7 +1393,7 @@
     <rdfs:label xml:lang="en">HashChainedLogs</rdfs:label>
     <skos:definition xml:lang="en">Audit logs linked by cryptographic hashes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechSiem">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuditabilityTechnology"/>
@@ -1401,7 +1401,7 @@
     <rdfs:label xml:lang="en">SIEM</rdfs:label>
     <skos:definition xml:lang="en">Security Information and Event Management systems.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechForensicTimestamping">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuditabilityTechnology"/>
@@ -1409,7 +1409,7 @@
     <rdfs:label xml:lang="en">ForensicTimestamping</rdfs:label>
     <skos:definition xml:lang="en">Trusted forensic timestamping.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechAuditabilityCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AuditabilityTechnology"/>
@@ -1417,7 +1417,7 @@
     <rdfs:label xml:lang="en">Custom</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific auditability technology.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/Auditability"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechVmIsolation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InfrastructureAbstractionTechnology"/>
@@ -1425,7 +1425,7 @@
     <rdfs:label xml:lang="en">VM-Isolation</rdfs:label>
     <skos:definition xml:lang="en">Virtual machine isolation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechContainerIsolation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InfrastructureAbstractionTechnology"/>
@@ -1433,7 +1433,7 @@
     <rdfs:label xml:lang="en">ContainerIsolation</rdfs:label>
     <skos:definition xml:lang="en">Container-level isolation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechServiceMesh">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InfrastructureAbstractionTechnology"/>
@@ -1441,7 +1441,7 @@
     <rdfs:label xml:lang="en">ServiceMesh</rdfs:label>
     <skos:definition xml:lang="en">Service mesh network abstraction.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechMicroVM">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InfrastructureAbstractionTechnology"/>
@@ -1449,7 +1449,7 @@
     <rdfs:label xml:lang="en">MicroVM</rdfs:label>
     <skos:definition xml:lang="en">Lightweight micro-virtual machines.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechTee">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InfrastructureAbstractionTechnology"/>
@@ -1457,7 +1457,7 @@
     <rdfs:label xml:lang="en">TEE</rdfs:label>
     <skos:definition xml:lang="en">Trusted Execution Environments.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechHypervisorIsolation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InfrastructureAbstractionTechnology"/>
@@ -1465,7 +1465,7 @@
     <rdfs:label xml:lang="en">HypervisorIsolation</rdfs:label>
     <skos:definition xml:lang="en">Hypervisor isolation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TechInfrastructureAbstractionCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InfrastructureAbstractionTechnology"/>
@@ -1473,7 +1473,7 @@
     <rdfs:label xml:lang="en">Custom</rdfs:label>
     <skos:definition xml:lang="en">Implementation-specific infrastructure abstraction technology.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-technology-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidTEEReport">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceType"/>
@@ -1481,7 +1481,7 @@
     <rdfs:label xml:lang="en">AIF-EVID-TEE-REPORT</rdfs:label>
     <skos:definition xml:lang="en">Report of a trusted execution environment.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidTPMQuote">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceType"/>
@@ -1489,7 +1489,7 @@
     <rdfs:label xml:lang="en">AIF-EVID-TPM-QUOTE</rdfs:label>
     <skos:definition xml:lang="en">A quote of a TPM 2.0: the TPMS_ATTEST of TPM2_Quote over a nonce the verifier chose, its signature by the attestation key, and the certificate of that key by the TPM's manufacturer; the measurements it covers are given as Runtime Measurement items.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidCodeHash">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceType"/>
@@ -1497,7 +1497,7 @@
     <rdfs:label xml:lang="en">AIF-EVID-CODE-HASH</rdfs:label>
     <skos:definition xml:lang="en">Hash of the code (the Implementation) that runs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Hashing"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidConfigHash">
@@ -1506,7 +1506,7 @@
     <rdfs:label xml:lang="en">AIF-EVID-CONFIG-HASH</rdfs:label>
     <skos:definition xml:lang="en">Hash of the configuration, or of a model, the code uses.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Hashing"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidRuntimeMeasurement">
@@ -1515,7 +1515,7 @@
     <rdfs:label xml:lang="en">AIF-EVID-RUNTIME-MEASUREMENT</rdfs:label>
     <skos:definition xml:lang="en">A measurement taken while the code runs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidEnvironment">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceType"/>
@@ -1523,7 +1523,7 @@
     <rdfs:label xml:lang="en">AIF-EVID-ENVIRONMENT</rdfs:label>
     <skos:definition xml:lang="en">Description of the environment the code runs in.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidCustom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#EvidenceType"/>
@@ -1531,7 +1531,7 @@
     <rdfs:label xml:lang="en">AIF-EVID-CUSTOM</rdfs:label>
     <skos:definition xml:lang="en">Deployment-specific evidence.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/security-evidence-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/SecurityEvidenceTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#RoleKeyHolder">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceRole"/>
@@ -1539,7 +1539,7 @@
     <rdfs:label xml:lang="en">AIF-CII-ROLE-KEY-HOLDER</rdfs:label>
     <skos:definition xml:lang="en">Entity that securely holds a cryptographic key.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#KeyManagement"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#RoleSigner">
@@ -1548,7 +1548,7 @@
     <rdfs:label xml:lang="en">AIF-CII-ROLE-SIGNER</rdfs:label>
     <skos:definition xml:lang="en">Entity authorized to generate digital signatures.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#RoleVerifier">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceRole"/>
@@ -1556,7 +1556,7 @@
     <rdfs:label xml:lang="en">AIF-CII-ROLE-VERIFIER</rdfs:label>
     <skos:definition xml:lang="en">Entity authorized to verify digital signatures.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#RoleEncryptor">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#CryptographicInstanceRole"/>
@@ -1564,7 +1564,7 @@
     <rdfs:label xml:lang="en">AIF-CII-ROLE-ENCRYPTOR</rdfs:label>
     <skos:definition xml:lang="en">Entity authorized to encrypt data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Encryption"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#RoleDecryptor">
@@ -1573,7 +1573,7 @@
     <rdfs:label xml:lang="en">AIF-CII-ROLE-DECRYPTOR</rdfs:label>
     <skos:definition xml:lang="en">Entity authorized to decrypt data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Encryption"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#RoleKeyAgreementParty">
@@ -1582,7 +1582,7 @@
     <rdfs:label xml:lang="en">AIF-CII-ROLE-KEY-AGREEMENT-PARTY</rdfs:label>
     <skos:definition xml:lang="en">Entity participating in a key agreement protocol.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#KeyManagement"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#RoleAttestationSource">
@@ -1591,7 +1591,7 @@
     <rdfs:label xml:lang="en">AIF-CII-ROLE-ATTESTATION-SOURCE</rdfs:label>
     <skos:definition xml:lang="en">Entity that produces attestation evidence.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AttestationService"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#RoleRootOfTrust">
@@ -1600,7 +1600,7 @@
     <rdfs:label xml:lang="en">AIF-CII-ROLE-ROOT-OF-TRUST</rdfs:label>
     <skos:definition xml:lang="en">Entity serving as a foundational trust anchor.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/cryptographic-instance-role-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceRoleTaxonomy.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustAnchor"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpVerifySignature">
@@ -1609,7 +1609,7 @@
     <rdfs:label xml:lang="en">VerifySignature</rdfs:label>
     <skos:definition xml:lang="en">Verification of a digital signature on a PTF object.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpVerifyHash">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustOperationType"/>
@@ -1617,7 +1617,7 @@
     <rdfs:label xml:lang="en">VerifyHash</rdfs:label>
     <skos:definition xml:lang="en">Verification of a hash value for integrity checking.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Hashing"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpValidateCredential">
@@ -1626,7 +1626,7 @@
     <rdfs:label xml:lang="en">ValidateCredential</rdfs:label>
     <skos:definition xml:lang="en">Validation of a credential such as CII, InstanceCredential, or PLC.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpValidateEvidence">
@@ -1635,7 +1635,7 @@
     <rdfs:label xml:lang="en">ValidateEvidence</rdfs:label>
     <skos:definition xml:lang="en">Validation of attestation evidence items.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#AttestationEvidence"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpEvaluatePolicy">
@@ -1644,7 +1644,7 @@
     <rdfs:label xml:lang="en">EvaluatePolicy</rdfs:label>
     <skos:definition xml:lang="en">Evaluation of a policy or policy rule.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#PolicyBinding"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpBindPolicy">
@@ -1653,7 +1653,7 @@
     <rdfs:label xml:lang="en">BindPolicy</rdfs:label>
     <skos:definition xml:lang="en">Binding a policy to a target object (e.g., instance, credential).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#PolicyBinding"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpIssueCredential">
@@ -1662,7 +1662,7 @@
     <rdfs:label xml:lang="en">IssueCredential</rdfs:label>
     <skos:definition xml:lang="en">Issuance of a new credential by an authority.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpRevokeCredential">
@@ -1671,7 +1671,7 @@
     <rdfs:label xml:lang="en">RevokeCredential</rdfs:label>
     <skos:definition xml:lang="en">Revocation of a previously issued credential.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpUpdateLifecycleState">
@@ -1680,7 +1680,7 @@
     <rdfs:label xml:lang="en">UpdateLifecycleState</rdfs:label>
     <skos:definition xml:lang="en">Update of a Process Instance's lifecycle state.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProcessLifecycleCredential"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpVerifyCredential">
@@ -1689,7 +1689,7 @@
     <rdfs:label xml:lang="en">VerifyCredential</rdfs:label>
     <skos:definition xml:lang="en">Check that the credential of the party at the other end of a link, and the anchor that issued it, are valid - when the link is made and while it is open.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustAnchor"/>
   </owl:NamedIndividual>
@@ -1699,7 +1699,7 @@
     <rdfs:label xml:lang="en">VerifyMessage</rdfs:label>
     <skos:definition xml:lang="en">Verification of a signed Message received from another party: its signature, that it is bound to the Port and the stamp it arrived with, that it is fresh and that it was not received before.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustMessage"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpServePayload">
@@ -1708,7 +1708,7 @@
     <rdfs:label xml:lang="en">ServePayload</rdfs:label>
     <skos:definition xml:lang="en">Giving a payload that travels apart from its Message to the party that asked for it; refused if the Message that offered it does not concern that party.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpVerifyPayload">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustOperationType"/>
@@ -1716,7 +1716,7 @@
     <rdfs:label xml:lang="en">VerifyPayload</rdfs:label>
     <skos:definition xml:lang="en">Check of a payload received apart from its Message against the length and the hash that the signed Message states.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Hashing"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpAcceptLink">
@@ -1725,7 +1725,7 @@
     <rdfs:label xml:lang="en">AcceptLink</rdfs:label>
     <skos:definition xml:lang="en">Acceptance of a link opened by another party, under the identity it was admitted for.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpCloseLink">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustOperationType"/>
@@ -1733,7 +1733,7 @@
     <rdfs:label xml:lang="en">CloseLink</rdfs:label>
     <skos:definition xml:lang="en">Closing of a link because the credential at its other end, or the anchor that issued it, is no longer valid.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpAcceptBout">
@@ -1742,7 +1742,7 @@
     <rdfs:label xml:lang="en">AcceptBout</rdfs:label>
     <skos:definition xml:lang="en">Acceptance of a Bout on a Port, after the checks of the Verification Pipeline, from which time the Bout is in force on the Port.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Bout"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Port"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#VerificationPipeline"/>
@@ -1753,7 +1753,7 @@
     <rdfs:label xml:lang="en">CloseBout</rdfs:label>
     <skos:definition xml:lang="en">Closing of a Bout by the party that gave it, stating its last Sequence and, in a Chain, its last chain value; later instances of the Bout are refused.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Bout"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpVerifyChain">
@@ -1762,7 +1762,7 @@
     <rdfs:label xml:lang="en">VerifyChain</rdfs:label>
     <skos:definition xml:lang="en">Verification of the signed instance that ends a segment of a Chain Bout, and of the chain values of the instances of the segment.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Bout"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#OpAdmitController">
@@ -1771,7 +1771,7 @@
     <rdfs:label xml:lang="en">AdmitController</rdfs:label>
     <skos:definition xml:lang="en">Admission by a Trust Authority of a Controller to the Controllers of its service, in a role, with a credential.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TrustAuthority"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Controller"/>
   </owl:NamedIndividual>
@@ -1781,7 +1781,7 @@
     <rdfs:label xml:lang="en">RefuseController</rdfs:label>
     <skos:definition xml:lang="en">Refusal by a Trust Authority to admit a Controller to the Controllers of its service, with the reason.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustOperationTaxonomy.json"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#TrustAuthority"/>
     <skos:related rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Controller"/>
   </owl:NamedIndividual>
@@ -1791,7 +1791,7 @@
     <rdfs:label xml:lang="en">DeploymentProfile</rdfs:label>
     <skos:definition xml:lang="en">A Profile of the requirements of a deployment: required identities, credentials, evidence, algorithms, policies and freshness.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Profile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/Profile.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TypeCapabilityProfile">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProfileType"/>
@@ -1799,7 +1799,7 @@
     <rdfs:label xml:lang="en">CapabilityProfile</rdfs:label>
     <skos:definition xml:lang="en">A Profile of the capabilities an implementation supports: identities, credentials, evidence and algorithms.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Profile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/Profile.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TypeVerificationProfile">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProfileType"/>
@@ -1807,7 +1807,7 @@
     <rdfs:label xml:lang="en">VerificationProfile</rdfs:label>
     <skos:definition xml:lang="en">A Profile of verification behaviour.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Profile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/Profile.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TypePolicyProfile">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#ProfileType"/>
@@ -1815,6 +1815,6 @@
     <rdfs:label xml:lang="en">PolicyProfile</rdfs:label>
     <skos:definition xml:lang="en">A Profile of policy constraints.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PTF/V1.0/data/Profile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/Profile.json"/>
   </owl:NamedIndividual>
 </rdf:RDF>

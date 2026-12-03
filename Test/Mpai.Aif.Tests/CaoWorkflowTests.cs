@@ -17,7 +17,7 @@ using Mpai.Wdl;
 namespace Mpai.Aif.Tests;
 
 // THE USER AGENT OF THE CAV: CAV.orch, interpreted over the Module 1CAV-CAO-V2.0-I01, with the vehicle, the cabin, the map and the journal as the devices of its Physical Layer - a simulation behind them
-// (Apps\CAV\CAO\Ua). It is the drive of CaoTests.Step4OneModule - the passenger asks, in speech, for Central Station, is told the Route and agrees, and is driven there - with no step of the User Agent
+// (Apps\CAV\CAO\Ua). It is the drive of CaoTests.Step4OneModule - the passenger asks, in speech, for Central Station, is answered and agrees, and is driven there - with no step of the User Agent
 // written by hand: the workflow starts the Module, binds a device to every Port of its boundary by Data Type and Port Number, and brings the vehicle to its safe state when it stops. Judged as that test
 // judges it, against the same expected result.
 [Trait("Group", "Models")]
@@ -67,10 +67,13 @@ public class CaoWorkflowTests
         File.WriteAllText(settings, all.ToJsonString());
         try
         {
+            // N-62 (2026-12-03): the passenger of the dialogue of Domain Knowledge - agrees once the CAV has answered and the AMS has proposed the Routes, asks "Have we arrived?" once
+            // the AMS has recorded the arrival; the drive ends when the answer names the place (the CAV says no "Shall we" and tells no arrival unasked since 2026-11-28).
             using var world = new CavWorld(sim,
-                [new(null, "Please take me to the central station."), new("Shall we", "Yes, let's go.")],
+                [new(null, "Please take me to the central station."), new("", "Yes, let's go.", Proposed: true)],
                 text => HciSpeechTests.Passenger(text, voice), AvatarUtterance.AvatarDatum(TestAvatar.Model),
-                maxSteps: int.TryParse(Environment.GetEnvironmentVariable("MPAI_CAV_MAXSTEPS"), out var cap) ? cap : 1500);
+                maxSteps: int.TryParse(Environment.GetEnvironmentVariable("MPAI_CAV_MAXSTEPS"), out var cap) ? cap : 1500, endCue: "Central Station")
+                { ArrivalQuestion = "Have we arrived?" };
             using var api = new ControllerApi(Repository.Amds, settings, store => new CompositeProvider(new EssProvider(Repository.Root), new AmsProvider(), new MasProvider(), new HciProvider(store, Repository.Root)));
 
             // The Physical Layer of this User Agent: the devices the workflow names, and the place where the person decided the Module keeps its storage.
@@ -101,12 +104,15 @@ public class CaoWorkflowTests
             Assert.Null(world.Failure);
             double? askedAt = world.Spoke.Select(s => (double?)s.At).FirstOrDefault();
             double? agreedAt = world.Spoke.Count > 1 ? world.Spoke[1].At : null;
+            report["the passenger"] = world.Spoke.Select(s => $"{s.At:0.0} s: {s.Text}").ToList();
             var said = world.Said;
             var latencies = world.StepMilliseconds.OrderBy(x => x).ToList();
-            result["the passenger's Destination"] = agreedAt is not null ? "understood; the Route told" : "not understood";
+            var proposed = world.Decisions.FirstOrDefault(x => x.What.StartsWith("Routes proposed", StringComparison.Ordinal) && x.What.Contains("to W21"));
+            result["the passenger's Destination"] = proposed.What is not null && said.Count > 0 && (agreedAt is null || proposed.At <= agreedAt) ? "understood; the Routes to it proposed" : $"not understood: {(proposed.What ?? "no Route proposed")}";
             result["before the passenger agrees"] = world.MovedAt is { } m && agreedAt is { } a && m >= a ? "the CAV stands" : $"moved at {world.MovedAt:0.0} s, agreed at {agreedAt:0.0} s";
             result["the drive"] = $"{(sim.Collided ? "collision" : "no collision")}; {(sim.Path.Length - sim.EgoS < 15 ? "Destination reached" : "Destination not reached")}; {(world.OverLimit <= 0.5 ? "within the speed limit" : "above the speed limit")}";
-            result["the arrival"] = world.ArrivedAt is not null ? "told" : "not told";
+            result["the arrival"] = world.ArrivedAt is not null ? "told when asked" : world.Decisions.Any(x => x.What.EndsWith(": Arrived", StringComparison.Ordinal)) ? "asked, not told" : "not arrived";
+            report["decided"] = world.Decisions.Select(x => $"{x.At:0.0} s: {x.What}").ToList();
             report["heard"] = world.Recognised;
             report["said"] = said.Select(s => $"{s.At:0.0} s: {s.Text}").ToList();
             report["the workflow"] = told.ToList();

@@ -26,7 +26,7 @@ HOST = 'https://ontologies.mpai.community'
 BASE = HOST + '/OSD/V1.5/osd#'
 WEB = 'https://mpai.community/standards/mpai-osd/v1-5/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
-SCH = 'https://schemas.mpai.community/OSD/V1.5/data/'
+SCH = 'https://services.mpai.community/schemas/OSD/V1.5/data/'
 TFA = 'https://mpai.community/standards/mpai-tfa/'
 EXT = {'aif': HOST + '/AIF/V3.0/aif#', 'tfa': HOST + '/TFA/V1.5/tfa#', 'time': 'http://www.w3.org/2006/time#', 'sosa': 'http://www.w3.org/ns/sosa/', 'geo': 'http://www.opengis.net/ont/geosparql#'}
 CHOICE = 'MPAI choice'
@@ -231,7 +231,7 @@ INDIVIDUALS = [(i, n, c, d, s, h, ([('closerThan', 'ProximityLevel' + ORDER['Pro
 
 # ---- the AIMs (2026-11-30; request: "build the OSD ontology"): from the 45 AIM schemas and the AIM pages read into sources\osd-aim-pages.json
 AIMWEB = WEB + 'ai-modules/'
-AIMSCH = 'https://schemas.mpai.community/OSD/V1.5/AIMs/'
+AIMSCH = 'https://services.mpai.community/schemas/OSD/V1.5/AIMs/'
 AIMPAGES = json.load(open(os.path.join(HERE, 'sources', 'osd-aim-pages.json'), encoding='utf-8'))['pages']
 APAGE = {p['slug']: p for p in AIMPAGES[1:] if p['status'] == 'publish'}
 SLUG = {'3DModelEventDescription': '3d-model-event-description', '3DModelSceneDescription': '3d-model-scene-description', 'Basic3DModelSceneDescription': 'basic-3d-model-scene-description',

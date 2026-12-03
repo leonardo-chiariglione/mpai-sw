@@ -26,7 +26,7 @@ EXTWEB = {'aif': ('MPAI-AIF', 'https://mpai.community/standards/mpai-aif/v3-0/on
           'x3d': ('X3D', 'https://www.web3d.org/specifications/X3dOntology4.0')}
 WEB = 'https://mpai.community/standards/mpai-cve/v1-0/'
 DT, AIM, DEF = WEB + 'data-types/', WEB + 'ai-modules/', WEB + 'definitions/'
-SCH = 'https://schemas.mpai.community/CVE/V1.0/'
+SCH = 'https://services.mpai.community/schemas/CVE/V1.0/'
 CHOICE = 'MPAI choice'
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'cve-pages.json'), encoding='utf-8'))

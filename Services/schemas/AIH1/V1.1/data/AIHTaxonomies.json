@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json",
+  "$id":                    "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json",
   "title":                  "AIH Taxonomies V1.1",
   "type":                   "object",
   "additionalProperties":   false,
@@ -22,5 +22,5 @@
 
     "Risk":                   { "type": "string", "enum": [ "Red", "Orange", "Yellow", "Green", "Blue" ] },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }

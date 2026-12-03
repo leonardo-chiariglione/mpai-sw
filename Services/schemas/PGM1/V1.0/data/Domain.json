@@ -1,5 +1,5 @@
 { "$schema":                           "https://json-schema.org/draft/2020-12/schema",
-  "$id":                               "https://schemas.mpai.community/PGM1/V1.0/data/Domain.json",
+  "$id":                               "https://services.mpai.community/schemas/PGM1/V1.0/data/Domain.json",
   "title":                             "Domain V1.0",
   "description":                       "The Data Type exchanged between any AIM of the A-User and Domain Access. It has two modes, told apart by Mode: Request (RQ), that supplies the evidence and the candidate interpretations to be checked together with the operations requested, and Response (RS), that returns the outcome, the validated interpretations with updated confidences and an explanation. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. A Response carries the QueryID of its Request.",
   "type":                              "object",
@@ -14,7 +14,7 @@
     "UEnvironment":                    { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                       { "type": "string", "description": "Identifier of the A-User session." },
     "QueryID":                         { "type": "string", "description": "Identifier of this Request or Response." },
-    "QueryTime":                       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "QueryTime":                       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "RequestID":                       { "type": "string", "description": "Response only. ID of the Request this Response answers." },
     "CaptureIndex":                    { "type": "integer", "minimum": 0, "description": "Position of the capture within the session to which the exchange refers." },
     "SourceAIM":                       { "type": "string", "pattern": "^PGM-[A-Z]{3}-V1\\.0$",
@@ -36,29 +36,29 @@
       "SemanticEnrichment":            { "type": "boolean" },
       "CrossModalResolution":          { "type": "boolean" } } },
 
-    "AudioSceneDescriptors":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/BasicAudioSceneDescriptors.json",
+    "AudioSceneDescriptors":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicAudioSceneDescriptors.json",
                                          "description": "Request only. Evidence supplied, as appropriate to the Subject." },
 
-    "EnhancedAudioSceneDescriptors":   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/EnhancedAudioSceneDescriptors.json",
+    "EnhancedAudioSceneDescriptors":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/EnhancedAudioSceneDescriptors.json",
                                          "description": "Request only. Evidence supplied, as appropriate to the Subject." },
 
-    "VisualSceneDescriptors":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/BasicVisualSceneDescriptors.json",
+    "VisualSceneDescriptors":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicVisualSceneDescriptors.json",
                                          "description": "Request only. Evidence supplied, as appropriate to the Subject." },
 
-    "EnhancedVisualSceneDescriptors":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/EnhancedVisualSceneDescriptors.json",
+    "EnhancedVisualSceneDescriptors":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/EnhancedVisualSceneDescriptors.json",
                                          "description": "Request only. Evidence supplied, as appropriate to the Subject." },
 
-    "AudioVisualSceneDescriptors":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/BasicMultimodalSceneDescriptors.json",
+    "AudioVisualSceneDescriptors":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicMultimodalSceneDescriptors.json",
                                          "description": "Request only. Evidence supplied, as appropriate to the Subject." },
 
-    "UserState":                       { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/EntityState.json", "description": "Request only. Evidence supplied, as appropriate to the Subject." },
+    "UserState":                       { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/EntityState.json", "description": "Request only. Evidence supplied, as appropriate to the Subject." },
     "Utterances":                      { "type": "array", "items": { "type": "string" }, "description": "Request only. Identifiers of the utterances the Request concerns." },
     "TemporalScope":                   { "type": "object", "additionalProperties": false, "description": "Request only. The interval considered.", "properties": {
-      "StartTime":                     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-      "EndTime":                       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } },
+      "StartTime":                     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+      "EndTime":                       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } },
 
-    "RegionOfInterest":                { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleLocation.json", "description": "Request only. The region the Request concerns." },
-    "Viewpoint":                       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json", "description": "Request only. The viewpoint for the Request." },
+    "RegionOfInterest":                { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleLocation.json", "description": "Request only. The region the Request concerns." },
+    "Viewpoint":                       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json", "description": "Request only. The viewpoint for the Request." },
     "ResponseStatus":                  { "type": "string", "enum": [ "Affirmed", "Rejected", "Conditional", "Inconclusive" ], "description": "Response only. Outcome." },
     "ValidatedClasses":                { "type": "array", "items": { "type": "string", "format": "uri" }, "description": "Response only. Classes confirmed by Domain Access." },
     "UpdatedConfidences":              { "type": "array", "description": "Response only. Revised confidences.", "items": { "type": "object", "additionalProperties": false, "required": [ "Class" ], "properties": {
@@ -72,5 +72,5 @@
 
     "SalientClasses":                  { "type": "array", "items": { "type": "string", "format": "uri" }, "description": "Response only. The classes of Entity that the setting makes salient." },
     "Explanation":                     { "type": "string", "description": "Response only. Human-readable explanation of the outcome." },
-    "DataXMData":                      { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                      { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                   { "type": "string", "maxLength": 2048 } } }

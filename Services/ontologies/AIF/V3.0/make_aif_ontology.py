@@ -16,7 +16,7 @@ HOST = 'https://ontologies.mpai.community'                     # to be confirmed
 BASE = HOST + '/AIF/V3.0/aif#'
 WEB = 'https://mpai.community/standards/mpai-aif/v3-0/'
 DEF, META, VOC = WEB + 'definitions/', WEB + 'metadata/', 'https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/'
-SCH = 'https://schemas.mpai.community/AIF/V3.0/data/'
+SCH = 'https://services.mpai.community/schemas/AIF/V3.0/data/'
 AIMMD, AIFMD = SCH + 'AIMMetadata.json', SCH + 'AIFMetadata.json'
 CHOICE = 'MPAI choice'
 

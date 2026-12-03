@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/PGM1/V1.0/data/EntityCorrespondences.json",
+  "$id":                          "https://services.mpai.community/schemas/PGM1/V1.0/data/EntityCorrespondences.json",
   "title":                        "Entity Correspondences V1.0",
   "description":                  "The correspondences established by Correspondence Resolution between Audio Entities and Visual Entities, each with its cardinality, confidence, aligned identifier and close alternatives.",
   "type":                         "object",
@@ -13,7 +13,7 @@
     "UEnvironment":               { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                  { "type": "string", "description": "Identifier of the A-User session." },
     "EntityCorrespondencesID":    { "type": "string", "description": "Identifier of this instance." },
-    "EntityCorrespondencesTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "EntityCorrespondencesTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Correspondences":            { "type": "array", "description": "The correspondences established between Audio Entities and Visual Entities.", "items": { "type": "object", "additionalProperties": false, "required": [ "AlignedEntityID", "AudioEntityIDs", "VisualEntityIDs", "Cardinality", "Confidence" ], "properties": {
       "AlignedEntityID":          { "type": "string", "description": "Identifier of the aligned Entity, retained from earlier captures where the correspondence persists." },
       "AudioEntityIDs":           { "type": "array", "items": { "type": "string" }, "description": "Identifiers of the Audio Entities." },
@@ -30,5 +30,5 @@
       "AlignedEntityID":          { "type": "string" },
       "Reason":                   { "type": "string", "description": "The reason." } } } },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":              { "type": "string", "maxLength": 2048 } } }

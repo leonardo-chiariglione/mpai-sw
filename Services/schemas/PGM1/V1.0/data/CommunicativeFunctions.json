@@ -1,5 +1,5 @@
 { "$schema":                 "https://json-schema.org/draft/2020-12/schema",
-  "$id":                     "https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json",
+  "$id":                     "https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json",
   "title":                   "Communicative Functions V1.0",
   "description":             "What the A-User means to do with its body while it utters the Text of a Final Response: for each function, towards whom or what, with which words, how markedly and, at Level 2, with which behaviour. Basic Knowledge gives the functions in the Final Response (Level 1 or 2); Final Response Demultiplexing gives them to Behaviour Planning, which gives them to Animation Object Generation with a behaviour and its times for every function. The Function and the Behaviour are taken from closed lists, and a Behaviour shall be one of those allowed for its Function.",
   "type":                    "object",
@@ -13,11 +13,11 @@
     "UEnvironment":          { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":             { "type": "string", "description": "Identifier of the A-User session." },
     "CommunicativeFunctionsID": { "type": "string", "description": "Identifier of this instance." },
-    "CommunicativeFunctionsTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "CommunicativeFunctionsTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "FinalResponseID":       { "type": "string", "description": "Identifier of the Final Response whose Text the functions go with." },
     "Level":                 { "$ref": "#/$defs/Level" },
     "Functions":             { "type": "array", "items": { "$ref": "#/$defs/Function" } },
-    "DataXMData":            { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":            { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":         { "type": "string", "maxLength": 2048 } },
 
   "$defs":                   {

@@ -23,7 +23,7 @@ from collections import OrderedDict
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
 SCHEMAS = os.path.normpath(os.path.join(ROOT, "Services", "schemas"))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "MMM-API.json")
-BASE = "https://schemas.mpai.community/"
+BASE = "https://services.mpai.community/schemas/"
 DEM = "PTF/V1.0/data/DataExchangeMetadata.json"
 
 # $refs of the published schemas that name nothing, and what they mean (none at present:
@@ -221,7 +221,7 @@ for name, s in components.items():
                 problems.append(f"{name}: requires '{r}', which is not one of its properties")
 
 json.dump(doc, open(OUT, "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False)
-# the published copy: schemas.mpai.community/MMM4/V3.0/api/MMM-API.json
+# the published copy: services.mpai.community/schemas/MMM4/V3.0/api/MMM-API.json
 PUB = os.path.join(SCHEMAS, "MMM4", "V3.0", "api", "MMM-API.json"); os.makedirs(os.path.dirname(PUB), exist_ok=True)
 json.dump(doc, open(PUB, "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False)
 report = [f"MMM-API.json: {len(paths)} paths, {len(components)} component schemas",

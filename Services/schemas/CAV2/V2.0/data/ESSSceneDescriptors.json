@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/CAV2/V2.0/data/ESSSceneDescriptors.json",
+  "$id":                          "https://services.mpai.community/schemas/CAV2/V2.0/data/ESSSceneDescriptors.json",
   "title":                        "ESS Scene Descriptors V2.0",
   "type":                         "object",
   "properties":                   {
@@ -10,17 +10,17 @@
 
     "ESSSceneDescriptors":        { "type": "array", "items": { "anyOf": [
                                   { "type": "object", "properties": {
-      "AudioSceneDescriptors":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/AudioSceneDescriptors.json" } } },
+      "AudioSceneDescriptors":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/AudioSceneDescriptors.json" } } },
                                   { "type": "object", "properties": {
-      "LiDARSceneDescriptors":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/LiDARSceneDescriptors.json" } } },
+      "LiDARSceneDescriptors":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/LiDARSceneDescriptors.json" } } },
                                   { "type": "object", "properties": {
-      "RADARSceneDescriptors":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/RADARSceneDescriptors.json" } } },
+      "RADARSceneDescriptors":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/RADARSceneDescriptors.json" } } },
                                   { "type": "object", "properties": {
-      "OfflineMapSceneDescriptors":{"$ref": "https://schemas.mpai.community/OSD/V1.5/data/OfflineMapSceneDescriptors.json" } } },
+      "OfflineMapSceneDescriptors":{"$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/OfflineMapSceneDescriptors.json" } } },
                                   { "type": "object", "properties": {
-      "UltrasoundSceneDescriptors":{"$ref": "https://schemas.mpai.community/OSD/V1.5/data/UltrasoundSceneDescriptors.json" } } },
+      "UltrasoundSceneDescriptors":{"$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/UltrasoundSceneDescriptors.json" } } },
                                   { "type": "object", "properties": {
-      "VisualSceneDescriptors":   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/VisualSceneDescriptors.json" } } } ] } },
+      "VisualSceneDescriptors":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/VisualSceneDescriptors.json" } } } ] } },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":              { "type": "string", "maxLength": 2048 } } }

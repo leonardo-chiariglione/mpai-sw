@@ -41,7 +41,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/ai-modules/direct-visual-identification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CVE-DVI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/AIMs/DirectVisualIdentification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/AIMs/DirectVisualIdentification.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#tags">
     <rdfs:label xml:lang="en">tags</rdfs:label>
@@ -158,7 +158,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-identification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CVE-VOI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/AIMs/VisualObjectIdentification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualObjectIdentification.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#identifies">
     <rdfs:label xml:lang="en">identifies</rdfs:label>
@@ -206,7 +206,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-identification-by-body/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CVE-VOB</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/AIMs/VisualObjectIdentificationByBody.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualObjectIdentificationByBody.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#detectsChange">
     <rdfs:label xml:lang="en">detects change in</rdfs:label>
@@ -246,7 +246,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-instance-identification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CVE-VII</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/AIMs/VisualInstanceIdentification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualInstanceIdentification.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#gives">
     <rdfs:label xml:lang="en">gives</rdfs:label>
@@ -266,7 +266,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-scene-object-identification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CVE-VSI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/AIMs/VisualSceneObjectIdentification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualSceneObjectIdentification.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#VisualInstanceIdentifier">
     <rdfs:label xml:lang="en">Visual Instance Identifier</rdfs:label>
@@ -280,7 +280,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-delivery/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#DeliveryUnit"/>
     <skos:notation>CVE-VOD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/Units/VisualObjectDelivery.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/Units/VisualObjectDelivery.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#VisualDirectionIdentification">
     <rdfs:label xml:lang="en">Visual Direction Identification</rdfs:label>
@@ -288,20 +288,20 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-direction-identification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CVE-VDI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/AIMs/VisualDirectionIdentification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualDirectionIdentification.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#AmbientLight">
     <rdfs:label xml:lang="en">Ambient Light</rdfs:label>
     <skos:definition xml:lang="en">The light reaching every point of a Scene from no particular direction, with its colour and its illuminance (in lux).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Scene"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Scene"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#ambientIntensity"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#LightSourceType">
     <rdfs:label xml:lang="en">Light Source Type</rdfs:label>
     <skos:definition xml:lang="en">The kind of a Light Source.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/data-types/light-source/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/LightSource.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/LightSource.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#VisualChangeDetection">
     <rdfs:label xml:lang="en">Visual Change Detection</rdfs:label>
@@ -309,7 +309,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-change-detection/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CVE-VCD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/AIMs/VisualChangeDetection.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/AIMs/VisualChangeDetection.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#ColourObject">
     <rdfs:label xml:lang="en">Colour Object</rdfs:label>
@@ -317,7 +317,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/data-types/colour-object/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
     <skos:notation>CVE-CLO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/ColourObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/ColourObject.json"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#Color"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#VisualProfile">
@@ -325,7 +325,7 @@
     <skos:definition xml:lang="en">Visual Profile (CVE-VSP): How an Object or a Scene looks, as the Acoustic Profile says how it sounds. An Object’s: its colour, metalness, roughness, transparency and emission – what it looks like wherever it is (#/$defs/Object). A Scene’s: its light sources, its ambient light and its atmosphere – what the space does to what is seen in it (#/$defs/Scene). A Data Type refers to the one it has. Like the Acoustic Profile, it belongs to Basic Objects and Basic Scenes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/"/>
     <skos:notation>CVE-VSP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json"/>
     <skos:exactMatch rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#VisualProfile"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/CAE3/V1.0/cae#AcousticProfile"/>
   </owl:Class>
@@ -335,21 +335,21 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-acquisition/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/UNT/V1.0/unt#AcquisitionUnit"/>
     <skos:notation>CVE-VOA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/Units/VisualObjectAcquisition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/Units/VisualObjectAcquisition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#LightSource">
     <rdfs:label xml:lang="en">Light Source</rdfs:label>
     <skos:definition xml:lang="en">A Data Type representing a light source and its characteristics.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/data-types/light-source/"/>
     <skos:notation>CVE-LTS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/LightSource.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/LightSource.json"/>
     <skos:closeMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#X3DLightNode"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#Emission">
     <rdfs:label xml:lang="en">Emission</rdfs:label>
     <skos:definition xml:lang="en">The light an Object itself gives, with its colour and its luminance (in candela per square metre).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Object"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Object"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#emissiveColor"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#SceneVisualProfile">
@@ -357,14 +357,14 @@
     <skos:definition xml:lang="en">What the space does to what is seen in it: its Light Sources, its ambient light and its atmosphere.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CVE/V1.0/cve#VisualProfile"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Scene"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Scene"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#ObjectVisualProfile">
     <rdfs:label xml:lang="en">Visual Profile of an Object</rdfs:label>
     <skos:definition xml:lang="en">How an Object looks wherever it is: its colour under white light, its metalness, its roughness, its transparency and the light it emits.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CVE/V1.0/cve#VisualProfile"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Object"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Object"/>
     <skos:closeMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#PhysicalMaterial"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#SceneChange">
@@ -376,14 +376,14 @@
     <rdfs:label xml:lang="en">Atmosphere</rdfs:label>
     <skos:definition xml:lang="en">What the air of a Scene does to the light: the distance (in metres) at which an object can still be seen and the colour of the fog.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Scene"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Scene"/>
     <skos:closeMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#Fog"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#SurfaceProperty">
     <rdfs:label xml:lang="en">Surface Property</rdfs:label>
     <skos:definition xml:lang="en">What the Visual Profile of an Object states of its surface.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/VisualProfile.json#/$defs/Object"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/VisualProfile.json#/$defs/Object"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CVE/V1.0/cve#VisualObjectType">
     <rdfs:label xml:lang="en">Visual Object Type</rdfs:label>

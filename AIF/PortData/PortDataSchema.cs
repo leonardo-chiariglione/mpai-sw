@@ -31,8 +31,8 @@ namespace Mpai.Aif.PortData;
 public static class PortDataSchema
 {
     // Where the published schemas live. Their $refs are absolute
-    // https://schemas.mpai.community/... URLs, mapped here to the local copy.
-    private const string Authority = "https://schemas.mpai.community/";
+    // https://services.mpai.community/schemas/... URLs, mapped here to the local copy.
+    private const string Authority = "https://services.mpai.community/schemas/";
 
     private static string? root;
     private static bool    searched;

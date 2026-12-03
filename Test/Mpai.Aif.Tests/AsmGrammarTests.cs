@@ -83,8 +83,8 @@ public class AsmGrammarTests
     {
         var guide = ApplicationContext.Parse(File.ReadAllText(ContextFile));
         var view = new ModelView(new SchemaLibrary(Repository.Schemas), guide);
-        view.Build("https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json");
-        var check = new SchemaCheck("https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json", Path.Combine(Repository.Schemas, "CAE3", "V1.0", "data", "UserCommand.json"), Repository.Schemas);
+        view.Build("https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json");
+        var check = new SchemaCheck("https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json", Path.Combine(Repository.Schemas, "CAE3", "V1.0", "data", "UserCommand.json"), Repository.Schemas);
 
         var found = new Dictionary<string, string>();
         var invalid = new List<string>();

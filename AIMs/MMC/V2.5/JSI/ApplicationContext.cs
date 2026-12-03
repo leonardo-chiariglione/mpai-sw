@@ -101,8 +101,11 @@ public sealed class ApplicationContext
     public JsonObject? ShortcutFor(string request)
     {
         var lower = request.ToLowerInvariant().Replace("’", "'");
+        // A phrase that begins with ^ is the whole request, not a part of it (N-69, 2026-12-03: the bare "acoustic profile" took "apply the acoustic profile Hall" for the listing).
+        var whole = lower.Trim().TrimEnd('?', '.', '!').Trim();
         foreach (var shortcut in (Root["Shortcuts"] as JsonArray)?.OfType<JsonObject>() ?? [])
-            if (shortcut["Command"] is JsonObject command && Texts(shortcut, "Phrases").Any(p => lower.Contains(p.ToLowerInvariant()))) return command;
+            if (shortcut["Command"] is JsonObject command
+                && Texts(shortcut, "Phrases").Any(p => p.StartsWith('^') ? whole == p[1..].ToLowerInvariant() : lower.Contains(p.ToLowerInvariant()))) return command;
         return null;
     }
 

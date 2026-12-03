@@ -1,5 +1,5 @@
 { "$schema":               "https://json-schema.org/draft/2020-12/schema",
-  "$id":                   "https://schemas.mpai.community/UNT/V1.0/data/ActuationSafety.json",
+  "$id":                   "https://services.mpai.community/schemas/UNT/V1.0/data/ActuationSafety.json",
   "title":                 "Actuation Safety Declaration V1.0",
   "description":           "What the Implementer of an Actuation Unit declares for its vehicle: the safe state it takes the vehicle to, when it does so, and the limits it keeps. The Unit shall have a declaration, and none of the required properties may be omitted: the safety rules of the Unit are fixed by its Specification, the values are the Implementer's.",
   "type":                  "object",

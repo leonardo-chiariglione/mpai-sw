@@ -1,0 +1,30 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say move me at x 1 metre and y 2 metre and facing at 90 degree
+say move me x 1 y 2 facing 90
+say move me at x 1 metre and y 2 metre
+say move me x 1 y 2
+say move me to the centre
+say move me centre
+say let me listen from the centre
+say let me listen centre
+say turn me round by 90 degree
+say turn me by 90
+say turn me round to 90 degree
+say turn me 90
+say face to 90 degree
+say face 90
+say set my position to x 1 metre and y 2 metre
+say set my position x 1 y 2
+say set my position to 1 and 2 metre
+say set my position 1 2
+say set my orientation to 90 degree
+say set my orientation 90

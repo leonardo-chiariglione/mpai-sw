@@ -31,7 +31,7 @@ EXTNAME = {'service': 'OWL-S', 'profile': 'OWL-S', 'process': 'OWL-S', 'groundin
 IMPORTED = ('aif', 'ptf')
 WEB = 'https://mpai.community/standards/mpai-mas/v1-1/'
 DEF, ARCH, API, DT = WEB + 'definitions/', WEB + 'architecture-and-operation/', WEB + 'api/', WEB + 'data-types/aim-description/'
-SCH = 'https://schemas.mpai.community/MAS/V1.1/data/AIMDescription.json'
+SCH = 'https://services.mpai.community/schemas/MAS/V1.1/data/AIMDescription.json'
 CHOICE = 'MPAI choice'
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'mas-pages.json'), encoding='utf-8'))

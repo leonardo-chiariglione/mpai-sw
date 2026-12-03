@@ -1,0 +1,101 @@
+[
+ {
+  "rule": 183,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the level of the violin to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 183,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set level of violin -20",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 183,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the level of the speech1 to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 183,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set level of speech1 -20",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 184,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the violin's level to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 184,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "violin's level -20",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 184,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the speech1's level to -20 lufs",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 184,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "speech1's level -20",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Level\": \"{v}\"}]}}}"
+ },
+ {
+  "rule": 185,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the name of the violin to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 185,
+  "group": "ChangedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "set name of violin x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ },
+ {
+  "rule": 185,
+  "group": "ChangedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "set the name of the speech1 to x",
+  "command": "{\"UserCommandRQ\": {\"ChangedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"Name\": \"{text}\"}]}}}"
+ }
+]

@@ -1,6 +1,6 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$comment":             "https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json",
-  "$id":                  "https://schemas.mpai.community/MMC/V2.5/AIMs/PSTextInterpretation.json",
+  "$comment":             "https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json",
+  "$id":                  "https://services.mpai.community/schemas/MMC/V2.5/AIMs/PSTextInterpretation.json",
   "title":                "PS-Text Interpretation V2.5",
 
   "Header":               "AIF-AMM-V3.0",

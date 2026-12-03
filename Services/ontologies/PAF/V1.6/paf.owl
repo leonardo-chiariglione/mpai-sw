@@ -12,7 +12,7 @@
     <rdfs:label xml:lang="en">Avatar</rdfs:label>
     <skos:definition xml:lang="en">A 3D Model representing a real or fictitious person or Data representing a real person.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#HAnimHumanoid"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModel"/>
   </owl:Class>
@@ -20,7 +20,7 @@
     <rdfs:label xml:lang="en">Portable Avatar</rdfs:label>
     <skos:definition xml:lang="en">A Data Type that includes: A set of avatar-related Data: Avatar ID, Avatar Space-Time, Avatar, Language Selector, Text, Speech Object, Animation, and Personal Status. Descriptors of the M-Instance ID, Audio-Visual Scene where the Avatar is embedded, and its Space-Time information.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json"/>
     <skos:notation>PAF-PAV</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#Face">
@@ -57,7 +57,7 @@
     <rdfs:label xml:lang="en">Face Descriptors Object</rdfs:label>
     <skos:definition xml:lang="en">Face Descriptors Object is a Data Type comprising: Face Descriptors Data representing the features of the Face of an Entity. Face Descriptors Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats, and Attributes of Face Descriptors Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/face-descriptors-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/FaceDescriptorsObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/FaceDescriptorsObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
     <skos:notation>PAF-FDO</skos:notation>
   </owl:Class>
@@ -65,7 +65,7 @@
     <rdfs:label xml:lang="en">Body Descriptors Object</rdfs:label>
     <skos:definition xml:lang="en">Body Descriptors Object is a Data Type comprising: Body Descriptors Data representing a human or a humanoid. Body Descriptors Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats, and Attributes of Body Descriptors Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/body-descriptors-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/BodyDescriptorsObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/BodyDescriptorsObject.json"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#HAnimJoint"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#HAnimSegment"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
@@ -75,7 +75,7 @@
     <rdfs:label xml:lang="en">Animation Object</rdfs:label>
     <skos:definition xml:lang="en">A Data Type including: Data representing the instructions that a receiver uses to animate a 3D Model, and Optionally, a Qualifier providing Data regarding Sub-Types, Formats and Attributes of the Animation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/animation-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/AnimationObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/AnimationObject.json"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#HAnimMotion"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
     <skos:notation>PAF-AMO</skos:notation>
@@ -84,7 +84,7 @@
     <rdfs:label xml:lang="en">MoCap Object</rdfs:label>
     <skos:definition xml:lang="en">MoCap Object refers to MoCap Descriptors Data representing the movement of a human. MoCap Descriptors Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats and Attributes of MoCap Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/mocap-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/MoCapObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/MoCapObject.json"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#HAnimMotion"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
     <skos:notation>PAF-MCO</skos:notation>
@@ -93,7 +93,7 @@
     <rdfs:label xml:lang="en">Texture Map</rdfs:label>
     <skos:definition xml:lang="en">Texture map (PAF-TEM) is a 2D array containing Data used to modify the parameters of an object's surface points.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/texture-map/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/TextureMap.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/TextureMap.json"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#X3DTextureNode"/>
     <skos:notation>PAF-TEM</skos:notation>
   </owl:Class>
@@ -101,14 +101,14 @@
     <rdfs:label xml:lang="en">Head Model</rdfs:label>
     <skos:definition xml:lang="en">The head of an avatar as the propagation of its speech needs it, in its simplest, parametric form: a sphere, the mouth in front of the characteristic point of the face that gives the avatar's Spatial Attitude, and the radiation of the speech as a dipole.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/head-model/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/HeadModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/HeadModel.json"/>
     <skos:notation>PAF-HDM</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#Accessory">
     <rdfs:label xml:lang="en">Accessory</rdfs:label>
     <skos:definition xml:lang="en">An Accessory specifies a wearable or attachable element associated with an Avatar. An Accessory identifies: the type of accessory the accessory itself, either: as a reference (ID), or as a structured object An Accessory may represent items such as clothing, ornaments, or wearable devices associated with an Avatar instance.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json"/>
     <skos:relatedMatch rdf:resource="https://www.web3d.org/specifications/X3dOntology4.0#Shape"/>
     <skos:notation>PAF-ACC</skos:notation>
   </owl:Class>
@@ -116,19 +116,19 @@
     <rdfs:label xml:lang="en">Accessory Type</rdfs:label>
     <skos:definition xml:lang="en">The type of an Accessory: a wearable or attachable element such as clothing, ornaments, or wearable devices.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#MLModelObject">
     <rdfs:label xml:lang="en">ML Model Object</rdfs:label>
     <skos:definition xml:lang="en">An ML Model, here for Speech Synthesis; specified by MPAI-AIP.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: used by the Portable Avatar, specified by MPAI-AIP, which has no ontology yet</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIP/V1.0/data/MLModelObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIP/V1.0/data/MLModelObject.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#hasAvatar">
     <rdfs:label xml:lang="en">has Avatar</rdfs:label>
     <skos:definition xml:lang="en">A Portable Avatar includes either a 3D Model Object representing the Avatar or the Avatar's ID.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarOrAvatarID"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarOrAvatarID"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Avatar"/>
   </owl:ObjectProperty>
@@ -136,7 +136,7 @@
     <rdfs:label xml:lang="en">is given as</rdfs:label>
     <skos:definition xml:lang="en">The Avatar of a Portable Avatar is a 3D Model Object (or a Basic 3D Model Object) of MPAI-OSD.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarOrAvatarID"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarOrAvatarID"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Avatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
   </owl:ObjectProperty>
@@ -144,7 +144,7 @@
     <rdfs:label xml:lang="en">has Avatar Spatial Attitude</rdfs:label>
     <skos:definition xml:lang="en">The Spatial Attitude of the Avatar with respect to the scene it is embedded in.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarSpatialAttitude"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarSpatialAttitude"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
   </owl:ObjectProperty>
@@ -152,7 +152,7 @@
     <rdfs:label xml:lang="en">has Avatar Space-Time</rdfs:label>
     <skos:definition xml:lang="en">Space and time where and when the Avatar is located in the scene.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarSpaceTime"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarSpaceTime"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
   </owl:ObjectProperty>
@@ -160,7 +160,7 @@
     <rdfs:label xml:lang="en">applies at</rdfs:label>
     <skos:definition xml:lang="en">Space and time where and when the Portable Avatar applies.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/PortableAvatarSpaceTime"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/PortableAvatarSpaceTime"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
   </owl:ObjectProperty>
@@ -168,7 +168,7 @@
     <rdfs:label xml:lang="en">is embedded in</rdfs:label>
     <skos:definition xml:lang="en">The Multimodal Scene Descriptors of the scene where the Avatar is embedded.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/MultimodalSceneDescriptors"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/MultimodalSceneDescriptors"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors"/>
   </owl:ObjectProperty>
@@ -176,7 +176,7 @@
     <rdfs:label xml:lang="en">has scene Space-Time</rdfs:label>
     <skos:definition xml:lang="en">Space and time where and when the scene is located in the M-Instance.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AVSceneSpaceTime"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AVSceneSpaceTime"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
   </owl:ObjectProperty>
@@ -184,7 +184,7 @@
     <rdfs:label xml:lang="en">has language</rdfs:label>
     <skos:definition xml:lang="en">The Avatar's Language Preference.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/LanguageSelector"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/LanguageSelector"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Selector"/>
   </owl:ObjectProperty>
@@ -192,7 +192,7 @@
     <rdfs:label xml:lang="en">has Text Object</rdfs:label>
     <skos:definition xml:lang="en">A Text Object associated with the Avatar, or to be converted into a Speech Object.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/TextObject"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/TextObject"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#TextObject"/>
   </owl:ObjectProperty>
@@ -200,7 +200,7 @@
     <rdfs:label xml:lang="en">utters</rdfs:label>
     <skos:definition xml:lang="en">A Speech Object that the Avatar utters, or its ID.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/SPOOrSPOID"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/SPOOrSPOID"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpeechObject"/>
   </owl:ObjectProperty>
@@ -208,7 +208,7 @@
     <rdfs:label xml:lang="en">has speech model</rdfs:label>
     <skos:definition xml:lang="en">An ML Model for Speech Synthesis, or its ID.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/MLModelOrMLModelID"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/MLModelOrMLModelID"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#MLModelObject"/>
   </owl:ObjectProperty>
@@ -216,7 +216,7 @@
     <rdfs:label xml:lang="en">has Face Descriptors Object</rdfs:label>
     <skos:definition xml:lang="en">The Face Descriptors Object of the Avatar: descriptive (of a human) or generative (of a machine).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/FaceDescriptorsObject"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/FaceDescriptorsObject"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#FaceDescriptorsObject"/>
   </owl:ObjectProperty>
@@ -224,7 +224,7 @@
     <rdfs:label xml:lang="en">has Body Descriptors Object</rdfs:label>
     <skos:definition xml:lang="en">The Body Descriptors Object of the Avatar: descriptive (of a human) or generative (of a machine).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/BodyDescriptorsObject"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/BodyDescriptorsObject"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#BodyDescriptorsObject"/>
   </owl:ObjectProperty>
@@ -239,7 +239,7 @@
     <rdfs:label xml:lang="en">has Entity State</rdfs:label>
     <skos:definition xml:lang="en">The state of the Entity the Avatar represents.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/EntityState"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/EntityState"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EntityState"/>
   </owl:ObjectProperty>
@@ -247,7 +247,7 @@
     <rdfs:label xml:lang="en">has Accessory</rdfs:label>
     <skos:definition xml:lang="en">The Accessories attached to the Avatar, each with its Space-Time.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/Accessories"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/Accessories"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#PortableAvatar"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Accessory"/>
   </owl:ObjectProperty>
@@ -255,7 +255,7 @@
     <rdfs:label xml:lang="en">is of type</rdfs:label>
     <skos:definition xml:lang="en">An Accessory identifies its type.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Accessory"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
   </owl:ObjectProperty>
@@ -263,7 +263,7 @@
     <rdfs:label xml:lang="en">describes</rdfs:label>
     <skos:definition xml:lang="en">Face Descriptors Data represent the features of the Face of an Entity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/face-descriptors-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/FaceDescriptorsObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/FaceDescriptorsObject.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#FaceDescriptorsObject"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Face"/>
   </owl:ObjectProperty>
@@ -271,7 +271,7 @@
     <rdfs:label xml:lang="en">describes</rdfs:label>
     <skos:definition xml:lang="en">Body Descriptors Data represent the joints and posture of a human or humanoid body.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/body-descriptors-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/BodyDescriptorsObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/BodyDescriptorsObject.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#BodyDescriptorsObject"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Body"/>
   </owl:ObjectProperty>
@@ -279,7 +279,7 @@
     <rdfs:label xml:lang="en">carries</rdfs:label>
     <skos:definition xml:lang="en">A Face Descriptors Object comprises Face Descriptors Data and their Qualifier.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/face-descriptors-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/FaceDescriptorsObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/FaceDescriptorsObject.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#FaceDescriptorsObject"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#FaceDescriptors"/>
   </owl:ObjectProperty>
@@ -287,7 +287,7 @@
     <rdfs:label xml:lang="en">carries</rdfs:label>
     <skos:definition xml:lang="en">A Body Descriptors Object comprises Body Descriptors Data and their Qualifier.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/body-descriptors-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/BodyDescriptorsObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/BodyDescriptorsObject.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#BodyDescriptorsObject"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#BodyDescriptors"/>
   </owl:ObjectProperty>
@@ -301,7 +301,7 @@
     <rdfs:label xml:lang="en">animates</rdfs:label>
     <skos:definition xml:lang="en">An Animation Object carries the instructions that a receiver uses to animate a 3D Model.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/animation-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/AnimationObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/AnimationObject.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AnimationObject"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
   </owl:ObjectProperty>
@@ -309,7 +309,7 @@
     <rdfs:label xml:lang="en">captures the movement of</rdfs:label>
     <skos:definition xml:lang="en">A MoCap Object carries data representing the movement of a human.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/mocap-object/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/MoCapObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/MoCapObject.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#MoCapObject"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Human"/>
   </owl:ObjectProperty>
@@ -317,7 +317,7 @@
     <rdfs:label xml:lang="en">modifies the surface of</rdfs:label>
     <skos:definition xml:lang="en">A Texture Map is a 2D array of Data used to modify the parameters of an object's surface points.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/texture-map/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/TextureMap.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/TextureMap.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#TextureMap"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
   </owl:ObjectProperty>
@@ -325,7 +325,7 @@
     <rdfs:label xml:lang="en">is the head of</rdfs:label>
     <skos:definition xml:lang="en">A Head Model is the head of an Avatar as the propagation of its speech needs it.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/head-model/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/HeadModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/HeadModel.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#HeadModel"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#Avatar"/>
   </owl:ObjectProperty>
@@ -333,7 +333,7 @@
     <rdfs:label xml:lang="en">is relative to</rdfs:label>
     <skos:definition xml:lang="en">A Head Model is relative to the Spatial Attitude of the characteristic point of the face.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/head-model/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/HeadModel.json#/properties/CharacteristicPoint"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/HeadModel.json#/properties/CharacteristicPoint"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#HeadModel"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
   </owl:ObjectProperty>
@@ -350,7 +350,7 @@
     <rdfs:label xml:lang="en">belt</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "belt".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryBracelet">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -358,7 +358,7 @@
     <rdfs:label xml:lang="en">bracelet</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "bracelet".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryBraces">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -366,7 +366,7 @@
     <rdfs:label xml:lang="en">braces</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "braces".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryCloth">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -374,7 +374,7 @@
     <rdfs:label xml:lang="en">cloth</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "cloth".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryEarrings">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -382,7 +382,7 @@
     <rdfs:label xml:lang="en">earrings</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "earrings".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryEyewear">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -390,7 +390,7 @@
     <rdfs:label xml:lang="en">eyewear</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "eyewear".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryFootwear">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -398,7 +398,7 @@
     <rdfs:label xml:lang="en">footwear</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "footwear".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryGloves">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -406,7 +406,7 @@
     <rdfs:label xml:lang="en">gloves</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "gloves".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryHairtie">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -414,7 +414,7 @@
     <rdfs:label xml:lang="en">hairtie</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "hairtie".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryHat">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -422,7 +422,7 @@
     <rdfs:label xml:lang="en">hat</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "hat".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryNecklace">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -430,7 +430,7 @@
     <rdfs:label xml:lang="en">necklace</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "necklace".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryPiercing">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -438,7 +438,7 @@
     <rdfs:label xml:lang="en">piercing</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "piercing".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryPin">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -446,7 +446,7 @@
     <rdfs:label xml:lang="en">pin</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "pin".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryRing">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -454,7 +454,7 @@
     <rdfs:label xml:lang="en">ring</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "ring".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessorySash">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -462,7 +462,7 @@
     <rdfs:label xml:lang="en">sash</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "sash".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryScarf">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -470,7 +470,7 @@
     <rdfs:label xml:lang="en">scarf</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "scarf".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryShawl">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -478,7 +478,7 @@
     <rdfs:label xml:lang="en">shawl</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "shawl".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessorySocks">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -486,7 +486,7 @@
     <rdfs:label xml:lang="en">socks</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "socks".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryStockings">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -494,7 +494,7 @@
     <rdfs:label xml:lang="en">stockings</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "stockings".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryTie">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -502,7 +502,7 @@
     <rdfs:label xml:lang="en">tie</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "tie".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryWatch">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PAF/V1.6/paf#AccessoryType"/>
@@ -510,6 +510,6 @@
     <rdfs:label xml:lang="en">watch</rdfs:label>
     <skos:definition xml:lang="en">The Accessory Type "watch".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type"/>
   </owl:NamedIndividual>
 </rdf:RDF>

@@ -7,7 +7,7 @@ namespace AIF.Metadata;
 // AIM METADATA, AGAINST THE SCHEMA. An L3 (or an L2) is checked against the AIM
 // Metadata schema of AIF V3.0 (AIF/V3.0/data/AIMMetadata.json), with every schema
 // of the folder registered under its $id, so that the
-// https://schemas.mpai.community/... references resolve locally and nothing is
+// https://services.mpai.community/schemas/... references resolve locally and nothing is
 // fetched from the network.
 //
 // What is wrong is reported once, as "location: what is wrong". Where anyOf or

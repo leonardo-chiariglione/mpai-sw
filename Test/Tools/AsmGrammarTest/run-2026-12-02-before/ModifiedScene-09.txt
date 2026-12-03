@@ -1,0 +1,77 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say wall front absorption 0.3
+say remove the concrete surface from the wall back west
+say remove concrete from wall back
+say take the concrete surface off the wall back west
+say take concrete off wall back
+say set the wall back west material to made of the concrete surface
+say wall back concrete
+say cover the wall back west with the concrete
+say cover wall back with concrete
+say remove the brick surface from the wall back west
+say remove brick from wall back
+say take the brick surface off the wall back west
+say take brick off wall back
+say set the wall back west material to made of the brick surface
+say wall back brick
+say cover the wall back west with the brick
+say cover wall back with brick
+say remove the plaster surface from the wall back west
+say remove plaster from wall back
+say take the plaster surface off the wall back west
+say take plaster off wall back
+say set the wall back west material to made of the plaster surface
+say wall back plaster
+say cover the wall back west with the plaster
+say cover wall back with plaster
+say remove the glass surface from the wall back west
+say remove glass from wall back
+say take the glass surface off the wall back west
+say take glass off wall back
+say set the wall back west material to made of the glass surface
+say wall back glass
+say cover the wall back west with the glass
+say cover wall back with glass
+say remove the wood surface from the wall back west
+say remove wood from wall back
+say take the wood surface off the wall back west
+say take wood off wall back
+say set the wall back west material to made of the wood surface
+say wall back wood
+say cover the wall back west with the wood
+say cover wall back with wood
+say remove the carpet surface from the wall back west
+say remove carpet from wall back
+say take the carpet surface off the wall back west
+say take carpet off wall back
+say set the wall back west material to made of the carpet surface
+say wall back carpet
+say cover the wall back west with the carpet
+say cover wall back with carpet
+say remove the curtain surface from the wall back west
+say remove curtain from wall back
+say take the curtain surface off the wall back west
+say take curtain off wall back
+say set the wall back west material to made of the curtain surface
+say wall back curtain
+say cover the wall back west with the curtain
+say cover wall back with curtain
+say remove the foam surface from the wall back west
+say remove foam from wall back
+say take the foam surface off the wall back west
+say take foam off wall back
+say set the wall back west material to made of the foam surface
+say wall back foam
+say cover the wall back west with the foam
+say cover wall back with foam
+say set the wall back west surface absorption to 90
+say wall back absorption 0.3

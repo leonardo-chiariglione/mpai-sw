@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/MMM4/V2.2/data/PersonalData.json",
+  "$id":                    "https://services.mpai.community/schemas/MMM4/V2.2/data/PersonalData.json",
   "title":                  "Personal Data V2.2", 
   "type":                   "object", 
   "properties":             {
@@ -8,7 +8,7 @@
     "MInstanceID":          { "type": "string" },
     "MEnvironmentID":       { "type": "string" },
     "PersonalDataID":       { "type": "string" },
-    "PersonalDataTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "PersonalDataTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "AccountID":            { "type": "string" },
 
@@ -18,12 +18,12 @@
                               "ActivityDataID": { "type": "string" } } } } } } },
 
     "RightsOrRightsID":     { "$ref": "#/$defs/RightsOrRightsID" },
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } },
 
   "$defs":                  {
 
     "RightsOrRightsID":     { "type": "array", "items": { "oneOf": [ { 
-       "Rights":            { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Rights.json" } },
+       "Rights":            { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rights.json" } },
                             { "type": "object", "properties": { 
        "RightsID":          { "type": "string" } } } ] } } } }

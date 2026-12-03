@@ -19,9 +19,9 @@ auto:Source a owl:Class ; rdfs:label "Source"@en .
 
 auto:src_CAVDEF a auto:Source ; dct:title "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions)"@en ; dct:identifier "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/"@en ; dct:hasVersion "V2.0"@en ; dct:license "MPAI (the standard of MPAI itself): used and republished by MPAI"@en ;
   rdfs:comment "Use: copied. Read: 2026-11-29 online"@en .
-auto:src_CAVSCH a auto:Source ; dct:title "MPAI CAV-TEC V2.0 - Data Type schemas"@en ; dct:identifier "https://schemas.mpai.community/CAV2/V2.0/data/ (local copy D:\\AI\\schemas\\CAV2\\V2.0\\data)"@en ; dct:hasVersion "V2.0"@en ; dct:license "MPAI: used and republished by MPAI"@en ;
+auto:src_CAVSCH a auto:Source ; dct:title "MPAI CAV-TEC V2.0 - Data Type schemas"@en ; dct:identifier "https://services.mpai.community/schemas/CAV2/V2.0/data/ (local copy D:\\AI\\schemas\\CAV2\\V2.0\\data)"@en ; dct:hasVersion "V2.0"@en ; dct:license "MPAI: used and republished by MPAI"@en ;
   rdfs:comment "Use: copied. Read: 2026-11-29 repository"@en .
-auto:src_OSD a auto:Source ; dct:title "MPAI OSD V1.5 - Data Type schemas"@en ; dct:identifier "https://schemas.mpai.community/OSD/V1.5/data/ (local copy D:\\AI\\schemas\\OSD\\V1.5\\data)"@en ; dct:hasVersion "V1.5"@en ; dct:license "MPAI: used and republished by MPAI"@en ;
+auto:src_OSD a auto:Source ; dct:title "MPAI OSD V1.5 - Data Type schemas"@en ; dct:identifier "https://services.mpai.community/schemas/OSD/V1.5/data/ (local copy D:\\AI\\schemas\\OSD\\V1.5\\data)"@en ; dct:hasVersion "V1.5"@en ; dct:license "MPAI: used and republished by MPAI"@en ;
   rdfs:comment "Use: copied. Read: 2026-11-29 repository"@en .
 auto:src_DKN36 a auto:Source ; dct:title "CAV Domain Type knowledge (MMC-DKN-V2.5, 36 items)"@en ; dct:identifier "D:\\AI\\Apps\\CAV\\CAO\\Access\\CavTecDomainKnowledge.json"@en ; dct:hasVersion "as deployed 2026-11-28"@en ; dct:license "MPAI"@en ;
   rdfs:comment "Use: copied (its passenger words are MPAI choices made 2026-11-27/28). Read: 2026-11-29 repository"@en .

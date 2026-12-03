@@ -21,18 +21,18 @@ hmc:Machine a owl:Class ; rdfs:label "Machine"@en ; skos:definition "An Entity t
     rdfs:subClassOf mmc:Entity .
 hmc:CECProfile a owl:Class ; rdfs:label "CEC Profile"@en ; skos:definition "A Profile of HMC-CEC: the processing capabilities of an implementation, expressed as Attributes and Sub-Attributes added to (NUL+) or removed from (ALL-) the full set, as the Regular Expression of the Profiles page specifies."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/profiles/> ;
     skos:notation "HMC-PRF" ;
-    rdfs:seeAlso <https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json> .
 hmc:CommunicatingEntitiesInContext a owl:Class ; rdfs:label "Communicating Entities in Context"@en ; skos:definition "The Communicating Entities in Context (HMC-CEC) AIM enables Entities to communicate with other Entities, possibly in different Contexts, where: Entity refers to one of: A human, in a multimodal scene or represented as a Digitised Human in a Multimodal Scene. A Digital Human representing: A human as a Digitised Human in a Multimodal Scene, or A Machine as a Virtual Human in a Multimodal Scene. A Machine not represented. Context is information describing the attributes of an Entity, such as language, culture etc. Note that the same non-capitalised and capitalised word represents an object in the real world and its digital representation in the Virtual World, respectively."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/> ;
     rdfs:subClassOf aif:CompositeAIM ;
     skos:notation "HMC-CEC" ;
-    rdfs:seeAlso <https://schemas.mpai.community/HMC/V2.2/AIMs/CommunicatingEntitiesInContext.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/HMC/V2.2/AIMs/CommunicatingEntitiesInContext.json> ;
     dcterms:hasPart mmc:TextAndSpeechTranslation ;
     dcterms:hasPart mmc:EntityDialogueProcessing ;
     dcterms:hasPart mmc:TextToTextTranslation .
 hmc:EntityAndContextUnderstanding a owl:Class ; rdfs:label "Entity and Context Understanding"@en ; skos:definition "Entity and Context Understanding (HMC-ECU) enables a Machine To understand the information conveyed by an Entity and its Context, in the form of the Objects and the Scene Descriptors of a Multimodal Scene (those of the real scene given by Multimodal Frontend Description if the Entity is a human, those of the scene given by Multimodal Scene Integration and Description if the Entity is a Machine). To produce the information needed to produce a pertinent response composed of Machine Text and Machine Personal Status."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/entity-and-context-understanding/> ;
     rdfs:subClassOf aif:CompositeAIM ;
     skos:notation "HMC-ECU" ;
-    rdfs:seeAlso <https://schemas.mpai.community/HMC/V2.2/AIMs/EntityAndContextUnderstanding.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/HMC/V2.2/AIMs/EntityAndContextUnderstanding.json> ;
     dcterms:hasPart mmc:AutomaticSpeechRecognition ;
     dcterms:hasPart usc:AudioInstanceIdentification ;
     dcterms:hasPart mmc:NaturalLanguageUnderstanding ;
@@ -40,17 +40,17 @@ hmc:EntityAndContextUnderstanding a owl:Class ; rdfs:label "Entity and Context U
 hmc:MultimodalSceneIntegrationAndDescription a owl:Class ; rdfs:label "Multimodal Scene Integration and Description"@en ; skos:definition "Multimodal Scene Integration and Description (HMC-SID) performs the following functions: Receives Portable Avatar Places The Avatar conveyed by the Input Portable Avatar in the Scene conveyed by the Input Portable Avatar with an appropriate Spatial Attitude. If the Input Portable Avatar does not convey a Scene, the Multimodal Scene Integration and Description AIM uses a generic Scene. Produces The Face, Body and other Visual Objects, the Visual Scene Descriptors, the Audio and Speech Objects and the Audio Scene Descriptors of the resulting Multimodal Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/multimodal-scene-integration-and-description/> ;
     rdfs:subClassOf aif:BasicAIM ;
     skos:notation "HMC-SID" ;
-    rdfs:seeAlso <https://schemas.mpai.community/HMC/V2.2/AIMs/MultimodalSceneIntegrationAndDescription.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/HMC/V2.2/AIMs/MultimodalSceneIntegrationAndDescription.json> .
 hmc:ProcessingCapability a owl:Class ; rdfs:label "Processing Capability"@en ; skos:definition "One of the six groups of processing capabilities on which the HMC-CEC Profiles are based."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/profiles/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json> .
 hmc:ProfileAttribute a owl:Class ; rdfs:label "Profile Attribute"@en ; skos:definition "An Attribute of the HMC-CEC Profiles."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/profiles/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json> .
 hmc:ProfileSubAttribute a owl:Class ; rdfs:label "Profile Sub-Attribute"@en ; skos:definition "A Sub-Attribute (S-Attribute) of an Attribute: two characters for the medium followed by O for Object, or a Portable Avatar or Space."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/profiles/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json> .
 hmc:ProfileSSAttribute a owl:Class ; rdfs:label "Profile SS-Attribute"@en ; skos:definition "A second-level Sub-Attribute of the PAF Sub-Attribute of Multimodal Scene."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/profiles/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json> .
 hmc:ProfileBase a owl:Class ; rdfs:label "Profile Base"@en ; skos:definition "Where a Profile starts from: all capabilities, from which Attributes are removed, or none, to which Attributes are added."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/profiles/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json> .
 
 hmc:communicatesWith a owl:ObjectProperty ; rdfs:label "communicates with"@en ; skos:definition "HMC-CEC enables Entities to communicate with other Entities, possibly in different Contexts."@en ; dcterms:source <https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/> ;
     rdfs:domain mmc:Entity ;

@@ -24,7 +24,7 @@
     <skos:definition xml:lang="en">The audio, visual, textual and paralinguistic evidence of the scene placed on a common time base and attributed to harmonised Entities by Multimodal Input Harmonisation, with a record of the evidence that could not be harmonised. It states what was observed, when and by whom, without interpreting it.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/harmonised-multimodal-context/"/>
     <skos:notation>PGM-MIH</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HarmonisedMultimodalContext.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HarmonisedMultimodalContext.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ModalityStreamVisual">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#ModalityStream"/>
@@ -50,7 +50,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/user-state-creation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-USC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/UserStateCreation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/UserStateCreation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PromptCreationKindIntent">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#PromptCreationKind"/>
@@ -114,7 +114,7 @@
     <skos:definition xml:lang="en">The Data Type exchanged between any AIM of the A-User and Private Storage, through the Controller, for the content of earlier captures and turns of the session. It has two modes, told apart by Mode: Request (RQ), that states what is to be read and what is to be written, and Response (RS), that returns the content read and the outcome of the writes. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. All access is under the rules set by A-User Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/interaction-history/"/>
     <skos:notation>PGM-IHI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/InteractionHistory.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/InteractionHistory.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#CommunicativeFunctionNameAffirmation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#CommunicativeFunctionName"/>
@@ -146,7 +146,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-prc/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BKNExchange"/>
     <skos:notation>PGM-KPR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNPRC.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNPRC.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainSubjectPrompt">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainSubject"/>
@@ -178,7 +178,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/behaviour-planning/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-BPL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/BehaviourPlanning.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/BehaviourPlanning.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PromptCreationKindReferents">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#PromptCreationKind"/>
@@ -192,7 +192,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/entity-body-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-EBD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/EntityBodyDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/EntityBodyDescription.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#proposes">
     <rdfs:label xml:lang="en">proposes</rdfs:label>
@@ -220,7 +220,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/scene-geometry-construction/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-SGC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/SceneGeometryConstruction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/SceneGeometryConstruction.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#InputPromptDemultiplexing">
     <rdfs:label xml:lang="en">Input Prompt Demultiplexing</rdfs:label>
@@ -228,7 +228,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/input-prompt-demultiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-IPD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/InputPromptDemultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/InputPromptDemultiplexing.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#MultimodalInputHarmonisation">
     <rdfs:label xml:lang="en">Multimodal Input Harmonisation</rdfs:label>
@@ -236,7 +236,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/multimodal-input-harmonisation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-MIH</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/MultimodalInputHarmonisation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/MultimodalInputHarmonisation.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PerceptualDomainAccess">
     <rdfs:label xml:lang="en">Perceptual Domain Access</rdfs:label>
@@ -244,7 +244,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/perceptual-domain-access/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-PDA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/PerceptualDomainAccess.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/PerceptualDomainAccess.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#CommunicativeFunctionNameIconic">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#CommunicativeFunctionName"/>
@@ -257,7 +257,7 @@
     <skos:definition xml:lang="en">The Visual Objects ranked by perceptual importance and interaction relevance by Visual Salience Mapping. Each row is a Visual Object and each column a salience criterion.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/salient-object-matrix/"/>
     <skos:notation>PGM-SOM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/SalientObjectMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/SalientObjectMatrix.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AudioSceneDescription">
     <rdfs:label xml:lang="en">Audio Scene Description</rdfs:label>
@@ -265,7 +265,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-scene-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-ASD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioSceneDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AudioSceneDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCodeOutOfRange">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCode"/>
@@ -279,7 +279,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-scene-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-VSD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualSceneDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/VisualSceneDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#StorageTimePersistent">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#StorageTime"/>
@@ -299,7 +299,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/cross-modal-interpretation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-CMI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/CrossModalInterpretation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/CrossModalInterpretation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#HumanCommandTypeInstruct">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#HumanCommandType"/>
@@ -325,7 +325,7 @@
     <skos:definition xml:lang="en">The indicators provided by the conduct of an Entity and by the expression of its body, produced by Behavioural and Expressive Analysis, including their agreement with the Linguistic-Paralinguistic Evidence. An indicator derived while the Entity was imperfectly observed is qualified.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/behavioural-and-expressive-indicators/"/>
     <skos:notation>PGM-BEE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BehaviouralExpressiveIndicators.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BehaviouralExpressiveIndicators.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#UserStateSynthesis">
     <rdfs:label xml:lang="en">User State Synthesis</rdfs:label>
@@ -333,7 +333,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/user-state-synthesis/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-USY</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/UserStateSynthesis.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/UserStateSynthesis.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainAccessKindCommitment">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainAccessKind"/>
@@ -352,7 +352,7 @@
     <skos:definition xml:lang="en">The readings supported by the evidence of all modalities, in order of confidence, with the established reference bindings and the identified disagreements, produced by Cross-Modal Interpretation. Discounted readings are not discarded.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/cross-modal-interpretative-evidence/"/>
     <skos:notation>PGM-CMI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/CrossModalInterpretativeEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/CrossModalInterpretativeEvidence.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AudioVisualSceneDescriptorsMultiplexing">
     <rdfs:label xml:lang="en">Audio-Visual Scene Descriptors Multiplexing</rdfs:label>
@@ -360,7 +360,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-visual-scene-descriptors-multiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-AVM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioVisualSceneDescriptorsMultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AudioVisualSceneDescriptorsMultiplexing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviourNamePalmUp">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviourName"/>
@@ -405,14 +405,14 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-dac/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCExchange"/>
     <skos:notation>PGM-UCD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCDAC.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCDAC.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#LinguisticParalinguisticEvidence">
     <rdfs:label xml:lang="en">Linguistic-Paralinguistic Evidence</rdfs:label>
     <skos:definition xml:lang="en">The evidence borne by the content of the utterances of an Entity and by the manner of their delivery, with the agreement between the two, produced by Linguistic-Paralinguistic Analysis. Evidence that cannot be attributed to an Entity is reported but not asserted of any Entity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/linguistic-paralinguistic-evidence/"/>
     <skos:notation>PGM-LPE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PromptCreationKindPropositions">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#PromptCreationKind"/>
@@ -449,7 +449,7 @@
     <skos:definition xml:lang="en">The subset of the Audio Objects retained by Audio Salience Mapping after adaptive salience thresholding.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/filtered-salient-audio-objects/"/>
     <skos:notation>PGM-FSA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/FilteredSalientAudioObjects.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/FilteredSalientAudioObjects.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#SpeechActPromising">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#SpeechAct"/>
@@ -507,7 +507,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-prc/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCExchange"/>
     <skos:notation>PGM-UCR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCPRC.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCPRC.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DeliberativeDomainAccess">
     <rdfs:label xml:lang="en">Deliberative Domain Access</rdfs:label>
@@ -515,7 +515,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/deliberative-domain-access/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-DDA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/DeliberativeDomainAccess.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/DeliberativeDomainAccess.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#conversesWith">
     <rdfs:label xml:lang="en">converses with</rdfs:label>
@@ -543,7 +543,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/cross-modal-candidate-association/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-CCA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/CrossModalCandidateAssociation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/CrossModalCandidateAssociation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PropositionKindContextualFact">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#PropositionKind"/>
@@ -563,7 +563,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-description-multiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-CDM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/ContextDescriptionMultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/ContextDescriptionMultiplexing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BodyPartBothHands">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BodyPart"/>
@@ -583,7 +583,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/entity-face-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-EFD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/EntityFaceDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/EntityFaceDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCodeConstraintConflict">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCode"/>
@@ -602,7 +602,7 @@
     <skos:definition xml:lang="en">The structured prompt that Prompt Creation submits to Basic Knowledge to open the Model Context Protocol session. It carries the representation of the scene context, of the Intent of the User, of the resolved referents, of the constraints of the Goal and of the expressive configuration of the A-User and, when A-User Control so requires, the Action context that Basic Knowledge needs to produce Actions and Process Actions.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/pc-prompt/"/>
     <skos:notation>PGM-PCP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/PCPrompt.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/PCPrompt.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AudioVisualSalienceReconciliation">
     <rdfs:label xml:lang="en">Audio-Visual Salience Reconciliation</rdfs:label>
@@ -610,7 +610,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-visual-salience-reconciliation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-AVR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioVisualSalienceReconciliation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AudioVisualSalienceReconciliation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#FeasibilityFeasible">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#Feasibility"/>
@@ -624,7 +624,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/entity-state-refinement/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-ESR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/EntityStateRefinement.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/EntityStateRefinement.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#CommunicativeFunctionNameGaze">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#CommunicativeFunctionName"/>
@@ -637,7 +637,7 @@
     <skos:definition xml:lang="en">The admissible pairings of Audio Entities with Visual Entities proposed by Cross-Modal Candidate Association, each with its association score and the contribution of each kind of evidence. The association is many-to-many: no pairing is committed.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/association-candidates/"/>
     <skos:notation>PGM-ASC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AssociationCandidates.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AssociationCandidates.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#UrgencyCritical">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#Urgency"/>
@@ -694,7 +694,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/user-state-refinement/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-USR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/UserStateRefinement.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/UserStateRefinement.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AudioMotionAndProximity">
     <rdfs:label xml:lang="en">Audio Motion and Proximity</rdfs:label>
@@ -702,7 +702,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-motion-and-proximity/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-AMP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioMotionandProximity.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AudioMotionandProximity.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ContextDescriptionDemultiplexing">
     <rdfs:label xml:lang="en">Context Description Demultiplexing</rdfs:label>
@@ -710,7 +710,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-description-demultiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-CDD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/ContextDescriptionDemultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/ContextDescriptionDemultiplexing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainSubjectDeliberation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainSubject"/>
@@ -724,7 +724,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-state-composition/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-ASC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AUserStateComposition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AUserStateComposition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCPAL">
     <rdfs:label xml:lang="en">AUC-PAL</rdfs:label>
@@ -732,7 +732,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-pal/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCExchange"/>
     <skos:notation>PGM-UCP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCPAL.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCPAL.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BodyPartHead">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BodyPart"/>
@@ -745,7 +745,7 @@
     <skos:definition xml:lang="en">The semantic object-type labels assigned to the Audio Objects of the scene by Audio Instance Identification.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/audio-object-types/"/>
     <skos:notation>PGM-AOT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AudioObjectTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AudioObjectTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BKNDAC">
     <rdfs:label xml:lang="en">BKN-DAC</rdfs:label>
@@ -753,7 +753,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-dac/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BKNExchange"/>
     <skos:notation>PGM-KDA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNDAC.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#offeredBy">
     <rdfs:label xml:lang="en">is offered by</rdfs:label>
@@ -774,7 +774,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/animation-object-generation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-AOG</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AnimationObjectGeneration.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AnimationObjectGeneration.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AcousticEnvironmentAnalysis">
     <rdfs:label xml:lang="en">Acoustic Environment Analysis</rdfs:label>
@@ -782,7 +782,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/acoustic-environment-analysis/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-AEA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AcousticEnvironmentAnalysis.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AcousticEnvironmentAnalysis.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#rendersAs">
     <rdfs:label xml:lang="en">renders its response as</rdfs:label>
@@ -797,7 +797,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/stance-selection/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-STS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/StanceSelection.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/StanceSelection.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PersonalStatusDemultiplexing">
     <rdfs:label xml:lang="en">Personal Status Demultiplexing</rdfs:label>
@@ -805,7 +805,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/personal-status-demultiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-PSD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/PersonalStatusDemultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/PersonalStatusDemultiplexing.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#EnhancedAudioMultiplexing">
     <rdfs:label xml:lang="en">Enhanced Audio Multiplexing</rdfs:label>
@@ -813,7 +813,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/enhanced-audio-multiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-EAM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/EnhancedAudioMultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/EnhancedAudioMultiplexing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviourNamePoint">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviourName"/>
@@ -832,14 +832,14 @@
     <skos:definition xml:lang="en">The ranking of the AV Entities by joint salience produced by Audio-Visual Salience Reconciliation, each rank with its ground and confidence. A divergence between the modalities is recorded, not removed.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/joint-salience/"/>
     <skos:notation>PGM-JSL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/JointSalience.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/JointSalience.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#EngagementMetrics">
     <rdfs:label xml:lang="en">Engagement Metrics</rdfs:label>
     <skos:definition xml:lang="en">The engagement of the User, its level and its mode, computed by Engagement Recalibration (User State Refinement) from the baseline User State, the cadence history and the AUC-USR Request.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/engagement-metrics/"/>
     <skos:notation>PGM-ENM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/EngagementMetrics.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/EngagementMetrics.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCodeDeadlineExceeded">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCode"/>
@@ -859,7 +859,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-formation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-AUF</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AUserFormation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AUserFormation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainSubjectContext">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainSubject"/>
@@ -879,7 +879,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/linguistic-paralinguistic-analysis/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-LPA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/LinguisticParalinguisticAnalysis.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/LinguisticParalinguisticAnalysis.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DiscourseRoleResponding">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#DiscourseRole"/>
@@ -905,7 +905,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-scene-enhancement/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-VSE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualSceneEnhancement.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/VisualSceneEnhancement.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AutonomousUser">
     <rdfs:label xml:lang="en">Autonomous User</rdfs:label>
@@ -913,7 +913,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/autonomous-user/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-ATU</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AutonomousUser.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AutonomousUser.json"/>
     <skos:relatedMatch rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUserModule"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ContextDescription">
@@ -922,7 +922,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-CXT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/ContextDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/ContextDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#NonVerbalSoundSigh">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#NonVerbalSound"/>
@@ -977,7 +977,7 @@
     <skos:definition xml:lang="en">The semantic object-type labels assigned to the Visual Objects of the scene by Visual Instance Identification. They travel as identifiers of the types (Visual Object Type IDs).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/visual-object-types/"/>
     <skos:notation>PGM-VOT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/VisualObjectTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/VisualObjectTypes.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#animates">
     <rdfs:label xml:lang="en">animates</rdfs:label>
@@ -998,21 +998,21 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-environment-analysis/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-VEA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualEnvironmentAnalysis.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/VisualEnvironmentAnalysis.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#Domain">
     <rdfs:label xml:lang="en">Domain</rdfs:label>
     <skos:definition xml:lang="en">The Data Type exchanged between any AIM of the A-User and Domain Access. It has two modes, told apart by Mode: Request (RQ), that supplies the evidence and the candidate interpretations to be checked together with the operations requested, and Response (RS), that returns the outcome, the validated interpretations with updated confidences and an explanation. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. A Response carries the QueryID of its Request.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/domain/"/>
     <skos:notation>PGM-DOM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/Domain.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/Domain.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ResolvedContext">
     <rdfs:label xml:lang="en">Resolved Context</rdfs:label>
     <skos:definition xml:lang="en">The interaction context obtained by Context Resolution (Personality Alignment) and reconciled with the User State, so that the selection of the stance is context-aware.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/resolved-context/"/>
     <skos:notation>PGM-RCX</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/ResolvedContext.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/ResolvedContext.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#hasSubAIM">
     <rdfs:label xml:lang="en">has Sub-AIM</rdfs:label>
@@ -1046,7 +1046,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/personality-alignment/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-PAL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/PersonalityAlignment.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/PersonalityAlignment.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BodyPartRightHand">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BodyPart"/>
@@ -1060,7 +1060,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/deliberation-exchange/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-DEX</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/DeliberationExchange.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/DeliberationExchange.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#holdsRights">
     <rdfs:label xml:lang="en">holds</rdfs:label>
@@ -1087,7 +1087,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/domain-access/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-DAC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/DomainAccess.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/DomainAccess.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PAStatusPostRef">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#PAStatus"/>
@@ -1120,7 +1120,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-planning-and-formatting/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-PPF</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/PromptPlanningandFormatting.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/PromptPlanningandFormatting.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCodeInsufficientContext">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCode"/>
@@ -1133,14 +1133,14 @@
     <skos:definition xml:lang="en">The aggregated result of Context Description, delivered to Prompt Creation: the Enhanced Audio Scene Descriptors, the Enhanced Visual Scene Descriptors and the User State.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/context-descriptors/"/>
     <skos:notation>PGM-CXD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/ContextDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/ContextDescriptors.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#RankedAudioObjects">
     <rdfs:label xml:lang="en">Ranked Audio Objects</rdfs:label>
     <skos:definition xml:lang="en">The Audio Objects of the scene ordered by the salience score computed by Audio Salience Mapping.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/ranked-audio-objects/"/>
     <skos:notation>PGM-RAO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/RankedAudioObjects.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/RankedAudioObjects.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#EngagementRecalibration">
     <rdfs:label xml:lang="en">Engagement Recalibration</rdfs:label>
@@ -1148,7 +1148,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/engagement-recalibration/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-ENG</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/EngagementRecalibration.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/EngagementRecalibration.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#VisualEnhancementMultiplexing">
     <rdfs:label xml:lang="en">Visual Enhancement Multiplexing</rdfs:label>
@@ -1156,14 +1156,14 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-enhancement-multiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-VEM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualEnhancementMultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/VisualEnhancementMultiplexing.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#SelectedStance">
     <rdfs:label xml:lang="en">Selected Stance</rdfs:label>
     <skos:definition xml:lang="en">The personality stance selected for the A-User by Stance Selection (Personality Alignment), with its role and locale constraints. The stance is not necessarily a mirror of the User State.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/selected-stance/"/>
     <skos:notation>PGM-STN</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/SelectedStance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/SelectedStance.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#VisualInstanceIdentification">
     <rdfs:label xml:lang="en">Visual Instance Identification</rdfs:label>
@@ -1171,7 +1171,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-instance-identification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-VII</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualInstanceIdentification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/VisualInstanceIdentification.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviourNameWave">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviourName"/>
@@ -1231,7 +1231,7 @@
     <skos:definition xml:lang="en">The Ranked Audio Objects and the Filtered Salient Audio Objects produced by Audio Salience Mapping, as received by Enhanced Audio Multiplexing.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/salience-results/"/>
     <skos:notation>PGM-SAR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/SalienceResults.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/SalienceResults.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCodeOccluded">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCode"/>
@@ -1251,7 +1251,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-contextualisation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-PCX</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/PromptContextualisation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/PromptContextualisation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#OutcomeAchieved">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#Outcome"/>
@@ -1272,7 +1272,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/correspondence-resolution/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-CRE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/CorrespondenceResolution.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/CorrespondenceResolution.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCAUS">
     <rdfs:label xml:lang="en">AUC-AUS</rdfs:label>
@@ -1280,7 +1280,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-aus/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCExchange"/>
     <skos:notation>PGM-UCS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCAUS.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCAUS.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviouralAndExpressiveAnalysis">
     <rdfs:label xml:lang="en">Behavioural and Expressive Analysis</rdfs:label>
@@ -1288,7 +1288,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/behavioural-and-expressive-analysis/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-BEA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/BehaviouralandExpressiveAnalysis.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/BehaviouralandExpressiveAnalysis.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BodyPartTorso">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BodyPart"/>
@@ -1302,7 +1302,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-usr/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BKNExchange"/>
     <skos:notation>PGM-KUS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNUSR.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNUSR.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ResponseScaffolding">
     <rdfs:label xml:lang="en">Response scaffolding</rdfs:label>
@@ -1327,7 +1327,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-auf/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCExchange"/>
     <skos:notation>PGM-UCF</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCAUF.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCAUF.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#VisualSalienceMapping">
     <rdfs:label xml:lang="en">Visual Salience Mapping</rdfs:label>
@@ -1335,7 +1335,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/visual-salience-mapping/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-VSM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/VisualSalienceMapping.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/VisualSalienceMapping.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#HumanCommandTypeOverride">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#HumanCommandType"/>
@@ -1361,7 +1361,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/automatic-speech-recognition/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-ASR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AutomaticSpeechRecognition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AutomaticSpeechRecognition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCCXT">
     <rdfs:label xml:lang="en">AUC-CXT</rdfs:label>
@@ -1369,7 +1369,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-cxt/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCExchange"/>
     <skos:notation>PGM-UCC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCCXT.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCCXT.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUFStatusMultiplexing">
     <rdfs:label xml:lang="en">AUF Status Multiplexing</rdfs:label>
@@ -1377,7 +1377,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/auf-status-multiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-FSM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AUFStatusMultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AUFStatusMultiplexing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#UrgencyHigh">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#Urgency"/>
@@ -1391,7 +1391,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/user-state-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-USD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/UserStateDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/UserStateDescription.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PromptTokenAnalysis">
     <rdfs:label xml:lang="en">Prompt Token Analysis</rdfs:label>
@@ -1399,7 +1399,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-token-analysis/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-PTA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/PromptTokenAnalysis.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/PromptTokenAnalysis.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ExchangeModeRS">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#ExchangeMode"/>
@@ -1455,7 +1455,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/context-resolution/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-CXR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/ContextResolution.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/ContextResolution.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ExchangeModeRQ">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#ExchangeMode"/>
@@ -1476,7 +1476,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/final-response-demultiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-FRD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/FinalResponseDemultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/FinalResponseDemultiplexing.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#InstructionAFR">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#Instruction"/>
@@ -1490,7 +1490,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-salience-mapping/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-ASM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioSalienceMapping.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AudioSalienceMapping.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AudioVisualAlignment">
     <rdfs:label xml:lang="en">Audio-Visual Alignment</rdfs:label>
@@ -1498,7 +1498,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-visual-alignment/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-AVA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioVisualAlignment.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AudioVisualAlignment.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainAccessKindBehaviouralExpectations">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainAccessKind"/>
@@ -1512,7 +1512,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-scene-enhancement/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-ASE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioSceneEnhancement.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AudioSceneEnhancement.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviourNameStopPalm">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviourName"/>
@@ -1526,7 +1526,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-creation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>PGM-PRC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/PromptCreation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/PromptCreation.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#measures">
     <rdfs:label xml:lang="en">quantifies</rdfs:label>
@@ -1547,7 +1547,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-pal/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#BKNExchange"/>
     <skos:notation>PGM-KPA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNPAL.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNPAL.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#SpeechActOther">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#SpeechAct"/>
@@ -1585,7 +1585,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-usr/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCExchange"/>
     <skos:notation>PGM-UCU</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCUSR.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCUSR.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#InstructionPKQ">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#Instruction"/>
@@ -1631,7 +1631,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/intent-and-referent-analysis/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-IRA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/IntentandReferentAnalysis.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/IntentandReferentAnalysis.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#containsScene">
     <rdfs:label xml:lang="en">contains</rdfs:label>
@@ -1671,7 +1671,7 @@
     <skos:definition xml:lang="en">The correspondences established by Correspondence Resolution between Audio Entities and Visual Entities, each with its cardinality, confidence, aligned identifier and close alternatives.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/entity-correspondences/"/>
     <skos:notation>PGM-ECO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/EntityCorrespondences.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/EntityCorrespondences.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AudioInstanceIdentification">
     <rdfs:label xml:lang="en">Audio Instance Identification</rdfs:label>
@@ -1679,7 +1679,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/audio-instance-identification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-AII</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AudioInstanceIdentification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AudioInstanceIdentification.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#pointsTo">
     <rdfs:label xml:lang="en">is pointed to by</rdfs:label>
@@ -1712,7 +1712,7 @@
     <skos:definition xml:lang="en">The Audio Entities and the Visual Entities left without counterpart in the other modality by Correspondence Resolution, each with the reason. An Unmatched Entity is an ordinary state of a Space, not a failure.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/unmatched-entities/"/>
     <skos:notation>PGM-UME</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/UnmatchedEntities.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/UnmatchedEntities.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PAStatusQualNS">
     <rdf:type rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#PAStatus"/>
@@ -1770,7 +1770,7 @@
     <skos:definition xml:lang="en">What the A-User means to do with its body while it utters the Text of a Final Response: for each function, towards whom or what, with which words, how markedly and, at Level 2, with which behaviour. Basic Knowledge gives the functions in the Final Response (Level 1 or 2); Final Response Demultiplexing gives them to Behaviour Planning, which gives them to Animation Object Generation with a behaviour and its times for every function. The Function and the Behaviour are taken from closed lists, and a Behaviour shall be one of those allowed for its Function.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/communicative-functions/"/>
     <skos:notation>PGM-CFN</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCBKN">
     <rdfs:label xml:lang="en">AUC-BKN</rdfs:label>
@@ -1778,7 +1778,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-bkn/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUCExchange"/>
     <skos:notation>PGM-UCK</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#contextOf">
     <rdfs:label xml:lang="en">is part of</rdfs:label>
@@ -1801,8 +1801,8 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#CommunicativeFunctionName">
     <rdfs:label xml:lang="en">Communicative Function</rdfs:label>
     <skos:definition xml:lang="en">A function the Final Response may express by the face and body of the A-User.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#Canvas">
     <rdfs:label xml:lang="en">Canvas</rdfs:label>
@@ -1813,50 +1813,50 @@
     <rdfs:label xml:lang="en">Instruction</rdfs:label>
     <skos:definition xml:lang="en">One of the eight Instructions under which A-User Control exercises its activity and issues its Requests.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-control/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#HumanCommand">
     <rdfs:label xml:lang="en">Human Command</rdfs:label>
     <skos:definition xml:lang="en">The Data Type with which the human responsible for the A-User influences its behaviour, state or decision-making, and with which A-User Control reports the outcome. It has two modes, told apart by Mode: Request (RQ), the Human Command, an authenticated instruction, structured or expressed with audio, text or visual media, that may trigger the execution of an action, override logic, escalation or the reconfiguration of an AIM; and Response (RS), the Human Command Status, produced by A-User Control after processing a Human Command, that reports the outcome (accepted, rejected, escalated or ignored), the lifecycle transition, the AIMs affected and the override report. A Response carries the identifier of the Request it answers.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/human-command/"/>
     <skos:notation>PGM-HCM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HumanCommand.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#Urgency">
     <rdfs:label xml:lang="en">Urgency</rdfs:label>
     <skos:definition xml:lang="en">The urgency of a Human Command.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HumanCommand.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HumanCommand.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#LifecycleTransition">
     <rdfs:label xml:lang="en">Lifecycle Transition</rdfs:label>
     <skos:definition xml:lang="en">The change of the life of the A-User a Human Command causes.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HumanCommand.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HumanCommand.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PromptCreationKind">
     <rdfs:label xml:lang="en">Prompt Creation Kind</rdfs:label>
     <skos:definition xml:lang="en">What Basic Knowledge asks of Prompt Creation.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNPRC.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNPRC.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNPRC.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNPRC.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ModalityStream">
     <rdfs:label xml:lang="en">Stream</rdfs:label>
     <skos:definition xml:lang="en">A stream of the Harmonised Multimodal Context.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HarmonisedMultimodalContext.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HarmonisedMultimodalContext.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HarmonisedMultimodalContext.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HarmonisedMultimodalContext.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#NonVerbalSound">
     <rdfs:label xml:lang="en">Non-verbal Sound</rdfs:label>
     <skos:definition xml:lang="en">A paralinguistic sound of the User.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainSubject">
     <rdfs:label xml:lang="en">Domain Subject</rdfs:label>
     <skos:definition xml:lang="en">What a Domain or Interaction History request is about.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/Domain.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/Domain.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/Domain.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/Domain.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#SalienceScore">
     <rdfs:label xml:lang="en">Salience score</rdfs:label>
@@ -1875,7 +1875,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/a-user-control/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-AUC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/AUserControl.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/AUserControl.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#Referent">
     <rdfs:label xml:lang="en">Referent</rdfs:label>
@@ -1890,14 +1890,14 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BehaviourName">
     <rdfs:label xml:lang="en">Behaviour</rdfs:label>
     <skos:definition xml:lang="en">A behaviour of face or body that realises a Communicative Function.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#SpeechAct">
     <rdfs:label xml:lang="en">Speech Act</rdfs:label>
     <skos:definition xml:lang="en">The act an utterance of the User performs.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ResponsibleHuman">
     <rdfs:label xml:lang="en">Responsible Human</rdfs:label>
@@ -1914,8 +1914,8 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ReasonCode">
     <rdfs:label xml:lang="en">Reason Code</rdfs:label>
     <skos:definition xml:lang="en">Why a Request of A-User Control was not achieved.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#FaceAnimationObject">
     <rdfs:label xml:lang="en">Face Animation Object</rdfs:label>
@@ -1926,32 +1926,32 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DomainAccessKind">
     <rdfs:label xml:lang="en">Domain Access Kind</rdfs:label>
     <skos:definition xml:lang="en">What Basic Knowledge asks of Domain Access.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNDAC.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNDAC.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ExchangePhase">
     <rdfs:label xml:lang="en">Exchange Phase</rdfs:label>
     <skos:definition xml:lang="en">Whether a Request opens a new exchange or continues one.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#Feasibility">
     <rdfs:label xml:lang="en">Feasibility</rdfs:label>
     <skos:definition xml:lang="en">Whether a plan of Process Actions is feasible.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNDAC.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNDAC.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#DiscourseRole">
     <rdfs:label xml:lang="en">Discourse Role</rdfs:label>
     <skos:definition xml:lang="en">The role of an utterance in the discourse.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/LinguisticParalinguisticEvidence.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#ExchangeMode">
     <rdfs:label xml:lang="en">Exchange Mode</rdfs:label>
     <skos:definition xml:lang="en">Whether an exchange Data Type is a Request or a Response.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#Affordance">
     <rdfs:label xml:lang="en">Affordance</rdfs:label>
@@ -1970,19 +1970,19 @@
     <skos:definition xml:lang="en">The deliberated content produced by Basic Knowledge: the text to be uttered, the Communicative Functions that go with the text (what the A-User means to do with its body, towards whom or what and with which words), the Actions that go with the text (for instance moving the Persona in the M-Instance) and the Process Actions that carry out the response, which may be more remote from the text. It is the only output of Basic Knowledge, apart from the AUC-BKN Response and the exchanges with its partners, and it is sent to A-User Formation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/final-response/"/>
     <skos:notation>PGM-FRS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/FinalResponse.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/FinalResponse.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#StorageTime">
     <rdfs:label xml:lang="en">Storage Time</rdfs:label>
     <skos:definition xml:lang="en">How long what an AIM writes to the Private Storage of the Module lasts.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PropositionKind">
     <rdfs:label xml:lang="en">Proposition Kind</rdfs:label>
     <skos:definition xml:lang="en">The kind of a Proposition given to the Final Response.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/Proposition.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/Proposition.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/Proposition.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/Proposition.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#AUserModule">
     <rdfs:label xml:lang="en">A-User Module</rdfs:label>
@@ -2002,31 +2002,31 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/basic-knowledge/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>PGM-BKN</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/AIMs/BasicKnowledge.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/AIMs/BasicKnowledge.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#PAStatus">
     <rdfs:label xml:lang="en">Process Action Status</rdfs:label>
     <skos:definition xml:lang="en">The status of a step of a plan of Process Actions, as Domain Access assesses its feasibility: Ack or an error of the Process Action Response of MMM-TEC.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/BKNDAC.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNDAC.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/BKNDAC.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#BodyPart">
     <rdfs:label xml:lang="en">Body Part</rdfs:label>
     <skos:definition xml:lang="en">The part of the body a behaviour engages.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#HumanCommandType">
     <rdfs:label xml:lang="en">Human Command Type</rdfs:label>
     <skos:definition xml:lang="en">What the responsible human commands the A-User.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/HumanCommand.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HumanCommand.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/HumanCommand.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#Outcome">
     <rdfs:label xml:lang="en">Outcome</rdfs:label>
     <skos:definition xml:lang="en">How an AIM answered a Request of A-User Control.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PGM1/V1.0/pgm#Modulation">
     <rdfs:label xml:lang="en">Modulation</rdfs:label>

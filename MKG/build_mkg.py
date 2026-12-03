@@ -22,7 +22,7 @@ DI = os.path.dirname(ROOT)
 SCH = os.path.join(DI, 'Services', 'schemas')
 AI_ROOT = os.environ.get('MPAI_AI_ROOT') or os.path.join(os.path.dirname(DI), 'AI')   # a second tree, read for the standards that this one does not have
 AI_SCH = os.path.join(AI_ROOT, 'Services', 'schemas')
-SCHEMA_BASE = 'https://schemas.mpai.community/'
+SCHEMA_BASE = 'https://services.mpai.community/schemas/'
 GITHUB = 'https://github.com/leonardo-chiariglione/mpai-sw/blob/main/'
 
 MKG = Namespace('https://mpai.community/kg/vocab#')

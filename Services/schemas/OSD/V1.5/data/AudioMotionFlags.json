@@ -1,5 +1,5 @@
 { "$schema":                 "https://json-schema.org/draft/2020-12/schema",
-  "$id":                     "https://schemas.mpai.community/OSD/V1.5/data/AudioMotionFlags.json",
+  "$id":                     "https://services.mpai.community/schemas/OSD/V1.5/data/AudioMotionFlags.json",
   "title":                   "Audio Motion Flags V1.5",
   "description":             "Detected motion patterns of Audio Objects within an OSD-described space: classification of motion behaviour, confidence, optional motion vector and temporal window for each Audio Object.",
   "type":                    "object",
@@ -18,6 +18,6 @@
       "MotionVector":        { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" },
                                "description": "Optional 3D vector (dx, dy, dz) expressing relative motion in user-relative coordinates." },
 
-      "TemporalWindow":      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json", "description": "Temporal interval over which the motion classification was computed." } } } },
+      "TemporalWindow":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json", "description": "Temporal interval over which the motion classification was computed." } } } },
 
-    "Trace":                 { "$ref": "https://schemas.mpai.community/AIF/V3.0/data/Trace.json", "description": "AIF V3.0 trace information identifying provenance and timestamp." } } }
+    "Trace":                 { "$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/Trace.json", "description": "AIF V3.0 trace information identifying provenance and timestamp." } } }

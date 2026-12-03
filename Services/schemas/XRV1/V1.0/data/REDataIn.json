@@ -1,5 +1,5 @@
 { "$schema":                   "https://json-schema.org/draft/2020-12/schema",
-  "$id":                       "https://schemas.mpai.community/XRV1/V1.0/data/REDataIn.json",
+  "$id":                       "https://services.mpai.community/schemas/XRV1/V1.0/data/REDataIn.json",
   "title":                     "RE Data In V1.0",
   "type":                      "object",
   "additionalProperties":      false,
@@ -10,37 +10,37 @@
     "MInstanceID":             { "type": "string" },
     "UEnvironmentID":          { "type": "string" },
     "REDataInID":              { "type": "string" },
-    "REDataInTime":            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "REDataInTime":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "REDataIn":                { "type": "object", "additionalProperties": false, "properties": {
 
       "AudioObjects":          { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "properties": {
-        "AudioObjectTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-        "AudioObject":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/AudioObject.json" } },
+        "AudioObjectTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+        "AudioObject":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/AudioObject.json" } },
         "required":            ["AudioObjectTime", "AudioObject"] } },
 
       "3DModelObjects":        { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "properties": {
-        "3DModelObjectTime":   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-        "3DModelObject":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/3DModelObject.json" } },
+        "3DModelObjectTime":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+        "3DModelObject":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/3DModelObject.json" } },
         "required":            ["3DModelObjectTime", "3DModelObject"] } },
 
       "VisualObjects":         { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "properties": {
-        "VisualObjectTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-        "VisualObject":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/VisualObject.json" } },
+        "VisualObjectTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+        "VisualObject":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/VisualObject.json" } },
         "required":            ["VisualObjectTime", "VisualObject"] } },
 
       "MoCapObjects":          { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "properties": {
-        "MoCapObjectTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-        "MoCapObject":         { "$ref": "https://schemas.mpai.community/PAF/V1.6/data/MoCapObject.json" } },
+        "MoCapObjectTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+        "MoCapObject":         { "$ref": "https://services.mpai.community/schemas/PAF/V1.6/data/MoCapObject.json" } },
         "required":            ["MoCapObjectTime", "MoCapObject"] } },
 
       "LiDARObjects":          { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "properties": {
-        "LiDARObjectTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-        "LiDARObject":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/LiDARObject.json" } },
+        "LiDARObjectTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+        "LiDARObject":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/LiDARObject.json" } },
         "required":            ["LiDARObjectTime", "LiDARObject"] } },
 
       "BiometricDataSets":     { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "properties": {
-        "BiometricData":       { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json" } },
+        "BiometricData":       { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json" } },
         "required":            ["BiometricData"] } },
 
       "AppDataSets":           { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "properties": {
@@ -48,14 +48,14 @@
         "required":            ["AppData"] } },
 
       "ControlObjects":        { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "properties": {
-        "ControlObject":       { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/ControlObject.json" } },
+        "ControlObject":       { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/ControlObject.json" } },
         "required":            ["ControlObject"] } },
 
       "TimeCodes":             { "type": "array", "minItems": 0, "items": { "type": "object", "additionalProperties": false, "properties": {
-        "TimeCodeTime":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+        "TimeCodeTime":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
         "TimeCode":            { "type": "string" } },
         "required":            ["TimeCodeTime", "TimeCode"] } } } },
 
-    "DataXMData":              { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":              { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
 
     "DescrMetadata":           { "type": "string", "maxLength": 2048 } } }

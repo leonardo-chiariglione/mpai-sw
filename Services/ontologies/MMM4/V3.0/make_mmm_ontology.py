@@ -35,7 +35,7 @@ EXTNAME = {'odrl': 'ODRL', 'prov': 'PROV-O', 'dpv': 'DPV', 'sosa': 'SOSA', 'org'
 IMPORTED = ('osd', 'paf', 'mmc', 'cae')
 WEB = 'https://mpai.community/standards/mpai-mmm/tec/v3-0/'
 DEF, DT, PA = WEB + 'definitions/', WEB + 'data-types/', WEB + 'process-actions/'
-SCH = 'https://schemas.mpai.community/MMM4/V3.0/'
+SCH = 'https://services.mpai.community/schemas/MMM4/V3.0/'
 CHOICE = 'MPAI choice'
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'mmm-pages.json'), encoding='utf-8'))
@@ -69,7 +69,7 @@ for term, dfn in ROWS:
 OWNED_ITEMS = {'Basic Object': 'osd:BasicObject', 'Basic Scene Descriptors': 'osd:BasicSceneDescriptors', 'Basic Scene Geometry': 'osd:BasicSceneGeometry', 'Event Descriptors': 'osd:EventDescriptors',
                'Object': 'osd:Object', 'Orientation': 'osd:Orientation', 'Point of View': 'osd:PointOfView', 'Position': 'osd:Position', 'Scene Descriptors': 'osd:SceneDescriptors',
                'Scene Geometry': 'osd:SceneGeometry', 'Space-Time': 'osd:SpaceTime', 'Spatial Attitude': 'osd:SpatialAttitude', 'Time': 'osd:Time'}
-MMC = 'https://schemas.mpai.community/MMC/V2.5/data/'
+MMC = 'https://services.mpai.community/schemas/MMC/V2.5/data/'
 MMC_ITEMS = {'Personal Status': 'mmc:PersonalStatus', 'Cognitive State': 'mmc:CognitiveState', 'Emotion': 'mmc:Emotion', 'Social Attitude': 'mmc:SocialAttitude', 'Summary': 'mmc:Summary'}
 ACTION_ALIAS = {'MM-Anim': 'MM-Animate', 'MM-PropertyChange': 'Property Change', 'Change': 'Rights Change'}
 
@@ -343,7 +343,7 @@ PERCEPTION = {'3D Model Object': 'osd:ThreeDModelObject', '3D Model Event Descri
               'Speech Event Descriptors': 'osd:SpeechEventDescriptors', 'Speech Scene Descriptors': 'osd:SpeechSceneDescriptors', 'Speech Scene Geometry': 'osd:SpeechSceneGeometry',
               'Visual Object': 'osd:VisualObject', 'Visual Event Descriptors': 'osd:VisualEventDescriptors', 'Visual Scene Descriptors': 'osd:VisualSceneDescriptors',
               'Visual Scene Geometry': 'osd:VisualSceneGeometry', 'Audio Source': 'cae:AudioSource',
-              'Light Source': 'https://schemas.mpai.community/CVE/V1.0/data/LightSource.json', 'Acoustic Profile': 'cae:AcousticProfile',
+              'Light Source': 'https://services.mpai.community/schemas/CVE/V1.0/data/LightSource.json', 'Acoustic Profile': 'cae:AcousticProfile',
               'Perceptible Entity': 'osd:PerceptibleEntity', 'Text Object': 'osd:TextObject', 'Simple Time': 'osd:SimpleTime'}
 for k, v in PERCEPTION.items():
     if k not in {o[0] for o in OWNED}: OWNED.append((k, v, ''))

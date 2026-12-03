@@ -1,5 +1,5 @@
 { "$schema":               "https://json-schema.org/draft/2020-12/schema",
-  "$id":                   "https://schemas.mpai.community/AIF/V3.0/data/AIFMetadata.json",
+  "$id":                   "https://services.mpai.community/schemas/AIF/V3.0/data/AIFMetadata.json",
   "title":                 "AIF metadata V3.0",
   "type":                  "object",
   "required":              ["ImplementerID", "Version"],

@@ -19,7 +19,7 @@ WEB = 'https://mpai.community/standards/mpai-cui/cpp/v2-1/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
 RTX = DT + 'risk-taxonomy/'
 SRM, SRS, PRD = DT + 'secondary-risk-matrix/', DT + 'secondary-risk-statements/', DT + 'primary-risk-descriptors/'
-SCH = 'https://schemas.mpai.community/CUI1/V2.1/data/'
+SCH = 'https://services.mpai.community/schemas/CUI1/V2.1/data/'
 CHOICE = 'MPAI choice'
 XSD = 'http://www.w3.org/2001/XMLSchema#'
 

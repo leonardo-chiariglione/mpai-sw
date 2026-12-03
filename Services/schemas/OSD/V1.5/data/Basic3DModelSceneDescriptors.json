@@ -1,4 +1,4 @@
-{ "$id":                                    "https://schemas.mpai.community/OSD/V1.5/data/Basic3DModelSceneDescriptors.json",
+{ "$id":                                    "https://services.mpai.community/schemas/OSD/V1.5/data/Basic3DModelSceneDescriptors.json",
   "$schema":                                "https://json-schema.org/draft/2020-12/schema",
   "title":                                  "Basic 3D Model Scene Descriptors V1.5",
   "type":                                   "object",
@@ -10,35 +10,35 @@
     "MInstanceID":                          { "type": "string" },
     "UEnvironmentID":                       { "type": "string" },
     "Basic3DModelSceneDescriptorsID":       { "type": "string" },
-    "Basic3DModelSceneDescriptorsTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "Basic3DModelSceneDescriptorsTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
-    "UserPoV":                              { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json", "description": "Where the Scene is seen from." },
+    "UserPoV":                              { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json", "description": "Where the Scene is seen from." },
     "GravityValue":                         { "type": "number" },
-    "Basic3DModelSceneDescriptorsSpaceTime":{ "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "Basic3DModelSceneDescriptorsSpaceTime":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "3DModelObjectCount":                   { "type": "integer", "minimum": 0 },
 
     "Basic3DModelSceneDescriptors":         { "type": "array", "items": { "$anchor": "Basic3DModelSceneItem", "type": "object",
                                               "additionalProperties": false, "required": [ "3ObjectIDOr3Object" ],
                                               "properties": {
-      "3DModelObjectSpaceTime":             { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+      "3DModelObjectSpaceTime":             { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
       "3ObjectIDOr3Object":                 { "$ref": "#/$defs/ObjectIDOrObject" },
       "3DModelSceneEnrichment":             { "type": "array", "items": { "$ref": "#/$defs/3DModelSceneEnrichment" } },
-      "UserPoV":                            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json",
+      "UserPoV":                            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json",
                                               "description": "Where this member is seen from in this Scene; absent, the Scene's UserPoV applies." } } } },
 
-    "DataXMData":                           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                        { "type": "string", "maxLength": 2048 } },
 
   "$defs":                                  {
 
     "ObjectIDOrObject":                     { "type": "array", "minItems": 1, "maxItems": 1, "items": { "oneOf": [
-                                            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Basic3DModelObject.json" },
+                                            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Basic3DModelObject.json" },
                                             { "type": "string" } ] } },
 
     "3DModelSceneEnrichment":               { "type": "object", "additionalProperties": false, "properties": {
-      "EnrichmentTrace":                    { "$ref": "https://schemas.mpai.community/AIF/V3.0/data/Trace.json" },
-      "Depth":                              { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Depth.json" },
-      "OcclusionFlag":                      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/OcclusionFlag.json" },
-      "InteractionPotential":               { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/InteractionPotential.json" },
-      "SalienceScore":                      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SalienceScore.json" } } } } }
+      "EnrichmentTrace":                    { "$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/Trace.json" },
+      "Depth":                              { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Depth.json" },
+      "OcclusionFlag":                      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/OcclusionFlag.json" },
+      "InteractionPotential":               { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/InteractionPotential.json" },
+      "SalienceScore":                      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SalienceScore.json" } } } } }

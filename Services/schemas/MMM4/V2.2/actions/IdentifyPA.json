@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/MMM4/V2.2/actions/IdentifyPA.json",
+  "$id":                    "https://services.mpai.community/schemas/MMM4/V2.2/actions/IdentifyPA.json",
   "title":                  "IdentifyPA",
   "type":                   "object",
   "required":               [ "Header", "Time" ],
@@ -9,9 +9,9 @@
     "MInstanceID":          { "type": "string" },
     "UEnvironmentID":       { "type": "string" },
     "IdentifyPAID":         { "type": "string" },
-    "IdentifyPATime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "IdentifyPATime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
-    "Time":                 { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "Time":                 { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "IdentifyPARQ":         { "type": "object", "properties": {
       "RQ1":                { "type": "object", "properties": {
@@ -22,13 +22,13 @@
         "Qualifier":        { "type": "string" } } },
       "RQ3":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "With" },
-        "Rights":           { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Rights.json" } } },
+        "Rights":           { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rights.json" } } },
       "RQ4":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "At" },
         "ProcessID":        { "type": "string" } } },
       "RQ5":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "With" },
-        "SPM":              { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/ServicePricingModel.json" } } } } },
+        "SPM":              { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/ServicePricingModel.json" } } } } },
 
     "IdentifyPARS":         { "type": "object", "properties": {
       "RS1":                { "type": "object", "properties": {
@@ -36,7 +36,7 @@
         "ItemID":           { "type": "string" } } },
       "RS2":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "With" },
-        "Rights":           { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Rights.json" } } },
+        "Rights":           { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rights.json" } } },
       "RS3":                { "type": "object", "properties": {
         "Complement":       { "type": "string", "const": "With" },
         "PAStatus":         { "type": "array", "items": { "oneOf": [
@@ -46,7 +46,7 @@
           "Ack":            { "type": "string", "enum": [ "Ack" ] } } } ] } } } } } },
 
 
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } },
 
   "oneOf": [                { "required": [ "IdentifyPARQ" ], "not": { "required": [ "IdentifyPARS" ] } },

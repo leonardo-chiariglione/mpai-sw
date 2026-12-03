@@ -1,5 +1,5 @@
 { "$schema":                            "https://json-schema.org/draft/2020-12/schema",
-  "$id":                                "https://schemas.mpai.community/OSD/V1.5/data/BasicMultimodalObject.json",
+  "$id":                                "https://services.mpai.community/schemas/OSD/V1.5/data/BasicMultimodalObject.json",
   "title":                              "Basic Multimodal Object V1.5",
   "type":                               "object",
   "properties":                         {
@@ -8,17 +8,17 @@
     "MInstanceID":                      { "type": "string" },
     "UEnvironmentID":                   { "type": "string" },
     "BasicAudioVisualObjectID":         { "type": "string" },
-    "BasicAudioVisualObjectTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "BasicAudioVisualObjectTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "ParentObjects":                    { "type": "array", "items": { "type": "object", "properties": {
       "ParentObjectID":                 { "type": "string" },
-      "ParentObjectSpaceTime":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" } } } },
+      "ParentObjectSpaceTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" } } } },
 
     "ChildObjects":                     { "type": "array", "items": { "type": "object", "properties": {
       "ChildObjectID":                  { "type": "string" },
-      "ChildObjectSpaceTime":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" } } } },
+      "ChildObjectSpaceTime":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" } } } },
 
-    "BasicAudioVisualObjectSpaceTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "BasicAudioVisualObjectSpaceTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "BasicAudioVisualObjectData":       { "type": "array", "items": { "anyOf": [
                                         { "type": "object", "properties": {
@@ -33,11 +33,11 @@
 
       "PerceptStatus":                  { "type": "boolean" },
 
-      "AcousticProfile":                { "$ref": "https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json" },
+      "AcousticProfile":                { "$ref": "https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json" },
 
-      "BasicAudioVisualObjectIdentifier":{ "$ref": "https://schemas.mpai.community/OSD/V1.5/data/InstanceIdentifier.json" } } },
+      "BasicAudioVisualObjectIdentifier":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/InstanceIdentifier.json" } } },
 
-    "BasicAudioVisualDataQualifier":    { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/AudioVisualQualifier.json" },
+    "BasicAudioVisualDataQualifier":    { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/AudioVisualQualifier.json" },
 
-    "DataXMData":                       { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                       { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                    { "type": "string", "maxLength": 2048 } } }

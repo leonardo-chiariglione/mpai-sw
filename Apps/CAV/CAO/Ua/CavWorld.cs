@@ -14,8 +14,10 @@ using Mpai.Ua;
 
 namespace Mpai.Cav.Ua;
 
-// WHAT THE PASSENGER SAYS: a line, when the CAV has said something that contains the cue (a null cue: at the start), and not before After seconds of the drive.
-public sealed record PassengerLine(string? Cue, string Says, double After = 0);
+// WHAT THE PASSENGER SAYS: a line, when the CAV has said something that contains the cue (a null cue: at the start; an empty cue: anything the CAV says), and not before After
+// seconds of the drive; where Proposed, also not before the Autonomous Motion Subsystem has proposed Routes since the line before (its AMS Data say so: since 2026-11-28 the CAV
+// speaks only when spoken to, and the words of its answers are the language model's).
+public sealed record PassengerLine(string? Cue, string Says, double After = 0, bool Proposed = false);
 
 // THE WORLD OF A SIMULATED CAV, AS THE DEVICES OF ITS USER AGENT (CAV.orch). The workflow binds a device "Vehicle" to the sensors, the Responses and the commands of the vehicle, "Cabin" and "Hearing"
 // to the passenger, "Map" to the Offline Map, "Journal" to the decision of the Autonomous Motion Subsystem. It knows none of them but by name. Behind the devices is a simulation, stepped as the CAV
@@ -101,6 +103,13 @@ public sealed class CavWorld : IDisposable
     public double? MovedAt { get { lock (gate) return movedAt; } }
     public double OverLimit { get { lock (gate) return overLimit; } }
     public double? ArrivedAt { get { lock (gate) return arrivedAt; } }
+    // THE ARRIVAL ASKED (N-62, 2026-12-03): where set, once every line is said and the Autonomous Motion Subsystem has recorded the Route Arrived, the passenger asks it, and the end
+    // cue is looked for only in what the CAV says after it - the CAV does not tell the arrival unasked.
+    public string? ArrivalQuestion { get; init; }
+    // What Route Selection Planning decided, as the AMS Data record it ("Routes proposed: ...", "Route RTE0001: Executing", ...), with the time of the drive.
+    public IReadOnlyList<(double At, string What)> Decisions { get { lock (gate) return decisions.ToList(); } }
+    private readonly List<(double At, string What)> decisions = [];
+    private bool askedArrival;
 
     private static long Ms(JsonNode? simpleTime) =>
         simpleTime?["SimpleTimeData"]?[0]?["StartTime"] is JsonValue v ? v.TryGetValue<long>(out var l) ? l : v.TryGetValue<double>(out var d) ? (long)d : 0 : 0;
@@ -235,7 +244,11 @@ public sealed class CavWorld : IDisposable
         {
             var node = JsonNode.Parse(json);
             if (dataType == "MMC-HMD-V2.5") { lock (w.gate) w.dialogue.Add(node!); return Task.CompletedTask; }     // the record of the dialogue, from HCI Memory (2026-11-28)
-            lock (w.gate) { w.decision = node; w.decidedMs = Math.Max(w.decidedMs, Ms(node?["AMSDataTime"])); }
+            lock (w.gate)
+            {
+                w.decision = node; w.decidedMs = Math.Max(w.decidedMs, Ms(node?["AMSDataTime"]));
+                if ((string?)node?["DescrMetadata"] is { } what && what.StartsWith("Route Selection Planning. ", StringComparison.Ordinal)) w.decisions.Add((w.sim.Time, what["Route Selection Planning. ".Length..]));
+            }
             return Task.CompletedTask;
         }
         public async IAsyncEnumerable<(string DataType, string Json)> ReadAsync([EnumeratorCancellation] CancellationToken cancel) { await Task.Delay(-1, cancel); yield break; }
@@ -251,7 +264,11 @@ public sealed class CavWorld : IDisposable
             if (dataType == "OSD-BTO-V1.5")
             {
                 var text = MpaiJson.FromJson<BasicTextObject>(json)?.GetText() ?? "";
-                lock (w.gate) { w.said.Add((w.sim.Time, text)); if (w.endCue is not null && w.arrivedAt is null && text.Contains(w.endCue)) w.arrivedAt = w.sim.Time; }
+                lock (w.gate)
+                {
+                    w.said.Add((w.sim.Time, text));
+                    if (w.endCue is not null && w.arrivedAt is null && (w.ArrivalQuestion is null || w.askedArrival) && text.Contains(w.endCue, StringComparison.OrdinalIgnoreCase)) w.arrivedAt = w.sim.Time;
+                }
             }
             else if (dataType == "PAF-PAV-V1.6")
             {
@@ -268,16 +285,20 @@ public sealed class CavWorld : IDisposable
             yield return ("string", System.Text.Json.JsonSerializer.Serialize(w.MachineName));     // the name of the CAV, for the avatar that speaks for it
 
             // The passenger says a line when its cue is heard, and its time has come.
-            var next = 0; var seen = 0; var cued = false;
+            var next = 0; var seen = 0; var cued = false; var decidedBefore = 0;
+            double? arrivedDecided = null;
             while (!cancel.IsCancellationRequested && !w.finished.Task.IsCompleted)
             {
                 string? line = null; string? voice = null;
                 lock (w.gate)
                 {
+                    arrivedDecided ??= w.decisions.Where(d => d.What.EndsWith(": Arrived", StringComparison.Ordinal)).Select(d => (double?)d.At).FirstOrDefault();
+                    var proposed = next < w.lines.Length && (!w.lines[next].Proposed || w.decisions.Skip(decidedBefore).Any(d => d.What.StartsWith("Routes proposed", StringComparison.Ordinal)));
                     if (w.heard.TryDequeue(out var h)) { voice = h.Audio; w.spoke.Add((w.sim.Time, $"({h.Who} speaks)")); }
                     else {
-                    if (next < w.lines.Length && w.lines[next].Cue is null && w.sim.StepNumber >= 5) line = w.lines[next++].Says;
-                    else if (cued && next < w.lines.Length && w.sim.Time >= w.lines[next].After) { line = w.lines[next++].Says; cued = false; }
+                    if (next < w.lines.Length && w.lines[next].Cue is null && w.sim.StepNumber >= 5) { line = w.lines[next++].Says; decidedBefore = w.decisions.Count; }
+                    else if (cued && proposed && w.sim.Time >= w.lines[next].After) { line = w.lines[next++].Says; cued = false; decidedBefore = w.decisions.Count; }
+                    else if (next >= w.lines.Length && w.ArrivalQuestion is { } q && !w.askedArrival && arrivedDecided is { } at && w.sim.Time >= at + 2) { line = q; w.askedArrival = true; }
                     for (; seen < w.said.Count; seen++)
                         if (!cued && next < w.lines.Length && w.lines[next].Cue is { } cue && w.said[seen].Text.Contains(cue)) cued = true;
                     }

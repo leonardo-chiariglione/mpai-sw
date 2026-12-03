@@ -1,0 +1,80 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say bring in the violin on my right
+say bring in violin on my right
+say bring in the speech1 on my right
+say bring in speech1 on my right
+say bring in the violin on my left
+say bring in violin on my left
+say bring in the speech1 on my left
+say bring in speech1 on my left
+say bring in the violin in front of me
+say bring in violin in front of me
+say bring in the speech1 in front of me
+say bring in speech1 in front of me
+say bring in the violin behind me
+say bring in violin behind me
+say bring in the speech1 behind me
+say bring in speech1 behind me
+say bring in it on my right
+say on my right
+say bring in it on my left
+say on my left
+say bring in it in front of me
+say in front of me
+say bring in it behind me
+say behind me
+say bring in the violin to the right
+say bring in violin right
+say bring in the speech1 to the right
+say bring in speech1 right
+say bring in the violin to the left
+say bring in violin left
+say bring in the speech1 to the left
+say bring in speech1 left
+say bring in the violin to the forward
+say bring in violin forward
+say bring in the speech1 to the forward
+say bring in speech1 forward
+say bring in the violin to the back
+say bring in violin back
+say bring in the speech1 to the back
+say bring in speech1 back
+say bring in the violin to the up
+say bring in violin up
+say bring in the speech1 to the up
+say bring in speech1 up
+say bring in the violin to the down
+say bring in violin down
+say bring in the speech1 to the down
+say bring in speech1 down
+say bring in it to the right
+say right
+say bring in it to the left
+say left
+say bring in it to the forward
+say forward
+say bring in it to the back
+say back
+say bring in it to the up
+say up
+say bring in it to the down
+say down
+say place square room 4 metre by 3
+say place room 4 by 3
+say room is 4 metre by 3
+say room 4 by 3
+say set the room size of the room to 4 metre by 3 metre by 3 metre
+say set size 4 by 3 by 3
+say set the room size of the room to 4 metre by 3 metre
+say set size 4 by 3
+say set the room ceiling height to 3 metre
+say set height 3

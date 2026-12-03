@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/MMM4/V3.0/data/Validation.json",
+  "$id":                    "https://services.mpai.community/schemas/MMM4/V3.0/data/Validation.json",
   "title":                  "Validation V3.0", 
   "type":                   "object", 
   "properties":             {
@@ -7,15 +7,15 @@
     "Header":               { "type": "string", "const": "MMM-VLD-V3.0" },
     "MInstanceID":          { "type": "string" },
     "ValidationID":         { "type": "string" },
-    "ValidationTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "ValidationTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "ValidationRequest":    { "type": "object", "properties": {
 
       "ProcessID":          { "type": "string" },
 
-      "Rights":             { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Rights.json" } } },
+      "Rights":             { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" } } },
 
     "ValidationResponse":   { "type": "object", "properties": { "Confirmation": { "type": "boolean" } } },
 
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }

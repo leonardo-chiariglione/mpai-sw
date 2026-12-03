@@ -1,0 +1,1082 @@
+[
+ {
+  "rule": 98,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it is at x 1 metre and y 2 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", 0]}}}]}}}"
+ },
+ {
+  "rule": 98,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "x 1 y 2",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", 0]}}}]}}}"
+ },
+ {
+  "rule": 99,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it is at position 1 metre and 2 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", 0]}}}]}}}"
+ },
+ {
+  "rule": 99,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "move at 1 2",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", 0]}}}]}}}"
+ },
+ {
+  "rule": 100,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "turn the violin to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 100,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "turn violin 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 100,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "turn the speech1 to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 100,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "turn speech1 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 101,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "turn it to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 101,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "turn 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 102,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "make it face me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, 180]}}}]}}}"
+ },
+ {
+  "rule": 102,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "face me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, 180]}}}]}}}"
+ },
+ {
+  "rule": 103,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "make the violin face me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, 180]}}}]}}}"
+ },
+ {
+  "rule": 103,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "make violin face me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, 180]}}}]}}}"
+ },
+ {
+  "rule": 103,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "make the speech1 face me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, 180]}}}]}}}"
+ },
+ {
+  "rule": 103,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "make speech1 face me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, 180]}}}]}}}"
+ },
+ {
+  "rule": 123,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "raise it up by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 123,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 124,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "lower it down by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 124,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 125,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "raise the violin up by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 125,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "raise violin 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 125,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "raise the speech1 up by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 125,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "raise speech1 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 126,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "lower the violin down by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 126,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "lower violin 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 126,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "lower the speech1 down by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 126,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "lower speech1 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 127,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "bring it closer to me by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 127,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "closer 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 128,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "bring it farther away to me by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 128,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "farther 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 129,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring the violin closer to me by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 129,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring violin closer 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 129,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring the speech1 closer to me by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 129,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring speech1 closer 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 130,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring the violin farther away to me by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 130,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring violin farther 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 130,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring the speech1 farther away to me by 1 a metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 130,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring speech1 farther 1",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 131,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin on my right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 131,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin on my right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 131,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 on my right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 131,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 on my right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 132,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin on my left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 132,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin on my left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 132,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 on my left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 132,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 on my left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 133,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin in front of me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 133,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin in front of me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 133,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 in front of me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 133,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 in front of me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 134,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin behind me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 134,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin behind me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 134,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 behind me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 134,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 behind me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 143,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it on my right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 143,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "on my right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 144,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it on my left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 144,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "on my left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 145,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it in front of me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 145,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "in front of me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 146,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it behind me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 146,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "behind me",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 147,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin to the right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 147,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 147,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 to the right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 147,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 148,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin to the left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 148,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 148,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 to the left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 148,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 149,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin to the forward",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 149,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin forward",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 149,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 to the forward",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 149,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 forward",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 150,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin to the back",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 150,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin back",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 150,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 to the back",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 150,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 back",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 151,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin to the up",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 151,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin up",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 151,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 to the up",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 151,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 up",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 152,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the violin to the down",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 152,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in violin down",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 152,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "bring in the speech1 to the down",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 152,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "bring in speech1 down",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 165,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it to the right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 165,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "right",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 166,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it to the left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 166,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "left",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 167,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it to the forward",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 167,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "forward",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 168,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it to the back",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 168,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "back",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 169,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it to the up",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 169,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "up",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 170,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "full",
+  "sentence": "move it to the down",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 170,
+  "group": "MovedObjects",
+  "kind": "none",
+  "names": "Newest",
+  "form": "short",
+  "sentence": "down",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 175,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the position of the violin to x 1 metre and y 2 metre and z 0 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 175,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set position of violin x 1 y 2 z 0",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 175,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the position of the speech1 to x 1 metre and y 2 metre and z 0 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 175,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set position of speech1 x 1 y 2 z 0",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 176,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the violin's position to x 1 metre and y 2 metre and z 0 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 176,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "violin's position x 1 y 2 z 0",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 176,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the speech1's position to x 1 metre and y 2 metre and z 0 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 176,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "speech1's position x 1 y 2 z 0",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 177,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the position of the violin to 1 and 2 and 0 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 177,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set position of violin 1 2 0",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 177,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the position of the speech1 to 1 and 2 and 0 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 177,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set position of speech1 1 2 0",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 178,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the violin's position to 1 and 2 and 0 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 178,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "violin's position 1 2 0",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 178,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the speech1's position to 1 and 2 and 0 metre",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 178,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "speech1's position 1 2 0",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Position\": {\"CartPosition\": [\"{x}\", \"{y}\", \"{z}\"]}}}]}}}"
+ },
+ {
+  "rule": 179,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the orientation of the violin to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 179,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set orientation of violin 90",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 179,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the orientation of the speech1 to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 179,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set orientation of speech1 90",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ }
+]

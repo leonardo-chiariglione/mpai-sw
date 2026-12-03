@@ -1,5 +1,5 @@
 { "$schema":                    "https://json-schema.org/draft/2020-12/schema",
-  "$id":                        "https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json",
+  "$id":                        "https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json",
   "title":                      "Fault Detection Report V3.0",
   "description":                "Report emitted by host M-Instance A to notify M-Instance B that B's Process infringed A's Rules.",
   "type":                       "object",
@@ -33,16 +33,16 @@
                                 { "type": "string", "enum": ["low","medium","high"] } ] },
 
     "Time":                     { "description": "A time interval; StartTime is required, EndTime optional.",
-                                  "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+                                  "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
-    "ReportCreationTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-    "SuspectedActionWindow":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "ReportCreationTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "SuspectedActionWindow":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "RuleContext":              { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false,
                                   "required": ["RuleSetId"], "properties": {
       "RuleSetId":              { "type": "string" },
       "RuleVersionId":          { "type": "string" },
-      "EffectiveTime":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } } },
+      "EffectiveTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } } },
 
     "Evidence":                 { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["type","id"],
                                   "properties": { "type": { "type": "string", "enum": [ "activity","item","provenance","process","transaction","other" ] },
@@ -67,5 +67,5 @@
 
     "Signature":                { "type": "string", "description": "Detached JWS/COSE or reference to Signature Item." },
 
-    "DataXMData":               { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } } }

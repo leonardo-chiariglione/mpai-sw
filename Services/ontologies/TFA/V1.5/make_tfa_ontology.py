@@ -24,7 +24,7 @@ EXTWEB = {'osd': ('MPAI-OSD', 'https://mpai.community/standards/mpai-osd/v1-5/on
           'dcterms': ('DCMI Terms', 'https://www.dublincore.org/specifications/dublin-core/dcmi-terms/')}
 WEB = 'https://mpai.community/standards/mpai-tfa/v1-5/'
 DT, DEF, SCOPE = WEB + 'data-types/', WEB + 'definitions/', WEB + 'scope/'
-SCH = 'https://schemas.mpai.community/TFA/V1.5/'
+SCH = 'https://services.mpai.community/schemas/TFA/V1.5/'
 SD = os.path.join(ROOT, 'Services', 'schemas', 'TFA', 'V1.5')
 CHOICE = 'MPAI choice'
 

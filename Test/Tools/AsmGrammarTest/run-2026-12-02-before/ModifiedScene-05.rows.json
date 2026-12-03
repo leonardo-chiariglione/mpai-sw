@@ -1,0 +1,1082 @@
+[
+ {
+  "rule": 444,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover west wall with carpet",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"carpet\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.02}, {\"Frequen"
+ },
+ {
+  "rule": 445,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the curtain surface from the west wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\"}]}}}}"
+ },
+ {
+  "rule": 445,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove curtain from west wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\"}]}}}}"
+ },
+ {
+  "rule": 446,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the curtain surface off the west wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\"}]}}}}"
+ },
+ {
+  "rule": 446,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take curtain off west wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\"}]}}}}"
+ },
+ {
+  "rule": 447,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the west wall west material to made of the curtain surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"curtain\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.07}, {\"Freque"
+ },
+ {
+  "rule": 447,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "west wall curtain",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"curtain\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.07}, {\"Freque"
+ },
+ {
+  "rule": 448,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the west wall west with the curtain",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"curtain\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.07}, {\"Freque"
+ },
+ {
+  "rule": 448,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover west wall with curtain",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"curtain\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.07}, {\"Freque"
+ },
+ {
+  "rule": 449,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the foam surface from the west wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\"}]}}}}"
+ },
+ {
+  "rule": 449,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove foam from west wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\"}]}}}}"
+ },
+ {
+  "rule": 450,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the foam surface off the west wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\"}]}}}}"
+ },
+ {
+  "rule": 450,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take foam off west wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\"}]}}}}"
+ },
+ {
+  "rule": 451,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the west wall west material to made of the foam surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"foam\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.2}, {\"FrequencyH"
+ },
+ {
+  "rule": 451,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "west wall foam",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"foam\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.2}, {\"FrequencyH"
+ },
+ {
+  "rule": 452,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the west wall west with the foam",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"foam\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.2}, {\"FrequencyH"
+ },
+ {
+  "rule": 452,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover west wall with foam",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"foam\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.2}, {\"FrequencyH"
+ },
+ {
+  "rule": 453,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the west wall west surface absorption to 90",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"west wall absorbing\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 1000, \"Fraction\": \"{"
+ },
+ {
+  "rule": 453,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "west wall absorption 0.3",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Left\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"west wall absorbing\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 1000, \"Fraction\": \"{"
+ },
+ {
+  "rule": 454,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the concrete surface from the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 454,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove concrete from east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 455,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the concrete surface off the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 455,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take concrete off east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 456,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the east wall west material to made of the concrete surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"concrete\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.01}, {\"Freq"
+ },
+ {
+  "rule": 456,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "east wall concrete",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"concrete\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.01}, {\"Freq"
+ },
+ {
+  "rule": 457,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the east wall west with the concrete",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"concrete\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.01}, {\"Freq"
+ },
+ {
+  "rule": 457,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover east wall with concrete",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"concrete\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.01}, {\"Freq"
+ },
+ {
+  "rule": 458,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the brick surface from the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 458,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove brick from east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 459,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the brick surface off the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 459,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take brick off east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 460,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the east wall west material to made of the brick surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"brick\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.03}, {\"Frequen"
+ },
+ {
+  "rule": 460,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "east wall brick",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"brick\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.03}, {\"Frequen"
+ },
+ {
+  "rule": 461,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the east wall west with the brick",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"brick\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.03}, {\"Frequen"
+ },
+ {
+  "rule": 461,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover east wall with brick",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"brick\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.03}, {\"Frequen"
+ },
+ {
+  "rule": 462,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the plaster surface from the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 462,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove plaster from east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 463,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the plaster surface off the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 463,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take plaster off east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 464,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the east wall west material to made of the plaster surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"plaster\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.29}, {\"Frequ"
+ },
+ {
+  "rule": 464,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "east wall plaster",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"plaster\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.29}, {\"Frequ"
+ },
+ {
+  "rule": 465,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the east wall west with the plaster",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"plaster\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.29}, {\"Frequ"
+ },
+ {
+  "rule": 465,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover east wall with plaster",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"plaster\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.29}, {\"Frequ"
+ },
+ {
+  "rule": 466,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the glass surface from the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 466,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove glass from east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 467,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the glass surface off the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 467,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take glass off east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 468,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the east wall west material to made of the glass surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"glass\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.35}, {\"Frequen"
+ },
+ {
+  "rule": 468,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "east wall glass",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"glass\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.35}, {\"Frequen"
+ },
+ {
+  "rule": 469,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the east wall west with the glass",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"glass\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.35}, {\"Frequen"
+ },
+ {
+  "rule": 469,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover east wall with glass",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"glass\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.35}, {\"Frequen"
+ },
+ {
+  "rule": 470,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the wood surface from the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 470,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove wood from east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 471,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the wood surface off the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 471,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take wood off east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 472,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the east wall west material to made of the wood surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"wood\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.15}, {\"Frequenc"
+ },
+ {
+  "rule": 472,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "east wall wood",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"wood\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.15}, {\"Frequenc"
+ },
+ {
+  "rule": 473,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the east wall west with the wood",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"wood\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.15}, {\"Frequenc"
+ },
+ {
+  "rule": 473,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover east wall with wood",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"wood\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.15}, {\"Frequenc"
+ },
+ {
+  "rule": 474,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the carpet surface from the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 474,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove carpet from east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 475,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the carpet surface off the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 475,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take carpet off east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 476,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the east wall west material to made of the carpet surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"carpet\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.02}, {\"Freque"
+ },
+ {
+  "rule": 476,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "east wall carpet",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"carpet\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.02}, {\"Freque"
+ },
+ {
+  "rule": 477,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the east wall west with the carpet",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"carpet\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.02}, {\"Freque"
+ },
+ {
+  "rule": 477,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover east wall with carpet",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"carpet\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.02}, {\"Freque"
+ },
+ {
+  "rule": 478,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the curtain surface from the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 478,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove curtain from east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 479,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the curtain surface off the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 479,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take curtain off east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 480,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the east wall west material to made of the curtain surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"curtain\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.07}, {\"Frequ"
+ },
+ {
+  "rule": 480,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "east wall curtain",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"curtain\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.07}, {\"Frequ"
+ },
+ {
+  "rule": 481,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the east wall west with the curtain",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"curtain\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.07}, {\"Frequ"
+ },
+ {
+  "rule": 481,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover east wall with curtain",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"curtain\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.07}, {\"Frequ"
+ },
+ {
+  "rule": 482,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the foam surface from the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 482,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove foam from east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 483,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the foam surface off the east wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 483,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take foam off east wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\"}]}}}}"
+ },
+ {
+  "rule": 484,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the east wall west material to made of the foam surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"foam\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.2}, {\"Frequency"
+ },
+ {
+  "rule": 484,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "east wall foam",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"foam\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.2}, {\"Frequency"
+ },
+ {
+  "rule": 485,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the east wall west with the foam",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"foam\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.2}, {\"Frequency"
+ },
+ {
+  "rule": 485,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover east wall with foam",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"foam\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.2}, {\"Frequency"
+ },
+ {
+  "rule": 486,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the east wall west surface absorption to 90",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"east wall absorbing\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 1000, \"Fraction\": \""
+ },
+ {
+  "rule": 486,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "east wall absorption 0.3",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Right\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"east wall absorbing\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 1000, \"Fraction\": \""
+ },
+ {
+  "rule": 487,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the concrete surface from the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 487,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove concrete from north wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 488,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the concrete surface off the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 488,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take concrete off north wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 489,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the north wall west material to made of the concrete surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"concrete\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.01}, {\"Freq"
+ },
+ {
+  "rule": 489,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "north wall concrete",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"concrete\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.01}, {\"Freq"
+ },
+ {
+  "rule": 490,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the north wall west with the concrete",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"concrete\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.01}, {\"Freq"
+ },
+ {
+  "rule": 490,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover north wall with concrete",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"concrete\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.01}, {\"Freq"
+ },
+ {
+  "rule": 491,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the brick surface from the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 491,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove brick from north wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 492,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the brick surface off the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 492,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take brick off north wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 493,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the north wall west material to made of the brick surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"brick\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.03}, {\"Frequen"
+ },
+ {
+  "rule": 493,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "north wall brick",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"brick\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.03}, {\"Frequen"
+ },
+ {
+  "rule": 494,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the north wall west with the brick",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"brick\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.03}, {\"Frequen"
+ },
+ {
+  "rule": 494,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover north wall with brick",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"brick\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.03}, {\"Frequen"
+ },
+ {
+  "rule": 495,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the plaster surface from the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 495,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove plaster from north wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 496,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the plaster surface off the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 496,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take plaster off north wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 497,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the north wall west material to made of the plaster surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"plaster\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.29}, {\"Frequ"
+ },
+ {
+  "rule": 497,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "north wall plaster",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"plaster\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.29}, {\"Frequ"
+ },
+ {
+  "rule": 498,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the north wall west with the plaster",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"plaster\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.29}, {\"Frequ"
+ },
+ {
+  "rule": 498,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover north wall with plaster",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"plaster\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.29}, {\"Frequ"
+ },
+ {
+  "rule": 499,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the glass surface from the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 499,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove glass from north wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 500,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the glass surface off the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 500,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "take glass off north wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 501,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "set the north wall west material to made of the glass surface",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"glass\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.35}, {\"Frequen"
+ },
+ {
+  "rule": 501,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "north wall glass",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"glass\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.35}, {\"Frequen"
+ },
+ {
+  "rule": 502,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "cover the north wall west with the glass",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"glass\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.35}, {\"Frequen"
+ },
+ {
+  "rule": 502,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "cover north wall with glass",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\", \"MaterialIDOrMaterial\": [{\"Header\": \"OSD-MTR-V1.5\", \"MaterialID\": \"glass\", \"Acoustic\": {\"Absorption\": [{\"FrequencyHz\": 125, \"Fraction\": 0.35}, {\"Frequen"
+ },
+ {
+  "rule": 503,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "remove the wood surface from the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 503,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "remove wood from north wall",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ },
+ {
+  "rule": 504,
+  "group": "ModifiedScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "take the wood surface off the north wall west",
+  "command": "{\"UserCommandRQ\": {\"ModifiedScene\": {\"AcousticProfile\": {\"AcousticProfileID\": \"walls\", \"Walls\": [{\"RightParallelepipedID\": \"room\", \"Face\": \"Front\"}]}}}}"
+ }
+]

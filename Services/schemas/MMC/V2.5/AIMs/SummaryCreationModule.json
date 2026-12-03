@@ -1,6 +1,6 @@
 { "$schema":          "https://json-schema.org/draft/2020-12/schema",
-  "$comment":         "https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json",
-  "$id":              "https://schemas.mpai.community/MMC/V2.5/AIMs/SummaryCreationModule.json",
+  "$comment":         "https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json",
+  "$id":              "https://services.mpai.community/schemas/MMC/V2.5/AIMs/SummaryCreationModule.json",
   "title":            "Summary Creation Module V2.5",
 
   "Identifier":       {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */"},

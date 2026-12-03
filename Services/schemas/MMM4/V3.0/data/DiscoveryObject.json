@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/MMM4/V3.0/data/DiscoveryObject.json",
+  "$id":                  "https://services.mpai.community/schemas/MMM4/V3.0/data/DiscoveryObject.json",
   "title":                "Discovery Object V3.0",
   "type":                 "object",
   "properties":           {
@@ -8,7 +8,7 @@
     "MInstanceID":        { "type": "string" },
     "MEnvironmentID":     { "type": "string" },
     "DiscoveryObjectID":  { "type": "string" },
-    "DiscoveryObjectTime":{ "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "DiscoveryObjectTime":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "DiscoveryObjectData":{ "type": "array", "items": { "anyOf": [
                           { "type": "object", "properties": {
@@ -19,8 +19,8 @@
                           { "type": "object", "properties": {
       "DataID":           { "type": "string" } } } ] } },
 
-    "DiscoveryQualifier": { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/DiscoveryQualifier.json" }, 
+    "DiscoveryQualifier": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/DiscoveryQualifier.json" }, 
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }
 

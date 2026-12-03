@@ -27,7 +27,7 @@ EXTWEB = {'aif': ('MPAI-AIF', 'https://mpai.community/standards/mpai-aif/v3-0/on
 WEB = 'https://mpai.community/standards/mpai-hmc/v2-2/'
 DEF, DT, AIM, PRF = WEB + 'definitions/', WEB + 'data-types/', WEB + 'ai-modules/', WEB + 'profiles/'
 CEC = AIM + 'communicating-entities-in-context/'
-SCH = 'https://schemas.mpai.community/HMC/V2.2/'
+SCH = 'https://services.mpai.community/schemas/HMC/V2.2/'
 CHOICE = 'MPAI choice'
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'hmc-pages.json'), encoding='utf-8'))

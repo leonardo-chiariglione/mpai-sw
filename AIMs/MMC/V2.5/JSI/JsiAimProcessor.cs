@@ -281,7 +281,7 @@ public sealed class JsiAimProcessor : IAimProcessor
         if (request.Length < 6 || mine.Count == 0) return null;
         string? best = null; var score = 0.0;
         foreach (var shortcut in (guide.Root["Shortcuts"] as JsonArray)?.OfType<JsonObject>() ?? [])
-            foreach (var phrase in (shortcut["Phrases"] as JsonArray)?.Select(x => (string?)x).OfType<string>() ?? [])
+            foreach (var phrase in (shortcut["Phrases"] as JsonArray)?.Select(x => (string?)x).OfType<string>().Select(p => p.TrimStart('^')) ?? [])
             {
                 var theirs = Pairs(phrase);
                 var dice = 2.0 * mine.Intersect(theirs).Count() / (mine.Count + theirs.Count);
@@ -348,6 +348,15 @@ public sealed class JsiAimProcessor : IAimProcessor
         if (!HasApplication)
             return (null, "No command was formed: this JSON Interface has no application to serve (its Access names no schemas and no guide).");
         var guide = _guide!;
+
+        // ALL THE PROPERTIES OF A SOUND (N-67, "give the properties of music1"): the listing of the scene is asked for and every property of that sound is said, one line each; a sentence
+        // that is a shortcut of the application ("list the properties of the room") keeps its meaning.
+        if (_configuration.UsesGrammar && guide.ShortcutFor(text) is null && PropertyQuestions.MatchAll(text, guide, _state) is { } everything
+            && SceneListingCommand(guide) is { } listingAll && IdOf(listingAll) is { Length: > 0 } allId)
+        {
+            _propertyAsks[allId] = everything; _requestOf[allId] = text;
+            return (listingAll, null);
+        }
 
         // A QUESTION ABOUT A PROPERTY of a member of the scene ("what is the duration of clip777?"): the application is asked for the listing of its scene and the one fact asked for is said.
         if (_configuration.UsesGrammar && PropertyQuestions.Match(text, guide, _state) is { } property && SceneListingCommand(guide) is { } listing && IdOf(listing) is { Length: > 0 } askedId)

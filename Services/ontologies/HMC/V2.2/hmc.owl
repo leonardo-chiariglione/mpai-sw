@@ -20,7 +20,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/multimodal-scene-integration-and-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>HMC-SID</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/AIMs/MultimodalSceneIntegrationAndDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/HMC/V2.2/AIMs/MultimodalSceneIntegrationAndDescription.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#EntityAndContextUnderstanding">
     <rdfs:label xml:lang="en">Entity and Context Understanding</rdfs:label>
@@ -28,7 +28,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/entity-and-context-understanding/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>HMC-ECU</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/AIMs/EntityAndContextUnderstanding.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/HMC/V2.2/AIMs/EntityAndContextUnderstanding.json"/>
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#AutomaticSpeechRecognition"/>
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioInstanceIdentification"/>
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#NaturalLanguageUnderstanding"/>
@@ -218,7 +218,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/ai-modules/communicating-entities-in-context/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>HMC-CEC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/AIMs/CommunicatingEntitiesInContext.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/HMC/V2.2/AIMs/CommunicatingEntitiesInContext.json"/>
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#TextAndSpeechTranslation"/>
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#EntityDialogueProcessing"/>
     <dcterms:hasPart rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#TextToTextTranslation"/>
@@ -318,7 +318,7 @@
     <skos:definition xml:lang="en">A Profile of HMC-CEC: the processing capabilities of an implementation, expressed as Attributes and Sub-Attributes added to (NUL+) or removed from (ALL-) the full set, as the Regular Expression of the Profiles page specifies.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
     <skos:notation>HMC-PRF</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#Machine">
     <rdfs:label xml:lang="en">Machine</rdfs:label>
@@ -330,19 +330,19 @@
     <rdfs:label xml:lang="en">Processing Capability</rdfs:label>
     <skos:definition xml:lang="en">One of the six groups of processing capabilities on which the HMC-CEC Profiles are based.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSSAttribute">
     <rdfs:label xml:lang="en">Profile SS-Attribute</rdfs:label>
     <skos:definition xml:lang="en">A second-level Sub-Attribute of the PAF Sub-Attribute of Multimodal Scene.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileSubAttribute">
     <rdfs:label xml:lang="en">Profile Sub-Attribute</rdfs:label>
     <skos:definition xml:lang="en">A Sub-Attribute (S-Attribute) of an Attribute: two characters for the medium followed by O for Object, or a Portable Avatar or Space.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#CommunicationItem">
     <rdfs:label xml:lang="en">Communication Item</rdfs:label>
@@ -359,12 +359,12 @@
     <rdfs:label xml:lang="en">Profile Attribute</rdfs:label>
     <skos:definition xml:lang="en">An Attribute of the HMC-CEC Profiles.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/HMC/V2.2/hmc#ProfileBase">
     <rdfs:label xml:lang="en">Profile Base</rdfs:label>
     <skos:definition xml:lang="en">Where a Profile starts from: all capabilities, from which Attributes are removed, or none, to which Attributes are added.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-hmc/v2-2/profiles/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/HMC/V2.2/data/CECProfiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/HMC/V2.2/data/CECProfiles.json"/>
   </owl:Class>
 </rdf:RDF>

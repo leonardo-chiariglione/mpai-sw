@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/CAV2/V2.0/data/TrafficRules.json",
+  "$id":                          "https://services.mpai.community/schemas/CAV2/V2.0/data/TrafficRules.json",
   "title":                        "Traffic Rules V2.0",
   "description":                  "The traffic rules that apply in a U-Environment: the rules of the road of Chapter II of the Convention on Road Traffic (Vienna, 1968), the parameters the Convention leaves to the Contracting Party where the CAV drives, and the road signs and signals (Convention on Road Signs and Signals, Vienna, 1968) with what they require.",
   "type":                         "object",
@@ -11,7 +11,7 @@
     "MInstanceID":                { "type": "string" },
     "UEnvironmentID":             { "type": "string" },
     "TrafficRulesID":             { "type": "string" },
-    "TrafficRulesTime":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "TrafficRulesTime":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "Sources":                    { "description": "The instruments the rules and signs are taken from, with the text used and the amendments included or not.",
                                     "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Source" } },
@@ -35,7 +35,7 @@
     "Signs":                      { "description": "The road signs and signals, and what each requires.",
                                     "type": "array", "items": { "$ref": "#/$defs/Sign" } },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                     "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Traffic Rules instance in a trusted data exchange context." },
     "DescrMetadata":              { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Traffic Rules instance (plain text, max 2048 characters)." } },
 

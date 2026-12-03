@@ -1,5 +1,5 @@
 { "$schema":          "https://json-schema.org/draft/2020-12/schema",
-  "$id":              "https://schemas.mpai.community/MMC/V2.5/data/Motivation.json",
+  "$id":              "https://services.mpai.community/schemas/MMC/V2.5/data/Motivation.json",
   "title":            "Motivation V2.5",
   "description":      "Encodes inferred goal orientation or drive behind user behavior.",
   "type":             "object",
@@ -10,7 +10,7 @@
     "MInstanceID":    { "type": "string" },
     "UEnvironmentID": { "type": "string" },
     "MotivationID":   { "type": "string" },
-    "MotivationTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "MotivationTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "ID":             { "type": "string" },
 
@@ -40,5 +40,5 @@
 
     "Confidence":     { "type": "number", "minimum": 0.0, "maximum": 1.0 },
 
-    "DataXMData":     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":  { "type": "string", "maxLength": 2048 } } }

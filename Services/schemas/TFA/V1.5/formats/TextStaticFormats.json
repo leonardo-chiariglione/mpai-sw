@@ -1,5 +1,5 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id":   "https://schemas.mpai.community/TFA/V1.5/formats/TextStaticFormats.json",
+    "$id":   "https://services.mpai.community/schemas/TFA/V1.5/formats/TextStaticFormats.json",
     "title":  "Text Static Formats V1.5",
     "type":  "string",
     "enum":  [ "ASCII", "ISO/IEC 646", "ISOIEC 8859-1", "ISOIEC 8859-2", "ISOIEC 8859-3", "ISOIEC 8859-4", "ISOIEC 8859-5", "ISOIEC 8859-6",

@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/PGM1/V1.0/data/BKNPRC.json",
+  "$id":                          "https://services.mpai.community/schemas/PGM1/V1.0/data/BKNPRC.json",
   "title":                        "BKN-PRC V1.0",
   "description":                  "The Data Type exchanged between Basic Knowledge and Prompt Creation through the Model Context Protocol, during the dialogue that the PC Prompt opens. It has two modes, told apart by Mode: Request (RQ), sent by Basic Knowledge, that asks for additional context or a clarification, and Response (RS), sent by Prompt Creation, that returns a more complete or different representation of the understanding of the context. The exchanges of one dialogue are told apart by TurnIndex within the DialogID.",
   "type":                         "object",
@@ -14,7 +14,7 @@
     "UEnvironment":               { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                  { "type": "string", "description": "Identifier of the A-User session." },
     "QueryID":                    { "type": "string", "description": "Identifier of this Request or Response." },
-    "QueryTime":                  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "QueryTime":                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "RequestID":                  { "type": "string", "description": "Response only. ID of the Request this Response answers." },
     "DialogID":                   { "type": "string", "description": "Identifier of the dialogue (the Model Context Protocol session) to which the exchange belongs." },
     "TurnIndex":                  { "type": "integer", "minimum": 0, "description": "Ordinal position of the exchange in the dialogue, starting from 0. A Response has the TurnIndex of its Request." },
@@ -26,7 +26,7 @@
     "Outcome":                    { "type": "string", "enum": [ "answered", "partially_answered", "not_answered" ], "description": "Response only. The outcome." },
     "Representation":             { "type": "object", "additionalProperties": false, "description": "Response only. A more complete or different representation of the understanding of the context, as appropriate to the Kind of the Request.", "properties": {
       "Text":                     { "type": "string" },
-      "Intent":                   { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/Intent.json" },
+      "Intent":                   { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Intent.json" },
       "Propositions":             { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "Subject", "Predicate" ], "properties": {
         "Subject":                { "type": "string" },
         "Predicate":              { "type": "string" },
@@ -56,5 +56,5 @@
         "Rules":                  { "type": "array", "items": { "type": "string" }, "description": "Rules of the M-Instance that apply." },
         "Affordances":            { "type": "array", "items": { "type": "string" }, "description": "Affordances of the Space, obtained from Domain Access." } } } } },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":              { "type": "string", "maxLength": 2048 } } }

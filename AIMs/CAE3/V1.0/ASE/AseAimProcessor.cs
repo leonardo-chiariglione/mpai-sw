@@ -252,7 +252,11 @@ public sealed class AseAimProcessor : IAimProcessor
             {
                 try
                 {
-                    if (_ase.Profiles.Delete(kept)) report.Done("DeletedObjects", kept);
+                    // A PROFILE A SCENE USES (N-69): not deleted without saying so - the Scene keeps its acoustics either way, but the name would be gone from the list.
+                    if (_ase.ScenesUsingProfile(kept) is { Count: > 0 } users)
+                        report.Failed("DeletedObjects", kept, users.Count == 1 ? $"the scene {users[0]} uses it: give it other acoustics first (apply another acoustic profile), then delete {kept}"
+                                         : $"the scenes {string.Join(", ", users)} use it: give them other acoustics first (apply another acoustic profile), then delete {kept}");
+                    else if (_ase.Profiles.Delete(kept)) report.Done("DeletedObjects", kept);
                     else report.Failed("DeletedObjects", kept, "the Module keeps no Acoustic Profile of that name");
                 }
                 catch (UnauthorizedAccessException refused) { report.Failed("DeletedObjects", kept, refused.Message); }
@@ -349,16 +353,33 @@ public sealed class AseAimProcessor : IAimProcessor
             }
 
         // The acoustics of the Scene: its Acoustic Profile, as given.
+        // THE NAME OF THE PROFILE (N-69, 2026-12-03): a property of the room set with the identifier RoomPlaceholder ("Room", what the grammar of ASM gives) goes to the profile the Scene
+        // has, under its name, or - the Scene having none - to a new one that ASM names "Room 1", "Room 2" ... (before, it was named after the first property set: "walls"). A profile given
+        // with an identifier and nothing else NAMES the Scene's profile ("call the acoustic profile Hall"): the name is taken only if no other kept profile has it (said, not taken silently),
+        // and the profile kept under the old name goes, unless another Scene uses it. The answer says the name (ResultID).
         if (data.ModifiedScene?.AcousticProfile is { } acoustics)
         {
-            var toApply = acoustics.Reference ? _ase.Profiles.Get(acoustics.AcousticProfileID) : acoustics;
-            if (toApply is null) report.Failed("ModifiedScene", N(_open), $"the Module keeps no Acoustic Profile named \"{acoustics.AcousticProfileID}\"");
+            var current = _open is null ? null : _ase.AcousticProfileOf(_open)?.AcousticProfileID;
+            var naming = !acoustics.Reference && !HasProperties(acoustics);
+            var named = (acoustics.AcousticProfileID ?? "").Trim();
+            if (!acoustics.Reference && !naming && string.Equals(named, RoomPlaceholder, StringComparison.Ordinal) && _open is not null)
+                acoustics = WithId(acoustics, current ?? _ase.NextRoomName());
+            if (naming && named.Length > 0 && !string.Equals(named, current, StringComparison.Ordinal) && _ase.Profiles.Get(named) is not null)
+                report.Failed("ModifiedScene", N(_open), $"an Acoustic Profile named \"{named}\" is kept already: say another name");
             else
             {
-                _open = _ase.SetBasicSceneAcousticProfile(_open, toApply).AssetId;
-                // A profile given in full is kept under its identifier - as the Scene now has it, with what the Scene had and the profile did not state.
-                if (!acoustics.Reference && _ase.AcousticProfileOf(_open) is { } now) _ase.Profiles.Keep(now);
-                report.Done("ModifiedScene", N(_open), N(_open));
+                var toApply = acoustics.Reference ? _ase.Profiles.Get(acoustics.AcousticProfileID) : acoustics;
+                if (toApply is null) report.Failed("ModifiedScene", N(_open), $"the Module keeps no Acoustic Profile named \"{acoustics.AcousticProfileID}\"");
+                else
+                {
+                    _open = _ase.SetBasicSceneAcousticProfile(_open, toApply).AssetId;
+                    // A profile given in full is kept under its identifier - as the Scene now has it, with what the Scene had and the profile did not state.
+                    if (!acoustics.Reference && _ase.AcousticProfileOf(_open) is { } now) _ase.Profiles.Keep(now);
+                    // renamed: the profile kept under the old name goes, unless another Scene uses that name
+                    if (naming && current is not null && !string.Equals(current, named, StringComparison.Ordinal) && _ase.ScenesUsingProfile(current).Count == 0)
+                        try { _ase.Profiles.Delete(current); } catch (UnauthorizedAccessException) { }
+                    report.Done("ModifiedScene", N(_open), _ase.AcousticProfileOf(_open!)?.AcousticProfileID ?? N(_open));
+                }
             }
         }
 
@@ -491,6 +512,21 @@ public sealed class AseAimProcessor : IAimProcessor
         var listed = _ase.Listing(listing.Kind!, NameBook.Clean(listing.ObjectID));
         if (listing.ObjectID is not null && listed.Count == 0) { report.Failed("ListedObjects", listing.ObjectID, $"the Module keeps no {listing.Kind} of that name"); return; }
         report.Listed(listed);
+    }
+
+    // THE IDENTIFIER THAT ASKS ASM TO NAME THE PROFILE ITSELF (N-69): the grammar of ASM gives it with a property of the room (asm-grammar.json, ProfileId).
+    public const string RoomPlaceholder = "Room";
+
+    // A profile that states something besides its identifier (a property of the room); one that states nothing else names a profile.
+    private static bool HasProperties(AcousticProfile p) =>
+        p.FrequencyRange is not null || p.Spectrogram is not null || p.Loudness is not null || p.DirectionalPatterns is not null || p.Reflectivity is not null || p.Reverberation is not null
+        || p.Diffusion is not null || p.Absorption is not null || p.Doppler is not null || p.Walls is not null || p.DefaultMaterial is not null;
+
+    private static AcousticProfile WithId(AcousticProfile p, string id)
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(MpaiJson.ToJson(p))!;
+        node["AcousticProfileID"] = id;
+        return MpaiJson.FromJson<AcousticProfile>(node.ToJsonString())!;
     }
 
     private static PointOfView Origin() => new() { PointOfViewID = Guid.NewGuid().ToString(), CartPosition = [0, 0, 0], Orientation = [0, 0, 0] };

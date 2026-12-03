@@ -1,4 +1,4 @@
-{ "$id":                            "https://schemas.mpai.community/OSD/V1.5/data/BasicPointerObject.json",
+{ "$id":                            "https://services.mpai.community/schemas/OSD/V1.5/data/BasicPointerObject.json",
   "$schema":                        "https://json-schema.org/draft/2020-12/schema",
   "title":                          "Basic Pointer Object V1.5",
   "type":                           "object",
@@ -10,7 +10,7 @@
     "MInstanceID":                  { "type": "string" },
     "UEnvironment":                 { "type": "string" },
     "BasicPointerObjectID":         { "type": "string" },
-    "BasicPointerObjectTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "BasicPointerObjectTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "PointerSpace":                 { "type": "object", "additionalProperties": false, "required": [ "Width", "Height" ], "properties": {
       "Width":                      { "type": "number", "exclusiveMinimum": 0 },
@@ -23,7 +23,7 @@
       "PointerType":                { "type": "string" },
       "IsPrimary":                  { "type": "boolean", "default": false },
       "EventType":                  { "type": "string", "enum": [ "pointerover", "pointerenter", "pointerdown", "pointermove", "pointerrawupdate", "pointerup", "pointercancel", "pointerout", "pointerleave", "gotpointercapture", "lostpointercapture", "wheel" ] },
-      "EventTime":                  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+      "EventTime":                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
       "X":                          { "type": "number" },
       "Y":                          { "type": "number" },
       "Width":                      { "type": "number", "default": 1 },
@@ -43,6 +43,6 @@
       "DeltaMode":                  { "type": "integer", "enum": [ 0, 1, 2 ], "default": 0 },
       "Momentum":                   { "type": "boolean", "default": false } } } },
 
-    "SpatialQualifier": { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the conventions of the positions of the pointer: the frame, the origin and the axes of the space PointerSpace describes, and its unit." },
-    "DataXMData":                   { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "SpatialQualifier": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the conventions of the positions of the pointer: the frame, the origin and the axes of the space PointerSpace describes, and its unit." },
+    "DataXMData":                   { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                { "type": "string", "maxLength": 2048 } } }

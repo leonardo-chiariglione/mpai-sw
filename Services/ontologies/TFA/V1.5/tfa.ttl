@@ -67,363 +67,363 @@ tfa:GroupTheatrical a owl:Class ; rdfs:label "Theatrical Qualifiers (group)"@en 
 tfa:GNSSQualifier a owl:Class ; rdfs:label "GNSS Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition GNSS Qualifier is a set of Data providing additional information on GNSS Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/gnss/> ;
     rdfs:subClassOf tfa:GroupAutomotive ;
     skos:notation "TFA-GNQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/GNSSQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/GNSSQualifier.json> .
 tfa:LiDARQualifier a owl:Class ; rdfs:label "LiDAR Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition LiDAR Qualifier is a set of Data providing additional information on LiDAR Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/lidar/> ;
     rdfs:subClassOf tfa:GroupAutomotive ;
     skos:notation "TFA-LIQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/LiDARQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/LiDARQualifier.json> .
 tfa:OfflineMapQualifier a owl:Class ; rdfs:label "Offline Map Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Offline Map Qualifier is a set of Data providing additional information on Offline Map Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/offline-map/> ;
     rdfs:subClassOf tfa:GroupAutomotive ;
     skos:notation "TFA-OMQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/OfflineMapQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/OfflineMapQualifier.json> .
 tfa:RADARQualifier a owl:Class ; rdfs:label "RADAR Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition RADAR Qualifier is a set of Data providing additional information on RADAR Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/radar/> ;
     rdfs:subClassOf tfa:GroupAutomotive ;
     skos:notation "TFA-RAQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/RADARQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/RADARQualifier.json> .
 tfa:UltrasoundQualifier a owl:Class ; rdfs:label "Ultrasound Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Ultrasound Qualifier is a set of Data providing additional information on Ultrasound Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ultrasound/> ;
     rdfs:subClassOf tfa:GroupAutomotive ;
     skos:notation "TFA-USQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/UltrasoundQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/UltrasoundQualifier.json> .
 tfa:AnimationQualifier a owl:Class ; rdfs:label "Animation Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Animation Qualifier is a set of Data providing additional information on Animation Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/animation/> ;
     rdfs:subClassOf tfa:GroupAvatar ;
     skos:notation "TFA-AMQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/AnimationQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AnimationQualifier.json> .
 tfa:BodyDescriptorsQualifier a owl:Class ; rdfs:label "Body Descriptors Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Body Descriptors Qualifier is a set of Data providing additional information on Body Descriptors Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/body-descriptors/> ;
     rdfs:subClassOf tfa:GroupAvatar ;
     skos:notation "TFA-BDQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/BodyDescriptorsQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/BodyDescriptorsQualifier.json> .
 tfa:FaceDescriptorsQualifier a owl:Class ; rdfs:label "Face Descriptors Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Face Descriptors Qualifier is a set of Data providing additional information on Face Descriptors Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/face-descriptors/> ;
     rdfs:subClassOf tfa:GroupAvatar ;
     skos:notation "TFA-FDQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/FaceDescriptorsQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/FaceDescriptorsQualifier.json> .
 tfa:GestureDescriptorsQualifier a owl:Class ; rdfs:label "Gesture Descriptors Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Gesture Descriptors Qualifier is a set of Data providing additional information on Gesture Descriptors Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/gesture-descriptors/> ;
     rdfs:subClassOf tfa:GroupAvatar ;
     skos:notation "TFA-GDQ" .
 tfa:MoCapQualifier a owl:Class ; rdfs:label "MoCap Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition MoCap Qualifier is a set of Data providing additional information on MoCap Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/mocap/> ;
     rdfs:subClassOf tfa:GroupAvatar ;
     skos:notation "TFA-MCQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/MoCapQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MoCapQualifier.json> .
 tfa:BehaviouralSignalQualifier a owl:Class ; rdfs:label "Behavioural Signal Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition A Behavioural Signal Qualifier specifies metadata describing a Behavioural Signal Data instance. It does not contain signal samples; instead, it provides information about: the Sub-Type of the behavioural signal (e.g., gait trajectory, hand gesture sequence, facial action units, touchscreen interaction trace), the Format used to encode the signal (e.g., JSON event stream, CSV time-series, motion-capture binary format, interaction log format), and The Behavioural Signal Qualifier is used in conjunction with Behavioural Signal Data and is aggregated by the Behavioural Signal Object defined in MPAI-AIH/HSP."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/behavioural-signal/> ;
     rdfs:subClassOf tfa:GroupHealth ;
     skos:notation "TFA-BSQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/BehaviouralSignalQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/BehaviouralSignalQualifier.json> .
 tfa:ClinicalRecordQualifier a owl:Class ; rdfs:label "Clinical Record Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition A Clinical Record Qualifier specifies metadata describing a Clinical Record Data instance including: the Type of clinical record (e.g. diagnosis, observation, procedure, medication, laboratory result), the Representation and coding system used to encode the clinical record (e.g. ICD, SNOMED CT, LOINC), the Clinical context and scope of the record (e.g. encounter-based, longitudinal, problem-oriented). The Clinical Record Qualifier is used in conjunction with Clinical Record Data and is aggregated by a Clinical Record Object."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/clinical-record/> ;
     rdfs:subClassOf tfa:GroupHealth ;
     skos:notation "TFA-CRQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/ClinicalRecordQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ClinicalRecordQualifier.json> .
 tfa:ECGQualifier a owl:Class ; rdfs:label "ECG Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition ECG Qualifier is a set of Data providing additional information on ECG Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ecg/> ;
     rdfs:subClassOf tfa:GroupHealth ;
     skos:notation "TFA-ECQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/ECGQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ECGQualifier.json> .
 tfa:EEGQualifier a owl:Class ; rdfs:label "EEG Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition EEG Qualifier is a set of Data providing additional information on EEG Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/eeg/> ;
     rdfs:subClassOf tfa:GroupHealth ;
     skos:notation "TFA-EEQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/EEGQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/EEGQualifier.json> .
 tfa:EHRQualifier a owl:Class ; rdfs:label "EHR Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition EHR Qualifier is a set of Data providing additional information on EHR Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ehr/> ;
     rdfs:subClassOf tfa:GroupHealth ;
     skos:notation "TFA-EHQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/EHRQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/EHRQualifier.json> .
 tfa:MedicalImagingQualifier a owl:Class ; rdfs:label "Medical Imaging Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Medical Imaging Qualifier is a set of data providing additional information on medical imaging data for potential use by a machine. Medical imaging data represent spatial or spatio-temporal measurements of anatomical, functional, or molecular properties of biological tissues obtained using imaging modalities such as X-ray, Computed Tomography (CT), Magnetic Resonance Imaging (MRI), Ultrasound, Nuclear Medicine, and Optical Imaging. The Medical Imaging Qualifier specifies the sub-types, formats, and attributes of medical imaging data and enables a machine to correctly interpret, process, exchange, or analyze such data independently of the container in which the data are conveyed."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/medical-imaging/> ;
     rdfs:subClassOf tfa:GroupHealth ;
     skos:notation "TFA-MIQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/MedicalImagingQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MedicalImagingQualifier.json> .
 tfa:NeurophysiologicalSignalQualifier a owl:Class ; rdfs:label "Neurophysiological Signal Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition A Neurophysiological Signal Qualifier specifies metadata describing a Neurophysiological Signal Data instance. It does not contain signal samples; instead, it provides information about: the Sub-Type of the neurophysiological signal (e.g., EEG-Standard-10-20, MEG-Magnetometers, fNIRS-CW, EyeTracking-Gaze2D), the Format used to encode the signal (e.g., EDF, BDF, FIF, SNIRF, EyeLink ASC), and additional Attributes required to interpret the data (e.g., channel names, units, sampling rate, sensor layout). The Neurophysiological Signal Qualifier is used in conjunction with Neurophysiological Signal Data and is aggregated by the Neurophysiological Signal Object defined in MPAI-AIH/HSP."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/neurophysiological-signal/> ;
     rdfs:subClassOf tfa:GroupHealth ;
     skos:notation "TFA-NPQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/NeurophysiologicalSignalQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/NeurophysiologicalSignalQualifier.json> .
 tfa:OmicsQualifier a owl:Class ; rdfs:label "Omics Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition A Genomics Omics Qualifier specifies metadata describing a Genomics Omics Data instance and providing information about: the Sub-Type of the genomics/omics data (e.g., whole-genome sequencing variants, RNA-seq expression matrix, methylation profiles, proteomics abundance tables), the Format used to encode the data (e.g., VCF variant representation, FASTQ/BAM reads, TSV/CSV matrices, HDF5-based assay containers), and"@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/omics/> ;
     rdfs:subClassOf tfa:GroupHealth ;
     skos:notation "TFA-OCQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/OmicsQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/OmicsQualifier.json> .
 tfa:PhysiologicalSignalQualifier a owl:Class ; rdfs:label "Physiological Signal Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Physiological Signal Qualifier is a set of Data providing additional information on Physiological Signal Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/physiological-signal/> ;
     rdfs:subClassOf tfa:GroupHealth ;
     skos:notation "TFA-PSQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/PhysiologicalSignalQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/PhysiologicalSignalQualifier.json> .
 tfa:MLModelQualifier a owl:Class ; rdfs:label "ML Model Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Machine Learning Model Qualifier is a set of Data providing additional information on Machine Learning Model Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ml-model/> ;
     rdfs:subClassOf tfa:GroupMachineLearning ;
     skos:notation "TFA-MMQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/MLModelQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MLModelQualifier.json> .
 tfa:ThreeDModelQualifier a owl:Class ; rdfs:label "3D Model Qualifier"@en ; skos:definition "The 3D Model Qualifier is a set of Data providing additional information on 3D Model Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/3d-model/> ;
     rdfs:subClassOf tfa:GroupMedia ;
     skos:notation "TFA-3MQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/3DModelQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/3DModelQualifier.json> .
 tfa:AudioQualifier a owl:Class ; rdfs:label "Audio Qualifier"@en ; skos:definition "The Audio Qualifier is a set of Data providing additional information on Audio Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio/> ;
     rdfs:subClassOf tfa:GroupMedia ;
     skos:notation "TFA-AUQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/AudioQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AudioQualifier.json> .
 tfa:AudioVisualQualifier a owl:Class ; rdfs:label "Audio-Visual Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Audio-Visual Qualifier is a set of Data providing additional information on Audio-Visual Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio-visual/> ;
     rdfs:subClassOf tfa:GroupMedia ;
     skos:notation "TFA-AVQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/AudioVisualQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AudioVisualQualifier.json> .
 tfa:ColourQualifier a owl:Class ; rdfs:label "Colour Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Colour Qualifier is Data providing additional information on Colour Space for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/colour/> ;
     rdfs:subClassOf tfa:GroupMedia ;
     skos:notation "TFA-CLQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/ColourQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ColourQualifier.json> .
 tfa:SpeechQualifier a owl:Class ; rdfs:label "Speech Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition The Speech Qualifier is a set of Data providing additional information on Speech Data for potential use by a machine. It describes: The structure of the signal (Formats) The origin of the speech (Source) The linguistic content (Metadata) The perceptual characteristics (SpeechCharacteristics) The systems interacting with the signal (Device)"@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech/> ;
     rdfs:subClassOf tfa:GroupMedia ;
     skos:notation "TFA-SPQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/SpeechQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/SpeechQualifier.json> .
 tfa:TextQualifier a owl:Class ; rdfs:label "Text Qualifier"@en ; skos:definition "Text Qualifier is a set of Data providing additional information on Text Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/text/> ;
     rdfs:subClassOf tfa:GroupMedia ;
     skos:notation "TFA-TXQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/TextQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/TextQualifier.json> .
 tfa:VisualQualifier a owl:Class ; rdfs:label "Visual Qualifier"@en ; skos:definition "The Visual Qualifier is a set of Data providing additional information on Visual Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/visual/> ;
     rdfs:subClassOf tfa:GroupMedia ;
     skos:notation "TFA-VIQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/VisualQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/VisualQualifier.json> .
 tfa:CertificateQualifier a owl:Class ; rdfs:label "Certificate Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Certificate Qualifier is a set of Data providing additional information on Certificate Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/certificate/> ;
     rdfs:subClassOf tfa:GroupMetaverse ;
     skos:notation "TFA-CTQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/CertificateQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/CertificateQualifier.json> .
 tfa:ContractQualifier a owl:Class ; rdfs:label "Contract Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Contract Qualifier is a set of Data providing additional information on Contract Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/contract/> ;
     rdfs:subClassOf tfa:GroupMetaverse ;
     skos:notation "TFA-CCQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/ContractQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ContractQualifier.json> .
 tfa:CurrencyQualifier a owl:Class ; rdfs:label "Currency Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Currency Qualifier is a set of Data providing additional information on Currency Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/currency/> ;
     rdfs:subClassOf tfa:GroupMetaverse ;
     skos:notation "TFA-CUQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/CurrencyQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/CurrencyQualifier.json> .
 tfa:DiscoveryQualifier a owl:Class ; rdfs:label "Discovery Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Discovery Qualifier is a set of Data providing additional information on Discovery Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/discovery/> ;
     rdfs:subClassOf tfa:GroupMetaverse ;
     skos:notation "TFA-DVQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/DiscoveryQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/DiscoveryQualifier.json> .
 tfa:InterpretationQualifier a owl:Class ; rdfs:label "Interpretation Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Interpretation Qualifier is a set of Data providing additional information on Interpretation Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/interpretation/> ;
     rdfs:subClassOf tfa:GroupMetaverse ;
     skos:notation "TFA-IFQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/InterpretationQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/InterpretationQualifier.json> .
 tfa:ProgramQualifier a owl:Class ; rdfs:label "Program Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Program Qualifier is a set of Data providing additional information on Program Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/program/> ;
     rdfs:subClassOf tfa:GroupMetaverse ;
     skos:notation "TFA-PRQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/ProgramQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ProgramQualifier.json> .
 tfa:LocationQualifier a owl:Class ; rdfs:label "Location Qualifier"@en ; skos:definition "Location categories, formats, and implementation-defined attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/Location/> ;
     rdfs:subClassOf tfa:GroupSpaceTime ;
     skos:notation "TFA-LCQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/LocationQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/LocationQualifier.json> .
 tfa:TimeQualifier a owl:Class ; rdfs:label "Time Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Time Qualifier is a set of data providing additional information on Time Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/time/> ;
     rdfs:subClassOf tfa:GroupSpaceTime ;
     skos:notation "TFA-TIQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/TimeQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/TimeQualifier.json> .
 tfa:SpatialQualifier a owl:Class ; rdfs:label "Spatial Qualifier"@en ; skos:definition "A Qualifier stating the conventions by which the numbers of a Spatial Attitude (OSD-OSA), of Spatial Data (CAV-SPD) and of Pointing Data (OSD-BPO) are to be read. It states what the data cannot state, and it does not change them. When the Qualifier is absent, the default conventions of the Data Type apply. For Position, Orientation and Spatial Attitude (OSD) they are those of ISO 8855: a right-handed East-North-Up frame; body axes X forward, Y left, Z up; Euler angles (α, β, γ) = (yaw, pitch, roll), intrinsic rotations about Z, Y′, X″, positive by the right-hand rule; degrees and metres; a quaternion (w, x, y, z). A Data Type with no stated default does not state its conventions."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/spatial/> ;
     rdfs:subClassOf tfa:GroupSpaceTime ;
     skos:notation "TFA-SAQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/SpatialQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json> .
 tfa:ControlQualifier a owl:Class ; rdfs:label "Control Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Control Qualifier is a set of Data providing additional information on Control Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/control/> ;
     rdfs:subClassOf tfa:GroupTheatrical ;
     skos:notation "TFA-CXQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/ControlQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ControlQualifier.json> .
 tfa:DanceQualifier a owl:Class ; rdfs:label "Dance Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition DanceQualifier is a set of Data providing additional information on the limb movements of dancing humans or avatars for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/dance/> ;
     rdfs:subClassOf tfa:GroupTheatrical ;
     skos:notation "TFA-DNQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/DanceQualifier.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/DanceQualifier.json> .
 tfa:MetaverseQualifier a owl:Class ; rdfs:label "Metaverse Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Metaverse Qualifier is a set of Data providing additional information on Metaverse API Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/metaverse/> ;
     rdfs:subClassOf tfa:GroupTheatrical ;
     skos:notation "TFA-MAQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/MetaverseQualifier.json> .
-tfa:AnyQualifier a owl:Class ; rdfs:label "Any Qualifier"@en ; skos:definition "The Any Qualifier."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/data/AnyQualifier.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MetaverseQualifier.json> .
+tfa:AnyQualifier a owl:Class ; rdfs:label "Any Qualifier"@en ; skos:definition "The Any Qualifier."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/AnyQualifier.json> ;
     rdfs:subClassOf tfa:Qualifier ;
     skos:notation "TFA-AYQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/AnyQualifier.json> .
-tfa:HealthDataQualifier a owl:Class ; rdfs:label "Health Data Qualifier"@en ; skos:definition "Unified entry point for Health Data Qualifiers, each specified by its own schema."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/data/HealthDataQualifier.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AnyQualifier.json> .
+tfa:HealthDataQualifier a owl:Class ; rdfs:label "Health Data Qualifier"@en ; skos:definition "Unified entry point for Health Data Qualifiers, each specified by its own schema."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/HealthDataQualifier.json> ;
     rdfs:subClassOf tfa:Qualifier ;
     skos:notation "TFA-HDQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/HealthDataQualifier.json> .
-tfa:SpeechDescriptorsQualifier a owl:Class ; rdfs:label "Speech Descriptors Qualifier"@en ; skos:definition "Qualifier describing subtypes, formats, and attributes of speech descriptors."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/data/SpeechDescriptorsQualifier.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/HealthDataQualifier.json> .
+tfa:SpeechDescriptorsQualifier a owl:Class ; rdfs:label "Speech Descriptors Qualifier"@en ; skos:definition "Qualifier describing subtypes, formats, and attributes of speech descriptors."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/SpeechDescriptorsQualifier.json> ;
     rdfs:subClassOf tfa:Qualifier ;
     skos:notation "TFA-SDQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/SpeechDescriptorsQualifier.json> .
-tfa:TextDescriptorsQualifier a owl:Class ; rdfs:label "Text Descriptors Qualifier"@en ; skos:definition "Qualifier describing subtypes, formats, and attributes of text descriptors."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/data/TextDescriptorsQualifier.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/SpeechDescriptorsQualifier.json> .
+tfa:TextDescriptorsQualifier a owl:Class ; rdfs:label "Text Descriptors Qualifier"@en ; skos:definition "Qualifier describing subtypes, formats, and attributes of text descriptors."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/TextDescriptorsQualifier.json> ;
     rdfs:subClassOf tfa:Qualifier ;
     skos:notation "TFA-TDQ" ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/data/TextDescriptorsQualifier.json> .
-tfa:ThreeDModelContentFormatsList a owl:Class ; rdfs:label "3DModel Content Formats"@en ; skos:definition "The values of 3DModel Content Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/3DModelContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/TextDescriptorsQualifier.json> .
+tfa:ThreeDModelContentFormatsList a owl:Class ; rdfs:label "3DModel Content Formats"@en ; skos:definition "The values of 3DModel Content Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/3DModelContentFormats.json> .
-tfa:ThreeDModelTransportFormatsList a owl:Class ; rdfs:label "3DModel Transport Formats"@en ; skos:definition "The values of 3DModel Transport Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/3DModelTransportFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelContentFormats.json> .
+tfa:ThreeDModelTransportFormatsList a owl:Class ; rdfs:label "3DModel Transport Formats"@en ; skos:definition "The values of 3DModel Transport Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelTransportFormats.json> ;
     rdfs:subClassOf tfa:TransportFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/3DModelTransportFormats.json> .
-tfa:AnimationContentFormatsList a owl:Class ; rdfs:label "Animation Content Formats"@en ; skos:definition "The values of Animation Content Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/AnimationContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelTransportFormats.json> .
+tfa:AnimationContentFormatsList a owl:Class ; rdfs:label "Animation Content Formats"@en ; skos:definition "The values of Animation Content Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/AnimationContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/AnimationContentFormats.json> .
-tfa:AnimationStreamingFormatsList a owl:Class ; rdfs:label "Animation Streaming Formats"@en ; skos:definition "The values of Animation Streaming Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/AnimationStreamingFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/AnimationContentFormats.json> .
+tfa:AnimationStreamingFormatsList a owl:Class ; rdfs:label "Animation Streaming Formats"@en ; skos:definition "The values of Animation Streaming Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/AnimationStreamingFormats.json> ;
     rdfs:subClassOf tfa:StreamFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/AnimationStreamingFormats.json> .
-tfa:AudioContentFormatsList a owl:Class ; rdfs:label "Audio Content Formats"@en ; skos:definition "The values of Audio Content Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/AudioContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/AnimationStreamingFormats.json> .
+tfa:AudioContentFormatsList a owl:Class ; rdfs:label "Audio Content Formats"@en ; skos:definition "The values of Audio Content Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/AudioContentFormats.json> .
-tfa:AudioFileFormatsList a owl:Class ; rdfs:label "Audio File Formats"@en ; skos:definition "The values of Audio File Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/AudioFileFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioContentFormats.json> .
+tfa:AudioFileFormatsList a owl:Class ; rdfs:label "Audio File Formats"@en ; skos:definition "The values of Audio File Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioFileFormats.json> ;
     rdfs:subClassOf tfa:FileFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/AudioFileFormats.json> .
-tfa:AudioMetadataFormatsList a owl:Class ; rdfs:label "Audio Metadata Formats"@en ; skos:definition "The values of Audio Metadata Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/AudioMetadataFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioFileFormats.json> .
+tfa:AudioMetadataFormatsList a owl:Class ; rdfs:label "Audio Metadata Formats"@en ; skos:definition "The values of Audio Metadata Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioMetadataFormats.json> ;
     rdfs:subClassOf tfa:MetadataFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/AudioMetadataFormats.json> .
-tfa:AudioStreamFormatsList a owl:Class ; rdfs:label "Audio Stream Formats"@en ; skos:definition "The values of Audio Stream Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/AudioStreamFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioMetadataFormats.json> .
+tfa:AudioStreamFormatsList a owl:Class ; rdfs:label "Audio Stream Formats"@en ; skos:definition "The values of Audio Stream Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioStreamFormats.json> ;
     rdfs:subClassOf tfa:StreamFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/AudioStreamFormats.json> .
-tfa:AudioVisualFileFormatsList a owl:Class ; rdfs:label "Audio Visual File Formats"@en ; skos:definition "The values of Audio Visual File Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/AudioVisualFileFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioStreamFormats.json> .
+tfa:AudioVisualFileFormatsList a owl:Class ; rdfs:label "Audio Visual File Formats"@en ; skos:definition "The values of Audio Visual File Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioVisualFileFormats.json> ;
     rdfs:subClassOf tfa:FileFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/AudioVisualFileFormats.json> .
-tfa:AudioVisualStreamFormatsList a owl:Class ; rdfs:label "Audio Visual Stream Formats"@en ; skos:definition "The values of Audio Visual Stream Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/AudioVisualStreamFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioVisualFileFormats.json> .
+tfa:AudioVisualStreamFormatsList a owl:Class ; rdfs:label "Audio Visual Stream Formats"@en ; skos:definition "The values of Audio Visual Stream Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioVisualStreamFormats.json> ;
     rdfs:subClassOf tfa:StreamFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/AudioVisualStreamFormats.json> .
-tfa:BlCProgramFormatsList a owl:Class ; rdfs:label "BlCProgram Formats"@en ; skos:definition "The values of BlCProgram Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/BlCProgramFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/AudioVisualStreamFormats.json> .
+tfa:BlCProgramFormatsList a owl:Class ; rdfs:label "BlCProgram Formats"@en ; skos:definition "The values of BlCProgram Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/BlCProgramFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/BlCProgramFormats.json> .
-tfa:BodyDescriptorsContentFormatsList a owl:Class ; rdfs:label "Body Descriptors Content Formats"@en ; skos:definition "The values of Body Descriptors Content Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/BodyDescriptorsContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/BlCProgramFormats.json> .
+tfa:BodyDescriptorsContentFormatsList a owl:Class ; rdfs:label "Body Descriptors Content Formats"@en ; skos:definition "The values of Body Descriptors Content Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/BodyDescriptorsContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/BodyDescriptorsContentFormats.json> .
-tfa:CertificateFormatsList a owl:Class ; rdfs:label "Certificate Formats"@en ; skos:definition "The values of Certificate Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/CertificateFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/BodyDescriptorsContentFormats.json> .
+tfa:CertificateFormatsList a owl:Class ; rdfs:label "Certificate Formats"@en ; skos:definition "The values of Certificate Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/CertificateFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/CertificateFormats.json> .
-tfa:ColourFormatsList a owl:Class ; rdfs:label "Colour Formats"@en ; skos:definition "The values of Colour Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/ColourFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/CertificateFormats.json> .
+tfa:ColourFormatsList a owl:Class ; rdfs:label "Colour Formats"@en ; skos:definition "The values of Colour Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/ColourFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/ColourFormats.json> .
-tfa:ColourSpacesList a owl:Class ; rdfs:label "Colour Spaces"@en ; skos:definition "The values of Colour Spaces."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/ColourSpaces.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/ColourFormats.json> .
+tfa:ColourSpacesList a owl:Class ; rdfs:label "Colour Spaces"@en ; skos:definition "The values of Colour Spaces."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/ColourSpaces.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/ColourSpaces.json> .
-tfa:ContractFormatsList a owl:Class ; rdfs:label "Contract Formats"@en ; skos:definition "The values of Contract Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/ContractFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/ColourSpaces.json> .
+tfa:ContractFormatsList a owl:Class ; rdfs:label "Contract Formats"@en ; skos:definition "The values of Contract Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/ContractFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/ContractFormats.json> .
-tfa:DiscoveryFormatsList a owl:Class ; rdfs:label "Discovery Formats"@en ; skos:definition "The values of Discovery Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/DiscoveryFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/ContractFormats.json> .
+tfa:DiscoveryFormatsList a owl:Class ; rdfs:label "Discovery Formats"@en ; skos:definition "The values of Discovery Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/DiscoveryFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/DiscoveryFormats.json> .
-tfa:ECGContentFormatsList a owl:Class ; rdfs:label "ECGContent Formats"@en ; skos:definition "Enumerates supported ECG content formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/ECGContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/DiscoveryFormats.json> .
+tfa:ECGContentFormatsList a owl:Class ; rdfs:label "ECGContent Formats"@en ; skos:definition "Enumerates supported ECG content formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/ECGContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/ECGContentFormats.json> .
-tfa:EEGContentFormatsList a owl:Class ; rdfs:label "EEGContent Formats"@en ; skos:definition "Enumerates supported EEG/MEG content formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/EEGContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/ECGContentFormats.json> .
+tfa:EEGContentFormatsList a owl:Class ; rdfs:label "EEGContent Formats"@en ; skos:definition "Enumerates supported EEG/MEG content formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/EEGContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/EEGContentFormats.json> .
-tfa:EHRContentFormatsList a owl:Class ; rdfs:label "EHRContent Formats"@en ; skos:definition "Enumerates supported EHR content formats. Uses oneOf with const+description so each value is self-documented."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/EHRContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/EEGContentFormats.json> .
+tfa:EHRContentFormatsList a owl:Class ; rdfs:label "EHRContent Formats"@en ; skos:definition "Enumerates supported EHR content formats. Uses oneOf with const+description so each value is self-documented."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/EHRContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/EHRContentFormats.json> .
-tfa:FaceDescriptorsContentFormatsList a owl:Class ; rdfs:label "Face Descriptors Content Formats"@en ; skos:definition "Face descriptor content formats. Uses oneOf with const+description so each value is self-documented."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/FaceDescriptorsContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/EHRContentFormats.json> .
+tfa:FaceDescriptorsContentFormatsList a owl:Class ; rdfs:label "Face Descriptors Content Formats"@en ; skos:definition "Face descriptor content formats. Uses oneOf with const+description so each value is self-documented."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/FaceDescriptorsContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/FaceDescriptorsContentFormats.json> .
-tfa:GNSSContentFormatsList a owl:Class ; rdfs:label "GNSSContent Formats"@en ; skos:definition "The values of GNSSContent Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/GNSSContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/FaceDescriptorsContentFormats.json> .
+tfa:GNSSContentFormatsList a owl:Class ; rdfs:label "GNSSContent Formats"@en ; skos:definition "The values of GNSSContent Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/GNSSContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/GNSSContentFormats.json> .
-tfa:InterpretationFormatsList a owl:Class ; rdfs:label "Interpretation Formats"@en ; skos:definition "The values of Interpretation Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/InterpretationFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/GNSSContentFormats.json> .
+tfa:InterpretationFormatsList a owl:Class ; rdfs:label "Interpretation Formats"@en ; skos:definition "The values of Interpretation Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/InterpretationFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/InterpretationFormats.json> .
-tfa:LanguageFormatsList a owl:Class ; rdfs:label "Language Formats"@en ; skos:definition "Language identification formats beyond ISO 639-1/2/3."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/LanguageFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/InterpretationFormats.json> .
+tfa:LanguageFormatsList a owl:Class ; rdfs:label "Language Formats"@en ; skos:definition "Language identification formats beyond ISO 639-1/2/3."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/LanguageFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/LanguageFormats.json> .
-tfa:LiDARContentFormatsList a owl:Class ; rdfs:label "Li DARContent Formats"@en ; skos:definition "The values of Li DARContent Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/LiDARContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/LanguageFormats.json> .
+tfa:LiDARContentFormatsList a owl:Class ; rdfs:label "Li DARContent Formats"@en ; skos:definition "The values of Li DARContent Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/LiDARContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/LiDARContentFormats.json> .
-tfa:LocationContentFormatsList a owl:Class ; rdfs:label "Location Content Formats"@en ; skos:definition "Enumerates algorithmic/structural spatial content formats used to represent, partition, or index space in mapping and information services."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/LocationContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/LiDARContentFormats.json> .
+tfa:LocationContentFormatsList a owl:Class ; rdfs:label "Location Content Formats"@en ; skos:definition "Enumerates algorithmic/structural spatial content formats used to represent, partition, or index space in mapping and information services."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/LocationContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/LocationContentFormats.json> .
-tfa:MLModelFileFormatsList a owl:Class ; rdfs:label "MLModel File Formats"@en ; skos:definition "How an ML Model is stored as a unit for delivery: the container of the model file and of its assets."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/MLModelFileFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/LocationContentFormats.json> .
+tfa:MLModelFileFormatsList a owl:Class ; rdfs:label "MLModel File Formats"@en ; skos:definition "How an ML Model is stored as a unit for delivery: the container of the model file and of its assets."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/MLModelFileFormats.json> ;
     rdfs:subClassOf tfa:FileFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/MLModelFileFormats.json> .
-tfa:MLModelStreamFormatsList a owl:Class ; rdfs:label "MLModel Stream Formats"@en ; skos:definition "The protocol by which an ML Model is delivered as a stream."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/MLModelStreamFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/MLModelFileFormats.json> .
+tfa:MLModelStreamFormatsList a owl:Class ; rdfs:label "MLModel Stream Formats"@en ; skos:definition "The protocol by which an ML Model is delivered as a stream."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/MLModelStreamFormats.json> ;
     rdfs:subClassOf tfa:StreamFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/MLModelStreamFormats.json> .
-tfa:MetaverseAPIFormatsList a owl:Class ; rdfs:label "Metaverse APIFormats"@en ; skos:definition "The values of Metaverse APIFormats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/MetaverseAPIFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/MLModelStreamFormats.json> .
+tfa:MetaverseAPIFormatsList a owl:Class ; rdfs:label "Metaverse APIFormats"@en ; skos:definition "The values of Metaverse APIFormats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/MetaverseAPIFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/MetaverseAPIFormats.json> .
-tfa:MicrophoneArrayTypesList a owl:Class ; rdfs:label "Microphone Array Types (format list)"@en ; skos:definition "The values of Microphone Array Types."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/MicrophoneArrayTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/MetaverseAPIFormats.json> .
+tfa:MicrophoneArrayTypesList a owl:Class ; rdfs:label "Microphone Array Types (format list)"@en ; skos:definition "The values of Microphone Array Types."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/MicrophoneArrayTypes.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/MicrophoneArrayTypes.json> .
-tfa:MicrophoneDirectivityFormatsList a owl:Class ; rdfs:label "Microphone Directivity Formats"@en ; skos:definition "The values of Microphone Directivity Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/MicrophoneDirectivityFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/MicrophoneArrayTypes.json> .
+tfa:MicrophoneDirectivityFormatsList a owl:Class ; rdfs:label "Microphone Directivity Formats"@en ; skos:definition "The values of Microphone Directivity Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/MicrophoneDirectivityFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/MicrophoneDirectivityFormats.json> .
-tfa:MoCapContentFormatsList a owl:Class ; rdfs:label "Mo Cap Content Formats"@en ; skos:definition "The values of Mo Cap Content Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/MoCapContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/MicrophoneDirectivityFormats.json> .
+tfa:MoCapContentFormatsList a owl:Class ; rdfs:label "Mo Cap Content Formats"@en ; skos:definition "The values of Mo Cap Content Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/MoCapContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/MoCapContentFormats.json> .
-tfa:NonBlCProgramFormatsList a owl:Class ; rdfs:label "Non BlCProgram Formats"@en ; skos:definition "The values of Non BlCProgram Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/NonBlCProgramFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/MoCapContentFormats.json> .
+tfa:NonBlCProgramFormatsList a owl:Class ; rdfs:label "Non BlCProgram Formats"@en ; skos:definition "The values of Non BlCProgram Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/NonBlCProgramFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/NonBlCProgramFormats.json> .
-tfa:NonExContractFormatsList a owl:Class ; rdfs:label "Non-Ex Contract Formats"@en ; skos:definition "The values of Non-Ex Contract Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/NonExContractFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/NonBlCProgramFormats.json> .
+tfa:NonExContractFormatsList a owl:Class ; rdfs:label "Non-Ex Contract Formats"@en ; skos:definition "The values of Non-Ex Contract Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/NonExContractFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/NonExContractFormats.json> .
-tfa:OfflineMapContentFormatsList a owl:Class ; rdfs:label "Offline Map Content Formats"@en ; skos:definition "The values of Offline Map Content Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/OfflineMapContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/NonExContractFormats.json> .
+tfa:OfflineMapContentFormatsList a owl:Class ; rdfs:label "Offline Map Content Formats"@en ; skos:definition "The values of Offline Map Content Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/OfflineMapContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/OfflineMapContentFormats.json> .
-tfa:PCMList a owl:Class ; rdfs:label "PCM"@en ; skos:definition "The values of PCM."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/PCM.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/OfflineMapContentFormats.json> .
+tfa:PCMList a owl:Class ; rdfs:label "PCM"@en ; skos:definition "The values of PCM."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/PCM.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/PCM.json> .
-tfa:ProgramFormatsList a owl:Class ; rdfs:label "Program Formats"@en ; skos:definition "The values of Program Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/ProgramFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/PCM.json> .
+tfa:ProgramFormatsList a owl:Class ; rdfs:label "Program Formats"@en ; skos:definition "The values of Program Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/ProgramFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/ProgramFormats.json> .
-tfa:RADARContentFormatsList a owl:Class ; rdfs:label "RADARContent Formats"@en ; skos:definition "The values of RADARContent Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/RADARContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/ProgramFormats.json> .
+tfa:RADARContentFormatsList a owl:Class ; rdfs:label "RADARContent Formats"@en ; skos:definition "The values of RADARContent Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/RADARContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/RADARContentFormats.json> .
-tfa:RealCurrenciesList a owl:Class ; rdfs:label "Real Currencies"@en ; skos:definition "The values of Real Currencies."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/RealCurrencies.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/RADARContentFormats.json> .
+tfa:RealCurrenciesList a owl:Class ; rdfs:label "Real Currencies"@en ; skos:definition "The values of Real Currencies."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/RealCurrencies.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/RealCurrencies.json> .
-tfa:SpeechContentFormatsList a owl:Class ; rdfs:label "Speech Content Formats"@en ; skos:definition "The values of Speech Content Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/SpeechContentFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/RealCurrencies.json> .
+tfa:SpeechContentFormatsList a owl:Class ; rdfs:label "Speech Content Formats"@en ; skos:definition "The values of Speech Content Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/SpeechContentFormats.json> .
-tfa:SpeechDescriptorsFormatsList a owl:Class ; rdfs:label "Speech Descriptors Formats"@en ; skos:definition "Speech descriptor content formats. Uses oneOf with const+description so each value is self-documented."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/SpeechDescriptorsFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechContentFormats.json> .
+tfa:SpeechDescriptorsFormatsList a owl:Class ; rdfs:label "Speech Descriptors Formats"@en ; skos:definition "Speech descriptor content formats. Uses oneOf with const+description so each value is self-documented."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechDescriptorsFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/SpeechDescriptorsFormats.json> .
-tfa:SpeechFileFormatsList a owl:Class ; rdfs:label "Speech File Formats"@en ; skos:definition "The values of Speech File Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/SpeechFileFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechDescriptorsFormats.json> .
+tfa:SpeechFileFormatsList a owl:Class ; rdfs:label "Speech File Formats"@en ; skos:definition "The values of Speech File Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechFileFormats.json> ;
     rdfs:subClassOf tfa:FileFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/SpeechFileFormats.json> .
-tfa:SpeechStreamFormatsList a owl:Class ; rdfs:label "Speech Stream Formats"@en ; skos:definition "The values of Speech Stream Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/SpeechStreamFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechFileFormats.json> .
+tfa:SpeechStreamFormatsList a owl:Class ; rdfs:label "Speech Stream Formats"@en ; skos:definition "The values of Speech Stream Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechStreamFormats.json> ;
     rdfs:subClassOf tfa:StreamFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/SpeechStreamFormats.json> .
-tfa:TextDescriptorsFormatsList a owl:Class ; rdfs:label "Text Descriptors Formats"@en ; skos:definition "Text descriptor content formats used when Text Descriptors are produced by a neural model rather than the MPAI-native Basic (POS/NE/dependency/SRL tagging) form. Uses oneOf with const+description so each value is self-documented."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/TextDescriptorsFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechStreamFormats.json> .
+tfa:TextDescriptorsFormatsList a owl:Class ; rdfs:label "Text Descriptors Formats"@en ; skos:definition "Text descriptor content formats used when Text Descriptors are produced by a neural model rather than the MPAI-native Basic (POS/NE/dependency/SRL tagging) form. Uses oneOf with const+description so each value is self-documented."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/TextDescriptorsFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/TextDescriptorsFormats.json> .
-tfa:TextDynamicFormatsList a owl:Class ; rdfs:label "Text Dynamic Formats"@en ; skos:definition "The values of Text Dynamic Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/TextDynamicFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/TextDescriptorsFormats.json> .
+tfa:TextDynamicFormatsList a owl:Class ; rdfs:label "Text Dynamic Formats"@en ; skos:definition "The values of Text Dynamic Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/TextDynamicFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/TextDynamicFormats.json> .
-tfa:TextStaticFormatsList a owl:Class ; rdfs:label "Text Static Formats"@en ; skos:definition "The values of Text Static Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/TextStaticFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/TextDynamicFormats.json> .
+tfa:TextStaticFormatsList a owl:Class ; rdfs:label "Text Static Formats"@en ; skos:definition "The values of Text Static Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/TextStaticFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/TextStaticFormats.json> .
-tfa:TimeFormatsList a owl:Class ; rdfs:label "Time Formats"@en ; skos:definition "The values of Time Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/TimeFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/TextStaticFormats.json> .
+tfa:TimeFormatsList a owl:Class ; rdfs:label "Time Formats"@en ; skos:definition "The values of Time Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/TimeFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/TimeFormats.json> .
-tfa:VirtualCurrenciesList a owl:Class ; rdfs:label "Virtual Currencies"@en ; skos:definition "The values of Virtual Currencies."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/VirtualCurrencies.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/TimeFormats.json> .
+tfa:VirtualCurrenciesList a owl:Class ; rdfs:label "Virtual Currencies"@en ; skos:definition "The values of Virtual Currencies."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/VirtualCurrencies.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/VirtualCurrencies.json> .
-tfa:Visual2DDynamicFormatsList a owl:Class ; rdfs:label "Visual2DDynamic Formats"@en ; skos:definition "The values of Visual2DDynamic Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/Visual2DDynamicFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/VirtualCurrencies.json> .
+tfa:Visual2DDynamicFormatsList a owl:Class ; rdfs:label "Visual2DDynamic Formats"@en ; skos:definition "The values of Visual2DDynamic Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DDynamicFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/Visual2DDynamicFormats.json> .
-tfa:Visual2DStaticFormatsList a owl:Class ; rdfs:label "Visual2DStatic Formats"@en ; skos:definition "The values of Visual2DStatic Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/Visual2DStaticFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DDynamicFormats.json> .
+tfa:Visual2DStaticFormatsList a owl:Class ; rdfs:label "Visual2DStatic Formats"@en ; skos:definition "The values of Visual2DStatic Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DStaticFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/Visual2DStaticFormats.json> .
-tfa:VisualThreeDDynamicFormatsList a owl:Class ; rdfs:label "Visual3DDynamic Formats"@en ; skos:definition "The values of Visual3DDynamic Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/Visual3DDynamicFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DStaticFormats.json> .
+tfa:VisualThreeDDynamicFormatsList a owl:Class ; rdfs:label "Visual3DDynamic Formats"@en ; skos:definition "The values of Visual3DDynamic Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DDynamicFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/Visual3DDynamicFormats.json> .
-tfa:VisualThreeDStaticFormatsList a owl:Class ; rdfs:label "Visual3DStatic Formats"@en ; skos:definition "The values of Visual3DStatic Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/Visual3DStaticFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DDynamicFormats.json> .
+tfa:VisualThreeDStaticFormatsList a owl:Class ; rdfs:label "Visual3DStatic Formats"@en ; skos:definition "The values of Visual3DStatic Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DStaticFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/Visual3DStaticFormats.json> .
-tfa:VisualFileFormatsList a owl:Class ; rdfs:label "Visual File Formats"@en ; skos:definition "The values of Visual File Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/VisualFileFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DStaticFormats.json> .
+tfa:VisualFileFormatsList a owl:Class ; rdfs:label "Visual File Formats"@en ; skos:definition "The values of Visual File Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/VisualFileFormats.json> ;
     rdfs:subClassOf tfa:FileFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/VisualFileFormats.json> .
-tfa:VisualMetadataFormatsList a owl:Class ; rdfs:label "Visual Metadata Formats"@en ; skos:definition "The values of Visual Metadata Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/VisualMetadataFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/VisualFileFormats.json> .
+tfa:VisualMetadataFormatsList a owl:Class ; rdfs:label "Visual Metadata Formats"@en ; skos:definition "The values of Visual Metadata Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/VisualMetadataFormats.json> ;
     rdfs:subClassOf tfa:MetadataFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/VisualMetadataFormats.json> .
-tfa:VisualStreamFormatsList a owl:Class ; rdfs:label "Visual Stream Formats"@en ; skos:definition "The values of Visual Stream Formats."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/formats/VisualStreamFormats.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/VisualMetadataFormats.json> .
+tfa:VisualStreamFormatsList a owl:Class ; rdfs:label "Visual Stream Formats"@en ; skos:definition "The values of Visual Stream Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/VisualStreamFormats.json> ;
     rdfs:subClassOf tfa:StreamFormat ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/formats/VisualStreamFormats.json> .
-tfa:CertificationTypesList a owl:Class ; rdfs:label "Certification Types"@en ; skos:definition "The values of Certification Types."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/CertificationTypes.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/CertificationTypes.json> .
-tfa:CoordinateTypesList a owl:Class ; rdfs:label "Coordinate Types"@en ; skos:definition "Enumeration of supported coordinate system types for TFA V1.5."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/CoordinateTypes.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/CoordinateTypes.json> .
-tfa:MLModelAssetTypesList a owl:Class ; rdfs:label "MLModel Asset Types"@en ; skos:definition "Types of assets composing a Machine Learning Model."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/MLModelAssetTypes.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/MLModelAssetTypes.json> .
-tfa:MLModelTypesList a owl:Class ; rdfs:label "MLModel Types"@en ; skos:definition "The values of MLModel Types."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/MLModelTypes.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/MLModelTypes.json> .
-tfa:MediaTypesList a owl:Class ; rdfs:label "Media Types"@en ; skos:definition "The values of Media Types."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/MediaTypes.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/MediaTypes.json> .
-tfa:MicrophoneArrayTypesTypeList a owl:Class ; rdfs:label "Microphone Array Types (type list)"@en ; skos:definition "The values of Microphone Array Types."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/MicrophoneArrayTypes.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/MicrophoneArrayTypes.json> .
-tfa:NNModelExchangeList a owl:Class ; rdfs:label "NNModel Exchange"@en ; skos:definition "The values of NNModel Exchange."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/NNModelExchange.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/NNModelExchange.json> .
-tfa:NNModelExtensionsList a owl:Class ; rdfs:label "NNModel Extensions"@en ; skos:definition "The values of NNModel Extensions."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/NNModelExtensions.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/NNModelExtensions.json> .
-tfa:NNModelFrameworksList a owl:Class ; rdfs:label "NNModel Frameworks"@en ; skos:definition "The values of NNModel Frameworks."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/NNModelFrameworks.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/NNModelFrameworks.json> .
-tfa:NNModelTypesList a owl:Class ; rdfs:label "NNModel Types"@en ; skos:definition "The values of NNModel Types."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/NNModelTypes.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/NNModelTypes.json> .
-tfa:ObjectTypesList a owl:Class ; rdfs:label "Object Types"@en ; skos:definition "The values of Object Types."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/ObjectTypes.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/ObjectTypes.json> .
-tfa:RegulationTypesList a owl:Class ; rdfs:label "Regulation Types"@en ; skos:definition "The values of Regulation Types."@en ; dcterms:source <https://schemas.mpai.community/TFA/V1.5/types/RegulationTypes.json> ;
-    rdfs:seeAlso <https://schemas.mpai.community/TFA/V1.5/types/RegulationTypes.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/VisualStreamFormats.json> .
+tfa:CertificationTypesList a owl:Class ; rdfs:label "Certification Types"@en ; skos:definition "The values of Certification Types."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/CertificationTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/CertificationTypes.json> .
+tfa:CoordinateTypesList a owl:Class ; rdfs:label "Coordinate Types"@en ; skos:definition "Enumeration of supported coordinate system types for TFA V1.5."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/CoordinateTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/CoordinateTypes.json> .
+tfa:MLModelAssetTypesList a owl:Class ; rdfs:label "MLModel Asset Types"@en ; skos:definition "Types of assets composing a Machine Learning Model."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/MLModelAssetTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/MLModelAssetTypes.json> .
+tfa:MLModelTypesList a owl:Class ; rdfs:label "MLModel Types"@en ; skos:definition "The values of MLModel Types."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/MLModelTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/MLModelTypes.json> .
+tfa:MediaTypesList a owl:Class ; rdfs:label "Media Types"@en ; skos:definition "The values of Media Types."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/MediaTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/MediaTypes.json> .
+tfa:MicrophoneArrayTypesTypeList a owl:Class ; rdfs:label "Microphone Array Types (type list)"@en ; skos:definition "The values of Microphone Array Types."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/MicrophoneArrayTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/MicrophoneArrayTypes.json> .
+tfa:NNModelExchangeList a owl:Class ; rdfs:label "NNModel Exchange"@en ; skos:definition "The values of NNModel Exchange."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/NNModelExchange.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/NNModelExchange.json> .
+tfa:NNModelExtensionsList a owl:Class ; rdfs:label "NNModel Extensions"@en ; skos:definition "The values of NNModel Extensions."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/NNModelExtensions.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/NNModelExtensions.json> .
+tfa:NNModelFrameworksList a owl:Class ; rdfs:label "NNModel Frameworks"@en ; skos:definition "The values of NNModel Frameworks."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/NNModelFrameworks.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/NNModelFrameworks.json> .
+tfa:NNModelTypesList a owl:Class ; rdfs:label "NNModel Types"@en ; skos:definition "The values of NNModel Types."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/NNModelTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/NNModelTypes.json> .
+tfa:ObjectTypesList a owl:Class ; rdfs:label "Object Types"@en ; skos:definition "The values of Object Types."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/ObjectTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/ObjectTypes.json> .
+tfa:RegulationTypesList a owl:Class ; rdfs:label "Regulation Types"@en ; skos:definition "The values of Regulation Types."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/types/RegulationTypes.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/types/RegulationTypes.json> .
 
 tfa:qualifies a owl:ObjectProperty ; rdfs:label "qualifies"@en ; skos:definition "A Qualifier gives information on a Data Type instance; Data and its Qualifier are an Object (MPAI-OSD)."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/definitions/> ;
     rdfs:domain tfa:Qualifier ;

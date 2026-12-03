@@ -1,5 +1,5 @@
 { "$schema":          "https://json-schema.org/draft/2020-12/schema",
-  "$id":              "https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json",
+  "$id":              "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json",
   "title":            "Basic Event V3.0",
   "description":      "What happens in an M-Instance: one or two Action-Process Actions (APA) combined by a Logic Operator, possibly within a time window; or a Comparison of an Attribute of an Item or a State with a Value. PA1 and PA2 name Process Actions only; APA1 and APA2 name APAs.",
   "type":             "object",
@@ -10,11 +10,11 @@
     "MInstanceID":    { "type": "string" },
     "BasicEventID":   { "type": "string" },
     "UEnvironment":   { "type": "string" },
-    "BasicEventTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json"},
+    "BasicEventTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json"},
 
-    "PA1":            { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json" },
-    "LogOp":          { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json" },
-    "PA2":            { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json" },
+    "PA1":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json" },
+    "LogOp":          { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json" },
+    "PA2":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json" },
 
     "APA1":           { "$ref": "#/$defs/APA" },
     "APA2":           { "$ref": "#/$defs/APA" },
@@ -25,7 +25,7 @@
 
     "Comparison":     { "$ref": "#/$defs/Comparison" },
 
-    "DataXMData":     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":  { "type": "string", "maxLength": 2048 } },
 
   "$defs":            {
@@ -52,7 +52,7 @@
         "Name":       { "type": "string" },
         "Value":      { "type": [ "string", "number", "boolean" ] },
         "Label":      { "$ref": "#/$defs/Label" } } },
-      "ProcessAction":{ "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json", "description": "The one Process Action that the APA is, when it is one." },
+      "ProcessAction":{ "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json", "description": "The one Process Action that the APA is, when it is one." },
       "Negated":      { "type": "boolean", "default": false, "description": "The APA does not happen (within the time window, when there is one)." } } },
 
     "Comparison":     { "description": "Attribute Operator Value Unit on an Item or a State: holds while the value of the Attribute compares so with Value.",

@@ -221,12 +221,18 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
             }
             if (route is null || status != "Executing") continue;
 
-            // Arrived: standing at the end of the Route.
-            if (here == route[^1] && here.To == destination && along >= map.Length(here) - ArrivedWithin && speed < Standing)
+            // Arrived: standing at the end of the Route - at the end of its last segment or, where the CAV is placed at the Destination's way point itself, at the start of
+            // a segment that leaves it (N-62, 2026-12-03: placed so at the very end, the CAV was taken to be off its Route, a new Route was made at every step, and
+            // Arrived was never told).
+            var atEnd = here == route[^1] && here.To == destination && along >= map.Length(here) - ArrivedWithin;
+            var atWayPoint = here.From == destination && along <= ArrivedWithin;
+            if ((atEnd || atWayPoint) && speed < Standing)
             {
                 await State(ports, ms, "Arrived");
                 continue;
             }
+            // Just past the Destination, still stopping: not off the Route - a new Route from there would take the CAV on and away (N-62).
+            if (atWayPoint) { replan = false; continue; }
             if (!replan && route.Any(s => s.Id == segmentId)) continue;
             var rest = here.To == destination ? [] : map.FastestRoute(here.To, destination!);
             if (rest is null) { context.Report($"no Route from {here.To} to {destination}"); continue; }

@@ -103,10 +103,10 @@ aip:GroundModel a owl:Class ; rdfs:label "Ground Model"@en ; skos:definition "A 
 aip:Taxonomy a owl:Class ; rdfs:label "Taxonomy"@en ; skos:definition "A list of the entities relevant to an entry of the AI Passport, each with an identifier and a meaning, that can be extended according to a stated procedure."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> .
 aip:MLModelManifest a owl:Class ; rdfs:label "ML Model Manifest"@en ; skos:definition "A Data Type conveying information about the function, the training and the Data interfaces of a Machine Learning Model."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/data-types/ml-model-manifest/> ;
     skos:notation "AIP-MLM" ;
-    rdfs:seeAlso <https://schemas.mpai.community/AIP/V1.0/data/MLModelManifest.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/AIP/V1.0/data/MLModelManifest.json> .
 aip:MLModelObject a owl:Class ; rdfs:label "ML Model Object"@en ; skos:definition "A Data Type including the data constituting a Machine Learning Model, which results from the application of training data to a process, and, optionally, an ML Model Qualifier (TFA-MMQ) providing information on Sub-Types, Formats and Attributes of the ML Model."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/data-types/ml-model-object/> ;
     skos:notation "AIP-MLO" ;
-    rdfs:seeAlso <https://schemas.mpai.community/AIP/V1.0/data/MLModelObject.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/AIP/V1.0/data/MLModelObject.json> ;
     skos:exactMatch paf:MLModelObject .
 
 aip:describes a owl:ObjectProperty ; rdfs:label "describes"@en ; skos:definition "An AI Passport is a dataset conveying information related to a specific AI System."@en ; dcterms:source <https://mpai.community/standards/mpai-aip/v1-0/definitions/> ;

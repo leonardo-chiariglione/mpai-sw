@@ -1,5 +1,5 @@
 { "$schema":          "https://json-schema.org/draft/2020-12/schema",
-  "$id":              "https://schemas.mpai.community/OSD/V1.5/data/Point.json",
+  "$id":              "https://services.mpai.community/schemas/OSD/V1.5/data/Point.json",
   "title":            "Point V1.5",
   "type":             "object",
   "properties":       {
@@ -13,6 +13,6 @@
                         "Y": { "type": "number" },
                         "Z": { "type": "number" } } },
 
-    "SpatialQualifier": { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the conventions of the coordinates of the Point: frame, axes and their handedness, units. A Qualifier of an inner Data Type overrides this one." },
-    "DataXMData":     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "SpatialQualifier": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the conventions of the coordinates of the Point: frame, axes and their handedness, units. A Qualifier of an inner Data Type overrides this one." },
+    "DataXMData":     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":  { "type": "string", "maxLength": 2048 } } }

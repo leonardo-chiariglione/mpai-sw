@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.mpai.community/TFA/V1.5/formats/LanguageFormats.json",
+  "$id": "https://services.mpai.community/schemas/TFA/V1.5/formats/LanguageFormats.json",
   "title": "Language Formats V1.5",
   "description": "Language identification formats beyond ISO 639-1/2/3.",
   "type": "string", "oneOf": [

@@ -1,0 +1,1021 @@
+> mode text
+  (mode: text)
+> load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+  HEARD:  
+  ANSWER: I put violin at the centre. Drag it, or tell me where.
+  STATUS: Sent: violin.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (5.4 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+  HEARD:  
+  ANSWER: I put speech1 at the centre. Drag it, or tell me where. To translate it, say: translate speech1 into French.
+  STATUS: Sent: speech1.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); kept and not in the scene: speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (4.3 s)
+  SPOKEN: no
+  PASS
+> say make a room 6 by 4 metres
+  HEARD:  make a room 6 by 4 metres
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say put violin at x 1 y 2
+  HEARD:  put violin at x 1 y 2
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say put speech1 at x -1 y 2
+  HEARD:  put speech1 at x -1 y 2
+  ANSWER: Done: put speech1 in the scene.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); in the scene speech1 (-1, 2, 0).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say place square room at the centre of the space the size is of 4 metre by 3 metre at and with ceiling height of 3 metre high at the centre of the space
+  HEARD:  place square room at the centre of the space the size is of 4 metre by 3 metre at and with ceiling height of 3 metre high at the centre of the space
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 3 m, ceiling 3 m, listener at 1, 2 looking 90
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say place room 4 by 3 ceiling 3
+  HEARD:  place room 4 by 3 ceiling 3
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 3 m, ceiling 3 m, listener at 1, 2 looking 90
+  (3.1 s)
+  SPOKEN: no
+  PASS
+> say place square room at the centre of the space the size is of 4 metre at and with ceiling height of 3 metre high at the centre of the space
+  HEARD:  place square room at the centre of the space the size is of 4 metre at and with ceiling height of 3 metre high at the centre of the space
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 3 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say place square room 4 ceiling 3
+  HEARD:  place square room 4 ceiling 3
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 3 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say now make the ceiling height of the room to 3 metre high
+  HEARD:  now make the ceiling height of the room to 3 metre high
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 3 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say the ceiling 3
+  HEARD:  the ceiling 3
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 3 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say now the ceiling height to 3 metre high
+  HEARD:  now the ceiling height to 3 metre high
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 3 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say ceiling 3
+  HEARD:  ceiling 3
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 3 m, listener at 1, 2 looking 90
+  (3.5 s)
+  SPOKEN: no
+  PASS
+> say make the room 3 metre high
+  HEARD:  make the room 3 metre high
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 3 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say make the room 3 high
+  HEARD:  make the room 3 high
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 3 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say place room 4 by 3
+  HEARD:  place room 4 by 3
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 3 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say place 4 by 3 room
+  HEARD:  place 4 by 3 room
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 3 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say make the room 4 by 3
+  HEARD:  make the room 4 by 3
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 3 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say place square room 4
+  HEARD:  place square room 4
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin here
+  HEARD:  bring in the violin here
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say violin here
+  HEARD:  violin here
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 here
+  HEARD:  bring in the speech1 here
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say speech1 here
+  HEARD:  speech1 here
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin here
+  HEARD:  bring in the violin here
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say violin here
+  HEARD:  violin here
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 here
+  HEARD:  bring in the speech1 here
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say speech1 here
+  HEARD:  speech1 here
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in it here
+  HEARD:  bring in it here
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say here
+  HEARD:  here
+  ANSWER: I did not understand "here". Try: put the speech1 at x 2, y 1, or place a room of 4 by 4 metres.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin by 1 a metre to the right
+  HEARD:  bring in the violin by 1 a metre to the right
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in violin 1 right
+  HEARD:  bring in violin 1 right
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 2, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 by 1 a metre to the right
+  HEARD:  bring in the speech1 by 1 a metre to the right
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 2, 0, 0, facing 180; speech1 at 1, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 1 right
+  HEARD:  bring in speech1 1 right
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 2, 0, 0, facing 180; speech1 at 2, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin to the right by 1 a metre
+  HEARD:  bring in the violin to the right by 1 a metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 3, 0, 0, facing 180; speech1 at 2, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in violin right 1
+  HEARD:  bring in violin right 1
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 4, 0, 0, facing 180; speech1 at 2, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 to the right by 1 a metre
+  HEARD:  bring in the speech1 to the right by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 4, 0, 0, facing 180; speech1 at 3, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 right 1
+  HEARD:  bring in speech1 right 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 4, 0, 0, facing 180; speech1 at 4, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin by 1 a metre to the left
+  HEARD:  bring in the violin by 1 a metre to the left
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 3, 0, 0, facing 180; speech1 at 4, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in violin 1 left
+  HEARD:  bring in violin 1 left
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 2, 0, 0, facing 180; speech1 at 4, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 by 1 a metre to the left
+  HEARD:  bring in the speech1 by 1 a metre to the left
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 2, 0, 0, facing 180; speech1 at 3, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 1 left
+  HEARD:  bring in speech1 1 left
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 2, 0, 0, facing 180; speech1 at 2, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin to the left by 1 a metre
+  HEARD:  bring in the violin to the left by 1 a metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 0, 0, facing 180; speech1 at 2, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in violin left 1
+  HEARD:  bring in violin left 1
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 2, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 to the left by 1 a metre
+  HEARD:  bring in the speech1 to the left by 1 a metre
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 1, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 left 1
+  HEARD:  bring in speech1 left 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin by 1 a metre to the forward
+  HEARD:  bring in the violin by 1 a metre to the forward
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 1, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in violin 1 forward
+  HEARD:  bring in violin 1 forward
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 2, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 by 1 a metre to the forward
+  HEARD:  bring in the speech1 by 1 a metre to the forward
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 2, 0, facing 180; speech1 at 0, 1, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 1 forward
+  HEARD:  bring in speech1 1 forward
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 2, 0, facing 180; speech1 at 0, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin to the forward by 1 a metre
+  HEARD:  bring in the violin to the forward by 1 a metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 3, 0, facing 180; speech1 at 0, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in violin forward 1
+  HEARD:  bring in violin forward 1
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 4, 0, facing 180; speech1 at 0, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 to the forward by 1 a metre
+  HEARD:  bring in the speech1 to the forward by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 4, 0, facing 180; speech1 at 0, 3, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 forward 1
+  HEARD:  bring in speech1 forward 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 4, 0, facing 180; speech1 at 0, 4, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin by 1 a metre to the back
+  HEARD:  bring in the violin by 1 a metre to the back
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 3, 0, facing 180; speech1 at 0, 4, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say bring in violin 1 back
+  HEARD:  bring in violin 1 back
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 2, 0, facing 180; speech1 at 0, 4, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 by 1 a metre to the back
+  HEARD:  bring in the speech1 by 1 a metre to the back
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 2, 0, facing 180; speech1 at 0, 3, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 1 back
+  HEARD:  bring in speech1 1 back
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 2, 0, facing 180; speech1 at 0, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin to the back by 1 a metre
+  HEARD:  bring in the violin to the back by 1 a metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 1, 0, facing 180; speech1 at 0, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (3.1 s)
+  SPOKEN: no
+  PASS
+> say bring in violin back 1
+  HEARD:  bring in violin back 1
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 to the back by 1 a metre
+  HEARD:  bring in the speech1 to the back by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 1, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 back 1
+  HEARD:  bring in speech1 back 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin by 1 a metre to the up
+  HEARD:  bring in the violin by 1 a metre to the up
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 1, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in violin 1 up
+  HEARD:  bring in violin 1 up
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 1, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (1.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 by 1 a metre to the up
+  HEARD:  bring in the speech1 by 1 a metre to the up
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 2, facing 180; speech1 at 0, 0, 1, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (10.1 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 1 up
+  HEARD:  bring in speech1 1 up
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 2, facing 180; speech1 at 0, 0, 2, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin to the up by 1 a metre
+  HEARD:  bring in the violin to the up by 1 a metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 3, facing 180; speech1 at 0, 0, 2, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in violin up 1
+  HEARD:  bring in violin up 1
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 4, facing 180; speech1 at 0, 0, 2, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 to the up by 1 a metre
+  HEARD:  bring in the speech1 to the up by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 4, facing 180; speech1 at 0, 0, 3, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 up 1
+  HEARD:  bring in speech1 up 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 4, facing 180; speech1 at 0, 0, 4, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin by 1 a metre to the down
+  HEARD:  bring in the violin by 1 a metre to the down
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 3, facing 180; speech1 at 0, 0, 4, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in violin 1 down
+  HEARD:  bring in violin 1 down
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 2, facing 180; speech1 at 0, 0, 4, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 by 1 a metre to the down
+  HEARD:  bring in the speech1 by 1 a metre to the down
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 2, facing 180; speech1 at 0, 0, 3, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 1 down
+  HEARD:  bring in speech1 1 down
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 2, facing 180; speech1 at 0, 0, 2, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin to the down by 1 a metre
+  HEARD:  bring in the violin to the down by 1 a metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 1, facing 180; speech1 at 0, 0, 2, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in violin down 1
+  HEARD:  bring in violin down 1
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 2, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 to the down by 1 a metre
+  HEARD:  bring in the speech1 to the down by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 1, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say bring in speech1 down 1
+  HEARD:  bring in speech1 down 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it by 1 a metre to the right
+  HEARD:  bring in it by 1 a metre to the right
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 1, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say 1 right
+  HEARD:  1 right
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 2, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in it to the right by 1 a metre
+  HEARD:  bring in it to the right by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 3, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say right 1
+  HEARD:  right 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 4, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in it by 1 a metre to the left
+  HEARD:  bring in it by 1 a metre to the left
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 3, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say 1 left
+  HEARD:  1 left
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 2, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in it to the left by 1 a metre
+  HEARD:  bring in it to the left by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 1, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say left 1
+  HEARD:  left 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in it by 1 a metre to the forward
+  HEARD:  bring in it by 1 a metre to the forward
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 1, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say 1 forward
+  HEARD:  1 forward
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it to the forward by 1 a metre
+  HEARD:  bring in it to the forward by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 3, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say forward 1
+  HEARD:  forward 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 4, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in it by 1 a metre to the back
+  HEARD:  bring in it by 1 a metre to the back
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 3, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say 1 back
+  HEARD:  1 back
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it to the back by 1 a metre
+  HEARD:  bring in it to the back by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 1, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say back 1
+  HEARD:  back 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it by 1 a metre to the up
+  HEARD:  bring in it by 1 a metre to the up
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 1, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say 1 up
+  HEARD:  1 up
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 2, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it to the up by 1 a metre
+  HEARD:  bring in it to the up by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 3, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say up 1
+  HEARD:  up 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 4, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it by 1 a metre to the down
+  HEARD:  bring in it by 1 a metre to the down
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 3, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say 1 down
+  HEARD:  1 down
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 2, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it to the down by 1 a metre
+  HEARD:  bring in it to the down by 1 a metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 1, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say down 1
+  HEARD:  down 1
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin is at 1 and 2 and 0 metre
+  HEARD:  bring in the violin is at 1 and 2 and 0 metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say violin 1 2 0
+  HEARD:  violin 1 2 0
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 is at 1 and 2 and 0 metre
+  HEARD:  bring in the speech1 is at 1 and 2 and 0 metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say speech1 1 2 0
+  HEARD:  speech1 1 2 0
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin is at x 1 metre and y 2 metre and z 0 metre
+  HEARD:  bring in the violin is at x 1 metre and y 2 metre and z 0 metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say violin x 1 y 2 z 0
+  HEARD:  violin x 1 y 2 z 0
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 is at x 1 metre and y 2 metre and z 0 metre
+  HEARD:  bring in the speech1 is at x 1 metre and y 2 metre and z 0 metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say speech1 x 1 y 2 z 0
+  HEARD:  speech1 x 1 y 2 z 0
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin is at x 1 metre and y 2 metre
+  HEARD:  bring in the violin is at x 1 metre and y 2 metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say violin x 1 y 2
+  HEARD:  violin x 1 y 2
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 is at x 1 metre and y 2 metre
+  HEARD:  bring in the speech1 is at x 1 metre and y 2 metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say speech1 x 1 y 2
+  HEARD:  speech1 x 1 y 2
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the violin is at position 1 metre and 2 metre
+  HEARD:  bring in the violin is at position 1 metre and 2 metre
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say violin at 1 2
+  HEARD:  violin at 1 2
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in the speech1 is at position 1 metre and 2 metre
+  HEARD:  bring in the speech1 is at position 1 metre and 2 metre
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say speech1 at 1 2
+  HEARD:  speech1 at 1 2
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say bring in it is at 1 and 2 and 0 metre
+  HEARD:  bring in it is at 1 and 2 and 0 metre
+  ANSWER: Where do you want to put it? For example: x 2, y 1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (1.7 s)
+  SPOKEN: no
+  PASS
+> say 1 2 0
+  HEARD:  1 2 0
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it is at x 1 metre and y 2 metre and z 0 metre
+  HEARD:  bring in it is at x 1 metre and y 2 metre and z 0 metre
+  ANSWER: Where do you want to put it? For example: x 2, y 1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> say x 1 y 2 z 0
+  HEARD:  x 1 y 2 z 0
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it is at x 1 metre and y 2 metre
+  HEARD:  bring in it is at x 1 metre and y 2 metre
+  ANSWER: Where do you want to put it? For example: x 2, y 1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> say x 1 y 2
+  HEARD:  x 1 y 2
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say bring in it is at position 1 metre and 2 metre
+  HEARD:  bring in it is at position 1 metre and 2 metre
+  ANSWER: Where do you want to put it? For example: x 2, y 1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (1.6 s)
+  SPOKEN: no
+  PASS
+> say at 1 2
+  HEARD:  at 1 2
+  ANSWER: I did not understand "at 1 2". Try: put the speech1 at x 2, y 1, or place a room of 4 by 4 metres.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 1, 2, 0, facing 180, room 4 x 4 m, ceiling 2.5 m, listener at 1, 2 looking 90
+  (1.7 s)
+  SPOKEN: no
+  PASS
+ALL PASS

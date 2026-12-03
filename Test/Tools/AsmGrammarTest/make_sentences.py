@@ -115,6 +115,19 @@ def main():
                 made.add((sentence, kind))
                 rows.append(dict(rule=i, group=group_of(r), kind=kind or 'none', names=(r.get('Names') or r.get('Implicit') or {}).get('name'), form=form, sentence=sentence,
                                  command=json.dumps(r['Command'])[:300]))
+    # ALL THE PROPERTIES OF A SOUND (N-67, 2026-12-03): not a rule - Context.PropertiesOf of the Application Context. Each phrase with the sound and with the speech segment, the
+    # variants with "the sound"/"the speech", and a name that is not in the scene. Rule numbers from 1000 (they are no rule of the grammar).
+    spec = json.load(open(CONTEXT, encoding='utf-8')).get('Context', {}).get('PropertiesOf')
+    if spec:
+        k = 1000
+        for phrase in spec['Phrases']:
+            for kind, said in (('sound', NAMES['sound']), ('speech', NAMES['speech'])):
+                rows.append(dict(rule=k, group='PropertiesOf', kind=kind, names=None, form='full', sentence=f'{phrase} {said}', command='(all the properties of the sound: Context.PropertiesOf)'))
+            k += 1
+        for before, kind in (('the sound', 'sound'), ('the speech', 'speech')):
+            rows.append(dict(rule=k, group='PropertiesOf', kind=kind, names=None, form='full', sentence=f'give the properties of {before} {NAMES[kind]}', command='(all the properties of the sound: Context.PropertiesOf)'))
+            k += 1
+        rows.append(dict(rule=k, group='PropertiesOf', kind='none', names=None, form='full', sentence='give the properties of pluto', command='(not in the scene: Context.PropertiesOf.NotASound)'))
     json.dump(rows, open(os.path.join(HERE, 'sentences.json'), 'w', encoding='utf-8'), indent=1)
     json.dump(dropped, open(os.path.join(HERE, 'dropped.json'), 'w', encoding='utf-8'), indent=1)
     covered = {r['rule'] for r in rows}

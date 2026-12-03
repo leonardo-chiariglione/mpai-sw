@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/TFA/V1.5/data/ECGQualifier.json",
+  "$id":                    "https://services.mpai.community/schemas/TFA/V1.5/data/ECGQualifier.json",
   "title":                  "ECG Qualifier V1.5",
   "description":            "Qualifier for ECG content specifying subtype, format, and optional attributes.",
   "type":                   "object",
@@ -12,7 +12,7 @@
     "UEnvironmentID":   { "type": "string" },
 
     "ECGQualifierID":       { "type": "string", "description": "Unique identifier for this qualifier." },
-    "ECGQualifierTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "ECGQualifierTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SubTypes":              { "type": "object", "additionalProperties": false, "properties": {
 
@@ -21,7 +21,7 @@
 
     "Formats":               { "type": "object", "additionalProperties": false, "properties": {
 
-      "ContentFormat":      { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/ECGContentFormats.json" } } },
+      "ContentFormat":      { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/ECGContentFormats.json" } } },
 
     "Attributes":           { "type": "object", "additionalProperties": false, "properties": {
 
@@ -40,5 +40,5 @@
       "LabelSet": { "type": "string", "description": "The name of the label set, when the Coding System is DatasetLabelSet (a data set's own labels, e.g. NIH ChestX-ray14)." },
       "Where": { "type": "object", "additionalProperties": false, "description": "When in the recording (seconds from its start) and in which leads.", "properties": { "Start": { "type": "number", "minimum": 0 }, "End": { "type": "number", "minimum": 0 }, "Leads": { "type": "array", "items": { "type": "string" } } } } } } },
 
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }

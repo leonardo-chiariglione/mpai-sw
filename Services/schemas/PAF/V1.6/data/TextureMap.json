@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/PAF/V1.6/data/TextureMap.json",
+  "$id":                      "https://services.mpai.community/schemas/PAF/V1.6/data/TextureMap.json",
   "title":                    "Texture Map V1.6",
   "type":                     "object",
   "properties":               {
@@ -8,7 +8,7 @@
     "MInstanceID":            { "type": "string" },
     "EnvironmentID":          { "type": "string" },
     "TextureMapID":           { "type": "string" },
-    "TextureMapSpaceTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "TextureMapSpaceTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "TextureMap":             { "type": "object", "properties": {
 
@@ -61,5 +61,5 @@
         "G":                  { "type": "number" },
         "B":                  { "type": "number" } } } ] } } } } } } },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }

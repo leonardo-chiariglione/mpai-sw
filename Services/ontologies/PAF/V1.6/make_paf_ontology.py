@@ -20,7 +20,7 @@ BASE = HOST + '/PAF/V1.6/paf#'
 OSD = HOST + '/OSD/V1.5/osd#'
 WEB = 'https://mpai.community/standards/mpai-paf/v1-6/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
-SCH = 'https://schemas.mpai.community/PAF/V1.6/data/'
+SCH = 'https://services.mpai.community/schemas/PAF/V1.6/data/'
 OSDWEB = 'https://mpai.community/standards/mpai-osd/v1-5/'
 MMC, AIP = 'https://mpai.community/standards/mpai-mmc/v2-5/data-types/', 'https://mpai.community/standards/mpai-aip/'
 EXT = {'osd': OSD, 'x3d': 'https://www.web3d.org/specifications/X3dOntology4.0#', 'mmc': HOST + '/MMC/V2.5/mmc#'}
@@ -55,7 +55,7 @@ cls('HeadModel', 'Head Model', [], pdef('head-model'), page('head-model'), SCH +
 cls('Accessory', 'Accessory', [], pdef('accessory'), page('accessory'), SCH + 'Accessory.json', 'PAF-ACC', [('relatedMatch', 'x3d:Shape')])
 cls('AccessoryType', 'Accessory Type', [], 'The type of an Accessory: a wearable or attachable element such as clothing, ornaments, or wearable devices.', page('accessory'), SCH + 'Accessory.json#/properties/Type')
 # terms of other MPAI Standards that have no ontology yet: named here, pointing to their Standards
-cls('MLModelObject', 'ML Model Object', [], 'An ML Model, here for Speech Synthesis; specified by MPAI-AIP.', CHOICE + ': used by the Portable Avatar, specified by MPAI-AIP, which has no ontology yet', 'https://schemas.mpai.community/AIP/V1.0/data/MLModelObject.json')
+cls('MLModelObject', 'ML Model Object', [], 'An ML Model, here for Speech Synthesis; specified by MPAI-AIP.', CHOICE + ': used by the Portable Avatar, specified by MPAI-AIP, which has no ontology yet', 'https://services.mpai.community/schemas/AIP/V1.0/data/MLModelObject.json')
 
 ACC = ['belt', 'bracelet', 'braces', 'cloth', 'earrings', 'eyewear', 'footwear', 'gloves', 'hairtie', 'hat', 'necklace', 'piercing', 'pin', 'ring', 'sash', 'scarf', 'shawl', 'socks', 'stockings', 'tie', 'watch']
 INDIVIDUALS = [('Accessory' + a.title(), a, ['AccessoryType'], f'The Accessory Type "{a}".', page('accessory'), SCH + 'Accessory.json#/properties/Type', [], []) for a in ACC]

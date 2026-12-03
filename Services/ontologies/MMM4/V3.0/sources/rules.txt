@@ -53,7 +53,7 @@ Uniform application
  	A Process participating in a Session established by Resolve shall be able to establish the Rules in force in each M-Instance taking part in the Session.
 Requirements 4 to 7 give effect to the principle that Rules shall not change unexpectedly; 8 to 11, that they shall not change inconsistently; 12 to 14, that they shall not change in ways that undermine trust; 15 to 18, that they shall not change without governance; and 19 to 22, that they shall not change in ways that allow manipulation.
 3 Syntax
-https://schemas.mpai.community/MMM4/V3.0/data/Rules.json
+https://services.mpai.community/schemas/MMM4/V3.0/data/Rules.json
 4 Semantics
 Label | 
 Description | 

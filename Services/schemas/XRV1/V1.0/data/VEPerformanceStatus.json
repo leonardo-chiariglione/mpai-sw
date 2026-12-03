@@ -1,5 +1,5 @@
 { "$schema":                         "https://json-schema.org/draft/2020-12/schema",
-  "$id":                              "https://schemas.mpai.community/XRV1/V1.0/data/VEPerformanceStatus.json",
+  "$id":                              "https://services.mpai.community/schemas/XRV1/V1.0/data/VEPerformanceStatus.json",
   "title":                            "VE Performance Status V1.0",
   "description":                      "Status report for Virtual Environment (VE) performance: scene, individual/collective statuses, objects, and cameras.",
   "type":                             "object",
@@ -11,42 +11,42 @@
     "MInstanceID":                    { "type": "string" },
     "UEnvironmentID":                 { "type": "string" },
     "VEPerformanceStatusID":          { "type": "string" },
-    "VEPerformanceStatusTime":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-    "MultimodalSceneDescriptors":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/MultimodalSceneDescriptors.json" },
+    "VEPerformanceStatusTime":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "MultimodalSceneDescriptors":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/MultimodalSceneDescriptors.json" },
 
     "VEPerformanceStatusData":        { "type": "object", "additionalProperties": false, "properties": {
 
         "IndividualStatuses":         { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "VEPerformerID" ], "properties": {
 
             "VEPerformerID":          { "type": "string" },
-            "SpatialAttitude":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" },
+            "SpatialAttitude":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" },
 
             "AvatarOrAvatarID":       { "type": "array", "items": { "oneOf": [
-                                      { "$ref": "https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json" },
+                                      { "$ref": "https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json" },
                                       { "type": "string" } ] }, "description": "Array of Portable Avatars (objects) or Portable Avatar IDs (string)." },
 
-            "AudioBehaviour":         { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/AudioBehaviour.json" },
-            "VisualBehaviour":        { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/VisualBehaviour.json" },
-            "PersonalStatus":         { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/PersonalStatus.json" },
+            "AudioBehaviour":         { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/AudioBehaviour.json" },
+            "VisualBehaviour":        { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/VisualBehaviour.json" },
+            "PersonalStatus":         { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/PersonalStatus.json" },
 
-            "Brainwaves":             { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json" },
+            "Brainwaves":             { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json" },
 
-            "BiometricData":          { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json" } } } },
+            "BiometricData":          { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json" } } } },
 
         "CollectiveStatuses":         { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "GroupID", "CentroidPosition", "PrincipalAxes" ], "properties": {
 
             "GroupID":                { "type": "string" },
-            "CentroidPosition":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Position.json" },
-            "PrincipalAxes":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Orientation.json" },
+            "CentroidPosition":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Position.json" },
+            "PrincipalAxes":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Orientation.json" },
 
             "PrincipalAxisVariances": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 3, "description": "Variances along principal axes [V1, V2, V3]." },
             "PerformerPercentage":    { "type": "number", "minimum": 0, "maximum": 100 },
 
-            "Brainwaves":             { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json" },
-            "BiometricSynchrony":     { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/BiometricSynchrony.json" },
+            "Brainwaves":             { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json" },
+            "BiometricSynchrony":     { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/BiometricSynchrony.json" },
 
-            "AudioBehaviour":         { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/AudioBehaviour.json" },
-            "VisualBehaviour":        { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/VisualBehaviour.json" },
+            "AudioBehaviour":         { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/AudioBehaviour.json" },
+            "VisualBehaviour":        { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/VisualBehaviour.json" },
 
             "Performers":             { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "VEPerformerID" ], "properties": {
               "VEPerformerID":        { "type": "string" },
@@ -54,15 +54,15 @@
 
         "Objects":                    { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "VEObjectID" ], "properties": {
             "VEObjectID":             { "type": "string" },
-            "VEObject":               { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/3DModelObject.json" },
-            "SpatialAttitude":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" },
-            "ControlObject":          { "$ref": "https://schemas.mpai.community/XRV1/V1.0/data/ControlObject.json" } } } },
+            "VEObject":               { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/3DModelObject.json" },
+            "SpatialAttitude":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" },
+            "ControlObject":          { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/ControlObject.json" } } } },
 
         "VECameraData":                { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {
-            "VEVisualObject":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/3DModelObject.json" },
+            "VEVisualObject":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/3DModelObject.json" },
             "FieldOfView":            { "type": "number", "minimum": 0, "maximum": 180, "description": "Field of view, in degrees." },
-            "VEAudioObject":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/AudioObject.json" },
-            "SpatialAttitude":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpatialAttitude.json" } } } } } },
+            "VEAudioObject":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/AudioObject.json" },
+            "SpatialAttitude":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" } } } } } },
 
-    "DataXMData":                     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                  { "type": "string", "maxLength": 2048 } } }

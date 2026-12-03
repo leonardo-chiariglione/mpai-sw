@@ -1,5 +1,5 @@
 { "$schema":     "https://json-schema.org/draft/2020-12/schema",
-  "$id":         "https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json",
+  "$id":         "https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json",
   "title":       "Price Model IDs V3.0",
   "description": "Enumerated PM-* identifiers for Service Pricing Models.",
   "$comment":    "Replace placeholders with authoritative PM-* codes; remove fallback when finalized.",

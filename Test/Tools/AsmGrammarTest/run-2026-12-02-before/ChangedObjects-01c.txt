@@ -1,0 +1,24 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say set the level of the violin to -20 lufs
+say set level of violin -20
+say set the level of the speech1 to -20 lufs
+say set level of speech1 -20
+say set the violin's level to -20 lufs
+say violin's level -20
+say set the speech1's level to -20 lufs
+say speech1's level -20
+say set the name of the violin to x
+say undo that
+say set name of violin x
+say undo that
+say set the name of the speech1 to x
+say undo that

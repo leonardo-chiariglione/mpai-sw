@@ -26,5 +26,5 @@
                                     "description": "The severity of the consequences." },
             "Retention":          { "type": "number", "minimum": 0, "maximum": 100,
                                     "description": "The % of effect of the Risk retained in the Company." } } } } } } },
-    "Trace":                      { "$ref": "https://schemas.mpai.community/AIF/V3.0/data/Trace.json" },
+    "Trace":                      { "$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/Trace.json" },
     "DescrMetadata":              { "type": "string" } } }

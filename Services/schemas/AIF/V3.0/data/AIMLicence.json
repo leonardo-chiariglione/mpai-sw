@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/AIF/V3.0/data/AIMLicence.json",
+  "$id":                  "https://services.mpai.community/schemas/AIF/V3.0/data/AIMLicence.json",
   "title":                "AIM Licence V3.0",
   "description":          "The licence of an AIM, in two states of one Data Type. As an OFFER - the AIMLicence field of AIM Metadata, which the Implementer fills and the MPAI Store publishes once, for everybody - it states Grant, the Term it grants for, Updates, the price (Payment, a Service Pricing Model) and where its terms are (TermsURI); it has no Licensee and no Signature. As an ISSUED AIM Licence - what the MPAI Store gives a Controller that obtains the AIM - it is the offer completed for that licensee: AIMLicenceID, AIMLicenceTime, AIM (the files covered, with the fingerprints the MPAI Store approved), Licensor (the MPAI Store), Licensee, a Term with its NotBefore, Status (where revocation is asked), Payment as a Final Service Pricing Model with its Settlement (proof of acquisition), and the Signature of the MPAI Store. A Controller keeps the issued AIM Licence with the AIM in its AIM repository and checks it before it builds the AIM: the signature is the MPAI Store's, it names this Controller, its fingerprints are those of what is built, its Term has not ended, its Grant covers the use and, when the MPAI Store can be reached, it is not revoked. An AIM whose Metadata has no AIMLicence needs no AIM Licence. THE TWO LICENCES: the offer is the Implementer's licence to the MPAI Store, which states what the MPAI Store may grant (Grant, Term, Updates, the Implementer's proposed price in Payment) and, in Sublicensing, that it may sublicense; the issued AIM Licence is the MPAI Store's sublicence to the Entity that runs Controllers (the holder of a PTF Trust Anchor: an organisation, one owner, the operator of a MAS service), within the offer, at the price proposed by the Implementer with the MPAI Store's mark-up applied, and names the offer it is under in ParentLicence.",
   "type":                 "object",
@@ -11,7 +11,7 @@
     "MInstance":          { "type": "string" },
     "UEnvironment":       { "type": "string" },
     "AIMLicenceID":       { "type": "string", "minLength": 1, "description": "Unique identifier of this AIM Licence, given by the MPAI Store. Issued only." },
-    "AIMLicenceTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json", "description": "When the MPAI Store issued it. Issued only." },
+    "AIMLicenceTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json", "description": "When the MPAI Store issued it. Issued only." },
 
     "TermsURI":           { "type": "string", "format": "uri", "description": "Where the terms of the AIM Licence are published in the MPAI Store. Required in an offer." },
 
@@ -25,7 +25,7 @@
       "L3":               { "type": "object", "required": [ "HashAlgorithm", "Hash" ], "additionalProperties": false,
                             "description": "The AIM Instance Metadata of the version the AIM Licence was issued for (Versions.From), as the MPAI Store approved it: the hash of its PTF-JSON-CANON-V1 form. The Implementations covered are those the MPAI Store approved for that Metadata - a Controller verifies them with the MPAI Store, or with the fingerprints it kept when it obtained the AIM - and the data of Access are those the SHA-256 of its AccessSources pin.",
                             "properties": {
-        "HashAlgorithm":  { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
+        "HashAlgorithm":  { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
         "Hash":           { "type": "string", "pattern": "^([0-9A-F]{2})+$" } } } } },
 
     "Licensor":           { "type": "object", "required": [ "LicensorID" ], "additionalProperties": false,
@@ -48,7 +48,7 @@
                             "description": "In the issued AIM Licence (the MPAI Store's sublicence): the Implementer's offer it is under - the Implementer, and the hash of the offer in the AIM Metadata the MPAI Store published (PTF-JSON-CANON-V1 form of the AIMLicence field). A Controller that holds the AIM Metadata checks it. Issued only.",
                             "properties": {
       "ImplementerID":    { "type": "string", "minLength": 1 },
-      "HashAlgorithm":    { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
+      "HashAlgorithm":    { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
       "OfferHash":        { "type": "string", "pattern": "^([0-9A-F]{2})+$" } } },
 
     "Grant":              { "type": "object", "required": [ "Rights" ], "additionalProperties": false,
@@ -74,7 +74,7 @@
       "Included":         { "type": "boolean" },
       "Until":            { "type": "string", "format": "date-time", "description": "Omitted: for as long as the Term lasts." } } },
 
-    "Payment":            { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/ServicePricingModel.json",
+    "Payment":            { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/ServicePricingModel.json",
                             "description": "The price and the payment, as an MPAI-MMM Service Pricing Model (MMM-SPM): in an offer, the pricing model(s) offered (SPMStatus Model: ModelType and what it requires - OneTime, Subscription, PayPerUse, ...); in an issued AIM Licence, the one chosen and the proof of payment (SPMStatus Final, with Chosen and Settlement, whose Transaction is the proof that the AIM was acquired). Omitted for an AIM that costs nothing. It is not a payment mechanism." },
 
     "Obligations":        { "type": "object", "additionalProperties": false,
@@ -91,7 +91,7 @@
       "MaxAge":           { "type": "string", "pattern": "^P(?!$)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$",
                             "description": "An ISO 8601 duration: how long after the last time the MPAI Store confirmed that the AIM Licence is not revoked (the time it was issued, the first time) a Controller may go on using the AIM without asking again. After it the Controller asks, or does not use the AIM. Omitted: no limit." } } },
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "type": "string", "maxLength": 2048 },
     "Signature":          { "type": "string", "pattern": "^([0-9A-F]{2})+$",
                             "description": "Hexadecimal signature over the canonical form (PTF-JSON-CANON-V1) of the AIM Licence without its Signature, by the key KeyID names: the MPAI Store's. Issued only." },

@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/CAV2/V2.0/data/WheelCommand.json",
+  "$id":                          "https://services.mpai.community/schemas/CAV2/V2.0/data/WheelCommand.json",
   "title":                        "Wheel Command V2.0",
   "description":                  "A Data Type representing a steering command directed to a specific wheel of the Connected Autonomous Vehicle.",
   "type":                         "object",
@@ -12,7 +12,7 @@
     "UEnvironmentID":             { "type": "string", "description": "Identifier of the U-Environment (Real Space) associated with this Wheel Command instance." },
     "WheelCommandID":             { "type": "string", "description": "Unique identifier of this Wheel Command instance." },
     "WheelID":                    { "type": "string", "description": "Identifier of the wheel being commanded." },
-    "WheelCommandTime":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time this Wheel Command instance was produced." },
+    "WheelCommandTime":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time this Wheel Command instance was produced." },
 
     "WheelCommand":               { "type": "object", "additionalProperties": false, "required": [ "Angle" ],
                                     "description": "Set of steering command parameters.", "properties": {
@@ -35,6 +35,6 @@
         "LoadEstimate":           { "type": "number", "description": "Estimated load on the steering actuator." },
         "CalibrationRequired":    { "type": "boolean", "description": "Indicates whether calibration of the steering actuator is required." } } } } },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                     "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Wheel Command instance in a trusted data exchange context." },
     "DescrMetadata":              { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Wheel Command instance (plain text, max 2048 characters)." } } }

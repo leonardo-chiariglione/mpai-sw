@@ -47,7 +47,7 @@ public static class XrvSchemas
             {
                 try
                 {
-                    var schema = JsonSchema.FromText(text[file], options, new Uri("https://schemas.mpai.community/" + file));
+                    var schema = JsonSchema.FromText(text[file], options, new Uri("https://services.mpai.community/schemas/" + file));
                     built[file] = schema;
                     if (options.SchemaRegistry.Get(schema.BaseUri) is null) options.SchemaRegistry.Register(schema);
                 }

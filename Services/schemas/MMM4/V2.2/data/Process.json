@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMM4/V2.2/data/Process.json",
+  "$id":                      "https://services.mpai.community/schemas/MMM4/V2.2/data/Process.json",
   "title":                    "Process V2.2",
   "type":                     "object",
   "additionalProperties":     false,
@@ -10,7 +10,7 @@
     "MInstanceID":            { "type": "string" },
     "MEnvironmentID":         { "type": "string" },
     "ProcessID":              { "type": "string", "description": "Identifier of the Process." },
-    "ProcessTime":            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "ProcessTime":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SourceProcessID":        { "type": "string", "description": "Identifier of spawning Process." },
 
@@ -30,7 +30,7 @@
 
     "WalletID":               { "type": "string", "description": "Wallet associated with the Process." },
 
-    "DataXMData":             {"$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             {"$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } },
 
   "allOf": [                  { "if":   { "properties": { "ProcessType": { "const": "User" } },
@@ -40,9 +40,9 @@
   "$defs": {
 
     "RightsRef":              { "description": "Either an embedded Rights object or a Rights ID.", "oneOf": [
-                                  { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Rights.json" },
+                                  { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rights.json" },
                                   { "type": "string" } ] },
 
     "CapabilitiesRef":        { "description": "Either a Capabilities object or its ID string.", "oneOf": [
-                                  { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Capabilities.json" },
+                                  { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Capabilities.json" },
                                   { "type": "string" } ] } } }

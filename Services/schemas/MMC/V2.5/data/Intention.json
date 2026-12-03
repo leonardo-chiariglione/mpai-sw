@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMC/V2.5/data/Intention.json",
+  "$id":                      "https://services.mpai.community/schemas/MMC/V2.5/data/Intention.json",
   "title":                    "Intention V2.5",
   "type":                     "object",
   "properties":               {
@@ -8,7 +8,7 @@
     "MInstanceID":            { "type": "string" },
     "UEnvironmentID":         { "type": "string" },
     "IntentionID":            { "type": "string" },
-    "IntentionTime":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "IntentionTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "Intention":              { "type": "array", "items": { "type": "object", "properties": {
       "qtopic":               { "type": "string" },
@@ -17,5 +17,5 @@
       "qSAT":                 { "type": "string" },
       "qdomain":              { "type": "string" } } } },
 
-    "DataXMData":     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":  { "type": "string", "maxLength": 2048 } } }

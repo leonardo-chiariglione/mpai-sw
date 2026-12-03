@@ -27,7 +27,7 @@ BASE = HOST + '/CAV2/V2.0/cav#'
 EXT = {'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'ptf': HOST + '/PTF/V1.0/ptf#', 'aif': HOST + '/AIF/V3.0/aif#'}
 WEB = 'https://mpai.community/standards/mpai-cav/tec/v2-0/'
 DEF, DT, AIMS = WEB + 'definitions/', WEB + 'data-types/', WEB + 'ai-modules/'
-SCH = 'https://schemas.mpai.community/CAV2/V2.0/data/'
+SCH = 'https://services.mpai.community/schemas/CAV2/V2.0/data/'
 M3332 = 'https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl'
 CHOICE = 'MPAI choice'
 
@@ -232,7 +232,7 @@ for c in CLASSES:
 REQUIRES = []
 for schema, cid in DTYPES.items():
     txt = json.dumps(SCHEMAS[schema])
-    for std, name in sorted(set(re.findall(r'schemas\.mpai\.community/([A-Z0-9]+)/V[0-9.]+/data/([A-Za-z0-9]+)\.json', txt))):
+    for std, name in sorted(set(re.findall(r'(?:schemas\.mpai\.community|services\.mpai\.community/schemas)/([A-Z0-9]+)/V[0-9.]+/data/([A-Za-z0-9]+)\.json', txt))):
         target = {'OSD': 'osd:' + name.replace('3DModel', 'ThreeDModel'), 'PTF': 'ptf:' + name}.get(std)
         if target: REQUIRES.append((cid, target))
 

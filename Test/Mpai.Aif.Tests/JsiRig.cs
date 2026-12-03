@@ -13,7 +13,7 @@ namespace Mpai.Aif.Tests;
 // that lists the scene, its members with their PoV, and the sounds that are kept.
 internal static class JsiRig
 {
-    public const string UserCommandUri = "https://schemas.mpai.community/CAE3/V1.0/data/UserCommand.json";
+    public const string UserCommandUri = "https://services.mpai.community/schemas/CAE3/V1.0/data/UserCommand.json";
     public const string Jsi = "1MMC-JSI-V2.5-I02", NeutralJsi = "1MMC-JSI-V2.5-I01";
 
     public static string UserCommandFile => Path.Combine(Repository.Schemas, "CAE3", "V1.0", "data", "UserCommand.json");

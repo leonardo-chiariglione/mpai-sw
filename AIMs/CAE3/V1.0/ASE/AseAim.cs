@@ -444,6 +444,26 @@ public sealed class AseAim
         return holders;
     }
 
+    // The Scenes the Module keeps whose Acoustic Profile has this identifier (N-69: a profile a Scene uses is not deleted without saying so).
+    public IReadOnlyList<string> ScenesUsingProfile(string profileId)
+    {
+        var users = new List<string>();
+        foreach (var (scene, _) in store.All(Kinds.AudioScene))
+            if (store.Get(Kinds.AudioScene, scene) is { } bytes
+                && string.Equals(Deserialize<BasicAudioSceneDescriptors>(bytes).AcousticProfile?.AcousticProfileID, profileId, StringComparison.Ordinal))
+                users.Add(scene);
+        return users;
+    }
+
+    // THE NAME ASM GIVES A PROFILE ITSELF (N-69): "Room 1", "Room 2" ... - the first that no kept profile and no kept Scene's profile has (before, the name of the first property set: "walls").
+    public string NextRoomName()
+    {
+        var taken = Profiles.All().Select(p => p.AcousticProfileID).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var (scene, _) in store.All(Kinds.AudioScene))
+            if (store.Get(Kinds.AudioScene, scene) is { } bytes && Deserialize<BasicAudioSceneDescriptors>(bytes).AcousticProfile?.AcousticProfileID is { } used) taken.Add(used);
+        for (var n = 1; ; n++) if (!taken.Contains($"Room {n}")) return $"Room {n}";
+    }
+
     public (DeletionOutcome Outcome, string? Reason) Delete(string? name)
     {
         if (KeptScene(name) is not { } id) return (DeletionOutcome.NotKept, null);

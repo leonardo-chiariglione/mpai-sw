@@ -1,5 +1,5 @@
 { "$schema":                            "https://json-schema.org/draft/2020-12/schema",
-  "$id":                                "https://schemas.mpai.community/OSD/V1.5/data/BasicVisualObject.json",
+  "$id":                                "https://services.mpai.community/schemas/OSD/V1.5/data/BasicVisualObject.json",
   "title":                              "Basic Visual Object V1.5",
   "type":                               "object",
   "properties":                         {
@@ -8,15 +8,15 @@
     "MInstanceID":                      { "type": "string" },
     "UEnvironmentID":                   { "type": "string" },
     "BasicVisualObjectID":              { "type": "string" },
-    "BasicVisualObjectTime":            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "BasicVisualObjectTime":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "ParentObjects":                    { "type": "array", "items": { "type": "object", "properties": {
       "ParentObjectID":                 { "type": "string" },
-      "ParentObjectSpaceTime":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" } } } },
+      "ParentObjectSpaceTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" } } } },
 
     "ChildObjects":                     { "type": "array", "items": { "type": "object", "properties": {
       "ChildObjectID":                  { "type": "string" },
-      "ChildObjectSpaceTime":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" } } } },
+      "ChildObjectSpaceTime":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" } } } },
 
     "BasicVisualObjectData":            { "type": "array", "items": { "anyOf": [
                                         { "type": "object", "properties": {
@@ -28,8 +28,8 @@
       "ID":                             { "type": "string" } } } ] } },
 
     "BasicVisualObjectProperties":      { "type": "object", "properties": {
-      "BasicVisualObjectIdentifier":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/InstanceIdentifier.json" },
-      "BasicVisualObjectSpaceTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+      "BasicVisualObjectIdentifier":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/InstanceIdentifier.json" },
+      "BasicVisualObjectSpaceTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
       "TurnIndicator":                  { "enum": [ "Left", "Right" ], "description": "Which way a vehicle signals that it will turn: its direction indicator, seen lit." },
       "PerceptStatus":                  { "type": "boolean" },
       "Resize":                         { "type": "array", "items": { "type": "object", "properties": {
@@ -40,9 +40,9 @@
       "Material":                       { "type": "boolean" },
       "Gravity":                        { "type": "boolean" },
       "TextureMapOrMapID":              { "type": "array", "items": { "oneOf": [
-                                        { "$ref": "https://schemas.mpai.community/PAF/V1.6/data/TextureMap.json" },
+                                        { "$ref": "https://services.mpai.community/schemas/PAF/V1.6/data/TextureMap.json" },
                                         { "type": "string" } ] } },
-      "AcousticProfile":                { "$ref": "https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json#/$defs/Object" },
+      "AcousticProfile":                { "$ref": "https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json#/$defs/Object" },
       "EulerAngles":                    { "type": "object", "properties": {
         "alpha":                        { "type": "number" },
         "beta":                         { "type": "number" },
@@ -52,7 +52,7 @@
         "Attribute":                    { "type": "string", "format": "uri", "description": "The IRI of the Attribute in an MPAI ontology." },
         "Value":                        { "type": [ "number", "string", "boolean" ] },
         "Unit":                         { "type": "string", "description": "The unit of Value, as the ontology gives it for the Attribute." } } } } } },
-    "VisualQualifier":                  { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/VisualQualifier.json" },
+    "VisualQualifier":                  { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/VisualQualifier.json" },
 
-    "DataXMData":                       { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                       { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                    { "type": "string", "maxLength": 2048 } } }

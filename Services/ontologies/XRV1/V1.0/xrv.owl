@@ -14,8 +14,8 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#RealEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#DataIn"/>
     <skos:notation>XRV-RDI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REDataIn.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REDataIn.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#LiDARObject"/>
@@ -31,7 +31,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#OperatorDescriptors"/>
     <skos:notation>XRV-VOD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VEOperatorDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VEOperatorDescriptors.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -42,9 +42,9 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#PerformanceStatus"/>
     <skos:notation>XRV-VFS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VEPerformanceStatus.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VEPerformanceStatus.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
@@ -63,9 +63,9 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#RealEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#ParticipantStatus"/>
     <skos:notation>XRV-RTS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REParticipantStatus.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REParticipantStatus.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Orientation"/>
@@ -80,7 +80,7 @@
     <skos:notation>RDM</skos:notation>
     <skos:definition xml:lang="en">The value "RDM" of Lighting Protocol.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-venue-specification/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REVenueSpecification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REVenueSpecification.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#associates">
     <rdfs:label xml:lang="en">associates</rdfs:label>
@@ -95,7 +95,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/audio-console/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#Console"/>
     <skos:notation>XRV-AUC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/AudioConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/AudioConsole.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -107,9 +107,9 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#RealEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#ParticipantDescriptors"/>
     <skos:notation>XRV-RTD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REParticipantDescriptors.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REParticipantDescriptors.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
@@ -128,7 +128,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/visual-behaviour/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#Behaviour"/>
     <skos:notation>XRV-VBH</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VisualBehaviour.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VisualBehaviour.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
@@ -141,9 +141,9 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#RealEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#PerformanceStatus"/>
     <skos:notation>XRV-RFS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REPerformanceStatus.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REPerformanceStatus.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
@@ -166,7 +166,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/audio-behaviour/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#Behaviour"/>
     <skos:notation>XRV-ABH</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/AudioBehaviour.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/AudioBehaviour.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#TextObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -177,7 +177,7 @@
     <skos:notation>Snow</skos:notation>
     <skos:definition xml:lang="en">The value "Snow" of Special Effect.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ShowConsole.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#LightingConsole">
     <rdfs:label xml:lang="en">Lighting Console</rdfs:label>
@@ -185,8 +185,8 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/lighting-console/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#Console"/>
     <skos:notation>XRV-LTC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/LightingConsole.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/LightSource.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/LightingConsole.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/LightSource.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
@@ -199,9 +199,9 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#PerformanceDescriptors"/>
     <skos:notation>XRV-VFD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VEPerformanceDescriptors.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VEPerformanceDescriptors.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors"/>
@@ -217,7 +217,7 @@
     <skos:notation>Raising arms</skos:notation>
     <skos:definition xml:lang="en">The value "Raising arms" of Gesture Type.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/GestureAttributes.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#REDataOut">
     <rdfs:label xml:lang="en">RE Data Out</rdfs:label>
@@ -226,7 +226,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#RealEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#DataOut"/>
     <skos:notation>XRV-RDO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REDataOut.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REDataOut.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -239,14 +239,14 @@
     <skos:notation>Cannons</skos:notation>
     <skos:definition xml:lang="en">The value "Cannons" of Special Effect.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ShowConsole.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#BiometricSynchrony">
     <rdfs:label xml:lang="en">Biometric Synchrony</rdfs:label>
     <skos:definition xml:lang="en">Biometric Synchrony expresses how synchronised the biometric signals of the members of a group of Performers or Participants are.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/biometric-synchrony/"/>
     <skos:notation>XRV-BMS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/BiometricSynchrony.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/BiometricSynchrony.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -257,9 +257,9 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#ParticipantStatus"/>
     <skos:notation>XRV-VTS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VEParticipantStatus.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VEParticipantStatus.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#PersonalStatus"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Orientation"/>
@@ -274,10 +274,10 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/metaverse-object/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
     <skos:notation>XRV-MVO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/MetaverseObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/MetaverseObject.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/MetaverseQualifier.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/MetaverseQualifier.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#VEOperatorStatus">
     <rdfs:label xml:lang="en">VE Operator Status</rdfs:label>
@@ -286,7 +286,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#OperatorStatus"/>
     <skos:notation>XRV-VOS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VEOperatorStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VEOperatorStatus.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -296,7 +296,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#Console"/>
     <skos:notation>XRV-VIC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VideoConsole.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#Position"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -323,7 +323,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#DataOut"/>
     <skos:notation>XRV-VDO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VEDataOut.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VEDataOut.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -333,7 +333,7 @@
     <skos:notation>Stop</skos:notation>
     <skos:definition xml:lang="en">The value "Stop" of Playback Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VideoConsole.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#VEDataIn">
     <rdfs:label xml:lang="en">VE Data In</rdfs:label>
@@ -342,7 +342,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#DataIn"/>
     <skos:notation>XRV-VDI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VEDataIn.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VEDataIn.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -358,7 +358,7 @@
     <skos:definition xml:lang="en">The digital representation of the spatial arrangements of seats in a theatre.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/seat-occupation/"/>
     <skos:notation>XRV-SOC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/SeatOccupation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/SeatOccupation.json"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Seat"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -371,9 +371,9 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#RealEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#PerformanceDescriptors"/>
     <skos:notation>XRV-RFD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REPerformanceDescriptors.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REPerformanceDescriptors.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#AudioObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -390,7 +390,7 @@
     <skos:notation>Play</skos:notation>
     <skos:definition xml:lang="en">The value "Play" of Playback Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VideoConsole.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#specifies">
     <rdfs:label xml:lang="en">specifies</rdfs:label>
@@ -417,9 +417,9 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#ParticipantDescriptors"/>
     <skos:notation>XRV-VTD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VEParticipantDescriptors.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Brainwaves.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VEParticipantDescriptors.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Brainwaves.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
@@ -464,7 +464,7 @@
     <skos:notation>Pause</skos:notation>
     <skos:definition xml:lang="en">The value "Pause" of Playback Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VideoConsole.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#GestureTypeDancing">
     <rdf:type rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#GestureType"/>
@@ -472,7 +472,7 @@
     <skos:notation>Dancing</skos:notation>
     <skos:definition xml:lang="en">The value "Dancing" of Gesture Type.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/GestureAttributes.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#takesPlaceIn">
     <rdfs:label xml:lang="en">takes place in</rdfs:label>
@@ -487,7 +487,7 @@
     <skos:notation>Jumping</skos:notation>
     <skos:definition xml:lang="en">The value "Jumping" of Gesture Type.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/GestureAttributes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#ShowControlGo">
     <rdf:type rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#ShowControl"/>
@@ -495,7 +495,7 @@
     <skos:notation>Go</skos:notation>
     <skos:definition xml:lang="en">The value "Go" of Show Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REOperatorStatus.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#Sensor">
     <rdfs:label xml:lang="en">Sensor</rdfs:label>
@@ -506,7 +506,7 @@
     <rdfs:label xml:lang="en">Gesture Attributes</rdfs:label>
     <skos:definition xml:lang="en">Gesture Attributes (XRV-GSA) is the list of gestures of Performers and Participants that can be reported by Descriptors and Status.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/GestureAttributes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#ControlObject">
     <rdfs:label xml:lang="en">Control Object</rdfs:label>
@@ -514,11 +514,11 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/control-object/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
     <skos:notation>XRV-CTO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ControlObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ControlObject.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpaceTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/ControlQualifier.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/ControlQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#PlaybackControlLoop">
     <rdf:type rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#PlaybackControl"/>
@@ -526,7 +526,7 @@
     <skos:notation>Loop</skos:notation>
     <skos:definition xml:lang="en">The value "Loop" of Playback Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VideoConsole.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#SpecialEffectConfetti">
     <rdf:type rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#SpecialEffect"/>
@@ -534,7 +534,7 @@
     <skos:notation>Confetti</skos:notation>
     <skos:definition xml:lang="en">The value "Confetti" of Special Effect.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ShowConsole.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#ShowConsole">
     <rdfs:label xml:lang="en">Show Console</rdfs:label>
@@ -542,8 +542,8 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#Console"/>
     <skos:notation>XRV-SHC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/CVE/V1.0/data/LightSource.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ShowConsole.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/CVE/V1.0/data/LightSource.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#PointOfView"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -562,7 +562,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#RealEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#OperatorDescriptors"/>
     <skos:notation>XRV-ROD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REOperatorDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REOperatorDescriptors.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -584,7 +584,7 @@
     <skos:notation>Bubbles</skos:notation>
     <skos:definition xml:lang="en">The value "Bubbles" of Special Effect.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ShowConsole.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#GestureTypeWaving">
     <rdf:type rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#GestureType"/>
@@ -592,14 +592,14 @@
     <skos:notation>Waving</skos:notation>
     <skos:definition xml:lang="en">The value "Waving" of Gesture Type.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/GestureAttributes.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#ParticipantData">
     <rdfs:label xml:lang="en">Participant Data</rdfs:label>
     <skos:definition xml:lang="en">Participant Data contain non-identifying information about each Participant. Participant Data reflecting Participant history is loaded into the system and modified as Performance evolves and is output by the Action Generation AIM.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/participant-data/"/>
     <skos:notation>XRV-PTD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ParticipantData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ParticipantData.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -628,7 +628,7 @@
     <skos:notation>Static</skos:notation>
     <skos:definition xml:lang="en">The value "Static" of Script Object Type.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/Script.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/Script.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#pointsTo">
     <rdfs:label xml:lang="en">points to</rdfs:label>
@@ -664,7 +664,7 @@
     <skos:notation>Pointing to a direction</skos:notation>
     <skos:definition xml:lang="en">The value "Pointing to a direction" of Gesture Type.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/GestureAttributes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#LightingProtocolDmx">
     <rdf:type rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#LightingProtocol"/>
@@ -672,7 +672,7 @@
     <skos:notation>DMX</skos:notation>
     <skos:definition xml:lang="en">The value "DMX" of Lighting Protocol.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-venue-specification/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REVenueSpecification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REVenueSpecification.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#Gesture">
     <rdfs:label xml:lang="en">Gesture</rdfs:label>
@@ -685,7 +685,7 @@
     <skos:notation>Skip</skos:notation>
     <skos:definition xml:lang="en">The value "Skip" of Show Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REOperatorStatus.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#DanceObject">
     <rdfs:label xml:lang="en">Dance Object</rdfs:label>
@@ -693,11 +693,11 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/dance-object/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#DataObject"/>
     <skos:notation>XRV-DCO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/DanceObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/DanceObject.json"/>
     <skos:relatedMatch rdf:resource="https://schema.org/DanceEvent"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/DanceQualifier.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/DanceQualifier.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#DomeDisplay">
     <rdfs:label xml:lang="en">Dome Display</rdfs:label>
@@ -711,7 +711,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#RealEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#OperatorStatus"/>
     <skos:notation>XRV-ROS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REOperatorStatus.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -728,7 +728,7 @@
     <skos:notation>Autonomous</skos:notation>
     <skos:definition xml:lang="en">The value "Autonomous" of Script Object Type.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/Script.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/Script.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#ShowControlHold">
     <rdf:type rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#ShowControl"/>
@@ -736,7 +736,7 @@
     <skos:notation>Hold</skos:notation>
     <skos:definition xml:lang="en">The value "Hold" of Show Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REOperatorStatus.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#callsOut">
     <rdfs:label xml:lang="en">calls out</rdfs:label>
@@ -766,7 +766,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VenueSpecification"/>
     <skos:notation>XRV-VVS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VEVenueSpecification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VEVenueSpecification.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelSceneDescriptors"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -786,7 +786,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#RealEnvironmentData"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/XRV1/V1.0/xrv#VenueSpecification"/>
     <skos:notation>XRV-RVS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REVenueSpecification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REVenueSpecification.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelObject"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#ThreeDModelSceneDescriptors"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
@@ -806,7 +806,7 @@
     <skos:notation>Back</skos:notation>
     <skos:definition xml:lang="en">The value "Back" of Show Control.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REOperatorStatus.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#hasPerformance">
     <rdfs:label xml:lang="en">has Performance</rdfs:label>
@@ -825,7 +825,7 @@
     <skos:definition xml:lang="en">Cue List is the part of the Script that lists all Cues. Each Cue is Real, Virtual, or Mixed and carries the Cue Conditions that must be met (Performance, Participant, and Operator Descriptors and Status), the Actions to be executed in the Real and Virtual Environments when they are met, and the next Cue.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/cue-list/"/>
     <skos:notation>XRV-CLS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/CueList.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/CueList.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -843,7 +843,7 @@
     <rdfs:label xml:lang="en">Gesture Type</rdfs:label>
     <skos:definition xml:lang="en">A gesture the Gesture Attributes list.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/GestureAttributes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/GestureAttributes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#Operator">
     <rdfs:label xml:lang="en">Operator</rdfs:label>
@@ -865,22 +865,22 @@
     <rdfs:label xml:lang="en">Playback Control</rdfs:label>
     <skos:definition xml:lang="en">The playback command of the video console.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/video-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/VideoConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/VideoConsole.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#SpecialEffect">
     <rdfs:label xml:lang="en">Special Effect</rdfs:label>
     <skos:definition xml:lang="en">An effect the show console fires.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-console/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ShowConsole.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ShowConsole.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#Event">
     <rdfs:label xml:lang="en">Event</rdfs:label>
     <skos:definition xml:lang="en">An occurrence during a Show that is relevant to the Script.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/event/"/>
     <skos:notation>XRV-EVT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/Event.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/Event.json"/>
     <skos:relatedMatch rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E5_Event"/>
-    <dcterms:requires rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BiometricData.json"/>
+    <dcterms:requires rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#MultimodalSceneDescriptors"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
@@ -907,7 +907,7 @@
     <skos:definition xml:lang="en">Metadata that associates measurable elements of the Script (e.g., characters, objects, participants, operator consoles) with data sources specific to the Real and Virtual Venue, as defined by the Qualifiers in the Venue Specification. (Definitions: Association - Metadata that associates measurable elements of the Script (e.g., characters, objects, participants, operator consoles) with data sources specific to the Real and Virtual Venue, as defined by the Qualifiers in the Venue Specification.)</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script-venue-associations/"/>
     <skos:notation>XRV-SVA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ScriptVenueAssociations.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ScriptVenueAssociations.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SpatialAttitude"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -917,7 +917,7 @@
     <skos:definition xml:lang="en">A machine-readable functional description of the entire show performance and expected participant reactions. It consists of Script Data plus a Cue List with Real, Virtual, and Mixed Cue. Each Cue contains a list of Cue Conditions and an associated Action in the Real and/or Virtual Environment and a Next Cue required for show advancement and branc</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script/"/>
     <skos:notation>XRV-SCR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/Script.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/Script.json"/>
     <skos:relatedMatch rdf:resource="http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
@@ -926,7 +926,7 @@
     <rdfs:label xml:lang="en">Script Object Type</rdfs:label>
     <skos:definition xml:lang="en">Whether an Object of the Script moves by itself or not.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/Script.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/Script.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#VirtualEnvironmentData">
     <rdfs:label xml:lang="en">Virtual Environment Data</rdfs:label>
@@ -958,7 +958,7 @@
     <skos:definition xml:lang="en">The ensemble of all Performance, Participant, and Operator Descriptors and Status from both the Real and Virtual Environment as required for Real and Virtual Experience Generation AIMs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/show-descriptors/"/>
     <skos:notation>XRV-SHD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ShowDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ShowDescriptors.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>
@@ -971,7 +971,7 @@
     <rdfs:label xml:lang="en">Show Control</rdfs:label>
     <skos:definition xml:lang="en">The command of the show control console to the Cue List.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-operator-status/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REOperatorStatus.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REOperatorStatus.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#DataOut">
     <rdfs:label xml:lang="en">Data Out</rdfs:label>
@@ -1012,7 +1012,7 @@
     <rdfs:label xml:lang="en">Lighting Protocol</rdfs:label>
     <skos:definition xml:lang="en">The protocol by which the lighting fixtures of the Real Environment are controlled.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/re-venue-specification/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/REVenueSpecification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/REVenueSpecification.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/XRV1/V1.0/xrv#OperatorDescriptors">
     <rdfs:label xml:lang="en">Operator Descriptors</rdfs:label>
@@ -1031,7 +1031,7 @@
     <skos:definition xml:lang="en">The Action Table consists of Venue-specific commands required to achieve a desired Action in the Venue per the Script.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/action-table/"/>
     <skos:notation>XRV-ATB</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/XRV1/V1.0/data/ActionTable.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/XRV1/V1.0/data/ActionTable.json"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#SimpleTime"/>
     <dcterms:requires rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#DataExchangeMetadata"/>
   </owl:Class>

@@ -1,5 +1,5 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.mpai.community/TFA/V1.5/formats/TextDescriptorsFormats.json",
+  "$id": "https://services.mpai.community/schemas/TFA/V1.5/formats/TextDescriptorsFormats.json",
   "title": "Text Descriptors Formats V1.5",
   "description": "Text descriptor content formats used when Text Descriptors are produced by a neural model rather than the MPAI-native Basic (POS/NE/dependency/SRL tagging) form. Uses oneOf with const+description so each value is self-documented.",
   "type": "string", "oneOf": [

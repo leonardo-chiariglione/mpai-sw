@@ -18,7 +18,7 @@
     <rdfs:subClassOf rdf:nodeID="Nd5d5dd39f2c64bfbabb15846f99f7995"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modified-module/"/>
     <skos:notation>NNW-MDM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/ModifiedModule.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/ModifiedModule.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#PostTrainingWatermarkInsertion">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -32,7 +32,7 @@
     <rdfs:subClassOf rdf:nodeID="Nc2281254ab3e47a9ac658e7ef0e4e4a0"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/post-training-watermark-insertion/"/>
     <skos:notation>NNW-PWI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/PostTrainingWatermarkInsertion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/PostTrainingWatermarkInsertion.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nf8ca897326bb40848bfdd886d0083b6d">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -79,7 +79,7 @@
     <rdfs:subClassOf rdf:nodeID="Nf08b741ecafc41a9a43157bb6b0ab966"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-training-imperceptibility/"/>
     <skos:notation>NNW-WTI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WithTrainingImperceptibility.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WithTrainingImperceptibility.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#RandomPruning">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -182,7 +182,7 @@
     <rdfs:subClassOf rdf:nodeID="N8521ce771df1407c9e4f168d48db4175"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/module-trainer/"/>
     <skos:notation>NNW-MTR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/ModuleTrainer.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/ModuleTrainer.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Ndee51f32601b4e3aab7894bd89d5190a">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -225,7 +225,7 @@
     <rdfs:subClassOf rdf:nodeID="N1a5e5fcf3b7143e5acba4af70c89bc70"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nir-watermark-decoder/"/>
     <skos:notation>NNW-NWD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/NIRWatermarkDecoder.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/NIRWatermarkDecoder.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nf50f8939d2ec4672a5a52f0990d70ff5">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -258,7 +258,7 @@
     <rdfs:subClassOf rdf:nodeID="Ne97b7028d33e49f5bdca5cd236559bd1"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wti-watermark-embedder/"/>
     <skos:notation>NNW-WWE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WTIWatermarkEmbedder.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WTIWatermarkEmbedder.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nfe0b75f9fb074f9dbf3d208e7b47cf1d">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -293,7 +293,7 @@
     <rdfs:subClassOf rdf:nodeID="N40558105f64f438b9dee1710fde9134a"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-training-imperceptibility/"/>
     <skos:notation>NNW-NTI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/NoTrainingImperceptibility.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/NoTrainingImperceptibility.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N196a6204daa34e67a3021ec08cc90f08">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -366,7 +366,7 @@
     <rdfs:subClassOf rdf:nodeID="Nece765c02c444cfdb3adc099b2ab9926"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-inference-robustness/"/>
     <skos:notation>NNW-WIR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WithInferenceRobustness.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WithInferenceRobustness.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nf08b741ecafc41a9a43157bb6b0ab966">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -398,7 +398,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/parameters/"/>
     <skos:notation>NNW-PRM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Parameters.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/data/Parameters.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
@@ -431,7 +431,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/locator/"/>
     <skos:notation>NNW-WLC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Locator.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/data/Locator.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#carries">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -451,7 +451,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/definitions/"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/payload/"/>
     <skos:notation>NNW-PLD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Payload.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/data/Payload.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#NoInferenceRobustness">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -468,7 +468,7 @@
     <rdfs:subClassOf rdf:nodeID="Na47df3d82ecd467f854aca027e7eb745"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-inference-robustness/"/>
     <skos:notation>NNW-NIR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/NoInferenceRobustness.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/NoInferenceRobustness.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Decoding">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -561,7 +561,7 @@
     <rdfs:subClassOf rdf:nodeID="N4784598422ff4e08ac078e8960c2ffdd"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nti-watermark-embedder/"/>
     <skos:notation>NNW-NWE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/NTIWatermarkEmbedder.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/NTIWatermarkEmbedder.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#ModificationModule">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -572,7 +572,7 @@
     <rdfs:subClassOf rdf:nodeID="N08f46333a11044e4aa53222d601e7fe8"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modification-module/"/>
     <skos:notation>NNW-MFM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/ModificationModule.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/ModificationModule.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nf29a6353340247e49f3b2cfdea2e35bb">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -693,7 +693,7 @@
     <rdfs:subClassOf rdf:nodeID="N84dc7c948711413db866ddabbf85e179"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wir-watermark-decoder/"/>
     <skos:notation>NNW-WWD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WIRWatermarkDecoder.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WIRWatermarkDecoder.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N150937b45797440eaa071a2f773c930d">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -754,7 +754,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/dataset/"/>
     <skos:notation>NNW-DST</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Dataset.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/data/Dataset.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="N6d220725cf2e47b1be7521bee6b29834">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -771,7 +771,7 @@
     <rdfs:subClassOf rdf:nodeID="N3813a7b9654044e3aa0f32adb93aed1d"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/unwatermarked-module/"/>
     <skos:notation>NNW-UWM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/UnwatermarkedModule.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/UnwatermarkedModule.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Detection">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -790,7 +790,7 @@
     <rdfs:subClassOf rdf:nodeID="N3ca912dccba545b2891f0b7c3c5f6ffe"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/comparator/"/>
     <skos:notation>NNW-CMP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/Comparator.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/Comparator.json"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="Nb87641c7123e4df48880171d754d1b67">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
@@ -880,7 +880,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/inference/"/>
     <skos:notation>NNW-INF</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/Inference.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/data/Inference.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#TestingEnvironment">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -940,7 +940,7 @@
     <rdfs:subClassOf rdf:nodeID="Ne9ea183bbf2b45869b8aafca45c5d537"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermarked-module/"/>
     <skos:notation>NNW-WMM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WatermarkedModule.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WatermarkedModule.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#givesOutput">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -1003,7 +1003,7 @@
     <rdfs:subClassOf rdf:nodeID="N78d76c36683a4ded80dc0f7e524e3733"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/during-training-watermark-insertion/"/>
     <skos:notation>NNW-DWI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/DuringTrainingWatermarkInsertion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/DuringTrainingWatermarkInsertion.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#FineTuning">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -1038,7 +1038,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#DataType"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/count-error/"/>
     <skos:notation>NNW-CER</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/data/CountError.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/data/CountError.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#MultipleWatermarking">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -1108,7 +1108,7 @@
     <rdfs:subClassOf rdf:nodeID="Nd1c528958f794ceb8d4929973d552a3b"/>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermark-extraction/"/>
     <skos:notation>NNW-WEX</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/NNW1/V1.2/AIMs/WatermarkExtraction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WatermarkExtraction.json"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://ontologies.mpai.community/NNW1/V1.2/nnw-nnt#Extraction">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>

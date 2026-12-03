@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMM4/V3.0/data/Licence.json",
+  "$id":                      "https://services.mpai.community/schemas/MMM4/V3.0/data/Licence.json",
   "title":                    "Licence V3.0",
   "type":                     "object",
   "additionalProperties":     false,
@@ -10,9 +10,9 @@
     "MInstanceID":            { "type": "string", "minLength": 1 },
     "MEnvironmentID":         { "type": "string" },
     "LicenceID":              { "type": "string", "minLength": 1 },
-    "LicenceTime":            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-    "LicenceIssuanceTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-    "LicenceDuration":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "LicenceTime":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "LicenceIssuanceTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "LicenceDuration":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "LicenceStatus":          { "type": "string", "enum": ["Model", "Final" ] },
 
@@ -20,18 +20,18 @@
     "LicenseeID":             { "type": "string", "minLength": 1 },
     "ServiceProviderID":      { "type": "string" },
 
-    "LicensorRights":         { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Rights.json" },
-    "LicenseeRights":         { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Rights.json" },
+    "LicensorRights":         { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" },
+    "LicenseeRights":         { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" },
 
     "IsRootLicence":          { "type": "boolean", "default": true, "description": "True for the root licence; False for subsequent licences." },
 
     "ThirdPartyID":           { "type": "string", "enum": ["THIRD-PARTY-DUMMY"], "description": "Dummy third party identifier required for non-root licences." },
 
-    "ThirdPartyRights":       { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Rights.json" },
+    "ThirdPartyRights":       { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" },
 
-    "NewLicenseeRights":      { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Rights.json" },
+    "NewLicenseeRights":      { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" },
 
-    "Transaction":            { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json" },
+    "Transaction":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json" },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }

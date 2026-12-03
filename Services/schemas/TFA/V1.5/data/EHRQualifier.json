@@ -1,4 +1,4 @@
-{ "$id":                  "https://schemas.mpai.community/TFA/V1.5/data/EHRQualifier.json",
+{ "$id":                  "https://services.mpai.community/schemas/TFA/V1.5/data/EHRQualifier.json",
   "$schema":              "https://json-schema.org/draft/2020-12/schema",
   "title":                "EHR Qualifier V1.5",
   "description":          "Qualifier for EHR content indicating subtypes, format, and implementation-defined attributes.",
@@ -13,14 +13,14 @@
 
     "EHRQualifierID":     { "type": "string",
                           "description": "Identifier of this EHRQualifier instance (implementation-defined format)." },
-    "EHRQualifierTime":   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "EHRQualifierTime":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SubTypes":            { "type": "object", "additionalProperties": false, "properties": {
       "Categories":       { "type": "array", "description": "EHR content subtype(s).", "items": { "type": "string" },
                             "minItems": 1, "uniqueItems": true } } },
 
     "Formats":             { "type": "object", "additionalProperties": false, "properties": {
-      "ContentFormat":    { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/EHRContentFormats.json" } } },
+      "ContentFormat":    { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/EHRContentFormats.json" } } },
 
     "Attributes":         { "type": "object", "additionalProperties": true,
                             "description": "Attributes that further qualify the EHR content." },
@@ -32,5 +32,5 @@
       "LabelSet": { "type": "string", "description": "The name of the label set, when the Coding System is DatasetLabelSet (a data set's own labels, e.g. NIH ChestX-ray14)." },
       "Where": { "type": "object", "additionalProperties": false, "description": "Which entry of the record.", "properties": { "RecordEntry": { "type": "string" } } } } } },
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "type": "string", "description": "Free-text descriptive metadata.", "maxLength": 2048 } } }

@@ -1,0 +1,130 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say take foam off front wall
+say set the front wall west material to made of the foam surface
+say front wall foam
+say cover the front wall west with the foam
+say cover front wall with foam
+say set the front wall west surface absorption to 90
+say front wall absorption 0.3
+say remove the concrete surface from the back wall west
+say remove concrete from back wall
+say take the concrete surface off the back wall west
+say take concrete off back wall
+say set the back wall west material to made of the concrete surface
+say back wall concrete
+say cover the back wall west with the concrete
+say cover back wall with concrete
+say remove the brick surface from the back wall west
+say remove brick from back wall
+say take the brick surface off the back wall west
+say take brick off back wall
+say set the back wall west material to made of the brick surface
+say back wall brick
+say cover the back wall west with the brick
+say cover back wall with brick
+say remove the plaster surface from the back wall west
+say remove plaster from back wall
+say take the plaster surface off the back wall west
+say take plaster off back wall
+say set the back wall west material to made of the plaster surface
+say back wall plaster
+say cover the back wall west with the plaster
+say cover back wall with plaster
+say remove the glass surface from the back wall west
+say remove glass from back wall
+say take the glass surface off the back wall west
+say take glass off back wall
+say set the back wall west material to made of the glass surface
+say back wall glass
+say cover the back wall west with the glass
+say cover back wall with glass
+say remove the wood surface from the back wall west
+say remove wood from back wall
+say take the wood surface off the back wall west
+say take wood off back wall
+say set the back wall west material to made of the wood surface
+say back wall wood
+say cover the back wall west with the wood
+say cover back wall with wood
+say remove the carpet surface from the back wall west
+say remove carpet from back wall
+say take the carpet surface off the back wall west
+say take carpet off back wall
+say set the back wall west material to made of the carpet surface
+say back wall carpet
+say cover the back wall west with the carpet
+say cover back wall with carpet
+say remove the curtain surface from the back wall west
+say remove curtain from back wall
+say take the curtain surface off the back wall west
+say take curtain off back wall
+say set the back wall west material to made of the curtain surface
+say back wall curtain
+say cover the back wall west with the curtain
+say cover back wall with curtain
+say remove the foam surface from the back wall west
+say remove foam from back wall
+say take the foam surface off the back wall west
+say take foam off back wall
+say set the back wall west material to made of the foam surface
+say back wall foam
+say cover the back wall west with the foam
+say cover back wall with foam
+say set the back wall west surface absorption to 90
+say back wall absorption 0.3
+say remove the concrete surface from the west wall west
+say remove concrete from west wall
+say take the concrete surface off the west wall west
+say take concrete off west wall
+say set the west wall west material to made of the concrete surface
+say west wall concrete
+say cover the west wall west with the concrete
+say cover west wall with concrete
+say remove the brick surface from the west wall west
+say remove brick from west wall
+say take the brick surface off the west wall west
+say take brick off west wall
+say set the west wall west material to made of the brick surface
+say west wall brick
+say cover the west wall west with the brick
+say cover west wall with brick
+say remove the plaster surface from the west wall west
+say remove plaster from west wall
+say take the plaster surface off the west wall west
+say take plaster off west wall
+say set the west wall west material to made of the plaster surface
+say west wall plaster
+say cover the west wall west with the plaster
+say cover west wall with plaster
+say remove the glass surface from the west wall west
+say remove glass from west wall
+say take the glass surface off the west wall west
+say take glass off west wall
+say set the west wall west material to made of the glass surface
+say west wall glass
+say cover the west wall west with the glass
+say cover west wall with glass
+say remove the wood surface from the west wall west
+say remove wood from west wall
+say take the wood surface off the west wall west
+say take wood off west wall
+say set the west wall west material to made of the wood surface
+say west wall wood
+say cover the west wall west with the wood
+say cover west wall with wood
+say remove the carpet surface from the west wall west
+say remove carpet from west wall
+say take the carpet surface off the west wall west
+say take carpet off west wall
+say set the west wall west material to made of the carpet surface
+say west wall carpet
+say cover the west wall west with the carpet

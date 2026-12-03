@@ -332,7 +332,7 @@ function detail(n) {
   if (n.page) t.append(row('Web page', el('a', {href:n.page, target:'_blank'}, n.page.replace('https://', ''))));
   if (n.web) t.append(row(n.kind === 'Part' ? 'Web page' : 'Standard', el('a', {href:n.web, target:'_blank'}, n.web.replace('https://', ''))));
   if (false && n.web) t.append(row('Web spec', el('a', {href:n.web, target:'_blank'}, n.web.replace('https://', ''))));
-  if (n.schema) t.append(row('Schema', el('a', {href:n.schema, target:'_blank'}, n.schema.replace('https://schemas.mpai.community/', ''))));
+  if (n.schema) t.append(row('Schema', el('a', {href:n.schema, target:'_blank'}, n.schema.replace('https://services.mpai.community/schemas/', ''))));
   if (n.codePath) t.append(row('Code', el('a', {href:n.code, target:'_blank'}, n.codePath)));
   else if (['AIM', 'L3', 'DataType', 'Unit'].includes(n.kind)) t.append(row('Code', el('span', {class:'sub'}, 'none found')));
   if (n.of) t.append(row('Instance of', link(n.of)));

@@ -42,7 +42,7 @@
     <rdfs:label xml:lang="en">Financial Descriptors</rdfs:label>
     <skos:definition xml:lang="en">Data produced based on a set of accounting principles driving maintenance and reporting of company accounts so that financial statements can be consistent, transparent, and comparable across companies.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/FinancialDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/FinancialDescriptors.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
     <skos:notation>CUI-FND</skos:notation>
   </owl:Class>
@@ -50,7 +50,7 @@
     <rdfs:label xml:lang="en">Governance Descriptors</rdfs:label>
     <skos:definition xml:lang="en">A set of indices/parameters that are used to assess the adequacy of the organisational model.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/GovernanceDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/GovernanceDescriptors.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
     <skos:notation>CUI-GVD</skos:notation>
   </owl:Class>
@@ -58,7 +58,7 @@
     <rdfs:label xml:lang="en">Organisation Descriptors</rdfs:label>
     <skos:definition xml:lang="en">A set of indices/parameters that include a Company Assessment and a vector of numbers representing the importance of a particular Governance Descriptor on the Company Assessment.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/OrganisationDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/OrganisationDescriptors.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
     <skos:notation>CUI-ORD</skos:notation>
   </owl:Class>
@@ -66,7 +66,7 @@
     <rdfs:label xml:lang="en">Primary Default Descriptors</rdfs:label>
     <skos:definition xml:lang="en">The Primary Default Probability, and two vectors of numbers representing the importance of a particular Governance Descriptor and of a particular Financial Descriptor on the Primary Default Probability.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/PrimaryDefaultDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryDefaultDescriptors.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
     <skos:notation>CUI-DFD</skos:notation>
   </owl:Class>
@@ -74,7 +74,7 @@
     <rdfs:label xml:lang="en">Primary Discontinuity Descriptors</rdfs:label>
     <skos:definition xml:lang="en">A vector of Primary Discontinuity Probabilities for each Machine Learning Model processing a Risk, and a matrix of numbers representing the importance of Governance Descriptors and Financial Descriptors.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
     <skos:notation>CUI-DSD</skos:notation>
   </owl:Class>
@@ -82,7 +82,7 @@
     <rdfs:label xml:lang="en">Primary Risk Descriptors</rdfs:label>
     <skos:definition xml:lang="en">Descriptors provided by the Company being assessed about the Risks for which compliant Machine Learning Modules are available.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/PrimaryRiskDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryRiskDescriptors.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Descriptors"/>
     <skos:notation>CUI-PRD</skos:notation>
   </owl:Class>
@@ -90,7 +90,7 @@
     <rdfs:label xml:lang="en">Cyber Risk Descriptors</rdfs:label>
     <skos:definition xml:lang="en">The Primary Risk Descriptors of Cyber Risk.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/primary-risk-descriptors/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/CyberRiskDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/CyberRiskDescriptors.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRiskDescriptors"/>
     <skos:notation>CUI-YRD</skos:notation>
   </owl:Class>
@@ -98,7 +98,7 @@
     <rdfs:label xml:lang="en">Climate Risk Descriptors</rdfs:label>
     <skos:definition xml:lang="en">The Primary Risk Descriptors of Climate Risk.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/primary-risk-descriptors/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/ClimateRiskDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/ClimateRiskDescriptors.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRiskDescriptors"/>
     <skos:notation>CUI-LRD</skos:notation>
   </owl:Class>
@@ -117,7 +117,7 @@
     <rdfs:label xml:lang="en">Financial Statements</rdfs:label>
     <skos:definition xml:lang="en">Statements by the Company being assessed about Company financial data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/FinancialStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/FinancialStatements.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Statements"/>
     <skos:notation>CUI-FNS</skos:notation>
   </owl:Class>
@@ -125,7 +125,7 @@
     <rdfs:label xml:lang="en">Governance Statements</rdfs:label>
     <skos:definition xml:lang="en">Statements by the Company being assessed about Company governance.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/GovernanceStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/GovernanceStatements.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Statements"/>
     <skos:notation>CUI-GVS</skos:notation>
   </owl:Class>
@@ -133,7 +133,7 @@
     <rdfs:label xml:lang="en">Primary Risk Statements</rdfs:label>
     <skos:definition xml:lang="en">Statements by the Company being assessed about the Risks for which compliant Machine Learning Modules are available in the CUI-CAP.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/PrimaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryRiskStatements.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Statements"/>
     <skos:notation>CUI-PRS</skos:notation>
   </owl:Class>
@@ -141,7 +141,7 @@
     <rdfs:label xml:lang="en">Cyber Risk Statements</rdfs:label>
     <skos:definition xml:lang="en">The Primary Risk Statements about Cyber Risk.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/cyber-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/CyberRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/CyberRiskStatements.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRiskStatements"/>
     <skos:notation>CUI-YRS</skos:notation>
   </owl:Class>
@@ -149,7 +149,7 @@
     <rdfs:label xml:lang="en">Climate Risk Statements</rdfs:label>
     <skos:definition xml:lang="en">The Primary Risk Statements about Climate Risk.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/climate-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/ClimateRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/ClimateRiskStatements.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRiskStatements"/>
     <skos:notation>CUI-LRS</skos:notation>
   </owl:Class>
@@ -157,7 +157,7 @@
     <rdfs:label xml:lang="en">Secondary Risk Statements</rdfs:label>
     <skos:definition xml:lang="en">Statements by the Company being assessed about the Company-perceived first level Risks of the Risk Taxonomy: self-assessed Company Risks for which an AI Module is not available or may not be used.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Statements"/>
     <skos:notation>CUI-SRS</skos:notation>
   </owl:Class>
@@ -165,20 +165,20 @@
     <rdfs:label xml:lang="en">Secondary Risk Statement</rdfs:label>
     <skos:definition xml:lang="en">What the Company states about one Risk: its Impact, Probability and Severity, each on the scale none, Low, Medium, High, and its Retention.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRiskMatrix">
     <rdfs:label xml:lang="en">Secondary Risk Matrix</rdfs:label>
     <skos:definition xml:lang="en">The matrix that defines, for each Risk for which an AIM is not available, the characteristics affecting the Company Business Continuity: Occurrence, Impact, Severity and Retention.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <skos:notation>CUI-SRM</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRating">
     <rdfs:label xml:lang="en">Risk Rating</rdfs:label>
     <skos:definition xml:lang="en">A row of the Secondary Risk Matrix: the Occurrence, Impact, Severity and Retention of one Risk.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskAssessment">
     <rdfs:label xml:lang="en">Risk Assessment</rdfs:label>
@@ -189,14 +189,14 @@
     <rdfs:label xml:lang="en">Risk Taxonomy</rdfs:label>
     <skos:definition xml:lang="en">The classification of the Risks: in Areas, the Areas in categories, the categories in Risks.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
     <skos:notation>CUI-RKT</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#Risk">
     <rdfs:label xml:lang="en">Risk</rdfs:label>
     <skos:definition xml:lang="en">An entity classified by the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRisk">
     <rdfs:label xml:lang="en">Primary Risk</rdfs:label>
@@ -226,7 +226,7 @@
     <rdfs:label xml:lang="en">Business Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the Business Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Risk"/>
     <skos:notation>Business Area</skos:notation>
   </owl:Class>
@@ -234,7 +234,7 @@
     <rdfs:label xml:lang="en">Climate Risk</rdfs:label>
     <skos:definition xml:lang="en">Risk of financial loss, disruption, or damage, caused by the occurrence of extreme weather events; in the Risk Taxonomy, a Risk of the Climate Area.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Risk"/>
     <skos:notation>Climate Area</skos:notation>
   </owl:Class>
@@ -242,7 +242,7 @@
     <rdfs:label xml:lang="en">Cyber Risk</rdfs:label>
     <skos:definition xml:lang="en">Risk of financial loss, disruption, or damage, caused by the failure of the digital technologies due to unauthorised access, use, disclosure, disruption, modification, or destruction of the systems; in the Risk Taxonomy, a Risk of the Cyber Area.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Risk"/>
     <skos:notation>Cyber Area</skos:notation>
   </owl:Class>
@@ -255,35 +255,35 @@
     <rdfs:label xml:lang="en">Occurrence</rdfs:label>
     <skos:definition xml:lang="en">The likelihood of the Risk happening, measured with three possible outcomes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ScaleValue"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#ImpactLevel">
     <rdfs:label xml:lang="en">Impact</rdfs:label>
     <skos:definition xml:lang="en">The extent of damage or disruption that would result if the Risk occurred, on a scale of three.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ScaleValue"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityLevel">
     <rdfs:label xml:lang="en">Severity</rdfs:label>
     <skos:definition xml:lang="en">The impact of a Risk on the ability of the Company to deliver compliant products to the customer, on the internal efficiency, and in damage to people, to the environment or to property, measured by the estimated time needed to restore normal business activities; five values.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ScaleValue"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#StatementLevel">
     <rdfs:label xml:lang="en">Statement Level</rdfs:label>
     <skos:definition xml:lang="en">The scale on which the Company states the Impact, Probability and Severity of a Risk: none, Low, Medium, High.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ScaleValue"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskManagementRisk">
     <rdfs:label xml:lang="en">Risk Management Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Risk Managements" of the Business Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Risk%20Managements"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Risk%20Managements"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#BusinessRisk"/>
     <skos:notation>Risk Managements</skos:notation>
   </owl:Class>
@@ -291,7 +291,7 @@
     <rdfs:label xml:lang="en">Finance Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Finance" of the Business Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Finance"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Finance"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#BusinessRisk"/>
     <skos:notation>Finance</skos:notation>
   </owl:Class>
@@ -299,7 +299,7 @@
     <rdfs:label xml:lang="en">Strategic/Operational Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Strategic/Operational" of the Business Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Strategic/Operational"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Strategic/Operational"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#BusinessRisk"/>
     <skos:notation>Strategic/Operational</skos:notation>
   </owl:Class>
@@ -307,7 +307,7 @@
     <rdfs:label xml:lang="en">Compliance Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Compliance" of the Business Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Compliance"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Business%20Area/properties/Compliance"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#BusinessRisk"/>
     <skos:notation>Compliance</skos:notation>
   </owl:Class>
@@ -315,7 +315,7 @@
     <rdfs:label xml:lang="en">Physical Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Physical Risks" of the Climate Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area/properties/Physical%20Risks"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area/properties/Physical%20Risks"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ClimateRisk"/>
     <skos:notation>Physical Risks</skos:notation>
   </owl:Class>
@@ -323,7 +323,7 @@
     <rdfs:label xml:lang="en">Transitional Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Transitional Risks" of the Climate Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area/properties/Transitional%20Risks"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area/properties/Transitional%20Risks"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ClimateRisk"/>
     <skos:notation>Transitional Risks</skos:notation>
   </owl:Class>
@@ -331,7 +331,7 @@
     <rdfs:label xml:lang="en">ESG Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "ESG" of the Climate Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area/properties/ESG"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Climate%20Area/properties/ESG"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ClimateRisk"/>
     <skos:notation>ESG</skos:notation>
   </owl:Class>
@@ -339,7 +339,7 @@
     <rdfs:label xml:lang="en">Digitalisation Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Digitalisation" of the Cyber Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Digitalisation"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Digitalisation"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberRisk"/>
     <skos:notation>Digitalisation</skos:notation>
   </owl:Class>
@@ -347,7 +347,7 @@
     <rdfs:label xml:lang="en">Embedded Systems &amp; IoT Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Embedded Systems &amp; IoT" of the Cyber Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Embedded%20Systems%20&amp;%20IoT"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Embedded%20Systems%20&amp;%20IoT"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberRisk"/>
     <skos:notation>Embedded Systems &amp; IoT</skos:notation>
   </owl:Class>
@@ -355,7 +355,7 @@
     <rdfs:label xml:lang="en">Cyber Security Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Cyber" of the Cyber Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Cyber"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Cyber"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberRisk"/>
     <skos:notation>Cyber</skos:notation>
   </owl:Class>
@@ -363,7 +363,7 @@
     <rdfs:label xml:lang="en">Legal Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk of the category "Legal" of the Cyber Area of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Legal"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json#/properties/RiskTaxonomy/properties/Cyber%20Area/properties/Legal"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberRisk"/>
     <skos:notation>Legal</skos:notation>
   </owl:Class>
@@ -406,7 +406,7 @@
     <rdfs:label xml:lang="en">gives the probability of</rdfs:label>
     <skos:definition xml:lang="en">Primary Default Descriptors give the Primary Default Probability: the probability of Company Default.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/PrimaryDefaultDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryDefaultDescriptors.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryDefaultDescriptors"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CompanyDefault"/>
   </owl:ObjectProperty>
@@ -414,7 +414,7 @@
     <rdfs:label xml:lang="en">gives the probability of</rdfs:label>
     <skos:definition xml:lang="en">Primary Discontinuity Descriptors give, for each Machine Learning Model processing a Risk, the probability of Business Discontinuity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryDiscontinuityDescriptors.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryDiscontinuityDescriptors"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#BusinessDiscontinuity"/>
   </owl:ObjectProperty>
@@ -429,7 +429,7 @@
     <rdfs:label xml:lang="en">is about</rdfs:label>
     <skos:definition xml:lang="en">Primary Risk Descriptors are about the Risks for which compliant Machine Learning Modules are available.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/PrimaryRiskDescriptors.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/PrimaryRiskDescriptors.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRiskDescriptors"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PrimaryRisk"/>
   </owl:ObjectProperty>
@@ -437,7 +437,7 @@
     <rdfs:label xml:lang="en">is about</rdfs:label>
     <skos:definition xml:lang="en">A Secondary Risk Statement is about one Risk of the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRiskStatement"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Risk"/>
   </owl:ObjectProperty>
@@ -445,7 +445,7 @@
     <rdfs:label xml:lang="en">has Statement</rdfs:label>
     <skos:definition xml:lang="en">The Secondary Risk Statements are a Statement for each Risk.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRiskStatements"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRiskStatement"/>
   </owl:ObjectProperty>
@@ -453,7 +453,7 @@
     <rdfs:label xml:lang="en">has stated Impact</rdfs:label>
     <skos:definition xml:lang="en">The extent of damage or disruption that would result if the Risk occurred.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRiskStatement"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StatementLevel"/>
   </owl:ObjectProperty>
@@ -461,7 +461,7 @@
     <rdfs:label xml:lang="en">has stated Probability</rdfs:label>
     <skos:definition xml:lang="en">The likelihood or chance of a risk event occurring.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRiskStatement"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StatementLevel"/>
   </owl:ObjectProperty>
@@ -469,7 +469,7 @@
     <rdfs:label xml:lang="en">has stated Severity</rdfs:label>
     <skos:definition xml:lang="en">The severity of the consequences.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRiskStatement"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StatementLevel"/>
   </owl:ObjectProperty>
@@ -477,7 +477,7 @@
     <rdfs:label xml:lang="en">has stated Retention</rdfs:label>
     <skos:definition xml:lang="en">The percentage of the potential effect of the Risk which is retained in the Company, i.e., not transferred to a third party such as an insurance company.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRiskStatement"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
   </owl:DatatypeProperty>
@@ -485,7 +485,7 @@
     <rdfs:label xml:lang="en">has Rating</rdfs:label>
     <skos:definition xml:lang="en">The Secondary Risk Matrix has a row for each Risk for which an AIM is not available.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRiskMatrix"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRating"/>
   </owl:ObjectProperty>
@@ -493,7 +493,7 @@
     <rdfs:label xml:lang="en">rates</rdfs:label>
     <skos:definition xml:lang="en">A Risk Rating is about one Risk for which an AIM is not available.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRating"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SecondaryRisk"/>
   </owl:ObjectProperty>
@@ -501,7 +501,7 @@
     <rdfs:label xml:lang="en">has Occurrence</rdfs:label>
     <skos:definition xml:lang="en">The likelihood of the Risk happening.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRating"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#OccurrenceLevel"/>
   </owl:ObjectProperty>
@@ -509,7 +509,7 @@
     <rdfs:label xml:lang="en">has Impact</rdfs:label>
     <skos:definition xml:lang="en">The extent of damage or disruption that would result if the Risk occurred.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRating"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ImpactLevel"/>
   </owl:ObjectProperty>
@@ -517,7 +517,7 @@
     <rdfs:label xml:lang="en">has Severity</rdfs:label>
     <skos:definition xml:lang="en">The impact of the Risk measured by the estimated time needed to restore normal business activities.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRating"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityLevel"/>
   </owl:ObjectProperty>
@@ -525,7 +525,7 @@
     <rdfs:label xml:lang="en">has Retention</rdfs:label>
     <skos:definition xml:lang="en">The percentage of the potential effect of the Risk which is retained in the Company.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRating"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
   </owl:DatatypeProperty>
@@ -533,7 +533,7 @@
     <rdfs:label xml:lang="en">is classified by</rdfs:label>
     <skos:definition xml:lang="en">A Risk is an entity classified by the Risk Taxonomy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#Risk"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskTaxonomy"/>
   </owl:ObjectProperty>
@@ -557,7 +557,7 @@
     <rdfs:label xml:lang="en">Fundamental Markets</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Fundamental Markets" of the Risk Taxonomy, in the category "Risk Management Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#TheftRisk">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskManagementRisk"/>
@@ -565,7 +565,7 @@
     <rdfs:label xml:lang="en">Theft Risk</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Theft Risk" of the Risk Taxonomy, in the category "Risk Management Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#FireRisk">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskManagementRisk"/>
@@ -573,7 +573,7 @@
     <rdfs:label xml:lang="en">Fire Risk</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Fire Risk" of the Risk Taxonomy, in the category "Risk Management Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskLegislativePolicy">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskManagementRisk"/>
@@ -581,7 +581,7 @@
     <rdfs:label xml:lang="en">Legislative/Policy</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Legislative/Policy" of the Risk Taxonomy, in the category "Risk Management Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskKeyman">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskManagementRisk"/>
@@ -589,7 +589,7 @@
     <rdfs:label xml:lang="en">Keyman</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Keyman" of the Risk Taxonomy, in the category "Risk Management Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskKeyCustomers">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskManagementRisk"/>
@@ -597,7 +597,7 @@
     <rdfs:label xml:lang="en">Key Customers</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Key Customers" of the Risk Taxonomy, in the category "Risk Management Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#ExchangeRateRisk">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#FinanceRisk"/>
@@ -605,7 +605,7 @@
     <rdfs:label xml:lang="en">Exchange rate risk</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Exchange rate risk" of the Risk Taxonomy, in the category "Finance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#InterestRateRisk">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#FinanceRisk"/>
@@ -613,7 +613,7 @@
     <rdfs:label xml:lang="en">Interest rate risk</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Interest rate risk" of the Risk Taxonomy, in the category "Finance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskCreditFromBanks">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#FinanceRisk"/>
@@ -621,7 +621,7 @@
     <rdfs:label xml:lang="en">Credit from banks</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Credit from banks" of the Risk Taxonomy, in the category "Finance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskFluctuationInRawMaterialPrices">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#FinanceRisk"/>
@@ -629,7 +629,7 @@
     <rdfs:label xml:lang="en">Fluctuation in raw material prices</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Fluctuation in raw material prices" of the Risk Taxonomy, in the category "Finance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskCreditFromThirdParties">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#FinanceRisk"/>
@@ -637,7 +637,7 @@
     <rdfs:label xml:lang="en">Credit from third parties</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Credit from third parties" of the Risk Taxonomy, in the category "Finance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskContractualConstraintsDeliveries">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StrategicOperationalRisk"/>
@@ -645,7 +645,7 @@
     <rdfs:label xml:lang="en">Contractual constraints – deliveries</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Contractual constraints – deliveries" of the Risk Taxonomy, in the category "Strategic/Operational Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskProductCompliance">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StrategicOperationalRisk"/>
@@ -653,7 +653,7 @@
     <rdfs:label xml:lang="en">Product compliance</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Product compliance" of the Risk Taxonomy, in the category "Strategic/Operational Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskNewSuccessfulCompetitors">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StrategicOperationalRisk"/>
@@ -661,7 +661,7 @@
     <rdfs:label xml:lang="en">New successful competitors</rdfs:label>
     <skos:definition xml:lang="en">The Risk "New successful competitors" of the Risk Taxonomy, in the category "Strategic/Operational Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRevocationOfDistributionConcessionContracts">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StrategicOperationalRisk"/>
@@ -669,7 +669,7 @@
     <rdfs:label xml:lang="en">Revocation of distribution/concession contracts</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Revocation of distribution/concession contracts" of the Risk Taxonomy, in the category "Strategic/Operational Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskSuppliers">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StrategicOperationalRisk"/>
@@ -677,7 +677,7 @@
     <rdfs:label xml:lang="en">Suppliers</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Suppliers" of the Risk Taxonomy, in the category "Strategic/Operational Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskCreditFromMembers">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StrategicOperationalRisk"/>
@@ -685,7 +685,7 @@
     <rdfs:label xml:lang="en">Credit from members</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Credit from members" of the Risk Taxonomy, in the category "Strategic/Operational Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskGovernance">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplianceRisk"/>
@@ -693,7 +693,7 @@
     <rdfs:label xml:lang="en">Governance</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Governance" of the Risk Taxonomy, in the category "Compliance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskConflictOfInterest">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplianceRisk"/>
@@ -701,7 +701,7 @@
     <rdfs:label xml:lang="en">Conflict of interest</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Conflict of interest" of the Risk Taxonomy, in the category "Compliance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#CorporateGroupRisk">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplianceRisk"/>
@@ -709,7 +709,7 @@
     <rdfs:label xml:lang="en">Corporate group risk</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Corporate group risk" of the Risk Taxonomy, in the category "Compliance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskThirdPartyProtection">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplianceRisk"/>
@@ -717,7 +717,7 @@
     <rdfs:label xml:lang="en">Third party protection</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Third party protection" of the Risk Taxonomy, in the category "Compliance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskEmployeeDirectorCollaboratorProtection">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplianceRisk"/>
@@ -725,7 +725,7 @@
     <rdfs:label xml:lang="en">Employee/Director/Collaborator protection</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Employee/Director/Collaborator protection" of the Risk Taxonomy, in the category "Compliance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplicityRisk">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplianceRisk"/>
@@ -734,7 +734,7 @@
     <rdfs:label xml:lang="en">Complicity risk</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Complicity risk" of the Risk Taxonomy, in the categories "Compliance Risk" and "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRespectForHumanRights">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplianceRisk"/>
@@ -742,7 +742,7 @@
     <rdfs:label xml:lang="en">Respect for human rights</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Respect for human rights" of the Risk Taxonomy, in the category "Compliance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#TaxAccountingErrorRisk">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplianceRisk"/>
@@ -750,7 +750,7 @@
     <rdfs:label xml:lang="en">Tax accounting error risk</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Tax accounting error risk" of the Risk Taxonomy, in the category "Compliance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskCounterfeitingAndSabotage">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ComplianceRisk"/>
@@ -758,7 +758,7 @@
     <rdfs:label xml:lang="en">Counterfeiting &amp; Sabotage</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Counterfeiting &amp; Sabotage" of the Risk Taxonomy, in the category "Compliance Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskBusinessInterruptionNaturalEvents">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PhysicalRisk"/>
@@ -766,7 +766,7 @@
     <rdfs:label xml:lang="en">Business interruption - natural events</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Business interruption - natural events" of the Risk Taxonomy, in the category "Physical Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskOfNaturalDisasters">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PhysicalRisk"/>
@@ -774,7 +774,7 @@
     <rdfs:label xml:lang="en">Risk of natural disasters</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Risk of natural disasters" of the Risk Taxonomy, in the category "Physical Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskSeismicEvents">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PhysicalRisk"/>
@@ -782,7 +782,7 @@
     <rdfs:label xml:lang="en">Seismic events</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Seismic events" of the Risk Taxonomy, in the category "Physical Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskFloods">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#PhysicalRisk"/>
@@ -790,7 +790,7 @@
     <rdfs:label xml:lang="en">Floods</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Floods" of the Risk Taxonomy, in the category "Physical Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskEmissionOfHarmfulGases">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#TransitionalRisk"/>
@@ -798,7 +798,7 @@
     <rdfs:label xml:lang="en">Emission of harmful gases</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Emission of harmful gases" of the Risk Taxonomy, in the category "Transitional Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskEnvironmentPollution">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#TransitionalRisk"/>
@@ -806,7 +806,7 @@
     <rdfs:label xml:lang="en">Environment/Pollution</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Environment/Pollution" of the Risk Taxonomy, in the category "Transitional Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskEnergyManagement">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#TransitionalRisk"/>
@@ -814,7 +814,7 @@
     <rdfs:label xml:lang="en">Energy management</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Energy management" of the Risk Taxonomy, in the category "Transitional Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskMarketDemand">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#TransitionalRisk"/>
@@ -822,7 +822,7 @@
     <rdfs:label xml:lang="en">Market demand</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Market demand" of the Risk Taxonomy, in the category "Transitional Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskWaterManagement">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -830,7 +830,7 @@
     <rdfs:label xml:lang="en">Water Management</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Water Management" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskWasteManagement">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -838,7 +838,7 @@
     <rdfs:label xml:lang="en">Waste Management</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Waste Management" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskStakeholderInvolvement">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -846,7 +846,7 @@
     <rdfs:label xml:lang="en">Stakeholder Involvement</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Stakeholder Involvement" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskWorkplaceSafetyAndHygiene">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -854,7 +854,7 @@
     <rdfs:label xml:lang="en">Workplace Safety &amp; Hygiene</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Workplace Safety &amp; Hygiene" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskRelationshipsAndWorkingConditions">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -862,7 +862,7 @@
     <rdfs:label xml:lang="en">Relationships &amp; Working Conditions</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Relationships &amp; Working Conditions" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#DiscriminationRisk">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -870,7 +870,7 @@
     <rdfs:label xml:lang="en">Discrimination Risk</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Discrimination Risk" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskGdpr">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -878,7 +878,7 @@
     <rdfs:label xml:lang="en">GDPR</rdfs:label>
     <skos:definition xml:lang="en">The Risk "GDPR" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskCorruptionPrevention">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -886,7 +886,7 @@
     <rdfs:label xml:lang="en">Corruption Prevention</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Corruption Prevention" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskAntiMoneyLaundering">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -894,7 +894,7 @@
     <rdfs:label xml:lang="en">Anti-Money Laundering</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Anti-Money Laundering" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskViolationOfNationalRegulations">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -902,7 +902,7 @@
     <rdfs:label xml:lang="en">Violation of national regulations</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Violation of national regulations" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskImageAndEthics">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EsgRisk"/>
@@ -910,7 +910,7 @@
     <rdfs:label xml:lang="en">Image &amp; Ethics</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Image &amp; Ethics" of the Risk Taxonomy, in the category "ESG Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskDataLossAndBackup">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#DigitalisationRisk"/>
@@ -919,7 +919,7 @@
     <rdfs:label xml:lang="en">Data Loss and Backup</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Data Loss and Backup" of the Risk Taxonomy, in the categories "Digitalisation Risk" and "Embedded Systems &amp; IoT Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskBusinessInterruptionItEvents">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#DigitalisationRisk"/>
@@ -927,7 +927,7 @@
     <rdfs:label xml:lang="en">Business interruption - IT events</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Business interruption - IT events" of the Risk Taxonomy, in the category "Digitalisation Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskCredentialLoss">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#DigitalisationRisk"/>
@@ -935,7 +935,7 @@
     <rdfs:label xml:lang="en">Credential loss</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Credential loss" of the Risk Taxonomy, in the category "Digitalisation Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskOfUnauthorizedAccess">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#EmbeddedSystemsAndIotRisk"/>
@@ -944,7 +944,7 @@
     <rdfs:label xml:lang="en">Risk of unauthorized access</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Risk of unauthorized access" of the Risk Taxonomy, in the categories "Embedded Systems &amp; IoT Risk" and "Cyber Security Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskOfEnablingRemoteTools">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#CyberSecurityRisk"/>
@@ -952,7 +952,7 @@
     <rdfs:label xml:lang="en">Risk of enabling remote tools</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Risk of enabling remote tools" of the Risk Taxonomy, in the category "Cyber Security Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskAiAct">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#LegalRisk"/>
@@ -960,7 +960,7 @@
     <rdfs:label xml:lang="en">AI act</rdfs:label>
     <skos:definition xml:lang="en">The Risk "AI act" of the Risk Taxonomy, in the category "Legal Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#RiskAccessibilityAct">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#LegalRisk"/>
@@ -968,7 +968,7 @@
     <rdfs:label xml:lang="en">Accessibility act</rdfs:label>
     <skos:definition xml:lang="en">The Risk "Accessibility act" of the Risk Taxonomy, in the category "Legal Risk".</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/risk-taxonomy/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/RiskTaxonomy.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/RiskTaxonomy.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#OccurrenceHigh">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#OccurrenceLevel"/>
@@ -976,7 +976,7 @@
     <rdfs:label xml:lang="en">High</rdfs:label>
     <skos:definition xml:lang="en">The risk is expected to occur.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#OccurrenceMedium"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#OccurrenceMedium">
@@ -985,7 +985,7 @@
     <rdfs:label xml:lang="en">Medium</rdfs:label>
     <skos:definition xml:lang="en">The risk may occur at some time.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#OccurrenceLow"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#OccurrenceLow">
@@ -994,7 +994,7 @@
     <rdfs:label xml:lang="en">Low</rdfs:label>
     <skos:definition xml:lang="en">The risk may occur only in exceptional circumstances or is unlikely to occur.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#ImpactMajor">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ImpactLevel"/>
@@ -1002,7 +1002,7 @@
     <rdfs:label xml:lang="en">Major</rdfs:label>
     <skos:definition xml:lang="en">Company processes and/or products and services are altered significantly.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ImpactModerate"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#ImpactModerate">
@@ -1011,7 +1011,7 @@
     <rdfs:label xml:lang="en">Moderate</rdfs:label>
     <skos:definition xml:lang="en">Some minor changes in the company processes and/or products and services.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#ImpactMinor"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#ImpactMinor">
@@ -1020,7 +1020,7 @@
     <rdfs:label xml:lang="en">Minor</rdfs:label>
     <skos:definition xml:lang="en">Relatively minor changes in the Company processes, and/or products and services.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#SeveritySerious">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityLevel"/>
@@ -1028,7 +1028,7 @@
     <rdfs:label xml:lang="en">Serious</rdfs:label>
     <skos:definition xml:lang="en">Very important consequences on the conformity of products or the impossibility of delivery; damage to people, the environment or important damage to property. Estimated recovery time greater than 15 days.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityVeryRelevant"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityVeryRelevant">
@@ -1037,7 +1037,7 @@
     <rdfs:label xml:lang="en">Very relevant</rdfs:label>
     <skos:definition xml:lang="en">Very important consequences on the conformity of the products or the impossibility of their delivery; no damage to persons, marginal damage to the environment or major property damage. Estimated recovery time from 4 to 14 days.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityRelevant"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityRelevant">
@@ -1046,7 +1046,7 @@
     <rdfs:label xml:lang="en">Relevant</rdfs:label>
     <skos:definition xml:lang="en">Significant consequences on product conformity or on-time delivery; substantial loss of internal efficiency; no damage to people and the environment but possible major damage to property. Estimated recovery time from 3 to 10 days.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityNotVeryRelevant"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityNotVeryRelevant">
@@ -1055,7 +1055,7 @@
     <rdfs:label xml:lang="en">Not very relevant</rdfs:label>
     <skos:definition xml:lang="en">Minor impacts on the ability to deliver compliant products; marginal loss of internal efficiency; no damage to people, environment, or property. Estimated recovery time from 2 to 5 days.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityIrrelevant"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#SeverityIrrelevant">
@@ -1064,7 +1064,7 @@
     <rdfs:label xml:lang="en">Irrelevant</rdfs:label>
     <skos:definition xml:lang="en">No impact on the ability to deliver compliant products; no loss of internal efficiency; no damage to people, environment, or property. Estimated recovery time from 1 to 8 hours.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-matrix/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskMatrix.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#StatedHigh">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StatementLevel"/>
@@ -1072,7 +1072,7 @@
     <rdfs:label xml:lang="en">High</rdfs:label>
     <skos:definition xml:lang="en">The highest value of the scale.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StatedMedium"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#StatedMedium">
@@ -1081,7 +1081,7 @@
     <rdfs:label xml:lang="en">Medium</rdfs:label>
     <skos:definition xml:lang="en">The middle value of the scale.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StatedLow"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#StatedLow">
@@ -1090,7 +1090,7 @@
     <rdfs:label xml:lang="en">Low</rdfs:label>
     <skos:definition xml:lang="en">The lowest value of the scale that is not none.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
     <cui:higherThan rdf:resource="https://ontologies.mpai.community/CUI1/V2.1/cui#StatedNone"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CUI1/V2.1/cui#StatedNone">
@@ -1099,6 +1099,6 @@
     <rdfs:label xml:lang="en">none</rdfs:label>
     <skos:definition xml:lang="en">The Risk has no Impact, Probability or Severity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CUI1/V2.1/data/SecondaryRiskStatements.json"/>
   </owl:NamedIndividual>
 </rdf:RDF>

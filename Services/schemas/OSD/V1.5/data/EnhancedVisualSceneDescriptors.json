@@ -1,5 +1,5 @@
 { "$schema":                                    "https://json-schema.org/draft/2020-12/schema",
-  "$id":                                        "https://schemas.mpai.community/OSD/V1.5/data/EnhancedVisualSceneDescriptors.json",
+  "$id":                                        "https://services.mpai.community/schemas/OSD/V1.5/data/EnhancedVisualSceneDescriptors.json",
   "title":                                      "Enhanced Visual Scene Descriptors V1.5",
   "description":                                "Enriched representation of a scene described by Visual Scene Descriptors, with the information produced by Visual Scene Enhancement and the AIMs it uses (object identification, relative depth, occlusion, affordances, interaction potential, salience, domain information). It extends a base Visual Scene Descriptors instance without duplicating its structure.",
   "type":                                       "object",
@@ -12,15 +12,15 @@
     "MInstanceID":                              { "type": "string", "description": "Identifier of the virtual space associated with the descriptors." },
     "UEnvironmentID":                           { "type": "string", "description": "Identifier of the real space associated with the descriptors." },
     "EnhancedVisualSceneDescriptorsID":         { "type": "string", "description": "Unique identifier of this Enhanced Visual Scene Descriptors instance." },
-    "EnhancedVisualSceneDescriptorsTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-    "EnhancedVisualSceneDescriptorsSpaceTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "EnhancedVisualSceneDescriptorsTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "EnhancedVisualSceneDescriptorsSpaceTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
     "BaseVSDID":                                { "type": "string", "description": "Identifier of the Visual Scene Descriptors instance being extended." },
     "Entities":                                 { "type": "array", "description": "Enhanced entities derived from the visual objects of the base Visual Scene Descriptors.", "items": { "type": "object", "additionalProperties": false, "required": [ "EntityID", "VSDItemID" ], "properties": {
       "EntityID":                               { "type": "string", "description": "Unique identifier of the enhanced entity." },
       "VSDItemID":                              { "type": "string", "description": "Identifier of the corresponding item of the base Visual Scene Descriptors." },
-      "VisualObject":                           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/BasicVisualObject.json" },
-      "RelativeDepth":                          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Depth.json" },
-      "OcclusionFlag":                          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/OcclusionFlag.json" },
+      "VisualObject":                           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicVisualObject.json" },
+      "RelativeDepth":                          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Depth.json" },
+      "OcclusionFlag":                          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/OcclusionFlag.json" },
       "Affordance":                             { "type": "array", "description": "Possible interactions with the entity.", "items": { "type": "object", "additionalProperties": false, "required": [ "Tag" ], "properties": {
         "Tag":                                  { "type": "string", "description": "Type of affordance (e.g., graspable, pushable, openable, rotatable, liftable, insertable, selectable)." },
         "Feasible":                             { "type": "boolean" },
@@ -34,7 +34,7 @@
         "FallbackApplied":                      { "type": "boolean" },
         "FallbackTag":                          { "type": "string", "description": "Fallback affordance type." } } } },
 
-      "InteractionPotential":                   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/InteractionPotential.json" },
+      "InteractionPotential":                   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/InteractionPotential.json" },
       "Salience":                               { "type": "number", "description": "Perceptual prominence of the entity." } } } },
 
     "RankedEntities":                           { "type": "array", "items": { "type": "string" }, "description": "EntityIDs ordered by salience." },
@@ -43,5 +43,5 @@
     "VisualCXEResponse":                        { "type": "object", "description": "Response returned by the execution environment." },
     "DomainRequest":                            { "type": "object", "description": "Request issued to a domain module." },
     "DomainResponse":                           { "type": "object", "description": "Response returned by the domain module." },
-    "DataXMData":                               { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                            { "type": "string", "maxLength": 2048 } } }

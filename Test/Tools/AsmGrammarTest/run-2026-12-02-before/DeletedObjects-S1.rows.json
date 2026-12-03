@@ -1,0 +1,11 @@
+[
+ {
+  "rule": 106,
+  "group": "DeletedObjects",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "delete the scene called x",
+  "command": "{\"UserCommandRQ\": {\"DeletedObjects\": {\"Objects\": [{\"ObjectID\": \"{sname}\"}]}}}"
+ }
+]

@@ -1,5 +1,5 @@
 { "$schema":                    "https://json-schema.org/draft/2020-12/schema",
-  "$id":                        "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json",
+  "$id":                        "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json",
   "title":                      "AUC-BKN V1.0",
   "description":                "The Data Type exchanged between A-User Control (AUC) and Basic Knowledge (BKN). It has two modes, told apart by Mode: Request (RQ), sent by AUC to BKN (previously BKN Directive), and Response (RS), sent by BKN to AUC (previously BKN Status). Basic Knowledge is a reasoning AIM and is not Composite: it decides its own conclusion, and says whether it adopted the correction proposed by AUC. AUC may ask it to propose Process Actions in addition to the Final Response; the Final Response and the Process Actions are sent on its output Ports and the Response only reports them. Every Request is answered by a Response.",
   "type":                       "object",
@@ -14,7 +14,7 @@
     "UEnvironment":             { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                { "type": "string", "description": "Identifier of the A-User session." },
     "AUCBKNID":                 { "type": "string", "description": "Identifier of this Request or Response." },
-    "AUCBKNTime":               { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "AUCBKNTime":               { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Timeout":                  { "type": "integer", "exclusiveMinimum": 0,
                                   "description": "Request only. The time, in milliseconds from the time of the Request, within which the Response shall be received. When it elapses without a Response, A-User Control treats the Request as not answered and the AIM shall not act on it any more." },
 
@@ -51,8 +51,8 @@
     "Goal":                     { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Request only. Binding as to the objective and the constraints.", "properties": {
       "Objective":              { "type": "string" },
       "Constraints":            { "type": "array", "items": { "type": "string" } },
-      "Condition":              { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":                { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":              { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":                { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "Correction":               { "type": "object", "additionalProperties": false, "required": [ "Proposal", "Weight" ], "description": "Request only. A correction proposed by AUC. The AIM may adopt it, adopt it partially or decline it, and says so in the Response.", "properties": {
       "Proposal":               { "type": "string" },
@@ -74,13 +74,13 @@
       "WalletLimit":            { "type": "number", "minimum": 0 },
       "Syntax":                 { "type": "string", "const": "MMM-TEC-V2.2", "description": "The Process Actions shall conform with the grammar of MMM-TEC V2.2." },
       "FunctionLevel":          { "type": "integer", "enum": [ 0, 1, 2 ], "description": "The Level of Communicative Functions requested of the Final Response (0: none; 1: functions; 2: functions that may carry their Behaviour). Never higher than the Level that Basic Knowledge declares." },
-      "Functions":              { "type": "array", "items": { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json#/$defs/FunctionName" }, "description": "The Communicative Functions that the Final Response may contain." } } },
+      "Functions":              { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json#/$defs/FunctionName" }, "description": "The Communicative Functions that the Final Response may contain." } } },
 
     "GoalUnderstood":           { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Response only. The goal as the AIM understood it.", "properties": {
       "Objective":              { "type": "string" },
       "Constraints":            { "type": "array", "items": { "type": "string" } },
-      "Condition":              { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":                { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":              { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":                { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "DeliberationState":        { "type": "string", "enum": [ "deliberating", "concluded", "blocked" ], "description": "Response only." },
     "Conclusion":               { "type": "object", "additionalProperties": false, "description": "Response only. The conclusion reached by BKN.", "properties": {
@@ -95,7 +95,7 @@
       "Description":            { "type": "string" },
       "Partner":                { "type": "string", "enum": [ "PRC", "DAC", "USR", "PAL", "none" ] },
       "SurfacedCount":          { "type": "integer", "minimum": 1 },
-      "DeliberationStartTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } } },
+      "DeliberationStartTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } } },
 
     "ActionsOutcome":           { "type": "object", "additionalProperties": false, "required": [ "Outcome" ], "description": "Response only. Outcome of the proposal of Process Actions.", "properties": {
       "Outcome":                { "type": "string", "enum": [ "produced", "partial", "failed", "not_requested" ] },
@@ -112,13 +112,13 @@
       "FunctionCount":          { "type": "integer", "minimum": 0 },
       "Reason":                 { "type": "string", "description": "Why the Level produced is lower than the Level requested." } } },
 
-    "DataXMData":               { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } },
 
   "$defs":                      {
     "WhenMet":                  { "description": "What A-User Control asks to be done when the Condition of the Goal is met: Actions of MMM-TEC with their Items and places. A string can name a Label of the Condition as <Label>: it stands for the value that filled that field when the Event was met ('<who> is at the door').",
                                   "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "Action" ], "properties": {
-      "Action":                 { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Actions.json#/properties/Action" },
+      "Action":                 { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Actions.json#/properties/Action" },
       "Item":                   { "type": "string", "description": "The Item acted on (an Audio Object to add, a Speech Object to render, the Door)." },
       "MLocation":              { "type": "string" },
       "ULocation":              { "type": "string", "description": "Where a human is, for an MU Action." },

@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$comment": "https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json",
-    "$id": "https://schemas.mpai.community/NNW1/V1.2/AIMs/WatermarkExtraction.json",
+    "$comment": "https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json",
+    "$id": "https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WatermarkExtraction.json",
     "title": "Watermark Extraction V1.2",
     "Identifier": {
         "ImplementerID": "/* String assigned by IIDRA */",

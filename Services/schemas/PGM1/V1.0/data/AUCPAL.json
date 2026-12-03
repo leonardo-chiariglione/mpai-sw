@@ -1,5 +1,5 @@
 { "$schema":                 "https://json-schema.org/draft/2020-12/schema",
-  "$id":                     "https://schemas.mpai.community/PGM1/V1.0/data/AUCPAL.json",
+  "$id":                     "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCPAL.json",
   "title":                   "AUC-PAL V1.0",
   "description":             "The Data Type exchanged between A-User Control (AUC) and Personality Alignment (PAL). It has two modes, told apart by Mode: Request (RQ), sent by AUC to PAL (previously PAL Directive), and Response (RS), sent by PAL to AUC (previously PAL Status). Personality Alignment is a reasoning AIM: it decides the stance of the A-User and says whether, and how far, it adopted the correction proposed by AUC according to its Weight. A-User Control directs the constraints and the evidence it may use, whether it is Basic or Composite. Every Request is answered by a Response.",
   "type":                    "object",
@@ -14,7 +14,7 @@
     "UEnvironment":          { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":             { "type": "string", "description": "Identifier of the A-User session." },
     "AUCPALID":              { "type": "string", "description": "Identifier of this Request or Response." },
-    "AUCPALTime":            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "AUCPALTime":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Timeout":               { "type": "integer", "exclusiveMinimum": 0,
                                "description": "Request only. The time, in milliseconds from the time of the Request, within which the Response shall be received. When it elapses without a Response, A-User Control treats the Request as not answered and the AIM shall not act on it any more." },
 
@@ -52,8 +52,8 @@
     "Goal":                  { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Request only. Binding as to the objective and the constraints.", "properties": {
       "Objective":           { "type": "string" },
       "Constraints":         { "type": "array", "items": { "type": "string" } },
-      "Condition":           { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":             { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":           { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":             { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "Correction":            { "type": "object", "additionalProperties": false, "required": [ "Proposal", "Weight" ], "description": "Request only. A correction proposed by AUC. The AIM may adopt it, adopt it partially or decline it, and says so in the Response.", "properties": {
       "Proposal":            { "type": "string" },
@@ -88,8 +88,8 @@
     "GoalUnderstood":        { "type": "object", "additionalProperties": false, "required": [ "Objective" ], "description": "Response only. The goal as the AIM understood it.", "properties": {
       "Objective":           { "type": "string" },
       "Constraints":         { "type": "array", "items": { "type": "string" } },
-      "Condition":           { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
-      "WhenMet":             { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
+      "Condition":           { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json", "description": "The condition of the Goal: when it is met, what WhenMet says is done (MMM-TEC V3.0 Event)." },
+      "WhenMet":             { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCBKN.json#/$defs/WhenMet" } } },
 
     "Alignment":             { "type": "string", "enum": [ "aligned", "calibrating", "out_of_range" ], "description": "Response only." },
     "AUserStateID":          { "type": "string", "description": "Response only. Identifier of the A-User State sent to A-User Formation." },
@@ -109,7 +109,7 @@
       "Style":               { "type": "string" },
       "Tone":                { "type": "string" } } },
 
-    "DataXMData":            { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":            { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":         { "type": "string", "maxLength": 2048 } },
   "allOf":                   [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Instruction", "Exchange", "Operation", "Goal" ], "properties": { "RequestID": false, "Outcome": false, "Reason": false, "StorageOutcome": false, "GoalUnderstood": false, "Alignment": false, "AUserStateID": false, "PropertyFulfilment": false, "AdoptedStance": false, "CorrectionResponse": false, "FramingOutcome": false } } },
   { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood", "AdoptedStance" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Operation": false, "Goal": false, "Correction": false, "Framing": false, "Constraints": false, "Personality": false, "Evidence": false, "Properties": false } } },

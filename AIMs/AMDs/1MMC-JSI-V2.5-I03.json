@@ -54,8 +54,8 @@
   "AccessSources": [
     {
       "Name": "CommandSchema",
-      "Uri": "https://schemas.mpai.community/MMM4/V2.2/data/UserCommand.json",
-      "Sha256": "F23FD83AB8188627F2DEAB85E4DB91EAF911418F6A8427309EF746FF982018F4",
+      "Uri": "https://services.mpai.community/schemas/MMM4/V2.2/data/UserCommand.json",
+      "Sha256": "47ED47785A08DC9E2CD372C4FB57BF8AA656FCDC892DEF8F5CD6631658F65F59",
       "Setting": "CommandSchema",
       "Terms": {
         "Licence": "BSD-3-Clause",
@@ -66,8 +66,8 @@
     },
     {
       "Name": "ResponseSchema",
-      "Uri": "https://schemas.mpai.community/MMM4/V2.2/data/UserCommand.json",
-      "Sha256": "F23FD83AB8188627F2DEAB85E4DB91EAF911418F6A8427309EF746FF982018F4",
+      "Uri": "https://services.mpai.community/schemas/MMM4/V2.2/data/UserCommand.json",
+      "Sha256": "47ED47785A08DC9E2CD372C4FB57BF8AA656FCDC892DEF8F5CD6631658F65F59",
       "Setting": "ResponseSchema",
       "Terms": {
         "Licence": "BSD-3-Clause",

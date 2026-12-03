@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/TFA/V1.5/data/AudioQualifier.json",
+  "$id":                          "https://services.mpai.community/schemas/TFA/V1.5/data/AudioQualifier.json",
   "title":                        "Audio Qualifier V1.5",
   "description":                  "Specifies audio Sub-Type, encoding Formats, Attributes.",
   "type":                         "object",
@@ -11,7 +11,7 @@
     "MInstanceID":                { "type": "string" },
     "UEnvironmentID":             { "type": "string" },
     "AudioQualifierID":           { "type": "string" },
-    "AudioQualifierTime":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "AudioQualifierTime":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SubTypes":                    { "type": "string", "enum": [ "Speech", "Music", "SoundEffects", "Noise", "Mixed" ] },
 
@@ -21,7 +21,7 @@
 
         "RawData":                { "type": "object", "additionalProperties": false, "properties": {
 
-          "SampleSpace":          { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/PCM.json" },
+          "SampleSpace":          { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/PCM.json" },
 
           "TransformSpace":       { "type": "object", "additionalProperties": false, "properties": {
             "Sequence":           { "type": "string", "enum": [ "Sequential", "Interleaved" ] },
@@ -40,11 +40,11 @@
           "MultiPointAmbisonics": { "type": "array", "items": {
                                     "$ref": "#/properties/Formats/properties/ContentFormat/properties/RawData/properties/Ambisonics" } } } },
 
-        "OtherContentFormats":    { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/AudioContentFormats.json" } } },
+        "OtherContentFormats":    { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/AudioContentFormats.json" } } },
 
       "TransportFormat":          { "type": "object", "additionalProperties": false, "properties": {
-        "FileFormats":            { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/AudioFileFormats.json" },
-        "StreamFormats":          { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/AudioStreamFormats.json" } } } } },
+        "FileFormats":            { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/AudioFileFormats.json" },
+        "StreamFormats":          { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/AudioStreamFormats.json" } } } } },
 
     "Attributes":                 { "type": "object", "additionalProperties": false, "properties": {
 
@@ -55,8 +55,8 @@
                                   { "required": [ "Noise" ], "properties": { "Noise": { "type": "string", "enum": [ "Real", "Synthetic" ] } } } ] },
 
       "Metadata":                 { "type": "object", "additionalProperties": false, "properties": {
-        "MetadataFormat":         { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/AudioMetadataFormats.json" },
-        "ObjectID":               { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/InstanceIdentifier.json" } } },
+        "MetadataFormat":         { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/AudioMetadataFormats.json" },
+        "ObjectID":               { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/InstanceIdentifier.json" } } },
 
       "SpatialAttributes":        { "type": "object", "additionalProperties": false, "properties": {
 
@@ -87,7 +87,7 @@
             "Frequency":          { "type": "number" },
             "InterchannTimeDiff": { "type": "number" } } } } } } } } },
 
-      "AcousticProfile":          { "$ref": "https://schemas.mpai.community/CAE3/V1.0/data/AcousticProfile.json#/$defs/Object" },
+      "AcousticProfile":          { "$ref": "https://services.mpai.community/schemas/CAE3/V1.0/data/AcousticProfile.json#/$defs/Object" },
 
       "Device":                   { "type": "object", "additionalProperties": false, "properties": {
 
@@ -97,9 +97,9 @@
         "Manufacturer":           { "type": "string" },
         "Model":                  { "type": "string" },
 
-        "MicrophoneArrayGeometry":{ "$ref": "https://schemas.mpai.community/CAE1/V2.5/data/MicrophoneArrayGeometry.json" },
-        "DeviceGeometry":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/DeviceSceneGeometry.json" },
-        "MicrophDirectivFormat":  { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/MicrophoneDirectivityFormats.json" },
+        "MicrophoneArrayGeometry":{ "$ref": "https://services.mpai.community/schemas/CAE1/V2.5/data/MicrophoneArrayGeometry.json" },
+        "DeviceGeometry":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/DeviceSceneGeometry.json" },
+        "MicrophDirectivFormat":  { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/MicrophoneDirectivityFormats.json" },
 
         "SpeakerConfiguration":   { "type": "object", "additionalProperties": false, "properties": {
           "ChannelCount":         { "type": "integer" },
@@ -122,5 +122,5 @@
           "ClockType":            { "type": "string", "enum": [ "Internal", "External", "NetworkSynchronised" ] },
           "Reference":            { "type": "string" } } } } } } },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":              { "type": "string", "maxLength": 2048 } } }

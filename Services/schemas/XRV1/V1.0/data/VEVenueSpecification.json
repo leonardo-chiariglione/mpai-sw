@@ -1,4 +1,4 @@
-{ "$id":                        "https://schemas.mpai.community/XRV1/V1.0/data/VEVenueSpecification.json",
+{ "$id":                        "https://services.mpai.community/schemas/XRV1/V1.0/data/VEVenueSpecification.json",
   "$schema":                    "https://json-schema.org/draft/2020-12/schema",
   "title":                      "VE Venue Specification V1.0", 
   "description":                "Specification of a VE Venue.",
@@ -11,13 +11,13 @@
     "MInstanceID":              { "type": "string" },
     "UEnvironmentID":           { "type": "string" },
     "VEVenueSpecificationID":   { "type": "string" },
-    "VEVenueSpecificationTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "VEVenueSpecificationTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
-    "MetaverseAPI":             { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/MetaverseAPIFormats.json" },
+    "MetaverseAPI":             { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/MetaverseAPIFormats.json" },
 
-    "VEVenueSpecificationModel":{ "$ref": "https://schemas.mpai.community/OSD/V1.5/data/3DModelSceneDescriptors.json" },
+    "VEVenueSpecificationModel":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/3DModelSceneDescriptors.json" },
 
-    "VirtualObjects":           { "type": "array", "items": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/3DModelObject.json" } },
+    "VirtualObjects":           { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/3DModelObject.json" } },
 
-    "DataXMData":               { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } } }

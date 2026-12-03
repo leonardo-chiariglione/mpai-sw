@@ -25,7 +25,7 @@ public sealed class SecretaryInterpreter(string root, string model = "llama3.2:3
 
     public static string CommandSchemaFile(string root) => Path.Combine(root, "Services", "schemas", "MMM4", "V2.2", "data", "UserCommand.json");
     public static string ContextFile(string root) => Path.Combine(root, "Access", "MMM", "SecretaryApplicationContext.json");
-    private const string SchemaUri = "https://schemas.mpai.community/MMM4/V2.2/data/UserCommand.json";
+    private const string SchemaUri = "https://services.mpai.community/schemas/MMM4/V2.2/data/UserCommand.json";
 
     private JsiAimProcessor For(string user)
     {

@@ -1,5 +1,5 @@
 { "$schema":               "https://json-schema.org/draft/2020-12/schema",
-  "$id":                   "https://schemas.mpai.community/NNW1/V1.2/data/Parameters.json",
+  "$id":                   "https://services.mpai.community/schemas/NNW1/V1.2/data/Parameters.json",
   "title":                 "Parameters V1.2",
   "description":           "The parameters of a neural network, of a Module: untrained, unwatermarked, watermarked or modified are roles of this Data Type, told apart by the port.",
   "type":                  "object",
@@ -12,7 +12,7 @@
     "MInstanceID":         { "type": "string" },
     "UEnvironmentID":      { "type": "string" },
     "ParametersID":        { "type": "string", "minLength": 1 },
-    "ParametersTime":      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "ParametersTime":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "ParametersData":      { "type": "string", "contentEncoding": "base64", "description": "The parameters of a neural network, as bytes encoded in base64." },
-    "DataXMData":          { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":          { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":       { "type": "string", "maxLength": 2048 } } }

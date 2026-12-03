@@ -11,7 +11,7 @@ The key in each set is a TEST key. It shall not be used for anything else.
 | `A-each-instance/` | Bout 32769, SigningMode EachInstance, 5 instances, each signed |
 | `B-chain/` | Bout 32770, SigningMode Chain, ChainInterval 3, 7 instances; instances 3, 6 and 7 (the last) are signed |
 
-The instances are Spatial Attitudes (OSD-OSA-V1.5) of a CAV, with the Spatial Qualifier TFA-SAQ-V1.5. The schema of the Bout is https://schemas.mpai.community/AIF/V3.0/data/Bout.json.
+The instances are Spatial Attitudes (OSD-OSA-V1.5) of a CAV, with the Spatial Qualifier TFA-SAQ-V1.5. The schema of the Bout is https://services.mpai.community/schemas/AIF/V3.0/data/Bout.json.
 
 ## Files of each set
 

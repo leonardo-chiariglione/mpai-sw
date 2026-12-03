@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMC/V2.5/data/Knowledge.json",
+  "$id":                      "https://services.mpai.community/schemas/MMC/V2.5/data/Knowledge.json",
   "title":                    "Knowledge V2.5",
   "description":              "Epistemic state representation for ToM with optional extended context, governance, and explanation hooks.",
   "type":                     "object",
@@ -16,7 +16,7 @@
       "Label": { "type": "string" },
       "Type":  { "type": "string", "enum": [ "a-user","h-user","process","group","unknown" ] } },
 
-    "Proposition":            { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/Proposition.json" },
+    "Proposition":            { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Proposition.json" },
 
     "TruthValue":             { "type": "string", "enum": [ "true","false","unknown" ] },
     "Belief":                 { "type": "boolean" },
@@ -38,12 +38,12 @@
       "EstimationConfidence": { "type": "number", "minimum": 0, "maximum": 1 } } },
 
     "Temporal":               { "type": "object", "additionalProperties": false, "properties": {
-      "ObservedAt":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
-      "ValidityInterval":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" } } },
+      "ObservedAt":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
+      "ValidityInterval":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" } } },
 
     "Versioning":             { "type": "object", "additionalProperties": false, "properties": {
       "supersedes":           { "type": "string" },
-      "validityInterval":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+      "validityInterval":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
       "subversion":           { "type": "string", "pattern": "^[0-9]+$" },
       "dotSeparator":         { "type": "string", "enum": [ "." ] },
       "lineage":              { "type": "array", "items": { "type": "string" } } } },
@@ -84,9 +84,9 @@
       "evidenceRef":          { "type": "array", "items": { "type": "string" } } } } },
 
     "Predictions":            { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {
-      "proposition":          { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/Proposition.json" },
+      "proposition":          { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Proposition.json" },
       "Confidence":           { "type": "number", "minimum": 0, "maximum": 1 },
-      "horizon":              { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" } } } },
+      "horizon":              { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" } } } },
 
     "Conflicts":              { "type": "array", "required": [ "with","type","status" ], "items": {
                                 "type": "object", "additionalProperties": false, "properties": {
@@ -105,7 +105,7 @@
       "retention":            { "type": "string" },
       "consent":              { "type": "string" } } },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } },
 
   "allOf": [

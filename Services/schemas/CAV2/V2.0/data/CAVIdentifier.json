@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/CAV2/V2.0/data/CAVIdentifier.json",
+  "$id":                  "https://services.mpai.community/schemas/CAV2/V2.0/data/CAVIdentifier.json",
   "title":                "CAV Identifier V2.0",
   "type":                 "object",
   "additionalProperties": false,
@@ -10,9 +10,9 @@
     "MInstanceID":        { "type": "string", "description": "Identifier of the M-Instance (Virtual Space) associated with this CAV Identifier." },
     "UEnvironmentID":     { "type": "string", "description": "Identifier of the U-Environment (Real Space) associated with this CAV Identifier." },
     "ValueID":            { "type": "string", "description": "Identifier of the value set associated with this CAV Identifier instance." },
-    "CAVIdentifierTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time this CAV Identifier was produced." },
+    "CAVIdentifierTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time this CAV Identifier was produced." },
 
-    "CAVIdentifierSpaceTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this CAV Identifier applies." },
+    "CAVIdentifierSpaceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this CAV Identifier applies." },
 
     "CAVIdentifier":      { "type": "string", "description": "Unique identifier of this CAV instance." },
 
@@ -23,6 +23,6 @@
       "ModelID":          { "type": "string", "description": "Identifier of the CAV model." },
       "MInstanceID":      { "type": "string", "description": "Identifier of the CAV's M-Instance." } } },
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                             "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this CAV Identifier in a trusted data exchange context." },
     "DescrMetadata":      { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the CAV Identifier (plain text, max 2048 characters)." } } }

@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/TFA/V1.5/data/OmicsQualifier.json",
+  "$id":                      "https://services.mpai.community/schemas/TFA/V1.5/data/OmicsQualifier.json",
   "title":                    "Omics Qualifier V1.5",
   "description":              "Omics Sub-Type groups, Format groups, and allowed pairings.",
   "type":                     "object",
@@ -11,7 +11,7 @@
     "MInstanceID":            { "type": "string" },
     "UEnvironmentID":         { "type": "string" },
     "OmicsQualifierID":       { "type": "string" },
-    "OmicsQualifierTime":     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "OmicsQualifierTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SubTypes":               { "type": "object", "additionalProperties": false, "required": [ "SubType" ], "properties": {
       "SubTypeGroup":         { "type": "string", "description": "The group the Sub-Type belongs to.", "enum": [ "DNA-Based Data", "RNA-Based Data", "Epigenomic Data", "Proteomics Data", "Metabolomics Data" ] },
@@ -45,5 +45,5 @@
       "LabelSet": { "type": "string", "description": "The name of the label set, when the Coding System is DatasetLabelSet (a data set's own labels, e.g. NIH ChestX-ray14)." },
       "Where": { "type": "object", "additionalProperties": false, "description": "Where in the genome or in the assay: the reference assembly, the chromosome and the positions, or the gene, protein or metabolite.", "properties": { "Assembly": { "type": "string" }, "Chromosome": { "type": "string" }, "Start": { "type": "integer", "minimum": 1 }, "End": { "type": "integer", "minimum": 1 }, "Feature": { "type": "string" } } } } } },
 
-    "DataXMData":     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":  { "type": "string", "maxLength": 2048 } } }

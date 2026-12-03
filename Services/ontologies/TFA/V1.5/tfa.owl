@@ -28,10 +28,10 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#SpeechDescriptorsQualifier">
     <rdfs:label xml:lang="en">Speech Descriptors Qualifier</rdfs:label>
     <skos:definition xml:lang="en">Qualifier describing subtypes, formats, and attributes of speech descriptors.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/SpeechDescriptorsQualifier.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/SpeechDescriptorsQualifier.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#Qualifier"/>
     <skos:notation>TFA-SDQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/SpeechDescriptorsQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/SpeechDescriptorsQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ContractFormatsListToscaSLAContract">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContractFormatsList"/>
@@ -51,7 +51,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/physiological-signal/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupHealth"/>
     <skos:notation>TFA-PSQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/PhysiologicalSignalQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/PhysiologicalSignalQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioContentFormatsListALS">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioContentFormatsList"/>
@@ -65,7 +65,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/time/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupSpaceTime"/>
     <skos:notation>TFA-TIQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/TimeQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/TimeQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#Visual2DStaticFormatsListRAW">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#Visual2DStaticFormatsList"/>
@@ -314,7 +314,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/neurophysiological-signal/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupHealth"/>
     <skos:notation>TFA-NPQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/NeurophysiologicalSignalQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/NeurophysiologicalSignalQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListBZD">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -341,7 +341,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMedia"/>
     <skos:notation>TFA-SPQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/SpeechQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/SpeechQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#VisualThreeDStaticFormatsListPLY">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#VisualThreeDStaticFormatsList"/>
@@ -385,7 +385,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/body-descriptors/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAvatar"/>
     <skos:notation>TFA-BDQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/BodyDescriptorsQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/BodyDescriptorsQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListBMD">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -474,10 +474,10 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#TextDescriptorsQualifier">
     <rdfs:label xml:lang="en">Text Descriptors Qualifier</rdfs:label>
     <skos:definition xml:lang="en">Qualifier describing subtypes, formats, and attributes of text descriptors.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/TextDescriptorsQualifier.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/TextDescriptorsQualifier.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#Qualifier"/>
     <skos:notation>TFA-TDQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/TextDescriptorsQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/TextDescriptorsQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListCLF">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -768,7 +768,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/control/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupTheatrical"/>
     <skos:notation>TFA-CXQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/ControlQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/ControlQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListXBB">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -788,7 +788,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/eeg/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupHealth"/>
     <skos:notation>TFA-EEQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/EEGQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/EEGQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MLModelFileFormatsListTARGZ">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#MLModelFileFormatsList"/>
@@ -862,7 +862,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/ml-model/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMachineLearning"/>
     <skos:notation>TFA-MMQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/MLModelQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/MLModelQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MetaverseAPIFormatsListRoblox">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#MetaverseAPIFormatsList"/>
@@ -984,7 +984,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/radar/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAutomotive"/>
     <skos:notation>TFA-RAQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/RADARQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/RADARQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListLBP">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -1101,7 +1101,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/visual/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMedia"/>
     <skos:notation>TFA-VIQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/VisualQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/VisualQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListQAR">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -1271,7 +1271,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/clinical-record/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupHealth"/>
     <skos:notation>TFA-CRQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/ClinicalRecordQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/ClinicalRecordQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ThreeDModelTransportFormatsListWebSocket">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ThreeDModelTransportFormatsList"/>
@@ -1747,7 +1747,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/offline-map/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAutomotive"/>
     <skos:notation>TFA-OMQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/OfflineMapQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/OfflineMapQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#TimeFormatsListIETFRFC3339">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#TimeFormatsList"/>
@@ -1785,7 +1785,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/omics/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupHealth"/>
     <skos:notation>TFA-OCQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/OmicsQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/OmicsQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#NonBlCProgramFormatsListR">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#NonBlCProgramFormatsList"/>
@@ -1967,7 +1967,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/currency/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMetaverse"/>
     <skos:notation>TFA-CUQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/CurrencyQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/CurrencyQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AnimationContentFormatsListSkeleton">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#AnimationContentFormatsList"/>
@@ -1987,7 +1987,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/Location/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupSpaceTime"/>
     <skos:notation>TFA-LCQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/LocationQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/LocationQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#NonBlCProgramFormatsListPython">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#NonBlCProgramFormatsList"/>
@@ -2211,7 +2211,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/contract/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMetaverse"/>
     <skos:notation>TFA-CCQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/ContractQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/ContractQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RegulationTypesListGDPR">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RegulationTypesList"/>
@@ -2327,7 +2327,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/gnss/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAutomotive"/>
     <skos:notation>TFA-GNQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/GNSSQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/GNSSQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#CoordinateTypesListToroidal">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#CoordinateTypesList"/>
@@ -2377,7 +2377,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/metaverse/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupTheatrical"/>
     <skos:notation>TFA-MAQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/MetaverseQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/MetaverseQualifier.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#UltrasoundQualifier">
     <rdfs:label xml:lang="en">Ultrasound Qualifier</rdfs:label>
@@ -2385,7 +2385,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/ultrasound/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAutomotive"/>
     <skos:notation>TFA-USQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/UltrasoundQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/UltrasoundQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioFileFormatsListALAC">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioFileFormatsList"/>
@@ -2477,7 +2477,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/lidar/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAutomotive"/>
     <skos:notation>TFA-LIQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/LiDARQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/LiDARQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioVisualStreamFormatsListWebRTC">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioVisualStreamFormatsList"/>
@@ -2491,7 +2491,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/medical-imaging/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupHealth"/>
     <skos:notation>TFA-MIQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/MedicalImagingQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/MedicalImagingQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AnimationStreamingFormatsListOSCStream">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#AnimationStreamingFormatsList"/>
@@ -2541,7 +2541,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMedia"/>
     <skos:notation>TFA-AUQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/AudioQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/AudioQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListIDR">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -2669,7 +2669,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/colour/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMedia"/>
     <skos:notation>TFA-CLQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/ColourQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/ColourQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#VisualMetadataFormatsListXMP">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#VisualMetadataFormatsList"/>
@@ -2689,7 +2689,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/face-descriptors/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAvatar"/>
     <skos:notation>TFA-FDQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/FaceDescriptorsQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/FaceDescriptorsQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListAFN">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -2884,7 +2884,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/animation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAvatar"/>
     <skos:notation>TFA-AMQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/AnimationQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/AnimationQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListTMT">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -3595,7 +3595,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/dance/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupTheatrical"/>
     <skos:notation>TFA-DNQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/DanceQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/DanceQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#TextStaticFormatsListISOIEC646">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#TextStaticFormatsList"/>
@@ -3726,10 +3726,10 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#HealthDataQualifier">
     <rdfs:label xml:lang="en">Health Data Qualifier</rdfs:label>
     <skos:definition xml:lang="en">Unified entry point for Health Data Qualifiers, each specified by its own schema.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/HealthDataQualifier.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/HealthDataQualifier.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#Qualifier"/>
     <skos:notation>TFA-HDQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/HealthDataQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/HealthDataQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RADARContentFormatsListUF">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RADARContentFormatsList"/>
@@ -3966,7 +3966,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/ecg/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupHealth"/>
     <skos:notation>TFA-ECQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/ECGQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/ECGQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#LanguageFormatsListGlottocode">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#LanguageFormatsList"/>
@@ -4023,7 +4023,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio-visual/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMedia"/>
     <skos:notation>TFA-AVQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/AudioVisualQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/AudioVisualQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#VirtualCurrenciesListZEC">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#VirtualCurrenciesList"/>
@@ -4465,7 +4465,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/3d-model/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMedia"/>
     <skos:notation>TFA-3MQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/3DModelQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/3DModelQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListBYN">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -4546,7 +4546,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/spatial/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupSpaceTime"/>
     <skos:notation>TFA-SAQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/SpatialQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListUSN">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -4569,9 +4569,9 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#PCMList">
     <rdfs:label xml:lang="en">PCM</rdfs:label>
     <skos:definition xml:lang="en">The values of PCM.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/PCM.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/PCM.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/PCM.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/PCM.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListHNL">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -4675,7 +4675,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/program/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMetaverse"/>
     <skos:notation>TFA-PRQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/ProgramQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/ProgramQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioFileFormatsListOGG">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioFileFormatsList"/>
@@ -4737,7 +4737,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/interpretation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMetaverse"/>
     <skos:notation>TFA-IFQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/InterpretationQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/InterpretationQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ThreeDModelContentFormatsListGLB">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ThreeDModelContentFormatsList"/>
@@ -4781,7 +4781,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/ehr/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupHealth"/>
     <skos:notation>TFA-EHQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/EHRQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/EHRQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListARS">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -4807,7 +4807,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/mocap/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAvatar"/>
     <skos:notation>TFA-MCQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/MoCapQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/MoCapQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#SpeechContentFormatsListGSMEFR">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#SpeechContentFormatsList"/>
@@ -5014,7 +5014,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/discovery/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMetaverse"/>
     <skos:notation>TFA-DVQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/DiscoveryQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/DiscoveryQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesListBOV">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList"/>
@@ -5250,7 +5250,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/text/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMedia"/>
     <skos:notation>TFA-TXQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/TextQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/TextQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#NNModelFrameworksListTensorFlow">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#NNModelFrameworksList"/>
@@ -5351,10 +5351,10 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AnyQualifier">
     <rdfs:label xml:lang="en">Any Qualifier</rdfs:label>
     <skos:definition xml:lang="en">The Any Qualifier.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/AnyQualifier.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/AnyQualifier.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#Qualifier"/>
     <skos:notation>TFA-AYQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/AnyQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/AnyQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioStreamFormatsListHLS">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioStreamFormatsList"/>
@@ -5398,7 +5398,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/behavioural-signal/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupHealth"/>
     <skos:notation>TFA-BSQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/BehaviouralSignalQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/BehaviouralSignalQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AnimationStreamingFormatsListFAPStream">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#AnimationStreamingFormatsList"/>
@@ -5424,7 +5424,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-tfa/v1-5/data-types/certificate/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMetaverse"/>
     <skos:notation>TFA-CTQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/data/CertificateQualifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/data/CertificateQualifier.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#GNSSContentFormatsListGalileo">
     <rdf:type rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#GNSSContentFormatsList"/>
@@ -5572,30 +5572,30 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#LocationContentFormatsList">
     <rdfs:label xml:lang="en">Location Content Formats</rdfs:label>
     <skos:definition xml:lang="en">Enumerates algorithmic/structural spatial content formats used to represent, partition, or index space in mapping and information services.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/LocationContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/LocationContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/LocationContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/LocationContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#VirtualCurrenciesList">
     <rdfs:label xml:lang="en">Virtual Currencies</rdfs:label>
     <skos:definition xml:lang="en">The values of Virtual Currencies.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/VirtualCurrencies.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/VirtualCurrencies.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/VirtualCurrencies.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/VirtualCurrencies.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#BodyDescriptorsContentFormatsList">
     <rdfs:label xml:lang="en">Body Descriptors Content Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Body Descriptors Content Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/BodyDescriptorsContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/BodyDescriptorsContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/BodyDescriptorsContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/BodyDescriptorsContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#GNSSContentFormatsList">
     <rdfs:label xml:lang="en">GNSSContent Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of GNSSContent Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/GNSSContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/GNSSContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/GNSSContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/GNSSContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAutomotive">
     <rdfs:label xml:lang="en">Automotive Qualifiers (group)</rdfs:label>
@@ -5606,16 +5606,16 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MicrophoneArrayTypesList">
     <rdfs:label xml:lang="en">Microphone Array Types (format list)</rdfs:label>
     <skos:definition xml:lang="en">The values of Microphone Array Types.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MicrophoneArrayTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MicrophoneArrayTypes.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MicrophoneArrayTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MicrophoneArrayTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#LiDARContentFormatsList">
     <rdfs:label xml:lang="en">Li DARContent Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Li DARContent Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/LiDARContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/LiDARContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/LiDARContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/LiDARContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#Attribute">
     <rdfs:label xml:lang="en">Attribute</rdfs:label>
@@ -5626,29 +5626,29 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MLModelStreamFormatsList">
     <rdfs:label xml:lang="en">MLModel Stream Formats</rdfs:label>
     <skos:definition xml:lang="en">The protocol by which an ML Model is delivered as a stream.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MLModelStreamFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MLModelStreamFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#StreamFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MLModelStreamFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MLModelStreamFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#VisualFileFormatsList">
     <rdfs:label xml:lang="en">Visual File Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Visual File Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/VisualFileFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/VisualFileFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#FileFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/VisualFileFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/VisualFileFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RegulationTypesList">
     <rdfs:label xml:lang="en">Regulation Types</rdfs:label>
     <skos:definition xml:lang="en">The values of Regulation Types.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/RegulationTypes.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/RegulationTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/RegulationTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/RegulationTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ContractFormatsList">
     <rdfs:label xml:lang="en">Contract Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Contract Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ContractFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ContractFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ContractFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ContractFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#SubType">
     <rdfs:label xml:lang="en">Sub-Type</rdfs:label>
@@ -5665,49 +5665,49 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioContentFormatsList">
     <rdfs:label xml:lang="en">Audio Content Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Audio Content Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MicrophoneArrayTypesTypeList">
     <rdfs:label xml:lang="en">Microphone Array Types (type list)</rdfs:label>
     <skos:definition xml:lang="en">The values of Microphone Array Types.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/MicrophoneArrayTypes.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/MicrophoneArrayTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/MicrophoneArrayTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/MicrophoneArrayTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AnimationStreamingFormatsList">
     <rdfs:label xml:lang="en">Animation Streaming Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Animation Streaming Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AnimationStreamingFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AnimationStreamingFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#StreamFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AnimationStreamingFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AnimationStreamingFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ColourFormatsList">
     <rdfs:label xml:lang="en">Colour Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Colour Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ColourFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ColourFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ColourFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ColourFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RADARContentFormatsList">
     <rdfs:label xml:lang="en">RADARContent Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of RADARContent Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/RADARContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/RADARContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/RADARContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/RADARContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#CertificationTypesList">
     <rdfs:label xml:lang="en">Certification Types</rdfs:label>
     <skos:definition xml:lang="en">The values of Certification Types.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/CertificationTypes.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/CertificationTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/CertificationTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/CertificationTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#Visual2DStaticFormatsList">
     <rdfs:label xml:lang="en">Visual2DStatic Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Visual2DStatic Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/Visual2DStaticFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DStaticFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/Visual2DStaticFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DStaticFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMetaverse">
     <rdfs:label xml:lang="en">Metaverse Qualifiers (group)</rdfs:label>
@@ -5729,92 +5729,92 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#DiscoveryFormatsList">
     <rdfs:label xml:lang="en">Discovery Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Discovery Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/DiscoveryFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/DiscoveryFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/DiscoveryFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/DiscoveryFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#LanguageFormatsList">
     <rdfs:label xml:lang="en">Language Formats</rdfs:label>
     <skos:definition xml:lang="en">Language identification formats beyond ISO 639-1/2/3.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/LanguageFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/LanguageFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/LanguageFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/LanguageFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#NNModelExchangeList">
     <rdfs:label xml:lang="en">NNModel Exchange</rdfs:label>
     <skos:definition xml:lang="en">The values of NNModel Exchange.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/NNModelExchange.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/NNModelExchange.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/NNModelExchange.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/NNModelExchange.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#FaceDescriptorsContentFormatsList">
     <rdfs:label xml:lang="en">Face Descriptors Content Formats</rdfs:label>
     <skos:definition xml:lang="en">Face descriptor content formats. Uses oneOf with const+description so each value is self-documented.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/FaceDescriptorsContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/FaceDescriptorsContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/FaceDescriptorsContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/FaceDescriptorsContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioVisualStreamFormatsList">
     <rdfs:label xml:lang="en">Audio Visual Stream Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Audio Visual Stream Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioVisualStreamFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioVisualStreamFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#StreamFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioVisualStreamFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioVisualStreamFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioMetadataFormatsList">
     <rdfs:label xml:lang="en">Audio Metadata Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Audio Metadata Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioMetadataFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioMetadataFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#MetadataFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioMetadataFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioMetadataFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#VisualThreeDDynamicFormatsList">
     <rdfs:label xml:lang="en">Visual3DDynamic Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Visual3DDynamic Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/Visual3DDynamicFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DDynamicFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/Visual3DDynamicFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DDynamicFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#VisualThreeDStaticFormatsList">
     <rdfs:label xml:lang="en">Visual3DStatic Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Visual3DStatic Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/Visual3DStaticFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DStaticFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/Visual3DStaticFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DStaticFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#NonExContractFormatsList">
     <rdfs:label xml:lang="en">Non-Ex Contract Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Non-Ex Contract Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/NonExContractFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/NonExContractFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/NonExContractFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/NonExContractFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MicrophoneDirectivityFormatsList">
     <rdfs:label xml:lang="en">Microphone Directivity Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Microphone Directivity Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MicrophoneDirectivityFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MicrophoneDirectivityFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MicrophoneDirectivityFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MicrophoneDirectivityFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioVisualFileFormatsList">
     <rdfs:label xml:lang="en">Audio Visual File Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Audio Visual File Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioVisualFileFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioVisualFileFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#FileFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioVisualFileFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioVisualFileFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ECGContentFormatsList">
     <rdfs:label xml:lang="en">ECGContent Formats</rdfs:label>
     <skos:definition xml:lang="en">Enumerates supported ECG content formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ECGContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ECGContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ECGContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ECGContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#EHRContentFormatsList">
     <rdfs:label xml:lang="en">EHRContent Formats</rdfs:label>
     <skos:definition xml:lang="en">Enumerates supported EHR content formats. Uses oneOf with const+description so each value is self-documented.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/EHRContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/EHRContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/EHRContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/EHRContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupAvatar">
     <rdfs:label xml:lang="en">Avatar Qualifiers (group)</rdfs:label>
@@ -5831,49 +5831,49 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#OfflineMapContentFormatsList">
     <rdfs:label xml:lang="en">Offline Map Content Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Offline Map Content Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/OfflineMapContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/OfflineMapContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/OfflineMapContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/OfflineMapContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MLModelTypesList">
     <rdfs:label xml:lang="en">MLModel Types</rdfs:label>
     <skos:definition xml:lang="en">The values of MLModel Types.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/MLModelTypes.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/MLModelTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/MLModelTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/MLModelTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioFileFormatsList">
     <rdfs:label xml:lang="en">Audio File Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Audio File Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioFileFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioFileFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#FileFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioFileFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioFileFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#NNModelExtensionsList">
     <rdfs:label xml:lang="en">NNModel Extensions</rdfs:label>
     <skos:definition xml:lang="en">The values of NNModel Extensions.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/NNModelExtensions.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/NNModelExtensions.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/NNModelExtensions.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/NNModelExtensions.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#BlCProgramFormatsList">
     <rdfs:label xml:lang="en">BlCProgram Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of BlCProgram Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/BlCProgramFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/BlCProgramFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/BlCProgramFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/BlCProgramFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#SpeechStreamFormatsList">
     <rdfs:label xml:lang="en">Speech Stream Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Speech Stream Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/SpeechStreamFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechStreamFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#StreamFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/SpeechStreamFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechStreamFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ProgramFormatsList">
     <rdfs:label xml:lang="en">Program Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Program Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ProgramFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ProgramFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ProgramFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ProgramFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat">
     <rdfs:label xml:lang="en">Content Format</rdfs:label>
@@ -5884,22 +5884,22 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#TextDynamicFormatsList">
     <rdfs:label xml:lang="en">Text Dynamic Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Text Dynamic Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/TextDynamicFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/TextDynamicFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/TextDynamicFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/TextDynamicFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#Visual2DDynamicFormatsList">
     <rdfs:label xml:lang="en">Visual2DDynamic Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Visual2DDynamic Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/Visual2DDynamicFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DDynamicFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/Visual2DDynamicFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DDynamicFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ObjectTypesList">
     <rdfs:label xml:lang="en">Object Types</rdfs:label>
     <skos:definition xml:lang="en">The values of Object Types.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/ObjectTypes.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/ObjectTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/ObjectTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/ObjectTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#Format">
     <rdfs:label xml:lang="en">Format</rdfs:label>
@@ -5912,91 +5912,91 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ColourSpacesList">
     <rdfs:label xml:lang="en">Colour Spaces</rdfs:label>
     <skos:definition xml:lang="en">The values of Colour Spaces.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ColourSpaces.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ColourSpaces.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/ColourSpaces.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/ColourSpaces.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#NonBlCProgramFormatsList">
     <rdfs:label xml:lang="en">Non BlCProgram Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Non BlCProgram Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/NonBlCProgramFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/NonBlCProgramFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/NonBlCProgramFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/NonBlCProgramFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ThreeDModelTransportFormatsList">
     <rdfs:label xml:lang="en">3DModel Transport Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of 3DModel Transport Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/3DModelTransportFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelTransportFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#TransportFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/3DModelTransportFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelTransportFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#TimeFormatsList">
     <rdfs:label xml:lang="en">Time Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Time Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/TimeFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/TimeFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/TimeFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/TimeFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MediaTypesList">
     <rdfs:label xml:lang="en">Media Types</rdfs:label>
     <skos:definition xml:lang="en">The values of Media Types.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/MediaTypes.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/MediaTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/MediaTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/MediaTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#SpeechContentFormatsList">
     <rdfs:label xml:lang="en">Speech Content Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Speech Content Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/SpeechContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/SpeechContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#RealCurrenciesList">
     <rdfs:label xml:lang="en">Real Currencies</rdfs:label>
     <skos:definition xml:lang="en">The values of Real Currencies.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/RealCurrencies.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/RealCurrencies.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/RealCurrencies.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/RealCurrencies.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#TextStaticFormatsList">
     <rdfs:label xml:lang="en">Text Static Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Text Static Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/TextStaticFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/TextStaticFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/TextStaticFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/TextStaticFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#SpeechDescriptorsFormatsList">
     <rdfs:label xml:lang="en">Speech Descriptors Formats</rdfs:label>
     <skos:definition xml:lang="en">Speech descriptor content formats. Uses oneOf with const+description so each value is self-documented.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/SpeechDescriptorsFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechDescriptorsFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/SpeechDescriptorsFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechDescriptorsFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#CoordinateTypesList">
     <rdfs:label xml:lang="en">Coordinate Types</rdfs:label>
     <skos:definition xml:lang="en">Enumeration of supported coordinate system types for TFA V1.5.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/CoordinateTypes.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/CoordinateTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/CoordinateTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/CoordinateTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#CertificateFormatsList">
     <rdfs:label xml:lang="en">Certificate Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Certificate Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/CertificateFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/CertificateFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/CertificateFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/CertificateFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#VisualStreamFormatsList">
     <rdfs:label xml:lang="en">Visual Stream Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Visual Stream Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/VisualStreamFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/VisualStreamFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#StreamFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/VisualStreamFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/VisualStreamFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#ThreeDModelContentFormatsList">
     <rdfs:label xml:lang="en">3DModel Content Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of 3DModel Content Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/3DModelContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/3DModelContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMachineLearning">
     <rdfs:label xml:lang="en">Machine Learning Qualifiers (group)</rdfs:label>
@@ -6007,29 +6007,29 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MLModelAssetTypesList">
     <rdfs:label xml:lang="en">MLModel Asset Types</rdfs:label>
     <skos:definition xml:lang="en">Types of assets composing a Machine Learning Model.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/MLModelAssetTypes.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/MLModelAssetTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/MLModelAssetTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/MLModelAssetTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#SpeechFileFormatsList">
     <rdfs:label xml:lang="en">Speech File Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Speech File Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/SpeechFileFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechFileFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#FileFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/SpeechFileFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechFileFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AnimationContentFormatsList">
     <rdfs:label xml:lang="en">Animation Content Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Animation Content Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AnimationContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AnimationContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AnimationContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AnimationContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MLModelFileFormatsList">
     <rdfs:label xml:lang="en">MLModel File Formats</rdfs:label>
     <skos:definition xml:lang="en">How an ML Model is stored as a unit for delivery: the container of the model file and of its assets.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MLModelFileFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MLModelFileFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#FileFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MLModelFileFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MLModelFileFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#InstanceOrigin">
     <rdfs:label xml:lang="en">Instance Origin</rdfs:label>
@@ -6039,9 +6039,9 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#VisualMetadataFormatsList">
     <rdfs:label xml:lang="en">Visual Metadata Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Visual Metadata Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/VisualMetadataFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/VisualMetadataFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#MetadataFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/VisualMetadataFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/VisualMetadataFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#DataType">
     <rdfs:label xml:lang="en">Data Type</rdfs:label>
@@ -6051,9 +6051,9 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MoCapContentFormatsList">
     <rdfs:label xml:lang="en">Mo Cap Content Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Mo Cap Content Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MoCapContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MoCapContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MoCapContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MoCapContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#Qualifier">
     <rdfs:label xml:lang="en">Qualifier</rdfs:label>
@@ -6077,28 +6077,28 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#TextDescriptorsFormatsList">
     <rdfs:label xml:lang="en">Text Descriptors Formats</rdfs:label>
     <skos:definition xml:lang="en">Text descriptor content formats used when Text Descriptors are produced by a neural model rather than the MPAI-native Basic (POS/NE/dependency/SRL tagging) form. Uses oneOf with const+description so each value is self-documented.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/TextDescriptorsFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/TextDescriptorsFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/TextDescriptorsFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/TextDescriptorsFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#NNModelFrameworksList">
     <rdfs:label xml:lang="en">NNModel Frameworks</rdfs:label>
     <skos:definition xml:lang="en">The values of NNModel Frameworks.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/NNModelFrameworks.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/NNModelFrameworks.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/NNModelFrameworks.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/NNModelFrameworks.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#EEGContentFormatsList">
     <rdfs:label xml:lang="en">EEGContent Formats</rdfs:label>
     <skos:definition xml:lang="en">Enumerates supported EEG/MEG content formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/EEGContentFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/EEGContentFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/EEGContentFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/EEGContentFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#NNModelTypesList">
     <rdfs:label xml:lang="en">NNModel Types</rdfs:label>
     <skos:definition xml:lang="en">The values of NNModel Types.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/NNModelTypes.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/types/NNModelTypes.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/NNModelTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/types/NNModelTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#TransportFormat">
     <rdfs:label xml:lang="en">Transport Format</rdfs:label>
@@ -6109,9 +6109,9 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#AudioStreamFormatsList">
     <rdfs:label xml:lang="en">Audio Stream Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Audio Stream Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioStreamFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioStreamFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#StreamFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/AudioStreamFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/AudioStreamFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupSpaceTime">
     <rdfs:label xml:lang="en">Space-Time Qualifiers (group)</rdfs:label>
@@ -6122,9 +6122,9 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#InterpretationFormatsList">
     <rdfs:label xml:lang="en">Interpretation Formats</rdfs:label>
     <skos:definition xml:lang="en">The values of Interpretation Formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/InterpretationFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/InterpretationFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/InterpretationFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/InterpretationFormats.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#GroupMedia">
     <rdfs:label xml:lang="en">Media Qualifiers (group)</rdfs:label>
@@ -6140,8 +6140,8 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/TFA/V1.5/tfa#MetaverseAPIFormatsList">
     <rdfs:label xml:lang="en">Metaverse APIFormats</rdfs:label>
     <skos:definition xml:lang="en">The values of Metaverse APIFormats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MetaverseAPIFormats.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MetaverseAPIFormats.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/TFA/V1.5/tfa#ContentFormat"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/MetaverseAPIFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/MetaverseAPIFormats.json"/>
   </owl:Class>
 </rdf:RDF>

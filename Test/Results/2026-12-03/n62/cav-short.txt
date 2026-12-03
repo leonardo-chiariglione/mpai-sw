@@ -1,0 +1,30 @@
+﻿Test run for D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+dotnet : [xUnit.net 00:07:19.00]     Mpai.Aif.Tests.AccessModelsTests.EachPiperVoiceOfAccessSpeaksWithThePiperOfAccess 
+[FAIL]
+At line:1 char:386
++ ... short.txt'; dotnet test --no-build --filter "(FullyQualifiedName~Cav| ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([xUnit.net 00:0...OfAccess [FAIL]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Failed Mpai.Aif.Tests.AccessModelsTests.EachPiperVoiceOfAccessSpeaksWithThePiperOfAccess [14 s]
+  Error Message:
+   voice-en: Refused: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx is not the data its Metadata names (SHA-256 CF9CCDEC59F05ADEE47173F6FB4D89E8B0C5F30C178748D2572FE4EFD1D2724C)
+  Stack Trace:
+     at Mpai.Aif.Tests.AccessModelsTests.EachPiperVoiceOfAccessSpeaksWithThePiperOfAccess() in D:\AI\Test\Mpai.Aif.Tests\AccessModelsTests.cs:line 91
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:13:22.89]     Mpai.Aif.Tests.CavDialogueTests.Step2EdpInDialogue [FAIL]
+  Failed Mpai.Aif.Tests.CavDialogueTests.Step2EdpInDialogue [2 s]
+  Error Message:
+   System.InvalidOperationException : No Input port 1 found for DataType 'OSD-BOO-V1.5'.
+  Stack Trace:
+     at AIF.Controller.AimPortReader.Input(String dataType, Int32 ordinal) in D:\AI\AIF\Controller\AimPortReader.cs:line 123
+   at Mpai.Aif.Tests.CavDialogueTests.Edp.Know(String map) in D:\AI\Test\Mpai.Aif.Tests\CavDialogueTests.cs:line 59
+   at Mpai.Aif.Tests.CavDialogueTests.Step2EdpInDialogue() in D:\AI\Test\Mpai.Aif.Tests\CavDialogueTests.cs:line 101
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     2, Passed:   211, Skipped:     0, Total:   213, Duration: 16 m 8 s - Mpai.Aif.Tests.dll (net10.0)

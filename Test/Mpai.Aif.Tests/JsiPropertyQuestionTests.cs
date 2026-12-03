@@ -46,6 +46,58 @@ public sealed class JsiPropertyQuestionTests
         Assert.Null(PropertyQuestions.Match(request, guide, state));
     }
 
+    // N-67 (2026-12-03): ALL THE PROPERTIES OF A SOUND TOGETHER, one line each - those of Context.Describe, then the name and what the listing does not give ("not set").
+    private const string AllOfClip777 = "clip777:\nposition: (2.8, 1.8, 0) m\norientation: (90, 0, 0)\nstarts at: 10 s\nends at: 20 s\nlevel: -14 LUFS\nname: clip777\n" +
+                                        "loudness of its Acoustic Profile: not set\nfrequency range: not set\nsounding: not set\nparent: not set";
+
+    [Theory]
+    [InlineData("give the properties of clip777")]
+    [InlineData("Give me the properties of clip777?")]
+    [InlineData("list the properties of clip777")]
+    [InlineData("show the properties of the sound clip777")]
+    [InlineData("show me all the properties of clip777")]
+    [InlineData("what are the properties of clip777?")]
+    [InlineData("please describe clip777")]
+    [InlineData("describe the speech clip777")]
+    [InlineData("display the properties of CLIP777")]
+    public void AllThePropertiesOfASoundAreSaidTogether(string request)
+    {
+        var (guide, state) = Asm();
+        var asked = PropertyQuestions.MatchAll(request, guide, state);
+        Assert.NotNull(asked);
+        Assert.Equal(AllOfClip777, PropertyQuestions.Answer(asked!, state, guide));
+    }
+
+    [Fact]
+    public void ASoundWithFewerPropertiesHasTheOthersNotSet()
+    {
+        var (guide, state) = Asm();
+        var said = PropertyQuestions.Answer(PropertyQuestions.MatchAll("give the properties of piano", guide, state)!, state, guide);
+        Assert.StartsWith("piano:\nposition: (-1, 2, 0) m\norientation: not set\nstarts at: not set\nends at: not set\nlevel: not set\nname: piano\n", said);
+    }
+
+    [Fact]
+    public void ANameThatIsNotInTheSceneIsToldWithTheNamesThatAre()
+    {
+        var (guide, state) = Asm();
+        var asked = PropertyQuestions.MatchAll("give the properties of music1", guide, state);
+        Assert.NotNull(asked);
+        Assert.Equal("There is no sound called music1. The sounds in the scene are: clip777, piano.", PropertyQuestions.Answer(asked!, state, guide));
+    }
+
+    [Theory]
+    [InlineData("list the properties of the room")]                // the room: the grammar's own listing
+    [InlineData("show the properties of the walls")]
+    [InlineData("list the properties of the acoustic profile")]
+    [InlineData("describe the scene")]
+    [InlineData("what is the level of clip777?")]                  // one property: as before
+    [InlineData("give clip777 a level of -3")]
+    public void ASentenceThatIsNotOneOfThemKeepsItsMeaning(string request)
+    {
+        var (guide, state) = Asm();
+        Assert.Null(PropertyQuestions.MatchAll(request, guide, state));
+    }
+
     [Theory]
     [InlineData("display the acoustic provile", "display the acoustic profile")]
     [InlineData("show the acustic profile", "show the acoustic profile")]

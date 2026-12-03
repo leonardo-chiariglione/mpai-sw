@@ -1,0 +1,20 @@
+[
+ {
+  "rule": 20,
+  "group": "NewScene",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "start new scene called x",
+  "command": "{\"UserCommandRQ\": {\"NewScene\": \"{newname}\"}}"
+ },
+ {
+  "rule": 20,
+  "group": "NewScene",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "new scene x",
+  "command": "{\"UserCommandRQ\": {\"NewScene\": \"{newname}\"}}"
+ }
+]

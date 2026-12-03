@@ -12,11 +12,11 @@
 
 paf:Avatar a owl:Class ; rdfs:label "Avatar"@en ; skos:definition "A 3D Model representing a real or fictitious person or Data representing a real person."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/definitions/> ;
     rdfs:subClassOf osd:ThreeDModel ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json> ;
     skos:relatedMatch x3d:HAnimHumanoid .
 paf:PortableAvatar a owl:Class ; rdfs:label "Portable Avatar"@en ; skos:definition "A Data Type that includes: A set of avatar-related Data: Avatar ID, Avatar Space-Time, Avatar, Language Selector, Text, Speech Object, Animation, and Personal Status. Descriptors of the M-Instance ID, Audio-Visual Scene where the Avatar is embedded, and its Space-Time information."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     skos:notation "PAF-PAV" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json> .
 paf:Face a owl:Class ; rdfs:label "Face"@en ; skos:definition "The digital representation of a human face."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/definitions/> .
 paf:Body a owl:Class ; rdfs:label "Body"@en ; skos:definition "A digital representation of a human body, head included, face excluded."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/definitions/> ;
     skos:relatedMatch x3d:HAnimHumanoid .
@@ -30,187 +30,187 @@ paf:BodyDescriptors a owl:Class ; rdfs:label "Body Descriptors"@en ; skos:defini
 paf:FaceDescriptorsObject a owl:Class ; rdfs:label "Face Descriptors Object"@en ; skos:definition "Face Descriptors Object is a Data Type comprising: Face Descriptors Data representing the features of the Face of an Entity. Face Descriptors Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats, and Attributes of Face Descriptors Data."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/face-descriptors-object/> ;
     rdfs:subClassOf osd:DataObject ;
     skos:notation "PAF-FDO" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/FaceDescriptorsObject.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/FaceDescriptorsObject.json> .
 paf:BodyDescriptorsObject a owl:Class ; rdfs:label "Body Descriptors Object"@en ; skos:definition "Body Descriptors Object is a Data Type comprising: Body Descriptors Data representing a human or a humanoid. Body Descriptors Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats, and Attributes of Body Descriptors Data."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/body-descriptors-object/> ;
     rdfs:subClassOf osd:DataObject ;
     skos:notation "PAF-BDO" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/BodyDescriptorsObject.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/BodyDescriptorsObject.json> ;
     skos:relatedMatch x3d:HAnimJoint ;
     skos:relatedMatch x3d:HAnimSegment .
 paf:AnimationObject a owl:Class ; rdfs:label "Animation Object"@en ; skos:definition "A Data Type including: Data representing the instructions that a receiver uses to animate a 3D Model, and Optionally, a Qualifier providing Data regarding Sub-Types, Formats and Attributes of the Animation."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/animation-object/> ;
     rdfs:subClassOf osd:DataObject ;
     skos:notation "PAF-AMO" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/AnimationObject.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/AnimationObject.json> ;
     skos:relatedMatch x3d:HAnimMotion .
 paf:MoCapObject a owl:Class ; rdfs:label "MoCap Object"@en ; skos:definition "MoCap Object refers to MoCap Descriptors Data representing the movement of a human. MoCap Descriptors Data Qualifier specified by MPAI-TFA providing information on Sub-Types, Formats and Attributes of MoCap Data."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/mocap-object/> ;
     rdfs:subClassOf osd:DataObject ;
     skos:notation "PAF-MCO" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/MoCapObject.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/MoCapObject.json> ;
     skos:relatedMatch x3d:HAnimMotion .
 paf:TextureMap a owl:Class ; rdfs:label "Texture Map"@en ; skos:definition "Texture map (PAF-TEM) is a 2D array containing Data used to modify the parameters of an object's surface points."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/texture-map/> ;
     skos:notation "PAF-TEM" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/TextureMap.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/TextureMap.json> ;
     skos:relatedMatch x3d:X3DTextureNode .
 paf:HeadModel a owl:Class ; rdfs:label "Head Model"@en ; skos:definition "The head of an avatar as the propagation of its speech needs it, in its simplest, parametric form: a sphere, the mouth in front of the characteristic point of the face that gives the avatar's Spatial Attitude, and the radiation of the speech as a dipole."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/head-model/> ;
     skos:notation "PAF-HDM" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/HeadModel.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/HeadModel.json> .
 paf:Accessory a owl:Class ; rdfs:label "Accessory"@en ; skos:definition "An Accessory specifies a wearable or attachable element associated with an Avatar. An Accessory identifies: the type of accessory the accessory itself, either: as a reference (ID), or as a structured object An Accessory may represent items such as clothing, ornaments, or wearable devices associated with an Avatar instance."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
     skos:notation "PAF-ACC" ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json> ;
     skos:relatedMatch x3d:Shape .
 paf:AccessoryType a owl:Class ; rdfs:label "Accessory Type"@en ; skos:definition "The type of an Accessory: a wearable or attachable element such as clothing, ornaments, or wearable devices."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:MLModelObject a owl:Class ; rdfs:label "ML Model Object"@en ; skos:definition "An ML Model, here for Speech Synthesis; specified by MPAI-AIP."@en ; dcterms:source "MPAI choice: used by the Portable Avatar, specified by MPAI-AIP, which has no ontology yet"@en ;
-    rdfs:seeAlso <https://schemas.mpai.community/AIP/V1.0/data/MLModelObject.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/AIP/V1.0/data/MLModelObject.json> .
 
 paf:hasAvatar a owl:ObjectProperty ; rdfs:label "has Avatar"@en ; skos:definition "A Portable Avatar includes either a 3D Model Object representing the Avatar or the Avatar's ID."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range paf:Avatar ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarOrAvatarID> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarOrAvatarID> .
 paf:avatarModel a owl:ObjectProperty ; rdfs:label "is given as"@en ; skos:definition "The Avatar of a Portable Avatar is a 3D Model Object (or a Basic 3D Model Object) of MPAI-OSD."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:Avatar ;
     rdfs:range osd:ThreeDModelObject ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarOrAvatarID> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarOrAvatarID> .
 paf:avatarSpatialAttitude a owl:ObjectProperty ; rdfs:label "has Avatar Spatial Attitude"@en ; skos:definition "The Spatial Attitude of the Avatar with respect to the scene it is embedded in."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range osd:SpatialAttitude ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarSpatialAttitude> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarSpatialAttitude> .
 paf:avatarSpaceTime a owl:ObjectProperty ; rdfs:label "has Avatar Space-Time"@en ; skos:definition "Space and time where and when the Avatar is located in the scene."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range osd:SpaceTime ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarSpaceTime> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AvatarSpaceTime> .
 paf:portableAvatarSpaceTime a owl:ObjectProperty ; rdfs:label "applies at"@en ; skos:definition "Space and time where and when the Portable Avatar applies."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range osd:SpaceTime ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/PortableAvatarSpaceTime> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/PortableAvatarSpaceTime> .
 paf:inScene a owl:ObjectProperty ; rdfs:label "is embedded in"@en ; skos:definition "The Multimodal Scene Descriptors of the scene where the Avatar is embedded."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range osd:MultimodalSceneDescriptors ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/MultimodalSceneDescriptors> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/MultimodalSceneDescriptors> .
 paf:sceneSpaceTime a owl:ObjectProperty ; rdfs:label "has scene Space-Time"@en ; skos:definition "Space and time where and when the scene is located in the M-Instance."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range osd:SpaceTime ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/AVSceneSpaceTime> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/AVSceneSpaceTime> .
 paf:hasLanguageSelector a owl:ObjectProperty ; rdfs:label "has language"@en ; skos:definition "The Avatar's Language Preference."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range osd:Selector ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/LanguageSelector> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/LanguageSelector> .
 paf:hasText a owl:ObjectProperty ; rdfs:label "has Text Object"@en ; skos:definition "A Text Object associated with the Avatar, or to be converted into a Speech Object."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range osd:TextObject ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/TextObject> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/TextObject> .
 paf:utters a owl:ObjectProperty ; rdfs:label "utters"@en ; skos:definition "A Speech Object that the Avatar utters, or its ID."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range osd:SpeechObject ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/SPOOrSPOID> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/SPOOrSPOID> .
 paf:hasSpeechModel a owl:ObjectProperty ; rdfs:label "has speech model"@en ; skos:definition "An ML Model for Speech Synthesis, or its ID."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range paf:MLModelObject ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/MLModelOrMLModelID> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/MLModelOrMLModelID> .
 paf:hasFaceDescriptors a owl:ObjectProperty ; rdfs:label "has Face Descriptors Object"@en ; skos:definition "The Face Descriptors Object of the Avatar: descriptive (of a human) or generative (of a machine)."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range paf:FaceDescriptorsObject ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/FaceDescriptorsObject> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/FaceDescriptorsObject> .
 paf:hasBodyDescriptors a owl:ObjectProperty ; rdfs:label "has Body Descriptors Object"@en ; skos:definition "The Body Descriptors Object of the Avatar: descriptive (of a human) or generative (of a machine)."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range paf:BodyDescriptorsObject ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/BodyDescriptorsObject> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/BodyDescriptorsObject> .
 paf:hasPersonalStatus a owl:ObjectProperty ; rdfs:label "has Personal Status"@en ; skos:definition "The Personal Status of the Entity the Avatar represents."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range mmc:PersonalStatus .
 paf:hasEntityState a owl:ObjectProperty ; rdfs:label "has Entity State"@en ; skos:definition "The state of the Entity the Avatar represents."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range mmc:EntityState ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/EntityState> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/EntityState> .
 paf:hasAccessory a owl:ObjectProperty ; rdfs:label "has Accessory"@en ; skos:definition "The Accessories attached to the Avatar, each with its Space-Time."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/portable-avatar/> ;
     rdfs:domain paf:PortableAvatar ;
     rdfs:range paf:Accessory ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/PortableAvatar.json#/properties/Accessories> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/PortableAvatar.json#/properties/Accessories> .
 paf:ofAccessoryType a owl:ObjectProperty ; rdfs:label "is of type"@en ; skos:definition "An Accessory identifies its type."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
     rdfs:domain paf:Accessory ;
     rdfs:range paf:AccessoryType ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:describesFace a owl:ObjectProperty ; rdfs:label "describes"@en ; skos:definition "Face Descriptors Data represent the features of the Face of an Entity."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/face-descriptors-object/> ;
     rdfs:domain paf:FaceDescriptorsObject ;
     rdfs:range paf:Face ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/FaceDescriptorsObject.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/FaceDescriptorsObject.json> .
 paf:describesBody a owl:ObjectProperty ; rdfs:label "describes"@en ; skos:definition "Body Descriptors Data represent the joints and posture of a human or humanoid body."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/body-descriptors-object/> ;
     rdfs:domain paf:BodyDescriptorsObject ;
     rdfs:range paf:Body ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/BodyDescriptorsObject.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/BodyDescriptorsObject.json> .
 paf:carriesFace a owl:ObjectProperty ; rdfs:label "carries"@en ; skos:definition "A Face Descriptors Object comprises Face Descriptors Data and their Qualifier."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/face-descriptors-object/> ;
     rdfs:domain paf:FaceDescriptorsObject ;
     rdfs:range paf:FaceDescriptors ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/FaceDescriptorsObject.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/FaceDescriptorsObject.json> .
 paf:carriesBody a owl:ObjectProperty ; rdfs:label "carries"@en ; skos:definition "A Body Descriptors Object comprises Body Descriptors Data and their Qualifier."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/body-descriptors-object/> ;
     rdfs:domain paf:BodyDescriptorsObject ;
     rdfs:range paf:BodyDescriptors ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/BodyDescriptorsObject.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/BodyDescriptorsObject.json> .
 paf:hasQualifier a owl:ObjectProperty ; rdfs:label "has Qualifier"@en ; skos:definition "The Face and Body Descriptors, Animation and MoCap Objects carry the Qualifier of their Data, specified by MPAI-TFA."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/face-descriptors-object/> ;
     rdfs:range osd:Qualifier .
 paf:animates a owl:ObjectProperty ; rdfs:label "animates"@en ; skos:definition "An Animation Object carries the instructions that a receiver uses to animate a 3D Model."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/animation-object/> ;
     rdfs:domain paf:AnimationObject ;
     rdfs:range osd:ThreeDModelObject ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/AnimationObject.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/AnimationObject.json> .
 paf:capturesMovementOf a owl:ObjectProperty ; rdfs:label "captures the movement of"@en ; skos:definition "A MoCap Object carries data representing the movement of a human."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/mocap-object/> ;
     rdfs:domain paf:MoCapObject ;
     rdfs:range osd:Human ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/MoCapObject.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/MoCapObject.json> .
 paf:modifiesSurfaceOf a owl:ObjectProperty ; rdfs:label "modifies the surface of"@en ; skos:definition "A Texture Map is a 2D array of Data used to modify the parameters of an object's surface points."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/texture-map/> ;
     rdfs:domain paf:TextureMap ;
     rdfs:range osd:ThreeDModelObject ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/TextureMap.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/TextureMap.json> .
 paf:headOf a owl:ObjectProperty ; rdfs:label "is the head of"@en ; skos:definition "A Head Model is the head of an Avatar as the propagation of its speech needs it."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/head-model/> ;
     rdfs:domain paf:HeadModel ;
     rdfs:range paf:Avatar ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/HeadModel.json> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/HeadModel.json> .
 paf:relativeTo a owl:ObjectProperty ; rdfs:label "is relative to"@en ; skos:definition "A Head Model is relative to the Spatial Attitude of the characteristic point of the face."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/head-model/> ;
     rdfs:domain paf:HeadModel ;
     rdfs:range osd:SpatialAttitude ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/HeadModel.json#/properties/CharacteristicPoint> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/HeadModel.json#/properties/CharacteristicPoint> .
 paf:identifiedByFace a owl:ObjectProperty ; rdfs:label "is identified by"@en ; skos:definition "A human may be identified by analysing its face."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/definitions/> ;
     rdfs:domain osd:Human ;
     rdfs:range paf:FaceIdentifier .
 
 paf:AccessoryBelt a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "belt"@en ; skos:notation "belt" ; skos:definition "The Accessory Type \"belt\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryBracelet a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "bracelet"@en ; skos:notation "bracelet" ; skos:definition "The Accessory Type \"bracelet\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryBraces a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "braces"@en ; skos:notation "braces" ; skos:definition "The Accessory Type \"braces\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryCloth a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "cloth"@en ; skos:notation "cloth" ; skos:definition "The Accessory Type \"cloth\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryEarrings a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "earrings"@en ; skos:notation "earrings" ; skos:definition "The Accessory Type \"earrings\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryEyewear a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "eyewear"@en ; skos:notation "eyewear" ; skos:definition "The Accessory Type \"eyewear\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryFootwear a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "footwear"@en ; skos:notation "footwear" ; skos:definition "The Accessory Type \"footwear\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryGloves a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "gloves"@en ; skos:notation "gloves" ; skos:definition "The Accessory Type \"gloves\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryHairtie a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "hairtie"@en ; skos:notation "hairtie" ; skos:definition "The Accessory Type \"hairtie\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryHat a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "hat"@en ; skos:notation "hat" ; skos:definition "The Accessory Type \"hat\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryNecklace a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "necklace"@en ; skos:notation "necklace" ; skos:definition "The Accessory Type \"necklace\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryPiercing a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "piercing"@en ; skos:notation "piercing" ; skos:definition "The Accessory Type \"piercing\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryPin a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "pin"@en ; skos:notation "pin" ; skos:definition "The Accessory Type \"pin\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryRing a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "ring"@en ; skos:notation "ring" ; skos:definition "The Accessory Type \"ring\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessorySash a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "sash"@en ; skos:notation "sash" ; skos:definition "The Accessory Type \"sash\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryScarf a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "scarf"@en ; skos:notation "scarf" ; skos:definition "The Accessory Type \"scarf\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryShawl a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "shawl"@en ; skos:notation "shawl" ; skos:definition "The Accessory Type \"shawl\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessorySocks a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "socks"@en ; skos:notation "socks" ; skos:definition "The Accessory Type \"socks\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryStockings a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "stockings"@en ; skos:notation "stockings" ; skos:definition "The Accessory Type \"stockings\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryTie a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "tie"@en ; skos:notation "tie" ; skos:definition "The Accessory Type \"tie\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .
 paf:AccessoryWatch a owl:NamedIndividual, paf:AccessoryType ; rdfs:label "watch"@en ; skos:notation "watch" ; skos:definition "The Accessory Type \"watch\"."@en ; dcterms:source <https://mpai.community/standards/mpai-paf/v1-6/data-types/accessory/> ;
-    rdfs:seeAlso <https://schemas.mpai.community/PAF/V1.6/data/Accessory.json#/properties/Type> .
+    rdfs:seeAlso <https://services.mpai.community/schemas/PAF/V1.6/data/Accessory.json#/properties/Type> .

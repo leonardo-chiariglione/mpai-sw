@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/AIH1/V1.1/data/ThirdPartyUserProfile.json",
+  "$id":                  "https://services.mpai.community/schemas/AIH1/V1.1/data/ThirdPartyUserProfile.json",
   "title":                "Third-Party User Profile V1.1",
   "description":          "Profile of a Third-Party User (AIH-TPU): an entity, not an End User, that registers with the Health Back End to process AIH Data under the terms of the Smart Contracts. Besides who it is, it states what it asks to be allowed to do, in the terms of the AIH Taxonomies and of the Model Licence, so that the Back End can compare it with a licence.",
   "type":                 "object",
@@ -12,7 +12,7 @@
     "UEnvironmentID":     { "type": "string" },
     "ThirdPartyUserID":   { "type": "string", "description": "Unique identifier of the Third-Party User." },
     "ThirdPartyUserProfileID": { "type": "string", "description": "Unique identifier of the profile record." },
-    "ThirdPartyUserProfileTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "ThirdPartyUserProfileTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "ThirdPartyUserProfileData": { "type": "object", "description": "Who the Third-Party User is. It is always an organisation.",
                             "required": [ "CompanyName" ], "additionalProperties": false, "properties": {
@@ -26,17 +26,17 @@
                             "required": [ "UserTypes", "DataClasses", "DataStatus", "ProcessTypes", "UsageTypes" ],
                             "additionalProperties": false, "properties": {
       "UserTypes":        { "type": "array", "minItems": 1, "description": "Which kind of entity it is, by the Taxonomy.",
-                            "items": { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser" } },
+                            "items": { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser" } },
       "DataClasses":      { "type": "array", "minItems": 1, "description": "The classes of AIH Data it wants to process.",
-                            "items": { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataClass" } },
+                            "items": { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataClass" } },
       "DataStatus":       { "type": "array", "minItems": 1, "description": "The status in which it is to receive the data: anonymised, pseudonymised or identified.",
-                            "items": { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus" } },
+                            "items": { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus" } },
       "ProcessTypes":     { "type": "array", "minItems": 1, "description": "The processing it will ask for, by the AIH Data Processing Type.",
-                            "items": { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json" } },
+                            "items": { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json" } },
       "AnomalyTypes":     { "type": "array", "description": "The kinds of anomaly it is to look for.",
-                            "items": { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly" } },
+                            "items": { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly" } },
       "UsageTypes":       { "type": "array", "minItems": 1, "description": "The usage it states for the results.",
-                            "items": { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage" } } } },
+                            "items": { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage" } } } },
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

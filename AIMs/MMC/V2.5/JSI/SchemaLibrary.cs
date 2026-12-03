@@ -9,7 +9,7 @@ namespace Mpai.Mmc.Jsi;
 // they are found beside it in the folder, never on the network.
 public sealed class SchemaLibrary
 {
-    public const string Authority = "https://schemas.mpai.community/";
+    public const string Authority = "https://services.mpai.community/schemas/";
 
     private readonly string _root;
     private readonly string? _single;

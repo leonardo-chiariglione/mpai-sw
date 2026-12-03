@@ -69,7 +69,7 @@ public class CaeUscV25Tests
             Assert.Matches(@"^[A-Z0-9]{3}-[A-Z0-9]{3}-V[0-9]+\.[0-9]+$", name);               // the canonical form
             Assert.StartsWith("/*", r.GetProperty("Identifier").GetProperty("AIMCode").GetString());   // not filled in: the Implementer's
             Assert.EndsWith("-V2.5", name);
-            Assert.Equal($"https://schemas.mpai.community/CAE1/V2.5/AIMs/{Path.GetFileName(file)}", r.GetProperty("$id").GetString());
+            Assert.Equal($"https://services.mpai.community/schemas/CAE1/V2.5/AIMs/{Path.GetFileName(file)}", r.GetProperty("$id").GetString());
         }
     }
 

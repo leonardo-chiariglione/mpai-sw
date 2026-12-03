@@ -1,6 +1,6 @@
 {
   "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json",
+  "$id":                  "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json",
   "title":                "Security Algorithm Taxonomy V1.0",
   "description":          "Typed identifiers for cryptographic algorithms.",
   "type":                 "object",

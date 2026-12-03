@@ -1,5 +1,5 @@
 { "$schema":                    "https://json-schema.org/draft/2020-12/schema",
-  "$id":                        "https://schemas.mpai.community/AIH1/V1.1/data/MedicalImagingObject.json",
+  "$id":                        "https://services.mpai.community/schemas/AIH1/V1.1/data/MedicalImagingObject.json",
   "title":                      "Medical Imaging Object V1.1",
   "type":                       "object",
   "additionalProperties":       false,
@@ -12,7 +12,7 @@
     "UEnvironment":             { "type": "string" },
     "EndUserID":                { "type": "string" },
     "EndDeviceID":              { "type": "string" },
-    "MedicalImagingObjectTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json",
+    "MedicalImagingObjectTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json",
                                   "description": "Time of image acquisition." },
 
     "MedicalImagingObjectData": { "type": "array", "items": { "anyOf": [
@@ -24,7 +24,7 @@
                                 { "type": "object", "properties": {
       "DataID":                 { "type": "string" } } } ] } },
 
-    "MedicalImagingQualifier":  { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/VisualQualifier.json" },
+    "MedicalImagingQualifier":  { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/VisualQualifier.json" },
 
-    "DataXMData":               { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } } }

@@ -1,5 +1,5 @@
 { "$schema":                          "https://json-schema.org/draft/2020-12/schema",
-  "$id":                              "https://schemas.mpai.community/PGM1/V1.0/data/AUCAUS.json",
+  "$id":                              "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCAUS.json",
   "title":                            "AUC-AUS V1.0",
   "description":                      "The Data Type exchanged between A-User Control (AUC) and the Private Storage of the Module, through the Controller. It has two modes, told apart by Mode: Request (RQ), sent by AUC, which establishes for an A-User session the storage scopes, the retention and life cycle policy and the access rights that Private Storage enforces; and Response (RS), sent by Private Storage, which reports the outcome of the life cycle command, the operations served, the enforcement of the access rights and retention, and the integrity and capacity of the storage. Every Request is answered by a Response.",
   "type":                             "object",
@@ -16,7 +16,7 @@
     "UEnvironment":                   { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                      { "type": "string", "description": "Identifier of the A-User session." },
     "AUCAUSID":                       { "type": "string", "description": "Identifier of this Request or Response." },
-    "AUCAUSTime":                     { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "AUCAUSTime":                     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Timeout":                        { "type": "integer", "exclusiveMinimum": 0,
                                         "description": "Request only. The time, in milliseconds from the time of the Request, within which the Response shall be received. When it elapses without a Response, A-User Control treats the Request as not answered and the AIM shall not act on it any more." },
 
@@ -55,5 +55,5 @@
       "Integrity":                    { "type": "string", "enum": [ "ok", "degraded", "error" ] },
       "CapacityStatus":               { "type": "string", "enum": [ "normal", "limited", "full" ] } } },
 
-    "DataXMData":                     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                  { "type": "string", "maxLength": 2048 } } }

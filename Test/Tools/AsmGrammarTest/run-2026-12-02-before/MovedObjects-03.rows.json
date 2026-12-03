@@ -1,0 +1,110 @@
+[
+ {
+  "rule": 180,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the violin's orientation to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 180,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "violin's orientation 90",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 180,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the speech1's orientation to 90 degree",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 180,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "speech1's orientation 90",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"Orientation\": {\"Orientation\": [0, 0, \"{a}\"]}}}]}}}"
+ },
+ {
+  "rule": 181,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the time of the violin to from 1 second and 3",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
+ },
+ {
+  "rule": 181,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set time of violin 1 3",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
+ },
+ {
+  "rule": 181,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the time of the speech1 to from 1 second and 3",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
+ },
+ {
+  "rule": 181,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "set time of speech1 1 3",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
+ },
+ {
+  "rule": 182,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the violin's time to from 1 second and 3",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
+ },
+ {
+  "rule": 182,
+  "group": "MovedObjects",
+  "kind": "sound",
+  "names": "Members",
+  "form": "short",
+  "sentence": "violin's time 1 3",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
+ },
+ {
+  "rule": 182,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "full",
+  "sentence": "set the speech1's time to from 1 second and 3",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
+ },
+ {
+  "rule": 182,
+  "group": "MovedObjects",
+  "kind": "speech",
+  "names": "Members",
+  "form": "short",
+  "sentence": "speech1's time 1 3",
+  "command": "{\"UserCommandRQ\": {\"MovedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\", \"NewSpatialAttitude\": {\"SpatialAttitudeTime\": {\"Header\": \"OSD-STM-V1.5\", \"SimpleTimeID\": \"time\", \"SimpleTimeData\": [{\"FlagsByte\": 0, \"StartTime\": \"{a}\", \"EndTime\": \"{b}\", \"AccuracyMode\": \"single\", \"AccuracyPlusMinus\": 0, \"TimeTyp"
+ }
+]

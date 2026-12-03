@@ -27,6 +27,30 @@ namespace Mpai.Cae.Asm.Controller;
 // Nothing here is the person's: the window only supplies the devices.
 internal static class Program
 {
+    // THE SCENES OF BEFORE ARE NOT LOST (N-65): the first time the shared folder is used, what the Module kept in Downloads\ASM - its storage, the index of the saved scenes beside it,
+    // the date it is kept until - is COPIED there (never moved: the old folder stays until the person deletes it). Not again once the shared folder exists.
+    private static void MoveOnce(string appData)
+    {
+        var old = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "ASM");
+        var to = Path.Combine(appData, "module-storage");
+        if (Directory.Exists(to) || !Directory.Exists(Path.Combine(old, "module-storage"))) return;
+        try
+        {
+            Copy(Path.Combine(old, "module-storage"), to);
+            foreach (var file in new[] { "module-storage.saved.json", "keep-until.txt" })
+                if (File.Exists(Path.Combine(old, file))) File.Copy(Path.Combine(old, file), Path.Combine(appData, file), overwrite: false);
+            Console.WriteLine($"  The scenes kept in {old} were copied to {appData} (the old folder stays).");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Console.WriteLine($"  The scenes of {old} could not be copied to {appData}: {e.Message}"); }
+
+        static void Copy(string from, string into)
+        {
+            Directory.CreateDirectory(into);
+            foreach (var f in Directory.GetFiles(from)) File.Copy(f, Path.Combine(into, Path.GetFileName(f)), overwrite: false);
+            foreach (var d in Directory.GetDirectories(from)) Copy(d, Path.Combine(into, Path.GetFileName(d)));
+        }
+    }
+
     private const string Asm = AsmVoiceModules.Asm, Asr = "1MMC-ASR-V2.5-I01";
 
     private static async Task<int> Main(string[] args)
@@ -35,8 +59,12 @@ internal static class Program
         var url = Value("--listen") ?? "http://127.0.0.1:5057";
         var live = Array.IndexOf(args, "--live") >= 0;
         var scene = Value("--scene") ?? "stage";
-        var downloads = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "ASM");
-        var storage = Value("--storage") ?? Path.Combine(downloads, "module-storage");
+        // THE MODULE'S STORAGE (N-65, 2026-12-03): the Controller's concern, by default in the App's own data folder - %LOCALAPPDATA%\MPAI\ASM\module-storage, as the MMM world is in
+        // %LOCALAPPDATA%\MPAI\MMM - ONE folder for the ASM of ASM.bat and for the ASM Thalia starts (before: Downloads\ASM for the one, Thalia's own folder for the other, so a scene saved
+        // in one was not known to the other). Downloads is for what the person takes away.
+        var appData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "ASM");
+        var storage = Value("--storage") ?? Path.Combine(appData, "module-storage");
+        if (Value("--storage") is null) MoveOnce(appData);
         var keepUntil = Value("--keep-until");
         Console.WriteLine("=== Audio Scene Management by voice: the Controller ===");
         if (!url.StartsWith("http://127.0.0.1", StringComparison.Ordinal) && !url.StartsWith("http://localhost", StringComparison.Ordinal))

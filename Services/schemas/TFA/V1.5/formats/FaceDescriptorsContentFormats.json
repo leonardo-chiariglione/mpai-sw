@@ -1,5 +1,5 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.mpai.community/TFA/V1.5/formats/FaceDescriptorsContentFormats.json",
+  "$id": "https://services.mpai.community/schemas/TFA/V1.5/formats/FaceDescriptorsContentFormats.json",
   "title": "Face Descriptors Content Formats V1.5",
   "description": "Face descriptor content formats. Uses oneOf with const+description so each value is self-documented.",
   "type": "string", "oneOf": [

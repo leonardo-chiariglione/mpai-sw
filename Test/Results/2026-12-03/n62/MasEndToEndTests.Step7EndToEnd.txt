@@ -1,0 +1,22 @@
+﻿Test run for D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+dotnet : [xUnit.net 00:11:41.40]     Mpai.Aif.Tests.MasEndToEndTests.Step7EndToEnd [FAIL]
+At line:1 char:458
++ ... 62\$t.txt"; dotnet test --no-build --filter "FullyQualifiedName~$t" > ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([xUnit.net 00:1...EndToEnd [FAIL]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Failed Mpai.Aif.Tests.MasEndToEndTests.Step7EndToEnd [11 m 40 s]
+  Error Message:
+   mas-stage1-end-to-end.json: 1 difference(s) from the recorded state. A new failure is a regression; a new success is accepted with MPAI_UPDATE_EXPECTED=1.
+  a vehicle ahead slows and stops, on ice, in freezing snow
+    expected: no collision; Destination not reached; within the speed limit; slid
+    now:      collision; Destination not reached; within the speed limit; slid
+  Stack Trace:
+     at Mpai.Aif.Tests.Expected.Match(String file, IReadOnlyDictionary`2 actual) in D:\AI\Test\Mpai.Aif.Tests\Expected.cs:line 52
+   at Mpai.Aif.Tests.MasEndToEndTests.Step7EndToEnd() in D:\AI\Test\Mpai.Aif.Tests\MasEndToEndTests.cs:line 220
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 11 m 40 s - Mpai.Aif.Tests.dll (net10.0)

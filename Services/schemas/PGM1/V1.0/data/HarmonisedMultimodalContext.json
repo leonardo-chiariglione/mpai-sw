@@ -1,5 +1,5 @@
 { "$schema":                            "https://json-schema.org/draft/2020-12/schema",
-  "$id":                                "https://schemas.mpai.community/PGM1/V1.0/data/HarmonisedMultimodalContext.json",
+  "$id":                                "https://services.mpai.community/schemas/PGM1/V1.0/data/HarmonisedMultimodalContext.json",
   "title":                              "Harmonised Multimodal Context V1.0",
   "description":                        "The audio, visual, textual and paralinguistic evidence of the scene placed on a common time base and attributed to harmonised Entities by Multimodal Input Harmonisation, with a record of the evidence that could not be harmonised. It states what was observed, when and by whom, without interpreting it.",
   "type":                               "object",
@@ -13,17 +13,17 @@
     "UEnvironment":                     { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                        { "type": "string", "description": "Identifier of the A-User session." },
     "HarmonisedMultimodalContextID":    { "type": "string", "description": "Identifier of this instance." },
-    "HarmonisedMultimodalContextTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "HarmonisedMultimodalContextTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "TimeBase":                         { "type": "object", "additionalProperties": false, "description": "The common time base and how each stream refers to it.", "properties": {
-      "Origin":                         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+      "Origin":                         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
       "Tolerance":                      { "type": "number", "minimum": 0, "description": "Tolerance on the common time base, in seconds." },
       "Streams":                        { "type": "array", "description": "How each stream refers to the common time base.", "items": { "type": "object", "additionalProperties": false, "required": [ "Stream" ], "properties": {
         "Stream":                       { "type": "string", "enum": [ "audio", "visual", "text", "speech" ], "description": "The stream." },
         "Rate":                         { "type": "number", "description": "Rate at which the stream is produced." },
         "Offset":                       { "type": "number", "description": "Offset of the stream with respect to the common time base." },
         "AbsentIntervals":              { "type": "array", "description": "Intervals for which the stream is absent.", "items": { "type": "object", "additionalProperties": false, "description": "Time interval, on the time base of the capture.", "properties": {
-          "StartTime":                  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-          "EndTime":                    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } } } } } } } },
+          "StartTime":                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+          "EndTime":                    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } } } } } } } },
 
     "Entities":                         { "type": "array", "description": "The Entities.", "items": { "type": "object", "additionalProperties": false, "required": [ "HarmonisedEntityID" ], "properties": {
       "HarmonisedEntityID":             { "type": "string" },
@@ -38,24 +38,24 @@
       "UtteranceID":                    { "type": "string" },
       "HarmonisedEntityID":             { "type": "string" },
       "Interval":                       { "type": "object", "additionalProperties": false, "description": "Time interval, on the time base of the capture.", "properties": {
-        "StartTime":                    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-        "EndTime":                      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } },
+        "StartTime":                    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+        "EndTime":                      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } },
 
-      "TextDescriptors":                { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/TextDescriptorsObject.json" },
-      "SpeechDescriptors":              { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/SpeechDescriptorsObject.json" } } } },
+      "TextDescriptors":                { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/TextDescriptorsObject.json" },
+      "SpeechDescriptors":              { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/SpeechDescriptorsObject.json" } } } },
 
-    "AudioEvidence":                    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/EnhancedAudioSceneDescriptors.json",
+    "AudioEvidence":                    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/EnhancedAudioSceneDescriptors.json",
                                           "description": "Enhanced Audio Scene Descriptors on the common time base." },
 
-    "VisualEvidence":                   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/EnhancedVisualSceneDescriptors.json",
+    "VisualEvidence":                   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/EnhancedVisualSceneDescriptors.json",
                                           "description": "Enhanced Visual Scene Descriptors on the common time base." },
 
     "Unattributed":                     { "type": "array", "description": "Evidence that could not be attributed to any Entity.", "items": { "type": "object", "additionalProperties": false, "required": [ "Stream" ], "properties": {
       "Stream":                         { "type": "string", "description": "The stream." },
       "ItemID":                         { "type": "string" },
       "Interval":                       { "type": "object", "additionalProperties": false, "description": "Time interval, on the time base of the capture.", "properties": {
-        "StartTime":                    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
-        "EndTime":                      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } } } } },
+        "StartTime":                    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+        "EndTime":                      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } } } } },
 
     "Disagreements":                    { "type": "array", "description": "Disagreements between modalities about an Entity.", "items": { "type": "object", "additionalProperties": false, "properties": {
       "Modalities":                     { "type": "array", "items": { "type": "string" }, "description": "The modalities that disagree." },
@@ -65,5 +65,5 @@
     "AbsentStreams":                    { "type": "array", "items": { "type": "string", "enum": [ "audio", "visual", "text", "speech" ] },
                                           "description": "Streams that are absent, incomplete or outside the tolerance." },
 
-    "DataXMData":                       { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                       { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                    { "type": "string", "maxLength": 2048 } } }

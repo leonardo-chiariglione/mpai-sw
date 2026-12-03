@@ -1,0 +1,56 @@
+[
+ {
+  "rule": 29,
+  "group": "DeletedObjects",
+  "kind": "none",
+  "names": null,
+  "form": "full",
+  "sentence": "delete the acoustic profile x",
+  "command": "{\"UserCommandRQ\": {\"DeletedObjects\": {\"Objects\": [{\"AcousticProfileID\": \"{pname}\"}]}}}"
+ },
+ {
+  "rule": 29,
+  "group": "DeletedObjects",
+  "kind": "none",
+  "names": null,
+  "form": "short",
+  "sentence": "delete acoustic profile x",
+  "command": "{\"UserCommandRQ\": {\"DeletedObjects\": {\"Objects\": [{\"AcousticProfileID\": \"{pname}\"}]}}}"
+ },
+ {
+  "rule": 112,
+  "group": "DeletedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "delete the violin from the store",
+  "command": "{\"UserCommandRQ\": {\"DeletedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\"}]}}}"
+ },
+ {
+  "rule": 112,
+  "group": "DeletedObjects",
+  "kind": "sound",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "delete violin",
+  "command": "{\"UserCommandRQ\": {\"DeletedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\"}]}}}"
+ },
+ {
+  "rule": 112,
+  "group": "DeletedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "full",
+  "sentence": "delete the speech1 from the store",
+  "command": "{\"UserCommandRQ\": {\"DeletedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\"}]}}}"
+ },
+ {
+  "rule": 112,
+  "group": "DeletedObjects",
+  "kind": "speech",
+  "names": "Kept",
+  "form": "short",
+  "sentence": "delete speech1",
+  "command": "{\"UserCommandRQ\": {\"DeletedObjects\": {\"Objects\": [{\"ObjectID\": \"{name}\"}]}}}"
+ }
+]

@@ -27,7 +27,7 @@ EXT = {'aif': HOST + '/AIF/V3.0/aif#', 'osd': HOST + '/OSD/V1.5/osd#', 'ptf': HO
 IMPORTED = ('aif', 'osd', 'ptf', 'unt')
 WEB = 'https://mpai.community/standards/mpai-cae/asm/v1-0/'
 DEF, DT, AIM, ARCH = WEB + 'definitions/', WEB + 'data-types/', WEB + 'ai-modules/', WEB + 'architecture/'
-SCH = 'https://schemas.mpai.community/CAE3/V1.0/'
+SCH = 'https://services.mpai.community/schemas/CAE3/V1.0/'
 CHOICE = 'MPAI choice'
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'cae-pages.json'), encoding='utf-8'))
@@ -79,7 +79,7 @@ cls('AudioSource', 'Audio Source', [], pdef('audio-source'), DT + 'audio-source/
     ['osd:SpaceTime', 'osd:Plot', 'osd:ThreeDModelObject', 'ptf:DataExchangeMetadata'], 'dt')
 cls('AudioSceneReference', 'Audio Scene Reference', [], 'A polynomial of a variable - the sine or the cosine of an angle - given as an array of terms, each with its coefficient and exponent.',
     CHOICE + ': no page; from the schema ("Polynomial as an array of terms for Model")', SCH + 'data/AudioSceneReference.json', 'CAE-ASR', [], ['osd:Time', 'ptf:DataExchangeMetadata'], 'dt')
-TFA = 'https://schemas.mpai.community/TFA/V1.5/data/'
+TFA = 'https://services.mpai.community/schemas/TFA/V1.5/data/'
 cls('UserCommand', 'User Command', [], pdef('user-command'), DT + 'user-command/', SCH + 'data/UserCommand.json', 'CAE-UCM', [],
     ['osd:SimpleTime', 'osd:PointOfView', 'osd:SpatialAttitude', 'osd:SpaceTime', 'osd:ClosedSpace', 'osd:AudioObject', 'osd:SpeechObject', 'osd:ThreeDModelObject', 'osd:VisualObject',
      TFA + 'AudioQualifier.json', TFA + 'SpeechQualifier.json', TFA + 'AnyQualifier.json', 'ptf:DataExchangeMetadata'], 'dt')
@@ -87,15 +87,15 @@ cls('UserCommandRQ', 'User Command request', ['UserCommand'], 'A request (UserCo
 cls('UserCommandRS', 'User Command response', ['UserCommand'], 'The response (UserCommandRS) to a request, output by the AIM that executed it under the same UserCommandID: how each action of the request was executed.', DT + 'user-command/', SCH + 'data/UserCommand.json', None, [], [], 'dt')
 
 # ---- 3 the AIMs
-MMC = 'https://schemas.mpai.community/MMC/V2.5/AIMs/'
+MMC = 'https://services.mpai.community/schemas/MMC/V2.5/AIMs/'
 cls('AudioSceneManagement', 'Audio Scene Management', ['aif:CompositeAIM'], 'The Composite AIM that receives User Commands, optionally via a Text/Speech interface; edits Audio Objects, Audio Scenes, Speech Objects and Speech Scenes, as each User Command requests; composes Audio Scenes and Speech Scenes into a Multimodal Scene; answers each User Command with a response that says how each of its actions was executed; renders Objects and Scenes.', WEB + 'scope/', SCH + 'AIMs/AudioSceneManager.json', 'CAE-ASM', [],
-    [MMC + 'VoiceCommandInterface.json', MMC + 'SpeechObjectEditing.json', MMC + 'SpeechSceneEditing.json', MMC + 'TextAndSpeechTranslation.json', 'https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalSceneEditing.json'], 'aim')
+    [MMC + 'VoiceCommandInterface.json', MMC + 'SpeechObjectEditing.json', MMC + 'SpeechSceneEditing.json', MMC + 'TextAndSpeechTranslation.json', 'https://services.mpai.community/schemas/OSD/V1.5/AIMs/MultimodalSceneEditing.json'], 'aim')
 cls('AudioObjectEditing', 'Audio Object Editing', ['aif:BasicAIM'], sent(SCOPE, 'Audio Object Editing (CAE-AOE) edits'), WEB + 'scope/', SCH + 'AIMs/AudioObjectEditing.json', 'CAE-AOE', [], [], 'aim')
 cls('AudioSceneEditing', 'Audio Scene Editing', ['aif:BasicAIM'], sent(SCOPE, 'Audio Scene Editing (CAE-ASE) composes'), WEB + 'scope/', SCH + 'AIMs/AudioSceneEditing.json', 'CAE-ASE', [], [], 'aim')
 cls('AcousticEnvironmentAnalysis', 'Acoustic Environment Analysis', ['aif:BasicAIM'], func('acoustic-environment-analysis'), AIM + 'acoustic-environment-analysis/', SCH + 'AIMs/AcousticEnvironmentAnalysis.json', 'CAE-AEA', [], [], 'aim')
 cls('AudioSegmentation', 'Audio Segmentation', ['aif:BasicAIM'], func('audio-segmentation'), AIM + 'audio-segmentation/', SCH + 'AIMs/AudioSegmentation.json', 'CAE-AUS', [], [], 'aim')
-cls('AudioObjectAcquisition', 'Audio Object Acquisition', ['AcquisitionUnit'], sent(SCOPE, 'Audio Object Acquisition (CAE-AOA) specifies') + ' ' + sent(PAGES['audio-object-acquisition']['text'], 'Audio Object Acquisition captures') + ' ' + sent(PAGES['audio-object-acquisition']['text'], 'A captured sound'), AIM + 'audio-object-acquisition/', 'https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectAcquisition.json', 'CAE-AOA', [('relatedMatch', 'omc:AudioCapture')], [], 'aim')
-cls('AudioObjectDelivery', 'Audio Object Delivery', ['DeliveryUnit'], 'The UA Unit that delivers Audio Objects and Audio Scene Descriptors (Scope). ' + sent(PAGES['audio-object-delivery']['text'], 'Audio Object Delivery plays:'), AIM + 'audio-object-delivery/', 'https://schemas.mpai.community/CAE3/V1.0/Units/AudioObjectDelivery.json', 'CAE-AOD', [], [], 'aim')
+cls('AudioObjectAcquisition', 'Audio Object Acquisition', ['AcquisitionUnit'], sent(SCOPE, 'Audio Object Acquisition (CAE-AOA) specifies') + ' ' + sent(PAGES['audio-object-acquisition']['text'], 'Audio Object Acquisition captures') + ' ' + sent(PAGES['audio-object-acquisition']['text'], 'A captured sound'), AIM + 'audio-object-acquisition/', 'https://services.mpai.community/schemas/CAE3/V1.0/Units/AudioObjectAcquisition.json', 'CAE-AOA', [('relatedMatch', 'omc:AudioCapture')], [], 'aim')
+cls('AudioObjectDelivery', 'Audio Object Delivery', ['DeliveryUnit'], 'The UA Unit that delivers Audio Objects and Audio Scene Descriptors (Scope). ' + sent(PAGES['audio-object-delivery']['text'], 'Audio Object Delivery plays:'), AIM + 'audio-object-delivery/', 'https://services.mpai.community/schemas/CAE3/V1.0/Units/AudioObjectDelivery.json', 'CAE-AOD', [], [], 'aim')
 
 # ---- 4 values
 INDIVIDUALS = []

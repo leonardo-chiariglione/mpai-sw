@@ -28,8 +28,9 @@ static class OwnClients
         {
             // the window of ASM (the User Agent) on the ASM Controller
             "ASM" => new(P(@"Apps\CAE\ASM\Controller\bin\Debug\net10.0\AsmController.exe"), @"Apps\CAE\ASM\Controller\AsmController.csproj",
-                         P(@"Apps\CAE\ASM\Ua\bin\Debug\net10.0-windows10.0.19041.0\AsmUa.exe"), "--controller {controller} --storage \"{data}\\ASM\\module-storage\"", true,
-                         ControllerArgs: "--storage \"{data}\\ASM\\module-storage\""),
+                         P(@"Apps\CAE\ASM\Ua\bin\Debug\net10.0-windows10.0.19041.0\AsmUa.exe"), "--controller {controller}", true),
+                         // N-65 (2026-12-03): no --storage of its own - the ASM Thalia starts and the one of ASM.bat keep their scenes in ONE folder, the Controller's default
+                         // (%LOCALAPPDATA%\MPAI\ASM\module-storage); before, Thalia's was {data}\ASM\module-storage and a scene saved in one was not known to the other.
             // CAS, CPS, TMA: the App's own questions (camera and microphone, or the files), as its launcher asks them, then its program on the Controller
             "CAS" => new(P(@"Apps\MMC\CAS\Controller\bin\Debug\net10.0\CasController.exe"), @"Apps\MMC\CAS\Controller\CasController.csproj",
                          "powershell", Asking("_cas.ps1"), true),

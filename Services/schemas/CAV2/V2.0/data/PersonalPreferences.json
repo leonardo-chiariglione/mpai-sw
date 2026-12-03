@@ -1,5 +1,5 @@
 { "$schema":                        "https://json-schema.org/draft/2020-12/schema",
-  "$id":                            "https://schemas.mpai.community/CAV2/V2.0/data/PersonalPreferences.json",
+  "$id":                            "https://services.mpai.community/schemas/CAV2/V2.0/data/PersonalPreferences.json",
   "title":                          "Personal Preferences V2.0",
   "type":                           "object",
   "additionalProperties":           false,
@@ -10,9 +10,9 @@
     "humanID":                      { "type": "string", "description": "Identifier of the human to whom these Personal Preferences refer." },
     "UEnvironmentID":               { "type": "string", "description": "Identifier of the U-Environment (Real Space) associated with these Personal Preferences." },
     "PersonalPreferencesID":        { "type": "string", "description": "Unique identifier of this Personal Preferences instance." },
-    "PersonalPreferencesTime":      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time this Personal Preferences instance was produced." },
+    "PersonalPreferencesTime":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time this Personal Preferences instance was produced." },
 
-    "PersonalPreferencesSpaceTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when these Personal Preferences apply." },
+    "PersonalPreferencesSpaceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when these Personal Preferences apply." },
 
     "PersonalPreferenceData":       { "type": "object", "additionalProperties": false, "description": "Set of Personal Preference values.", "properties": {
       "Language":                   { "type": "string", "description": "Preferred language." },
@@ -24,6 +24,6 @@
       "PreferentialInfoSources":    { "type": "string", "description": "Preferred information sources." },
       "PreferentialEntertainmentSources": { "type": "string", "description": "Preferred entertainment sources." } } },
 
-    "DataXMData":                   { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":                   { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                       "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with these Personal Preferences in a trusted data exchange context." },
     "DescrMetadata":                { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Personal Preferences instance (plain text, max 2048 characters)." } } }

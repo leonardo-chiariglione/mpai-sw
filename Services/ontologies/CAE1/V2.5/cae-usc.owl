@@ -16,7 +16,7 @@
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#describedBy">
     <rdfs:label xml:lang="en">is described by</rdfs:label>
     <skos:definition xml:lang="en">The speech features of EES are the Data of a Speech Descriptors Object, in one of three formats.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechWithEmotionFile"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/MMC/V2.5/mmc#SpeechDescriptorsObject"/>
   </owl:ObjectProperty>
@@ -26,7 +26,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-synthesis-transform/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-AST</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSynthesisTransform.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioSynthesisTransform.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ShortTimeFourierTransform">
@@ -35,25 +35,25 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/short-time-fourier-transform/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-SFT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/ShortTimeFourierTransform.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/ShortTimeFourierTransform.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ProsodicEmotionInsertion">
     <rdfs:label xml:lang="en">Prosodic Emotion Insertion</rdfs:label>
     <skos:definition xml:lang="en">Prosodic Emotion Insertion (CAE-PEI) of CAE-USC V2.5: receives EmotionlessSpeech, ProsodicSpeechFeatures, EmotionList and produces SpeechWithEmotion.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-PEI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechFeatureAnalysis2">
     <rdfs:label xml:lang="en">Speech Feature Analysis 2</rdfs:label>
     <skos:definition xml:lang="en">Speech Feature Analysis 2 (CAE-SFB) of CAE-USC V2.5: receives ModeSelector, EmotionlessSpeech and produces EmotionlessSpeechFeatures.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-SFB</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSceneObjectIdentification">
@@ -62,7 +62,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-scene-object-identification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-ASI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSceneObjectIdentification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioSceneObjectIdentification.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#arrayOf">
     <rdfs:label xml:lang="en">describes</rdfs:label>
@@ -77,7 +77,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-recording-preservation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CAE-ARP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioRecordingPreservation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioRecordingPreservation.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
     <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/PreservationPolicy"/>
   </owl:Class>
@@ -106,7 +106,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speak-model-with-emotion/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CAE-SME</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeakModelWithEmotion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeakModelWithEmotion.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasChannel">
@@ -122,7 +122,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-source-localisation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-ASL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSourceLocalisation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioSourceLocalisation.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeB">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
@@ -149,7 +149,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-description-packaging/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-ADP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioDescriptorsPackaging.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioDescriptorsPackaging.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasDegree">
     <rdfs:label xml:lang="en">has Degree</rdfs:label>
@@ -176,7 +176,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-detection-and-separation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-SDS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechDetectionAndSeparation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechDetectionAndSeparation.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSeparationAndEnhancement">
@@ -185,7 +185,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-separation-and-enhancement/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-ASE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSeparationAndEnhancement.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioSeparationAndEnhancement.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeS">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
@@ -249,7 +249,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CAE-AES</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AddEmotionToSpeech.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AddEmotionToSpeech.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypePps">
@@ -264,7 +264,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-scene-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CAE-ASD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioSceneDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioSceneDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeSb">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
@@ -278,7 +278,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-restoration-system/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CAE-SRS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechRestorationSystem.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechRestorationSystem.json"/>
     <dcterms:subject xml:lang="en">SRS</dcterms:subject>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#hasSubAIM">
@@ -294,7 +294,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-instance-identification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-AII</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioInstanceIdentification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioInstanceIdentification.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#VideoAnalysisForPreservation">
     <rdfs:label xml:lang="en">Video Analysis for Preservation</rdfs:label>
@@ -302,7 +302,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/video-analysis-for-preservation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-VAP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/VideoAnalysisForPreservation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/VideoAnalysisForPreservation.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard15">
@@ -314,10 +314,10 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralEmotionInsertion">
     <rdfs:label xml:lang="en">Neural Emotion Insertion</rdfs:label>
     <skos:definition xml:lang="en">Neural Emotion Insertion (CAE-NEI) of CAE-USC V2.5: receives EmotionlessSpeech, NeuralSpeechFeatures and produces SpeechWithEmotion.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-NEI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularitySourceB">
@@ -332,7 +332,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-analysis-for-preservation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-AAP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioAnalysisForPreservation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioAnalysisForPreservation.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#packagesGeometry">
@@ -352,19 +352,19 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechFeatureAnalysis1">
     <rdfs:label xml:lang="en">Speech Feature Analysis 1</rdfs:label>
     <skos:definition xml:lang="en">Speech Feature Analysis 1 (CAE-SFA) of CAE-USC V2.5: receives ModeSelector, ModelUtterance and produces ProsodicSpeechFeatures.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechFeatureAnalysis1.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechFeatureAnalysis1.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-SFA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechFeatureAnalysis1.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechFeatureAnalysis1.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionFeatureProduction">
     <rdfs:label xml:lang="en">Emotion Feature Production</rdfs:label>
     <skos:definition xml:lang="en">Emotion Feature Production (CAE-EFP) of CAE-USC V2.5: receives EmotionlessSpeechFeatures, LanguageSelector, EmotionList and produces NeuralSpeechFeatures.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EmotionFeatureProduction.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/EmotionFeatureProduction.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-EFP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EmotionFeatureProduction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/EmotionFeatureProduction.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioDescriptorsMultiplexing">
@@ -373,7 +373,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-descriptors-multiplexing/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-AMX</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/AudioDescriptorsMultiplexing.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AudioDescriptorsMultiplexing.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#digitises">
@@ -398,8 +398,8 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EmotionlessSpeechFeatures">
     <rdfs:label xml:lang="en">Emotionless Speech Features</rdfs:label>
     <skos:definition xml:lang="en">The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the features of emotionless speech.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/EmotionlessSpeechFeatures.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/EmotionlessSpeechFeatures.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/formats/EmotionlessSpeechFeatures.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/formats/EmotionlessSpeechFeatures.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechModelCreation">
@@ -408,7 +408,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-model-creation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-SMC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechModelCreation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechModelCreation.json"/>
     <dcterms:subject xml:lang="en">SRS</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PackagingForAudioPreservation">
@@ -417,7 +417,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/packaging-for-audio-preservation/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-PAP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/PackagingForAudioPreservation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/PackagingForAudioPreservation.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
     <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Action"/>
   </owl:Class>
@@ -427,7 +427,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/basic-audio-scene-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CAE-BAS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/BasicAudioSceneDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/BasicAudioSceneDescription.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityTypeSsv">
     <rdf:type rdf:resource="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityType"/>
@@ -441,7 +441,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/tape-irregularity-classification/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-TIC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/TapeIrregularityClassification.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/TapeIrregularityClassification.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#listsDamaged">
@@ -483,7 +483,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/enhanced-audioconference-experience/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CAE-EAE</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EnhancedAudioconferenceExperience.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/EnhancedAudioconferenceExperience.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SoundFieldDescription">
@@ -492,7 +492,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/sound-field-description/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-SFD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SoundFieldDescription.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SoundFieldDescription.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#detectedBy">
@@ -569,8 +569,8 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#ProsodicSpeechFeatures">
     <rdfs:label xml:lang="en">Prosodic Speech Features</rdfs:label>
     <skos:definition xml:lang="en">The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the prosodic features of speech for the Prosodic Emotion Insertion.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/ProsodicSpeechFeatures.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/ProsodicSpeechFeatures.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/formats/ProsodicSpeechFeatures.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/formats/ProsodicSpeechFeatures.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#addsEmotion">
@@ -598,7 +598,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/noise-cancellation-module/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-NCM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/NoiseCancellationModule.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/NoiseCancellationModule.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeedStandard375">
@@ -657,7 +657,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-restoration-assembly/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-SRA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/SpeechRestorationAssembly.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechRestorationAssembly.json"/>
     <dcterms:subject xml:lang="en">SRS</dcterms:subject>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#containsSection">
@@ -673,7 +673,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/tape-audio-restoration/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#BasicAIM"/>
     <skos:notation>CAE-TAR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/TapeAudioRestoration.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/TapeAudioRestoration.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
     <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Event"/>
   </owl:Class>
@@ -686,8 +686,8 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#NeuralSpeechFeatures">
     <rdfs:label xml:lang="en">Neural Speech Features</rdfs:label>
     <skos:definition xml:lang="en">The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the features of speech for the Neural Emotion Insertion.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/formats/NeuralSpeechFeatures.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#accessCopyOf">
@@ -716,7 +716,7 @@
     <skos:definition xml:lang="en">A list of strings of Texts corresponding to the Damaged Segments (if any) requiring replacement with synthetic segments.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
     <skos:notation>CAE-DLS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/DamagedList.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/data/DamagedList.json"/>
     <dcterms:subject xml:lang="en">SRS</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#EditingList">
@@ -724,7 +724,7 @@
     <skos:definition xml:lang="en">The description of the speed, equalisation and reading backwards corrections occurred during the restoration process.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
     <skos:notation>CAE-ELS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/EditingList.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/data/EditingList.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
     <skos:relatedMatch rdf:resource="http://www.loc.gov/premis/rdf/v3/Event"/>
   </owl:Class>
@@ -732,7 +732,7 @@
     <rdfs:label xml:lang="en">Irregularity Source</rdfs:label>
     <skos:definition xml:lang="en">Who detected an Irregularity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/data/IrregularityFile.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioVisualFile">
@@ -779,7 +779,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#CompositeAIM"/>
     <skos:notation>CAE-EES</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/AIMs/EmotionEnhancedSpeech.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/AIMs/EmotionEnhancedSpeech.json"/>
     <dcterms:subject xml:lang="en">EES</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#AudioSegment">
@@ -792,7 +792,7 @@
     <rdfs:label xml:lang="en">Speed Standard</rdfs:label>
     <skos:definition xml:lang="en">The tape speed standard of recording or digitisation, in inches per second (ips).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/data/IrregularityFile.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#SpeechSegmentsForModelling">
@@ -806,7 +806,7 @@
     <skos:definition xml:lang="en">Description of the position of each microphone comprising the microphone array and specific characteristics such as microphone type, look directions, and the array type.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
     <skos:notation>CAE-MAG</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/MicrophoneArrayGeometry.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/data/MicrophoneArrayGeometry.json"/>
     <dcterms:subject xml:lang="en">EAE</dcterms:subject>
     <skos:relatedMatch rdf:resource="http://www.w3.org/ns/sosa/Platform"/>
   </owl:Class>
@@ -883,7 +883,7 @@
     <rdfs:label xml:lang="en">Irregularity Type</rdfs:label>
     <skos:definition xml:lang="en">The class of an Irregularity: detected by the Video Analyser (Table 1 of the page) or only on the Preservation Audio File (Table 2).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/data/IrregularityFile.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#IrregularityFile">
@@ -891,7 +891,7 @@
     <skos:definition xml:lang="en">A JSON file containing information about Irregularities of the Audio Recording Preservation inputs.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/definitions/"/>
     <skos:notation>CAE-IRR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/data/IrregularityFile.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#PreservationImage">
@@ -904,7 +904,7 @@
     <rdfs:label xml:lang="en">Equalisation Standard</rdfs:label>
     <skos:definition xml:lang="en">The equalisation standard of recording or digitisation (IEC 60094-1).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/irregularity-file/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/CAE1/V2.5/data/IrregularityFile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/CAE1/V2.5/data/IrregularityFile.json"/>
     <dcterms:subject xml:lang="en">ARP</dcterms:subject>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/CAE1/V2.5/cae-usc#DegreeValue">

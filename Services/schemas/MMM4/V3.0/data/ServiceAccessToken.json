@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json",
+  "$id":                  "https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json",
   "title":                "Service Access Token V3.0",
   "description":          "Verifiable authorisation for a Subject (e.g., a Process) to access a specific service under the terms of a Service Pricing Model, within temporal, operational and usage constraints. A Service Access Token is accepted only if: the current time is within [NotBefore (if present), Expiry] and not before IssuedAt (temporal validity); Audience matches the addressed service or a permitted audience list (audience binding); Signature verifies against KeyID and SignatureAlgorithm (signature verification); the requested operation is in Scope (scope authorisation); when Limits is present, the usage counters do not exceed Limits.max within Limits.window (limits enforcement).",
   "type":                 "object",
@@ -17,9 +17,9 @@
     "Audience":              { "type": "string", "description": "Target service/resource identifier the token is intended for." },
     "ServicePricingModelID": { "type": "string", "description": "Identifier of the governing Service Pricing Model." },
 
-    "IssuedAt":              { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Token issuance time." },
-    "NotBefore":             { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time before which the token must not be accepted." },
-    "Expiry":                { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Token expiry time." },
+    "IssuedAt":              { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Token issuance time." },
+    "NotBefore":             { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time before which the token must not be accepted." },
+    "Expiry":                { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Token expiry time." },
     "Nonce":                 { "type": "string", "description": "Anti-replay nonce bound to the token." },
 
     "KeyID":                 { "type": "string", "description": "Identifier of the public key used to verify the signature (resolves to a JWKS or DID document)." },
@@ -35,14 +35,14 @@
       "meter":               { "type": "string", "description": "Metered resource name (e.g., requests, GB, minutes)." },
       "unit":                { "type": "string", "description": "Unit of measure (e.g., call, GB, minute)." },
       "max":                 { "type": "number", "minimum": 0, "description": "Maximum usage allowed within the window." },
-      "window":              { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Validity/usage window for the limit." } } },
+      "window":              { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Validity/usage window for the limit." } } },
     "Entitlements":          { "type": "array", "items": { "type": "string" },
                                "description": "Named entitlements or tier flags (e.g., tier:Pro, feature:HDR)." },
-    "CurrencyObject":        { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/CurrencyObject.json", "description": "Billing currency object." },
-    "Rights":                { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Rights.json", "description": "Rights/policy governing usage." },
+    "CurrencyObject":        { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/CurrencyObject.json", "description": "Billing currency object." },
+    "Rights":                { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json", "description": "Rights/policy governing usage." },
     "Trace":                 { "type": "object", "additionalProperties": false,
                                "description": "MPAI AIF trace metadata for auditability.", "properties": {
       "SourceAIM":           { "type": "string", "description": "The AIM that produced the token." },
-      "Time":                { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time of the trace." } } },
+      "Time":                { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time of the trace." } } },
 
     "DescrMetadata":         { "type": "string", "maxLength": 2048, "description": "Descriptive Metadata." } } }

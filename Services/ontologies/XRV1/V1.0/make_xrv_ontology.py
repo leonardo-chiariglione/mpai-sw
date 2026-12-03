@@ -30,7 +30,7 @@ EXT = {'osd': HOST + '/OSD/V1.5/osd#', 'paf': HOST + '/PAF/V1.6/paf#', 'ptf': HO
 IMPORTED = ('osd', 'paf', 'ptf', 'mmc')
 WEB = 'https://mpai.community/standards/mpai-xrv/ltp/v1-0/'
 DEF, DT = WEB + 'definitions/', WEB + 'data-types/'
-SCH = 'https://schemas.mpai.community/XRV1/V1.0/data/'
+SCH = 'https://services.mpai.community/schemas/XRV1/V1.0/data/'
 CHOICE = 'MPAI choice'
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'xrv-pages.json'), encoding='utf-8'))
@@ -112,10 +112,10 @@ for slug, p in sorted(PAGES.items()):
         parents = ['RealEnvironmentData' if m.group(1) == 'RE' else 'VirtualEnvironmentData', m.group(2)]
     h = (SCHEMAS[schema].get('properties', {}).get('Header', {}) or {}).get('const')
     txt = json.dumps(SCHEMAS[schema]); req = []
-    for std, name in sorted(set(re.findall(r'schemas\.mpai\.community/([A-Z0-9]+)/V[0-9.]+/data/([A-Za-z0-9]+)\.json', txt))):
+    for std, name in sorted(set(re.findall(r'(?:schemas\.mpai\.community|services\.mpai\.community/schemas)/([A-Z0-9]+)/V[0-9.]+/data/([A-Za-z0-9]+)\.json', txt))):
         if std == 'OSD': req.append('osd:' + name.replace('3DModel', 'ThreeDModel'))
         elif std in ('PAF', 'PTF', 'MMC'): req.append(std.lower() + ':' + name)
-        elif std != 'XRV1': req.append(f'https://schemas.mpai.community/{std}/' + re.search(rf'{std}/(V[0-9.]+)/data/{name}', txt).group(1) + f'/data/{name}.json')
+        elif std != 'XRV1': req.append(f'https://services.mpai.community/schemas/{std}/' + re.search(rf'{std}/(V[0-9.]+)/data/{name}', txt).group(1) + f'/data/{name}.json')
     title = re.sub(r'^XRV-LTP V1\.0( Data Types?)?\s*[-–]?\s*', '', p['title']).strip() or schema
     cls(schema, title, parents, clean(p['definition']), DT + slug + '/', SCH + schema + '.json', h.rsplit('-V', 1)[0] if h else None, MATCH.get(schema, []), req)
     DTYPES[schema] = schema

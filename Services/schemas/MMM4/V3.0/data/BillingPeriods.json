@@ -1,5 +1,5 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id":     "https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json",
+  "$id":     "https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json",
   "title":   "Billing Periods V1.5",
   "type":    "string",
   "enum":    [ "per-second", "per-minute", "hourly", "daily", "weekly", "biweekly", "fortnightly", "semimonthly",

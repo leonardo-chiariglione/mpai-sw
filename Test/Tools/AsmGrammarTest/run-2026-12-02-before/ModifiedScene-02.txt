@@ -1,0 +1,130 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say remove plaster from ceiling
+say take the plaster surface off the ceiling west
+say take plaster off ceiling
+say set the ceiling west material to made of the plaster surface
+say ceiling plaster
+say cover the ceiling west with the plaster
+say cover ceiling with plaster
+say remove the glass surface from the ceiling west
+say remove glass from ceiling
+say take the glass surface off the ceiling west
+say take glass off ceiling
+say set the ceiling west material to made of the glass surface
+say ceiling glass
+say cover the ceiling west with the glass
+say cover ceiling with glass
+say remove the wood surface from the ceiling west
+say remove wood from ceiling
+say take the wood surface off the ceiling west
+say take wood off ceiling
+say set the ceiling west material to made of the wood surface
+say ceiling wood
+say cover the ceiling west with the wood
+say cover ceiling with wood
+say remove the carpet surface from the ceiling west
+say remove carpet from ceiling
+say take the carpet surface off the ceiling west
+say take carpet off ceiling
+say set the ceiling west material to made of the carpet surface
+say ceiling carpet
+say cover the ceiling west with the carpet
+say cover ceiling with carpet
+say remove the curtain surface from the ceiling west
+say remove curtain from ceiling
+say take the curtain surface off the ceiling west
+say take curtain off ceiling
+say set the ceiling west material to made of the curtain surface
+say ceiling curtain
+say cover the ceiling west with the curtain
+say cover ceiling with curtain
+say remove the foam surface from the ceiling west
+say remove foam from ceiling
+say take the foam surface off the ceiling west
+say take foam off ceiling
+say set the ceiling west material to made of the foam surface
+say ceiling foam
+say cover the ceiling west with the foam
+say cover ceiling with foam
+say set the ceiling west surface absorption to 90
+say ceiling absorption 0.3
+say remove the concrete surface from the left wall west
+say remove concrete from left wall
+say take the concrete surface off the left wall west
+say take concrete off left wall
+say set the left wall west material to made of the concrete surface
+say left wall concrete
+say cover the left wall west with the concrete
+say cover left wall with concrete
+say remove the brick surface from the left wall west
+say remove brick from left wall
+say take the brick surface off the left wall west
+say take brick off left wall
+say set the left wall west material to made of the brick surface
+say left wall brick
+say cover the left wall west with the brick
+say cover left wall with brick
+say remove the plaster surface from the left wall west
+say remove plaster from left wall
+say take the plaster surface off the left wall west
+say take plaster off left wall
+say set the left wall west material to made of the plaster surface
+say left wall plaster
+say cover the left wall west with the plaster
+say cover left wall with plaster
+say remove the glass surface from the left wall west
+say remove glass from left wall
+say take the glass surface off the left wall west
+say take glass off left wall
+say set the left wall west material to made of the glass surface
+say left wall glass
+say cover the left wall west with the glass
+say cover left wall with glass
+say remove the wood surface from the left wall west
+say remove wood from left wall
+say take the wood surface off the left wall west
+say take wood off left wall
+say set the left wall west material to made of the wood surface
+say left wall wood
+say cover the left wall west with the wood
+say cover left wall with wood
+say remove the carpet surface from the left wall west
+say remove carpet from left wall
+say take the carpet surface off the left wall west
+say take carpet off left wall
+say set the left wall west material to made of the carpet surface
+say left wall carpet
+say cover the left wall west with the carpet
+say cover left wall with carpet
+say remove the curtain surface from the left wall west
+say remove curtain from left wall
+say take the curtain surface off the left wall west
+say take curtain off left wall
+say set the left wall west material to made of the curtain surface
+say left wall curtain
+say cover the left wall west with the curtain
+say cover left wall with curtain
+say remove the foam surface from the left wall west
+say remove foam from left wall
+say take the foam surface off the left wall west
+say take foam off left wall
+say set the left wall west material to made of the foam surface
+say left wall foam
+say cover the left wall west with the foam
+say cover left wall with foam
+say set the left wall west surface absorption to 90
+say left wall absorption 0.3
+say remove the concrete surface from the right wall west
+say remove concrete from right wall
+say take the concrete surface off the right wall west
+say take concrete off right wall
+say set the right wall west material to made of the concrete surface

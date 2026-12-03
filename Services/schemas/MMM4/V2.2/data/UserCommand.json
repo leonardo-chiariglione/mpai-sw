@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/MMM4/V2.2/data/UserCommand.json",
+  "$id":                    "https://services.mpai.community/schemas/MMM4/V2.2/data/UserCommand.json",
   "title":                  "User Command V2.2",
   "description":            "DRAFT, not published. What a participant asks the Secretary of a meeting (a request, UserCommandRQ) and what the Secretary answers (a response, UserCommandRS) under the same UserCommandID. Exactly one of the two is present, as in the User Command (CAE-UCM). The Secretary is a User (a Process) that speaks with the User of a participant; its Voice Command Interface turns what the participant says into the request.",
   "type":                   "object", "additionalProperties": false,

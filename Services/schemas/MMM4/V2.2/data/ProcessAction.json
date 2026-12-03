@@ -1,5 +1,5 @@
 { "$schema":            "https://json-schema.org/draft/2020-12/schema",
-  "$id":                "https://schemas.mpai.community/MMM4/V2.2/data/ProcessAction.json",
+  "$id":                "https://services.mpai.community/schemas/MMM4/V2.2/data/ProcessAction.json",
   "title":              "Process Action V2.2",
   "type":               "object",
   "description":        "Action initiated by an A-User Process",
@@ -11,7 +11,7 @@
     "UEnvironmentID":   { "type": "string" },
     "ProcessActionID":  { "description": "Unique identifier for this ProcessAction", "type": "string" },
     "ProcessActionTime":{ "description": "Timestamp of Process Action emission",
-                          "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+                          "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "RQ-Complements":   { "description": "Request-side complements framing the action", "$ref": "#/$defs/Prepositions" },
     "RS-Complements":   { "description": "Response-side complements framing the outcome", "$ref": "#/$defs/Prepositions" },
@@ -21,12 +21,12 @@
                         { "description": "Acknowledgement of successful execution", "type": "object", "required": ["Ack"], "additionalProperties": false, "properties": {
       "Ack":            { "type": "string", "enum": [ "Ack" ] } } },
                         { "description": "Value Request", "type": "object", "required": ["Request"], "additionalProperties": false, "properties": {
-      "Request":        { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Value.json" } } },
+      "Request":        { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Value.json" } } },
                         { "description": "Error encountered during processing", "type": "object", "required": ["Error"], "additionalProperties": false, "properties": {
       "Error":          { "type": "string", "enum": [ "Clash","FaultyReq","IncID","IncDQ","InsRights", "InsValue", "LocOOR",
                           "PostRef","QualNS" ] } } } ] } },
 
-    "DataXMData":       { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":       { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":    { "type": "string", "maxLength": 2048 } },
 
   "$defs": {

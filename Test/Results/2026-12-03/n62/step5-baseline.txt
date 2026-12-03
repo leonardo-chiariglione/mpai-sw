@@ -1,0 +1,49 @@
+﻿Test run for D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.30]   Discovering: Mpai.Aif.Tests
+[xUnit.net 00:00:00.58]   Discovered:  Mpai.Aif.Tests
+[xUnit.net 00:00:00.60]   Starting:    Mpai.Aif.Tests
+[ONNX] yolox_s.onnx: CPU (CUDA unavailable: Unable to find an entry point named 'OrtSessionOptionsAppendExecutionProvider_CUDA' in DLL 'onnxruntime'.)
+[AIF] 1CAV-SAG-V2.0-I01: DEGRADED (its Port OSD-OSA-V1.5#1 delivered nothing within its MaxAge of 2000 ms); 1CAV-ESS-V2.0-I01 OnDegraded Continue
+[AIF] 1OSD-BVS-V1.5-I02: DEGRADED (its Port OSD-BVO-V1.5#1 delivered nothing within its MaxAge of 2000 ms); 1CAV-ESS-V2.0-I01 OnDegraded Continue
+[AIF] 1OSD-BVS-V1.5-I02: DEGRADED (its Port OSD-BVO-V1.5#1 delivered nothing within its MaxAge of 2000 ms); 1CAV-ESS-V2.0-I01 OnDegraded Continue
+[AIF] 1CAV-SAG-V2.0-I01: DEGRADED (its Port OSD-OSA-V1.5#1 delivered nothing within its MaxAge of 2000 ms); 1CAV-ESS-V2.0-I01 OnDegraded Continue
+dotnet : [xUnit.net 00:02:33.11]     Mpai.Aif.Tests.RemoteEndToEndTests.Step5TwoCavs [FAIL]
+At line:1 char:332
++ ... .Aif.Tests; dotnet test --no-build --filter "FullyQualifiedName~Remot ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([xUnit.net 00:0...5TwoCavs [FAIL]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[xUnit.net 00:02:33.11]       remote-stage1-end-to-end.json: 2 difference(s) from the recorded state. A new failure is a regression; a new success is accepted with MPAI_UPDATE_EXPECTED=1.
+  with the exchange
+    expected: no collision
+    now:      collision
+  without the exchange
+    expected: no collision
+    now:      collision
+[xUnit.net 00:02:33.11]       Stack Trace:
+[xUnit.net 00:02:33.11]         D:\AI\Test\Mpai.Aif.Tests\Expected.cs(52,0): at Mpai.Aif.Tests.Expected.Match(String file, IReadOnlyDictionary`2 actual)
+[xUnit.net 00:02:33.11]         D:\AI\Test\Mpai.Aif.Tests\RemoteEndToEndTests.cs(118,0): at Mpai.Aif.Tests.RemoteEndToEndTests.Step5TwoCavs()
+[xUnit.net 00:02:33.11]         --- End of stack trace from previous location ---
+[xUnit.net 00:02:33.13]   Finished:    Mpai.Aif.Tests
+  Failed Mpai.Aif.Tests.RemoteEndToEndTests.Step5TwoCavs [2 m 32 s]
+  Error Message:
+   remote-stage1-end-to-end.json: 2 difference(s) from the recorded state. A new failure is a regression; a new success is accepted with MPAI_UPDATE_EXPECTED=1.
+  with the exchange
+    expected: no collision
+    now:      collision
+  without the exchange
+    expected: no collision
+    now:      collision
+  Stack Trace:
+     at Mpai.Aif.Tests.Expected.Match(String file, IReadOnlyDictionary`2 actual) in D:\AI\Test\Mpai.Aif.Tests\Expected.cs:line 52
+   at Mpai.Aif.Tests.RemoteEndToEndTests.Step5TwoCavs() in D:\AI\Test\Mpai.Aif.Tests\RemoteEndToEndTests.cs:line 118
+--- End of stack trace from previous location ---
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 2.5701 Minutes

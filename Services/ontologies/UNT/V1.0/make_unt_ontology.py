@@ -23,7 +23,7 @@ EXTWEB = {'aif': ('MPAI-AIF', 'https://mpai.community/standards/mpai-aif/v3-0/on
           'cve': ('MPAI-CVE', 'https://mpai.community/standards/mpai-cve/v1-0/ontology/'), 'sosa': ('SOSA', 'https://www.w3.org/TR/vocab-ssn/')}
 WEB = 'https://mpai.community/standards/mpai-unt/'
 IDX = WEB + 'v1-0/'
-SCH = 'https://schemas.mpai.community/UNT/V1.0/'
+SCH = 'https://services.mpai.community/schemas/UNT/V1.0/'
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'unt-pages.json'), encoding='utf-8'))
 PAGES = {p['id']: p for p in SRC['pages']}

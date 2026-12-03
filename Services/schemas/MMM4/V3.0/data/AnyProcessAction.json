@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/MMM4/V3.0/data/AnyProcessAction.json",
+  "$id":                  "https://services.mpai.community/schemas/MMM4/V3.0/data/AnyProcessAction.json",
   "title":                "Process Action V3.0",
   "description":          "Defines an MMM-TEC compliant action initiated by a Process.", "type": "object",
   "additionalProperties": false,
@@ -10,7 +10,7 @@
     "MInstanceID":        { "type": "string" },
     "UEnvironment":       { "type": "string" },
     "ProcessActionID":    { "description": "Unique identifier for this ProcessAction", "type": "string" },
-    "ProcessActionTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json"},
+    "ProcessActionTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json"},
 
     "ProcessAction":      { "description": "Encapsulates the action, complements, condition, and state.",
                             "type": "array", "items": { "oneOf": [
@@ -19,9 +19,9 @@
       "Request":          { "type": "object", "required": [ "Time", "Action", "RQ-Complement" ], "additionalProperties": false, "properties": {
 
         "Time":           { "description": "Timestamp of Request emission",
-                            "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+                            "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
-        "Action":         { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json" },
+        "Action":         { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json" },
 
         "RQ-Complements": { "description": "Request-side complements framing the action", "$ref": "#/$defs/Prepositions" } } } } },
 
@@ -29,7 +29,7 @@
       "Response":         { "type": "object", "required": [ "Time", "RQ-Complement", "PAStatus" ], "additionalProperties": false, "properties": {
 
         "Time":           { "description": "Timestamp of Response emission",
-                            "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+                            "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
         "RS-Complements": { "description": "Response-side complements framing the outcome", "$ref": "#/$defs/Prepositions" },
 
@@ -44,7 +44,7 @@
           "Error":        { "type": "string", "enum": [
                             "Clash", "FaultyReq", "IncID", "IncDQ", "InsRights", "InsValue", "LocOOR", "PostRef", "QualNS" ] } } } ] } } } } } } ] } },
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "description": "Optional descriptive metadata for traceability", "type": "string" } },
 
   "$defs":                {

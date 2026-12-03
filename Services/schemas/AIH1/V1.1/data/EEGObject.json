@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/AIH1/V1.1/data/EEGObject.json",
+  "$id":                    "https://services.mpai.community/schemas/AIH1/V1.1/data/EEGObject.json",
   "title":                  "EEG Object V1.1",
   "type":                   "object",
   "additionalProperties":   false,
@@ -14,7 +14,7 @@
     "EndUserID":            { "type": "string" },
     "EndDeviceID":          { "type": "string" },
 
-    "EEGObjectTime":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "EEGObjectTime":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "EEGData":              { "type": "array", "items": { "anyOf": [
                             { "type": "object", "properties": {
@@ -25,7 +25,7 @@
                             { "type": "object", "properties": {
       "DataID":             { "type": "string" } } } ] } },
 
-    "EEGDataQualifier":     { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/EEGQualifier.json" },
+    "EEGDataQualifier":     { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/EEGQualifier.json" },
 
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string" } } }

@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMM4/V2.2/data/IPPMessage.json",
+  "$id":                      "https://services.mpai.community/schemas/MMM4/V2.2/data/IPPMessage.json",
   "title":                    "IPP Message V2.2",
   "type":                     "object",
   "properties":               {
@@ -8,7 +8,7 @@
     "MInstanceID":            { "type": "string" },
     "MEnvironmentID":         { "type": "string" },
     "IPPMessageID":           { "type": "string" },
-    "IPPMessageTime":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "IPPMessageTime":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "PreviousMessageID":      { "type": "string" },
 
     "ProcessID":              { "type": "array", "items": {"oneOf": [
@@ -17,7 +17,7 @@
 
     "PAIDOrPA":               { "type": "array", "items": { "oneOf": [
                               { "type": "object", "properties": {
-      "ProcessAction":        { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/ProcessAction.json" } } },
+      "ProcessAction":        { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/ProcessAction.json" } } },
                               { "type": "object", "properties": {
       "ProcessActionID":      { "type": "string" } } } ] } },
 
@@ -25,6 +25,6 @@
 
     "Status":                 { "type": "string" },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }
 

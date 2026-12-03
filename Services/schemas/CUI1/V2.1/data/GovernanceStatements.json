@@ -1,5 +1,5 @@
 { "$schema":                        "https://json-schema.org/draft/2020-12/schema",
-  "$id":                            "https://schemas.mpai.community/CUI1/V2.1/data/GovernanceStatements.json",
+  "$id":                            "https://services.mpai.community/schemas/CUI1/V2.1/data/GovernanceStatements.json",
   "title":                          "GovernanceDescriptors",
   "type":                           "object",
   "required":                       [ "oType" ],
@@ -10,7 +10,7 @@
     "UEnvironmentID":               { "type": "string" },
 
     "GovernanceDescriptorsID":      { "type": "string" },
-    "GovernanceDescriptorsTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "GovernanceDescriptorsTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "GovernanceDescriptors":        { "type": "object", "required": [ "EFQ" ], "properties": {
 
@@ -78,5 +78,5 @@
         "updated_at":               { "type": "string", "format": "date-time" } } } } },
 
     "oType":                        {  "type": "integer" },
-    "DataXMData":                   { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                   { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                { "type": "string", "maxLength": 2048 } } }

@@ -1,0 +1,28 @@
+﻿Test run for D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+dotnet : [xUnit.net 00:09:45.08]     Mpai.Aif.Tests.CaoTests.Step5TheOtherCases [FAIL]
+At line:1 char:404
++ ... Cases.txt'; dotnet test --no-build --filter "FullyQualifiedName~CaoTe ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([xUnit.net 00:0...herCases [FAIL]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Failed Mpai.Aif.Tests.CaoTests.Step5TheOtherCases [9 m 44 s]
+  Error Message:
+   cav-stage1-cao-cases.json: 3 difference(s) from the recorded state. A new failure is a regression; a new success is accepted with MPAI_UPDATE_EXPECTED=1.
+  a Destination changed while driving
+    expected: the new Route proposed, the CAV driving on; agreed, driven to, arrived at
+    now:      Routes proposed: RTE0003 to W20; RTE0004 to W20 at 32.6 s, 0.0 m/s; no collision; -500.0 m from the hospital
+  a place named ambiguously
+    expected: no station chosen until the passenger said which
+    now:      the station said not proposed
+  then the hospital
+    expected: driven to, arrived at, told when asked
+    now:      no collision; -0.5 m from it; arrival answered "We are at the current Point of View."
+  Stack Trace:
+     at Mpai.Aif.Tests.Expected.Match(String file, IReadOnlyDictionary`2 actual) in D:\AI\Test\Mpai.Aif.Tests\Expected.cs:line 52
+   at Mpai.Aif.Tests.CaoTests.Step5TheOtherCases() in D:\AI\Test\Mpai.Aif.Tests\CaoTests.cs:line 309
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 9 m 44 s - Mpai.Aif.Tests.dll (net10.0)

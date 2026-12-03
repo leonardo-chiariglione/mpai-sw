@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/AIH1/V1.1/data/UserProfile.json",
+  "$id":                  "https://services.mpai.community/schemas/AIH1/V1.1/data/UserProfile.json",
   "title":                "User Profile V1.1",
   "description":          "User profile for a Human or an Organisation.",
   "type":                 "object",
@@ -11,7 +11,7 @@
     "MInstanceID":        { "type": "string" },
     "UEnvironment":       { "type": "string" },    "UserID":             { "type": "string", "description": "User identifier." },
     "UserProfileID":      { "type": "string", "description": "Unique identifier of the user profile record." },
-    "UserProfileTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "UserProfileTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "UserProfileData":    { "type": "array", "minItems": 1, "description": "Human or Organisation profile entries.", "items": { "oneOf": [
 
@@ -32,7 +32,7 @@
         "RegistrationCode": { "type": "string", "description": "RegistrationCode issued by country of company." },
         "Country":        { "type": "string", "description": "Country of Company registration." },
         "Type":           { "type": "array", "minItems": 1, "description": "Which kind of organisation, by the Taxonomy.", "items":
-                          { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser" } } } } } } } } },
+                          { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser" } } } } } } } } },
 
                           { "type": "object", "description": "Organisation profile entry.", "required": [ "Organisation" ],
                             "additionalProperties": false, "properties": {
@@ -45,8 +45,8 @@
       "Country":          { "type": "string", "description": "Country of Company registration." },
       "Email":            { "type": "string", "format": "email", "description": "Email address." },
       "Type":             { "type": "array", "minItems": 1, "items":
-                          { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser" } } } } } } ] } },
+                          { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser" } } } } } } ] } },
 
-    "DataXMData":         { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }
 

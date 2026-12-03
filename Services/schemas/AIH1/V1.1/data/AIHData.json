@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/AIH1/V1.1/data/AIHData.json",
+  "$id":                      "https://services.mpai.community/schemas/AIH1/V1.1/data/AIHData.json",
   "title":                    "AIH Data V1.1",
   "type":                     "object",
   "additionalProperties":     false,
@@ -11,10 +11,10 @@
     "UEnvironment":           { "type": "string", "description": "Unique identifier for the universe environment" },
     "UserID":                 { "type": "string", "description": "Unique identifier of End User" },
     "AIHDataID":              { "type": "string", "description": "Unique identifier of AIHData" },
-    "AIHDataTime":            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "AIHDataTime":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "AIHData":                { "type": "object", "additionalProperties": false, "required": [ "HealthData", "ModelLicence" ], "properties": {
-        "HealthData":         { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/HealthData.json" },
+        "HealthData":         { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/HealthData.json" },
         "FindingTrust":       { "type": "array", "description": "For each Finding of the Qualifier of the Health Data, who set it and how sure that source is.", "items": {
                                 "type": "object", "additionalProperties": false, "required": [ "FindingID", "Source", "Confidence" ], "properties": {
           "FindingID":        { "type": "string", "description": "The FindingID of the Finding in the Qualifier of the Health Data." },
@@ -24,11 +24,11 @@
           "Confidence":       { "type": "number", "minimum": 0, "maximum": 1, "description": "How sure the Source is that the Finding is present, from 0 to 1." } } } },
         "ModelLicence":       { "oneOf": [
                               { "type": "string" },
-                              { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/ModelLicence.json" } ] },
+                              { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/ModelLicence.json" } ] },
         "SmartContractID":    { "type": "string" },
-        "ARAData":            { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/ARAData.json" },
+        "ARAData":            { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/ARAData.json" },
         "DeIDAndAnonym":      { "type": "string", "enum": [ "De-Identified", "Anonymised", "De-Identified and Anonymised" ] },
         "ParentAIHDataID":    { "type": "string" } } },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }

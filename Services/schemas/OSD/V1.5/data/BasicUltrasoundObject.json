@@ -1,5 +1,5 @@
 { "$schema":                          "https://json-schema.org/draft/2020-12/schema",
-  "$id":                              "https://schemas.mpai.community/OSD/V1.5/data/BasicUltrasoundObject.json",
+  "$id":                              "https://services.mpai.community/schemas/OSD/V1.5/data/BasicUltrasoundObject.json",
   "title":                            "Basic Ultrasound Object V1.5",
   "type":                             "object",
   "required":                         ["Header", "BasicUltrasoundObjectID", "BasicUltrasoundObjectSpaceTime"],
@@ -9,18 +9,18 @@
     "Header":                         { "type": "string", "const": "OSD-BUO-V1.5" },
     "MInstanceID":                    { "type": "string" },
     "BasicUltrasoundObjectID":        { "type": "string" },
-    "BasicUltrasoundObjectTime":      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "BasicUltrasoundObjectTime":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "ParentObjects":                  { "type": "array", "minItems": 0, "items": { "type": "object", "required": ["ParentObjectID"], "additionalProperties": false, "properties": {
       "ParentObjectID":               { "type": "string" },
-      "ParentObjectSpaceTime":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" } } } },
+      "ParentObjectSpaceTime":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" } } } },
 
     "ChildObjects":                   { "type": "array", "minItems": 0, "items": { "type": "object", "required": ["ChildObjectID"], "additionalProperties": false,
                                         "properties": {
       "ChildObjectID":                { "type": "string" },
-      "ChildObjectSpaceTime":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" } } } },
+      "ChildObjectSpaceTime":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" } } } },
 
-    "BasicUltrasoundObjectSpaceTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "BasicUltrasoundObjectSpaceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "BasicUltrasoundData":            { "type": "array", "minItems": 0, "items": { "oneOf": [
                                       { "type": "object", "required": ["Data"], "additionalProperties": false, "properties": {
@@ -31,7 +31,7 @@
                                       { "type": "object", "required": ["ID"], "additionalProperties": false, "properties": {
         "ID":                         { "type": "string" } } } ] } },
 
-    "BasicUltrasoundDataQualifier":   { "$ref": "https://schemas.mpai.community/TFA/V1.5/data/UltrasoundQualifier.json" },
+    "BasicUltrasoundDataQualifier":   { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/UltrasoundQualifier.json" },
 
-    "DataXMData":                     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                  { "type": "string", "maxLength": 2048 } } }

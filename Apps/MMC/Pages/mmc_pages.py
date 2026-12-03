@@ -8,7 +8,7 @@ Writes <folder>/<slug>.html (the content of the page, with the figure files name
 import json, os, sys, html
 
 W = 'https://mpai.community/standards/'
-S = 'https://schemas.mpai.community/'
+S = 'https://services.mpai.community/schemas/'
 # Data Types: acronym -> (name, page)
 DT = {
     'OSD-BSO': ('Basic Speech Object', W + 'mpai-osd/v1-5/data-types/basic-speech-object/'),

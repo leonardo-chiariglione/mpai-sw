@@ -24,7 +24,7 @@ PTF = Namespace(HOST + '/PTF/V1.0/ptf#')
 WEB = 'https://mpai.community/standards/mpai-nnw/nnt/v1-2/'
 DEF, UC, ROB, CC, IMP, AIMS, DT, SCOPE, INTRO = (WEB + p for p in ('definitions/', 'use-cases/', 'robustness-evaluation/', 'computational-cost-evaluation/',
                                                                    'imperceptibility-evaluation/', 'ai-modules/', 'data-types/', 'scope/', 'introduction/'))
-SCH = 'https://schemas.mpai.community/NNW1/V1.2/'
+SCH = 'https://services.mpai.community/schemas/NNW1/V1.2/'
 CHOICE = 'MPAI choice'
 TEC_UC = 'https://mpai.community/standards/mpai-nnw/tec/v1-0/use-cases-and-functional-requirements/'
 

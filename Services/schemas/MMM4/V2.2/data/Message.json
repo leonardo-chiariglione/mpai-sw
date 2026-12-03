@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/MMM4/V2.2/data/Message.json",
+  "$id":                    "https://services.mpai.community/schemas/MMM4/V2.2/data/Message.json",
   "title":                  "Message V2.2", "type": "object", "properties": {
 
     "Header":               { "type": "string", "const": "MMM-MSG-V2.2" },
@@ -16,8 +16,8 @@
                                 "DataURI":     { "type": "string", "format": "uri" } } } ] } },
 
     "Rights":                 { "$ref": "#/$defs/Rights" },
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
-    "Trace":                  { "$ref": "https://schemas.mpai.community/AIF/V3.0/data/Trace.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "Trace":                  { "$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/Trace.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } },
 
   "$defs":                    {
@@ -25,7 +25,7 @@
     "Rights":                 { "type": "array", "minItems": 1, "items": { "oneOf": [
 
       { "type": "object", "additionalProperties": false, "required": [ "Right" ], "properties":
-        { "Right": { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Rights.json" } } },
+        { "Right": { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rights.json" } } },
 
       { "type": "object", "additionalProperties": false, "required": [ "RightID" ], "properties":
         { "RightID": { "type": "string" } } } ] } } } }

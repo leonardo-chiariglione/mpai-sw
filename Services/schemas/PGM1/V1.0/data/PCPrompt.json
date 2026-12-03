@@ -1,5 +1,5 @@
 { "$schema":                    "https://json-schema.org/draft/2020-12/schema",
-  "$id":                        "https://schemas.mpai.community/PGM1/V1.0/data/PCPrompt.json",
+  "$id":                        "https://services.mpai.community/schemas/PGM1/V1.0/data/PCPrompt.json",
   "title":                      "PC Prompt V1.0",
   "description":                "The structured prompt that Prompt Creation submits to Basic Knowledge to open the Model Context Protocol session. It carries the representation of the scene context, of the Intent of the User, of the resolved referents, of the constraints of the Goal and of the expressive configuration of the A-User and, when A-User Control so requires, the Action context that Basic Knowledge needs to produce Actions and Process Actions.",
   "type":                       "object",
@@ -13,11 +13,11 @@
     "UEnvironment":             { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                { "type": "string", "description": "Identifier of the A-User session." },
     "PCPromptID":               { "type": "string", "description": "Identifier of this instance." },
-    "PCPromptTime":             { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "PCPromptTime":             { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "DialogID":                 { "type": "string", "description": "Identifier of the dialogue (the Model Context Protocol session) that the PC Prompt opens." },
     "Prompt":                   { "type": "string", "description": "The prompt, in natural language." },
-    "SceneContext":             { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/ContextDescriptors.json", "description": "The scene context, as given by the Context Descriptors." },
-    "Intent":                   { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/Intent.json", "description": "The Intent of the User." },
+    "SceneContext":             { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/ContextDescriptors.json", "description": "The scene context, as given by the Context Descriptors." },
+    "Intent":                   { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Intent.json", "description": "The Intent of the User." },
     "Propositions":             { "type": "array", "description": "Propositions linking subjects, predicates and objects with their spatial and temporal context.", "items": { "type": "object", "additionalProperties": false, "required": [ "Subject", "Predicate" ], "properties": {
       "Subject":                { "type": "string" },
       "Predicate":              { "type": "string" },
@@ -47,8 +47,8 @@
       "Rules":                  { "type": "array", "items": { "type": "string" }, "description": "Rules of the M-Instance that apply." },
       "Affordances":            { "type": "array", "items": { "type": "string" }, "description": "Affordances of the Space, obtained from Domain Access." },
       "Items":                  { "type": "array", "items": { "type": "string" }, "description": "Identifiers of the Items of the Space that may be the Target of a Communicative Function." },
-      "Functions":              { "type": "array", "items": { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json#/$defs/FunctionName" }, "description": "The Communicative Functions that the Persona of the A-User can perform." },
-      "Behaviours":             { "type": "array", "items": { "$ref": "https://schemas.mpai.community/PGM1/V1.0/data/CommunicativeFunctions.json#/$defs/BehaviourName" }, "description": "The Behaviours that the Persona of the A-User can perform (needed for a Level 2 Final Response)." } } },
+      "Functions":              { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json#/$defs/FunctionName" }, "description": "The Communicative Functions that the Persona of the A-User can perform." },
+      "Behaviours":             { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/CommunicativeFunctions.json#/$defs/BehaviourName" }, "description": "The Behaviours that the Persona of the A-User can perform (needed for a Level 2 Final Response)." } } },
 
-    "DataXMData":               { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } } }

@@ -1,5 +1,5 @@
 { "$schema":                        "https://json-schema.org/draft/2020-12/schema",
-  "$id":                            "https://schemas.mpai.community/CAV2/V2.0/data/EgoRemoteAMSMessage.json",
+  "$id":                            "https://services.mpai.community/schemas/CAV2/V2.0/data/EgoRemoteAMSMessage.json",
   "title":                          "Ego Remote AMS Message V2.0",
   "type":                           "object",
   "additionalProperties":           false,
@@ -10,9 +10,9 @@
     "MInstanceID":                  { "type": "string", "description": "Identifier of the M-Instance (Virtual Space) associated with this Ego-Remote AMS Message." },
     "UEnvironmentID":               { "type": "string", "description": "Identifier of the U-Environment (Real Space) associated with this Ego-Remote AMS Message." },
     "EgoRemoteAMSMessageID":        { "type": "string", "description": "Unique identifier of this Ego-Remote AMS Message instance." },
-    "EgoRemoteAMSMessageTime":      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time this Ego-Remote AMS Message was produced." },
+    "EgoRemoteAMSMessageTime":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time this Ego-Remote AMS Message was produced." },
 
-    "EgoRemoteAMSMessageSpaceTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this Ego-Remote AMS Message applies." },
+    "EgoRemoteAMSMessageSpaceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this Ego-Remote AMS Message applies." },
 
     "CAVIdentifier":                { "type": "string", "description": "Identifier of the CAV sending this message." },
     "SenderKind":                   { "type": "string", "enum": [ "Vehicle", "Roadside Unit", "Other" ], "default": "Vehicle", "description": "Kind of the sender of this message. If absent, Vehicle." },
@@ -25,7 +25,7 @@
                                     { "$ref": "#/$defs/ReceiverInfoMessage" } ],
                                       "description": "One of the five message types exchanged between Ego and Remote AMS." },
 
-    "DataXMData":                   { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":                   { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                       "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Ego-Remote AMS Message in a trusted data exchange context." },
     "DescrMetadata":                { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Ego-Remote AMS Message (plain text, max 2048 characters)." } },
 
@@ -33,18 +33,18 @@
 
     "RequestMessage":               { "type": "object", "additionalProperties": false, "required": [ "EgoCAVID", "ULocation" ], "properties": {
       "EgoCAVID":                   { "type": "string", "description": "Identifier of the Ego CAV sending the request." },
-      "ULocation":                  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/LocationObject.json",
+      "ULocation":                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/LocationObject.json",
                                       "description": "Specification of the portion of the Remote CAV's Environment to be provided." } } },
 
     "SenderInfoMessage":            { "type": "object", "additionalProperties": false, "required": [ "EgoCAVID", "Trajectory" ], "properties": {
       "EgoCAVID":                   { "type": "string", "description": "Identifier of the Ego CAV." },
-      "Trajectory":                 { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/Trajectory.json", "description": "Trajectory the Ego CAV intends to adopt." } } },
+      "Trajectory":                 { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/Trajectory.json", "description": "Trajectory the Ego CAV intends to adopt." } } },
 
     "AMSAlertMessage":              { "type": "object", "additionalProperties": false, "required": [ "EgoCAVID", "AMSAlertID" ], "properties": {
       "EgoCAVID":                   { "type": "string", "description": "Identifier of the Ego CAV sending the alert." },
-      "AMSAlertID":                 { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/AMSAlertMessageIDs.json", "description": "Alert type: one of Ambulance, Police, Authority, Health, Evacuation." },
-      "CAVState":                   { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/CAVState.json", "description": "Appropriate subset of the CAV State." },
-      "RoadState":                  { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/RoadState.json", "description": "Appropriate subset of the Road State." },
+      "AMSAlertID":                 { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/AMSAlertMessageIDs.json", "description": "Alert type: one of Ambulance, Police, Authority, Health, Evacuation." },
+      "CAVState":                   { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/CAVState.json", "description": "Appropriate subset of the CAV State." },
+      "RoadState":                  { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/RoadState.json", "description": "Appropriate subset of the Road State." },
       "PriorityRequest":            { "type": "object", "additionalProperties": false, "required": [ "Siren", "Lights", "RightOfWay" ],
                                       "description": "Request of an Ambulance or Police alert to the receivers. Present only if AMSAlertID is Ambulance or Police. Honoured only if the message is signed by an authorised sender (DataXMData).", "properties": {
         "Siren":                    { "type": "boolean", "description": "Whether the siren of the sender is on." },
@@ -55,7 +55,7 @@
 
     "ResponseMessage":              { "type": "object", "additionalProperties": false, "required": [ "RemoteCAVID", "RemoteFED" ], "properties": {
       "RemoteCAVID":                { "type": "string", "description": "Identifier of the Remote CAV providing the response." },
-      "RemoteFED":                  { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/FullEnvironmentDescriptors.json",
+      "RemoteFED":                  { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/FullEnvironmentDescriptors.json",
                                       "description": "Subset of the Remote CAV's Full Environment Descriptors relevant to the requested U-Location." } } },
 
     "ReceiverInfoMessage":          { "type": "object", "additionalProperties": false, "required": [ "EgoCAVID", "AcceptReject" ], "properties": {

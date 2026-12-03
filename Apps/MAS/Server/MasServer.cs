@@ -234,6 +234,13 @@ public sealed class MasServer
                 return;
             }
 
+            // THALIA'S ACCOUNTS AND THE PERSON'S PRIVATE STORAGE (N-66): /Account/..., /Private/... - over https only.
+            if (segs.Length >= 1 && segs[0] is "Account" or "Private" && Accounts is not null)
+            {
+                await AccountRoutes(ctx, method, segs);
+                return;
+            }
+
             // GET /Status - how many clients are active now, the caller included
             if (method == "GET" && segs.Length == 1 && segs[0] == "Status")
             {
@@ -937,6 +944,67 @@ public sealed class MasServer
             ".svg"  => "image/svg+xml",
             _       => "application/octet-stream"
         };
+
+    // ---- THALIA'S ACCOUNTS (N-66) ---------------------------------------------------------------------------------------------------------------------------------------------
+    // The accounts of the people who use Thalia, and their private storage; none unless the Service is given them.
+    public ThaliaAccounts? Accounts { get; init; }
+    public PrivateStorage? Private { get; init; }
+
+    // POST /Account/Register {Email, Password}; /Account/Confirm {Email, Code}; /Account/Login {Email, Password} -> {Token}; /Account/Logout (MPAI-Session);
+    // /Account/Recover {Email}; /Account/Reset {Email, Code, Password}; /Account/AskUnlock {Email}; /Account/Unlock {Code}.
+    // GET /Private (MPAI-Session): what is kept for the person; DELETE /Private/{App}[/{Key}]: the person deletes it.
+    // Only over https - the local Service too: an email and a password never travel in clear. The guesser who waits is the address that asks.
+    private async Task AccountRoutes(HttpContext ctx, string method, string[] segs)
+    {
+        static string Json(object o) => System.Text.Json.JsonSerializer.Serialize(o);
+        if (!ctx.Request.IsHttps) { await Write(ctx, 403, "application/json", Json(new { Ok = false, Message = "Accounts are reached over https only." })); return; }
+        var accounts = Accounts!;
+        var guesser = ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        var session = accounts.SessionOf(ctx.Request.Headers["MPAI-Session"].ToString() is { Length: > 0 } t ? t : null);
+        if (segs[0] == "Private")
+        {
+            if (session is null || Private is null) { await Write(ctx, 401, "application/json", Json(new { Ok = false, Message = "Enter with your email and password first." })); return; }
+            if (method == "GET" && segs.Length == 1)
+            {
+                var kept = Private.List(session.Email);
+                await Write(ctx, 200, "application/json", Json(new { Ok = true, UsedBytes = Private.Used(session.Email), QuotaBytes = PrivateStorage.Quota, Kept = kept.Select(k => new { k.App, k.Key, k.Bytes }) }));
+                return;
+            }
+            if (method == "DELETE" && segs.Length is 2 or 3)
+            {
+                bool done;
+                try { done = Private.Delete(segs[1], session.Email, segs.Length == 3 ? segs[2] : null); }
+                catch (ArgumentException e) { await Write(ctx, 400, "application/json", Json(new { Ok = false, e.Message })); return; }
+                await Write(ctx, done ? 200 : 404, "application/json", Json(new { Ok = done, Message = done ? "Deleted." : "Nothing of that is kept." }));
+                return;
+            }
+            await Write(ctx, 405, "application/json", Json(new { Ok = false, Message = "Not a route of the private storage." }));
+            return;
+        }
+        if (method != "POST" || segs.Length != 2) { await Write(ctx, 405, "application/json", Json(new { Ok = false, Message = "Not a route of the accounts." })); return; }
+        JsonNode? body = null;
+        try { body = await JsonNode.ParseAsync(ctx.Request.Body); } catch (System.Text.Json.JsonException) { }
+        string F(string name) => (string?)body?[name] ?? "";
+        (bool Ok, string Message) r;
+        switch (segs[1])
+        {
+            case "Register": r = accounts.Register(F("Email"), F("Password")); break;
+            case "Confirm": r = accounts.Confirm(F("Email"), F("Code")); break;
+            case "Recover": r = accounts.Recover(F("Email")); break;
+            case "Reset": r = accounts.Reset(F("Email"), F("Code"), F("Password")); break;
+            case "AskUnlock": r = accounts.AskUnlock(F("Email"), guesser); break;
+            case "Unlock": r = accounts.Unlock(guesser, F("Code")); break;
+            case "Logout":
+                if (ctx.Request.Headers["MPAI-Session"].ToString() is { Length: > 0 } tok) accounts.Logout(tok);
+                r = (true, "Goodbye."); break;
+            case "Login":
+                var (token, message, wait) = accounts.Login(F("Email"), F("Password"), guesser);
+                await Write(ctx, token is null ? 401 : 200, "application/json", Json(new { Ok = token is not null, Message = message, Token = token, WaitSeconds = wait is { } w ? (int?)Math.Ceiling(w.TotalSeconds) : null }));
+                return;
+            default: await Write(ctx, 404, "application/json", Json(new { Ok = false, Message = "Not a route of the accounts." })); return;
+        }
+        await Write(ctx, r.Ok ? 200 : 400, "application/json", Json(new { r.Ok, r.Message }));
+    }
 
     private static async Task Write(
         HttpContext ctx, int status, string contentType, string body)

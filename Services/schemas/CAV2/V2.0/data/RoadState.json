@@ -1,5 +1,5 @@
 { "$schema":                        "https://json-schema.org/draft/2020-12/schema",
-  "$id":                            "https://schemas.mpai.community/CAV2/V2.0/data/RoadState.json",
+  "$id":                            "https://services.mpai.community/schemas/CAV2/V2.0/data/RoadState.json",
   "title":                          "Road State V2.0",
   "type":                           "object",
   "additionalProperties":           false,
@@ -9,17 +9,17 @@
     "Header":                       { "type": "string", "const": "CAV-RDS-V2.0", "description": "Road State Header – Standard CAV-RDS-Vx.y" },
     "MInstanceID":                  { "type": "string", "description": "Identifier of the M-Instance (Virtual Space) associated with this Road State." },
     "UEnvironmentID":               { "type": "string", "description": "Identifier of the U-Environment (Real Space) associated with this Road State." },
-    "RoadStateID":                  { "type": "string", "description": "Unique identifier of this Road State instance." }, "RoadStateTime":                { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json",
+    "RoadStateID":                  { "type": "string", "description": "Unique identifier of this Road State instance." }, "RoadStateTime":                { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json",
                                       "description": "Time this Road State was produced." },
 
-    "RoadStateSpaceTime":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this Road State applies." },
+    "RoadStateSpaceTime":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this Road State applies." },
 
     "CAVID":                        { "type": "string", "description": "Identifier of the CAV producing this Road State." },
-    "Segment":                      { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/Road.json#/$defs/SegmentID",
+    "Segment":                      { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/Road.json#/$defs/SegmentID",
                                       "description": "Identifier of the road segment to which this Road State applies." },
     "RoadAttributes":               { "$ref": "#/$defs/RoadAttributes", "description": "Static or slowly varying attributes of the road segment." },
     "SurfaceCondition":             { "$ref": "#/$defs/SurfaceCondition", "description": "Current condition of the road surface." },
-    "WeatherData":                  { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/WeatherData.json", "description": "Weather information relevant to driving." },
+    "WeatherData":                  { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/WeatherData.json", "description": "Weather information relevant to driving." },
     "Hazard":                       { "type": "array", "items": { "$ref": "#/$defs/Hazard" }, "description": "Hazards present on or near the road segment." },
     "DynamicRoadGeometry":          { "$ref": "#/$defs/DynamicRoadGeometry", "description": "Temporary modifications to the road geometry." },
     "TrafficFlow":                  { "$ref": "#/$defs/TrafficFlow", "description": "Traffic flow information for the road segment." },
@@ -28,7 +28,7 @@
     "FusionMetadata":               { "$ref": "#/$defs/FusionMetadata", "description": "Information describing the fusion of multiple sources." },
     "Predictions":                  { "$ref": "#/$defs/Predictions", "description": "Predicted evolution of traffic, weather, and hazards." },
 
-    "DataXMData":                   { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":                   { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                       "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Road State in a trusted data exchange context." },
     "DescrMetadata":                { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Road State (plain text, max 2048 characters)." } },
 
@@ -53,7 +53,7 @@
       "HazardType":                 { "type": "string", "enum": [ "pothole", "debris", "animal", "fallen_tree",
                                       "flooding", "obstruction", "ice_patch", "other" ],
                                       "description": "Type of hazard." },
-      "Location":                   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json",
+      "Location":                   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json",
                                       "description": "Location of the hazard." },
       "Severity":                   { "type": "integer", "minimum": 0, "maximum": 3, "description": "Severity level of the hazard [0..3]." },
       "SpatialExtent":              { "type": "number", "minimum": 0, "description": "Spatial extent of the hazard (metres)." },
@@ -100,22 +100,22 @@
     "Predictions":                  { "type": "object", "additionalProperties": false, "properties": {
       "Confidence": { "type": "number", "minimum": 0, "maximum": 1, "description": "How likely it is that the Predictions come true." },
       "TrafficFlowForecast":        { "type": "array", "items": { "$ref": "#/$defs/TrafficFlow" }, "description": "Forecasted traffic flow states." },
-      "WeatherEvolution":           { "type": "array", "items": { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/WeatherData.json" }, "description": "Forecasted weather evolution." },
+      "WeatherEvolution":           { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/WeatherData.json" }, "description": "Forecasted weather evolution." },
       "HazardPropagation":          { "type": "array", "items": { "$ref": "#/$defs/Hazard" }, "description": "Predicted hazard propagation." } } },
 
-    "Polyline":                     { "type": "array", "items": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json" },
+    "Polyline":                     { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json" },
                                       "description": "Sequence of Points of View defining a polyline." },
 
     "Sign":                         { "type": "object", "additionalProperties": false, "properties": {
       "Confidence": { "type": "number", "minimum": 0, "maximum": 1, "description": "How likely it is that the Sign is there and of the stated Type." },
       "Type":                       { "type": "string", "description": "Type of road sign." },
-      "Location":                   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json", "description": "Location of the road sign." } } },
+      "Location":                   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json", "description": "Location of the road sign." } } },
 
     "DetectedObject":               { "type": "object", "additionalProperties": false, "properties": {
       "Confidence": { "type": "number", "minimum": 0, "maximum": 1, "description": "How likely it is that the Object exists and is of the stated Class, at the stated Pose." },
       "ID":                         { "type": "string", "description": "Identifier of the detected object." },
       "Class":                      { "type": "string", "description": "Classification of the detected object." },
-      "Pose":                       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json", "description": "Pose of the detected object." },
+      "Pose":                       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json", "description": "Pose of the detected object." },
       "Velocity":                   { "type": "number", "description": "Velocity of the detected object (m/s)." } } },
 
     "GridMap":                      { "type": "object", "additionalProperties": false, "properties": {
@@ -124,4 +124,4 @@
       "Height":                     { "type": "integer", "description": "Number of rows in the grid." },
       "Data":                       { "type": "array", "items": { "type": "number" }, "description": "Grid cell values, row-major order." } } },
 
-    "Trajectory":                   { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/Trajectory.json" } } }
+    "Trajectory":                   { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/Trajectory.json" } } }

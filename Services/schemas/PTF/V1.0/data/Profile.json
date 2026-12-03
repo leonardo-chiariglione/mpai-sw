@@ -1,5 +1,5 @@
 { "$schema":                         "https://json-schema.org/draft/2020-12/schema",
-  "$id":                             "https://schemas.mpai.community/PTF/V1.0/data/Profile.json",
+  "$id":                             "https://services.mpai.community/schemas/PTF/V1.0/data/Profile.json",
   "title":                           "Profile V1.0",
   "description":                     "Profiles defining subsets and usage of the PTF trust framework.",
   "type":                            "object",
@@ -12,7 +12,7 @@
     "MInstanceID":                   { "type": "string" },
     "UEnvironmentID":                { "type": "string" },
     "ProfileID":                     { "type": "string", "description": "Identifier of the Profile." },
-    "ProfileTime":                   { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json", "description": "Time at which the Profile was defined or last updated." },
+    "ProfileTime":                   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json", "description": "Time at which the Profile was defined or last updated." },
     "ProfileType":                   { "type": "string", "enum": [ "DeploymentProfile", "CapabilityProfile", "VerificationProfile", "PolicyProfile" ],
                                        "description": "Type of Profile defined in this object." },
 
@@ -23,10 +23,10 @@
       "RequiredCredentials":         { "type": "array", "description": "Required credential types for interoperable trust establishment.", "items": { "type": "string" } },
       "RequiredEvidence":            { "type": "array", "description": "Required evidence types (e.g., attestation, freshness).", "items": { "type": "string" } },
       "RequiredAlgorithms":          { "type": "object", "additionalProperties": false, "properties": {
-        "SignatureAlgorithms":       { "type": "array", "items": { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature" },
+        "SignatureAlgorithms":       { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature" },
                                        "description": "Required or allowed signature algorithms." },
 
-        "HashAlgorithms":            { "type": "array", "items": { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
+        "HashAlgorithms":            { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
                                        "description": "Required or allowed hash algorithms." } } },
 
       "RequiredPolicies":            { "type": "array", "description": "Required policy bindings or policy identifiers.", "items": { "type": "string" } },
@@ -39,10 +39,10 @@
       "SupportedCredentials":        { "type": "array", "description": "Supported credential types.", "items": { "type": "string" } },
       "SupportedEvidence":           { "type": "array", "description": "Supported evidence types.", "items": { "type": "string" } },
       "SupportedAlgorithms":         { "type": "object", "additionalProperties": false, "properties": {
-        "SignatureAlgorithms":       { "type": "array", "items": { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature" },
+        "SignatureAlgorithms":       { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature" },
                                        "description": "Supported signature algorithms." },
 
-        "HashAlgorithms":            { "type": "array", "items": { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
+        "HashAlgorithms":            { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
                                        "description": "Supported hash algorithms." } } },
 
       "SupportedPolicies":           { "type": "array", "description": "Supported policy identifiers or classes.", "items": { "type": "string" } },
@@ -61,10 +61,10 @@
       "Description":                 { "type": "string", "description": "Description of policy constraints and trust model." },
       "RequiredTrustAnchors":        { "type": "array", "description": "Required or allowed trust anchors.", "items": { "type": "string" } },
       "RequiredAlgorithms":          { "type": "object", "additionalProperties": false, "properties": {
-        "SignatureAlgorithms":       { "type": "array", "items": { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature" },
+        "SignatureAlgorithms":       { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Signature" },
                                        "description": "Required or allowed signature algorithms." },
 
-        "HashAlgorithms":            { "type": "array", "items": { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
+        "HashAlgorithms":            { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/SecurityAlgorithmTaxonomy.json#/properties/Hash" },
                                        "description": "Required or allowed hash algorithms." } } },
 
       "RequiredEvidence":            { "type": "array", "description": "Required evidence types.", "items": { "type": "string" } },
@@ -75,7 +75,7 @@
 
       "RequiredPolicies":            { "type": "array", "description": "Required policy identifiers or classes.", "items": { "type": "string" } } } },
 
-    "DataXMData":                    { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                    { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                 { "type": "string", "maxLength": 2048 } },
   "oneOf":                           [ { "required": [ "DeploymentProfile" ], "properties": {
     "ProfileType":                   { "const": "DeploymentProfile" },

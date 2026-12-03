@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/OSD/V1.5/data/RangeConstraints.json",
+  "$id":                    "https://services.mpai.community/schemas/OSD/V1.5/data/RangeConstraints.json",
   "title":                  "Range Constraints V1.5",
   "description":            "Constraint on the spatial interpretation of a Spatial Cue by limiting the allowable distance, directional displacement or semantic range relative to a spatial anchor.",
   "type":                   "object",
@@ -23,5 +23,5 @@
 
       "KeywordRange":       { "type": "string", "enum": [ "near", "far", "inside", "outside", "left", "right", "front", "back", "up", "down" ], "description": "Semantic spatial constraint." } } },
 
-    "Trace":                { "$ref": "https://schemas.mpai.community/AIF/V3.0/data/Trace.json", "description": "AIF trace object indicating AIM instance and timestamp of production." },
+    "Trace":                { "$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/Trace.json", "description": "AIF trace object indicating AIM instance and timestamp of production." },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }

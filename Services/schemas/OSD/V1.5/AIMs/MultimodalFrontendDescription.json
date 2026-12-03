@@ -1,8 +1,8 @@
 { "$schema":          "https://json-schema.org/draft/2020-12/schema",
 
-  "$comment":         "https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json",
+  "$comment":         "https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json",
 
-  "$id":              "https://schemas.mpai.community/OSD/V1.5/AIMs/MultimodalFrontendDescription.json",
+  "$id":              "https://services.mpai.community/schemas/OSD/V1.5/AIMs/MultimodalFrontendDescription.json",
 
   "title":            "Multimodal Frontend Description V1.5",
 

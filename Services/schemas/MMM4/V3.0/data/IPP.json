@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMM4/V3.0/data/IPP.json",
+  "$id":                      "https://services.mpai.community/schemas/MMM4/V3.0/data/IPP.json",
   "title":                    "IPP V3.0",
   "type":                     "object",
   "properties":               {
@@ -8,7 +8,7 @@
     "MInstanceID":            { "type": "string" },
     "MEnvironmentID":         { "type": "string" },
     "IPPID":                  { "type": "string" },
-    "IPPTime":                { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "IPPTime":                { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "IPPData":                { "type": "array", "items": { "type": "object", "properties": {
 
@@ -16,7 +16,7 @@
       "ResponseID":           { "type": "string" },
       "SourceProcessID":      { "type": "string" },
 
-      "ProcessAction":        { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json" },
+      "ProcessAction":        { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json" },
 
       "ResolutionServiceID":  { "type": "string" },
       "DestinationProcessID": { "type": "string" },
@@ -25,7 +25,7 @@
                               { "type": "object", "properties": { "Ack": { "type": "string" } } },
                               { "type": "object", "properties": { "Err": { "type": "string" } } } ] } } } } },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }
 
 

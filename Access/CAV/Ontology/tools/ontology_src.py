@@ -11,9 +11,9 @@
 SOURCES = {
  "CAVDEF":  {"Title": "MPAI CAV-TEC V2.0 - Definitions (Table 1, Terms and Definitions)", "URL": "https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/",
              "Version": "V2.0", "Licence": "MPAI (the standard of MPAI itself): used and republished by MPAI", "Use": "copied", "Read": "2026-11-29 online"},
- "CAVSCH":  {"Title": "MPAI CAV-TEC V2.0 - Data Type schemas", "URL": "https://schemas.mpai.community/CAV2/V2.0/data/ (local copy D:\\AI\\Services\\schemas\\CAV2\\V2.0\\data)",
+ "CAVSCH":  {"Title": "MPAI CAV-TEC V2.0 - Data Type schemas", "URL": "https://services.mpai.community/schemas/CAV2/V2.0/data/ (local copy D:\\AI\\Services\\schemas\\CAV2\\V2.0\\data)",
              "Version": "V2.0", "Licence": "MPAI: used and republished by MPAI", "Use": "copied", "Read": "2026-11-29 repository"},
- "OSD":     {"Title": "MPAI OSD V1.5 - Data Type schemas", "URL": "https://schemas.mpai.community/OSD/V1.5/data/ (local copy D:\\AI\\Services\\schemas\\OSD\\V1.5\\data)",
+ "OSD":     {"Title": "MPAI OSD V1.5 - Data Type schemas", "URL": "https://services.mpai.community/schemas/OSD/V1.5/data/ (local copy D:\\AI\\Services\\schemas\\OSD\\V1.5\\data)",
              "Version": "V1.5", "Licence": "MPAI: used and republished by MPAI", "Use": "copied", "Read": "2026-11-29 repository"},
  "DKN36":   {"Title": "CAV Domain Type knowledge (MMC-DKN-V2.5, 36 items)", "URL": "D:\\AI\\Apps\\CAV\\CAO\\Access\\CavTecDomainKnowledge.json",
              "Version": "as deployed 2026-11-28", "Licence": "MPAI", "Use": "copied (its passenger words are MPAI choices made 2026-11-27/28)", "Read": "2026-11-29 repository"},

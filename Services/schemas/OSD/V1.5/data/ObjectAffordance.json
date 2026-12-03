@@ -1,5 +1,5 @@
 { "$schema":                     "https://json-schema.org/draft/2020-12/schema",
-  "$id":                         "https://schemas.mpai.community/OSD/V1.5/data/ObjectAffordance.json",
+  "$id":                         "https://services.mpai.community/schemas/OSD/V1.5/data/ObjectAffordance.json",
   "title":                       "Object Affordance V1.5",
   "description":                 "What interactions are feasible for objects in a scene, under stated roles, policies, constraints and contexts, with confidence, compliance and optional fallback strategies.",
   "type":                        "object",
@@ -13,19 +13,19 @@
     "UEnvironmentID":            { "type": "string", "description": "ID of the Real Space the Object Affordance refers to." },
     "ObjectAffordanceID":        { "type": "string", "description": "Identifier of this Object Affordance entry." },
     "BasicDescriptors":          { "type": "object", "additionalProperties": false, "description": "References to basic scene descriptors and the time interval of enhancer validity.", "properties": {
-      "BVSIDOrBVS":              { "oneOf": [ { "type": "string" }, { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/BasicVisualSceneDescriptors.json" } ],
+      "BVSIDOrBVS":              { "oneOf": [ { "type": "string" }, { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicVisualSceneDescriptors.json" } ],
                                    "description": "Either an ID (string) or an embedded Basic Visual Scene Descriptors object." },
 
-      "BASDIDOrBAS":             { "oneOf": [ { "type": "string" }, { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/BasicAudioSceneDescriptors.json" } ],
+      "BASDIDOrBAS":             { "oneOf": [ { "type": "string" }, { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicAudioSceneDescriptors.json" } ],
                                    "description": "Either an ID (string) or an embedded Basic Audio Scene Descriptors object." },
 
-      "EnhancersTime":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/TimeExpression.json",
+      "EnhancersTime":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/TimeExpression.json",
                                    "description": "Time Expression specifying the interval when the Scene Enhancer is applicable." } } },
 
     "SceneEnhancerData":         { "type": "object", "additionalProperties": false, "required": [ "Scope" ], "description": "Affordance enhancer data applied to the scene at a declared scope and context.", "properties": {
       "Scope":                   { "type": "string", "enum": [ "global", "object", "zone" ], "description": "Enhancer scope." },
       "ObjectID":                { "type": "string", "description": "Identifier of the target object (required when Scope = object)." },
-      "LocIDOrLoc":              { "type": "array", "items": { "oneOf": [ { "type": "string" }, { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/LocationObject.json" } ] },
+      "LocIDOrLoc":              { "type": "array", "items": { "oneOf": [ { "type": "string" }, { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/LocationObject.json" } ] },
                                    "description": "Array of ID (string) or embedded LocationObject entries for object referencing." },
 
       "Roles":                   { "type": "array", "description": "Roles defining actor/viewpoint and authority context for the enhancer.", "items": { "type": "object", "additionalProperties": false, "properties": {
@@ -35,8 +35,8 @@
         "Affiliation":           { "type": "string", "description": "Role affiliation (e.g., team, organisation, group, or platform)." },
         "RoleConfidence":        { "type": "number", "minimum": 0, "maximum": 1, "description": "Confidence associated with the role attribution." } } } },
 
-      "Rights":                  { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Rights.json", "description": "Rights relevant to the enhancer context." },
-      "Rule":                    { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/Rules.json", "description": "Reference to an MMM4 Rule specifying behaviour/policy constraints." },
+      "Rights":                  { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rights.json", "description": "Rights relevant to the enhancer context." },
+      "Rule":                    { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/Rules.json", "description": "Reference to an MMM4 Rule specifying behaviour/policy constraints." },
       "ComplianceStatus":        { "type": "string", "enum": [ "compliant", "violating", "unknown" ], "description": "Compliance evaluation result: compliant, violating, or unknown." },
       "RequiredDelegation":      { "type": "boolean", "description": "Whether delegation is required for the enhancer to be effective." },
       "Events":                  { "type": "array", "description": "Event descriptors that may trigger or qualify the enhancer.", "items": { "type": "object", "additionalProperties": false, "properties": {
@@ -54,9 +54,9 @@
         "ZoneID":                { "type": "string", "description": "Zone identifier (required when Scope = zone)." } } },
 
       "Constraints":             { "type": "object", "additionalProperties": false, "description": "Geometric/sensory constraints restricting enhancer applicability.", "properties": {
-        "ReachableFrom":         { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json", "description": "Point of View from which the target must be reachable." },
-        "VisibleFrom":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json", "description": "Point of View from which the target must be visible." },
-        "AudibleFrom":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json", "description": "Point of View from which the target must be audible." },
+        "ReachableFrom":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json", "description": "Point of View from which the target must be reachable." },
+        "VisibleFrom":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json", "description": "Point of View from which the target must be visible." },
+        "AudibleFrom":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json", "description": "Point of View from which the target must be audible." },
         "ExcludeOccluded":       { "type": "boolean", "description": "If true, the enhancer is inapplicable when the target is occluded." },
         "DistanceLimitM":        { "type": "number", "minimum": 0, "description": "Maximum allowed distance (metres) for enhancer validity." },
         "SoundPressureLimitDB":  { "type": "number", "description": "Maximum allowed sound pressure level (dB) for enhancer validity." } } },
@@ -113,7 +113,7 @@
       "Justifications":          { "type": "array", "items": { "type": "string", "format": "uri" },
                                    "description": "URIs pointing to evidence, rationales, or audit material that justify the enhancer settings." } } },
 
-    "DataXMData":                { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":                { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                    "description": "Metadata optionally used for regulated exchange of Object Affordance information." },
 
     "DescrMetadata":             { "type": "string", "maxLength": 2048 } },

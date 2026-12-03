@@ -1,0 +1,341 @@
+> mode text
+  (mode: text)
+> load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+  HEARD:  
+  ANSWER: I put violin at the centre. Drag it, or tell me where.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180, no room
+  (6.0 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+  HEARD:  
+  ANSWER: I put speech1 at the centre. Drag it, or tell me where. To translate it, say: translate speech1 into French.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, no room
+  (5.3 s)
+  SPOKEN: no
+  PASS
+> wait 3
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (0, 0, 0); in the scene speech1 (0, 0, 0).
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, no room
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say make a room 6 by 4 metres
+  HEARD:  make a room 6 by 4 metres
+  ANSWER: Done: built the room.
+  STATUS: Ready.
+  SCENE:  violin at 0, 0, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say put violin at x 1 y 2
+  HEARD:  put violin at x 1 y 2
+  ANSWER: Done: updated violin.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at 0, 0, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say put speech1 at x -1 y 2
+  HEARD:  put speech1 at x -1 y 2
+  ANSWER: Done: updated speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.6 s)
+  SPOKEN: no
+  PASS
+> say what is in the scene
+  HEARD:  what is in the scene
+  ANSWER: In the scene violin (1, 2, 0); in the scene speech1 (-1, 2, 0).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say give the properties of violin
+  HEARD:  give the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say give the properties of speech1
+  HEARD:  give the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say give me the properties of violin
+  HEARD:  give me the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say give me the properties of speech1
+  HEARD:  give me the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.3 s)
+  SPOKEN: no
+  PASS
+> say give all the properties of violin
+  HEARD:  give all the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say give all the properties of speech1
+  HEARD:  give all the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say give me all the properties of violin
+  HEARD:  give me all the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say give me all the properties of speech1
+  HEARD:  give me all the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say list the properties of violin
+  HEARD:  list the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say list the properties of speech1
+  HEARD:  list the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say list all the properties of violin
+  HEARD:  list all the properties of violin
+  ANSWER: In the scene speech1 (-1, 2, 0); in the scene violin (1, 2, 0).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say list all the properties of speech1
+  HEARD:  list all the properties of speech1
+  ANSWER: In the scene speech1 (-1, 2, 0); in the scene violin (1, 2, 0).
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+> say show the properties of violin
+  HEARD:  show the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say show the properties of speech1
+  HEARD:  show the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say show me the properties of violin
+  HEARD:  show me the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say show me the properties of speech1
+  HEARD:  show me the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say show all the properties of violin
+  HEARD:  show all the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say show all the properties of speech1
+  HEARD:  show all the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say show me all the properties of violin
+  HEARD:  show me all the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say show me all the properties of speech1
+  HEARD:  show me all the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say tell me all the properties of violin
+  HEARD:  tell me all the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say tell me all the properties of speech1
+  HEARD:  tell me all the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say what are all the properties of violin
+  HEARD:  what are all the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.8 s)
+  SPOKEN: no
+  PASS
+> say what are all the properties of speech1
+  HEARD:  what are all the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say display the properties of violin
+  HEARD:  display the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say display the properties of speech1
+  HEARD:  display the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.9 s)
+  SPOKEN: no
+  PASS
+> say what are the properties of violin
+  HEARD:  what are the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say what are the properties of speech1
+  HEARD:  what are the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say tell me the properties of violin
+  HEARD:  tell me the properties of violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (3.0 s)
+  SPOKEN: no
+  PASS
+> say tell me the properties of speech1
+  HEARD:  tell me the properties of speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say describe violin
+  HEARD:  describe violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say describe speech1
+  HEARD:  describe speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say give the properties of the sound violin
+  HEARD:  give the properties of the sound violin
+  ANSWER: violin: position: (1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: violin loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say give the properties of the speech speech1
+  HEARD:  give the properties of the speech speech1
+  ANSWER: speech1: position: (-1, 2, 0) m orientation: (0, 0, 180) starts at: not set ends at: not set level: not set name: speech1 loudness of its Acoustic Profile: not set frequency range: not set sounding: not set parent: not set
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.8 s)
+  SPOKEN: no
+  PASS
+> say give the properties of pluto
+  HEARD:  give the properties of pluto
+  ANSWER: There is no sound called pluto. The sounds in the scene are: violin, speech1.
+  STATUS: Ready.
+  SCENE:  violin at 1, 2, 0, facing 180; speech1 at -1, 2, 0, facing 180, room 6 x 4 m, ceiling 2.5 m
+  (2.7 s)
+  SPOKEN: no
+  PASS
+ALL PASS

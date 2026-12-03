@@ -1,15 +1,15 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMM4/V3.0/data/MInstance.json",
+  "$id":                      "https://services.mpai.community/schemas/MMM4/V3.0/data/MInstance.json",
   "title":                    "MInstance V3.0", "type": "object", "properties": {
 
     "Header":                 { "type": "string", "const": "MMM-MIN-V3.0" },
     "MInstanceID":            { "type": "string" },
 
-    "MCapabilities":          { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Capabilities.json" },
+    "MCapabilities":          { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Capabilities.json" },
 
     "Rules":                  { "$ref": "#/$defs/RulesOrRulesID"  },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } },
 
   "$defs":                    {
@@ -17,7 +17,7 @@
     "RulesOrRulesID":         { "type": "array", "minItems": 1, "items": { "oneOf": [
 
                               { "type": "object", "additionalProperties": false, "required": [ "Rule" ], "properties": { 
-      "Rules":                 { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Rules.json" } } },
+      "Rules":                 { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rules.json" } } },
 
                               { "type": "object", "additionalProperties": false, "required": [ "RuleID" ], "properties": { 
       "RuleID":               { "type": "string" } } } ] } } } }

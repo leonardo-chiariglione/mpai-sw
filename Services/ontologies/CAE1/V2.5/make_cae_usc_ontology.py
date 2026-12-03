@@ -29,7 +29,7 @@ EXTNAME = {'premis': 'PREMIS', 'ebucore': 'EBUCore', 'sosa': 'SOSA', 'time': 'OW
 IMPORTED = ('aif', 'osd', 'mmc')
 WEB = 'https://mpai.community/standards/mpai-cae/usc/v2-5/'
 DEF, DT, AIM = WEB + 'definitions/', WEB + 'data-types/', WEB + 'ai-modules/'
-SCH = 'https://schemas.mpai.community/CAE1/V2.5/'
+SCH = 'https://services.mpai.community/schemas/CAE1/V2.5/'
 CHOICE = 'MPAI choice'
 UCNAME = {'ARP': 'Audio Recording Preservation', 'EAE': 'Enhanced Audioconference Experience', 'EES': 'Emotion Enhanced Speech', 'SRS': 'Speech Restoration System', '': 'all'}
 

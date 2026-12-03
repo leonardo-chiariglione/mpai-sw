@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/CAV2/V2.0/data/BrakeResponse.json",
+  "$id":                      "https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeResponse.json",
   "title":                    "Brake Response V2.0",
   "type":                     "object",
   "additionalProperties":     false,
@@ -10,13 +10,13 @@
     "MInstanceID":            { "type": "string", "description": "Identifier of the M-Instance (Virtual Space) associated with this Brake Response." },
     "UEnvironmentID":         { "type": "string", "description": "Identifier of the U-Environment (Real Space) associated with this Brake Response." },
     "BrakeResponseID":        { "type": "string", "description": "Unique identifier of this Brake Response instance." },
-    "BrakeResponseTime":      { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time this Brake Response was produced." },
+    "BrakeResponseTime":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time this Brake Response was produced." },
 
-    "BrakeResponseSpaceTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this Brake Response applies." },
+    "BrakeResponseSpaceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this Brake Response applies." },
 
     "BrakeID":                { "type": "string", "description": "Identifier of the Brake producing this response." },
 
-    "BrakeState":             { "$ref": "https://schemas.mpai.community/CAV2/V2.0/data/BrakeStates.json", "description": "Operational state of the Brake (e.g., Applied, Released, Fault, Overheated)." },
+    "BrakeState":             { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/BrakeStates.json", "description": "Operational state of the Brake (e.g., Applied, Released, Fault, Overheated)." },
 
     "VelocityReached":        { "type": "number", "description": "Vehicle velocity (m/s) at BrakeResponseTime." },
 
@@ -44,6 +44,6 @@
 
     "ErrorCode":              { "type": "string", "description": "Fault or diagnostic code reported by the brake subsystem." },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json",
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                 "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Brake Response in a trusted data exchange context." },
     "DescrMetadata":          { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Brake Response (plain text, max 2048 characters)." } } }

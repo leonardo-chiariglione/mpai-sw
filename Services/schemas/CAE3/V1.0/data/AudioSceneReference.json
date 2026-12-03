@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/CAE3/V1.0/data/AudioSceneReference.json",
+  "$id":                    "https://services.mpai.community/schemas/CAE3/V1.0/data/AudioSceneReference.json",
   "title":                  "Audio Scene Reference V1.0",
   "description":            "Polynomial as an array of terms for Model.",
   "type":                   "object",
@@ -11,7 +11,7 @@
     "MInstanceID":          { "type": "string" },
     "UEnvironmentID":       { "type": "string" },
     "AudioSceneReferenceID":   { "type": "string" },
-    "AudioSceneReferenceTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "AudioSceneReferenceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "PolynomialVariable":   { "type": "string", "enum": [ "AngleSine", "AngleCosine" ] },
 
@@ -20,5 +20,5 @@
       "Exponent":           { "type": "integer", "minimum": 0, "description": "The exponent of the variable in the Term." } } } },
 
 
-    "DataXMData":           {"$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           {"$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }

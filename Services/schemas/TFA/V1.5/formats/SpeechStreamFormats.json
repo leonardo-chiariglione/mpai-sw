@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id":     "https://schemas.mpai.community/TFA/V1.5/formats/SpeechStreamFormats.json",
+  "$id":     "https://services.mpai.community/schemas/TFA/V1.5/formats/SpeechStreamFormats.json",
   "title":   "Speech Stream Formats V1.5",
   "type":    "string", "oneOf": [
     { "const": "DASH",

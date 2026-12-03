@@ -1,0 +1,130 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say apply the x acoustic profile to the scene
+say apply x acoustic profile
+say apply the acoustic profile x to the scene
+say apply acoustic profile x
+say apply x to the scene
+say save the room acoustics as x
+say save acoustics x
+say please play it on the headphones output
+say play headphones
+say please play it on the stereo speakers output
+say play stereo speakers
+say please play it on the mono output
+say play mono
+say please play it on the quad output
+say play quad
+say please play it on the 5.1 output
+say play 5.1
+say please play it on the 7.1 output
+say play 7.1
+say set the wall absorption coefficient of the wall to 0.3
+say absorption 0.3
+say set the wall diffusion coefficient of the wall to 0.3
+say diffusion 0.3
+say set the wall reverberation time of the wall to 0.8 second
+say reverberation 0.8
+say set the wall rt 30 of the wall to 2 second
+say rt 30 2
+say set the wall rt 20 of the wall to 2 second
+say rt 20 2
+say set the wall early decay time of the wall to 2 second
+say early decay time 2
+say set the wall reflection time of the wall to early 1 second and late 3 second
+say reflection time 1 3
+say set the wall doppler direct sound factor of the wall to 2
+say doppler direct sound factor 2
+say set the wall doppler indirect sound of the wall to 2
+say doppler indirect sound 2
+say remove the concrete surface from the floor west
+say remove concrete from floor
+say take the concrete surface off the floor west
+say take concrete off floor
+say set the floor west material to made of the concrete surface
+say floor concrete
+say cover the floor west with the concrete
+say cover floor with concrete
+say remove the brick surface from the floor west
+say remove brick from floor
+say take the brick surface off the floor west
+say take brick off floor
+say set the floor west material to made of the brick surface
+say floor brick
+say cover the floor west with the brick
+say cover floor with brick
+say remove the plaster surface from the floor west
+say remove plaster from floor
+say take the plaster surface off the floor west
+say take plaster off floor
+say set the floor west material to made of the plaster surface
+say floor plaster
+say cover the floor west with the plaster
+say cover floor with plaster
+say remove the glass surface from the floor west
+say remove glass from floor
+say take the glass surface off the floor west
+say take glass off floor
+say set the floor west material to made of the glass surface
+say floor glass
+say cover the floor west with the glass
+say cover floor with glass
+say remove the wood surface from the floor west
+say remove wood from floor
+say take the wood surface off the floor west
+say take wood off floor
+say set the floor west material to made of the wood surface
+say floor wood
+say cover the floor west with the wood
+say cover floor with wood
+say remove the carpet surface from the floor west
+say remove carpet from floor
+say take the carpet surface off the floor west
+say take carpet off floor
+say set the floor west material to made of the carpet surface
+say floor carpet
+say cover the floor west with the carpet
+say cover floor with carpet
+say remove the curtain surface from the floor west
+say remove curtain from floor
+say take the curtain surface off the floor west
+say take curtain off floor
+say set the floor west material to made of the curtain surface
+say floor curtain
+say cover the floor west with the curtain
+say cover floor with curtain
+say remove the foam surface from the floor west
+say remove foam from floor
+say take the foam surface off the floor west
+say take foam off floor
+say set the floor west material to made of the foam surface
+say floor foam
+say cover the floor west with the foam
+say cover floor with foam
+say set the floor west surface absorption to 90
+say floor absorption 0.3
+say remove the concrete surface from the ceiling west
+say remove concrete from ceiling
+say take the concrete surface off the ceiling west
+say take concrete off ceiling
+say set the ceiling west material to made of the concrete surface
+say ceiling concrete
+say cover the ceiling west with the concrete
+say cover ceiling with concrete
+say remove the brick surface from the ceiling west
+say remove brick from ceiling
+say take the brick surface off the ceiling west
+say take brick off ceiling
+say set the ceiling west material to made of the brick surface
+say ceiling brick
+say cover the ceiling west with the brick
+say cover ceiling with brick
+say remove the plaster surface from the ceiling west

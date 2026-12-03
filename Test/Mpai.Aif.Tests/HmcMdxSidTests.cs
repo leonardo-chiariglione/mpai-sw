@@ -122,7 +122,7 @@ public class HmcMdxSidTests
             "OSD-BAG-V1.5" => "BasicAudioSceneGeometry", "OSD-ASG-V1.5" => "AudioSceneGeometry", "OSD-BSG-V1.5" => "BasicSpeechSceneGeometry", "OSD-SSG-V1.5" => "SpeechSceneGeometry",
             "OSD-BVG-V1.5" => "BasicVisualSceneGeometry", "OSD-VSG-V1.5" => "VisualSceneGeometry", "OSD-BMS-V1.5" => "BasicMultimodalSceneDescriptors", _ => throw new ArgumentException(header)
         };
-        var check = new Mpai.Mmc.Jsi.SchemaCheck("https://schemas.mpai.community/OSD/V1.5/data/" + file + ".json", Path.Combine(Repository.Schemas, "OSD", "V1.5", "data", file + ".json"), Repository.Schemas);
+        var check = new Mpai.Mmc.Jsi.SchemaCheck("https://services.mpai.community/schemas/OSD/V1.5/data/" + file + ".json", Path.Combine(Repository.Schemas, "OSD", "V1.5", "data", file + ".json"), Repository.Schemas);
         return check.Violations(json) ?? throw new InvalidOperationException("the schema " + file + " could not be read");
     }
 

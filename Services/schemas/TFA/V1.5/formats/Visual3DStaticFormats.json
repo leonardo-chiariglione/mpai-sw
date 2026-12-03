@@ -1,5 +1,5 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id":     "https://schemas.mpai.community/TFA/V1.5/formats/Visual3DStaticFormats.json",
+  "$id":     "https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DStaticFormats.json",
   "title":   "Visual 3D Static Formats V1.5",
   "type":    "string", "oneOf": [
     { "const": "BoundingBox",

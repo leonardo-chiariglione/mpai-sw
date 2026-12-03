@@ -168,6 +168,13 @@ public class AsmM3282Tests
         // An identifier nothing is kept under is refused, with the reason; a kept profile is deleted by its identifier.
         var unknown = await Run(rig, new UserCommandRQ { ModifiedScene = new SceneChange { AcousticProfile = new AcousticProfile { AcousticProfileID = "cold", Reference = true } } });
         Assert.Contains(unknown.UserCommandRS!.Actions!, a => a.Action == "ModifiedScene" && a.Outcome == "Failed" && (a.Reason ?? "").Contains("cold"));
+        // N-69 (2026-12-03): a profile Scenes use is not deleted without saying so - the answer names them; once they have other acoustics it is deleted.
+        var refused = await Run(rig, new UserCommandRQ { DeletedObjects = new ObjectPlacements { Objects = [new ObjectPlacement { AcousticProfileID = "warm" }] } });
+        Assert.Contains(refused.UserCommandRS!.Actions!, a => a.Action == "DeletedObjects" && a.Outcome == "Failed" && (a.Reason ?? "").Contains("stage") && (a.Reason ?? "").Contains("hall"));
+        var dry = new AcousticProfile { AcousticProfileID = "dry", Absorption = 0.9 };
+        await Run(rig, new UserCommandRQ { ModifiedScene = new SceneChange { AcousticProfile = dry } });                                  // hall, open
+        await Run(rig, new UserCommandRQ { OpenedScene = "stage" });
+        await Run(rig, new UserCommandRQ { ModifiedScene = new SceneChange { AcousticProfile = new AcousticProfile { AcousticProfileID = "dry", Reference = true } } });
         var deleted = await Run(rig, new UserCommandRQ { DeletedObjects = new ObjectPlacements { Objects = [new ObjectPlacement { AcousticProfileID = "warm" }] } });
         Assert.Equal("Done", deleted.UserCommandRS!.Outcome);
         Assert.DoesNotContain((await Run(rig, new UserCommandRQ { ListedObjects = new ObjectListing { Kind = "Acoustic Profile" } })).UserCommandRS!.ListedObjects ?? [], o => o.ObjectID == "warm");

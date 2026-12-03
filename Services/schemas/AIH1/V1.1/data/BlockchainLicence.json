@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/AIH1/V1.1/data/BlockchainLicence.json",
+  "$id":                      "https://services.mpai.community/schemas/AIH1/V1.1/data/BlockchainLicence.json",
   "title":                    "Blockchain Licence V1.1",
   "description":              "Schema for BLC-based licence.",
   "type":                     "object",
@@ -12,13 +12,13 @@
     "UEnvironment":           { "type": "string" },
     "UserID":                 { "type": "string", "description": "ID of End User to whose AIH Data the licence applies." },
     "BlockchainLicenceID":    { "type": "string", "description": "Unique ID for the blockchain licence." },
-    "BlockchainLicenceTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/Time.json" },
+    "BlockchainLicenceTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
     "AIHDataID":              { "type": "string", "description": "ID of AIH Data." },
 
     "BlockchainLicenceData":  { "type": "array", "description": "Licence-related requests or responses.", "items": { "oneOf": [
                               { "type": "object", "required": [ "Request" ], "properties":  {
       "Request":              { "type": "object", "required": [ "ModelLicence" ], "properties":  {
-        "ModelLicence":       { "$ref": "https://schemas.mpai.community/AIH1/V1.1/data/ModelLicence.json",
+        "ModelLicence":       { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/ModelLicence.json",
                                 "description": "Model licence schema." } } } } },
                               { "type": "object", "required": [ "Response" ], "properties":  {
       "Response":             { "type": "object", "required": [ "BlockchainLicenceID", "LicenceStatus", "AIHDataID" ], "properties":  {
@@ -26,5 +26,5 @@
         "LicenceStatus":      { "type": "boolean", "description": "Status of licence approval." },
         "AIHDataID":          { "type": "string", "description": "ID of the AIH Data the Licence applies to." } } } } } ] } },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }

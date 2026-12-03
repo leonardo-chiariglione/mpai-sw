@@ -1,5 +1,5 @@
 {
-  "$schema": "https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json",
+  "$schema": "https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json",
   "Header": "UNT-BMA-V1.0",
   "Group": "Actuation",
   "Category": "Motion",

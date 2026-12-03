@@ -40,7 +40,7 @@ public class MqaAppTests
         Assert.Equal(lat, (string?)i["qLAT"]);
         Assert.Equal(domain, (string?)i["qdomain"]);
         Assert.Equal("MMC-INT-V2.5", (string?)intention["Header"]);
-        var check = new Mpai.Mmc.Jsi.SchemaCheck("https://schemas.mpai.community/MMC/V2.5/data/Intention.json", Path.Combine(Repository.Schemas, "MMC", "V2.5", "data", "Intention.json"), Repository.Schemas);
+        var check = new Mpai.Mmc.Jsi.SchemaCheck("https://services.mpai.community/schemas/MMC/V2.5/data/Intention.json", Path.Combine(Repository.Schemas, "MMC", "V2.5", "data", "Intention.json"), Repository.Schemas);
         Assert.Empty(check.Violations(intention.ToJsonString())!);
     }
 

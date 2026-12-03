@@ -28,13 +28,13 @@
     <rdfs:label xml:lang="en">Health Device</rdfs:label>
     <skos:definition xml:lang="en">A device from which a Health Front End receives the Health Data of its End User.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/health-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/HealthData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/HealthData.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#FederatedLearningSystem">
     <rdfs:label xml:lang="en">Federated Learning System</rdfs:label>
     <skos:definition xml:lang="en">The system aggregating the data describing each of the AIH Model Instances for the update of a global Model for AIH system-wide distribution.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/FederatedLearn.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/FederatedLearn.json"/>
     <skos:notation>FLS</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#ExternalSource">
@@ -66,19 +66,19 @@
     <rdfs:label xml:lang="en">Token</rdfs:label>
     <skos:definition xml:lang="en">Service-specific Data provided by the Back End to a User who registers with the Back End to enable the User to access specific Services.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/tokens/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Tokens.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Tokens.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#User">
     <rdfs:label xml:lang="en">User</rdfs:label>
     <skos:definition xml:lang="en">Any entity involved in or accessing the Health Secure Platform.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/UserProfile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/UserProfile.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#EndUser">
     <rdfs:label xml:lang="en">End User</rdfs:label>
     <skos:definition xml:lang="en">The holder of a Health Front End instance; individual who interacts with the AIH platform, primarily via a personal device, providing personal health data and receiving personalised data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#DataSubject"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#User"/>
     <skos:notation>End User</skos:notation>
@@ -87,20 +87,20 @@
     <rdfs:label xml:lang="en">Third-Party User</rdfs:label>
     <skos:definition xml:lang="en">An Entity - excluding the AIH System and the End User - accessing the Health Back End to process some stored AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ThirdPartyUserProfile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ThirdPartyUserProfile.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#User"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DataUserRole">
     <rdfs:label xml:lang="en">Data User Role</rdfs:label>
     <skos:definition xml:lang="en">The role a User has towards the AIH Data of an End User.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: the Data Users of the taxonomy are of two kinds - roles and kinds of entity - which a User may combine (a Clinical Entity authorised by an End User)</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#AuthorisedEntity">
     <rdfs:label xml:lang="en">Authorised Entity</rdfs:label>
     <skos:definition xml:lang="en">Entity that has been authorised by an End User to process some of their AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ThirdPartyUser"/>
     <skos:notation>Authorised Entity</skos:notation>
   </owl:Class>
@@ -108,7 +108,7 @@
     <rdfs:label xml:lang="en">Caregiver</rdfs:label>
     <skos:definition xml:lang="en">Health providers that interact with the Health Secure Platform to provide health and care services to specific End Users (nurses, caregivers, etc.).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ThirdPartyUser"/>
     <skos:notation>Caregiver</skos:notation>
   </owl:Class>
@@ -116,13 +116,13 @@
     <rdfs:label xml:lang="en">Entity Kind</rdfs:label>
     <skos:definition xml:lang="en">The kind of entity a Third-Party User is.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: the second axis of the Data Users of the taxonomy (see Data User Role)</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#NonProfitEntity">
     <rdfs:label xml:lang="en">Non-Profit Entity</rdfs:label>
     <skos:definition xml:lang="en">Entity that is non-profit, e.g., a university.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#NonProfitOrganisation"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ThirdPartyUser"/>
     <skos:notation>Non-Profit Entity</skos:notation>
@@ -131,7 +131,7 @@
     <rdfs:label xml:lang="en">Profit Entity</rdfs:label>
     <skos:definition xml:lang="en">Entity that is for profit, e.g., a pharmaceutical company.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#ForProfitOrganisation"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ThirdPartyUser"/>
     <skos:notation>Profit Entity</skos:notation>
@@ -140,7 +140,7 @@
     <rdfs:label xml:lang="en">Clinical Entity</rdfs:label>
     <skos:definition xml:lang="en">Entity that looks after the health of patients.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#HealthcareOrganisation"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ThirdPartyUser"/>
     <skos:notation>Clinical Entity</skos:notation>
@@ -149,14 +149,14 @@
     <rdfs:label xml:lang="en">Health Data</rdfs:label>
     <skos:definition xml:lang="en">End User's Data received by a Health Front End from a Health Device.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/health-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/HealthData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/HealthData.json"/>
     <skos:notation>AIH-HLD</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHData">
     <rdfs:label xml:lang="en">AIH Data</rdfs:label>
     <skos:definition xml:lang="en">Data that a Health Front End produces by combining Health Data with a Model Licence; it may be processed locally and then sent to the Health Back End.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHData.json"/>
     <skos:notation>AIH-AHD</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessedAIHData">
@@ -186,13 +186,13 @@
     <rdfs:label xml:lang="en">AIH Data Object</rdfs:label>
     <skos:definition xml:lang="en">The data of a kind that AIH Data carries, identified by its Data Type (an AIH Data Class).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataClass"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataClass"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#BehaviouralSignalObject">
     <rdfs:label xml:lang="en">Behavioural Signal Object</rdfs:label>
     <skos:definition xml:lang="en">Observable human behavioural activity captured through sensors or digital interaction systems.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BehaviouralSignalObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BehaviouralSignalObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHDataObject"/>
     <skos:notation>AIH-BSO</skos:notation>
   </owl:Class>
@@ -200,7 +200,7 @@
     <rdfs:label xml:lang="en">Clinical Record Object</rdfs:label>
     <skos:definition xml:lang="en">Symbolic health information such as diagnoses, observations, procedures, medications, and laboratory results.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ClinicalRecordObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ClinicalRecordObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHDataObject"/>
     <skos:notation>AIH-CRO</skos:notation>
   </owl:Class>
@@ -208,7 +208,7 @@
     <rdfs:label xml:lang="en">EHR Object</rdfs:label>
     <skos:definition xml:lang="en">Electronic Health Record of a person.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/EHRObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/EHRObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHDataObject"/>
     <skos:notation>AIH-EHO</skos:notation>
   </owl:Class>
@@ -216,7 +216,7 @@
     <rdfs:label xml:lang="en">Medical Imaging Object</rdfs:label>
     <skos:definition xml:lang="en">Spatially organised visual representations of anatomical or functional structures.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/MedicalImagingObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/MedicalImagingObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHDataObject"/>
     <skos:notation>AIH-MDI</skos:notation>
   </owl:Class>
@@ -224,7 +224,7 @@
     <rdfs:label xml:lang="en">Omics Object</rdfs:label>
     <skos:definition xml:lang="en">Molecular-level biological information derived from assays such as whole-genome sequencing, whole-exome sequencing, etc.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/OmicsObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/OmicsObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHDataObject"/>
     <skos:notation>AIH-GOM</skos:notation>
   </owl:Class>
@@ -232,7 +232,7 @@
     <rdfs:label xml:lang="en">Physiological Signal Object</rdfs:label>
     <skos:definition xml:lang="en">Biosignals captured from physiological processes whose primary structure is a sampled temporal sequence representing time-series measurements acquired from sensors.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/PhysiologicalSignalObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/PhysiologicalSignalObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHDataObject"/>
     <skos:notation>AIH-PSO</skos:notation>
   </owl:Class>
@@ -240,7 +240,7 @@
     <rdfs:label xml:lang="en">Neurophysiological Signal Object</rdfs:label>
     <skos:definition xml:lang="en">Biosignals captured from neural or neuro-cognitive processes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/NeurophysiologicalSignalObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/NeurophysiologicalSignalObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHDataObject"/>
     <skos:notation>AIH-NSO</skos:notation>
   </owl:Class>
@@ -248,7 +248,7 @@
     <rdfs:label xml:lang="en">ECG Object</rdfs:label>
     <skos:definition xml:lang="en">Electrical activity of the heart recorded over time.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ECGObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ECGObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PhysiologicalSignalObject"/>
     <skos:notation>AIH-ECO</skos:notation>
   </owl:Class>
@@ -256,7 +256,7 @@
     <rdfs:label xml:lang="en">EEG Object</rdfs:label>
     <skos:definition xml:lang="en">Electrical activity of the brain recorded over time.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/EEGObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/EEGObject.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#NeurophysiologicalSignalObject"/>
     <skos:notation>AIH-EEO</skos:notation>
   </owl:Class>
@@ -269,7 +269,7 @@
     <rdfs:label xml:lang="en">Model Licence</rdfs:label>
     <skos:definition xml:lang="en">The AIH Data Licence that a Health Front End sends to the Health Back End.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/model-licence/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ModelLicence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ModelLicence.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Licence"/>
     <skos:notation>AIH-MDL</skos:notation>
   </owl:Class>
@@ -277,7 +277,7 @@
     <rdfs:label xml:lang="en">Blockchain Licence</rdfs:label>
     <skos:definition xml:lang="en">The Smart Contract in which the Blockchain stores a Model Licence.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/blockchain-licence/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BlockchainLicence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BlockchainLicence.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#SmartContract"/>
     <skos:notation>AIH-BCL</skos:notation>
   </owl:Class>
@@ -290,13 +290,13 @@
     <rdfs:label xml:lang="en">AIH Model Instance</rdfs:label>
     <skos:definition xml:lang="en">A local End User instance of the AIH Model.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/FederatedLearn.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/FederatedLearn.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Process">
     <rdfs:label xml:lang="en">Process</rdfs:label>
     <skos:definition xml:lang="en">What the Health Secure Platform does with AIH Data: one of the Process Types.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ProcessTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Access">
     <rdfs:label xml:lang="en">Access</rdfs:label>
@@ -308,7 +308,7 @@
     <rdfs:label xml:lang="en">Audit</rdfs:label>
     <skos:definition xml:lang="en">Process that determines if the services are safeguarding licencing and maintaining data integrity and privacy.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Audit.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Audit.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Process"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Authentication">
@@ -321,7 +321,7 @@
     <rdfs:label xml:lang="en">Anonymisation</rdfs:label>
     <skos:definition xml:lang="en">The process of removing or transforming personally identifiable information from data to make it impossible to identify an individual, even with additional information.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/DeIDAndAnonym.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/DeIDAndAnonym.json"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#Anonymisation"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Process"/>
   </owl:Class>
@@ -329,7 +329,7 @@
     <rdfs:label xml:lang="en">De-identification</rdfs:label>
     <skos:definition xml:lang="en">A mechanism that breaks the link between data and the individual with whom the data is initially associated; a type of data anonymisation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/DeIDAndAnonym.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/DeIDAndAnonym.json"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#Deidentification"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymisation"/>
   </owl:Class>
@@ -344,32 +344,32 @@
     <rdfs:label xml:lang="en">Process Type</rdfs:label>
     <skos:definition xml:lang="en">A Type of Processing that can be performed on AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ProcessTypes.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DataStatus">
     <rdfs:label xml:lang="en">Data Status</rdfs:label>
     <skos:definition xml:lang="en">The state of AIH Data in terms of Anonymised, Pseudonymised, Identified.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DataUsage">
     <rdfs:label xml:lang="en">Data Usage</rdfs:label>
     <skos:definition xml:lang="en">A type of authorised usage of AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DisclosureUsage">
     <rdfs:label xml:lang="en">Disclosure Usage</rdfs:label>
     <skos:definition xml:lang="en">A Data Usage that says to whom, and in which state, the processed data may be made known.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: the Data Usages of the taxonomy are of two kinds - who may see the processed data, and for what purpose it may be used</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataUsage"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#PurposeUsage">
     <rdfs:label xml:lang="en">Purpose Usage</rdfs:label>
     <skos:definition xml:lang="en">A Data Usage that says for what purpose, and by whom, the processed data may be used.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: the second kind of the Data Usages (see Disclosure Usage)</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
     <skos:relatedMatch rdf:resource="https://w3id.org/dpv#Purpose"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataUsage"/>
   </owl:Class>
@@ -377,87 +377,87 @@
     <rdfs:label xml:lang="en">DeID and Anonym Algorithm</rdfs:label>
     <skos:definition xml:lang="en">A De-identification and Anonymisation Algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#TransformationTechnique">
     <rdfs:label xml:lang="en">Transformation Technique</rdfs:label>
     <skos:definition xml:lang="en">An Algorithm that changes or removes values of the data.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: the Algorithms of the taxonomy are of four kinds - transformations, privacy models, cryptographic methods, synthesis - which lead to different Data Statuses</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DeIDAndAnonymAlgorithm"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#PrivacyModel">
     <rdfs:label xml:lang="en">Privacy Model</rdfs:label>
     <skos:definition xml:lang="en">An Algorithm stated as a guarantee on the data that results (k-anonymity, l-diversity, differential privacy), met by transformations.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: see Transformation Technique</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DeIDAndAnonymAlgorithm"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#CryptographicTechnique">
     <rdfs:label xml:lang="en">Cryptographic Technique</rdfs:label>
     <skos:definition xml:lang="en">An Algorithm that encrypts or hashes the data.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: see Transformation Technique</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DeIDAndAnonymAlgorithm"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DataSynthesis">
     <rdfs:label xml:lang="en">Data Synthesis</rdfs:label>
     <skos:definition xml:lang="en">An Algorithm that produces new data in place of the original.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: see Transformation Technique</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DeIDAndAnonymAlgorithm"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DataAnomaly">
     <rdfs:label xml:lang="en">Data Anomaly</rdfs:label>
     <skos:definition xml:lang="en">A class of alert messages caused by anomalies in health data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#PatternAnomaly">
     <rdfs:label xml:lang="en">Pattern Anomaly</rdfs:label>
     <skos:definition xml:lang="en">An anomaly defined by how data deviate from the rest of the data (a point, in a context, a set).</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: the Anomalies of the taxonomy are of two kinds - by the pattern of the data, and by the medical condition that causes them</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataAnomaly"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#ConditionAnomaly">
     <rdfs:label xml:lang="en">Condition Anomaly</rdfs:label>
     <skos:definition xml:lang="en">An anomaly defined by the medical condition that causes it.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: see Pattern Anomaly</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataAnomaly"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Risk">
     <rdfs:label xml:lang="en">Risk</rdfs:label>
     <skos:definition xml:lang="en">A Risk classified according to the Manchester Triage System.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#ARAData">
     <rdfs:label xml:lang="en">ARA Data</rdfs:label>
     <skos:definition xml:lang="en">Data describing anomaly in and risk from AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/ara-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ARAData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ARAData.json"/>
     <skos:notation>AIH-ARD</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessingType">
     <rdfs:label xml:lang="en">AIH Data Processing Type</rdfs:label>
     <skos:definition xml:lang="en">The kind of health state inferred from health data as a result of processing.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <skos:notation>AIH-HPT</skos:notation>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation">
     <rdfs:label xml:lang="en">Inference Operation</rdfs:label>
     <skos:definition xml:lang="en">What an AIH Data Processing Type does with a health state: detects, classifies, quantifies, characterises, monitors, predicts, derives or assesses it.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: each of the 40 names of the AIH Data Processing Types is an operation on a domain of health data; the ontology says the two</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#HealthDataDomain">
     <rdfs:label xml:lang="en">Health Data Domain</rdfs:label>
     <skos:definition xml:lang="en">The kind of health data an AIH Data Processing Type infers from: health data of any kind, behavioural, clinical, molecular, imaging, neural or physiological.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#partOf">
     <rdfs:label xml:lang="en">is part of</rdfs:label>
@@ -477,7 +477,7 @@
     <rdfs:label xml:lang="en">receives Health Data from</rdfs:label>
     <skos:definition xml:lang="en">A Health Front End receives the Health Data of its End User from Health Devices.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/health-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/HealthData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/HealthData.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#HealthFrontEnd"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#HealthDevice"/>
   </owl:ObjectProperty>
@@ -485,7 +485,7 @@
     <rdfs:label xml:lang="en">produces</rdfs:label>
     <skos:definition xml:lang="en">A Health Front End produces AIH Data by combining Health Data with a Model Licence.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHData.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#HealthFrontEnd"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHData"/>
   </owl:ObjectProperty>
@@ -493,7 +493,7 @@
     <rdfs:label xml:lang="en">combines</rdfs:label>
     <skos:definition xml:lang="en">AIH Data combines Health Data with a Model Licence.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHData.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHData"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#HealthData"/>
   </owl:ObjectProperty>
@@ -501,7 +501,7 @@
     <rdfs:label xml:lang="en">is under</rdfs:label>
     <skos:definition xml:lang="en">AIH Data carries the Model Licence of its End User.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHData.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHData"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ModelLicence"/>
   </owl:ObjectProperty>
@@ -509,7 +509,7 @@
     <rdfs:label xml:lang="en">is of Data Class</rdfs:label>
     <skos:definition xml:lang="en">AIH Data carries data of one of the AIH Data Classes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataClass"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataClass"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHData"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHDataObject"/>
   </owl:ObjectProperty>
@@ -517,7 +517,7 @@
     <rdfs:label xml:lang="en">has Data Status</rdfs:label>
     <skos:definition xml:lang="en">AIH Data is Identified, Pseudonymised or Anonymised.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHData"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataStatus"/>
   </owl:ObjectProperty>
@@ -525,7 +525,7 @@
     <rdfs:label xml:lang="en">allows Usage</rdfs:label>
     <skos:definition xml:lang="en">A Licence states the Data Usages it allows.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/model-licence/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ModelLicence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ModelLicence.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Licence"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataUsage"/>
   </owl:ObjectProperty>
@@ -533,7 +533,7 @@
     <rdfs:label xml:lang="en">allows User</rdfs:label>
     <skos:definition xml:lang="en">A Licence states the Users that may access the AIH Data, by their kind and role.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ModelLicence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ModelLicence.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Licence"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#User"/>
   </owl:ObjectProperty>
@@ -541,7 +541,7 @@
     <rdfs:label xml:lang="en">allows Process Type</rdfs:label>
     <skos:definition xml:lang="en">A Licence states the Process Types that may be performed on the AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/licence-confirm/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/LicenceConfirm.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/LicenceConfirm.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Licence"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessType"/>
   </owl:ObjectProperty>
@@ -549,7 +549,7 @@
     <rdfs:label xml:lang="en">is stored as</rdfs:label>
     <skos:definition xml:lang="en">The Blockchain stores a Model Licence as a Smart Contract, the Blockchain Licence.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/blockchain-licence/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/BlockchainLicence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/BlockchainLicence.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ModelLicence"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#BlockchainLicence"/>
   </owl:ObjectProperty>
@@ -564,7 +564,7 @@
     <rdfs:label xml:lang="en">confirms</rdfs:label>
     <skos:definition xml:lang="en">The Blockchain confirms that a Process of a Process Type on AIH Data conforms with the Blockchain Licence.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/licence-confirm/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/LicenceConfirm.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/LicenceConfirm.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#BlockchainLicence"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Process"/>
   </owl:ObjectProperty>
@@ -572,7 +572,7 @@
     <rdfs:label xml:lang="en">is of Process Type</rdfs:label>
     <skos:definition xml:lang="en">A Process is of one of the Process Types.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ProcessTypes.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Process"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessType"/>
   </owl:ObjectProperty>
@@ -587,7 +587,7 @@
     <rdfs:label xml:lang="en">is given</rdfs:label>
     <skos:definition xml:lang="en">A User who registers with the Health Back End is given Tokens to access specific Services.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/tokens/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/Tokens.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/Tokens.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#User"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Token"/>
   </owl:ObjectProperty>
@@ -595,7 +595,7 @@
     <rdfs:label xml:lang="en">has role</rdfs:label>
     <skos:definition xml:lang="en">A User has a role towards the AIH Data of an End User.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: the first axis of the Data Users</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#User"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataUserRole"/>
   </owl:ObjectProperty>
@@ -603,7 +603,7 @@
     <rdfs:label xml:lang="en">is of kind</rdfs:label>
     <skos:definition xml:lang="en">A Third-Party User is an entity of a kind.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: the second axis of the Data Users</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ThirdPartyUser"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#EntityKind"/>
   </owl:ObjectProperty>
@@ -625,7 +625,7 @@
     <rdfs:label xml:lang="en">aggregates</rdfs:label>
     <skos:definition xml:lang="en">The Federated Learning System aggregates the data describing each of the AIH Model Instances for the update of a global Model.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/definitions/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/FederatedLearn.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/FederatedLearn.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#FederatedLearningSystem"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHModelInstance"/>
   </owl:ObjectProperty>
@@ -640,7 +640,7 @@
     <rdfs:label xml:lang="en">applies</rdfs:label>
     <skos:definition xml:lang="en">A De-identification or Anonymisation applies an Algorithm.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/de-id-and-anonym/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/DeIDAndAnonym.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/DeIDAndAnonym.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymisation"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DeIDAndAnonymAlgorithm"/>
   </owl:ObjectProperty>
@@ -655,7 +655,7 @@
     <rdfs:label xml:lang="en">requires</rdfs:label>
     <skos:definition xml:lang="en">A Disclosure Usage requires the processed data to have a Data Status.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DisclosureUsage"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataStatus"/>
   </owl:ObjectProperty>
@@ -663,7 +663,7 @@
     <rdfs:label xml:lang="en">is restricted to</rdfs:label>
     <skos:definition xml:lang="en">A Purpose Usage restricts the use of the processed data to some Users.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PurposeUsage"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#User"/>
   </owl:ObjectProperty>
@@ -671,7 +671,7 @@
     <rdfs:label xml:lang="en">has Risk</rdfs:label>
     <skos:definition xml:lang="en">ARA Data says the Risk that an anomaly in AIH Data presents.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/ara-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ARAData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ARAData.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ARAData"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Risk"/>
   </owl:ObjectProperty>
@@ -679,7 +679,7 @@
     <rdfs:label xml:lang="en">has Anomaly</rdfs:label>
     <skos:definition xml:lang="en">ARA Data says the anomaly found in AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/ara-data/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ARAData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ARAData.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ARAData"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataAnomaly"/>
   </owl:ObjectProperty>
@@ -687,7 +687,7 @@
     <rdfs:label xml:lang="en">is more urgent than</rdfs:label>
     <skos:definition xml:lang="en">A Risk level is more urgent than the next one: Red, Orange, Yellow, Green, Blue.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Risk"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Risk"/>
   </owl:ObjectProperty>
@@ -695,7 +695,7 @@
     <rdfs:label xml:lang="en">has operation</rdfs:label>
     <skos:definition xml:lang="en">The operation an AIH Data Processing Type performs on a health state.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: see Inference Operation</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessingType"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation"/>
   </owl:ObjectProperty>
@@ -703,7 +703,7 @@
     <rdfs:label xml:lang="en">has domain</rdfs:label>
     <skos:definition xml:lang="en">The kind of health data an AIH Data Processing Type infers from.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <rdfs:domain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessingType"/>
     <rdfs:range rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#HealthDataDomain"/>
   </owl:ObjectProperty>
@@ -720,7 +720,7 @@
     <rdfs:label xml:lang="en">End User</rdfs:label>
     <skos:definition xml:lang="en">The End User whose AIH Data it is.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#RoleAuthorised">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataUserRole"/>
@@ -728,7 +728,7 @@
     <rdfs:label xml:lang="en">Authorised Entity</rdfs:label>
     <skos:definition xml:lang="en">A User an End User has authorised to process some of their AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#RoleCaregiver">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DataUserRole"/>
@@ -736,7 +736,7 @@
     <rdfs:label xml:lang="en">Caregiver</rdfs:label>
     <skos:definition xml:lang="en">A User providing health and care services to specific End Users.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#KindNonProfit">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#EntityKind"/>
@@ -744,7 +744,7 @@
     <rdfs:label xml:lang="en">Non-Profit Entity</rdfs:label>
     <skos:definition xml:lang="en">An entity that is non-profit, e.g., a university.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#NonProfitOrganisation"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#KindProfit">
@@ -753,7 +753,7 @@
     <rdfs:label xml:lang="en">Profit Entity</rdfs:label>
     <skos:definition xml:lang="en">An entity that is for profit, e.g., a pharmaceutical company.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#ForProfitOrganisation"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#KindClinical">
@@ -762,7 +762,7 @@
     <rdfs:label xml:lang="en">Clinical Entity</rdfs:label>
     <skos:definition xml:lang="en">An entity that looks after the health of patients.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUser"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#HealthcareOrganisation"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymised">
@@ -771,7 +771,7 @@
     <rdfs:label xml:lang="en">Anonymised</rdfs:label>
     <skos:definition xml:lang="en">AIH Data that has undergone Anonymisation: AIH Data may be used if Anonymised.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#AnonymisedData"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Pseudonymised">
@@ -780,7 +780,7 @@
     <rdfs:label xml:lang="en">Pseudonymised</rdfs:label>
     <skos:definition xml:lang="en">AIH Data that has undergone Pseudonymisation: AIH Data may be used if Pseudonymised.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#PseudonymisedData"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Identified">
@@ -789,7 +789,7 @@
     <rdfs:label xml:lang="en">Identified</rdfs:label>
     <skos:definition xml:lang="en">AIH Data of an Identified End User: AIH Data may be used for an Identified End User.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataStatus"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Unrestricted">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DisclosureUsage"/>
@@ -797,7 +797,7 @@
     <rdfs:label xml:lang="en">Unrestricted</rdfs:label>
     <skos:definition xml:lang="en">The processed data is open to public or semi-public consultation.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#PublishedPseudonymised">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#DisclosureUsage"/>
@@ -805,7 +805,7 @@
     <rdfs:label xml:lang="en">Pseudonymised</rdfs:label>
     <skos:definition xml:lang="en">The processed data may be published if End User identities are pseudonymised.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
     <aih:requiresStatus rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Pseudonymised"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#PublishedAnonymised">
@@ -814,7 +814,7 @@
     <rdfs:label xml:lang="en">Anonymised</rdfs:label>
     <skos:definition xml:lang="en">The processed data may be published if End User identities are anonymised.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
     <aih:requiresStatus rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymised"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Research">
@@ -823,7 +823,7 @@
     <rdfs:label xml:lang="en">Research</rdfs:label>
     <skos:definition xml:lang="en">The processed data may be published if the publication is made on a journal to report research results.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#ScientificResearch"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#PatientUse">
@@ -832,7 +832,7 @@
     <rdfs:label xml:lang="en">Patient Use</rdfs:label>
     <skos:definition xml:lang="en">The processed data may only be used by the patient or by individuals authorised by the patient.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#HealthCare">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PurposeUsage"/>
@@ -840,7 +840,7 @@
     <rdfs:label xml:lang="en">Health Care</rdfs:label>
     <skos:definition xml:lang="en">The processed data may only be used by a Clinical Entity for health-related purposes in the Clinical Entity.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataUsage"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DataMasking">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#TransformationTechnique"/>
@@ -848,7 +848,7 @@
     <rdfs:label xml:lang="en">Data Masking</rdfs:label>
     <skos:definition xml:lang="en">Replaces sensitive data with altered values while preserving the original data structure and format.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Pseudonymised"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DataAggregation">
@@ -857,7 +857,7 @@
     <rdfs:label xml:lang="en">Data Aggregation</rdfs:label>
     <skos:definition xml:lang="en">Combines multiple data records into summary values to reduce individual data exposure.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <skos:relatedMatch rdf:resource="https://w3id.org/dpv#Aggregate"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymised"/>
   </owl:NamedIndividual>
@@ -867,7 +867,7 @@
     <rdfs:label xml:lang="en">Generalisation</rdfs:label>
     <skos:definition xml:lang="en">Substitutes specific data values with broader categories to reduce identifiability.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymised"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Perturbation">
@@ -876,7 +876,7 @@
     <rdfs:label xml:lang="en">Perturbation</rdfs:label>
     <skos:definition xml:lang="en">Introduces controlled modifications or noise into data to prevent accurate inference of original values.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymised"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Tokenisation">
@@ -885,7 +885,7 @@
     <rdfs:label xml:lang="en">Tokenisation</rdfs:label>
     <skos:definition xml:lang="en">Replaces sensitive data with surrogate tokens, with original values stored in a secure mapping.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Pseudonymised"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#RemovalOfIdentifiers">
@@ -894,7 +894,7 @@
     <rdfs:label xml:lang="en">Removal of Identifiers</rdfs:label>
     <skos:definition xml:lang="en">Deletes direct identifiers from a dataset to reduce the likelihood of re-identification.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <skos:relatedMatch rdf:resource="https://w3id.org/dpv#DataRedaction"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Pseudonymised"/>
   </owl:NamedIndividual>
@@ -904,7 +904,7 @@
     <rdfs:label xml:lang="en">K-Anonymity</rdfs:label>
     <skos:definition xml:lang="en">Ensures each record is indistinguishable from at least k-1 others based on quasi-identifiers.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymised"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#LDiversity">
@@ -913,7 +913,7 @@
     <rdfs:label xml:lang="en">L-Diversity</rdfs:label>
     <skos:definition xml:lang="en">Ensures that multiple distinct sensitive values exist within each k-anonymous group.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymised"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DifferentialPrivacy">
@@ -922,7 +922,7 @@
     <rdfs:label xml:lang="en">Differential Privacy</rdfs:label>
     <skos:definition xml:lang="en">Provides formal guarantees by limiting the influence of any single data subject through calibrated noise.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#DifferentialPrivacy"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymised"/>
   </owl:NamedIndividual>
@@ -932,7 +932,7 @@
     <rdfs:label xml:lang="en">Hashing</rdfs:label>
     <skos:definition xml:lang="en">Applies a one-way cryptographic transformation that prevents recovery of the original data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#HashFunctions"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Pseudonymised"/>
   </owl:NamedIndividual>
@@ -942,7 +942,7 @@
     <rdfs:label xml:lang="en">Homomorphic Encryption</rdfs:label>
     <skos:definition xml:lang="en">Enables computation on encrypted data and returns encrypted results without plaintext exposure.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#HomomorphicEncryption"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#SyntheticDataGeneration">
@@ -951,7 +951,7 @@
     <rdfs:label xml:lang="en">Synthetic Data Generation</rdfs:label>
     <skos:definition xml:lang="en">Produces artificial data exhibiting statistical similarity to real data without representing real individuals.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataProcessTechnique"/>
     <skos:relatedMatch rdf:resource="https://w3id.org/dpv#SyntheticData"/>
     <aih:leadsTo rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Anonymised"/>
   </owl:NamedIndividual>
@@ -961,7 +961,7 @@
     <rdfs:label xml:lang="en">Point Anomaly</rdfs:label>
     <skos:definition xml:lang="en">Individual data points that deviate significantly from the rest of the dataset. Example: sudden spikes in heart rate or blood pressure readings.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#ContextualAnomaly">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PatternAnomaly"/>
@@ -969,7 +969,7 @@
     <rdfs:label xml:lang="en">Contextual Anomaly</rdfs:label>
     <skos:definition xml:lang="en">Anomalous data points in a specific context, which may be normal in another. Example: elevated heart rate during sleep versus during exercise.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#CollectiveAnomaly">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PatternAnomaly"/>
@@ -977,7 +977,7 @@
     <rdfs:label xml:lang="en">Collective Anomaly</rdfs:label>
     <skos:definition xml:lang="en">A set of related data points that collectively deviate from the expected pattern. Example: a series of abnormal ECG readings indicating a potential cardiac event.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#MedicalConditionAnomaly">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ConditionAnomaly"/>
@@ -985,7 +985,7 @@
     <rdfs:label xml:lang="en">Medical Condition Anomaly</rdfs:label>
     <skos:definition xml:lang="en">Abnormalities in patient data due to medical conditions. Examples: seizures, falls, arrhythmias, atrial fibrillation, ventricular tachycardia.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/DataAnomaly"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Red">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Risk"/>
@@ -993,7 +993,7 @@
     <rdfs:label xml:lang="en">Red</rdfs:label>
     <skos:definition xml:lang="en">Emergency. Critical situations that require immediate attention.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
     <aih:moreUrgentThan rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Orange"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Orange">
@@ -1002,7 +1002,7 @@
     <rdfs:label xml:lang="en">Orange</rdfs:label>
     <skos:definition xml:lang="en">Very urgent. Patients who need quick attention but whose condition is not immediately life-threatening.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
     <aih:moreUrgentThan rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Yellow"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Yellow">
@@ -1011,7 +1011,7 @@
     <rdfs:label xml:lang="en">Yellow</rdfs:label>
     <skos:definition xml:lang="en">Urgent. The patient needs care, but the condition is not serious.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
     <aih:moreUrgentThan rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Green"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Green">
@@ -1020,7 +1020,7 @@
     <rdfs:label xml:lang="en">Green</rdfs:label>
     <skos:definition xml:lang="en">Less urgent. Patients with less severe conditions that can wait a bit longer for care.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
     <aih:moreUrgentThan rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Blue"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Blue">
@@ -1029,7 +1029,7 @@
     <rdfs:label xml:lang="en">Blue</rdfs:label>
     <skos:definition xml:lang="en">Non-urgent. Patients whose conditions are not urgent and can wait for care.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-taxonomies/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHTaxonomies.json#/properties/Risk"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Store">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessType"/>
@@ -1037,7 +1037,7 @@
     <rdfs:label xml:lang="en">Store</rdfs:label>
     <skos:definition xml:lang="en">Store AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ProcessTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Auditing">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessType"/>
@@ -1045,7 +1045,7 @@
     <rdfs:label xml:lang="en">Auditing</rdfs:label>
     <skos:definition xml:lang="en">Audit the Processing of AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ProcessTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#DeIDAndAnonym">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessType"/>
@@ -1053,7 +1053,7 @@
     <rdfs:label xml:lang="en">DeIDAndAnonym</rdfs:label>
     <skos:definition xml:lang="en">De-Identify and Anonymise AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ProcessTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#AIHDataProcessing">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessType"/>
@@ -1061,7 +1061,7 @@
     <rdfs:label xml:lang="en">AIHDataProcessing</rdfs:label>
     <skos:definition xml:lang="en">Process AIH Data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ProcessTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#LicenceChange">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ProcessType"/>
@@ -1069,7 +1069,7 @@
     <rdfs:label xml:lang="en">LicenceChange</rdfs:label>
     <skos:definition xml:lang="en">Change a Licence.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/process-types/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/ProcessTypes.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/ProcessTypes.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Detection">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation"/>
@@ -1077,7 +1077,7 @@
     <rdfs:label xml:lang="en">Detection</rdfs:label>
     <skos:definition xml:lang="en">Detection of the presence of a state, a condition, an event or a structure.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: read from the names of the AIH Data Processing Types</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Classification">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation"/>
@@ -1085,7 +1085,7 @@
     <rdfs:label xml:lang="en">Classification</rdfs:label>
     <skos:definition xml:lang="en">Classification into a state or category.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: read from the names of the AIH Data Processing Types</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Quantification">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation"/>
@@ -1093,7 +1093,7 @@
     <rdfs:label xml:lang="en">Quantification</rdfs:label>
     <skos:definition xml:lang="en">Quantification of a measure, a parameter or an extent.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: read from the names of the AIH Data Processing Types</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Characterisation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation"/>
@@ -1101,7 +1101,7 @@
     <rdfs:label xml:lang="en">Characterisation</rdfs:label>
     <skos:definition xml:lang="en">Derivation of characteristic properties, patterns, profiles or signatures.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: read from the names of the AIH Data Processing Types</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Monitoring">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation"/>
@@ -1109,7 +1109,7 @@
     <rdfs:label xml:lang="en">Monitoring</rdfs:label>
     <skos:definition xml:lang="en">Assessment of an evolution over time.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: read from the names of the AIH Data Processing Types</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Prediction">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation"/>
@@ -1117,7 +1117,7 @@
     <rdfs:label xml:lang="en">Prediction</rdfs:label>
     <skos:definition xml:lang="en">Prediction of a future state, outcome or risk.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: read from the names of the AIH Data Processing Types</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Derivation">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation"/>
@@ -1125,7 +1125,7 @@
     <rdfs:label xml:lang="en">Derivation</rdfs:label>
     <skos:definition xml:lang="en">Derivation of a phenotype, an outcome or a state from data.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: read from the names of the AIH Data Processing Types</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#Assessment">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#InferenceOperation"/>
@@ -1133,7 +1133,7 @@
     <rdfs:label xml:lang="en">Assessment</rdfs:label>
     <skos:definition xml:lang="en">Assessment of a risk or a prognosis.</skos:definition>
     <dcterms:source xml:lang="en">MPAI choice: read from the names of the AIH Data Processing Types</dcterms:source>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#AnyHealthData">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#HealthDataDomain"/>
@@ -1141,7 +1141,7 @@
     <rdfs:label xml:lang="en">Health data of any kind</rdfs:label>
     <skos:definition xml:lang="en">Health-relevant states inferred independently of the kind of data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#BehaviouralData">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#HealthDataDomain"/>
@@ -1149,7 +1149,7 @@
     <rdfs:label xml:lang="en">Behavioural data</rdfs:label>
     <skos:definition xml:lang="en">Data of human behaviour.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:domainOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#BehaviouralSignalObject"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#ClinicalData">
@@ -1158,7 +1158,7 @@
     <rdfs:label xml:lang="en">Clinical data</rdfs:label>
     <skos:definition xml:lang="en">Data of clinical records.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:domainOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ClinicalRecordObject"/>
     <aih:domainOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#EHRObject"/>
   </owl:NamedIndividual>
@@ -1168,7 +1168,7 @@
     <rdfs:label xml:lang="en">Biological (omics) data</rdfs:label>
     <skos:definition xml:lang="en">Molecular-level biological data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:domainOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#OmicsObject"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#ImagingData">
@@ -1177,7 +1177,7 @@
     <rdfs:label xml:lang="en">Imaging data</rdfs:label>
     <skos:definition xml:lang="en">Medical images.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:domainOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#MedicalImagingObject"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIH1/V1.1/aih#NeuralData">
@@ -1186,7 +1186,7 @@
     <rdfs:label xml:lang="en">Neurophysiological data</rdfs:label>
     <skos:definition xml:lang="en">Data of neural or neuro-cognitive processes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:domainOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#NeurophysiologicalSignalObject"/>
     <aih:domainOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#EEGObject"/>
   </owl:NamedIndividual>
@@ -1196,7 +1196,7 @@
     <rdfs:label xml:lang="en">Physiological data</rdfs:label>
     <skos:definition xml:lang="en">Data of physiological processes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:domainOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PhysiologicalSignalObject"/>
     <aih:domainOf rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ECGObject"/>
   </owl:NamedIndividual>
@@ -1206,7 +1206,7 @@
     <rdfs:label xml:lang="en">HealthStateDetection</rdfs:label>
     <skos:definition xml:lang="en">Detection of the presence of a health-relevant state or condition.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Detection"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AnyHealthData"/>
   </owl:NamedIndividual>
@@ -1216,7 +1216,7 @@
     <rdfs:label xml:lang="en">HealthStateClassification</rdfs:label>
     <skos:definition xml:lang="en">Classification of an individual into a health-relevant state or category.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Classification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AnyHealthData"/>
   </owl:NamedIndividual>
@@ -1226,7 +1226,7 @@
     <rdfs:label xml:lang="en">HealthStateQuantification</rdfs:label>
     <skos:definition xml:lang="en">Quantification of a health-relevant measure or parameter.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Quantification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AnyHealthData"/>
   </owl:NamedIndividual>
@@ -1236,7 +1236,7 @@
     <rdfs:label xml:lang="en">HealthStateCharacterisation</rdfs:label>
     <skos:definition xml:lang="en">Derivation of characteristic properties of a health state.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Characterisation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AnyHealthData"/>
   </owl:NamedIndividual>
@@ -1246,7 +1246,7 @@
     <rdfs:label xml:lang="en">HealthStateMonitoring</rdfs:label>
     <skos:definition xml:lang="en">Assessment of the evolution of a health state over time.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Monitoring"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AnyHealthData"/>
   </owl:NamedIndividual>
@@ -1256,7 +1256,7 @@
     <rdfs:label xml:lang="en">HealthStatePrediction</rdfs:label>
     <skos:definition xml:lang="en">Prediction of a future health state or outcome.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Prediction"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AnyHealthData"/>
   </owl:NamedIndividual>
@@ -1266,7 +1266,7 @@
     <rdfs:label xml:lang="en">HealthPhenotypeDerivation</rdfs:label>
     <skos:definition xml:lang="en">Derivation of a health phenotype from health data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Derivation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#AnyHealthData"/>
   </owl:NamedIndividual>
@@ -1276,7 +1276,7 @@
     <rdfs:label xml:lang="en">BehaviouralStateDetection</rdfs:label>
     <skos:definition xml:lang="en">Detection of behaviour indicative of a health-relevant condition.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Detection"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#BehaviouralData"/>
   </owl:NamedIndividual>
@@ -1286,7 +1286,7 @@
     <rdfs:label xml:lang="en">BehaviouralStateClassification</rdfs:label>
     <skos:definition xml:lang="en">Classification of behavioural health states.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Classification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#BehaviouralData"/>
   </owl:NamedIndividual>
@@ -1296,7 +1296,7 @@
     <rdfs:label xml:lang="en">BehaviouralPatternCharacterisation</rdfs:label>
     <skos:definition xml:lang="en">Characterisation of behavioural patterns relevant to health.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Characterisation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#BehaviouralData"/>
   </owl:NamedIndividual>
@@ -1306,7 +1306,7 @@
     <rdfs:label xml:lang="en">BehaviouralTrendMonitoring</rdfs:label>
     <skos:definition xml:lang="en">Monitoring of behavioural changes over time.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Monitoring"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#BehaviouralData"/>
   </owl:NamedIndividual>
@@ -1316,7 +1316,7 @@
     <rdfs:label xml:lang="en">BehaviouralRiskPrediction</rdfs:label>
     <skos:definition xml:lang="en">Prediction of health risk based on behavioural data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Prediction"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#BehaviouralData"/>
   </owl:NamedIndividual>
@@ -1326,7 +1326,7 @@
     <rdfs:label xml:lang="en">ClinicalConditionDetection</rdfs:label>
     <skos:definition xml:lang="en">Detection of a clinical condition from clinical data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Detection"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ClinicalData"/>
   </owl:NamedIndividual>
@@ -1336,7 +1336,7 @@
     <rdfs:label xml:lang="en">ClinicalStateClassification</rdfs:label>
     <skos:definition xml:lang="en">Classification of an individual's clinical state.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Classification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ClinicalData"/>
   </owl:NamedIndividual>
@@ -1346,7 +1346,7 @@
     <rdfs:label xml:lang="en">ClinicalOutcomeDerivation</rdfs:label>
     <skos:definition xml:lang="en">Derivation of clinical outcomes or endpoints.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Derivation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ClinicalData"/>
   </owl:NamedIndividual>
@@ -1356,7 +1356,7 @@
     <rdfs:label xml:lang="en">ClinicalPhenotypeDerivation</rdfs:label>
     <skos:definition xml:lang="en">Derivation of a clinical phenotype.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Derivation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ClinicalData"/>
   </owl:NamedIndividual>
@@ -1366,7 +1366,7 @@
     <rdfs:label xml:lang="en">ClinicalRiskAssessment</rdfs:label>
     <skos:definition xml:lang="en">Assessment of clinical risk or prognosis.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Assessment"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ClinicalData"/>
   </owl:NamedIndividual>
@@ -1376,7 +1376,7 @@
     <rdfs:label xml:lang="en">MolecularVariantDetection</rdfs:label>
     <skos:definition xml:lang="en">Detection of molecular or genomic variants.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Detection"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#MolecularData"/>
   </owl:NamedIndividual>
@@ -1386,7 +1386,7 @@
     <rdfs:label xml:lang="en">MolecularProfileQuantification</rdfs:label>
     <skos:definition xml:lang="en">Quantification of molecular expression profiles.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Quantification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#MolecularData"/>
   </owl:NamedIndividual>
@@ -1396,7 +1396,7 @@
     <rdfs:label xml:lang="en">MolecularSignatureCharacterisation</rdfs:label>
     <skos:definition xml:lang="en">Characterisation of molecular signatures.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Characterisation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#MolecularData"/>
   </owl:NamedIndividual>
@@ -1406,7 +1406,7 @@
     <rdfs:label xml:lang="en">BiomarkerStateDerivation</rdfs:label>
     <skos:definition xml:lang="en">Derivation of health state through biomarkers.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Derivation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#MolecularData"/>
   </owl:NamedIndividual>
@@ -1416,7 +1416,7 @@
     <rdfs:label xml:lang="en">MolecularRiskPrediction</rdfs:label>
     <skos:definition xml:lang="en">Prediction of health risk based on molecular data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Prediction"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#MolecularData"/>
   </owl:NamedIndividual>
@@ -1426,7 +1426,7 @@
     <rdfs:label xml:lang="en">AnatomicalStructureDetection</rdfs:label>
     <skos:definition xml:lang="en">Detection of anatomical structures or anomalies.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Detection"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ImagingData"/>
   </owl:NamedIndividual>
@@ -1436,7 +1436,7 @@
     <rdfs:label xml:lang="en">PathologicalStateClassification</rdfs:label>
     <skos:definition xml:lang="en">Classification of pathological imaging findings.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Classification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ImagingData"/>
   </owl:NamedIndividual>
@@ -1446,7 +1446,7 @@
     <rdfs:label xml:lang="en">LesionExtentQuantification</rdfs:label>
     <skos:definition xml:lang="en">Quantification of lesion or structural extent.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Quantification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ImagingData"/>
   </owl:NamedIndividual>
@@ -1456,7 +1456,7 @@
     <rdfs:label xml:lang="en">ImagingPhenotypeCharacterisation</rdfs:label>
     <skos:definition xml:lang="en">Derivation of imaging-based phenotypes.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Characterisation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ImagingData"/>
   </owl:NamedIndividual>
@@ -1466,7 +1466,7 @@
     <rdfs:label xml:lang="en">DiseaseProgressionMonitoring</rdfs:label>
     <skos:definition xml:lang="en">Monitoring of disease evolution through imaging.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Monitoring"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ImagingData"/>
   </owl:NamedIndividual>
@@ -1476,7 +1476,7 @@
     <rdfs:label xml:lang="en">ImageDerivedRiskPrediction</rdfs:label>
     <skos:definition xml:lang="en">Prediction of health risk from imaging features.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Prediction"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#ImagingData"/>
   </owl:NamedIndividual>
@@ -1486,7 +1486,7 @@
     <rdfs:label xml:lang="en">NeuralEventDetection</rdfs:label>
     <skos:definition xml:lang="en">Detection of neurophysiological events.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Detection"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#NeuralData"/>
   </owl:NamedIndividual>
@@ -1496,7 +1496,7 @@
     <rdfs:label xml:lang="en">BrainStateClassification</rdfs:label>
     <skos:definition xml:lang="en">Classification of brain or cognitive states.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Classification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#NeuralData"/>
   </owl:NamedIndividual>
@@ -1506,7 +1506,7 @@
     <rdfs:label xml:lang="en">NeuroActivityQuantification</rdfs:label>
     <skos:definition xml:lang="en">Quantification of neural activity measures.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Quantification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#NeuralData"/>
   </owl:NamedIndividual>
@@ -1516,7 +1516,7 @@
     <rdfs:label xml:lang="en">NeuralPatternCharacterisation</rdfs:label>
     <skos:definition xml:lang="en">Characterisation of neural patterns.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Characterisation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#NeuralData"/>
   </owl:NamedIndividual>
@@ -1526,7 +1526,7 @@
     <rdfs:label xml:lang="en">NeuroStateMonitoring</rdfs:label>
     <skos:definition xml:lang="en">Monitoring of neurofunctional state over time.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Monitoring"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#NeuralData"/>
   </owl:NamedIndividual>
@@ -1536,7 +1536,7 @@
     <rdfs:label xml:lang="en">NeurologicalRiskPrediction</rdfs:label>
     <skos:definition xml:lang="en">Prediction of neurological health risk.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Prediction"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#NeuralData"/>
   </owl:NamedIndividual>
@@ -1546,7 +1546,7 @@
     <rdfs:label xml:lang="en">PhysiologicalEventDetection</rdfs:label>
     <skos:definition xml:lang="en">Detection of physiological events.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Detection"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PhysiologicalData"/>
   </owl:NamedIndividual>
@@ -1556,7 +1556,7 @@
     <rdfs:label xml:lang="en">PhysiologicalStateClassification</rdfs:label>
     <skos:definition xml:lang="en">Classification of physiological health states.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Classification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PhysiologicalData"/>
   </owl:NamedIndividual>
@@ -1566,7 +1566,7 @@
     <rdfs:label xml:lang="en">PhysiologicalParameterQuantification</rdfs:label>
     <skos:definition xml:lang="en">Quantification of physiological parameters.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Quantification"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PhysiologicalData"/>
   </owl:NamedIndividual>
@@ -1576,7 +1576,7 @@
     <rdfs:label xml:lang="en">PhysiologicalProfileCharacterisation</rdfs:label>
     <skos:definition xml:lang="en">Characterisation of physiological profiles.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Characterisation"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PhysiologicalData"/>
   </owl:NamedIndividual>
@@ -1586,7 +1586,7 @@
     <rdfs:label xml:lang="en">PhysiologicalTrendMonitoring</rdfs:label>
     <skos:definition xml:lang="en">Monitoring of physiological trends.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Monitoring"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PhysiologicalData"/>
   </owl:NamedIndividual>
@@ -1596,7 +1596,7 @@
     <rdfs:label xml:lang="en">PhysiologicalRiskPrediction</rdfs:label>
     <skos:definition xml:lang="en">Prediction of health risk from physiological data.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/aih-data-processing-type/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/AIH1/V1.1/data/AIHDataProcessingType.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIH1/V1.1/data/AIHDataProcessingType.json"/>
     <aih:hasOperation rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#Prediction"/>
     <aih:hasDomain rdf:resource="https://ontologies.mpai.community/AIH1/V1.1/aih#PhysiologicalData"/>
   </owl:NamedIndividual>

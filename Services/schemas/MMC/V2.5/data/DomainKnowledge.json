@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMC/V2.5/data/DomainKnowledge.json",
+  "$id":                      "https://services.mpai.community/schemas/MMC/V2.5/data/DomainKnowledge.json",
   "title":                    "Domain Knowledge V2.5",
   "description":              "What is known of the domain of an application, as items of text: the knowledge base an application gives (a CAV: the places it can go to and what it can do; an Audio Scene: its instruments and operations), and the items of it that Domain Knowledge Retrieval (MMC-DKR) finds relevant to a request, each with its Relevance. An item may name something the application has: its Name, the Reference by which the application identifies it, and its Type, the class of an ontology it is an instance of.",
   "type":                     "object",
@@ -10,10 +10,10 @@
     "Header":                 { "type": "string", "const": "MMC-DKN-V2.5" },
     "MInstanceID":            { "type": "string", "description": "Identifier of the M-Instance." },
     "DomainKnowledgeID":      { "type": "string", "description": "Identifier of this Domain Knowledge." },
-    "DomainKnowledgeTime":    { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json", "description": "Time this Domain Knowledge was produced." },
+    "DomainKnowledgeTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time this Domain Knowledge was produced." },
     "Domain":                 { "type": "string", "description": "What the knowledge is about, in a sentence: the application and its domain." },
     "Items":                  { "type": "array", "items": { "$ref": "#/$defs/Item" } },
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } },
 
   "$defs":                    {

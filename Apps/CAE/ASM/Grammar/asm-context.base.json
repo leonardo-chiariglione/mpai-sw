@@ -1000,7 +1000,7 @@
     "AcquiredObject": "loaded {0}",
     "DeliveredObject": "played {0}",
     "LUFS": "set the loudness",
-    "ModifiedScene": "set the acoustics of the room",
+    "ModifiedScene": "set the acoustics of the room[ (profile {1})]",
     "ModifiedObjects": "changed {0}",
     "NewScene": "started the scene {0}",
     "OpenedScene": "opened the scene {0}",

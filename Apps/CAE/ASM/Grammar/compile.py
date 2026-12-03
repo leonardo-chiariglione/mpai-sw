@@ -504,14 +504,18 @@ def profiles():
           'Command': {'UserCommandRQ': {'ModifiedScene': {'AcousticProfile': {'AcousticProfileID': '{pname}'}}}}})
     emit({'Pattern': '(?:' + delete + ') (?:the )?(?:acoustic profile|profile|acoustics) (?<pname>.+)', 'Raw': ['pname'],
           'Command': {'UserCommandRQ': {'DeletedObjects': {'Objects': [{'AcousticProfileID': '{pname}'}]}}}})
+    # N-69 (2026-12-03): "call the room Hall" names the profile of the scene too; "give this room the acoustics Hall" applies a kept one
+    emit({'Pattern': '(?:call|name) (?:the |this )?room (?<pname>.+)', 'Raw': ['pname'],
+          'Command': {'UserCommandRQ': {'ModifiedScene': {'AcousticProfile': {'AcousticProfileID': '{pname}'}}}}})
+    emit({'Pattern': '(?:give|set) (?:this|the) room (?:the )?(?:acoustics|acoustic profile|profile) (?<pname>.+)', 'Raw': ['pname'], 'Command': apply_cmd})
 
 # ---------------------------------------------------------------------------------------------------------------- the order: the more specific a sentence, the earlier
 def compile_rules():
     listener()
     rooms()
     centre()
+    profiles()          # before scenes() (N-69, 2026-12-03): "save the room acoustics as Hall" names the profile, not the scene
     scenes()
-    profiles()
     times()
     by_direction_named = [MEMBER]
     # named, by direction and amount; coordinates; turn; level; remove; delete; undo; play
@@ -547,6 +551,9 @@ def build():
     context = json.loads(json.dumps(BASE))
     context['Rules'] = compile_rules()
     context['Shortcuts'] = [{'Phrases': synonyms(l['Phrases']), 'Command': l['Command']} for l in G['Listings']]
+    # ALL THE PROPERTIES OF A SOUND (N-67): the words go to the Context, where the JSON Interface reads them (PropertyQuestions.MatchAll)
+    if 'PropertiesOf' in G:
+        context['Context']['PropertiesOf'] = {k: v for k, v in G['PropertiesOf'].items() if k != 'Description'}
     # WHICH MATERIALS ARE AVAILABLE: asked, answered from the same list the rules are made from (what is not in it is not understood)
     names = [k for k in G['Materials'] if k not in ('_', 'Bands')]
     say = 'I know these materials: ' + ', '.join(names[:-1]) + ' and ' + names[-1] + '. Say for example: set the left wall to carpet, or cover the ceiling with foam.'

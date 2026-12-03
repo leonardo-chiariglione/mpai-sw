@@ -1,8 +1,8 @@
 { "$schema":          "https://json-schema.org/draft/2020-12/schema",
 
-  "$comment":         "https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json",
+  "$comment":         "https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json",
 
-  "$id":              "https://schemas.mpai.community/OSD/V1.5/AIMs/BasicMultimodalSceneEditing.json",
+  "$id":              "https://services.mpai.community/schemas/OSD/V1.5/AIMs/BasicMultimodalSceneEditing.json",
 
   "title":            "Basic Multimodal Scene Editing V1.5",
 

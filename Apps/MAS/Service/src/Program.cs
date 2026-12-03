@@ -427,6 +427,7 @@ internal static class Program
         var catalogue = offer?.Catalogue ?? AppCatalogue.Scan(config.AppDirectory, config.Apps, config.Shell);
         offer ??= AppOffer.FromCatalogue(catalogue);
 
+        var accountsRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MAS", "accounts");
         var server = new MasServer(
             runner,
             PortDataCodecs.Default(),
@@ -438,8 +439,13 @@ internal static class Program
             // WHAT THIS SERVICE OFFERS. Empty unless a catalogue is configured, in
             // which case a client holding no application can ask what is here.
             Catalogue = catalogue,
-            Offer     = offer
+            Offer     = offer,
+            // THALIA'S ACCOUNTS AND THE PERSON'S PRIVATE STORAGE (N-66): kept beside the Service's data, outside the gallery, so ForgetOnClose does not touch them. No mail is sent
+            // unless a sender is configured (none is yet): the codes are written to the outbox folder.
+            Accounts  = new ThaliaAccounts(Path.Combine(accountsRoot, "accounts.json"), new OutboxMailSender(Path.Combine(accountsRoot, "outbox"))),
+            Private   = new PrivateStorage(Path.Combine(accountsRoot, "private"))
         };
+        Console.WriteLine($"  Accounts:      {accountsRoot} (over https only; the codes of registration in its outbox: no mail sender is configured)");
 
         // WHAT THIS SERVICE CAN ACTUALLY RUN. An App is listed only if the Service
         // was told to offer it; whether its Modules can be built is a separate

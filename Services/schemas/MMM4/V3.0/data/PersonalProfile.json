@@ -1,5 +1,5 @@
 { "$schema":                    "http://json-schema.org/draft/2020-12/schema",
-  "$id":                        "https://schemas.mpai.community/MMM4/V3.0/data/PersonalProfile.json",
+  "$id":                        "https://services.mpai.community/schemas/MMM4/V3.0/data/PersonalProfile.json",
   "title":                      "PersonalProfile",
   "type":                       "object",
   "properties":                 {
@@ -8,7 +8,7 @@
     "MInstanceID":              { "type": "string" },
     "humanID":                  { "type": "string" },
     "PersonalProfileID":        { "type": "string" },
-    "PersonaProfileTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "PersonaProfileTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "PersonalProfile":          { "type": "object", "properties": {
       "Data":                   { "type": "array", "items": { "type": "object", "properties": {
@@ -22,15 +22,15 @@
 
         "ProcessIDOrProcess":   { "type": "array", "items": { "anyOf": [
                                 { "type": "object", "properties": {
-          "Process":            { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/ProgramObject.json" } } },
+          "Process":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProgramObject.json" } } },
                                 { "type": "object", "properties": {
           "ProcessID":          { "type": "string" } } } ] } },
 
         "PersonaIDOrPersona":   { "type": "array", "items": { "anyOf": [
                                 { "type": "object", "properties": {
-          "Persona":            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/3DModelObject.json" } } },
+          "Persona":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/3DModelObject.json" } } },
                                 { "type": "object", "properties": {
           "PersonaID":          { "type": "string" } } } ] } } } } } } },
 
-    "DataXMData":               { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } } }

@@ -19,13 +19,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Persistence"/>
     <rdfs:label xml:lang="en">Until</rdfs:label>
     <skos:notation>Until</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Event.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelPMonetime">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel"/>
     <rdfs:label xml:lang="en">PM-one_time</rdfs:label>
     <skos:notation>PM-one_time</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#subsetOf">
     <rdfs:label xml:lang="en">is a subset of</rdfs:label>
@@ -46,7 +46,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-2SP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MMSendPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MMSendPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mm-send/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryCommunicate">
@@ -60,7 +60,7 @@
     <rdfs:label xml:lang="en">Any Action</rdfs:label>
     <skos:definition xml:lang="en">AnyAction is an enumerated Data Type defining the complete set of Actions that may occur in the MPAI MMM V3.0 ecosystem. It provides a controlled Action vocabulary used across Marketplace processes, MMM AIM workflows, and User initiated procedures. `AnyAction` expresses *only the verb*, with semantics resolved by the workflow using it.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/any-action/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/AnyAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/AnyAction.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#lists">
     <rdfs:label xml:lang="en">lists</rdfs:label>
@@ -78,13 +78,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicy"/>
     <rdfs:label xml:lang="en">MPOL-RegulatedRegion</rdfs:label>
     <skos:notation>MPOL-RegulatedRegion</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatusCancelled">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatus"/>
     <rdfs:label xml:lang="en">Cancelled</rdfs:label>
     <skos:notation>Cancelled</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Discover">
     <rdfs:label xml:lang="en">Discover</rdfs:label>
@@ -92,7 +92,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-DVP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V2.1/actions/DiscoverPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V2.1/actions/DiscoverPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/discover/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryInformation">
@@ -106,7 +106,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#FaultEventType"/>
     <rdfs:label xml:lang="en">RULE_VIOLATION_ATTEMPT</rdfs:label>
     <skos:notation>RULE_VIOLATION_ATTEMPT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#UseCase">
     <rdfs:label xml:lang="en">Use Case</rdfs:label>
@@ -124,14 +124,14 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataID"/>
     <rdfs:label xml:lang="en">VM-Region</rdfs:label>
     <skos:notation>VM-Region</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ValueMetadataIDs.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#CertificateFormats">
     <rdfs:label xml:lang="en">Certificate Formats</rdfs:label>
     <skos:definition xml:lang="en">Certificate Formats identify the types of documents used to represent that a Software Device complies with the requirements of a Metaverse instance. A Certificate Format specifies how compliance information is structured so that it can be interpreted and validated by other components of the Metaverse.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/certificate-formats/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/TFA/V1.5/formats/CertificateFormats.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/TFA/V1.5/formats/CertificateFormats.json"/>
   </owl:Class>
   <owl:Ontology rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm">
     <rdfs:label xml:lang="en">Ontology of MMM-TEC V3.0</rdfs:label>
@@ -150,13 +150,13 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/item-property/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-IPR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyNameColour">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">Colour</rdfs:label>
     <skos:notation>Colour</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Hide">
     <rdfs:label xml:lang="en">Hide</rdfs:label>
@@ -164,7 +164,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-HDP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/HidePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/HidePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/hide/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryIdentityManage">
@@ -184,7 +184,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">weekly</rdfs:label>
     <skos:notation>weekly</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#hasEvent">
     <rdfs:label xml:lang="en">has Event</rdfs:label>
@@ -197,7 +197,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError"/>
     <rdfs:label xml:lang="en">QualNS</rdfs:label>
     <skos:notation>QualNS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Category">
     <rdfs:label xml:lang="en">Category</rdfs:label>
@@ -211,20 +211,20 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-IDF</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V2.1/data/Identifier.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V2.1/data/Identifier.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/identifier/"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperatorNOR">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperator"/>
     <rdfs:label xml:lang="en">NOR</rdfs:label>
     <skos:notation>NOR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicyMPOLStandard">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicy"/>
     <rdfs:label xml:lang="en">MPOL-Standard</rdfs:label>
     <skos:notation>MPOL-Standard</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Execute">
     <rdfs:label xml:lang="en">Execute</rdfs:label>
@@ -232,7 +232,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-EXP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/ExecutePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/ExecutePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/execute/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryExecute">
@@ -248,14 +248,14 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-MKC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/market-classes/"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataIDVMDiscount">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataID"/>
     <rdfs:label xml:lang="en">VM-Discount</rdfs:label>
     <skos:notation>VM-Discount</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ValueMetadataIDs.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BasicInterpretation">
     <rdfs:label xml:lang="en">Basic Interpretation</rdfs:label>
@@ -263,38 +263,38 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-BIT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicInterpretation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicInterpretation.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-interpretation/"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicyMPOLStudent">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicy"/>
     <rdfs:label xml:lang="en">MPOL-Student</rdfs:label>
     <skos:notation>MPOL-Student</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperatorOR">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperator"/>
     <rdfs:label xml:lang="en">OR</rdfs:label>
     <skos:notation>OR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriodfortnightly">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">fortnightly</rdfs:label>
     <skos:notation>fortnightly</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Severitymajor">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Severity"/>
     <rdfs:label xml:lang="en">major</rdfs:label>
     <skos:notation>major</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstanceProfileManagement">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstanceProfile"/>
     <rdfs:label xml:lang="en">Management</rdfs:label>
     <skos:notation>Management</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Profiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Profiles.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Inform">
     <rdfs:label xml:lang="en">Inform</rdfs:label>
@@ -306,7 +306,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">daily</rdfs:label>
     <skos:notation>daily</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ServiceAccessToken">
     <rdfs:label xml:lang="en">Service Access Token</rdfs:label>
@@ -314,7 +314,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/service-access-token/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-SAT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
     <skos:relatedMatch rdf:resource="https://www.w3.org/2018/credentials#VerifiableCredential"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Permit"/>
   </owl:Class>
@@ -322,7 +322,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClass"/>
     <rdfs:label xml:lang="en">MC-PhysicalGood</rdfs:label>
     <skos:notation>MC-PhysicalGood</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
   </owl:NamedIndividual>
   <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/measure#producedBy">
     <rdfs:label xml:lang="en">produced by</rdfs:label>
@@ -333,13 +333,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">monthly</rdfs:label>
     <skos:notation>monthly</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyNameLockState">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">LockState</rdfs:label>
     <skos:notation>LockState</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
     <msr:quantity xml:lang="en">whether an Item is locked</msr:quantity>
     <msr:comparisons xml:lang="en">=, !=</msr:comparisons>
     <msr:carriedBy xml:lang="en">MMM-IPR Item Property: Name LockState, Value Locked or Unlocked</msr:carriedBy>
@@ -349,7 +349,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClass"/>
     <rdfs:label xml:lang="en">MC-VirtualAsset</rdfs:label>
     <skos:notation>MC-VirtualAsset</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseTechnology">
     <rdfs:label xml:lang="en">Metaverse Technology</rdfs:label>
@@ -360,13 +360,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SuspectedCategory"/>
     <rdfs:label xml:lang="en">AbusiveInteraction</rdfs:label>
     <skos:notation>AbusiveInteraction</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenFormatJWT">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenFormat"/>
     <rdfs:label xml:lang="en">JWT</rdfs:label>
     <skos:notation>JWT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#UMSend">
     <rdfs:label xml:lang="en">UM-Send</rdfs:label>
@@ -374,7 +374,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-1SP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/UMSendPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/UMSendPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/um-send/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryImport">
@@ -399,7 +399,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError"/>
     <rdfs:label xml:lang="en">InsRights</rdfs:label>
     <skos:notation>InsRights</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MUActuate">
     <rdfs:label xml:lang="en">MU-Actuate</rdfs:label>
@@ -407,7 +407,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-3CP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MUActuatePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MUActuatePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mu-actuate/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryExport">
@@ -430,26 +430,26 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-DVO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/DiscoveryObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/DiscoveryObject.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/discovery-object/"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKindService">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKind"/>
     <rdfs:label xml:lang="en">Service</rdfs:label>
     <skos:notation>Service</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessKinds.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventTypeauthorise">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType"/>
     <rdfs:label xml:lang="en">authorise</rdfs:label>
     <skos:notation>authorise</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionErrorPostRef">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError"/>
     <rdfs:label xml:lang="en">PostRef</rdfs:label>
     <skos:notation>PostRef</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#hasComparison">
     <rdfs:label xml:lang="en">has Comparison</rdfs:label>
@@ -462,20 +462,20 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DeonticVerb"/>
     <rdfs:label xml:lang="en">Must</rdfs:label>
     <skos:notation>Must</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/DeontEx.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/DeontEx.json"/>
     <skos:closeMatch rdf:resource="http://www.w3.org/ns/odrl/2/Duty"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyNameSignal">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">Signal</rdfs:label>
     <skos:notation>Signal</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataIDVMVATIncluded">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataID"/>
     <rdfs:label xml:lang="en">VM-VATIncluded</rdfs:label>
     <skos:notation>VM-VATIncluded</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ValueMetadataIDs.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#comparesAttribute">
     <rdfs:label xml:lang="en">compares</rdfs:label>
@@ -494,7 +494,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">biweekly</rdfs:label>
     <skos:notation>biweekly</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#SimpleContract">
     <rdfs:label xml:lang="en">Simple Contract</rdfs:label>
@@ -503,7 +503,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ContractObject"/>
     <skos:notation>MMM-SCT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/SimpleContract.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/SimpleContract.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/simple-contract/"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#performs">
@@ -524,19 +524,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">PowerState</rdfs:label>
     <skos:notation>PowerState</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperatorLessOrEqual">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperator"/>
     <rdfs:label xml:lang="en">&lt;=</rdfs:label>
     <skos:notation>&lt;=</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionErrorLocOOR">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError"/>
     <rdfs:label xml:lang="en">LocOOR</rdfs:label>
     <skos:notation>LocOOR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#transfers">
     <rdfs:label xml:lang="en">transfers</rdfs:label>
@@ -549,14 +549,14 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Severity"/>
     <rdfs:label xml:lang="en">warning</rdfs:label>
     <skos:notation>warning</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataIDs">
     <rdfs:label xml:lang="en">Value Metadata IDs</rdfs:label>
     <skos:definition xml:lang="en">Define the set of identifiers that may be used to tag metadata values associated with transactional or functional attributes in MMM-TEC frameworks. When the authoritative enumeration is considered complete, the pattern fallback will be removed.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <skos:notation>MMM-VMI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ValueMetadataIDs.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/value-metadata-ids/"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#mapsM">
@@ -570,13 +570,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Level"/>
     <rdfs:label xml:lang="en">Acquired</rdfs:label>
     <skos:notation>Acquired</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Levels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Levels.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithmES384">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithm"/>
     <rdfs:label xml:lang="en">ES384</rdfs:label>
     <skos:notation>ES384</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#hasComplement">
     <rdfs:label xml:lang="en">has complement</rdfs:label>
@@ -598,7 +598,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-ATP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/AuthorPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/AuthorPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/author/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryItemManage">
@@ -612,7 +612,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SuspectedCategory"/>
     <rdfs:label xml:lang="en">NonCompliance</rdfs:label>
     <skos:notation>NonCompliance</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#CertificateObject">
     <rdfs:label xml:lang="en">Certificate Object</rdfs:label>
@@ -620,7 +620,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/certificate-object/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-CRO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/CertificateObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/CertificateObject.json"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#records">
     <rdfs:label xml:lang="en">records</rdfs:label>
@@ -635,32 +635,32 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-RES</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Resolution.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Resolution.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/resolution/"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionErrorInsValue">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError"/>
     <rdfs:label xml:lang="en">InsValue</rdfs:label>
     <skos:notation>InsValue</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionErrorClash">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError"/>
     <rdfs:label xml:lang="en">Clash</rdfs:label>
     <skos:notation>Clash</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriodbiennial">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">biennial</rdfs:label>
     <skos:notation>biennial</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithmES512">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithm"/>
     <rdfs:label xml:lang="en">ES512</rdfs:label>
     <skos:notation>ES512</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#uRegionOf">
     <rdfs:label xml:lang="en">is a region of</rdfs:label>
@@ -679,7 +679,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenFormat"/>
     <rdfs:label xml:lang="en">CWT</rdfs:label>
     <skos:notation>CWT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#RightsChange">
     <rdfs:label xml:lang="en">Rights Change</rdfs:label>
@@ -688,7 +688,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:altLabel xml:lang="en">Change</skos:altLabel>
     <skos:notation>MMM-RCP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V2.1/actions/RightsChangePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V2.1/actions/RightsChangePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/rights-change/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryRightsManage">
@@ -705,7 +705,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-MSG</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Message.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Message.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/message/"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Message"/>
   </owl:Class>
@@ -713,7 +713,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">OpenState</rdfs:label>
     <skos:notation>OpenState</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
     <msr:quantity xml:lang="en">whether an Item is open</msr:quantity>
     <msr:comparisons xml:lang="en">=, !=</msr:comparisons>
     <msr:carriedBy xml:lang="en">MMM-IPR Item Property: Name OpenState, Value Open or Closed</msr:carriedBy>
@@ -725,20 +725,20 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mu-add/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-3DP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MUAddPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MUAddPA.json"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryExport"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelTypeAdSupported">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelType"/>
     <rdfs:label xml:lang="en">AdSupported</rdfs:label>
     <skos:notation>AdSupported</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriodsemimonthly">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">semimonthly</rdfs:label>
     <skos:notation>semimonthly</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#operatedBy">
     <rdfs:label xml:lang="en">is overseen by</rdfs:label>
@@ -751,13 +751,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperator"/>
     <rdfs:label xml:lang="en">XOR</rdfs:label>
     <skos:notation>XOR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelPMadsupported">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel"/>
     <rdfs:label xml:lang="en">PM-ad_supported</rdfs:label>
     <skos:notation>PM-ad_supported</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#holdsRights">
     <rdfs:label xml:lang="en">holds</rdfs:label>
@@ -778,7 +778,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-PTP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/PostPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/PostPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/post/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryEconomy">
@@ -799,7 +799,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithm"/>
     <rdfs:label xml:lang="en">RS256</rdfs:label>
     <skos:notation>RS256</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#UMActuate">
     <rdfs:label xml:lang="en">UM-Actuate</rdfs:label>
@@ -807,14 +807,14 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/um-actuate/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-1CP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/UMActuatePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/UMActuatePA.json"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryImport"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperatorNotEqual">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperator"/>
     <rdfs:label xml:lang="en">!=</rdfs:label>
     <skos:notation>!=</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseRegistration">
     <rdfs:label xml:lang="en">Metaverse Registration</rdfs:label>
@@ -825,19 +825,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType"/>
     <rdfs:label xml:lang="en">modify</rdfs:label>
     <skos:notation>modify</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatusPending">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatus"/>
     <rdfs:label xml:lang="en">Pending</rdfs:label>
     <skos:notation>Pending</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstanceProfileFinance">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstanceProfile"/>
     <rdfs:label xml:lang="en">Finance</rdfs:label>
     <skos:notation>Finance</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Profiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Profiles.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#SpeechInterface">
     <rdfs:label xml:lang="en">Speech Interface</rdfs:label>
@@ -849,7 +849,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError"/>
     <rdfs:label xml:lang="en">FaultyReq</rdfs:label>
     <skos:notation>FaultyReq</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#SenseOfEmbodiment">
     <rdfs:label xml:lang="en">Sense of Embodiment</rdfs:label>
@@ -861,19 +861,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel"/>
     <rdfs:label xml:lang="en">PM-subscription</rdfs:label>
     <skos:notation>PM-subscription</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClassMCDigitalCollectible">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClass"/>
     <rdfs:label xml:lang="en">MC-DigitalCollectible</rdfs:label>
     <skos:notation>MC-DigitalCollectible</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKindUser">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKind"/>
     <rdfs:label xml:lang="en">User</rdfs:label>
     <skos:notation>User</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessKinds.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#License">
     <rdfs:label xml:lang="en">License</rdfs:label>
@@ -881,7 +881,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/license/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-LCS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/LicensePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/LicensePA.json"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryEconomy"/>
     <skos:relatedMatch rdf:resource="http://www.w3.org/ns/odrl/2/Agreement"/>
   </owl:Class>
@@ -891,20 +891,20 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-FER</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FinancialErrorReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FinancialErrorReport.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/financial-error-report/"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClassMCService">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClass"/>
     <rdfs:label xml:lang="en">MC-Service</rdfs:label>
     <skos:notation>MC-Service</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKindhuman">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKind"/>
     <rdfs:label xml:lang="en">human</rdfs:label>
     <skos:notation>human</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessKinds.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#provenanceOf">
     <rdfs:label xml:lang="en">is the provenance of</rdfs:label>
@@ -923,13 +923,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithm"/>
     <rdfs:label xml:lang="en">RS384</rdfs:label>
     <skos:notation>RS384</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperatorNOT">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperator"/>
     <rdfs:label xml:lang="en">NOT</rdfs:label>
     <skos:notation>NOT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#labels">
     <rdfs:label xml:lang="en">labels</rdfs:label>
@@ -953,7 +953,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Severity"/>
     <rdfs:label xml:lang="en">info</rdfs:label>
     <skos:notation>info</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#replicatesAsRItem">
     <rdfs:label xml:lang="en">replicates as</rdfs:label>
@@ -972,7 +972,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">Occupancy</rdfs:label>
     <skos:notation>Occupancy</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#hasDeonticVerb">
     <rdfs:label xml:lang="en">has deontic verb</rdfs:label>
@@ -984,13 +984,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SuspectedCategory"/>
     <rdfs:label xml:lang="en">Deception</rdfs:label>
     <skos:notation>Deception</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionErrorIncID">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError"/>
     <rdfs:label xml:lang="en">IncID</rdfs:label>
     <skos:notation>IncID</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ServicePricingModel">
     <rdfs:label xml:lang="en">Service Pricing Model</rdfs:label>
@@ -998,7 +998,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-SPM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/service-pricing-model/"/>
     <skos:relatedMatch rdf:resource="https://schema.org/PriceSpecification"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Offer"/>
@@ -1007,7 +1007,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType"/>
     <rdfs:label xml:lang="en">export</rdfs:label>
     <skos:notation>export</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Identify">
     <rdfs:label xml:lang="en">Identify</rdfs:label>
@@ -1015,7 +1015,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-IDP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/IdentifyPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/IdentifyPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/identify/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryIdentityManage"/>
   </owl:Class>
@@ -1030,7 +1030,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Confidentiality"/>
     <rdfs:label xml:lang="en">Confidential</rdfs:label>
     <skos:notation>Confidential</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PAComplementFrom">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PAComplement"/>
@@ -1068,7 +1068,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-ITP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/InterpretPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/InterpretPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/interpret/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryInformation"/>
   </owl:Class>
@@ -1090,13 +1090,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstanceProfile"/>
     <rdfs:label xml:lang="en">Baseline</rdfs:label>
     <skos:notation>Baseline</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Profiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Profiles.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyNameTemperature">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">Temperature</rdfs:label>
     <skos:notation>Temperature</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#componentOf">
     <rdfs:label xml:lang="en">is a component of</rdfs:label>
@@ -1130,7 +1130,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-3SP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MUSendPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MUSendPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mu-send/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryExport"/>
   </owl:Class>
@@ -1138,7 +1138,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelType"/>
     <rdfs:label xml:lang="en">Subscription</rdfs:label>
     <skos:notation>Subscription</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PlatformLayer">
     <rdfs:label xml:lang="en">Platform Layer</rdfs:label>
@@ -1150,7 +1150,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">yearly</rdfs:label>
     <skos:notation>yearly</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#acquiredThrough">
     <rdfs:label xml:lang="en">is acquired through</rdfs:label>
@@ -1168,7 +1168,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Level"/>
     <rdfs:label xml:lang="en">Granted</rdfs:label>
     <skos:notation>Granted</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Levels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Levels.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#creates">
     <rdfs:label xml:lang="en">creates</rdfs:label>
@@ -1181,19 +1181,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Confidentiality"/>
     <rdfs:label xml:lang="en">Restricted</rdfs:label>
     <skos:notation>Restricted</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriodtriennial">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">triennial</rdfs:label>
     <skos:notation>triennial</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelPMfreemium">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel"/>
     <rdfs:label xml:lang="en">PM-freemium</rdfs:label>
     <skos:notation>PM-freemium</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseInteroperability">
     <rdfs:label xml:lang="en">Metaverse Interoperability</rdfs:label>
@@ -1207,7 +1207,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:altLabel xml:lang="en">MM-PropertyChange</skos:altLabel>
     <skos:notation>MMM-PCP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/PropertyChangePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/PropertyChangePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/property-change/"/>
     <mmm:hasCategory>
       <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryLocate">
@@ -1242,7 +1242,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-2DP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MMAddPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MMAddPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mm-add/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryLocate"/>
   </owl:Class>
@@ -1264,13 +1264,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperator"/>
     <rdfs:label xml:lang="en">XNOR</rdfs:label>
     <skos:notation>XNOR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperatorEqual">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperator"/>
     <rdfs:label xml:lang="en">=</rdfs:label>
     <skos:notation>=</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#representsHuman">
     <rdfs:label xml:lang="en">represents</rdfs:label>
@@ -1283,19 +1283,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperator"/>
     <rdfs:label xml:lang="en">&lt;</rdfs:label>
     <skos:notation>&lt;</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventTypecreate">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType"/>
     <rdfs:label xml:lang="en">create</rdfs:label>
     <skos:notation>create</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriodsemiannual">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">semiannual</rdfs:label>
     <skos:notation>semiannual</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#runsOn">
     <rdfs:label xml:lang="en">runs on</rdfs:label>
@@ -1314,7 +1314,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatus"/>
     <rdfs:label xml:lang="en">Failed</rdfs:label>
     <skos:notation>Failed</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#governs">
     <rdfs:label xml:lang="en">governs</rdfs:label>
@@ -1327,13 +1327,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel"/>
     <rdfs:label xml:lang="en">PM-pay_per_time</rdfs:label>
     <skos:notation>PM-pay_per_time</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelTypePayPerUse">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelType"/>
     <rdfs:label xml:lang="en">PayPerUse</rdfs:label>
     <skos:notation>PayPerUse</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BrainComputerInterface">
     <rdfs:label xml:lang="en">Brain-Computer Interface</rdfs:label>
@@ -1346,14 +1346,14 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DeonticVerb"/>
     <rdfs:label xml:lang="en">May Not</rdfs:label>
     <skos:notation>May Not</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/DeontEx.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/DeontEx.json"/>
     <skos:closeMatch rdf:resource="http://www.w3.org/ns/odrl/2/Prohibition"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriodPerSecond">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">per-second</rdfs:label>
     <skos:notation>per-second</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#InfrastructureLayer">
     <rdfs:label xml:lang="en">Infrastructure Layer</rdfs:label>
@@ -1367,20 +1367,20 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mm-capture/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-2CP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MMCapturePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MMCapturePA.json"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryLocate"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventTypeconvert">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType"/>
     <rdfs:label xml:lang="en">convert</rdfs:label>
     <skos:notation>convert</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventTyperevoke">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType"/>
     <rdfs:label xml:lang="en">revoke</rdfs:label>
     <skos:notation>revoke</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#askedOf">
     <rdfs:label xml:lang="en">is asked of</rdfs:label>
@@ -1407,7 +1407,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClass"/>
     <rdfs:label xml:lang="en">MC-Donation</rdfs:label>
     <skos:notation>MC-Donation</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#FaultBehaviourReport">
     <rdfs:label xml:lang="en">Fault Behaviour Report</rdfs:label>
@@ -1421,7 +1421,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#DeonticVerb"/>
     <rdfs:label xml:lang="en">May</rdfs:label>
     <skos:notation>May</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/DeontEx.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/DeontEx.json"/>
     <skos:closeMatch rdf:resource="http://www.w3.org/ns/odrl/2/Permission"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#registers">
@@ -1454,19 +1454,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#RItemType"/>
     <rdfs:label xml:lang="en">M-Object</rdfs:label>
     <skos:notation>M-Object</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/RItem.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/RItem.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelIDPMStdSubscription">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelID"/>
     <rdfs:label xml:lang="en">PM-StdSubscription</rdfs:label>
     <skos:notation>PM-StdSubscription</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicyMPOLEnterprise">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicy"/>
     <rdfs:label xml:lang="en">MPOL-Enterprise</rdfs:label>
     <skos:notation>MPOL-Enterprise</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MMDisable">
     <rdfs:label xml:lang="en">MM-Disable</rdfs:label>
@@ -1478,13 +1478,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Confidentiality"/>
     <rdfs:label xml:lang="en">Public</rdfs:label>
     <skos:notation>Public</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyNameTimeOfDay">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">TimeOfDay</rdfs:label>
     <skos:notation>TimeOfDay</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PAComplementTo">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PAComplement"/>
@@ -1495,13 +1495,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelType"/>
     <rdfs:label xml:lang="en">Hybrid</rdfs:label>
     <skos:notation>Hybrid</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenFormatJWSCompact">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenFormat"/>
     <rdfs:label xml:lang="en">JWS-Compact</rdfs:label>
     <skos:notation>JWS-Compact</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Validate">
     <rdfs:label xml:lang="en">Validate</rdfs:label>
@@ -1509,7 +1509,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-VLP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/ValidatePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/ValidatePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/validate/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryRightsManage"/>
   </owl:Class>
@@ -1519,26 +1519,26 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-BDV</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicDiscovery.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicDiscovery.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-discovery/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelIDs">
     <rdfs:label xml:lang="en">Price Model IDs</rdfs:label>
     <skos:definition xml:lang="en">The PriceModelIDs data type defines the identifiers used to describe the pricing model applied to a service provided within MMM4 workflows. All identifiers: Shall begin with the prefix PM-. Shall be either taken from an authoritative enumeration or Temporarily accepted from a fallback pattern until the enumeration is complete.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/price-model-ids/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelIDPMPPURequests">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelID"/>
     <rdfs:label xml:lang="en">PM-PPU-Requests</rdfs:label>
     <skos:notation>PM-PPU-Requests</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#SuspectedCategoryFraud">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SuspectedCategory"/>
     <rdfs:label xml:lang="en">Fraud</rdfs:label>
     <skos:notation>Fraud</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#EnablingServiceLayer">
     <rdfs:label xml:lang="en">Enabling Service Layer</rdfs:label>
@@ -1550,19 +1550,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel"/>
     <rdfs:label xml:lang="en">PM-tiered</rdfs:label>
     <skos:notation>PM-tiered</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClassMCExperience">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClass"/>
     <rdfs:label xml:lang="en">MC-Experience</rdfs:label>
     <skos:notation>MC-Experience</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperatorGreaterOrEqual">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperator"/>
     <rdfs:label xml:lang="en">&gt;=</rdfs:label>
     <skos:notation>&gt;=</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Validation">
     <rdfs:label xml:lang="en">Validation</rdfs:label>
@@ -1570,20 +1570,20 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-VLD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Validation.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Validation.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/validation/"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventTypetransaction">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType"/>
     <rdfs:label xml:lang="en">transaction</rdfs:label>
     <skos:notation>transaction</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatusModel">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatus"/>
     <rdfs:label xml:lang="en">Model</rdfs:label>
     <skos:notation>Model</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PCapabilities">
     <rdfs:label xml:lang="en">P-Capabilities</rdfs:label>
@@ -1607,7 +1607,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">per-minute</rdfs:label>
     <skos:notation>per-minute</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#enables">
     <rdfs:label xml:lang="en">enables interaction with</rdfs:label>
@@ -1620,7 +1620,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel"/>
     <rdfs:label xml:lang="en">PM-hybrid</rdfs:label>
     <skos:notation>PM-hybrid</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#requiresRight">
     <rdfs:label xml:lang="en">requires the Right of the requester</rdfs:label>
@@ -1633,7 +1633,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#FaultEventType"/>
     <rdfs:label xml:lang="en">IDENTITY_SPOOFING_ATTEMPT</rdfs:label>
     <skos:notation>IDENTITY_SPOOFING_ATTEMPT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#UMCapture">
     <rdfs:label xml:lang="en">UM-Capture</rdfs:label>
@@ -1641,7 +1641,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-1PP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/UMCapturePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/UMCapturePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/um-capture/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryImport"/>
   </owl:Class>
@@ -1658,20 +1658,20 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-ITO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/InterpretationObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/InterpretationObject.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/interpretation-object/"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriodhourly">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">hourly</rdfs:label>
     <skos:notation>hourly</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventTypeimport">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType"/>
     <rdfs:label xml:lang="en">import</rdfs:label>
     <skos:notation>import</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BasicCertificate">
     <rdfs:label xml:lang="en">Basic Certificate</rdfs:label>
@@ -1696,19 +1696,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel"/>
     <rdfs:label xml:lang="en">PM-NotSpecified</rdfs:label>
     <skos:notation>PM-NotSpecified</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelIDPMAdSupported">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelID"/>
     <rdfs:label xml:lang="en">PM-AdSupported</rdfs:label>
     <skos:notation>PM-AdSupported</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelIDPMTieredStartupPro">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelID"/>
     <rdfs:label xml:lang="en">PM-Tiered-StartupPro</rdfs:label>
     <skos:notation>PM-Tiered-StartupPro</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseSpecification">
     <rdfs:label xml:lang="en">Metaverse Specification</rdfs:label>
@@ -1719,49 +1719,49 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType"/>
     <rdfs:label xml:lang="en">transfer</rdfs:label>
     <skos:notation>transfer</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClassMCAccessRight">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClass"/>
     <rdfs:label xml:lang="en">MC-AccessRight</rdfs:label>
     <skos:notation>MC-AccessRight</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelTypeTiered">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelType"/>
     <rdfs:label xml:lang="en">Tiered</rdfs:label>
     <skos:notation>Tiered</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperatorAND">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperator"/>
     <rdfs:label xml:lang="en">AND</rdfs:label>
     <skos:notation>AND</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatusFinal">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatus"/>
     <rdfs:label xml:lang="en">Final</rdfs:label>
     <skos:notation>Final</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#SuspectedCategoryOther">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SuspectedCategory"/>
     <rdfs:label xml:lang="en">Other</rdfs:label>
     <skos:notation>Other</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelTypeFreemium">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelType"/>
     <rdfs:label xml:lang="en">Freemium</rdfs:label>
     <skos:notation>Freemium</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Severitycritical">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Severity"/>
     <rdfs:label xml:lang="en">critical</rdfs:label>
     <skos:notation>critical</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Authentication">
     <rdfs:label xml:lang="en">Authentication</rdfs:label>
@@ -1769,7 +1769,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-AUT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V2.1/data/Authentication.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V2.1/data/Authentication.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/authentication/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Resolve">
@@ -1778,7 +1778,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-RVP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/ResolvePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/ResolvePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/resolve/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryCommunicate"/>
   </owl:Class>
@@ -1789,7 +1789,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Certificate"/>
     <skos:notation>MMM-SCF</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/SimpleCertificate.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/SimpleCertificate.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/simple-certificate/"/>
     <skos:relatedMatch rdf:resource="https://www.w3.org/2018/credentials#VerifiableCredential"/>
   </owl:Class>
@@ -1797,7 +1797,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemStatus"/>
     <rdfs:label xml:lang="en">Model</rdfs:label>
     <skos:notation>Model</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Item.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Item.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PAComplementWith">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PAComplement"/>
@@ -1808,7 +1808,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKind"/>
     <rdfs:label xml:lang="en">Autonomous</rdfs:label>
     <skos:notation>Autonomous</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessKinds.json"/>
   </owl:NamedIndividual>
   <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/measure#computation">
     <rdfs:label xml:lang="en">computation</rdfs:label>
@@ -1819,7 +1819,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">Weather</rdfs:label>
     <skos:notation>Weather</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Transact">
     <rdfs:label xml:lang="en">Transact</rdfs:label>
@@ -1827,7 +1827,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-TRP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/TransactPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/TransactPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/transact/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryEconomy"/>
     <skos:relatedMatch rdf:resource="https://schema.org/TradeAction"/>
@@ -1849,19 +1849,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">Level</rdfs:label>
     <skos:notation>Level</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicyMPOLNonProfit">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicy"/>
     <rdfs:label xml:lang="en">MPOL-NonProfit</rdfs:label>
     <skos:notation>MPOL-NonProfit</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#RItemTypeRObject">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#RItemType"/>
     <rdfs:label xml:lang="en">R-Object</rdfs:label>
     <skos:notation>R-Object</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/RItem.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/RItem.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MMAnimate">
     <rdfs:label xml:lang="en">MM-Animate</rdfs:label>
@@ -1870,7 +1870,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:altLabel xml:lang="en">MM-Anim</skos:altLabel>
     <skos:notation>MMM-2AP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MMAnimatePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MMAnimatePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mm-animate/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryLocate"/>
   </owl:Class>
@@ -1880,7 +1880,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-CVP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/ConvertPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/ConvertPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/convert/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryItemManage"/>
   </owl:Class>
@@ -1893,7 +1893,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelID"/>
     <rdfs:label xml:lang="en">PM-PPU-Storage</rdfs:label>
     <skos:notation>PM-PPU-Storage</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#hasPersona">
     <rdfs:label xml:lang="en">has Persona</rdfs:label>
@@ -1906,7 +1906,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError"/>
     <rdfs:label xml:lang="en">IncDQ</rdfs:label>
     <skos:notation>IncDQ</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MUAnimate">
     <rdfs:label xml:lang="en">MU-Animate</rdfs:label>
@@ -1914,7 +1914,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mu-animate/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-3AP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MUAnimatePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MUAnimatePA.json"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryExport"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#hasBasicEvent">
@@ -1954,13 +1954,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">Playback</rdfs:label>
     <skos:notation>Playback</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperatorGreater">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ComparisonOperator"/>
     <rdfs:label xml:lang="en">&gt;</rdfs:label>
     <skos:notation>&gt;</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:NamedIndividual>
   <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/measure#comparisons">
     <rdfs:label xml:lang="en">comparisons</rdfs:label>
@@ -1973,7 +1973,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-MPI</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/marketplace-policy-ids/"/>
   </owl:Class>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#replicatesAsItem">
@@ -2003,7 +2003,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-AUP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/AuthenticatePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/AuthenticatePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/authenticate/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryInformation"/>
   </owl:Class>
@@ -2018,7 +2018,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#SuspectedCategory"/>
     <rdfs:label xml:lang="en">Misrepresentation</rdfs:label>
     <skos:notation>Misrepresentation</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:NamedIndividual>
   <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/measure#derivedFrom">
     <rdfs:label xml:lang="en">derived from</rdfs:label>
@@ -2038,14 +2038,14 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-FDR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/fault-detection-report/"/>
   </owl:Class>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatusRejected">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatus"/>
     <rdfs:label xml:lang="en">Rejected</rdfs:label>
     <skos:notation>Rejected</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MMMove">
     <rdfs:label xml:lang="en">MM-Move</rdfs:label>
@@ -2053,7 +2053,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-2MP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MMMovePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MMMovePA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mm-move/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryLocate"/>
   </owl:Class>
@@ -2061,37 +2061,37 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelType"/>
     <rdfs:label xml:lang="en">PayPerTime</rdfs:label>
     <skos:notation>PayPerTime</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithmEdDSA">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithm"/>
     <rdfs:label xml:lang="en">EdDSA</rdfs:label>
     <skos:notation>EdDSA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKindApp">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKind"/>
     <rdfs:label xml:lang="en">App</rdfs:label>
     <skos:notation>App</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessKinds.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenFormatJWSJSON">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenFormat"/>
     <rdfs:label xml:lang="en">JWS-JSON</rdfs:label>
     <skos:notation>JWS-JSON</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataIDVMLicenseScope">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataID"/>
     <rdfs:label xml:lang="en">VM-LicenseScope</rdfs:label>
     <skos:notation>VM-LicenseScope</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ValueMetadataIDs.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PersistenceEveryTime">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Persistence"/>
     <rdfs:label xml:lang="en">Every time</rdfs:label>
     <skos:notation>Every time</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Event.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Privacy">
     <rdfs:label xml:lang="en">Privacy</rdfs:label>
@@ -2107,13 +2107,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">bimonthly</rdfs:label>
     <skos:notation>bimonthly</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelPMpayperuse">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel"/>
     <rdfs:label xml:lang="en">PM-pay_per_use</rdfs:label>
     <skos:notation>PM-pay_per_use</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PreExecutionDisclosure">
     <rdfs:label xml:lang="en">Pre-Execution Disclosure</rdfs:label>
@@ -2125,19 +2125,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#FaultEventType"/>
     <rdfs:label xml:lang="en">MARKETPLACE_DECEPTION_SIGNAL</rdfs:label>
     <skos:notation>MARKETPLACE_DECEPTION_SIGNAL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemStatusFinal">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemStatus"/>
     <rdfs:label xml:lang="en">Final</rdfs:label>
     <skos:notation>Final</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Item.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Item.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstanceProfileHigh">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstanceProfile"/>
     <rdfs:label xml:lang="en">High</rdfs:label>
     <skos:notation>High</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Profiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Profiles.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Command">
     <rdfs:label xml:lang="en">Command</rdfs:label>
@@ -2155,13 +2155,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelType"/>
     <rdfs:label xml:lang="en">OneTime</rdfs:label>
     <skos:notation>OneTime</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelIDPMBasicOneTime">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelID"/>
     <rdfs:label xml:lang="en">PM-BasicOneTime</rdfs:label>
     <skos:notation>PM-BasicOneTime</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#appliesTo">
     <rdfs:label xml:lang="en">applies to</rdfs:label>
@@ -2181,7 +2181,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Level"/>
     <rdfs:label xml:lang="en">Internal</rdfs:label>
     <skos:notation>Internal</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Levels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Levels.json"/>
   </owl:NamedIndividual>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#containsActivity">
     <rdfs:label xml:lang="en">contains</rdfs:label>
@@ -2194,7 +2194,7 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataID"/>
     <rdfs:label xml:lang="en">VM-ListPrice</rdfs:label>
     <skos:notation>VM-ListPrice</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ValueMetadataIDs.json"/>
   </owl:NamedIndividual>
   <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/measure#unit">
     <rdfs:label xml:lang="en">unit</rdfs:label>
@@ -2213,7 +2213,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/mu-move/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-3MP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/MUMovePA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/MUMovePA.json"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryExport"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ExperienceLayer">
@@ -2226,37 +2226,37 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#RItemType"/>
     <rdfs:label xml:lang="en">S-Object</rdfs:label>
     <skos:notation>S-Object</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/RItem.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/RItem.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperatorNAND">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperator"/>
     <rdfs:label xml:lang="en">NAND</rdfs:label>
     <skos:notation>NAND</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKindDevice">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKind"/>
     <rdfs:label xml:lang="en">Device</rdfs:label>
     <skos:notation>Device</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessKinds.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PersistenceOnce">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Persistence"/>
     <rdfs:label xml:lang="en">Once</rdfs:label>
     <skos:notation>Once</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Event.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#FaultEventTypeOTHER">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#FaultEventType"/>
     <rdfs:label xml:lang="en">OTHER</rdfs:label>
     <skos:notation>OTHER</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyNameFriction">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName"/>
     <rdfs:label xml:lang="en">Friction</rdfs:label>
     <skos:notation>Friction</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Modify">
     <rdfs:label xml:lang="en">Modify</rdfs:label>
@@ -2264,7 +2264,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-MDP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/ModifyPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/ModifyPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/modify/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryIdentityManage"/>
   </owl:Class>
@@ -2284,13 +2284,13 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithm"/>
     <rdfs:label xml:lang="en">RS512</rdfs:label>
     <skos:notation>RS512</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithmES256">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithm"/>
     <rdfs:label xml:lang="en">ES256</rdfs:label>
     <skos:notation>ES256</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:NamedIndividual>
   <owl:AnnotationProperty rdf:about="https://ontologies.mpai.community/measure#carriedBy">
     <rdfs:label xml:lang="en">carried by</rdfs:label>
@@ -2318,19 +2318,19 @@
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#FaultEventType"/>
     <rdfs:label xml:lang="en">RIGHTS_MISUSE_ATTEMPT</rdfs:label>
     <skos:notation>RIGHTS_MISUSE_ATTEMPT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriodquarterly">
     <rdf:type rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod"/>
     <rdfs:label xml:lang="en">quarterly</rdfs:label>
     <skos:notation>quarterly</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:NamedIndividual>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Comparison">
     <rdfs:label xml:lang="en">Comparison</rdfs:label>
     <skos:definition xml:lang="en">Attribute Operator Value Unit on an Item or a State: holds while the value of the Attribute compares so with the Value.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Rights">
     <rdfs:label xml:lang="en">Rights</rdfs:label>
@@ -2338,16 +2338,16 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-RGT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Rights.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/rights/"/>
     <skos:relatedMatch rdf:resource="http://www.w3.org/ns/odrl/2/Policy"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemPropertyName">
     <rdfs:label xml:lang="en">Item Property Name</rdfs:label>
     <skos:definition xml:lang="en">A Property of an Item a Process may change with Property Change.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ItemProperty.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ItemProperty.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Transaction">
     <rdfs:label xml:lang="en">Transaction</rdfs:label>
@@ -2355,7 +2355,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-TRA</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V2.1/data/Transaction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V2.1/data/Transaction.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/transaction/"/>
     <skos:relatedMatch rdf:resource="https://schema.org/TradeAction"/>
   </owl:Class>
@@ -2367,9 +2367,9 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenFormat">
     <rdfs:label xml:lang="en">Token Format</rdfs:label>
     <skos:definition xml:lang="en">The format of a Service Access Token.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstanceProfile">
     <rdfs:label xml:lang="en">M-Instance Profile</rdfs:label>
@@ -2378,21 +2378,21 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseProfile"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Profiles.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Profiles.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#FaultEventType">
     <rdfs:label xml:lang="en">Fault Event Type</rdfs:label>
     <skos:definition xml:lang="en">The type of a detected fault.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#BillingPeriod">
     <rdfs:label xml:lang="en">Billing Period</rdfs:label>
     <skos:definition xml:lang="en">A billing period of a Service Pricing Model.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BillingPeriods.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BillingPeriods.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Certificate">
     <rdfs:label xml:lang="en">Certificate</rdfs:label>
@@ -2408,7 +2408,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-ACD</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ActivityData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ActivityData.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/activity-data/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#RItem">
@@ -2417,7 +2417,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-RIT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/RItem.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/RItem.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/r-item/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item">
@@ -2425,7 +2425,7 @@
     <skos:definition xml:lang="en">A Data Type representing a perceptible or abstract object in an M-Instance referenced by a unique Identifier and describing its capabilities, qualifier(s), metadata, Processes that hold Rights on the Item, and links it to an M-Environment if relevant.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <skos:notation>MMM-ITM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Item.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Item.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/item/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MetaverseProfile">
@@ -2436,23 +2436,23 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketClass">
     <rdfs:label xml:lang="en">Market Class</rdfs:label>
     <skos:definition xml:lang="en">A class of what a market offers.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketClasses.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketClasses.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Confidentiality">
     <rdfs:label xml:lang="en">Confidentiality</rdfs:label>
     <skos:definition xml:lang="en">The confidentiality of a report.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemStatus">
     <rdfs:label xml:lang="en">Item Status</rdfs:label>
     <skos:definition xml:lang="en">Whether an Item, a Licence, a Contract, a Pricing Model or the Process Action in a Right is a Model or Final.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Item.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Item.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Item.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Item.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Register">
     <rdfs:label xml:lang="en">Register</rdfs:label>
@@ -2460,7 +2460,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action"/>
     <skos:notation>MMM-RGP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/actions/RegisterPA.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/actions/RegisterPA.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/process-actions/register/"/>
     <mmm:hasCategory rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ActionCategoryIdentityManage"/>
     <skos:relatedMatch rdf:resource="https://w3id.org/dpv#PersonalDataHandling"/>
@@ -2471,7 +2471,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-RUL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Rules.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Rules.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/rules/"/>
     <skos:closeMatch rdf:resource="http://www.w3.org/ns/odrl/2/Rule"/>
   </owl:Class>
@@ -2484,14 +2484,14 @@
     <rdfs:label xml:lang="en">Comparison Operator</rdfs:label>
     <skos:definition xml:lang="en">The operator of a Comparison.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#SuspectedCategory">
     <rdfs:label xml:lang="en">Suspected Category</rdfs:label>
     <skos:definition xml:lang="en">The category of a suspected behaviour.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MEnvironment">
     <rdfs:label xml:lang="en">M-Environment</rdfs:label>
@@ -2499,15 +2499,15 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-MEN</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MEnvironment.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MEnvironment.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/m-environment/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#RItemType">
     <rdfs:label xml:lang="en">RItem Type</rdfs:label>
     <skos:definition xml:lang="en">The type of an R-Item.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/RItem.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/RItem.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/RItem.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/RItem.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Licence">
     <rdfs:label xml:lang="en">Licence</rdfs:label>
@@ -2515,7 +2515,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-LIC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V2.1/data/Licence.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V2.1/data/Licence.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/licence/"/>
     <skos:relatedMatch rdf:resource="http://www.w3.org/ns/odrl/2/Agreement"/>
   </owl:Class>
@@ -2538,7 +2538,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-PAC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/process-action/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ContractObject">
@@ -2547,16 +2547,16 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-CTO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ContractObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ContractObject.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/contract-object/"/>
     <skos:relatedMatch rdf:resource="http://www.w3.org/ns/odrl/2/Agreement"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MarketplacePolicy">
     <rdfs:label xml:lang="en">Marketplace Policy</rdfs:label>
     <skos:definition xml:lang="en">A policy applied to listing, transaction or operation of an Asset.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#DecentralisedUserIdentifier">
     <rdfs:label xml:lang="en">Decentralised User Identifier</rdfs:label>
@@ -2575,7 +2575,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-PPR</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PersonalProfile.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PersonalProfile.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/personal-profile/"/>
     <skos:relatedMatch rdf:resource="https://w3id.org/dpv#PersonalData"/>
   </owl:Class>
@@ -2584,7 +2584,7 @@
     <skos:definition xml:lang="en">A type of Right, currently Internal (granted at Registration Time), Acquired (by Process Activity), Granted (by another Process).</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Levels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Levels.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Account">
     <rdfs:label xml:lang="en">Account</rdfs:label>
@@ -2592,15 +2592,15 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-ACC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V2.1/data/Account.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V2.1/data/Account.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/account/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#DeonticVerb">
     <rdfs:label xml:lang="en">Deontic Verb</rdfs:label>
     <skos:definition xml:lang="en">The deontic verb of a Right, a Rule or a Penalty.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/DeontEx.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/DeontEx.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/DeontEx.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/DeontEx.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Value">
     <rdfs:label xml:lang="en">Value</rdfs:label>
@@ -2608,7 +2608,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-VAL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Value.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Value.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/value/"/>
     <skos:closeMatch rdf:resource="https://schema.org/MonetaryAmount"/>
   </owl:Class>
@@ -2618,7 +2618,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-CPB</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Capabilities.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Capabilities.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/capabilities/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#IPPMessage">
@@ -2627,7 +2627,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-IPP</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V2.1/data/IPPMessage.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V2.1/data/IPPMessage.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/ipp-message/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#User">
@@ -2643,16 +2643,16 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-PRV</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/provenance/"/>
     <skos:relatedMatch rdf:resource="http://www.w3.org/ns/prov#Bundle"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Severity">
     <rdfs:label xml:lang="en">Severity</rdfs:label>
     <skos:definition xml:lang="en">The severity of a detected fault.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/FaultDetectionReport.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/FaultDetectionReport.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Event">
     <rdfs:label xml:lang="en">Event</rdfs:label>
@@ -2660,7 +2660,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/event/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-EVT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Event.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json"/>
     <skos:relatedMatch rdf:resource="http://www.w3.org/ns/prov#Activity"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Event"/>
   </owl:Class>
@@ -2670,7 +2670,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-BEV</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Service">
     <rdfs:label xml:lang="en">Service</rdfs:label>
@@ -2706,14 +2706,14 @@
     <rdfs:label xml:lang="en">Persistence</rdfs:label>
     <skos:definition xml:lang="en">How long an Event holds: Once, the first time it is met; Every time, at every occurrence; Until, at every occurrence until an Expiry.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/event/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Event.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Process">
     <rdfs:label xml:lang="en">Process</rdfs:label>
     <skos:definition xml:lang="en">A Program executed in an M-Instance (App, Device, Service, or User) that performs MPAI-specified Actions on Items/Processes, subject to its Rights and the M-Instance’s Rules.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/process/"/>
     <skos:notation>MMM-PRC</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Process.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Process.json"/>
     <skos:relatedMatch rdf:resource="http://www.w3.org/ns/prov#SoftwareAgent"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#UserKeys">
@@ -2725,23 +2725,23 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModel">
     <rdfs:label xml:lang="en">Price Model</rdfs:label>
     <skos:definition xml:lang="en">A kind of Price Model.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModels.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModels.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessKind">
     <rdfs:label xml:lang="en">Process Kind</rdfs:label>
     <skos:definition xml:lang="en">A kind of Process, or the human.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessKinds.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessKinds.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessKinds.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProcessActionError">
     <rdfs:label xml:lang="en">Process Action Error</rdfs:label>
     <skos:definition xml:lang="en">An error a Process Action response reports.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProcessAction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#MInstance">
     <rdfs:label xml:lang="en">M-Instance</rdfs:label>
@@ -2751,7 +2751,7 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/OSD/V1.5/osd#VirtualSpace"/>
     <skos:altLabel xml:lang="en">Metaverse Instance</skos:altLabel>
     <skos:notation>MMM-MIN</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/MInstance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/MInstance.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/m-instance/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#App">
@@ -2766,7 +2766,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-PRO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ProgramObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ProgramObject.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/program-object/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#UniverseMetaverseMap">
@@ -2775,7 +2775,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-UMM</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/UniverseMetaverseMap.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/UniverseMetaverseMap.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/universe-metaverse-map/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Interface">
@@ -2797,7 +2797,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-ASS</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Asset.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Asset.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/asset/"/>
     <skos:closeMatch rdf:resource="http://www.w3.org/ns/odrl/2/Asset"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Product"/>
@@ -2814,15 +2814,15 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-PNL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Penalties.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Penalties.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/penalties/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TokenSignatureAlgorithm">
     <rdfs:label xml:lang="en">Token Signature Algorithm</rdfs:label>
     <skos:definition xml:lang="en">The signature algorithm of a Service Access Token.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServiceAccessToken.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServiceAccessToken.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Wallet">
     <rdfs:label xml:lang="en">Wallet</rdfs:label>
@@ -2830,14 +2830,14 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-WAL</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Wallet.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Wallet.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/wallet/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#EventLabel">
     <rdfs:label xml:lang="en">Label</rdfs:label>
     <skos:definition xml:lang="en">A name for the value that fills an open field of a Basic Event; the value is given with the Event when the Event is met.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/BasicEvent.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#CurrencyObject">
     <rdfs:label xml:lang="en">Currency Object</rdfs:label>
@@ -2845,22 +2845,22 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-CUO</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/CurrencyObject.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/CurrencyObject.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/currency-object/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#LogicOperator">
     <rdfs:label xml:lang="en">Logic Operator</rdfs:label>
     <skos:definition xml:lang="en">A logic operator combining Process Actions in an Event.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/LogicOperators.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/LogicOperators.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ValueMetadataID">
     <rdfs:label xml:lang="en">Value Metadata ID</rdfs:label>
     <skos:definition xml:lang="en">An identifier of metadata tagging a Value.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ValueMetadataIDs.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ValueMetadataIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ValueMetadataIDs.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PAComplement">
     <rdfs:label xml:lang="en">Complement</rdfs:label>
@@ -2880,7 +2880,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-PDT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PersonalData.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PersonalData.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/personal-data/"/>
     <skos:closeMatch rdf:resource="https://w3id.org/dpv#PersonalData"/>
   </owl:Class>
@@ -2890,7 +2890,7 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#Item"/>
     <skos:notation>MMM-UEN</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/UEnvironment.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/UEnvironment.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/u-environment/"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute">
@@ -2901,30 +2901,30 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PriceModelID">
     <rdfs:label xml:lang="en">Price Model ID</rdfs:label>
     <skos:definition xml:lang="en">An identifier of a Service Pricing Model.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/PriceModelIDs.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/PriceModelIDs.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#PricingModelType">
     <rdfs:label xml:lang="en">Pricing Model Type</rdfs:label>
     <skos:definition xml:lang="en">The type of a Service Pricing Model.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/ServicePricingModel.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#TransactionStatus">
     <rdfs:label xml:lang="en">Transaction Status</rdfs:label>
     <skos:definition xml:lang="en">The status of a Transaction.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Transaction.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Transaction.json"/>
   </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#Action">
     <rdfs:label xml:lang="en">Action</rdfs:label>
     <skos:definition xml:lang="en">A function performed by a Process.</skos:definition>
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/definitions/"/>
     <skos:notation>MMM-ACT</skos:notation>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Actions.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Actions.json"/>
     <rdfs:seeAlso rdf:resource="https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/actions/"/>
     <skos:relatedMatch rdf:resource="http://www.w3.org/ns/odrl/2/Action"/>
     <skos:relatedMatch rdf:resource="https://schema.org/Action"/>
@@ -2975,8 +2975,8 @@
   <owl:Class rdf:about="https://ontologies.mpai.community/MMM4/V3.0/mmm#ProvenanceEventType">
     <rdfs:label xml:lang="en">Provenance Event Type</rdfs:label>
     <skos:definition xml:lang="en">The operation an Event of a Provenance records.</skos:definition>
-    <dcterms:source rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <dcterms:source rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MMM4/V3.0/mmm#ItemAttribute"/>
-    <rdfs:seeAlso rdf:resource="https://schemas.mpai.community/MMM4/V3.0/data/Provenance.json"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/MMM4/V3.0/data/Provenance.json"/>
   </owl:Class>
 </rdf:RDF>

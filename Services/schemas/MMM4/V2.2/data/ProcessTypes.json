@@ -1,6 +1,6 @@
 
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/MMM4/V2.2/data/ProcessTypes.json",
+  "$id":                    "https://services.mpai.community/schemas/MMM4/V2.2/data/ProcessTypes.json",
   "title":                  "Process Types V2.2", 
   "type":                   "object", 
   "properties":             {
@@ -14,13 +14,13 @@
 
     "PPROrPPRID":           { "type": "array", "items": { "anyOf": [
                             { "type": "object", "properties": {
-      "ProcessType":        { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/PersonalProfile.json" } } },
+      "ProcessType":        { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/PersonalProfile.json" } } },
                             { "type": "object", "properties": { "ProcessID": { "type": "string" } } } ] } },
     "ProcessKinds":         { "type": "array", "items": { "type": "object", "properties": {
-      "ProcessKind":        { "$ref": "https://schemas.mpai.community/MMM4/V2.2/data/ProcessKinds.json" } } } },
+      "ProcessKind":        { "$ref": "https://services.mpai.community/schemas/MMM4/V2.2/data/ProcessKinds.json" } } } },
 
     "ProcessMetadata":      { "type": "array", "items": { "type": "string" } },
 
-    "DataXMData":           {"$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           {"$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }
 

@@ -15,6 +15,7 @@
       <RowDefinition Height="0"/>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
 
     <TextBlock x:Name="InstructionText" Grid.Row="0" Grid.ColumnSpan="2" Text="Wait while the avatar loads" FontSize="16" TextWrapping="Wrap" Margin="0,0,0,8"/>
@@ -50,7 +51,27 @@
       </Border>
     </Grid>
 
+    <!-- THE COMMAND BOX (N-68, 2026-12-03): a row of its own, the whole width of the window, below the scene and the answers and above the buttons; Enter alone sends (no Send button);
+         after a command the box is empty and keeps the focus; Up and Down bring back the commands typed in this window (the last 20). -->
     <Grid Grid.Row="3" Grid.ColumnSpan="2" Margin="0,8,0,0">
+      <TextBox x:Name="InputBox" FontSize="15" MinHeight="34" VerticalContentAlignment="Center" Padding="6,2" IsEnabled="False"
+               AutomationProperties.Name="Command: type what you want and press Enter" AutomationProperties.HelpText="Up and Down bring back the commands typed before"
+               ToolTip="Type what you want and press Enter. Up: the commands typed before."/>
+      <TextBlock Text="Type what you want and press Enter" Foreground="#8A8A8A" FontSize="15" Margin="10,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+        <TextBlock.Style>
+          <Style TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Text, ElementName=InputBox}" Value="">
+                <Setter Property="Visibility" Value="Visible"/>
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </TextBlock.Style>
+      </TextBlock>
+    </Grid>
+
+    <Grid Grid.Row="4" Grid.ColumnSpan="2" Margin="0,8,0,0">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="Auto"/>
         <ColumnDefinition Width="Auto"/>
@@ -59,7 +80,6 @@
         <ColumnDefinition Width="Auto"/>
         <ColumnDefinition Width="Auto"/>
         <ColumnDefinition Width="*"/>
-        <ColumnDefinition Width="Auto"/>
       </Grid.ColumnDefinitions>
       <Button x:Name="StopButton" Grid.Column="0" Content="Stop speaking (Esc)" Margin="0,0,8,0" Click="StopButton_Click" Style="{StaticResource StopButton}" Focusable="False"/>
       <ToggleButton x:Name="MicButton" Grid.Column="1" Content="Microphone on" IsChecked="True" Margin="0,0,8,0" Click="MicButton_Click" Style="{StaticResource MicButton}" MinWidth="150"/>
@@ -70,11 +90,9 @@
       <Button x:Name="HearButton" Grid.Column="3" Content="Hear the scene" Padding="12,4" Margin="0,0,8,0" Click="HearButton_Click" IsEnabled="False"/>
       <Button x:Name="RoomButton" Grid.Column="4" Content="Room acoustics" Padding="12,4" Margin="0,0,8,0" Click="RoomButton_Click" IsEnabled="False"/>
       <Button x:Name="OutputButton" Grid.Column="5" Content="Sound output" Padding="12,4" Margin="0,0,8,0" Click="OutputButton_Click"/>
-      <TextBox x:Name="InputBox" Grid.Column="6" FontSize="14" VerticalContentAlignment="Center" Padding="6,2" IsEnabled="False"/>
-      <Button x:Name="SendButton" Grid.Column="7" Content="Send" Padding="16,4" Margin="8,0,0,0" IsEnabled="False" Click="SendButton_Click"/>
     </Grid>
     <!-- how long what is stored is kept: until the person deletes it, unless they give a date -->
-    <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,8,0,0" Visibility="Collapsed">
+    <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,8,0,0" Visibility="Collapsed">
       <TextBlock Text="What is stored is kept:" VerticalAlignment="Center" Margin="0,0,10,0"/>
       <RadioButton x:Name="KeepForever" Content="until it is deleted" IsChecked="True" VerticalAlignment="Center" Margin="0,0,14,0" Checked="Keep_Changed"/>
       <RadioButton x:Name="KeepUntilDate" Content="until" VerticalAlignment="Center" Margin="0,0,6,0" Checked="Keep_Changed"/>

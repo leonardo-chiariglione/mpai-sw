@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.mpai.community/MMC/V2.5/data/HCIMemoryData.json",
+  "$id": "https://services.mpai.community/schemas/MMC/V2.5/data/HCIMemoryData.json",
   "title": "HCI Memory Data V2.5",
   "description": "The record of a turn of a dialogue, from Entity Dialogue Processing: the Text and the Personal Status of the user and of the machine and, where there is one, the Passenger Request of the turn - the items of the Domain Knowledge that what the user said names. HCI Memory (CAV-HMM) keeps it.",
   "type": "object",
@@ -8,10 +8,10 @@
   "required": ["Header", "UserText", "UserPersonalStatus", "MachineText", "MachinePersonalStatus"],
   "properties": {
     "Header":                { "type": "string", "const": "MMC-HMD-V2.5" },
-    "UserText":              { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/BasicTextObject.json" },
-    "UserPersonalStatus":    { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/EntityPersonalStatus.json" },
-    "MachineText":           { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/BasicTextObject.json" },
-    "MachinePersonalStatus": { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/EntityPersonalStatus.json" },
-    "PassengerRequest":      { "$ref": "https://schemas.mpai.community/MMC/V2.5/data/DomainKnowledge.json", "description": "The Passenger Request of the turn, as Domain Knowledge Retrieval gave it." }
+    "UserText":              { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicTextObject.json" },
+    "UserPersonalStatus":    { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/EntityPersonalStatus.json" },
+    "MachineText":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BasicTextObject.json" },
+    "MachinePersonalStatus": { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/EntityPersonalStatus.json" },
+    "PassengerRequest":      { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/DomainKnowledge.json", "description": "The Passenger Request of the turn, as Domain Knowledge Retrieval gave it." }
   }
 }

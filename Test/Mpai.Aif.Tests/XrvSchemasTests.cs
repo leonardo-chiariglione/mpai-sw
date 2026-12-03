@@ -11,7 +11,7 @@ namespace Mpai.Aif.Tests;
 [Trait("Blocks", "Yes")]
 public class XrvSchemasTests
 {
-    private static readonly Regex Ref = new("\"\\$ref\"\\s*:\\s*\"https://schemas\\.mpai\\.community/([^\"#]+)", RegexOptions.Compiled);
+    private static readonly Regex Ref = new("\"\\$ref\"\\s*:\\s*\"https://services\\.mpai\\.community/schemas/([^\"#]+)", RegexOptions.Compiled);
 
     [Fact]
     public void EverySchemaTheXrvDataTypesReferToIsBuiltIn()

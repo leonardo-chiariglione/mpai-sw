@@ -1,5 +1,5 @@
 { "$schema":                  "https://json-schema.org/draft/2020-12/schema",
-  "$id":                      "https://schemas.mpai.community/MMC/V2.5/data/CognitiveState.json",
+  "$id":                      "https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json",
   "title":                    "Cognitive State V2.5",
   "description":              "Cognitive State labels with general and specific adjectival labels, plus an optional Degree in [0,1].",
   "type":                     "object",
@@ -12,7 +12,7 @@
     "MInstanceID":            { "type": "string" },
     "UEnvironmentID":         { "type": "string" },
     "EntityCognitiveStateID": { "type": "string" },
-    "EntityCognitiveStateSpaceTime": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SpaceTime.json" },
+    "EntityCognitiveStateSpaceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "CognitiveStateCategory": { "type": "object", "additionalProperties": false, "properties": {
 
@@ -44,5 +44,5 @@
     "Degree":                 { "type": "number", "minimum": 0, "maximum": 1,
                                 "description": "Optional intensity/confidence of the chosen Cognitive State label, in [0,1]." },
 
-    "DataXMData":             { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":          { "type": "string", "maxLength": 2048 } } }

@@ -50,6 +50,9 @@ public static class ResponseFacts
             var name = (string?)a["ObjectID"];
             if (name is not null && actions.Count > 1 && name == (string?)guide.Root["Fill"]?["UserCommandRQ.AddedObjects.ObjectID"]) continue;      // the scene itself is not said among what was put in it
             if (phrase.Contains("{0}")) { if (name is null) return null; phrase = phrase.Replace("{0}", name); }
+            // [ ... {1} ... ]: said only when the action gives a result of its own ({1}, its ResultID) other than what it acted on (N-69: "set the acoustics of the room (profile Room 1)")
+            var result = (string?)a["ResultID"];
+            phrase = System.Text.RegularExpressions.Regex.Replace(phrase, @"\[([^\]]*)\]", m => result is { Length: > 0 } r && r != name ? m.Groups[1].Value.Replace("{1}", r) : "");
             parts.Add(phrase);
         }
         return "Done: " + string.Join(", ", parts.Distinct()) + ".";

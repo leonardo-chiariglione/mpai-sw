@@ -25,5 +25,5 @@
     "Categories": ["Mobility", "Metaverse"],
     "Languages": ["en"],
     "Asks": ["the microphone"],
-    "Keeps": "The ride is recorded by the CAV in AMS Data and HCI Data; the fare is a transaction of the M-Instance."
+    "Keeps": "Nothing for you: the ride is recorded by the CAV in its AMS Data and HCI Data - the CAV's black box, not yours; the fare is a transaction of the M-Instance."
 }

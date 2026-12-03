@@ -1,5 +1,5 @@
 { "$schema":                    "https://json-schema.org/draft/2020-12/schema",
-  "$id":                        "https://schemas.mpai.community/MMM4/V3.0/data/FaultBehaviourReport.json",
+  "$id":                        "https://services.mpai.community/schemas/MMM4/V3.0/data/FaultBehaviourReport.json",
   "title":                      "Fault Behaviour Report V3.0",
   "description":                "Message with suspected fraudulent-deceptive-non-compliant behaviour.",
   "type":                       "object",
@@ -11,7 +11,7 @@
     "MInstanceID":              { "type": "string" },
     "MEnvironmentID":           { "type": "string" },
     "ReportID":                 { "type": "string" },
-    "ReportTime":               { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "ReportTime":               { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "ReporterProcess":          { "description": "Reporting Process ID.", "type": "string", "minLength": 1 },
 
@@ -24,7 +24,7 @@
 
     "SuspectedActionWindow":    { "description": "Time window during which the suspected behaviour occurred.",
                                   "type": "object", "additionalProperties": false, "required": [ "StartTime" ], "properties": {
-                                  "TimeWindow": { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } },
+                                  "TimeWindow": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } },
 
     "SubjectReferences":        { "description": "References to Items/Processes involved in or evidencing the suspected behaviour.",
                                  "type": "object", "additionalProperties": false, "required": [ "Transactions" ], "properties": {
@@ -40,7 +40,7 @@
     "RuleContext":              { "description": "Reference to Rules believed to apply.", "type": "object", "additionalProperties": false, "properties": {
       "RuleSetId":              { "type": "string" },
       "RuleVersionId":          { "type": "string" },
-      "EffectiveTime":          { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" } } },
+      "EffectiveTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } },
 
     "Confidentiality":          { "description": "Optional confidentiality marking for access control under Rules.",
                                   "type": "string", "enum": [ "Public", "Restricted", "Confidential" ] },
@@ -59,5 +59,5 @@
     "Signature":                { "description": "Signature or reference to a signature Item, if the report is signed.",
                                  "type": "string" },
 
-    "DataXMData":               { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } } }

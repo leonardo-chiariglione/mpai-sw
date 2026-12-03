@@ -1,5 +1,5 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
-  "$id":                    "https://schemas.mpai.community/MMM4/V3.0/data/RItem.json",
+  "$id":                    "https://services.mpai.community/schemas/MMM4/V3.0/data/RItem.json",
   "title":                  "R-Item V3.0",
   "type":                   "object",
   "required":               [ "Header", "MInstanceID", "RItemID" ],
@@ -10,15 +10,15 @@
     "MInstanceID":          { "type": "string" },
     "MEnvironmentID":       { "type": "string" },
     "RItemID":              { "type": "string" },
-    "RItemTime":            { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "RItemTime":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "RItemType":            { "type": "string", "enum": [ "R-Object", "S-Object", "M-Object" ] },
 
     "Rights":               { "type": "array", "minItems": 1, "items": { "oneOf": [
                             { "type": "object", "additionalProperties": false, "required": [ "Right" ], "properties": {
-      "Right":              { "$ref": "https://schemas.mpai.community/MMM4/V3.0/data/Rights.json" } } },
+      "Right":              { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" } } },
                             { "type": "object", "additionalProperties": false, "required": [ "RightID" ], "properties": {
       "RightID":            { "type": "string" } } } ] } },
 
-    "DataXMData":           { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }

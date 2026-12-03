@@ -1,0 +1,45 @@
+mode text
+load violin D:\AI\Test\Data\Music\guitar-el-noi-de-la-mare.wav
+wait 3
+loadspeech speech1 D:\AI\Night\n37\spoken\c1-alan.wav
+wait 3
+say what is in the scene
+say make a room 6 by 4 metres
+say put violin at x 1 y 2
+say put speech1 at x -1 y 2
+say what is in the scene
+say give the properties of violin
+say give the properties of speech1
+say give me the properties of violin
+say give me the properties of speech1
+say give all the properties of violin
+say give all the properties of speech1
+say give me all the properties of violin
+say give me all the properties of speech1
+say list the properties of violin
+say list the properties of speech1
+say list all the properties of violin
+say list all the properties of speech1
+say show the properties of violin
+say show the properties of speech1
+say show me the properties of violin
+say show me the properties of speech1
+say show all the properties of violin
+say show all the properties of speech1
+say show me all the properties of violin
+say show me all the properties of speech1
+say tell me all the properties of violin
+say tell me all the properties of speech1
+say what are all the properties of violin
+say what are all the properties of speech1
+say display the properties of violin
+say display the properties of speech1
+say what are the properties of violin
+say what are the properties of speech1
+say tell me the properties of violin
+say tell me the properties of speech1
+say describe violin
+say describe speech1
+say give the properties of the sound violin
+say give the properties of the speech speech1
+say give the properties of pluto

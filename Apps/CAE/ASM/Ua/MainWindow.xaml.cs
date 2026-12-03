@@ -591,8 +591,9 @@ public partial class MainWindow : Window
         var words = InputBox.Text.Trim();
         App.Log("[window] Enter pressed, text: " + words + (_naming is not null ? " (the name of a sound)" : ""));
         if (words.Length == 0) return;
-        if (_naming is null) { if (_typed.Count == 0 || _typed[^1] != words) _typed.Add(words); _recalled = _typed.Count; }
-        if (_naming is not null) InputBox.Clear(); else InputBox.SelectAll();       // a command stays where it was typed: it can be corrected and sent again
+        if (_naming is null) { if (_typed.Count == 0 || _typed[^1] != words) _typed.Add(words); if (_typed.Count > 20) _typed.RemoveAt(0); _recalled = _typed.Count; }
+        // N-68 (2026-12-03): after a command the box is empty and keeps the focus, so that the next one is typed at once; Up brings a command back to correct it (the last 20).
+        InputBox.Clear(); InputBox.Focus();
         if (_naming is { } naming) { naming.TrySetResult(words); return; }       // the name of a sound, not a command
         HeardText.Text = words;
         if (System.Text.RegularExpressions.Regex.IsMatch(words.ToLowerInvariant().TrimEnd('.', '!'), @"^(?:please )?(?:close|hide|remove)(?: the)? (?:acoustic )?(?:profile|properties|panel|room acoustics)(?: panel| window)?$"))
@@ -729,7 +730,9 @@ public partial class MainWindow : Window
     private bool _legacy;
     private volatile bool _purging;
     private readonly List<Action> _held = [];
-    private string StorageRoot => (App.Storage ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "ASM", "module-storage")).TrimEnd(Path.DirectorySeparatorChar, '/');
+    // The folder the Controller keeps the Module's storage in by default (N-65, 2026-12-03: one for the ASM of ASM.bat and of Thalia; it was Downloads\ASM).
+    internal static string AppData => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "ASM");
+    private string StorageRoot => (App.Storage ?? Path.Combine(AppData, "module-storage")).TrimEnd(Path.DirectorySeparatorChar, '/');
     private string IndexFile => StorageRoot + ".saved.json";
 
     private void LoadSaved()
@@ -993,7 +996,6 @@ public partial class MainWindow : Window
         GiveText(words);
     }
 
-    private void SendButton_Click(object sender, RoutedEventArgs e) => Submit();
 
     // THE MICROPHONE, ON OR OFF, UNMISTAKABLY: off, nothing it hears reaches the Module.
     // HOW THE PERSON TALKS TO HER: Voice or Text. Neither chosen (both red): both work. Voice chosen (blue): the microphone is on and the typing is disabled. Text chosen (blue): the microphone
@@ -1035,7 +1037,7 @@ public partial class MainWindow : Window
         VoiceModeButton.Content = voice ? "Voice on" : "Voice off"; TextModeButton.Content = text ? "Text on" : "Text off";
         _textOnly = text;
         if (text) Silence();
-        InputBox.IsEnabled = SendButton.IsEnabled = text || _naming is not null;          // Text: typing works from the start, before the Module is ready (what is typed waits and is answered when it is); a name asked for is always typed
+        InputBox.IsEnabled = text || _naming is not null;          // Text: typing works from the start, before the Module is ready (what is typed waits and is answered when it is); a name asked for is always typed
         MicButton.IsChecked = voice; SetMicrophone(voice);
         if (text && InputBox.IsEnabled) InputBox.Focus();
         WarmUpIfVoice();
@@ -1275,7 +1277,7 @@ public partial class MainWindow : Window
 
     // ---- how long what is stored is kept: no duration unless the person gives a date ---------------------------------------------------------------------
 
-    private static string KeepFile => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "ASM", "keep-until.txt");
+    private static string KeepFile => Path.Combine(AppData, "keep-until.txt");
     private bool _keepRestored;
 
     private void RestoreKeep()

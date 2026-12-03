@@ -64,7 +64,7 @@ def main(std, part, old, new):
         # the references to the version of the standard itself
         sub(re.escape(pre + ov + '/'), base_new)
         sub(re.escape(pre + 'v' + old + '/'), base_new)          # the version written with a dot
-        sub(r'(schemas\.mpai\.community/%s/(?:%s/)?)V%s/' % (std.upper() + ('\\d' if part else ''), '' , re.escape(old)), r'\g<1>V%s/' % new)
+        sub(r'((?:schemas\.mpai\.community|services\.mpai\.community/schemas)/%s/(?:%s/)?)V%s/' % (std.upper() + ('\\d' if part else ''), '' , re.escape(old)), r'\g<1>V%s/' % new)
         sub(r'(MPAI-%s\)? ?(?:Version )?)V?%s\b' % (std.upper(), re.escape(old)), lambda m: m.group(1) + ('V' if 'V' in m.group(0) else '') + new)
         sub(r'\b%s-([A-Z0-9]{3})-V%s\b' % (std.upper(), re.escape(old)), r'%s-\1-V%s' % (std.upper(), new))
         # the AI Workflows are AI Modules

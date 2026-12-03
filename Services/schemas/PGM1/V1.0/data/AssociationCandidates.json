@@ -1,5 +1,5 @@
 { "$schema":                      "https://json-schema.org/draft/2020-12/schema",
-  "$id":                          "https://schemas.mpai.community/PGM1/V1.0/data/AssociationCandidates.json",
+  "$id":                          "https://services.mpai.community/schemas/PGM1/V1.0/data/AssociationCandidates.json",
   "title":                        "Association Candidates V1.0",
   "description":                  "The admissible pairings of Audio Entities with Visual Entities proposed by Cross-Modal Candidate Association, each with its association score and the contribution of each kind of evidence. The association is many-to-many: no pairing is committed.",
   "type":                         "object",
@@ -13,7 +13,7 @@
     "UEnvironment":               { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":                  { "type": "string", "description": "Identifier of the A-User session." },
     "AssociationCandidatesID":    { "type": "string", "description": "Identifier of this instance." },
-    "AssociationCandidatesTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "AssociationCandidatesTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
     "Candidates":                 { "type": "array", "description": "The admissible pairings of an Audio Entity with a Visual Entity.", "items": { "type": "object", "additionalProperties": false, "required": [ "AudioEntityID", "VisualEntityID", "AssociationScore" ], "properties": {
       "AudioEntityID":            { "type": "string" },
       "VisualEntityID":           { "type": "string" },
@@ -38,5 +38,5 @@
       "UnavailableEvidence":      { "type": "array", "items": { "type": "string", "enum": [ "spatial", "temporal", "motion", "precedence" ] },
                                     "description": "Kinds of evidence that were unavailable for the pairing." } } } },
 
-    "DataXMData":                 { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                 { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":              { "type": "string", "maxLength": 2048 } } }

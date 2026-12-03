@@ -1,4 +1,4 @@
-{ "$id":                             "https://schemas.mpai.community/TFA/V1.5/data/FaceDescriptorsQualifier.json",
+{ "$id":                             "https://services.mpai.community/schemas/TFA/V1.5/data/FaceDescriptorsQualifier.json",
   "$schema":                         "https://json-schema.org/draft/2020-12/schema",
   "title":                           "Face Descriptors Qualifier V1.5",
   "description":                     "Qualifier describing subtypes, format, and attributes of face descriptors.",
@@ -11,14 +11,14 @@
     "MInstanceID":                   { "type": "string" },
     "UEnvironmentID":                { "type": "string" },
     "FaceDescriptorsQualifierID":    { "type": "string" },
-    "FaceDescriptorsQualifierTime":  { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "FaceDescriptorsQualifierTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SubTypes":                      { "type": "object", "additionalProperties": false },
 
     "Formats":                       { "type": "object", "additionalProperties": false, "properties": {
-      "ContentFormat":               { "$ref": "https://schemas.mpai.community/TFA/V1.5/formats/FaceDescriptorsContentFormats.json" } } },
+      "ContentFormat":               { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/FaceDescriptorsContentFormats.json" } } },
 
     "Attributes":                    { "type": "object", "additionalProperties": false },
 
-    "DataXMData":                    { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":                    { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                 { "type": "string", "maxLength": 2048 } } }

@@ -1,5 +1,5 @@
 { "$schema":               "https://json-schema.org/draft/2020-12/schema",
-  "$id":                   "https://schemas.mpai.community/UNT/V1.0/data/UnitMetadata.json",
+  "$id":                   "https://services.mpai.community/schemas/UNT/V1.0/data/UnitMetadata.json",
   "title":                 "Unit Metadata V1.0",
   "description":           "The description of a Unit of the User Agent's Physical Layer: what it acquires from, or delivers to, the real world, and the Data Types of its Ports. A Unit is not an AIM: it has no Implementations, Resource Policies or AIM Licence, and no Controller is involved.",
   "type":                  "object",

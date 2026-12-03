@@ -1,5 +1,5 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://schemas.mpai.community/AIF/V3.0/data/AIMMetadata.json",
+  "$id":                  "https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json",
   "title":                "AIM Metadata V3.0",
   "type":                 "object",
   "additionalProperties": false,
@@ -32,7 +32,7 @@
                             "anyOf": [ { "enum": [ "StopModule", "StopAIM", "Continue" ] }, { "$dynamicRef": "#placeholder" } ] },
 
     "StorageControl":     {"description": "The AIM Instance of a Sub-AIM of this Composite AIM that holds the central control of its Private Storage: it sets, for each category, who may write, who may read and the longest time, and reads every datum; a writer may restrict these for its datum, never extend them. Omitted means no central control: each writer sets the rules of the data it writes.", 
-                            "anyOf": [{"$ref": "https://schemas.mpai.community/AIF/V3.0/data/AIMInstance.json#/$defs/AIMInstanceIdentifier"}, {"$dynamicRef": "#placeholder"}]},
+                            "anyOf": [{"$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/AIMInstance.json#/$defs/AIMInstanceIdentifier"}, {"$dynamicRef": "#placeholder"}]},
     "Record":             {"description": "Always: the Controller records what crosses the boundary of this Composite AIM from its Start to its Stop, into its Private Storage, whatever the User Agent does. Omitted means the User Agent decides.", "anyOf": [{"enum": ["Always"]}, {"$dynamicRef": "#placeholder"}]},
     "RestartLimit":       { "description": "How many times the Controller restarts this AIM when it throws before leaving it DEAD. Omitted means 0.",
                             "anyOf": [ { "type": "integer", "minimum": 0 }, { "$dynamicRef": "#placeholder" } ] },
@@ -43,7 +43,7 @@
     "Deadline":           { "description": "The time, in milliseconds, within which a run of this AIM completes. A missed Deadline is counted and reported; one missed on three consecutive runs makes the AIM DEGRADED. Omitted where the AIM has no Deadline.",
                             "anyOf": [ { "type": "number", "exclusiveMinimum": 0 }, { "$dynamicRef": "#placeholder" } ] },
 
-    "AIMLicence":         { "anyOf": [ { "$ref": "https://schemas.mpai.community/AIF/V3.0/data/AIMLicence.json",
+    "AIMLicence":         { "anyOf": [ { "$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/AIMLicence.json",
                                          "not": { "anyOf": [ { "required": [ "Licensee" ] }, { "required": [ "ParentLicence" ] }, { "required": [ "Signature" ] } ] } },
                                        { "$dynamicRef": "#placeholder" } ],
                             "description": "The licence the Implementer offers for this AIM, as an AIM Licence (AIF-LIC): Licensor, Grant, Term (Duration), Updates, the price (Payment.Value) and TermsURI, where its terms are published in the MPAI Store. An offer has no Licensee and no Signature: this Metadata is published once, for everybody, and never overwritten. The AIM Licence a Controller obtains with the AIM is this offer completed for it, signed by the MPAI Store, and kept in its AIM repository. Omitted means the AIM needs no AIM Licence. In an L2 it is a /* ... */ placeholder: the Implementer fills it, or removes it. A Composite AIM's AIM Licence covers its Sub-AIMs only if Grant.SubAIMs names them." },
@@ -148,7 +148,7 @@
 
     "DataXMData":         { "description": "Declares that the AIM exchanges Data accompanied by Data Exchange Metadata. The empty object is the normal form in AIM Metadata: DataExchangeMetadata requires DataID and Source, which are run-time facts and cannot be known when an AIM is described. A full DEM instance is accepted for the case where one is genuinely available.",
                             "anyOf": [ { "type": "object", "maxProperties": 0 },
-                                       { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" } ],
+                                       { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" } ],
                             "$comment": "If a partially specified DEM is ever wanted here, the clean form is a published DEM profile in which DataID and Source are not required, referenced in place of the two branches above." },
 
     "DescrMetadata":      { "type": "string", "maxLength": 2048, "description": "Free-text descriptive Metadata about this AIM, following the convention of the identically named field in DataExchangeMetadata." } },
@@ -256,10 +256,10 @@
                             "properties": {
       "AIMCode":          { "description": "In an L2: the coded reference to the AIM holding this Port, i.e. the AIM Type of the SubAIM, or the empty string to denote this Composite AIM's own boundary, that is one of its ExternalPorts.",
                             "anyOf": [ { "const": "" },
-                                       { "$ref": "https://schemas.mpai.community/AIF/V3.0/data/AIMInstance.json#/$defs/AIMType" } ] },
+                                       { "$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/AIMInstance.json#/$defs/AIMType" } ] },
       "AIMInstID":        { "description": "In an L3: the coded reference to the AIM Instance holding this Port, i.e. the AIM Instance ID of the SubAIM, or the empty string to denote this Composite AIM's own boundary, that is one of its ExternalPorts.",
                             "anyOf": [ { "const": "" },
-                                       { "$ref": "https://schemas.mpai.community/AIF/V3.0/data/AIMInstance.json#/$defs/AIMInstanceIdentifier" } ] },
+                                       { "$ref": "https://services.mpai.community/schemas/AIF/V3.0/data/AIMInstance.json#/$defs/AIMInstanceIdentifier" } ] },
       "AIMNumber":        { "type": "integer", "minimum": 1, "description": "Selects which SubAIM is meant when several share an AIMCode (L2) or AIMInstID (L3); omitted => 1." },
       "PortName":         { "type": "string", "description": "A label of this Composite AIM: the Name of one of its ExternalPorts or InternalTypes, which gives the Data Type." },
       "DataType":         { "$ref": "#/$defs/DataTypeOrSet", "description": "The Data Type the Port carries, where the end states it rather than, or besides, a label." },

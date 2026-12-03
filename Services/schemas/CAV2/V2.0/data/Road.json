@@ -1,5 +1,5 @@
 { "$schema":          "https://json-schema.org/draft/2020-12/schema",
-  "$id":              "https://schemas.mpai.community/CAV2/V2.0/data/Road.json",
+  "$id":              "https://services.mpai.community/schemas/CAV2/V2.0/data/Road.json",
   "title":            "Road V2.0",
   "type":             "object",
   "required":         [ "Header", "RoadID", "MapProvider", "MapVersion", "Segments", "Trace"],
@@ -9,7 +9,7 @@
     "MInstanceID":    { "type": "string" },
     "UEnvironmentID": { "type": "string" },
     "RoadID":         { "type": "string", "description": "Unique identifier of the road." },
-    "RoadTime":       { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/SimpleTime.json" },
+    "RoadTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "MapProvider":    { "type": "string", "description": "Map source identifier defining the road (e.g., HERE, OpenDRIVE, Lanelet2)." },
     "MapVersion":     { "type": "string", "description": "Version or timestamp of the map data used to define the road." },
@@ -17,7 +17,7 @@
     "Geometry":       { "$ref": "#/$defs/Polyline", "description": "Geometric representation of the road (centerline polyline." },
     "Segments":       { "type": "array", "items": { "$ref": "#/$defs/SegmentID" }, "description": "List of segments composing the road." },
 
-    "DataXMData":     { "$ref": "https://schemas.mpai.community/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DataXMData":     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":  { "type": "string", "maxLength": 2048 } },
 
   "$defs":            {
@@ -29,5 +29,5 @@
       "LaneIDs":      { "type": "array", "items": { "type": "string" }, "description": "List of lane IDs in this segment." } } },
 
     "Polyline":       { "type": "array",
-      "items":        { "$ref": "https://schemas.mpai.community/OSD/V1.5/data/PointOfView.json" },
+      "items":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json" },
                          "description": "A polyline represented as an ordered list of Points of View." } } }
