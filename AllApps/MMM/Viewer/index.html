@@ -1449,6 +1449,25 @@ async function meetingOver() {
   client.status = `${client.name}: in MVS`;
   client.notice = 'The meeting is over: your rights to the MPAI building are withdrawn.';
 }
+// OUT OF THE APARTMENT WITHOUT WALKING (2026-12-03, the author could not find the way through its doors): a button, only while the Persona is in the apartment, stands it up, opens
+// the apartment's doors (the M-Instance allows it to who may) and moves the Persona to the Square, in front of the front door.
+const outBtn = Object.assign(document.createElement('button'), { id: 'outBtn', textContent: 'Go out to the Square', hidden: true });
+outBtn.style.order = 8;
+document.getElementById('bar').appendChild(outBtn);
+setInterval(() => { outBtn.hidden = !(client && String(client.loc ?? '').startsWith('Apt-')); }, 1000);
+outBtn.onclick = async () => {
+  outBtn.disabled = true;
+  try {
+    if (client.seated) await standUp();
+    for (const d of doors.filter(d => d.id.startsWith('Apt-'))) await setDoor(d, true);
+    const fd = W.buildings.find(b => b.id === 'Apartment').rooms.find(r => r.door?.from === 'MVS').door;
+    const [tx, ty] = origin['MVS'] ?? [0, 0], x = fd.x, y = fd.y - 1.5;
+    const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: 'MVS', With: [spatial('SA-' + client.name + '-Square', x - tx, y - ty, 180)] });
+    if (mv.http === 200) { Object.assign(client, { loc: 'MVS', at: 'MVS', ox: tx, oy: ty, x, y, yaw: 180, seated: false, path: null, sent: '' }); client.notice = 'Metaverse Square.'; document.getElementById('outBtn').blur(); }
+    else client.notice = `Could not go out: ${mv.body?.paStatus?.detail ?? mv.http}`;
+  } catch (e) { client.notice = 'Could not go out: ' + e.message; }
+  outBtn.disabled = false;
+};
 async function standUp() {
   const room = origin[client.at], at = client.at;
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: at, With: [spatial('SA-' + client.name + '-Up', client.x - room[0], client.y - room[1], client.yaw)] });
