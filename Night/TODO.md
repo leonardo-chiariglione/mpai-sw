@@ -1307,3 +1307,14 @@ Request (the author, 2026-12-03): the CAV tells the passenger, unasked, the Rout
 - Then: the L2 schema(s), the L3(s) (1CAV-HCI, and EDP's if needed), EDP says what is news when Domain Knowledge arrives with nothing said (once per change, not at every frame), Test/Expected, the CAO tests, "Take a taxi" (Apps\CAV\CAO\Mmm says "we are on our way"/"we have arrived" itself: when the CAV says them, the program no longer does).
 - Web pages (CAV-TEC V2.0 Human-CAV Interaction; MMC V2.5 EDP if its inputs change): prepare them with the change marked in red; the night job does not publish unless the author allows it.
 - Schema and standard changes are reported in the morning; MKG\pending-changes.md: note "(night, N-70)".
+
+### N-71 MMM: a person is identified by the email, not by the first and last name (2026-12-03)
+Status: open
+
+Request (the author, 2026-12-03): "there could well be another leonardo chiariglione in the world". The email is the identity (decided 2026-12-02). Today the humanID and the User ID are made from first+last name (MmmAccount.AccountId in AllApps\THL\Core, and the world's web page), so a second person with the same name is taken for the first and asked for that person's password.
+- A person is found by email: registering or entering with an email that has an Account is that Account; another email is another person, whatever the name.
+- Two people with the same name: the second gets a distinct identifier; the name shown stays as given.
+- The MMM world (AllApps\MMM\Instance, Server), Thalia (AllApps\THL), the viewer's registration, the CAV taxi and other clients that make the ID from the name.
+- The Accounts of the kept world go on working (backup the state folder %LOCALAPPDATA%\MPAI\MMM\MI1-world before the first run); invitations stay by email. A Visitor without an email: as today.
+- Tests (MmmAccountsTests, MmmUsersTests, MmmKeptStateTests): two people of one name with two emails; the same person again; an old Account enters.
+- No change of a schema is expected; report any. MKG\pending-changes.md: note "(night, N-71)".
