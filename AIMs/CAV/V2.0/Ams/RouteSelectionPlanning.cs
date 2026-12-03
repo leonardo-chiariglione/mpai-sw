@@ -96,11 +96,11 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
     public static JsonObject StateItem(string status, string place, string? routeId) => new()
     {
         ["ItemID"] = "RouteNow", ["Name"] = "the trip",
-        ["Synonyms"] = new JsonArray("where are we", "are we there", "have we arrived", "how far is it", "how long now", "are we moving"),
+        ["Synonyms"] = new JsonArray("where are we", "where am I", "are we there", "have we arrived", "how far is it", "how long now", "are we moving"),
         ["Source"] = AmsTypes.Hci,
         ["Text"] = status switch
         {
-            "Executing" => $"The car is driving the passenger to the {place} (Route {routeId}).",
+            "Executing" => $"Where we are: we are on our way to the {place} (Route {routeId}).",
             "Suspended" => $"The car has halted on the way to the {place}; it goes on when the passenger says so.",
             "Stopped"   => $"The car has stopped; the trip to the {place} is abandoned.",
             "Arrived"   => $"The car has arrived at the {place}.",

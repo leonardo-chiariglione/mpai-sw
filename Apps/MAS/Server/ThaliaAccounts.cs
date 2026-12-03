@@ -7,6 +7,8 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
+using Mpai.Accounts;
+
 namespace Mpai.Mas.Server;
 
 // THE ACCOUNTS OF THALIA ON MPAI AS A SERVICE (N-66, decided 2026-12-02). Using Thalia means being registered; the EMAIL is the identity, and ONE password serves every Thalia App.
@@ -18,22 +20,21 @@ namespace Mpai.Mas.Server;
 //  - GUESSING: each wrong password of a guesser (the address or client that asks) makes it wait longer before the next try (1, 2, 4, 8 s); after MaxWrong wrong ones that guesser
 //    is refused for 6 hours. It is the GUESSER that waits, not the account: the person's own sessions go on, and nobody can lock a person out by guessing. A code sent to the
 //    account's email lets that guesser in again earlier. While a guesser is refused, even the right password is refused.
+// THE LIST IS SHARED with the world of the MMM (Apps\Accounts, 2026-12-03): one password. An account the MMM made is unverified: it enters here only after its email is proved.
 // The clock is given (a test moves it); the mail is given (IMailSender: a real sender needs a mailbox of the project, which is not configured here).
 public sealed class ThaliaAccounts
 {
     public const int MinimumPassword = 8, MaxWrong = 5;
     public static readonly TimeSpan LockFor = TimeSpan.FromHours(6), CodeFor = TimeSpan.FromMinutes(15), SessionFor = TimeSpan.FromHours(12);
 
-    private sealed record Account(string Email, string Hash, DateTimeOffset Created);
     private sealed record Pending(string Hash, string CodeHash, DateTimeOffset Until);
     private sealed record Guessing(int Wrong, DateTimeOffset NotBefore);
     public sealed record Session(string Email, string Client, DateTimeOffset Until);
 
-    private readonly string? file;
     private readonly Func<DateTimeOffset> now;
     private readonly IMailSender mail;
     private readonly object gate = new();
-    private readonly Dictionary<string, Account> accounts = new(StringComparer.Ordinal);
+    private readonly AccountList accounts;
     private readonly Dictionary<string, Pending> registering = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (string CodeHash, DateTimeOffset Until)> recovering = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (string Email, string CodeHash, DateTimeOffset Until)> unlocking = new(StringComparer.Ordinal);
@@ -43,15 +44,13 @@ public sealed class ThaliaAccounts
     // file: where the accounts are kept (JSON: email, salted hash, when made); null keeps them in memory (tests).
     public ThaliaAccounts(string? file, IMailSender mail, Func<DateTimeOffset>? clock = null)
     {
-        this.file = file; this.mail = mail; now = clock ?? (() => DateTimeOffset.UtcNow);
-        if (file is not null && File.Exists(file))
-            foreach (var a in JsonSerializer.Deserialize<List<Account>>(File.ReadAllText(file)) ?? []) accounts[a.Email] = a;
+        accounts = new AccountList(file); this.mail = mail; now = clock ?? (() => DateTimeOffset.UtcNow);
     }
 
     public static string Normal(string email) => email.Trim().ToLowerInvariant();
     private static bool LooksLikeEmail(string e) => e.Length is > 3 and < 255 && e.IndexOf('@') is > 0 and var at && at < e.Length - 3 && e.IndexOf('.', at) > at + 1 && !e.Any(char.IsWhiteSpace);
 
-    public bool Exists(string email) { lock (gate) return accounts.ContainsKey(Normal(email)); }
+    public bool Exists(string email) => accounts.Find(email) is not null;
 
     // ---- registration, with the code sent to the email ------------------------------------------------------------------------------------------------------------------
     public (bool Ok, string Message) Register(string email, string password)
@@ -62,7 +61,7 @@ public sealed class ThaliaAccounts
         var code = Code();
         lock (gate)
         {
-            if (accounts.ContainsKey(email)) return (false, "There is an account for this email already. If the password is forgotten, ask for a new one.");
+            if (accounts.Find(email) is { Verified: true }) return (false, "There is an account for this email already. If the password is forgotten, ask for a new one.");
             registering[email] = new Pending(HashOf(password), HashOf(code), now() + CodeFor);
         }
         mail.Send(email, "Your Thalia registration code", $"The code that confirms your registration to Thalia is {code}. It is valid for 15 minutes. If you did not ask for it, do nothing: no account is made.");
@@ -78,8 +77,7 @@ public sealed class ThaliaAccounts
             if (now() > p.Until) { registering.Remove(email); return (false, "The code is no longer valid: register again."); }
             if (!Verifies(code, p.CodeHash)) return (false, "This is not the code that was sent.");
             registering.Remove(email);
-            accounts[email] = new Account(email, p.Hash, now());
-            Save();
+            accounts.Prove(email, p.Hash, now());
         }
         return (true, "The account is made.");
     }
@@ -92,8 +90,8 @@ public sealed class ThaliaAccounts
         var t = now();
         if (guessers.TryGetValue(guesser, out var g) && t < g.NotBefore)
             return (null, g.Wrong >= MaxWrong ? "Too many wrong passwords from here: try again later, or ask for a code by email to come in earlier." : "Wait before trying again.", g.NotBefore - t);
-        bool right;
-        lock (gate) right = accounts.TryGetValue(email, out var a) && Verifies(password, a.Hash);
+        var account = accounts.Find(email);
+        var right = account is not null && Verifies(password, account.Hash);
         if (!right)
         {
             var wrong = (g?.Wrong ?? 0) + 1;
@@ -101,6 +99,7 @@ public sealed class ThaliaAccounts
             guessers[guesser] = new Guessing(wrong, t + wait);
             return (null, "The email or the password is not right.", wait);
         }
+        if (!account!.Verified) return (null, "This email is not confirmed yet: ask for a code to give a new password, and the code confirms it.", null);
         guessers.TryRemove(guesser, out _);
         var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
         sessions[token] = new Session(email, guesser, t + SessionFor);
@@ -123,7 +122,7 @@ public sealed class ThaliaAccounts
         var code = Code();
         lock (gate)
         {
-            if (!accounts.ContainsKey(email)) return (true, "If there is an account for this email, a code was sent to it.");        // says nothing of who has an account
+            if (accounts.Find(email) is null) return (true, "If there is an account for this email, a code was sent to it.");        // says nothing of who has an account
             unlocking[guesser] = (email, HashOf(code), now() + CodeFor);
         }
         mail.Send(email, "Your Thalia code", $"Someone could not enter your Thalia account after several wrong passwords. If it is you, this code lets you try again now: {code}. If it is not you, do nothing: your account and your sessions are not touched.");
@@ -148,7 +147,7 @@ public sealed class ThaliaAccounts
         var code = Code();
         lock (gate)
         {
-            if (!accounts.ContainsKey(email)) return (true, "If there is an account for this email, a code was sent to it.");
+            if (accounts.Find(email) is null) return (true, "If there is an account for this email, a code was sent to it.");
             recovering[email] = (HashOf(code), now() + CodeFor);
         }
         mail.Send(email, "Your new Thalia password", $"The code to give a new password to your Thalia account is {code}. It is valid for 15 minutes. If you did not ask for it, do nothing: your password stays as it is.");
@@ -163,38 +162,16 @@ public sealed class ThaliaAccounts
         {
             if (!recovering.TryGetValue(email, out var r) || now() > r.Until || !Verifies(code, r.CodeHash)) return (false, "This is not the code that was sent.");
             recovering.Remove(email);
-            accounts[email] = accounts[email] with { Hash = HashOf(password) };
-            Save();
+            accounts.Prove(email, HashOf(password), now());
         }
         foreach (var s in sessions.Where(s => s.Value.Email == email).Select(s => s.Key).ToList()) sessions.TryRemove(s, out _);     // a new password ends the sessions of the old
         return (true, "The new password is set.");
     }
 
-    // ---- what is kept, and how --------------------------------------------------------------------------------------------------------------------------------------------
-    private void Save()
-    {
-        if (file is null) return;
-        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        var temp = file + ".tmp";
-        File.WriteAllText(temp, JsonSerializer.Serialize(accounts.Values.OrderBy(a => a.Email).ToList(), new JsonSerializerOptions { WriteIndented = true }));
-        File.Move(temp, file, overwrite: true);
-    }
-
     private static string Code() => RandomNumberGenerator.GetInt32(0, 1_000_000).ToString("D6");
 
-    private static string HashOf(string secret, byte[]? salt = null)
-    {
-        salt ??= RandomNumberGenerator.GetBytes(16);
-        var hash = Rfc2898DeriveBytes.Pbkdf2(Encoding.UTF8.GetBytes(secret), salt, 100_000, HashAlgorithmName.SHA256, 32);
-        return Convert.ToBase64String(salt) + ":" + Convert.ToBase64String(hash);
-    }
-
-    private static bool Verifies(string secret, string kept)
-    {
-        var parts = kept.Split(':');
-        var again = HashOf(secret, Convert.FromBase64String(parts[0])).Split(':')[1];
-        return CryptographicOperations.FixedTimeEquals(Convert.FromBase64String(again), Convert.FromBase64String(parts[1]));
-    }
+    private static string HashOf(string secret) => AccountList.HashOf(secret);
+    private static bool Verifies(string secret, string kept) => AccountList.Verifies(secret, kept);
 }
 
 // WHO SENDS THE MAIL of the codes. The Service sends no mail unless a sender is configured; without one, the codes are written to an outbox folder of the Service for whoever runs it

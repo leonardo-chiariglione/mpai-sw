@@ -1,11 +1,13 @@
 # THALIA FOR THE MEETING PARTICIPANTS (2026-11-26) - a closed Thalia (Remote Profile: the Apps of MPAI as a Service only, and the person's MMM User) for Windows 64 bit, as a folder and a zip
 # in Downloads. It holds Thalia, the App client, the avatar files, the seasonal pictures, and remote.json: the address of the participants' Service, THEIR TOKEN, and the join page of the MMM
 # meeting. It needs no installation (no .NET, no Tailscale); it needs Edge. Start Thalia-Participants-Service.bat once first: it makes participants.json.
+# -Remote <remote.json> -Name <name>: another User's package (the laptop of a direct Service) beside the participants' one.
+param([string]$Remote = '', [string]$Name = 'Thalia-MPAI')
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
-$participants = Join-Path $env:LOCALAPPDATA 'Thalia\participants\participants.json'
+$participants = if ($Remote) { $Remote } else { Join-Path $env:LOCALAPPDATA 'Thalia\participants\participants.json' }
 if (-not (Test-Path $participants)) { throw 'Start Thalia-Participants-Service.bat once first: it makes participants.json (the address of the Service, the token, the join page).' }
-$pkg = Join-Path $env:TEMP 'Thalia-MPAI'
+$pkg = Join-Path $env:TEMP $Name
 if (Test-Path $pkg) { Remove-Item $pkg -Recurse -Force }
 New-Item -ItemType Directory -Force $pkg | Out-Null
 
@@ -38,7 +40,7 @@ Copy-Item $participants (Join-Path $pkg 'remote.json')
 Copy-Item (Join-Path $PSScriptRoot 'Thalia.bat') (Join-Path $pkg 'Thalia.bat')
 Copy-Item (Join-Path $PSScriptRoot 'README.txt') (Join-Path $pkg 'README.txt')
 
-$zip = Join-Path $env:USERPROFILE 'Downloads\Thalia-MPAI.zip'
+$zip = Join-Path $env:USERPROFILE "Downloads\$Name.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path (Join-Path $pkg '*') -DestinationPath $zip
 Write-Host "Package: $pkg"

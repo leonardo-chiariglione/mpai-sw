@@ -15,6 +15,7 @@
   <!-- The schemas of the Items, to check every Item a Process Action carries. -->
   <ItemGroup>
     <ProjectReference Include="..\..\..\AIF\Metadata\AIF.Metadata.csproj" />
+    <ProjectReference Include="..\..\..\Apps\Accounts\Mpai.Accounts.csproj" />
   </ItemGroup>
 
 </Project>

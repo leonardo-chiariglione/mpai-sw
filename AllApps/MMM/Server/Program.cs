@@ -78,6 +78,13 @@ if (worldMode)
 {
     kept = new KeptState(m, Arg("--state") ?? KeptState.DefaultFolder(m.ID + "-world"));
     Console.WriteLine(kept.Restore(args.Contains("--fresh")));
+    // ONE PASSWORD (2026-12-03): the world shares the list of accounts with MPAI as a Service. A world with its own state folder (--state) keeps to itself unless --accounts <file> names a list.
+    if (m.RequireCredentials && (Arg("--accounts") is not null || Arg("--state") is null))
+    {
+        m.Shared = new Mpai.Accounts.AccountList(Arg("--accounts") ?? Mpai.Accounts.AccountList.DefaultFile);
+        var added = m.ShareAccounts();
+        Console.WriteLine($"Accounts are shared with Thalia (one password){(added > 0 ? $": {added} of this world added to the list" : "")}.");
+    }
 }
 else
 {
@@ -143,7 +150,13 @@ void Next()
 
 var internalKey = Guid.NewGuid().ToString("N");        // how the services of the M-Instance (the MPAI Building Service, the Secretary, the ASR Service) get past the meeting code: they are not guests
 var avatarFolder = Path.Combine(repo, "Apps", "ABV", "AVS", "Server", "avatars");
-var app = MmmServer.Build(m, url, Path.Combine(repo, "AllApps", "MMM", "Viewer"), manual ? Next : null, manual ? Back : null, manual ? Shown : null, code, Directory.Exists(avatarFolder) ? avatarFolder : null, internalKey, identity, officerNames);
+// --https-port <port> --public-address <address>[,<address>]: the world also answers https on that port, with a certificate of its own for those addresses (DirectHttps.cs).
+var https = int.TryParse(Arg("--https-port"), out var httpsPort)
+    ? DirectHttps.Create(httpsPort, (Arg("--public-address") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
+                         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MMM", "direct-https.pfx"))
+    : null;
+if (https is not null) Console.WriteLine($"Also at https on port {https.Port}, with a certificate of this PC's own (a browser warns the first time).");
+var app = MmmServer.Build(m, url, Path.Combine(repo, "AllApps", "MMM", "Viewer"), manual ? Next : null, manual ? Back : null, manual ? Shown : null, code, Directory.Exists(avatarFolder) ? avatarFolder : null, internalKey, identity, officerNames, https);
 // THE A-USERS (2026-11-27): the human commands its A-User from its page, as its H-User (its token): the words written or spoken, and what the A-User says back.
 AUserAgents? aUsers = null;
 WhisperAsr? aUserEars = null;

@@ -45,6 +45,37 @@ public class MmmAccountsTests
     private static Task<MmmClient.Result> Register(HttpClient http, string user, JsonObject extra, string? choice = null, string? token = null) =>
         new MmmClient(http, $"{user}-human", token).PerformAsync("Register", new Complements { With = [Profile(user, extra, choice)] });
 
+    // ONE PASSWORD (2026-12-03): the world and MPAI as a Service keep one list of accounts.
+    [Fact]
+    public async Task TheWorldAndThaliaShareOnePassword()
+    {
+        var file = Path.Combine(Path.GetTempPath(), "mpai-accounts-" + Guid.NewGuid().ToString("N") + ".json");
+        var mail = new Mpai.Mas.Server.OutboxMailSender();
+        var thalia = new Mpai.Mas.Server.ThaliaAccounts(file, mail);
+        var (m, app, http) = await WorldAsync();
+        m.Shared = new Mpai.Accounts.AccountList(file);
+        try
+        {
+            JsonObject Entry(string mailAddress, string password) => new() { ["AccountLevel"] = "Participant", ["Credential"] = password, ["Data"] = new JsonArray(Data("Dora", "Verdi", "MPAI", mailAddress)) };
+            // an account made in the MMM is in the list, unverified: Thalia lets it in only after the email is proved
+            Assert.Equal(201, (await Register(http, "DoraVerdi", Entry("dora@example.com", "secret-mmm-1"), "Female_Adult_01")).Http);
+            Assert.False(m.Shared.Find("dora@example.com")!.Verified);
+            Assert.Null(thalia.Login("dora@example.com", "secret-mmm-1", "pc").Token);
+            Assert.True(thalia.Recover("dora@example.com").Ok);
+            Assert.True(thalia.Reset("dora@example.com", mail.LastCodeTo("dora@example.com")!, "new-password-2").Ok);
+            Assert.NotNull(thalia.Login("dora@example.com", "new-password-2", "pc").Token);
+            // the new password is the MMM's too; the old one is not
+            Assert.Equal(403, (await Register(http, "DoraVerdi", new JsonObject { ["Credential"] = "secret-mmm-1" })).Http);
+            Assert.Equal(200, (await Register(http, "DoraVerdi", new JsonObject { ["Credential"] = "new-password-2" })).Http);
+            // an email that has a Thalia account registers in the MMM only with that password
+            Assert.True(thalia.Register("elio@example.com", "thalia-pass-9").Ok);
+            Assert.True(thalia.Confirm("elio@example.com", mail.LastCodeTo("elio@example.com")!).Ok);
+            Assert.Equal(403, (await Register(http, "ElioBlu", Entry("elio@example.com", "another-pass"), "Male_Adult_01")).Http);
+            Assert.Equal(201, (await Register(http, "ElioBlu", Entry("elio@example.com", "thalia-pass-9"), "Male_Adult_01")).Http);
+        }
+        finally { await app.StopAsync(); File.Delete(file); }
+    }
+
     // INVITED BY EMAIL: the chair invites the email of an Account; the MPAI Building Service gives that User the meeting's Rights (Rights Change) when it asks to join. The Account carries the email;
     // an Officer whose organisation is MPAI is called an MPAI Officer.
     [Fact]

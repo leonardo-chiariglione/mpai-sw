@@ -701,6 +701,12 @@ public sealed class MInstance
                   : profile["PersonalProfile"]?["AccountLevel"]?.GetValue<string>();
         if (UsersAllowed(human, WantedUsers(profile), asked) is { } notAllowed) return Fail(422, service, "FaultyPA", notAllowed);
 
+        // ONE PASSWORD (2026-12-03): an email that has an account - of Thalia or of this world - enters with that account's password.
+        var email = profile["PersonalProfile"]?["Data"]?[0]?["Email"]?.GetValue<string>()?.Trim();
+        if (RequireCredentials && Shared is not null && secret is not null && email is { Length: > 0 }
+            && Shared.Find(email) is { } known && !Mpai.Accounts.AccountList.Verifies(secret, known.Hash))
+            return Fail(403, service, "InsRights", "this email has an account already: give its password");
+
         processes[human] = new Process { ID = human, Kind = "Human" };
         var account = $"Account-{human}";
         var users = new List<string>();
@@ -738,7 +744,11 @@ public sealed class MInstance
             level = Manager;
         }
         // The credentials are kept as a salted hash, never as given; the Personal Profile kept as an Item does not carry them.
-        if (secret is not null) credentials[human] = HashOf(secret);
+        if (secret is not null)
+        {
+            credentials[human] = HashOf(secret);
+            if (RequireCredentials && email is { Length: > 0 }) Shared?.Add(email, credentials[human], DateTimeOffset.UtcNow);
+        }
         var keptProfile = (JsonObject)profile.DeepClone();
         (keptProfile["PersonalProfile"] as JsonObject)?.Remove("Credential");
         items[profile["PersonalProfileID"]?.GetValue<string>() ?? $"Profile-{human}"] =
@@ -1406,8 +1416,21 @@ public sealed class MInstance
         return Convert.ToBase64String(salt) + ":" + Convert.ToBase64String(hash);
     }
 
+    // THE ONE LIST OF ACCOUNTS (2026-12-03), shared with MPAI as a Service: where an Account has an email that the list knows, the list's password is the Account's - a password changed
+    // through Thalia is changed here too. Null: this world keeps its own credentials only (tests, a world with its own state folder).
+    public Mpai.Accounts.AccountList? Shared { get; set; }
+    private string? AccountEmail(string human) => items.GetValueOrDefault($"Account-{human}")?.Body?["Email"]?.GetValue<string>() is { Length: > 0 } e ? e : null;
+
+    // The Accounts of this world that the shared list does not have yet are put in it (those of runs before the list was shared).
+    public int ShareAccounts()
+    {
+        if (Shared is null) return 0;
+        lock (gate) return credentials.Count(c => AccountEmail(c.Key) is { } email && Shared.Add(email, c.Value, DateTimeOffset.UtcNow));
+    }
+
     private bool Verifies(string human, string secret)
     {
+        if (Shared is not null && AccountEmail(human) is { } email && Shared.Find(email) is { } account) return Mpai.Accounts.AccountList.Verifies(secret, account.Hash);
         if (!credentials.TryGetValue(human, out var kept)) return false;
         var parts = kept.Split(':');
         var again = HashOf(secret, Convert.FromBase64String(parts[0])).Split(':')[1];
@@ -1463,7 +1486,7 @@ public sealed class MInstance
     {
         if (secret is not null)
         {
-            if (!credentials.ContainsKey(human)) credentials[human] = HashOf(secret);
+            if (!credentials.ContainsKey(human) && (AccountEmail(human) is not { } known || Shared?.Find(known) is null)) credentials[human] = HashOf(secret);
             else if (!Verifies(human, secret)) return Fail(403, service, "InsRights", "these are not the credentials of the Account");
         }
         var users = processes.Values.Where(p => p.Kind == "User" && p.HumanID == human).ToList();
@@ -1527,8 +1550,10 @@ public sealed class MInstance
             if (accountLevels.GetValueOrDefault(user) != "Visitor" || !processes.TryGetValue(user, out var p) || p.HumanID is not { } human) return false;
             var users = processes.Values.Where(q => q.Kind == "User" && q.HumanID == human).Select(q => q.ID).ToList();
             var owners = new HashSet<string>(users, StringComparer.Ordinal) { human };
+            var visitorEmail = AccountEmail(human);          // read before the Account goes
             foreach (var id in items.Values.Where(i => i.Holder is { } o && owners.Contains(o)).Select(i => i.ID).ToList()) items.Remove(id);
             foreach (var o in owners) { processes.Remove(o); accountLevels.Remove(o); holdings.Remove(o); inboxes.Remove(o); }
+            if (visitorEmail is not null) Shared?.ForgetUnverified(visitorEmail);
             credentials.Remove(human); devices.Remove(human); officerRequests.Remove(human); aUserNever.Remove(human);
             return true;
         }

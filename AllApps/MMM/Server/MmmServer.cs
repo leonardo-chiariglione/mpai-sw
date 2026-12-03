@@ -29,11 +29,18 @@ public static class MmmServer
     // of the M-Instance as it is now (a step already performed, shown again).
     public static WebApplication Build(MInstance m, string url, string? viewer = null, Action? onNext = null,
                                        Action? onBack = null, Func<System.Text.Json.Nodes.JsonObject>? state = null,
-                                       string? code = null, string? avatars = null, string? internalKey = null, Identity? identity = null, ISet<string>? officers = null)
+                                       string? code = null, string? avatars = null, string? internalKey = null, Identity? identity = null, ISet<string>? officers = null, DirectHttps? https = null)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
-        builder.WebHost.UseUrls(url);
+        if (https is null) builder.WebHost.UseUrls(url);
+        else
+        {
+            // the services of this PC go on at url (http, loopback); the people outside come to the https port of every address of this PC
+            builder.WebHost.UseKestrelHttpsConfiguration();
+            builder.WebHost.ConfigureKestrel(k => k.ConfigureHttpsDefaults(o => o.ServerCertificate = https.Certificate));
+            builder.WebHost.UseUrls(url, $"https://0.0.0.0:{https.Port}");
+        }
         var app = builder.Build();
         // THE API IS OF MMM-TEC V3.0 (2026-11-28): /api/v3.0 and /ws/v3.0. A program made before - a Thalia given to the participants, the XRV-LTP venues - still calls
         // /api/v2.2 and /ws/v2.2: the same API, answered at the same place.

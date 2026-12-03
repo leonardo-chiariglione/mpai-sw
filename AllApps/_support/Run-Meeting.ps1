@@ -7,6 +7,8 @@
 # THE CHAIR INVITES THE EMAILS OF ACCOUNTS (2026-11-26): everybody comes to the same address and registers (preferably as Participant) or enters with its password; the AVS Service gives the
 # meeting's Rights (Rights Change: the wing of the meeting rooms, the MMM meeting room, a seat; for the meeting, the rights end with it) to the Account whose email was invited. Names of a group are
 # turned into their emails (Registry\people.json).
+# -Via direct (2026-12-03): no Cloudflare, no Tailscale, no DNS name: https://<-Address>:<-HttpsPort> reaches this PC itself. -Address is this line's public address (asked once, then
+# kept in %LOCALAPPDATA%\MPAI\MMM\direct-address.txt); the router must forward the TCP port to this PC. The certificate is this PC's own: each browser warns the first time.
 # You, on this PC: the address http://127.0.0.1:7099 - you are the chair. Close the server window when the meeting is over (the address goes with it).
 # A GROUP'S MEETING: -Group MMM -When "Thursday 22 October, 17:00 CEST" takes the people of the group from AllApps\MMM\Registry\people.json (see Registry\README.md): the chair is the one who chairs the group, the others
 # are the guests, each is sent an email with the world's address and the email to register with, composed through Outlook. -Mail ask (default): the recipients are shown and you are asked to confirm before anything is sent;
@@ -17,7 +19,7 @@
 # -Join funnel (the default): the emails link to the join page AllApps\MMM\Join\join.html, published at this PC's stable Tailscale address (Funnel, only that folder), which sends each guest on to
 # the meeting's own address; mail filters distrust trycloudflare.com links (2026-11-18). The meeting itself does not go through Funnel (too slow for the avatars). -Join none: the emails carry the meeting's address.
 # -Officers A,B: the people, besides the chair, who may register with the MPAI Officer Account Level (the Rights to every place of the building).
-param([string]$Chair = '', [string]$Guests = '', [string]$Until = '', [double]$Hours = 3, [int]$Port = 7099, [ValidateSet('tailscale', 'funnel', 'cloudflare')][string]$Via = 'tailscale', [switch]$Visitors,
+param([string]$Chair = '', [string]$Guests = '', [string]$Until = '', [double]$Hours = 3, [int]$Port = 7099, [ValidateSet('tailscale', 'funnel', 'cloudflare', 'direct')][string]$Via = 'tailscale', [string]$Address = '', [int]$HttpsPort = 8088, [switch]$Visitors,
       [string]$Group = '', [string]$When = '', [string]$Officers = '', [string]$HostName = '', [ValidateSet('ask', 'draft', 'send', 'none')][string]$Mail = 'ask', [switch]$Preview, [switch]$Stay, [switch]$Written, [ValidateSet('funnel', 'none')][string]$Join = 'none', [string]$Llm = 'llama3.2:3b', [switch]$Spoken, [switch]$Fresh, [string]$Manager = '')
 
 $here = (Resolve-Path (Join-Path $PSScriptRoot "..\MMM")).Path
@@ -43,6 +45,16 @@ if ($last) {
     if ($fromLast) { Write-Host "As last time ($($last.Saved)): $($fromLast -join '; ')." -ForegroundColor Cyan }
 }
 if ($Spoken) { $Written = [switch]$false }
+if ($Via -eq 'direct') {
+    $addressFile = Join-Path $env:LOCALAPPDATA 'MPAI\MMM\direct-address.txt'
+    if (-not $Address -and (Test-Path $addressFile)) { $Address = (Get-Content $addressFile -Raw).Trim() }
+    if (-not $Address) { $Address = (Read-Host 'The public address of this line (as a "what is my IP" page shows it)').Trim() }
+    if (-not $Address) { Write-Host 'Direct needs the public address.'; exit 1 }
+    New-Item -ItemType Directory -Force (Split-Path $addressFile) | Out-Null
+    Set-Content $addressFile $Address -Encoding ascii
+    $lan = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1).IPv4Address.IPAddress
+    if (Get-NetTCPConnection -LocalPort $HttpsPort -State Listen -ErrorAction SilentlyContinue) { Write-Host "Port $HttpsPort is in use."; exit 1 }
+}
 $local = "http://127.0.0.1:$Port"
 $people = @{}      # the name in the M-Instance -> the person (Email, Name), for the emails
 if ($Group) {
@@ -138,7 +150,7 @@ if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyCon
 $dotnet = (Get-Command dotnet -ErrorAction SilentlyContinue).Source
 if (-not $dotnet) { $dotnet = 'C:\Program Files\dotnet\dotnet.exe' }
 $period = if ($Until) { "--until $Until" } else { "--hours $Hours" }      # not $when: PowerShell names ignore case, and $when was $When, the date the emails give (they said "--hours 3")
-$arguments = "run --project `"$here\Server\Mpai.Mmm.Server.csproj`" -c Release -- $local --world --identity --chair $Chair --host $HostName --invite-emails $($emails -join ',') $period" + $(if ($Visitors) { ' --visitors' } else { '' }) + $(if ($officerEmails) { " --officers $($officerEmails -join ',')" } else { '' }) + $(if ($Manager) { " --manager $Manager" } else { '' }) + $(if ($Written) { ' --no-asr --no-summary' } else { " --llm $Llm" }) + $(if ($Fresh) { ' --fresh' } else { '' })
+$arguments = "run --project `"$here\Server\Mpai.Mmm.Server.csproj`" -c Release -- $local --world --identity --chair $Chair --host $HostName --invite-emails $($emails -join ',') $period" + $(if ($Visitors) { ' --visitors' } else { '' }) + $(if ($officerEmails) { " --officers $($officerEmails -join ',')" } else { '' }) + $(if ($Manager) { " --manager $Manager" } else { '' }) + $(if ($Written) { ' --no-asr --no-summary' } else { " --llm $Llm" }) + $(if ($Fresh) { ' --fresh' } else { '' }) + $(if ($Via -eq 'direct') { " --https-port $HttpsPort --public-address $Address,$lan" } else { '' })
 # SPOKEN (without -Written): the language model of the Secretary and of the summary is loaded on the card now (the first load takes about 20 s), so the first request is answered at once.
 if (-not $Written) {
     Write-Host "Loading the language model $Llm..."
@@ -189,6 +201,11 @@ if ($Via -eq 'tailscale') {
     if (-not $dns -or $out -match 'error') { Write-Host "Tailscale could not offer the meeting:`n$out"; exit 1 }
     $base = "https://$dns"
     $Join = 'none'
+}
+elseif ($Via -eq 'direct') {
+    $base = "https://${Address}:$HttpsPort"
+    $Join = 'none'
+    Write-Host "  Direct: $base (this network: https://${lan}:$HttpsPort). A browser warns the first time: Advanced, then go on." -ForegroundColor Cyan
 }
 elseif ($Via -eq 'funnel') {
     $ts = (Get-Command tailscale -ErrorAction SilentlyContinue).Source
@@ -293,5 +310,5 @@ Start-Process "$local/viewer/?world=1&mic=1&user=$HostName"
 Start-Sleep 4                                                                                 # the browser takes the front when it opens; the links come back over it
 Show-OnTop
 Read-Host 'Enter to take the meeting off the internet (the server has its own window)' | Out-Null
-if ($Via -eq 'tailscale') { & $ts serve --https=443 off 2>&1 | Out-Null } elseif ($Via -eq 'funnel') { & $ts funnel reset | Out-Null } else { Get-Process cloudflared -ErrorAction SilentlyContinue | Stop-Process -Force }
+if ($Via -eq 'tailscale') { & $ts serve --https=443 off 2>&1 | Out-Null } elseif ($Via -eq 'funnel') { & $ts funnel reset | Out-Null } elseif ($Via -ne 'direct') { Get-Process cloudflared -ErrorAction SilentlyContinue | Stop-Process -Force }
 if ($joinUrl) { Set-JoinMeeting ''; & $tsj funnel --bg --set-path /mmm off 2>&1 | Out-Null }      # the join page goes off the internet with the meeting

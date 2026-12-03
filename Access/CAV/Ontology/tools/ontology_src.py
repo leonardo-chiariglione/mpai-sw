@@ -330,7 +330,7 @@ C("RouteStatus", "owl:Thing", "Route Status", TR, src="CAVSCH", loc="AMSHCIMessa
 C("OfflineMap", "owl:Thing", "Offline Map", TR, src="CAVDEF", loc="'Offline Map'", q="A previously created digital map of an Environment and associated metadata", join="offline-map",
   d="A previously created digital map of an Environment and its metadata.", wn=["oewn-04104350-n"], map=["OSD/OfflineMapObject.json#OfflineMapObjectID"])
 C("PointOfView", "owl:Thing", "Point of View", TR, src="OSD", loc="PointOfView.json", q="Point of View", join="point-of-view",
-  d="A Position and an Orientation.", lay=["where are we", "our location", "where am I"], map=["OSD/PointOfView.json#CartPosition", "OSD/PointOfView.json#Orientation"])
+  d="A Position and an Orientation.", lay=["our location"], map=["OSD/PointOfView.json#CartPosition", "OSD/PointOfView.json#Orientation"])
 C("TrafficJam", "owl:Thing", "Traffic jam", TR, src="CAVSCH", loc="RoadState.json TrafficJam (Length, Severity, EstimatedDelay)", q="EstimatedDelay",
   d="A queue of slow or stopped traffic, with its length, severity and the delay it causes.", wn=["oewn-08200459-n"], alt=["congestion"], lay=["traffic", "why are we stuck", "is there traffic", "delay", "jam"],
   map=["CAV2/RoadState.json#TrafficJam.EstimatedDelay", "SIGN:A-Traffic-Congestion"])

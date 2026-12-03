@@ -11,6 +11,8 @@ Built on 2026-12-03 (night request N-66) from the decisions of 2026-12-02. What 
 - **https only**: every `/Account` and `/Private` route answers 403 over http - the local Service too.
 - **Mail**: the Service sends no mail unless a sender is configured, and none is: the codes are written to `%LOCALAPPDATA%\MPAI\MAS\accounts\outbox`. A real sender needs a mailbox of the project.
 
+- **One list with the MMM** (2026-12-03, `Apps\Accounts\AccountList.cs`): the world of the MMM reads and writes the same file; one password for both. An account the MMM made is unverified (no code was sent): it opens the MMM, and enters MPAI as a Service only after its email is proved with a code (a new password). A world started with its own `--state` folder does not share, unless `--accounts <file>` names a list.
+
 ## The private storage
 - An area per App and per person (`PrivateStorage.cs`, `%LOCALAPPDATA%\MPAI\MAS\accounts\private`), outside the gallery: **ForgetOnClose does not touch it**; it is kept between sessions.
 - Only **ASM** (the arrangements of the scenes) and **ACR** (the descriptors of face and voice) may keep anything. **HCI** may read the descriptors the same person registered with ACR, and nothing else.
@@ -23,5 +25,4 @@ Built on 2026-12-03 (night request N-66) from the decisions of 2026-12-02. What 
 ## Not built yet
 - Thalia's side: registering, entering with the email and password, sending `MPAI-Session`, the page that shows and deletes what is kept.
 - The Module Instance given the person's area by its Controller: ASM keeps its sounds in its storage today, so it must first keep the arrangements apart from the sounds (the sounds stay on the person's PC); ACR's descriptors moved out of the gallery; HCI recognising from them instead of a gallery of its own.
-- The MMM Account sharing this account (one password): the MMM keeps its own Accounts (`AllApps\MMM\Instance\MInstance.cs`).
 - A mail sender.
