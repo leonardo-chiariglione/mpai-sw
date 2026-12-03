@@ -49,6 +49,15 @@ var amds     = Path.Combine(root, "AIMs", "AMDs");
 var thaliaData   = builder.Configuration["Data"] ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Thalia");     // --Data: another folder of the User's data (tests)
 var prefsFile = builder.Configuration["Prefs"] ?? Path.Combine(thaliaData, "preferences.json");
 JsonObject ReadPrefsEarly() { try { return File.Exists(prefsFile) ? (JsonNode.Parse(File.ReadAllText(prefsFile)) as JsonObject ?? new JsonObject()) : new JsonObject(); } catch { return new JsonObject(); } }
+// ANOTHER MACHINE AS THIS THALIA'S SERVICE (2026-12-03): the Thalia built from the code, on a laptop say, uses the MPAI as a Service of the person's desktop where
+// direct-service.json - the remote.json that desktop writes: Service, Token, Mmm - is in Thalia's folder of this User. The token is the Service's; without the file, as before.
+if (!remote && Path.Combine(thaliaData, "direct-service.json") is var directFile && File.Exists(directFile))
+{
+    var d = JsonNode.Parse(File.ReadAllText(directFile))!.AsObject();
+    remoteService = (string?)d["Service"] ?? throw new InvalidOperationException($"{directFile} has no Service");
+    masToken = (string?)d["Token"];
+    mmmJoin = (string?)d["Mmm"];
+}
 var masUrl   = new Uri(remoteService ?? builder.Configuration["Mas"] ?? (!remote ? (string?)ReadPrefsEarly()["masUrl"] : null) ?? "https://localhost:5105/");
 var appIds   = (builder.Configuration["Apps"] ?? "MTS,MCA,AMQ,NPR,TEC,LIFE").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 var logs     = Path.Combine(Path.GetTempPath(), "Thalia");
