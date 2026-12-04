@@ -28,7 +28,7 @@ public partial class MainWindow : Window
     private const string BSO = "OSD-BSO-V1.5";
     private const string BTO = "OSD-BTO-V1.5";
     private const string SEL = "OSD-SEL-V1.5";
-    private const string MachineName = "MPAI as a Service";
+    private const string MachineName = "Translate text and speech";
 
     // The languages the speech engines speak and hear.
     private static readonly (string Code, string Name)[] Languages =

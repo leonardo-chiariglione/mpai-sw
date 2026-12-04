@@ -729,7 +729,8 @@ async function accountForm(note = '') {
   const draw = () => {
     for (const [id, m] of [['acNew', 'new'], ['acOld', 'enter']]) { const t = box.querySelector('#' + id); if (t) { t.style.background = mode === m ? '#3d6a99' : ''; t.style.color = mode === m ? '#fff' : ''; } }
     if (mode === 'enter') {
-      body.innerHTML = (visitor ? field('acFirst', 'First name', 'text', remembered.first ?? '') + field('acLast', 'Last name', 'text', remembered.last ?? '') : '') + field('acPass', 'Password', 'password');
+      // THE EMAIL IS THE PERSON (N-71, 2026-12-04): an Account with an email is entered with its email; the first and last name only for an Account that has none (a Visitor)
+      body.innerHTML = field('acMail', 'Email of your Account', 'email', remembered.email ?? '') + (visitor ? `<div style="font-size:13px;color:var(--muted);text-align:left;margin:4px 0">or, for an Account with no email, your first and last name:</div>` + field('acFirst', 'First name', 'text', remembered.first ?? '') + field('acLast', 'Last name', 'text', remembered.last ?? '') : '') + field('acPass', 'Password', 'password');
       go.textContent = 'Enter';
     } else {
       body.innerHTML = `<div style="margin:6px 0;font-weight:600">1. Choose an Account Level <span style="font-weight:400;color:var(--muted)">(Participant keeps your Persona from one visit to the next)</span></div>
@@ -751,10 +752,12 @@ async function accountForm(note = '') {
       const v = id => box.querySelector('#' + id)?.value.trim() ?? '';
       const pass = box.querySelector('#acPass').value;
       if (mode === 'enter') {
-        if (visitor && (!v('acFirst') || !v('acLast'))) return err('Your first name and last name, as you registered them.');
+        const mail = v('acMail');
+        if (mail && !/^\S+@\S+\.\S+$/.test(mail)) return err('That is not an email address.');
+        if (visitor && !mail && (!v('acFirst') || !v('acLast'))) return err('The email of your Account - or, if it has none, your first name and last name as you registered them.');
         if (!pass) return err('The password of your Account.');
-        try { if (visitor) localStorage.setItem('mmm-account', JSON.stringify({ first: v('acFirst'), last: v('acLast') })); } catch { }
-        box.remove(); return res({ mode, user: visitor ? accountId(v('acFirst'), v('acLast')) : me.name, pass });
+        try { if (visitor) localStorage.setItem('mmm-account', JSON.stringify({ first: v('acFirst'), last: v('acLast'), email: mail })); } catch { }
+        box.remove(); return res({ mode, user: visitor ? (accountId(v('acFirst'), v('acLast')) || 'Person') : me.name, pass, email: mail });
       }
       const level = box.querySelector('input[name=lvl]:checked')?.value ?? 'Visitor';
       if (!v('acFirst') || !v('acLast')) return err('The first name and the last name are needed.');
@@ -763,7 +766,7 @@ async function accountForm(note = '') {
       if (pass !== box.querySelector('#acPass2').value) return err('The two passwords are not the same.');
       const user = visitor ? accountId(v('acFirst'), v('acLast')) : me.name;
       if (!user) return err('The name has no letters that can name a User.');
-      try { if (visitor) localStorage.setItem('mmm-account', JSON.stringify({ first: v('acFirst'), last: v('acLast') })); } catch { }
+      try { if (visitor) localStorage.setItem('mmm-account', JSON.stringify({ first: v('acFirst'), last: v('acLast'), email: v('acMail') })); } catch { }
       box.remove(); res({ mode, user, pass, level, first: v('acFirst'), last: v('acLast'), org: v('acOrg'), email: v('acMail') });
     };
   });
@@ -772,6 +775,8 @@ async function accountForm(note = '') {
 const profileOf = (user, extra, choice) => ({ Header: 'MMM-PPR-V3.0', MInstanceID: 'MI1', humanID: user + '-human', PersonalProfileID: 'Profile-' + user + '-human',
   PersonalProfile: { ...extra, Processes: [{ ProcessIDOrProcess: [{ ProcessID: user }], PersonaIDOrPersona: [{ PersonaID: user + '-Persona', ...(choice ? { PersonaChoice: choice } : {}) }] }] } });
 const tokenOf = (reg, user) => (reg.tokens ?? '').split(',').map(p => p.split('=')).find(p => decodeURIComponent(p[0]) === user)?.[1];
+// THE PERSON THE M-INSTANCE TOOK (N-71): the email decides, not the name - its Account is in the answer ("Account-<humanID>"), and its User is the human's identifier.
+const tookUser = reg => { const a = reg.body?.complements?.With?.[0]; return typeof a === 'string' && a.startsWith('Account-') && a.endsWith('-human') ? a.slice('Account-'.length, -'-human'.length) : null; };
 async function enterWithAccount() {
   let info = null, firstEntry = false;                                        // firstEntry: the Account was opened now, or has no Persona yet - its Users are deployed
   if (fromThalia) {                                                           // Thalia entered for the person: its token
@@ -792,9 +797,10 @@ async function enterWithAccount() {
     const f = await accountForm(note);
     nameTo(f.user);
     if (f.mode === 'enter') {
-      const reg = await act('identity/register', client.human, { With: [profileOf(f.user, { Credential: f.pass })] });
-      if (reg.http !== 200) { note = reg.http === 409 || reg.http === 404 ? 'There is no Account with that name.' : `Not entered: ${reg.body?.paStatus?.detail ?? reg.http}`; continue; }
-      client.token = tokenOf(reg, f.user);
+      const reg = await act('identity/register', client.human, { With: [profileOf(f.user, { Credential: f.pass, ...(f.email ? { Data: [{ Email: f.email }] } : {}) })] });
+      if (reg.http !== 200) { note = reg.http === 409 || reg.http === 404 || (f.email && reg.http === 422) ? (f.email ? 'There is no Account with that email.' : 'There is no Account with that name.') : `Not entered: ${reg.body?.paStatus?.detail ?? reg.http}`; continue; }
+      const took = tookUser(reg) ?? f.user; nameTo(took);
+      client.token = tokenOf(reg, took);
     } else {
       let reg;
       for (;;) {
@@ -803,8 +809,10 @@ async function enterWithAccount() {
         if (reg.http === 409 && /was chosen by/.test(reg.body?.paStatus?.detail ?? '')) continue;
         break;
       }
-      if (reg.http !== 201) { note = reg.http === 409 ? `There is an Account with that name already: enter with its password, or register with another name.` : `Not registered: ${reg.body?.paStatus?.detail ?? reg.http}`; continue; }
-      client.token = tokenOf(reg, f.user); firstEntry = true;
+      // an email that has an Account is that Account (200: entered with its password); another person of the same name has its own identifier (N-71)
+      if (reg.http !== 201 && reg.http !== 200) { note = reg.http === 409 ? `There is an Account with that name already: enter with its password, or register with another name.` : reg.http === 403 && f.email ? 'This email has an Account already: give its password (I have an Account).' : `Not registered: ${reg.body?.paStatus?.detail ?? reg.http}`; continue; }
+      const took = tookUser(reg) ?? f.user; nameTo(took);
+      client.token = tokenOf(reg, took); firstEntry = reg.http === 201;
     }
     info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
   }
@@ -1198,6 +1206,8 @@ async function askSeat() {
     await tell(join, 'join;persona=' + client.persona);   // the Persona it brings to this meeting: one of its own
     told = null;
     for (let i = 0; i < 50 && !told; i++) { await pause(200); told = await read(`Seat-${join}`); }   // the MPAI Building Service answers within a moment
+    invitationNote(told === 'not invited');
+    if (told === 'not invited') attempt--;      // it waits as long as it takes: the convener may admit it at any time
     if (told === 'the meeting is over') break;
     if (told === 'officer') { client.status = `${client.name}: MPAI Officer`; client.notice = 'MPAI Officer: the Rights to every place of the building are yours.'; return null; }
     if (told === 'visitor account') { client.status = `${client.name}: a Visitor Account`; client.notice = 'Your Account is a Visitor Account: you can visit the atrium. For the meeting, register again as a Participant.'; return null; }
@@ -1208,6 +1218,79 @@ async function askSeat() {
   return seat;
 }
 async function sit() { const seat = await askSeat(); if (seat) await takeSeat(seat); }
+// NOT INVITED (2026-12-03): said large on the page, with what to do - a status line was not seen, and the doors stayed shut with no reason given.
+function invitationNote(show) {
+  let p = document.getElementById('notInvited');
+  if (!show) { p?.remove(); return; }
+  if (p) return;
+  p = document.createElement('div'); p.id = 'notInvited';
+  Object.assign(p.style, { position: 'fixed', left: '50%', top: '12%', transform: 'translateX(-50%)', zIndex: 38, width: 'min(520px, calc(100vw - 32px))', background: '#3a2a12', color: '#fff', border: '2px solid #f2c94c', borderRadius: '12px', padding: '14px 18px', font: '17px system-ui, Arial', lineHeight: '1.45', textAlign: 'center' });
+  p.innerHTML = '<b>You are not invited to this meeting with the email address of your Account.</b><br>The chair has been told that you are waiting. Ask the chair to admit you. The meeting rooms stay closed until then.';
+  document.body.appendChild(p);
+}
+// THE CHAIR IS TOLD WHO WAITS (the MPAI Building Service's Message Waiting-for-<chair>), with the address each registered with, and admits them or not.
+let waitingWatched = false;
+function watchWaiting() {
+  if (waitingWatched) return; waitingWatched = true;
+  let shown = '';
+  setInterval(async () => {
+    const told = await readMessage('Waiting-for-' + client.name);
+    if (!told?.startsWith('waiting:') || told === shown) return;
+    shown = told;
+    document.getElementById('waitingList')?.remove();
+    const who = told.slice(8).split(',').filter(Boolean).map(w => w.split('|'));
+    if (!who.length) return;
+    const box = document.createElement('div'); box.id = 'waitingList';
+    Object.assign(box.style, { position: 'fixed', left: '10px', top: '130px', zIndex: 38, maxWidth: 'min(440px, calc(100vw - 20px))', background: '#3a2a12', color: '#fff', border: '2px solid #f2c94c', borderRadius: '10px', padding: '10px 14px', font: '15px system-ui, Arial' });
+    box.innerHTML = '<b>Waiting: not invited with this address</b>';
+    for (const [name, email] of who) {
+      const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:10px;align-items:center;margin-top:8px';
+      const text = document.createElement('span'); text.textContent = `${name}  ${email ?? ''}`; text.style.flex = '1';
+      const b = document.createElement('button'); b.textContent = 'Admit'; b.style.cssText = 'padding:4px 14px;cursor:pointer';
+      b.onclick = () => { b.disabled = true; sendTo('MPAIBuildingService', `Invite-${name}-${Date.now()}`, 'invite;user=' + name); };
+      row.append(text, b); box.appendChild(row);
+    }
+    document.body.appendChild(box);
+  }, 2000);
+}
+// THE SERVER WAS STARTED AGAIN (2026-12-03: a page left open went on without a seat, and its chair was given to another): the page reads where its Persona stands and asks for its seat again.
+function watchRun() {
+  let run = null;
+  setInterval(async () => {
+    const now = await fetch('run', { cache: 'no-store' }).then(r => r.ok ? r.text() : null).catch(() => null);
+    if (!now) return;
+    if (run === null) { run = now; return; }
+    if (now === run || !client?.token) return;
+    const info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!info) return;
+    run = now;
+    const seat = seatInfoOfWorld(info.Location);
+    if (seat) Object.assign(client, { loc: seat.s.id, at: seat.r.id, ox: seat.x, oy: seat.y, x: seat.x, y: seat.y, yaw: seat.s.yaw, seated: true, sent: '' });
+    else if (info.Location) { const o = origin[info.Location] ?? [0, 0]; Object.assign(client, { loc: info.Location, at: info.Location, ox: o[0], oy: o[1], x: o[0] + (info.X ?? 0), y: o[1] + (info.Y ?? 0), seated: false, sent: '' }); }
+    client.seatInfo = null; client.notice = 'The M-Instance was started again.';
+    prepareSeat();
+  }, 5000);
+}
+function seatInfoOfWorld(id) {
+  const x = W?.buildings.flatMap(b => b.rooms.flatMap(r => (r.seats ?? []).map(s => ({ s, b, r })))).find(x => x.s.id === id);
+  return x ? { ...x, x: x.b.x + x.r.x + x.s.x, y: x.b.y + x.r.y + x.s.y } : null;
+}
+// THE DOORS ONE MAY NOT PASS are drawn closed (2026-12-03: an open door is not drawn, so a door that refused looked like an open way).
+let doorsWatched = false;
+function watchLockedDoors() {
+  if (doorsWatched) return; doorsWatched = true;
+  const ask = async () => {
+    const ids = await fetch(`doors/locked?persona=${encodeURIComponent(client.persona)}`, { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!ids) return;
+    for (const d of doors) {
+      const locked = ids.includes(d.id);
+      if (locked === !!d.locked) continue;
+      d.locked = locked; d.leaf.visible = locked || !d.open; d.leaf.material.color.set(locked ? 0x7a2e22 : 0x8b5a2b);
+      if (d.label) d.label.element.textContent = d.name.replace(/ door$/, '') + (locked ? ' (closed to you)' : '');
+    }
+  };
+  ask(); setInterval(ask, 3000);
+}
 async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from where it is (the Square, or the meeting room) with the right the MPAI Building Service gave
   if (client.taking) return; client.taking = true;
   const pa = `PA-Sit-${client.persona}`;
@@ -1226,15 +1309,19 @@ async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from wh
 // THE WORLD, THE CLIENT'S PART. The User asks the MPAI Building Service for its seat as soon as it is in the world: invited, it is given the right to the seat and to the doors of the Town
 // Hall (the MPAI Building Service's Rights Change); not invited, it waits, and the doors stay shut to it (403). Walking to a door asks the M-Instance to move the Persona through it (MM-Move);
 // in the meeting room the Persona takes its seat. Q stands up, E sits again.
+let asking = false;
 function prepareSeat() {
-  askSeat().then(seat => {
+  watchLockedDoors(); if (!runWatched) { runWatched = true; watchRun(); }
+  if (asking) return; asking = true;
+  askSeat().finally(() => asking = false).then(seat => {
     if (!seat) return;
-    client.seatInfo = seat; client.notice = 'You are invited: walk to the MPAI doors.';
-    if (seat.convener === '1') { endButton(); shareButton(); }
-    else watchSharing();      // the others are given the screen buttons by the convener, one by one
-    if (client.loc === seat.room) takeSeat(seat);
+    client.seatInfo = seat; client.status = `${client.name}: invited`; client.notice = 'You are invited: walk to the MPAI doors.';
+    if (!buttonsGiven) { buttonsGiven = true; if (seat.convener === '1') { endButton(); shareButton(); watchWaiting(); } else watchSharing(); }      // the others are given the screen buttons by the convener, one by one
+    if (client.at === seat.room && client.loc !== seat.seat) takeSeat(seat);      // in the room, or on a chair that is not the one given
+    else if (client.loc === seat.seat) client.notice = 'You are in your seat.';
   });
 }
+let buttonsGiven = false, runWatched = false;
 // THE END OF THE MEETING. The rights of a meeting - the doors, the seat, the speech - are valid for the meeting, and the MPAI Building Service withdraws them when it ends: at its time, or when its
 // convener ends it (the button). A User whose rights are gone is refused by the M-Instance (403): its client sees that, and the Persona leaves to the Square.
 function endButton() {
@@ -1440,7 +1527,7 @@ async function meetingOver() {
   client.leaving = false;
   if (mv.http !== 200) return;
   Object.assign(client, { loc: 'MVS', at: 'MVS', ox: 0, oy: 0, x, y, yaw: 270, seated: false, seatInfo: null, sent: '' });
-  for (const d of doors) { d.open = false; d.leaf.visible = true; }
+
   // Nothing of the meeting stays on the page: the Secretary, her answers, the hands, the buttons of the room.
   client.dialogue = false; client.summary?.stop();
   for (const id of ['secHelp', 'summary']) document.getElementById(id).hidden = true;
@@ -1477,7 +1564,7 @@ async function standUp() {
 // a Property Change, which the M-Instance allows to whoever may enter the place beyond - and then goes through. C, near a door, closes it (or opens it).
 const ipr = (id, name, value) => ({ Header: 'MMM-IPR-V3.0', ItemID: id, Properties: [{ Name: name, Value: value }] });
 function doorsAsSeen(things) {
-  for (const d of doors) { const t = things.find(x => x.ID === d.id); if (t?.Properties?.OpenState) { d.open = t.Properties.OpenState !== 'Closed'; d.leaf.visible = !d.open; } }
+  for (const d of doors) { const t = things.find(x => x.ID === d.id); if (t?.Properties?.OpenState) { d.open = t.Properties.OpenState !== 'Closed'; d.leaf.visible = !!d.locked || !d.open; } }
 }
 async function setDoor(d, open) {
   const r = await act('locate/property-change', client.name, { Nil: d.id, With: [ipr(d.id, 'OpenState', open ? 'Open' : 'Closed')] });
@@ -2700,8 +2787,8 @@ renderer.setAnimationLoop(() => {
   }
   if (W && client) for (const l of buildingLabels) l.visible = client.loc === 'MVS';
   if (W && client) for (const g of gates) g.label.visible = g.at === client.loc;
-  if (W && client) for (const d of doors) if (d.open && Math.hypot(client.x - d.x, client.y - d.y) > 2) { d.open = false; d.leaf.visible = true; }      // the door closes behind whoever went through it
-  if (W && client) for (const d of doors) if (d.label) d.label.visible = (d.from === client.at && client.at !== 'MVS' || d.to === client.at && d.from !== 'MVS') && (client.at === 'Atrium' || Math.hypot(client.x - d.x, client.y - d.y) < 13);   // the doors of the place it is in (in the atrium all of them, wherever one stands)   // the names of the buildings are for whoever is outside
+  if (W && client) for (const d of doors) d.leaf.visible = !!d.locked || !d.open || Math.hypot(client.x - d.x, client.y - d.y) > 2;      // one rule (2026-12-03): every door is seen; it opens as one comes to it, unless it is closed or closed to this User, and closes behind
+  if (W && client) for (const d of doors) if (d.label) d.label.visible = (d.from === client.at && client.at !== 'MVS' || d.to === client.at && d.from !== 'MVS') && (client.at === 'Atrium' || d.id === 'MeetingRoom-door' || Math.hypot(client.x - d.x, client.y - d.y) < 22);   // the doors of the place it is in: in the atrium all of them, elsewhere those within 22 m (13 m hid them; all of them piled up), and the MMM meeting room's always (2026-12-03)   // the names of the buildings are for whoever is outside
   if (W && client) environmentFollows(dt);
   if (client) drive(dt); else controls.update(); renderer.render(scene, camera); labels.render(scene, camera);
 });

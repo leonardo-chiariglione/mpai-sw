@@ -105,7 +105,7 @@ public class HostPublishedTests
 
             var page = await http.GetAsync("");
             var html = await page.Content.ReadAsStringAsync();
-            result["its page"] = page.IsSuccessStatusCode && html.Contains("MPAI as a Service") && html.Contains("favicon.svg") ? "served, naming its icon" : $"{(int)page.StatusCode}";
+            result["its page"] = page.IsSuccessStatusCode && html.Contains("<title>Apps</title>") && html.Contains("favicon.svg") ? "served, naming its icon" : $"{(int)page.StatusCode}";
             string Header(string name) => page.Headers.TryGetValues(name, out var v) ? string.Join(", ", v) : "(none)";
             foreach (var name in new[] { "X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy" })
                 result["header " + name] = Header(name);

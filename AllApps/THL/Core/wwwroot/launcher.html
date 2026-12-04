@@ -8,29 +8,30 @@
 <link rel="icon" href="/thalia.ico" sizes="16x16 32x32 48x48 256x256">
 <link rel="manifest" href="/thalia.webmanifest">
 <style>
-  :root { --rail:200px; --ink:#f1f4fa; --muted:#b9c2d4; --line:rgba(255,255,255,.18); --panel:rgba(14,18,28,.62); --panel2:rgba(14,18,28,.80); --accent:#9db9ff; --ok:#6fe0a8; --warn:#f3c06a; --bad:#ff8a8d; }
+  :root { --rail:200px; --ink:#000; --muted:#1f2430; --line:#5b6273; --panel:#fff; --panel2:#fff; --accent:#0033b3; --on:#fff; --go:#08752b; --ok:#06672a; --warn:#8a4300; --bad:#b00020; }
   * { box-sizing:border-box; }
   html, body { height:100%; margin:0; }
   body { color:var(--ink); font:15px/1.45 "Segoe UI", system-ui, sans-serif; background:#10141c center/cover no-repeat fixed; overflow:hidden; }
   body::before { content:""; position:fixed; inset:0; background:rgba(8,11,18,.28); pointer-events:none; }
-  .shell { position:relative; height:calc(100vh - var(--covered, 0px)); display:grid; grid-template-rows:auto auto 1fr; }
+  .shell { position:relative; height:calc(100vh - var(--covered, 0px)); display:flex; flex-direction:column; }   /* the body takes what the bars leave, never more: the page does not grow past the screen */
   /* THE DEVICE BAR: Thalia says when it has no microphone of its own, or when one comes or goes, and offers the buttons to set it */
-  .devbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:8px 22px; background:rgba(243,192,106,.22); border-bottom:1px solid var(--line); font-size:14px; backdrop-filter:blur(10px); }
-  .devbar[hidden] { display:none; } .devbar .act.secondary { color:var(--ink); border-color:var(--ink); background:rgba(14,18,28,.45); } .devbar .msg { flex:1; min-width:240px; } .devbar .lvl { width:120px; height:8px; border-radius:4px; background:rgba(255,255,255,.15); overflow:hidden; } .devbar .lvl div { height:100%; width:0; background:var(--ok); }
+  .devbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:8px 13px; margin-bottom:8px; background:#ffd75e; border:1px solid var(--line); border-radius:9px; font-size:14px; }      /* in the column of the Apps, as wide as their table */
+  .devbar[hidden] { display:none; } .devbar .act.secondary { color:var(--ink); border-color:var(--ink); background:#fff; } .devbar .msg { flex:1; min-width:240px; } .devbar .lvl { width:120px; height:8px; border-radius:4px; background:#d5d8e0; overflow:hidden; } .devbar .lvl div { height:100%; width:0; background:var(--ok); }
   .top { display:flex; align-items:center; gap:14px; padding:12px 22px; background:var(--panel); border-bottom:1px solid var(--line); backdrop-filter:blur(10px); }
   .top h1 { margin:0; font-size:22px; font-weight:600; letter-spacing:.5px; }
   .top .sub { color:var(--muted); font-size:13px; }
   .top .space { flex:1; }
-  .body { display:grid; grid-template-columns:var(--rail) 1fr; min-height:0; }
-  .rail { padding:14px 10px; background:var(--panel); border-right:1px solid var(--line); backdrop-filter:blur(10px); display:flex; flex-direction:column; gap:4px; }
-  .rail button { all:unset; cursor:pointer; padding:8px 12px; border-radius:8px; color:var(--muted); }
-  .rail button.on { background:rgba(157,185,255,.2); color:var(--ink); }
+  .body { flex:1; display:grid; grid-template-columns:var(--rail) 1fr; grid-template-rows:minmax(0,1fr); min-height:0; }
+  .rail { padding:14px 10px; background:var(--panel); border-right:1px solid var(--line); backdrop-filter:blur(10px); display:flex; flex-direction:column; gap:4px; min-height:0; overflow:auto; }
+  .rail button { all:unset; cursor:pointer; flex:none; padding:8px 12px; border-radius:8px; color:var(--muted); }
+  .rail button.on { background:var(--accent); color:var(--on); font-weight:600; }
   .body.flip { grid-template-columns:1fr var(--rail); } .flip .rail { order:3; border-right:0; border-left:1px solid var(--line); } .flip .content { order:1; margin-left:0; margin-right:auto; }
   /* THE STAGE: an App Thalia runs is shown between the rail and the functions, with a bar to stop it. */
   .stage { display:none; order:2; min-width:0; min-height:0; margin:12px; flex-direction:column; border:1px solid var(--line); border-radius:12px; background:var(--panel2); overflow:hidden; backdrop-filter:blur(10px); }
   .content { order:3; } .flip .content { order:1; }
-  .body.playing { grid-template-columns:var(--rail) 1fr min(560px, 36%); } .body.flip.playing { grid-template-columns:min(560px, 36%) 1fr var(--rail); }
-  .body.playing .stage { display:flex; } .body.playing .content { width:100%; margin:0; }
+  /* while an App is on the stage, the table of the Apps and what they do and are for go: the App has the room (2026-12-04). Hide, or a button of the pane, brings them back */
+  .body.playing { grid-template-columns:var(--rail) 1fr; } .body.flip.playing { grid-template-columns:1fr var(--rail); }
+  .body.playing .stage { display:flex; } .body.playing .content { display:none; }
   body:has(.body.playing) .credit { display:none; }
   .stagebar { display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line); background:var(--panel); }
   .stagebar img { width:28px; height:28px; } .stagebar b { font-size:15px; } .stagebar .space { flex:1; }
@@ -45,53 +46,61 @@
   .stage.msgonly .stagebar { border-radius:12px; border:1px solid var(--line); background:var(--panel2); backdrop-filter:blur(10px); }
   .stmsg .note { max-width:440px; padding:22px 28px; border-radius:14px; background:var(--panel2); border:1px solid var(--line); backdrop-filter:blur(10px); display:flex; flex-direction:column; align-items:center; gap:10px; }
   .stmsg .note img { width:64px; height:64px; } .stmsg .note p { margin:0; color:var(--muted); }
-  .stmsg .note { max-width:640px; } .stmsg pre.said { align-self:stretch; margin:4px 0 0; padding:10px 12px; border-radius:8px; background:rgba(0,0,0,.35); color:var(--ink); font:12.5px/1.45 Consolas, monospace; text-align:left; white-space:pre-wrap; word-break:break-all; }
+  .stmsg .note { max-width:640px; } .stmsg pre.said { align-self:stretch; margin:4px 0 0; padding:10px 12px; border-radius:8px; background:#eef0f5; color:var(--ink); font:12.5px/1.45 Consolas, monospace; text-align:left; white-space:pre-wrap; word-break:break-all; }
   .stmsg pre.said[hidden] { display:none; }
   .stmsg .note.results { max-height:calc(100% - 40px); overflow:auto; width:min(640px, 100%); align-items:stretch; } .stmsg .note.results img:first-child, .stmsg .note.results h3, .stmsg .note.results .where { align-self:center; }
   .stmsg .results .where { font-size:12.5px; word-break:break-all; text-align:center; } .stmsg .files { display:flex; flex-direction:column; gap:10px; text-align:left; }
   .stmsg .file { border-top:1px solid var(--line); padding-top:8px; display:flex; flex-direction:column; gap:6px; } .stmsg .fname { display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--ink); font-size:13.5px; word-break:break-all; }
   .stmsg .file audio { width:100%; } .stmsg .results .buttons { display:flex; gap:8px; justify-content:center; }
-  .content { scrollbar-color:rgba(255,255,255,.35) transparent; scrollbar-width:thin; padding:18px 24px 24px; overflow:auto; width:min(600px, 100%); margin-left:auto; padding-bottom:24px; }   /* a column on the right: the abbey, left of centre in the pictures, stays visible */
+  .content { scrollbar-color:rgba(255,255,255,.35) transparent; scrollbar-width:thin; padding:18px 24px 24px; overflow:auto; width:min(600px, 100%); margin-left:auto; }   /* a column on the right: the abbey, left of centre in the pictures, stays visible */
   .searchbar { display:flex; gap:12px; align-items:center; margin-bottom:6px; }
   .searchbar[hidden] { display:none; }
+  /* THL WEB: the welcome, where the installed Thalia has the places to look */
+  .webwelcome { font-size:16px; font-weight:600; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:8px 13px; order:-1; flex-basis:100%; }      /* the first line, above the search */
+  .webwelcome[hidden] { display:none; }
   .seg[hidden] { display:none; }      /* the places to look: hidden in a Remote Thalia (2026-11-26: the style of .seg showed them anyway) */
   input[type=search] { flex:1; font:inherit; padding:9px 14px; border-radius:9px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); }
   input[type=search]::placeholder { color:var(--muted); }
   .seg { display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--panel2); }
   .seg span { padding:8px 13px; cursor:pointer; color:var(--muted); font-size:13px; white-space:nowrap; }
-  .seg span.on { background:rgba(157,185,255,.25); color:var(--ink); }
-  .notice { margin:10px 0; padding:9px 14px; border-radius:8px; background:rgba(243,192,106,.2); font-size:13px; }
+  .seg span.on { background:var(--accent); color:var(--on); }
+  .notice { margin:10px 0; padding:9px 14px; border-radius:8px; background:#ffd75e; font-size:13px; }
   h2.sec { font-size:13px; font-weight:600; color:var(--muted); margin:18px 0 8px; text-transform:none; }
   .grid { display:grid; grid-template-columns:1fr; gap:12px; }
   .pinfo { position:fixed; z-index:40; background:var(--panel2); border:1px solid var(--line); padding:12px 18px; font-size:14px; line-height:1.45; overflow:auto; backdrop-filter:blur(12px); box-sizing:border-box; }
   .pinfo.right { border-radius:0 12px 12px 0; } .pinfo.left { border-radius:12px 0 0 12px; }
   .pinfo:empty { display:none; }
   .pinfo h4 { margin:4px 0 6px; font-size:13px; color:var(--accent); font-weight:600; }
-  .pinfo p { margin:0 0 10px; } .pinfo .warning { color:#fbbf24; font-weight:600; }
+  .pinfo p { margin:0 0 10px; } .pinfo .warning { color:var(--warn); font-weight:600; }
   .pinfo ol { margin:0; padding-left:20px; } .pinfo li { margin:0 0 5px; }
-  .picker { display:grid; grid-template-columns:minmax(150px,220px) 1fr; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; backdrop-filter:blur(10px); min-height:120px; }
+  .picker { display:grid; grid-template-columns:minmax(150px,max-content) 1fr; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; backdrop-filter:blur(10px); min-height:120px; }
   .ptypes { border-right:1px solid var(--line); padding:6px 0; }
   .ptype { display:flex; justify-content:space-between; gap:10px; padding:7px 14px; cursor:pointer; color:var(--muted); }
+  .ptype span { white-space:nowrap; }      /* a Type is one line: the column is as wide as its longest name */
   .ptype .pn { font-size:12px; opacity:.75; }
-  .ptype:hover, .ptype.on { background:rgba(157,185,255,.14); color:var(--ink); }
+  .ptype:hover, .ptype.on { background:var(--accent); color:var(--on); }
   .papps { padding:6px 0; }
   .papp { padding:7px 14px; cursor:pointer; color:var(--ink); }
-  .papp:hover { background:rgba(255,255,255,.07); } .papp.on { color:var(--accent); font-weight:600; }
+  .papp:hover { background:#d6e0ff; } .papp.on { background:var(--accent); color:var(--on); font-weight:600; }
   .pdetail:not(:empty) { margin-top:12px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:9px; backdrop-filter:blur(10px); }
   .head { display:flex; gap:12px; align-items:center; }
   .head img { width:42px; height:42px; }
+  .head > div { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px; }
   .head h3 { margin:0; font-size:17px; }
   .head .id { color:var(--muted); font-size:12px; }
   .desc { color:var(--muted); font-size:14px; margin:0; }
-  .where { border-top:1px solid var(--line); padding-top:9px; display:grid; grid-template-columns:104px 1fr; gap:6px 10px; align-items:center; }
+  .where { border-top:1px solid var(--line); padding-top:9px; display:grid; grid-template-columns:max-content 1fr auto; gap:6px 10px; align-items:center; }
+  .where > .desc { grid-column:1 / -1; }
   .label { font-weight:600; font-size:13px; }
   .status { font-size:13px; color:var(--muted); }
   .status.ok { color:var(--ok); } .status.bad { color:var(--bad); } .status.busy { color:var(--warn); }
-  .buttons { grid-column:2; display:flex; gap:8px; flex-wrap:wrap; }
-  button.act, a.btn { font:inherit; font-size:13px; padding:5px 14px; border-radius:7px; border:1px solid var(--accent); background:var(--accent); color:#0d1422; cursor:pointer; text-decoration:none; }
+  .buttons { display:flex; gap:8px; flex-wrap:wrap; }
+  .where > .buttons { justify-content:flex-end; }
+  button.act, a.btn { font:inherit; font-size:13px; padding:5px 14px; border-radius:7px; border:1px solid var(--accent); background:var(--accent); color:var(--on); font-weight:600; cursor:pointer; text-decoration:none; }
   button.act.secondary { background:transparent; color:var(--accent); }
-  button.act:disabled { opacity:.4; cursor:default; }
+  button.act:disabled { background:#d5d8e0; border-color:#9aa0ad; color:#4a505c; cursor:default; }
+  button.act.go:not(:disabled) { background:var(--go); border-color:var(--go); color:#fff; font-size:15px; padding:5px 28px; }      /* Run: what the person has to press */
   details { font-size:12.5px; color:var(--muted); }
   details summary { cursor:pointer; } details ul { margin:6px 0 0; padding-left:18px; }
   .empty { color:var(--muted); padding:20px 0; }
@@ -102,7 +111,7 @@
   .detail label { display:flex; gap:8px; align-items:flex-start; color:var(--ink); } .detail .msg { padding:8px 12px; border-radius:8px; background:rgba(120,200,140,.18); } .detail .msg.bad { background:rgba(240,120,120,.2); }
 
   .seasons { display:flex; gap:6px; margin-right:8px; }
-  .seasons button { all:unset; cursor:pointer; width:54px; height:32px; border-radius:7px; border:2px solid var(--line); background:center/cover #222; color:var(--ink); font-size:12px; text-align:center; line-height:28px; }
+  .seasons button { all:unset; cursor:pointer; width:54px; height:32px; border-radius:7px; border:2px solid var(--line); background:center/cover #fff; color:var(--ink); font-size:12px; text-align:center; line-height:28px; }
   .seasons button:hover { border-color:var(--muted); } .seasons button.on { border-color:var(--accent); } .seasons button.picked { outline:2px dashed var(--accent); outline-offset:1px; }
   .soon { font-size:10px; margin-left:4px; padding:1px 6px; border-radius:20px; border:1px solid var(--line); color:var(--muted); }
   .enables { margin:4px 0 0; padding-left:18px; color:var(--ink); } .enables li { margin:5px 0; } .enables li span { color:var(--muted); }
@@ -123,20 +132,22 @@
   .rail .dock button.logo img { display:block; height:46px; margin:0 auto; }
   .rail .dock button.logo:hover, .rail .dock button.logo.on { border-color:var(--accent); }
   .face { width:104px; height:104px; border-radius:50%; object-fit:cover; border:2px solid var(--line); background:#222; transition:opacity .25s; }
-  /* THALIA MOVES INTO THE APP: while an App that has her runs on the stage, her face leaves the corner (a picture of her flies to the App and back) */
-  .face.away { opacity:0; }
-  .flyface { position:fixed; z-index:50; border-radius:50%; object-fit:cover; border:2px solid var(--accent); pointer-events:none; transition:left .7s ease-in-out, top .7s ease-in-out, width .7s ease-in-out, height .7s ease-in-out, opacity .7s ease-in; }
+  .face.away { opacity:0; }      /* a window of the App is in her place */
+  /* the avatar herself, in her place, while an App's page speaks through her */
+  .ladyframe { width:100%; height:190px; flex:none; border:0; border-radius:12px; background:#10141c; }
+  .slot.alive .face, .slot.alive .ack { display:none; }
+  .sw.app button { background:#b3261e; border-color:#b3261e; cursor:pointer; } .sw.app button.on { background:#1d3f9e; border-color:#1d3f9e; } .sw.app button:disabled { opacity:.5; cursor:default; }
   .slot .name { font-size:13px; color:var(--muted); margin-top:-4px; }
   .sw { width:100%; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   .sw button { all:unset; cursor:pointer; text-align:center; font-size:12.5px; padding:6px 4px; border-radius:8px; border:1px solid var(--line); color:var(--muted); }
   /* red: not enabled; blue: enabled (as in the Apps) */
   .sw button { background:#b3261e; color:#fff; border-color:#b3261e; font-weight:600; } .sw button:disabled { cursor:default; }
   .sw button:not(:disabled) { background:#1d3f9e; border-color:#1d3f9e; }
-  body:has(.body.flip) .credit { left:12px; }
+  body:has(.body.flip) .credit { left:auto; right:calc(var(--rail) + 12px); text-align:right; }
   .ack { font-size:10.5px; line-height:1.3; color:var(--muted); text-align:center; }
-  .credit { position:fixed; left:calc(var(--rail) + 12px); bottom:8px; font-size:11px; color:rgba(255,255,255,.75); text-shadow:0 1px 2px #000; max-width:calc(100% - 230px); }
+  .credit { position:fixed; left:calc(var(--rail) + 12px); bottom:8px; font-size:11px; color:rgba(255,255,255,.75); text-shadow:0 1px 2px #000; max-width:max(220px, calc(100% - var(--rail) - 640px)); }   /* beside the column of the Apps, never over it */
   .credit a { color:inherit; }
-  @media (max-width:700px) { .body { grid-template-columns:1fr; } .rail { display:none; } .content { padding-bottom:230px; } }
+  @media (max-width:700px) { .body, .body.playing, .body.flip.playing { grid-template-columns:1fr; } .rail { display:none; } .content { padding-bottom:230px; } }
 </style>
 </head>
 <body>
@@ -149,7 +160,6 @@
     <button class="ret" id="ret" title="Hide Thalia: it keeps running">Return to Windows</button>
     <button class="ret" id="quit" title="End Thalia, and the Apps it started">Close</button>
   </div>
-  <div class="devbar" id="devbar" hidden role="status"><span class="msg" id="devmsg"></span><span class="lvl" id="devlvl" hidden><div></div></span><span class="buttons" id="devbtns" style="display:flex;gap:8px"></span></div>
   <div class="body">
     <nav class="rail"><button class="on" data-view="home">Home</button><button data-view="apps">Apps</button><button data-view="running">Running</button><button data-view="devices">Devices</button><button data-view="settings">Settings</button>
 <div class="slot" id="faceSlot" aria-label="Thalia">
@@ -173,9 +183,11 @@
       <div class="stbody"><iframe id="stFrame" title="The App" allow="microphone; camera; autoplay; fullscreen; display-capture; clipboard-read; clipboard-write"></iframe><div class="stmsg" id="stMsg"></div></div>
     </section>
     <main class="content">
+      <div class="devbar" id="devbar" hidden role="status"><span class="msg" id="devmsg"></span><span class="lvl" id="devlvl" hidden><div></div></span><span class="buttons" id="devbtns" style="display:flex;gap:8px"></span></div>
       <div class="searchbar">
         <input type="search" id="q" placeholder="Search Apps" autocomplete="off">
         <div class="seg" id="scope"><span data-s="local">This machine</span><span data-s="store">MPAI Store</span><span data-s="mas">MPAI as a Service</span></div>
+        <div class="webwelcome" id="webWelcome" hidden>Welcome to Thalia-web and enjoy MPAI Apps in your browser</div>
       </div>
       <div class="notice" id="notice" hidden></div>
       <div id="view"></div>
@@ -243,6 +255,7 @@ const effScope = () => scope || 'both';          // a search with no place chose
 const isRemote = () => catalogue && catalogue.profile === 'remote';   // a Remote Thalia: the Apps of MPAI as a Service only
 const wheres = () => isRemote() ? ['mas'] : ['local', 'mas'].filter(w => effScope() === 'both' || effScope() === w);
 
+let masAsked = false;                          // the start of this machine's Service was asked by this page
 let storeDrawn = false, storeQuery = '', storeOpen = null, devicesDrawn = false, settingsDrawn = false, aboutDrawn = false;
 function syncControls() {
   for (const s of document.querySelectorAll('#scope span')) s.classList.toggle('on', s.dataset.s === scope);
@@ -255,6 +268,7 @@ for (const s of document.querySelectorAll('#scope span')) s.onclick = () => {   
 };
 for (const b of document.querySelectorAll('.rail button[data-view]')) b.onclick = () => {
   view = b.dataset.view; storeDrawn = false; devicesDrawn = false; settingsDrawn = false; aboutDrawn = false;
+  if (staged) unstage();                                                    // what is asked for is shown: the App keeps running (as with Hide)
   if (view === 'home') { scope = ''; $('#q').value = ''; }                 // Home: the functions, with no place chosen
   else if (view === 'apps' && !scope) scope = 'local';                      // the Apps of this machine
   save();
@@ -286,7 +300,8 @@ $('#quit').onclick = async () => {
   fetch('/api/quit', { method: 'POST' }).catch(() => { });
   setTimeout(() => { try { window.close(); } catch { } }, 1500);
 };
-document.addEventListener('click', () => fullscreen(), { once: true });   // the first click anywhere fills the screen (a browser allows it only on a click)
+// THE FIRST CLICK ANYWHERE FILLS THE SCREEN (a browser allows it only on a click), so that its bars take no room; on THL Web the first click after signing in (2026-12-04). Esc leaves it.
+document.addEventListener('click', function fill() { if (catalogue?.web && !catalogue.account?.signedIn) return; document.removeEventListener('click', fill); fullscreen(); });
 document.addEventListener('fullscreenchange', () => { $('#full').hidden = !!document.fullscreenElement; });
 
 // ---- the catalogue -----------------------------------------------------------------------------------------------------------------------------------
@@ -297,6 +312,8 @@ async function load() {
   catch { $('#notice').hidden = false; $('#notice').textContent = 'Thalia does not answer.'; return; }
   if (text === shown) { drawStage(); return; }
   shown = text; catalogue = JSON.parse(text);
+  // THL WEB (2026-12-04): this same page, in a browser on the internet: there is no window of Thalia to hide or close.
+  if (catalogue.web) { $('#ret').hidden = true; $('#quit').hidden = true; }
   if (new URLSearchParams(location.search).has('first')) { catalogue.apps = []; catalogue.running = []; }   // ?first=1 shows Thalia as a User sees it the first time: no Apps yet
   const open = new Set([...document.querySelectorAll('details[open]')].map(d => d.dataset.id));
   render(); drawStage();
@@ -307,10 +324,16 @@ function runOf(id, where) { return (catalogue.running || []).find(r => r.app ===
 
 function render() {
   document.querySelectorAll('.pinfo').forEach(x => x.remove());           // the App panel belongs to the picker being drawn
-  if (!catalogue) { if (view === 'home' && !searching()) welcome(); return; }          // Home does not wait for the catalogue: what a User can do is shown at once
+  if (!catalogue) { if (view === 'home' && !searching() && location.protocol !== 'https:') welcome(); return; }      // THL Web (https) has no tiles to show          // Home does not wait for the catalogue: what a User can do is shown at once
   const m = catalogue.machine;
+  if (needsSignIn() && view !== 'about') { if (staged) unstage(); signInView(); return; }
+  signCard = null;
+  // THL WEB HAS THE TABLE OF APPS, NOT THE TILES OF HOME: Home is the table too (a form asked of the person, when there is one, is shown before it)
+  if (catalogue.web && view === 'home' && !columnCard) { view = 'apps'; syncControls(); }
+  $('.searchbar').hidden = false; $('#q').hidden = false;
   $('#scope').hidden = isRemote();
-  $('#machine').textContent = isRemote() ? `Remote Thalia: the Apps of MPAI as a Service at ${new URL(catalogue.mas).hostname}` : `${m.os}, ${m.arch}; graphics: ${m.gpu}`;
+  $('#webWelcome').hidden = !catalogue.web; $('.searchbar').style.flexWrap = catalogue.web ? 'wrap' : '';
+  $('#machine').textContent = isRemote() ? `${catalogue.web ? 'Thalia' : 'Remote Thalia'}: the Apps of MPAI as a Service at ${new URL(catalogue.mas).hostname}` : `${m.os}, ${m.arch}; graphics: ${m.gpu}`;
   $('#notice').hidden = view === 'home' || !(catalogue.masProblem && wheres().includes('mas'));        // said where the User looks in that place, not on Home
   $('#notice').textContent = catalogue.masProblem || '';
   $('#q').placeholder = view === 'running' ? 'Search running Apps' : 'Search Apps by name or by what they do';
@@ -321,6 +344,8 @@ function render() {
   if (view === 'settings') { $('#notice').hidden = true; if (!settingsDrawn) settingsView(); return; }
   if (view === 'devices') { $('#notice').hidden = true; if (!devicesDrawn) devicesView(); return; }
   if (view === 'home') { welcome(); return; }
+  // MPAI AS A SERVICE ON THIS MACHINE, NOT RUNNING: choosing it starts it (once; a start that failed is not repeated by itself)
+  if (view === 'apps' && scope === 'mas' && catalogue.masStartable && !masAsked) { masAsked = true; fetch('/api/mas/start', { method: 'POST' }).then(() => { shown = ''; load(); }).catch(() => { }); }
   const q = $('#q').value.trim().toLowerCase(), ws = wheres();
   const byId = new Map();
   for (const a of catalogue.apps) { if (!byId.has(a.id)) byId.set(a.id, {}); byId.get(a.id)[a.where] = a; }
@@ -341,7 +366,7 @@ function render() {
   }
   if (picking && n) { const [p, d] = typePicker(items); view_.append(p, d); }
   else if (n) view_.appendChild(grid);
-  else if (!showStore) view_.innerHTML = `<p class="empty">${view === 'running' ? 'No App is running here.' : 'No App matches.'}</p>`;
+  else if (!showStore && !(catalogue.masStarting && ws.includes('mas') && view !== 'running')) view_.innerHTML = `<p class="empty">${view === 'running' ? 'No App is running here.' : 'No App matches.'}</p>`;
   if (showStore) {
     const h = document.createElement('h2'); h.className = 'sec'; h.textContent = 'In the MPAI Store'; view_.appendChild(h);
     const box = document.createElement('div'); box.className = 'storefind'; view_.appendChild(box);
@@ -351,10 +376,10 @@ function render() {
 
 // THE TYPES OF APPS (M3337, "State of MPAI App Implementation", 2026-11-30): in a place (This machine, MPAI Store, MPAI as a Service) the Apps are found by
 // their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
-const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'CAV', CAO: 'CAV', TEC: 'Conference', AVS: 'Conference', VCA: 'Conference',
+const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'Connected Autonomous Vehicle', CAO: 'Connected Autonomous Vehicle', TEC: 'Conference', AVS: 'Conference', VCA: 'Conference',
   MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
   CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LIFE: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', EES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
-const TYPE_ORDER = ['Access', 'Audio', 'CAV', 'Conference', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
+const TYPE_ORDER = ['Access', 'Audio', 'Conference', 'Connected Autonomous Vehicle', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
 const typeOf = id => APP_TYPES[id] || 'Other';
 const NOT_PICKED = new Set(['VMS']);                                    // not an App to run: VMS is part of Avatar-Based Videoconference (the user: "NO TO VMS")
 let pickedType = null, pickedApp = null, shownApp = null;                                     // kept while Thalia redraws (the runs are refreshed)
@@ -369,7 +394,7 @@ function typePicker(items) {
   const left = document.createElement('div'); left.className = 'ptypes';
   const right = document.createElement('div'); right.className = 'papps';
   const detail = document.createElement('div'); detail.className = 'pdetail';
-  const open = (i, b) => { pickedApp = i.id; right.querySelectorAll('.papp').forEach(x => x.classList.toggle('on', x === b)); detail.innerHTML = ''; detail.appendChild(i.card()); };
+  const open = (i, b) => { pickedApp = i.id; right.querySelectorAll('.papp').forEach(x => x.classList.toggle('on', x === b)); detail.innerHTML = ''; detail.appendChild(i.card()); const col = document.querySelector('.content'), under = detail.getBoundingClientRect().bottom - col.getBoundingClientRect().bottom; if (under > 0) col.scrollTop += under + 8; };
   const show = t => {
     pickedType = t;
     left.querySelectorAll('.ptype').forEach(d => d.classList.toggle('on', d.dataset.t === t));
@@ -423,7 +448,7 @@ function typePicker(items) {
   const watch = setInterval(() => { if (!box.isConnected) { info.remove(); clearInterval(watch); } }, 500);
   box.append(left, right); document.body.appendChild(info);           // fixed in the page, not inside the blurred picker
   if (pickedType && items.some(i => typeOf(i.id) === pickedType)) show(pickedType);
-  const again = shownApp || pickedApp;                                     // the App last explained stays explained when Thalia redraws
+  const again = shownApp;                                                  // a panel that is open stays open when Thalia redraws; one that has gone does not come back
   if (again && items.some(i => i.id === again && typeOf(i.id) === pickedType)) explain(again);
   const kept = items.find(i => i.id === pickedApp);
   if (kept) detail.appendChild(kept.card());
@@ -438,7 +463,7 @@ function appCard(id, sides, ws) {
     card.querySelector('.id').textContent = `${id} - Module ${a.module || '?'}`;
     card.querySelector('.desc').textContent = a.description;
     const warnOf = Object.values(sides).map(s => s && s.warning).find(Boolean) || a.warning;
-    if (warnOf) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:#fbbf24;font-weight:600'; w.textContent = '⚠ ' + warnOf; card.querySelector('.desc').after(w); }
+    if (warnOf) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:var(--warn);font-weight:600'; w.textContent = '⚠ ' + warnOf; card.querySelector('.desc').after(w); }
     for (const where of ws) card.appendChild(row(id, where, sides[where]));
     if (!isRemote()) card.appendChild(needs(sides.local || a));
     if (!isRemote() && sides.local && sides.local.obtained) card.appendChild(obtainedFooter(sides.local));
@@ -487,21 +512,56 @@ function viaForm(title) {
     d.showModal();
   });
 }
-// The meeting of the Metaverse Conference: what Run-Meeting.ps1 would ask at its console. Empty fields: as at the last meeting.
-function meetingForm() {
+// The meeting of the MMM Conference: what Run-Meeting.ps1 would ask at its console. Empty fields: as at the last meeting.
+// N-72 (2026-12-04): asked from the distributed Thalia (where 'mas'), the conference is created by the Thalia of the desktop of MPAI as a Service and the invitations are sent by the Service's mailbox.
+function meetingForm(where) {
+  const service = where === 'mas';
   return new Promise(done => {
     const d = document.createElement('dialog'); d.className = 'card'; d.style.cssText = 'max-width:520px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px';
-    d.innerHTML = `<h3 style="margin:0 0 8px">Metaverse Conference</h3>
-      <p class="desc" style="margin:0 0 10px">You chair it, with the name you registered with Thalia. A field left empty is as at the last meeting.</p>
+    d.innerHTML = `<h3 style="margin:0 0 8px">MMM Conference</h3>
+      <p class="desc" style="margin:0 0 10px">${service ? 'MPAI as a Service has its desktop create the conference. You chair it: the person signed in. One conference at a time.' : 'You chair it, with the name you registered with Thalia.'} A field left empty is as at the last meeting.</p>
       <label style="display:block;margin:6px 0">The guests: the emails of their MMM Accounts (or their names in the MPAI registry), separated by commas<br><input name="g" style="width:100%" placeholder="anna@example.com, bruno@example.com"></label>
+      <label style="display:block;margin:6px 0"><input type="checkbox" name="e" checked> ${service ? 'Email the invitation to the guests now (sent by MPAI as a Service; their replies come to you)' : 'Email the invitation to the guests now (from your Outlook)'}</label>
       <label style="display:block;margin:6px 0">How long, in hours <input name="h" type="number" min="0.5" max="24" step="0.5" value="3" style="width:6em"></label>
       <label style="display:block;margin:6px 0">How the guests reach it <select name="v"><option value="direct">Direct: this PC itself, at its public address; the browser warns the first time</option><option value="tailscale">Tailscale: the people with Tailscale and this PC shared with them</option><option value="cloudflare">Cloudflare: a public https address; anybody with the link</option></select></label>
       <label style="display:block;margin:6px 0">The Secretary <select name="m"><option value="spoken">spoken (Whisper, the language model, the voices)</option><option value="written">written (requests typed)</option></select></label>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="act secondary" value="no">Cancel</button><button class="act" value="yes">Start the conference</button></div>`;
     document.body.appendChild(d);
-    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = d.querySelector('[name=g]').value.trim(), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v }, g ? { Guests: g } : {}) : null); });
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = d.querySelector('[name=g]').value.trim(), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; const e2 = d.querySelector('[name=e]').checked ? 'send' : 'none'; d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v, Mail: e2 }, g ? { Guests: g } : {}) : null); });
     d.showModal();
   });
+}
+// WHAT MPAI AS A SERVICE KEEPS FOR YOU (N-74, 2026-12-04): the person's private storage on the Service, App by App, with Delete (one thing, or all of an App).
+function keptCard() {
+  const d = document.createElement('div'); d.className = 'detail';
+  d.innerHTML = '<h4>What MPAI as a Service keeps for you</h4><div class="desc">Asking the Service...</div><div class="kept"></div>';
+  const say = t => d.querySelector('.desc').textContent = t;
+  const draw = async () => {
+    let r; try { r = await (await fetch('/api/account/private', { cache: 'no-store' })).json(); } catch { r = { ok: false, text: 'Thalia does not answer.' }; }
+    const box = d.querySelector('.kept'); box.innerHTML = '';
+    if (!r.ok) { say(r.text || 'The Service did not say.'); return; }
+    const kept = r.kept || [];
+    say(kept.length ? `${kept.length} thing${kept.length > 1 ? 's' : ''}, ${Math.round((r.used || 0) / 1024)} KB of ${Math.round((r.quota || 0) / 1024)} KB. Only you can read them; deleting cannot be undone.` : 'Nothing: the Service keeps nothing for you.');
+    const forget = async (app, key, what) => {
+      if (!confirm(`Delete ${what} from MPAI as a Service? It cannot be undone.`)) return;
+      const j = await (await fetch('/api/account/forget', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ App: app, Key: key || '' }) })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
+      if (!j.ok) alert(j.text || 'Not deleted.');
+      draw();
+    };
+    for (const app of [...new Set(kept.map(k => k.App))]) {
+      const g = document.createElement('div'); g.style.margin = '6px 0';
+      const h = document.createElement('div'); h.innerHTML = '<b></b> <button class="act secondary">Delete all of it</button>'; h.querySelector('b').textContent = app;
+      h.querySelector('button').onclick = () => forget(app, '', `everything of ${app}`); g.appendChild(h);
+      for (const k of kept.filter(x => x.App === app)) {
+        const row = document.createElement('div'); row.className = 'desc'; row.innerHTML = '<span></span> <button class="act secondary">Delete</button>';
+        row.querySelector('span').textContent = `${k.Key} (${Math.max(1, Math.round(k.Bytes / 1024))} KB)`;
+        row.querySelector('button').onclick = () => forget(app, k.Key, `${k.Key} of ${app}`); g.appendChild(row);
+      }
+      box.appendChild(g);
+    }
+  };
+  draw();
+  return d;
 }
 async function joinConference() {
   const w = window.open('about:blank', 'mpai-conference');
@@ -561,7 +621,7 @@ function welcome() {
   v.innerHTML = '';
   if (columnCard) { v.appendChild(columnCard); (typing || columnCard.querySelector('input'))?.focus(); }   // a one-time form: at the top of the column, the tiles under it
   let welcomeHidden = false;
-  welcomeHidden = P.welcomeHidden === true || !!columnCard;
+  welcomeHidden = P.welcomeHidden === true || !!columnCard || !!catalogue?.web;
   if (!welcomeHidden) {
     const intro = document.createElement('section'); intro.className = 'card';
     intro.innerHTML = `<div class="fh" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h3 style="margin:0;font-size:20px">Welcome to Thalia <span class="desc" style="font-size:14px;font-weight:400">- the MPAI AI Framework user environment</span></h3></div><button class="act secondary" id="hideWelcome" title="Do not show this again">Hide</button></div>`;
@@ -587,7 +647,7 @@ function welcome() {
   v.appendChild(list);
   // REGISTER WITH THALIA, at the first start: the form at the top of this column. No MMM tile (2026-11-26, the user): Thalia enters the MMM by itself - right after
   // registering, and each time it starts.
-  getProfile().then(p => { if (!p.registered && !registerAsked) { registerAsked = true; openRegister(p, enterNow); } });
+  if (catalogue) getProfile().then(p => { if (!p.registered && !registerAsked && !needsSignIn() && !catalogue.web) { registerAsked = true; openRegister(p, enterNow); } });      // after the catalogue: it says whether the person is signed in
 }
 
 // ---- the Store: Apps to obtain, with what each needs shown before the User accepts (APP-2, APP-3, APP-4, APP-5) -------------------------------------
@@ -640,7 +700,7 @@ function storeCard(a) {
   card.querySelector('h3').textContent = a.name;
   card.querySelector('.id').textContent = `${a.id} ${a.version} - Module ${a.module || '?'}${a.standard ? ' - ' + a.standard : ''}`;
   card.querySelector('.desc').textContent = a.description;
-  if (a.warning) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:#fbbf24;font-weight:600'; w.textContent = '⚠ ' + a.warning; card.querySelector('.desc').after(w); }
+  if (a.warning) { const w = document.createElement('p'); w.className = 'desc warning'; w.style.cssText = 'color:var(--warn);font-weight:600'; w.textContent = '⚠ ' + a.warning; card.querySelector('.desc').after(w); }
   const chip = card.querySelector('.chip'); chip.textContent = (STATE_TEXT[a.state] || a.state) + (a.runsHere === false && a.state === 'available' ? ' - not run by Thalia yet' : ''); chip.classList.add(a.state);
   const more = card.querySelector('.more'), box = card.querySelector('.detail');
   // The way to obtain (or update) an App is through what it needs and the licences, shown first: the button says so, and the state tag opens the same place.
@@ -776,7 +836,7 @@ async function findMic(say, bar) {
   try { mics = await microphones(); } catch { }
   if (!mics.length) { tell('Thalia finds no microphone: is one connected, and has the browser been allowed to use it?'); return null; }
   let fill = null;
-  if (bar) { bar.innerHTML = ''; const b = document.createElement('div'); b.style.cssText = 'height:10px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:6px'; fill = document.createElement('div'); fill.style.cssText = 'height:100%;width:0;background:var(--ok)'; b.appendChild(fill); bar.appendChild(b); }
+  if (bar) { bar.innerHTML = ''; const b = document.createElement('div'); b.style.cssText = 'height:10px;border-radius:5px;background:#d5d8e0;overflow:hidden;margin-top:6px'; fill = document.createElement('div'); fill.style.cssText = 'height:100%;width:0;background:var(--ok)'; b.appendChild(fill); bar.appendChild(b); }
   const heard = [];
   for (const [i, m] of mics.entries()) {
     tell(`Speak now, and keep speaking - listening to ${m.label} (${i + 1} of ${mics.length})...`);
@@ -851,7 +911,7 @@ setTimeout(() => checkMics(false), 1500);
 
 // Three seconds of the microphone: its level is drawn, and it is judged by the loudest it heard.
 async function testMic(id, into) {
-  const bar = document.createElement('div'); bar.style.cssText = 'height:10px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:6px'; const fill = document.createElement('div'); fill.style.cssText = 'height:100%;width:0;background:var(--ok)'; bar.appendChild(fill); into.appendChild(bar);
+  const bar = document.createElement('div'); bar.style.cssText = 'height:10px;border-radius:5px;background:#d5d8e0;overflow:hidden;margin-top:6px'; const fill = document.createElement('div'); fill.style.cssText = 'height:100%;width:0;background:var(--ok)'; bar.appendChild(fill); into.appendChild(bar);
   const peak = await MpaiUnits.microphone.test(id, m => { fill.style.width = Math.min(100, m * 400) + '%'; }, 3000);          // the Microphone Unit: three seconds, its level drawn
   return peak > 0.02 ? `It works: it heard sound (peak ${peak.toFixed(2)}). Say something while you test to see the bar move.` : 'It opens, but it heard almost nothing: is it muted, or far from you?';
 }
@@ -943,7 +1003,7 @@ function placeOwnWindow(on, hide) {
 const ownWindowShown = () => { const r = staged && runOf(staged.id, staged.where); return r && liveRun(r) && !r.url && r.phase === 'running' ? staged : null; };
 function stage(id, where) {
   placeOwnWindow(ownWindowShown(), true);                 // the window of the App shown before goes away
-  staged = { id, where }; stagedUrl = ''; shownResults = null; resultsDrawnFor = null; $('#stFrame').src = 'about:blank';
+  hideLady(); shownApp = null; document.querySelectorAll('.pinfo').forEach(x => x.innerHTML = ''); staged = { id, where }; stagedUrl = ''; shownResults = null; resultsDrawnFor = null; $('#stFrame').src = 'about:blank';
   document.querySelector('.body').classList.add('playing');
   drawStage();
 }
@@ -954,30 +1014,43 @@ function unstage() {
   thaliaIn(false);
 }
 
-// THALIA MOVES INTO THE APP. The lady of an App is Thalia: while an App that has her runs on the stage, her face leaves the corner and goes into the App;
-// when the App is stopped (or hidden) she comes back. The Apps without her: those that work on a programme, a meeting, a performance or a door.
-const WITHOUT_HER = new Set(['TMA', 'LTP', 'VMS', 'AUA', 'ARP', 'EES', 'EAE']);
-// THE APPS WHOSE LADY IS IN THALIA'S PANE (2026-11-25, the author: "the lady should not navigate inside the scene but stay outside where she was"): ASM puts her, with her Voice, Text
-// and words, in the lady's place of the pane; Thalia's face gives her that place, and nothing flies into the stage.
-const LADY_IN_PANE = new Set(['ASM']);
-let thaliaInApp = false, ladyApp = null;
-function fly(from, to, toOpacity) {
-  const f = document.createElement('img'); f.className = 'flyface'; f.src = $('.face').src; f.alt = '';
-  Object.assign(f.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px', opacity: '1' });
-  document.body.appendChild(f);
-  requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(f.style, { left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px', opacity: toOpacity })));
-  setTimeout(() => f.remove(), 800);
-}
+// THE LADY STAYS IN THE PANE (2026-12-04, the user: "The lady is in the right pane not in the app's space"; it was so for ASM since 2026-11-25). An App's page shown on the stage asks
+// Thalia for her (thalia-lady-ask): her picture in the pane gives its place to the avatar herself, and what the App says through her, and her words, are shown there. An App with a
+// window of its own that has her (ASM) puts its own lady in that place, as before.
+let lady = null, ladyOrigin = '', ladyReady = false, ladyWaiting = [], ladyUsesWords = false;
 function thaliaIn(inApp) {
-  if (inApp === thaliaInApp) return;
-  thaliaInApp = inApp;
-  const face = $('.face'), corner = face.getBoundingClientRect(), st = $('#stage').getBoundingClientRect();
-  const size = Math.min(220, st.width * 0.4), into = { left: st.left + (st.width - size) / 2, top: st.top + st.height * 0.22, width: size, height: size };
-  if (inApp) ladyApp = staged ? staged.id : null;            // the App she went into: when it goes, the stage is already cleared
-  const flies = st.width && !LADY_IN_PANE.has(ladyApp || '');
-  if (inApp) { face.classList.add('away'); if (flies) fly(corner, into, '0'); }
-  else { if (flies) fly(into, corner, '1'); setTimeout(() => face.classList.remove('away'), flies ? 650 : 0); }
+  $('.face').classList.toggle('away', inApp && !!staged && staged.id === 'ASM' && !!ownWindowShown());       // only where a window of the App covers the place
+  if (!inApp) hideLady();
 }
+function showLady(origin) {
+  if (lady && ladyOrigin === origin) return;
+  hideLady();
+  ladyOrigin = origin; ladyReady = false; ladyWaiting = [];
+  lady = document.createElement('iframe'); lady.className = 'ladyframe'; lady.title = 'Thalia'; lady.allow = 'autoplay';
+  lady.onload = () => { ladyReady = true; for (const m of ladyWaiting.splice(0)) lady.contentWindow.postMessage(m, ladyOrigin); };
+  lady.src = origin + '/avatar/cav-webview.html';
+  $('#faceSlot').prepend(lady); $('#faceSlot').classList.add('alive');
+}
+function hideLady() {
+  if (!lady && !ladyUsesWords) return;
+  lady?.remove(); lady = null; $('#faceSlot').classList.remove('alive');
+  if (ladyUsesWords) { ladyUsesWords = false; $('#heard').textContent = ''; $('#answered').textContent = ''; $('#sw').classList.remove('app'); const [v, t] = $('#sw').children; v.disabled = true; t.disabled = false; v.className = t.className = ''; v.onclick = t.onclick = null; }
+}
+window.addEventListener('message', e => {
+  const frame = $('#stFrame'), m = e.data || {};
+  if (!staged || e.source !== frame.contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;      // only the App on the stage
+  if (m.Kind === 'thalia-lady-ask') { showLady(e.origin); frame.contentWindow.postMessage({ Kind: 'thalia-lady-here' }, e.origin); }
+  else if (m.Kind === 'thalia-lady' && lady) { if (ladyReady) lady.contentWindow.postMessage(m.Message, ladyOrigin); else ladyWaiting.push(m.Message); }
+  else if (m.Kind === 'thalia-words') {            // what was heard, what she answered, and how the person talks to her: Voice or Text
+    ladyUsesWords = true;
+    $('#heard').textContent = m.Heard || ''; $('#answered').textContent = m.Answered || '';
+    const [v, t] = $('#sw').children; $('#sw').classList.add('app');
+    v.disabled = !m.CanVoice; t.disabled = false; v.title = 'Speak to her'; t.title = 'Write to her';
+    v.classList.toggle('on', !!m.Voice); t.classList.toggle('on', !m.Voice);
+    v.onclick = () => frame.contentWindow.postMessage({ Kind: 'thalia-voice', On: true }, e.origin);
+    t.onclick = () => frame.contentWindow.postMessage({ Kind: 'thalia-voice', On: false }, e.origin);
+  }
+});
 function liveRun(r) { return !!r && !r.phase.startsWith('failed') && !r.phase.startsWith('stopped') && !r.phase.startsWith('ended'); }   // an App that ended by itself is not running any more
 function drawStage() {
   if (!staged || !catalogue) return;
@@ -999,19 +1072,19 @@ function drawStage() {
   const seeThem = ['Show the results', () => { shownResults = results ? results.replace(/^Results in /, '').trim() : null; drawStage(); }];   // the results, here in Thalia (showResults)
   $('#stStop').textContent = liveRun(run) ? 'Stop' : 'Close';
   if (!liveRun(run)) thaliaIn(false);                 // the App ended, however: she is back in her corner
-  if (!run) { $('#stPhase').textContent = ''; say(a ? a.name : id, 'It is not running: it was stopped.'); }
+  if (!run) { $('#stPhase').textContent = ''; if (catalogue.web && stagedUrl) { stagedUrl = ''; frame.src = 'about:blank'; } say(a ? a.name : id, 'It is not running: it was stopped.'); }
   else if (run.phase === 'running' && run.url) {
     $('#stPhase').textContent = run.paused ? 'paused' : 'running'; $('#stPhase').className = 'status ' + (run.paused ? 'busy' : 'ok');
     // THE DEVICES THE USER CHOSE (APP-7) go with the App: the client opens that microphone and that camera.
-    const u = new URL(run.url); if (P.micLabel) u.searchParams.set('mic', P.micLabel); if (P.camLabel) u.searchParams.set('cam', P.camLabel);
+    const u = new URL(run.url, location.href); if (P.micLabel) u.searchParams.set('mic', P.micLabel); if (P.camLabel) u.searchParams.set('cam', P.camLabel);
     if (stagedUrl !== u.href) { stagedUrl = u.href; frame.src = u.href; }
     msg.hidden = true; frame.style.visibility = 'visible'; $('#stage').classList.remove('msgonly');
-    thaliaIn(!WITHOUT_HER.has(id));
+    thaliaIn(true);
   }
   else if (run.phase === 'running') {
     $('#stPhase').textContent = 'running'; $('#stPhase').className = 'status ok';
     say(a ? a.name : id, said.length ? 'It works in a window of its own: what it is doing -' : 'It asks you in a window of its own, on this screen: answer it there. Stop it here.', false, said.slice(-7));
-    thaliaIn(!WITHOUT_HER.has(id));
+    thaliaIn(true);
     placeOwnWindow(staged, false);                          // its window, on the stage (a dialog is only brought in front)
   }
   else if (!liveRun(run) && results && /exit code 0/.test(run.phase)) {
@@ -1051,6 +1124,68 @@ function aboutView() {
   v.appendChild(card);
 }
 
+// SIGN IN (2026-12-03): the distributed Thalia is used by a registered person. The email is the identity, one password serves every Thalia App; a new account, and a forgotten
+// password, are proved with a code sent to the email. Until the person is signed in, this card is all that Thalia shows.
+const needsSignIn = () => !!(catalogue && catalogue.account && catalogue.account.required && !catalogue.account.signedIn);
+let signCard = null;
+function signInView() {
+  columnCard = null; registerAsked = false;                     // the registration of the person's details is asked after signing in, with the account's email
+  $('#scope').hidden = true; $('.searchbar').hidden = !catalogue.web; $('#webWelcome').hidden = !catalogue.web; $('#q').hidden = !!catalogue.web;   // THL Web: the welcome is there before signing in too
+  $('#notice').hidden = !catalogue.masProblem; $('#notice').textContent = catalogue.masProblem || '';
+  $('#machine').textContent = `Thalia: the Apps of MPAI as a Service at ${new URL(catalogue.mas).hostname}`;
+  signCard = signCard || signInCard(catalogue.account.email || '');
+  const v = $('#view');
+  if (signCard.parentElement !== v) { v.innerHTML = ''; v.appendChild(signCard); }      // drawn once: what is being typed stays
+}
+function signInCard(knownEmail) {
+  const c = document.createElement('section'); c.className = 'card'; c.style.maxWidth = '460px';
+  const link = (cls, text) => `<a href="#" class="${cls}" style="color:var(--accent)">${text}</a>`;
+  const show = (mode, email, password = '') => {
+    const T = {
+      signin: ['Sign in to Thalia', 'Your email and your password, the same for every Thalia App.', 'Sign in'],
+      register: ['New account', 'A code is sent to your email: the account is made when you give it back.', 'Send me the code'],
+      confirm: ['Give the code', 'The code was sent to your email. It is valid for 15 minutes.', 'Make my account'],
+      recover: ['A new password', 'A code is sent to your email: with it you give a new password.', 'Send me the code'],
+      reset: ['Give the code and the new password', 'The code was sent to your email, if it has an account. It is valid for 15 minutes.', 'Set the password'],
+      unlock: ['Come in earlier', 'After too many wrong passwords this computer waits. A code sent to your email ends the waiting.', 'Use the code']
+    }[mode];
+    const needsEmail = ['signin', 'register', 'recover'].includes(mode), needsCode = ['confirm', 'reset', 'unlock'].includes(mode), needsPass = ['signin', 'register', 'reset'].includes(mode);
+    c.innerHTML = `<b style="font-size:19px">${T[0]}</b><span class="desc">${T[1]}</span>
+      ${needsEmail ? fieldHtml('siMail', 'Email', 'email') : ''}${needsCode ? fieldHtml('siCode', 'Code', 'text', 'six digits') : ''}
+      ${needsPass ? fieldHtml('siPass', mode === 'signin' ? 'Password' : 'Password (at least 8 characters)', 'password') : ''}
+      <div style="display:flex;gap:8px;align-items:center;margin-top:4px"><button class="act go">${T[2]}</button></div><div class="out desc"></div>
+      <div class="desc" style="display:flex;flex-wrap:wrap;gap:14px">${mode === 'signin' ? link('toRegister', 'I have no account') + link('toRecover', 'I forgot my password') + link('toUnlock', 'It says to wait') : link('toSignin', 'Back to Sign in')}</div>`;
+    const $c = q => c.querySelector(q), out = $c('.out');
+    if ($c('#siMail')) $c('#siMail').value = email;
+    const typed = () => $c('#siMail') ? $c('#siMail').value.trim() : email;
+    const say = (text, ok) => { out.style.color = ok ? 'var(--ok)' : 'var(--bad)'; out.textContent = text; };
+    const ask = async (step, body) => await (await fetch('/api/account/' + step, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
+    for (const [cls, to] of [['toRegister', 'register'], ['toRecover', 'recover'], ['toSignin', 'signin']]) if ($c('.' + cls)) $c('.' + cls).onclick = e => { e.preventDefault(); show(to, typed()); };
+    if ($c('.toUnlock')) $c('.toUnlock').onclick = async e => {
+      e.preventDefault(); if (!typed()) { say('Write your email first.', false); return; }
+      const a = typed(); const r = await ask('askunlock', { Email: a }); if (r.ok) { show('unlock', a); c.querySelector('.out').textContent = r.text; } else say(r.text, false);
+    };
+    c.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') $c('.go').click(); });
+    $c('.go').onclick = async () => {
+      const a = typed(), code = $c('#siCode')?.value.trim() || '', pass = $c('#siPass')?.value || '';
+      if (!a || (needsCode && !code) || (needsPass && !pass)) { say('Fill in every field.', false); return; }
+      if (needsPass && mode !== 'signin' && pass.length < 8) { say('The password needs at least 8 characters.', false); return; }
+      $c('.go').disabled = true; say('Asking the Service...', true);
+      // a registration is confirmed with the code, and the password given before signs the person in at once
+      const r = await ask(mode, { Email: a, Code: code, Password: mode === 'confirm' ? password : pass });
+      $c('.go').disabled = false;
+      if (r.next === 'confirm') { show('confirm', a, pass); const o = c.querySelector('.out'); o.style.color = 'var(--ok)'; o.textContent = r.text; return; }     // the password is right, the email not proved yet
+      if (!r.ok) { say(r.text + (r.wait ? ` (${r.wait > 90 ? Math.ceil(r.wait / 60) + ' minutes' : r.wait + ' s'})` : ''), false); return; }
+      if (mode === 'register') { show('confirm', a, pass); return; }
+      if (mode === 'recover') { show('reset', a); return; }
+      if (mode === 'unlock') { show('signin', a); c.querySelector('.out').textContent = r.text; return; }
+      say(r.text, true); signCard = null; columnCard = null; registerAsked = false; shown = ''; await load();
+    };
+  };
+  show('signin', knownEmail);
+  return c;
+}
+
 // REGISTER WITH THALIA (2026-11-26): the person registers once, with Thalia (name, organisation, email, password: Thalia represents the person, with its credential). The Apps that need the person's registration - the MMM first - obtain it
 // from Thalia: the person does not register again with each App.
 const fieldHtml = (id, label, type = 'text', hint = '') => `<label style="display:block;margin:4px 0"><span class="desc" style="display:block">${label}</span><input id="${id}" type="${type}" placeholder="${hint}" style="width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink)"></label>`;
@@ -1061,8 +1196,10 @@ function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: th
     <div class="pfGrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px">${fieldHtml('pfFirst', 'First name')}${fieldHtml('pfLast', 'Last name')}${fieldHtml('pfOrg', 'Organisation')}${fieldHtml('pfMail', 'Email', 'email').replace('<label style="', '<label style="grid-column:span 2;')}${fieldHtml('pfPass', 'Password', 'password', p.hasPassword ? 'kept; type to change' : 'at least 6 characters')}</div>
     <div style="display:flex;gap:8px;align-items:center"><button class="act go"></button><span class="out desc"></span></div>`;
   const $c = q => c.querySelector(q);
-  $c('b').textContent = title; $c('.lead').textContent = lead; $c('.go').textContent = p.registered ? 'Save' : 'Register';
+  $c('b').textContent = title; $c('.lead').textContent = lead; $c('.go').textContent = p.registered || catalogue?.web ? 'Save' : 'Register';
   $c('#pfFirst').value = p.first || ''; $c('#pfLast').value = p.last || ''; $c('#pfOrg').value = p.organisation || ''; $c('#pfMail').value = p.email || '';
+  // Signed in to the Service: the email and the password are those of the account, set when signing in.
+  if (catalogue?.account?.signedIn) { $c('#pfMail').readOnly = true; $c('#pfPass').parentElement.style.display = 'none'; }
   $c('.go').onclick = async () => {
     const body = { first: $c('#pfFirst').value, last: $c('#pfLast').value, organisation: $c('#pfOrg').value, email: $c('#pfMail').value, password: $c('#pfPass').value };
     const r = await (await fetch('/api/profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
@@ -1075,19 +1212,31 @@ function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: th
 // ENTERING THE MMM, for the person, right after registering: the first time Thalia opens the person's MMM Account with the details and the password of its profile (the same
 // password works in a browser) and the world opens in its own window, where the Persona is chosen. Where the address of the MMM world is not known (it is in the participants'
 // Thalia package), it is asked once, at the top of this column.
+// ON THL WEB the world opens in a window of the person's browser: opened by the click itself (a window opened later is blocked as a pop-up) and closed again if the MMM does not let in.
+async function enterWeb(go) {
+  const w = window.open('about:blank', '_blank');
+  const r = await (await fetch('/api/mmm/enter' + (go ? '?go=' + go : ''), { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
+  if (r.ok && r.url) { if (w) { w.opener = null; w.location = r.url; } else location.href = r.url; return; }
+  try { w?.close(); } catch { }
+  alert(r.text || 'The MMM world does not answer.');
+  if (r.needsName) { let close; close = openDialog(profileCard(await getProfile(), () => close(), 'The MMM needs your name', 'Asked once, for your first entry; it stays in this browser.')); }
+}
 async function enterNow() {
+  if (catalogue?.web) return;                                   // a browser opens a window only on a click: the person enters from Home or from the conference
   const r = await (await fetch('/api/mmm/enter?launch=1', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (!r.ok && /address/i.test(r.text || '') && !isRemote()) askMmmAddress(enterNow);
 }
 // THE CAV ENTRY (2026-11-28, M3329): Thalia enters the MMM for the person, as it does at registration, and the world opens with the Persona taken to the taxi rank (go=taxi).
 // The present CAV App, which drives in a simulation on this machine, is not started from Thalia.
 async function toTaxi() {
+  if (catalogue?.web) return enterWeb('taxi');
   const r = await (await fetch('/api/mmm/enter?launch=1&go=taxi', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (!r.ok && /address/i.test(r.text || '') && !isRemote()) { askMmmAddress(toTaxi); return; }
   if (!r.ok) alert(r.text || 'The MMM world does not answer.');
 }
 // MY MMM LIFE (2026-12-01): Thalia enters the MMM for the person, and the world opens with the Persona seated at its desk in the studio of its apartment (go=life).
 async function toLife() {
+  if (catalogue?.web) return enterWeb('life');
   const r = await (await fetch('/api/mmm/enter?launch=1&go=life', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (!r.ok && /address/i.test(r.text || '') && !isRemote()) { askMmmAddress(toLife); return; }
   if (!r.ok) alert(r.text || 'The MMM world does not answer.');
@@ -1107,7 +1256,7 @@ function openDialog(card, laterText = 'Later') {
 }
 function openRegister(p, then) {
   let close;
-  const card = profileCard(p, () => { close(); render(); then?.(); }, 'Welcome to Thalia - register once', 'Your details stay in Thalia; the Apps that need to know who you are, such as the MMM, obtain them from Thalia. You can change them in Settings.');
+  const card = profileCard(p, () => { close(); render(); then?.(); }, 'Welcome to Thalia - register once', (catalogue?.web ? 'Your details stay in this browser' : 'Your details stay in Thalia') + '; the Apps that need to know who you are, such as the MMM, obtain them from Thalia. You can change them in Settings.');
   close = openDialog(card);
 }
 function askMmmAddress(then) {                                              // the participants' Thalia has it in its package: asked only elsewhere, once
@@ -1169,7 +1318,7 @@ async function settingsView() {
   const v = $('#view'); v.innerHTML = '';
   let st; try { st = await (await fetch('/api/settings', { cache: 'no-store' })).json(); } catch { v.innerHTML = '<p class="empty">Thalia does not answer.</p>'; settingsDrawn = false; return; }
   const card = document.createElement('section'); card.className = 'card';
-  card.innerHTML = `<h3 style="margin:0;font-size:20px">Settings</h3><p class="desc">Where Thalia looks for Apps, and where it keeps what is yours.</p>`;
+  card.innerHTML = `<h3 style="margin:0;font-size:20px">Settings</h3><p class="desc">${catalogue?.web ? 'You, and what is kept for you.' : 'Where Thalia looks for Apps, and where it keeps what is yours.'}</p>`;
   const field = (label, kind, value, hint, fixed) => {
     const d = document.createElement('div'); d.className = 'detail'; d.style.borderTop = '0';
     d.innerHTML = `<h4></h4><div class="buttons" style="display:flex;gap:8px"><input type="text" style="flex:1;font:inherit;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink)"><button class="act secondary t">Test</button><button class="act s">Keep</button></div><div class="out desc"></div>`;
@@ -1182,11 +1331,19 @@ async function settingsView() {
     };
     return d;
   };
-  card.appendChild(field('The MPAI as a Service instance you use', 'mas', st.mas, 'https://...', st.fixed));
+  if (!catalogue?.web) card.appendChild(field('The MPAI as a Service instance you use', 'mas', st.mas, 'https://...', st.fixed));
   if (!st.fixed) card.appendChild(field('The MPAI Store you use', 'store', st.store, 'http://...', false));
-  if (st.fixed) { const n = document.createElement('p'); n.className = 'desc'; n.textContent = 'This is a Remote Thalia: it uses the Service of its package.'; card.appendChild(n); }
+  if (st.fixed && !catalogue?.web) { const n = document.createElement('p'); n.className = 'desc'; n.textContent = 'This is a Remote Thalia: it uses the Service of its package.'; card.appendChild(n); }
   { const p = await getProfile(); const pc = profileCard(p, null, 'You', 'What the Apps obtain from Thalia when they need to know who you are.'); pc.className = 'detail'; card.appendChild(pc); }
-  card.appendChild(await mmmSettingsCard());
+  if (!catalogue?.web) card.appendChild(await mmmSettingsCard());
+  if (catalogue?.account?.signedIn) {
+    const d = document.createElement('div'); d.className = 'detail';
+    d.innerHTML = '<h4>Your account</h4><div class="desc"></div><button class="act secondary" style="margin-top:6px">Sign out</button>';
+    d.querySelector('.desc').textContent = `Signed in as ${catalogue.account.email}.`;
+    d.querySelector('button').onclick = async () => { await fetch('/api/account/signout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }); view = 'home'; signCard = null; settingsDrawn = false; shown = ''; load(); };
+    card.appendChild(d);
+    card.appendChild(keptCard());
+  }
   if (st.data) {
     const d = document.createElement('div'); d.className = 'detail';
     d.innerHTML = '<h4>Where your things are kept</h4><div class="desc"></div>'; d.querySelector('.desc').textContent = `Your Apps: ${st.apps}. Your choices, the Store and what you obtained: ${st.data}.`; card.appendChild(d);
@@ -1209,18 +1366,23 @@ function row(id, where, entry) {
   else if (run && run.phase.startsWith('failed')) { text = run.phase; cls = 'bad'; }
   else if (run && (run.phase.startsWith('stopped') || run.phase.startsWith('ended'))) { text = /exit code 0/.test(run.phase) ? 'ended' : run.phase; }
   else if (run) { text = run.phase + '...'; cls = 'busy'; }
-  else { text = where === 'local' ? (entry.canRun ? 'ready to run' : 'cannot run: ' + entry.why) : 'offered'; }
+  else { text = where === 'local' ? (entry.canRun ? 'ready to run' : 'cannot run: ' + entry.why) : entry.notInBrowser ? 'not working yet in a browser' : 'offered'; }
   div.innerHTML = `<span class="label"></span><span class="status ${cls}"></span><span class="buttons"></span>`;
   div.querySelector('.label').textContent = label;
   div.querySelector('.status').textContent = text;
   // THE ADDRESS FOR THE GUESTS (TEC): what the organiser sends them, with a button to copy it
+  // THE CONFERENCE (N-72/N-73): who convened it and until when; what MPAI as a Service did with the invitations
+  if (id === 'TEC' && run && liveRun(run) && (run.chair || run.until)) { const c = document.createElement('div'); c.className = 'desc'; c.style.cssText = 'flex-basis:100%;margin-top:4px'; c.textContent = `Convened by ${run.chair || '?'}${run.until ? ', until ' + run.until : ''}${run.mine ? '' : ' - only its chair can stop it'}`; div.appendChild(c); }
+  if (run && run.note && liveRun(run)) { const nt = document.createElement('div'); nt.className = 'desc'; nt.style.cssText = 'flex-basis:100%;margin-top:4px'; nt.textContent = run.note; div.appendChild(nt); }
   if (run && run.share && liveRun(run)) { const sh = document.createElement('div'); sh.className = 'desc'; sh.style.cssText = 'flex-basis:100%;margin-top:4px'; sh.innerHTML = 'For your guests: <code></code> <button class="act secondary">Copy</button>'; sh.querySelector('code').textContent = run.share; sh.querySelector('button').onclick = () => navigator.clipboard?.writeText(run.share); div.appendChild(sh); }
   const b = div.querySelector('.buttons');
   const live = liveRun(run);
-  if (live && !otherScreen() && !(staged && staged.id === id && staged.where === where)) { const o = document.createElement('button'); o.className = 'act'; o.textContent = 'Show'; o.title = 'Show the App here, between the rail and the functions'; o.onclick = () => stage(id, where); b.appendChild(o); }
+  // THL WEB: the conference has no window of its own to show here; whoever is in it - its chair or a guest - enters the MMM from its card
+  if (catalogue.web && id === 'TEC') { const e = document.createElement('button'); e.className = 'act'; e.textContent = 'Enter the MMM'; e.onclick = () => enterWeb(); b.appendChild(e); }
+  if (live && !otherScreen() && !(catalogue.web && id === 'TEC') && !(staged && staged.id === id && staged.where === where)) { const o = document.createElement('button'); o.className = 'act'; o.textContent = 'Show'; o.title = 'Show the App here, between the rail and the functions'; o.onclick = () => stage(id, where); b.appendChild(o); }
   else if (live && run.url && otherScreen()) { const o = document.createElement('a'); o.className = 'btn'; o.href = run.url; o.target = '_blank'; o.rel = 'noopener'; o.textContent = 'Open'; b.appendChild(o); }
-  const go = document.createElement('button'); go.className = 'act'; go.textContent = 'Run';
-  go.disabled = !!live || (where === 'local' && entry && !entry.canRun) || (!entry && where === 'local');
+  const go = document.createElement('button'); go.className = 'act go'; go.textContent = 'Run';
+  go.disabled = !!live || (where === 'local' && entry && !entry.canRun) || (!entry && where === 'local') || !!(entry && entry.notInBrowser);
   // The App's tab is opened by the click itself (a tab opened later is blocked as a pop-up); it shows the start and becomes the App when ready.
   go.onclick = async () => {
     // THE CAV (2026-11-28, the author: "under MPAI as a Service there is no CAV - take a taxi"): its client is the MMM world of the User's Account, opened at the taxi rank
@@ -1232,15 +1394,17 @@ function row(id, where, entry) {
     // THE METAVERSE CONFERENCE (TEC, 2026-11-30): before Run, the organiser says who is invited, how long and spoken or written; the chair is the organiser
     // THE AVATAR VIDEOCONFERENCE SERVER (AVS): the organiser says how the guests reach it, as for MMM-TEC
     if (id === 'AVS') { const via = await viaForm('Avatar Videoconference Server'); if (!via) return; go.disabled = true; await fetch(`/api/run/${where}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ Via: via }) }); if (!otherScreen()) stage(id, where); shown = ''; load(); return; }
-    if (id === 'TEC') { const given = await meetingForm(); if (!given) return; go.disabled = true; await fetch(`/api/run/${where}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(given) }); if (!otherScreen()) stage(id, where); shown = ''; load(); return; }
+    // ONE CONFERENCE AT A TIME (N-73): a second Run is told who convened the running one and until when
+    if (id === 'TEC') { const given = await meetingForm(where); if (!given) return; go.disabled = true; const r = await fetch(`/api/run/${where}/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(given) }); if (r.status === 409) { const j = await r.json().catch(() => ({})); alert(j.error || 'A conference is already running.'); go.disabled = false; shown = ''; load(); return; } if (!otherScreen() && where !== 'mas') stage(id, where); shown = ''; load(); return; }
     go.disabled = true;
     if (otherScreen()) openApp(`/wait.html?where=${where}&id=${encodeURIComponent(id)}`);
     await fetch(`/api/run/${where}/${id}`, { method: 'POST' });
     if (!otherScreen()) stage(id, where);
     shown = ''; load();
   };
-  const stop = document.createElement('button'); stop.className = 'act secondary'; stop.textContent = 'Stop'; stop.disabled = !live;
-  stop.onclick = async () => { stop.disabled = true; await fetch(`/api/stop/${where}/${id}`, { method: 'POST' }); load(); };
+  const stop = document.createElement('button'); stop.className = 'act secondary'; stop.textContent = 'Stop'; stop.disabled = !live || (run && run.mine === false);
+  if (run && run.mine === false) stop.title = 'Only its chair stops the conference';
+  stop.onclick = async () => { stop.disabled = true; const r = await fetch(`/api/stop/${where}/${id}`, { method: 'POST' }); if (!r.ok) { const j = await r.json().catch(() => ({})); alert(j.error || 'Not stopped.'); } load(); };
   b.appendChild(go); b.appendChild(stop);
   if (where === 'local' && live && run.phase === 'running') {
     const pr = document.createElement('button'); pr.className = 'act secondary'; pr.textContent = run.paused ? 'Resume' : 'Pause';

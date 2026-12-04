@@ -22,7 +22,7 @@ on Start:
 
     # Said once, at the start, and written in the text window: what becomes of
     # the person's data.
-    offer Welcome (OSD-BTO-V1.5:1) = "Welcome to MPAI as a Service. I am the MAS App.
+    offer Welcome (OSD-BTO-V1.5:1) = "Welcome. Choose an App.
         Any text, audio, and visual data of yours that I may have captured
         will be removed at the end of this session."
     offer AvatarModel (OSD-B3O-V1.5:1)

@@ -39,6 +39,17 @@ public static class Meeting
 
     // THE ROOM HAS THE SEATS THAT WERE PLANNED, no more: the people invited, and the Secretary. null: all the seats the world has (the tests, the demonstrations).
     public static int? PlannedSeats { get; set; }
+    // All the seats the world has: a seat is added from them for a User the convener admits during the meeting (2026-12-03).
+    public static (string ID, double X, double Y, double Yaw)[] AllSeats { get; set; } = DefaultSeats;
+    public static string? AddSeat(MInstance m, IEnumerable<string>? taken = null)
+    {
+        var occupied = taken?.ToHashSet() ?? [];
+        var next = AllSeats.FirstOrDefault(a => Seats.All(s => s.ID != a.ID) && !occupied.Contains(a.ID));
+        if (next.ID is null) return null;
+        Seats = [.. Seats, next];
+        m.AddLocation(next.ID, holder: BuildingService, x: next.X, y: next.Y, size: 0.8, perceptible: false, at: Room);
+        return next.ID;
+    }
 
     // The seats are given in the order the world lists them (the Secretary, who takes its seat first, is at the side; the first two people sit across the table and see each other). Nobody is in front of a
     // shared screen in the view of whoever looks at it: the viewer draws aside the Personae between the viewer and the wall it faces (AllApps/MMM/Viewer/index.html, compactSeat).
@@ -48,7 +59,7 @@ public static class Meeting
     public static (string ID, double X, double Y, double Yaw)[] Plan((string ID, double X, double Y, double Yaw)[] all, int n) => n >= all.Length ? all : all.Take(Math.Max(n, 1)).ToArray();
 
     // What the world (World.Setup) changes - where the building is, the seats, the doors - is put back as it was: the meeting of the demonstrations and of the tests is the one above.
-    public static void Reset() { ParcelX = 12; ParcelY = 0; Seats = DefaultSeats; DoorsNeedRights = false; Doors = []; AllPlaces = []; Areas = []; Reception = null; }
+    public static void Reset() { ParcelX = 12; ParcelY = 0; Seats = DefaultSeats; AllSeats = DefaultSeats; DoorsNeedRights = false; Doors = []; AllPlaces = []; Areas = []; Reception = null; }
 
     // What the M-Instance starts with: the Services, the Room and its Seats. The Parcel, the Room and the Seats are the MPAI Building Service's: not public, so that
     // entering needs a Right, which the MPAI Building Service gives.
@@ -228,9 +239,31 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     }
     private void InvitedByEmail(string user)
     {
-        if (invitedEmails.Count == 0 || invited.Contains(user) || m.EmailOf(user) is not { } email || !invitedEmails.Contains(email.Trim())) return;
+        // also for a User invited already: the chair who is the MMM Manager was never made the convener (2026-12-03)
+        if (invitedEmails.Count == 0 || m.EmailOf(user) is not { } email || !invitedEmails.Contains(email.Trim())) return;
         invited.Add(user);
         if (convener is null && string.Equals(email.Trim(), convenerEmail, StringComparison.OrdinalIgnoreCase)) convener = user;
+    }
+
+    private bool IsInvited(string user) =>
+        invited.Contains(user) || m.AccountLevelOf(user) == MInstance.Manager || m.EmailOf(user) is { } email && invitedEmails.Contains(email.Trim());
+
+    // WHO ASKS TO JOIN AND IS NOT INVITED (2026-12-03: a guest registered with another address than the invited one and nobody knew why the doors stayed shut): the convener is
+    // told who waits and with which address (Message Waiting-for-<convener>), and may admit them (invite;user=).
+    private readonly Dictionary<string, string> waiting = new(StringComparer.Ordinal);      // User -> the email of its Account
+    private readonly HashSet<string> admitted = new(StringComparer.Ordinal);
+    private async Task TellWaiting()
+    {
+        if (convener is null) return;
+        await Say(building, $"Waiting-for-{convener}", convener, "waiting:" + string.Join(",", waiting.Select(w => $"{w.Key}|{w.Value}")));
+    }
+    // What each User was last answered, written in the server's log when it changes.
+    private readonly Dictionary<string, string> answered = new(StringComparer.Ordinal);
+    private void Note(string user, string what)
+    {
+        if (answered.GetValueOrDefault(user) == what) return;
+        answered[user] = what;
+        Console.WriteLine($"meeting: {user} ({m.EmailOf(user) ?? "no email"}): {what}");
     }
 
     // For each Speech Object that reached the minutes: who, how long it lasts, and how long from the Secretary getting it to its words being in the minutes.
@@ -272,7 +305,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                 {
                     var who = text[(text.IndexOf('=') + 1)..];
                     if (from != convener) { await Say(building, $"Refused-{id}", from, "only the convener decides who is in the meeting"); continue; }
-                    if (text.StartsWith("invite", StringComparison.Ordinal)) await Invite(who); else await Revoke(who);
+                    if (text.StartsWith("invite", StringComparison.Ordinal)) { admitted.Add(who); await Invite(who); Note(who, "admitted by the convener"); if (waiting.Remove(who)) await TellWaiting(); }
+                    else { admitted.Remove(who); await Revoke(who); }
                 }
                 else if (text == "end")
                 {
@@ -313,7 +347,14 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                     await LevelRightsAsync(from);                      // the Rights of its Account Level (an Officer's: the meeting rooms and the Offices), whatever the meeting
                     if (ended) { await Say(building, $"Seat-{id}", from, officer ? "officer" : "the meeting is over"); continue; }
                     InvitedByEmail(from);
-                    if (!invited.Contains(from)) { await Say(building, $"Seat-{id}", from, officer ? "officer" : "not invited"); continue; }   // the answer is to this request: a User asks again after it is invited
+                    if (!invited.Contains(from))      // the answer is to this request: a User asks again after it is invited
+                    {
+                        await Say(building, $"Seat-{id}", from, officer ? "officer" : "not invited");
+                        Note(from, officer ? "an Officer, not invited" : "not invited");
+                        if (!officer && level != "Visitor" && !waiting.ContainsKey(from)) { waiting[from] = m.EmailOf(from) ?? ""; await TellWaiting(); }
+                        continue;
+                    }
+                    if (waiting.Remove(from) || from == convener && (waiting.Count > 0 || m.Get($"Waiting-for-{from}") is not null)) await TellWaiting();      // the chair is always told as things are: not a list left from an earlier run
                     if (level == "Visitor") { await Say(building, $"Seat-{id}", from, "visitor account"); continue; }                         // the meeting rooms are for a Participant (or an Officer) Account
                     var persona = Meeting.ParseSeat(text.Replace("join;", "")).GetValueOrDefault("persona") ?? $"{from}-Persona";
                     await Seat(from, persona, $"Seat-{id}");
@@ -919,10 +960,21 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     {
         if (!seatOf.TryGetValue(user, out var seatId))
         {
-            var free = Meeting.InOrderFor(user, Meeting.Seats.Where(s => !seatOf.ContainsValue(s.ID))).FirstOrDefault();
-            if (free.ID is null) { await Say(building, replyId, user, "full"); return; }
-            seatOf[user] = seatId = free.ID;
+            // A PERSONA LEFT IN A CHAIR (2026-12-03: after a restart two Personae were put on one chair): the M-Instance goes on with the Personae where they were. The User's own
+            // chair is its again; a chair somebody sits on is not given away; one kept by somebody not invited to this meeting is freed, the Persona going out to the atrium.
+            var sitting = m.PersonaeAt(Meeting.Seats.Select(s => s.ID));
+            seatId = sitting.FirstOrDefault(p => p.Holder == user && !seatOf.ContainsValue(p.At)).At;
+            seatId ??= Meeting.InOrderFor(user, Meeting.Seats.Where(s => !seatOf.ContainsValue(s.ID) && sitting.All(p => p.At != s.ID))).FirstOrDefault().ID;
+            if (seatId is null)
+            {
+                var left = sitting.FirstOrDefault(p => !seatOf.ContainsValue(p.At) && p.Holder != Meeting.Secretary && !IsInvited(p.Holder));
+                if (left.At is not null) { foreach (var p in sitting.Where(p => p.At == left.At)) m.MoveOut(p.Persona, "Atrium"); seatId = left.At; }
+            }
+            if (seatId is null && admitted.Contains(user)) seatId = Meeting.AddSeat(m, m.PersonaeAt(Meeting.AllSeats.Select(s => s.ID)).Where(p => p.Holder != user).Select(p => p.At));      // one nobody else sits on (also one added before a restart)
+            if (seatId is null) { await Say(building, replyId, user, "full"); Note(user, "no free seat"); return; }
+            seatOf[user] = seatId;
         }
+        Note(user, $"seat {seatId}");
         var pa = Meeting.SitPA(persona, seatId);   // the Persona the User brings: the right is for it (a User moves only Personae it owns, whatever it is told)
         // ...and the right to place what it says at that seat.
         await building.PerformAsync("Rights Change", Uc2.C(user, with: [pa, Meant(Uc2.Rights($"Seat-Right-{persona}", "May", "Granted", Meeting.SitID(persona))),

@@ -1,0 +1,39 @@
+# THE FRONT OF THL WEB (2026-12-04): one program holds the certificate of thalia.mpai.community and passes the requests on. See Start-Front.ps1.
+#   Outside: port 80 -> 80 here; port 4443 -> 443 here (the line's provider keeps 443 for the router), so the address is https://thalia.mpai.community:4443.
+{
+	default_bind {$LAN_ADDRESS}            # only the address the router forwards to: Tailscale keeps its own 443
+	admin off
+	auto_https disable_redirects          # the redirect must name port 4443: it is written below
+	storage file_system {$CADDY_DATA}
+}
+
+thalia.mpai.community {
+	# the MMM world: its own paths; the rest is THL Web (whose screen asks under /api/ too: only the world's own parts of /api/ go to the world)
+	@mmm {
+		path /viewer /viewer/* /api/v3.0/* /api/v2.2/* /api/link/* /ws/* /door/* /join /join/*
+	}
+	handle @mmm {
+		reverse_proxy 127.0.0.1:7099 {
+			# the world believes these on a connection of this machine: never passed on from outside
+			header_up -Tailscale-User-Login
+			header_up -Tailscale-User-Name
+			header_up -Tailscale-User-Profile-Pic
+		}
+	}
+	# what is for a person at this machine only
+	handle /api/service/* {
+		respond 404
+	}
+	handle {
+		reverse_proxy 127.0.0.1:{$THL_PORT} {
+			header_up -Tailscale-User-Login
+			header_up -Tailscale-User-Name
+			header_up -Tailscale-User-Profile-Pic
+		}
+	}
+	header Strict-Transport-Security "max-age=3600"
+}
+
+http://thalia.mpai.community {
+	redir https://thalia.mpai.community:4443{uri} permanent
+}

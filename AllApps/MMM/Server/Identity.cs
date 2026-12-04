@@ -36,7 +36,7 @@ public sealed class Identity(string chair, IReadOnlyDictionary<string, string> l
 
     // The chair's own browser: it reaches the server at a loopback address - the Host it asked for is this machine's - with nothing in between. A tunnel or the Funnel also connects from this machine,
     // but the Host of what it passes on is its public name, and it may add X-Forwarded-For: either is enough to say it is not the chair.
-    private static bool Direct(HttpContext ctx) =>
+    internal static bool Direct(HttpContext ctx) =>
         ctx.Connection.RemoteIpAddress is { } ip && IPAddress.IsLoopback(ip) && !ctx.Request.Headers.ContainsKey("X-Forwarded-For") && !ctx.Request.Headers.ContainsKey("Tailscale-User-Login")
         && ctx.Request.Host.Host is "127.0.0.1" or "localhost" or "::1" or "[::1]";
 

@@ -121,6 +121,9 @@ public sealed class MasServer
         // is heard from no more, the session of this Controller Instance closes.
         public string Client { get; init; } = string.Empty;
 
+        // The person in whose name it was made (N-74): the email of the session given with it (MPAI-Session), or null.
+        public string? Person { get; init; }
+
         // Module Instance id -> running Module.
         public ConcurrentDictionary<string, ModuleInstance> Modules { get; } = new();
 
@@ -241,6 +244,20 @@ public sealed class MasServer
                 return;
             }
 
+            // THE MMM CONFERENCE OF THE DISTRIBUTED THALIA (N-72): /Conference - POST creates, GET says how it is, DELETE ends it (its chair only); a signed-in person only, over https.
+            // ENTERING THE MMM FROM THL WEB (2026-12-04): POST /Mmm {FirstName, LastName, Organisation} -> {Url}; a signed-in person only, over https.
+            if (method == "POST" && segs.Length == 1 && segs[0] == "Mmm" && Mmm is not null)
+            {
+                await MmmRoute(ctx);
+                return;
+            }
+
+            if (segs.Length == 1 && segs[0] == "Conference" && Conference is not null)
+            {
+                await ConferenceRoute(ctx, method);
+                return;
+            }
+
             // GET /Status - how many clients are active now, the caller included
             if (method == "GET" && segs.Length == 1 && segs[0] == "Status")
             {
@@ -286,6 +303,8 @@ public sealed class MasServer
                 await Write(ctx, 404, "text/plain", "No such Controller Instance.");
                 return;
             }
+            // WITH RequireSession EVERY CALL of a run carries the session of the person it was made for (THL Web, 2026-12-04), not only its creation.
+            if (RequireSession && !Owns(ctx, sci)) { await Write(ctx, 401, "application/json", "{\"Ok\":false,\"Message\":\"This run belongs to a person who is not signed in here.\"}"); return; }
 
             // POST {cid}/MODULE/Start
             if (method == "POST" && segs.Length == 3 && segs[2] == "Start")
@@ -476,8 +495,15 @@ public sealed class MasServer
 
     private async Task CreateController(HttpContext ctx)
     {
+        // IN A PERSON'S NAME (N-74): the session given is recorded; with RequireSession nothing is made for nobody.
+        var person = SessionFor(ctx);
+        if (RequireSession && person is null)
+        {
+            await Write(ctx, 401, "application/json", "{\"Ok\":false,\"Message\":\"Sign in with your email and password first: this Service runs Apps only for a person signed in.\"}");
+            return;
+        }
         var id = Guid.NewGuid().ToString();
-        var sci = new Sci { Id = id, Client = ctx.Request.Headers["MPAI-Client"].ToString() };
+        var sci = new Sci { Id = id, Client = ctx.Request.Headers["MPAI-Client"].ToString(), Person = person?.Email };
         sci.Credentials = new BoutCredentials(new PtfIssuer(id, sci.Key, id));
         // The Trust Anchor of the SCI (PTF-TRA), over the TLS of this request: with it the RCA verifies the Bouts the SCI gives on output Ports.
         var response = new JsonObject { ["id"] = id, ["anchor"] = new TrustAnchorKey(id, sci.Key, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddYears(10)).Object() };
@@ -509,8 +535,11 @@ public sealed class MasServer
         await Write(ctx, 201, "application/json", response.ToJsonString());
     }
 
+    private bool Owns(HttpContext ctx, Sci sci) => SessionFor(ctx) is { } s && string.Equals(s.Email, sci.Person, StringComparison.OrdinalIgnoreCase);
+
     private async Task DeleteController(HttpContext ctx, string cid)
     {
+        if (RequireSession && instances.TryGetValue(cid, out var running) && !Owns(ctx, running)) { await Write(ctx, 401, "text/plain", "Not yours."); return; }
         Close(cid);
         await Write(ctx, 200, "text/plain", "OK");
     }
@@ -551,7 +580,7 @@ public sealed class MasServer
         // A Module of its own for this Module Instance, where the runner can give one (2026-11-26); else the Module the Service runs for every client.
         var id = Guid.NewGuid().ToString();
         var own = runner is IInstanceModuleRunner instanceRunner;
-        var failure = own ? ((IInstanceModuleRunner)runner).StartInstance(name!, id) : runner.Start(name!);
+        var failure = own ? ((IInstanceModuleRunner)runner).StartInstance(name!, id, RequireSession ? sci.Person : null) : runner.Start(name!);
         if (failure is not null)
         {
             await Write(ctx, 500, "text/plain", failure);
@@ -959,15 +988,19 @@ public sealed class MasServer
         static string Json(object o) => System.Text.Json.JsonSerializer.Serialize(o);
         if (!ctx.Request.IsHttps) { await Write(ctx, 403, "application/json", Json(new { Ok = false, Message = "Accounts are reached over https only." })); return; }
         var accounts = Accounts!;
-        var guesser = ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-        var session = accounts.SessionOf(ctx.Request.Headers["MPAI-Session"].ToString() is { Length: > 0 } t ? t : null);
+        // THE GUESSER (THL Web, 2026-12-04): a front program of this machine (the host of a web application, a tunnel) connects from loopback for everybody; what it says of its caller
+        // is taken then, and only then. Otherwise one guesser would make everybody wait.
+        var peer = ctx.Connection.RemoteIpAddress;
+        var forwarded = peer is not null && System.Net.IPAddress.IsLoopback(peer) ? ctx.Request.Headers["X-Forwarded-For"].ToString().Split(',')[^1].Trim() : "";
+        var guesser = forwarded.Length > 0 ? forwarded : peer?.ToString() ?? "unknown";
+        var session = SessionFor(ctx);
         if (segs[0] == "Private")
         {
             if (session is null || Private is null) { await Write(ctx, 401, "application/json", Json(new { Ok = false, Message = "Enter with your email and password first." })); return; }
             if (method == "GET" && segs.Length == 1)
             {
                 var kept = Private.List(session.Email);
-                await Write(ctx, 200, "application/json", Json(new { Ok = true, UsedBytes = Private.Used(session.Email), QuotaBytes = PrivateStorage.Quota, Kept = kept.Select(k => new { k.App, k.Key, k.Bytes }) }));
+                await Write(ctx, 200, "application/json", Json(new { Ok = true, session.Email, UsedBytes = Private.Used(session.Email), QuotaBytes = PrivateStorage.Quota, Kept = kept.Select(k => new { k.App, k.Key, k.Bytes }) }));
                 return;
             }
             if (method == "DELETE" && segs.Length is 2 or 3)
@@ -985,14 +1018,29 @@ public sealed class MasServer
         JsonNode? body = null;
         try { body = await JsonNode.ParseAsync(ctx.Request.Body); } catch (System.Text.Json.JsonException) { }
         string F(string name) => (string?)body?[name] ?? "";
+        if (segs[1] is "Register" or "Confirm" or "Login" or "Recover" or "Reset" or "AskUnlock" && !Invited(F("Email")))
+        {
+            await Write(ctx, 403, "application/json", Json(new { Ok = false, Message = "This service is for invited people: this email is not on its list." }));
+            return;
+        }
         (bool Ok, string Message) r;
+        // A mailbox that does not answer is said to whoever registers; for a forgotten password and an unlock the answer stays the same, so that it never says who has an account.
+        (bool Ok, string Message) Mailed(Func<(bool Ok, string Message)> act, bool say)
+        {
+            try { return act(); }
+            catch (System.Net.Mail.SmtpException e)
+            {
+                Console.WriteLine($"[MAS] the code could not be sent: {e.GetBaseException().Message}");
+                return say ? (false, "The code could not be sent by email now: try again later.") : (true, "If there is an account for this email, a code was sent to it.");
+            }
+        }
         switch (segs[1])
         {
-            case "Register": r = accounts.Register(F("Email"), F("Password")); break;
+            case "Register": r = Mailed(() => accounts.Register(F("Email"), F("Password")), true); break;
             case "Confirm": r = accounts.Confirm(F("Email"), F("Code")); break;
-            case "Recover": r = accounts.Recover(F("Email")); break;
+            case "Recover": r = Mailed(() => accounts.Recover(F("Email")), false); break;
             case "Reset": r = accounts.Reset(F("Email"), F("Code"), F("Password")); break;
-            case "AskUnlock": r = accounts.AskUnlock(F("Email"), guesser); break;
+            case "AskUnlock": r = Mailed(() => accounts.AskUnlock(F("Email"), guesser), false); break;
             case "Unlock": r = accounts.Unlock(guesser, F("Code")); break;
             case "Logout":
                 if (ctx.Request.Headers["MPAI-Session"].ToString() is { Length: > 0 } tok) accounts.Logout(tok);
@@ -1004,6 +1052,72 @@ public sealed class MasServer
             default: await Write(ctx, 404, "application/json", Json(new { Ok = false, Message = "Not a route of the accounts." })); return;
         }
         await Write(ctx, r.Ok ? 200 : 400, "application/json", Json(new { r.Ok, r.Message }));
+    }
+
+    // ---- THE MMM CONFERENCE OF THE DISTRIBUTED THALIA (N-72, ConferenceRelay.cs) ----------------------------------------------------------------------------------------------
+    public ConferenceRelay? Conference { get; init; }
+
+    // N-74: a Controller session (an App's run) only for a person signed in; see MasServerConfig.RequireSession.
+    public bool RequireSession { get; init; }
+
+    // INVITED PEOPLE ONLY (THL Web, 2026-12-04): where a list of emails is given (one per line; read each time, so that it can be changed while the Service runs), only they
+    // register, sign in, recover a password and are served; a session of anybody else counts as none. No list: everybody, as before.
+    public string? AllowedEmailsFile { get; init; }
+    private bool Invited(string email)
+    {
+        if (AllowedEmailsFile is not { Length: > 0 } file) return true;
+        try { return System.IO.File.ReadLines(file).Any(l => string.Equals(l.Trim(), email.Trim(), StringComparison.OrdinalIgnoreCase) && email.Trim().Length > 0); }
+        catch (System.IO.IOException) { return false; }                       // a list that cannot be read lets nobody in
+    }
+    private ThaliaAccounts.Session? SessionFor(HttpContext ctx)
+    {
+        var s = Accounts?.SessionOf(ctx.Request.Headers["MPAI-Session"].ToString() is { Length: > 0 } t ? t : null);
+        return s is not null && Invited(s.Email) ? s : null;
+    }
+
+    // The person in whose name a Controller session was made, or null (tests; the Modules' binding to the private storage, not built).
+    public string? PersonOf(string controllerId) => instances.TryGetValue(controllerId, out var s) ? s.Person : null;
+
+    // The world of the MMM on this machine, where people signed in to this Service may be entered; none unless the Service is given it.
+    public MmmDoor? Mmm { get; init; }
+
+    private async Task MmmRoute(HttpContext ctx)
+    {
+        static string Json(object o) => System.Text.Json.JsonSerializer.Serialize(o);
+        if (!ctx.Request.IsHttps) { await Write(ctx, 403, "application/json", Json(new { Ok = false, Message = "The MMM is entered over https only." })); return; }
+        var session = SessionFor(ctx);
+        if (session is null) { await Write(ctx, 401, "application/json", Json(new { Ok = false, Message = "Sign in with your email and password first." })); return; }
+        JsonObject given = new();
+        try { given = await JsonNode.ParseAsync(ctx.Request.Body) as JsonObject ?? new JsonObject(); } catch (System.Text.Json.JsonException) { }
+        // where the person's browser reaches the world: the one configured, else the address of the conference now, else the world as this machine reaches it
+        string? now = null;
+        if (Conference is not null)
+        {
+            var (s, body) = await Conference.StatusAsync(session);
+            if (s == 200) now = (string?)body["Address"];
+        }
+        var (status, answer) = await Mmm.EnterAsync(session.Email, given, now);
+        await Write(ctx, status, "application/json", answer.ToJsonString());
+    }
+
+    private async Task ConferenceRoute(HttpContext ctx, string method)
+    {
+        static string Json(object o) => System.Text.Json.JsonSerializer.Serialize(o);
+        if (!ctx.Request.IsHttps) { await Write(ctx, 403, "application/json", Json(new { Ok = false, Message = "The conference is asked over https only." })); return; }
+        var session = SessionFor(ctx);
+        if (session is null) { await Write(ctx, 401, "application/json", Json(new { Ok = false, Message = "Sign in with your email and password first: the chair is the person signed in." })); return; }
+        (int Status, JsonObject Body) r;
+        switch (method)
+        {
+            case "POST":
+                JsonObject given = new();
+                try { given = await JsonNode.ParseAsync(ctx.Request.Body) as JsonObject ?? new JsonObject(); } catch (System.Text.Json.JsonException) { }
+                r = await Conference!.CreateAsync(session, given); break;
+            case "GET": r = await Conference!.StatusAsync(session); break;
+            case "DELETE": r = await Conference!.StopAsync(session); break;
+            default: await Write(ctx, 405, "application/json", Json(new { Ok = false, Message = "Not a route of the conference." })); return;
+        }
+        await Write(ctx, r.Status, "application/json", r.Body.ToJsonString());
     }
 
     private static async Task Write(

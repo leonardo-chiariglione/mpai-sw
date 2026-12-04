@@ -36,7 +36,7 @@ on Start:
             offer UserAudio (OSD-BAO-V1.5:1)
             offer MediaSelector (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "InputMedia": "Speech" }
         }
-        offer MachineID (string:1) = "MPAI as a Service"
+        offer MachineID (string:1) = "Conversation with Personal Status"
 
         ask   MachinePortableAvatar (PAF-PAV-V1.6)
         present MachinePortableAvatar

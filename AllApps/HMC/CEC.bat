@@ -4,5 +4,5 @@ call "%~dp0..\_support\_settings.bat"
 call "%~dp0..\_support\_ollama.bat"
 cd /d %MPAI_ROOT%
 call "%~dp0..\_support\_controller.bat" Apps\HMC\CEC\Controller\HmcController.csproj Apps\HMC\CEC\Controller\bin\Debug\net10.0\HmcController.exe 5064 "HMC Controller"
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\_support\_cec.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\..\Apps\HMC\CEC\Run\_cec.ps1"
 if errorlevel 1 pause

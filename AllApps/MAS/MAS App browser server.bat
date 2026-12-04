@@ -10,6 +10,6 @@ taskkill /IM RcaWeb.Host.exe /F >nul 2>&1
 taskkill /IM MasService.exe /F >nul 2>&1
 powershell -NoProfile -Command "Start-Sleep 2"
 call "%~dp0..\_support\_service.bat"
-start "MAS App browser server" powershell -NoProfile -NoExit -ExecutionPolicy Bypass -File "%~dp0..\_support\_host.ps1"
+start "MAS App browser server" powershell -NoProfile -NoExit -ExecutionPolicy Bypass -File "%~dp0..\..\Apps\MAS\Run\_host.ps1"
 powershell -NoProfile -Command "Start-Sleep 15"
 start https://localhost:5010/

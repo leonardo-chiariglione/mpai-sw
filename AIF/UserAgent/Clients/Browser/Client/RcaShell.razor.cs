@@ -56,7 +56,7 @@ public partial class RcaShell : ComponentBase
 
     // WHAT TO DO WHEN THE BROWSER REFUSES A DEVICE, in words anyone can follow.
     private const string MicrophoneBlocked =
-        "The MAS App cannot hear you: your browser has blocked the microphone. Click the padlock to the left of the web address, " +
+        "This App cannot hear you: your browser has blocked the microphone. Click the padlock to the left of the web address, " +
         "switch Microphone to Allow, then reload the page. Meanwhile, you can type your questions and press Enter.";
     private const string CameraBlocked =
         "The avatar cannot see your face: your browser has blocked the camera. To allow it, click the padlock to the left " +
@@ -373,7 +373,8 @@ public partial class RcaShell : ComponentBase
             using var either = CancellationTokenSource.CreateLinkedTokenSource(stop, abandon, claims.Token);
             using var onEnd  = either.Token.Register(() => _ = Js.InvokeVoidAsync("rca.abandonCapture"));
             var b64 = await Js.InvokeAsync<string?>("rca.captureSpeech");
-            if (b64 == "!blocked") { Instruct(MicrophoneBlocked); return null; }
+            // a refused microphone answers at once: wait before the workflow asks to listen again, or it floods the page
+            if (b64 == "!blocked") { Instruct(MicrophoneBlocked); try { await Task.Delay(5000, either.Token); } catch (TaskCanceledException) { } return null; }
             if (either.IsCancellationRequested || string.IsNullOrEmpty(b64)) return null;
             var pcm = Convert.FromBase64String(b64);
             return pcm.Length == 0 ? null : MpaiJson.ToJson(SpeechPackaging.FromPcm16k(pcm, _sourceLanguage));
@@ -421,7 +422,7 @@ public partial class RcaShell : ComponentBase
             {
                 var count = await Directory().ActiveClientsAsync();
                 return count is int n && n > 1
-                    ? MpaiJson.ToJson(BasicTextObject.FromText($"You are the {Ordinal(n)} concurrent user of the MPAI as a Service App."))
+                    ? MpaiJson.ToJson(BasicTextObject.FromText($"You are the {Ordinal(n)} concurrent user."))
                     : null;
             }
 
@@ -511,6 +512,9 @@ public partial class RcaShell : ComponentBase
             var tcs = new TaskCompletionSource<(string, string)?>(TaskCreationOptions.RunContinuationsAsynchronously);
             languages = tcs; choosingLanguages = true;
             Refresh();
+            // Stop while the person is choosing ends the choosing (it was waited for without end: Stop did nothing, 2026-12-04)
+            var stop = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
+            using var stopped = stop.Register(() => tcs.TrySetResult(null));
             var pair = await tcs.Task;
             choosingLanguages = false; Refresh();
             if (pair is not { } p) return null;

@@ -17,5 +17,5 @@ set /p MMM_VERSION=Spoken or written (Enter for spoken):
 set WRITTEN=
 if /i "%MMM_VERSION%"=="written" set WRITTEN=-Written
 if /i "%MMM_VERSION%"=="w" set WRITTEN=-Written
-call "%~dp0Run-Meeting.bat" -Group %GROUP% -When "%WHEN%" -Mail %MAILMODE% %WRITTEN%
+call "%~dp0Run\Run-Meeting.bat" -Group %GROUP% -When "%WHEN%" -Mail %MAILMODE% %WRITTEN%
 pause

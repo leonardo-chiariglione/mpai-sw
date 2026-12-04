@@ -5,7 +5,7 @@
 Writes AllApps/MMM/Viewer/world/{mpai,library,cafe}.glb and AllApps/MMM/Viewer/world/world.json. Nothing here is downloaded: the buildings are made of boxes, with walls that
 have door and window openings, a floor, a ceiling, a table and chairs, and the Rocketbox avatars of the viewer are the people.
 
-Axes: space - x east, y north, z up, metres (AllApps/MMM/AXES.md). glTF is Y-up, so a point (x, y, z) of space is written as (x, z, -y).
+Axes: space - x east, y north, z up, metres (AllApps/MMM/Docs/AXES.md). glTF is Y-up, so a point (x, y, z) of space is written as (x, z, -y).
 The MPAI building's glTF has its origin at the centre of its atrium; a small building's at the centre of its one room: the building is placed in the world by the Location it is.
 """
 import json, math, os, shutil, struct

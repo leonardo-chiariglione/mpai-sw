@@ -389,14 +389,21 @@ internal static class Program
             north.SharedStorageKeep(gallery, AIF.SharedStorage.RuledStore.Default, new AIF.SharedStorage.StorageTime(AIF.SharedStorage.StorageLifetime.Session));
         Console.WriteLine($"  Gallery:       {gallery}{(config.ForgetOnClose ? ", what a session registers deleted when it closes" : "")}");
         // A Module Instance's Controller holds the same storage as this one: the gallery of ACR and MAC, the scenes of ASM.
-        runner.Prepare = (api, id, module) =>
+        runner.Prepare = (api, id, module, person) =>
         {
             if (module is AcrModule or MacModule)
             {
                 api.SharedStorageInit(id, gallery);
                 if (config.ForgetOnClose) api.SharedStorageKeep(gallery, AIF.SharedStorage.RuledStore.Default, new AIF.SharedStorage.StorageTime(AIF.SharedStorage.StorageLifetime.Session));
             }
-            if (module == AsmModule) api.SharedStorageInit(id, Path.Combine(gallery, "CAE-ASM"));
+            // WITH SESSIONS REQUIRED (THL Web) the sounds and scenes of a person are in an area of that person's alone, named by a hash of their email: nobody hears or lists another's.
+            if (module == AsmModule)
+            {
+                var area = person is null ? Path.Combine(gallery, "CAE-ASM")
+                         : Path.Combine(gallery, "CAE-ASM-persons", Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(person.Trim().ToLowerInvariant())))[..24]);
+                Directory.CreateDirectory(area);
+                api.SharedStorageInit(id, area);
+            }
         };
         Console.WriteLine("  Modules:       each Module Instance a client starts has a Controller of its own (its own AIMs, sessions and storage); the engines are shared");
 
@@ -427,7 +434,13 @@ internal static class Program
         var catalogue = offer?.Catalogue ?? AppCatalogue.Scan(config.AppDirectory, config.Apps, config.Shell);
         offer ??= AppOffer.FromCatalogue(catalogue);
 
-        var accountsRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MAS", "accounts");
+        var accountsRoot = config.AccountsDirectory is { Length: > 0 } own ? own : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MAS", "accounts");
+        // THE MAILBOX OF THE CODES (2026-12-03): mail.json beside the accounts, written by Set-Mail.ps1. Without it, or with one that cannot be used, the codes go to the outbox folder.
+        var mailFile = Path.Combine(Path.GetDirectoryName(accountsRoot)!, "mail.json");
+        SmtpMailSender? mailbox = null;
+        try { mailbox = SmtpMailSender.Load(mailFile); }
+        catch (Exception e) { Console.WriteLine($"  Mail:          {mailFile} cannot be used ({e.Message})"); }
+        IMailSender sender = mailbox is not null ? mailbox : new OutboxMailSender(Path.Combine(accountsRoot, "outbox"));
         var server = new MasServer(
             runner,
             PortDataCodecs.Default(),
@@ -441,11 +454,22 @@ internal static class Program
             Catalogue = catalogue,
             Offer     = offer,
             // THALIA'S ACCOUNTS AND THE PERSON'S PRIVATE STORAGE (N-66): kept beside the Service's data, outside the gallery, so ForgetOnClose does not touch them. No mail is sent
-            // unless a sender is configured (none is yet): the codes are written to the outbox folder.
-            Accounts  = new ThaliaAccounts(Path.Combine(accountsRoot, "accounts.json"), new OutboxMailSender(Path.Combine(accountsRoot, "outbox"))),
-            Private   = new PrivateStorage(Path.Combine(accountsRoot, "private"))
+            // unless a mailbox is configured: without one the codes are written to the outbox folder.
+            Accounts  = new ThaliaAccounts(Path.Combine(accountsRoot, "accounts.json"), sender),
+            Private   = new PrivateStorage(Path.Combine(accountsRoot, "private")),
+            AllowedEmailsFile = config.AllowedEmailsFile,
+            Mmm       = new MmmDoor(config.MmmLinkFile is { Length: > 0 } link ? link : MmmDoor.DefaultLinkFile, config.MmmAddress),
+            // THE MMM CONFERENCE OF THE DISTRIBUTED THALIA (N-72): handed to the Thalia of this machine over loopback; the invitations sent by the same mailbox, replies to the chair
+            Conference = new ConferenceRelay(new LoopbackThaliaDesk(LoopbackThaliaDesk.DefaultLinkFile), sender, mailbox is not null),
+            // WHAT IS DONE IN A PERSON'S NAME (N-74): the session of an App's run recorded; required only where the configuration says so (the participants' package sends none)
+            RequireSession = config.RequireSession
         };
-        Console.WriteLine($"  Accounts:      {accountsRoot} (over https only; the codes of registration in its outbox: no mail sender is configured)");
+        Console.WriteLine(config.RequireSession ? "  Sessions:      an App runs only for a person signed in (RequireSession)" : "  Sessions:      an App's run records the person signed in, if any (RequireSession is false)");
+        Console.WriteLine($"  Conference:    asked of this machine's Thalia ({LoopbackThaliaDesk.DefaultLinkFile})");
+        Console.WriteLine($"  Accounts:      {accountsRoot} (over https only)");
+        Console.WriteLine(mailbox is not null
+            ? $"  Mail:          the codes are sent from {mailbox.From} through {mailbox.Host}:{mailbox.Port}"
+            : "  Mail:          no mailbox (Set-Mail.ps1): the codes are written to the outbox folder of the accounts");
 
         // WHAT THIS SERVICE CAN ACTUALLY RUN. An App is listed only if the Service
         // was told to offer it; whether its Modules can be built is a separate

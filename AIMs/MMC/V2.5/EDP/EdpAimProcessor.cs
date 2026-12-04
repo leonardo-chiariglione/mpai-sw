@@ -132,6 +132,64 @@ public sealed class EdpAimProcessor : IAimProcessor
         catch (System.Text.Json.JsonException) { return null; }
     }
 
+    // ---- News: Domain Knowledge given unasked (N-70) ---------------------------------------------------------------------------------------------------------------------
+    // The application's Domain Knowledge as it was last given unasked, by its DomainKnowledgeID: ItemID -> Text.
+    private readonly Dictionary<string, Dictionary<string, string>> _unaskedSeen = new();
+
+    // Domain Knowledge given unasked: no item carries a Relevance (a retrieval for what the person said gives each item its Relevance).
+    private static JsonObject? Unasked(string json)
+    {
+        try
+        {
+            if (JsonNode.Parse(json) is not JsonObject k) return null;
+            var items = (k["Items"] as JsonArray ?? []).OfType<JsonObject>().ToList();
+            return items.Any(i => i.ContainsKey("Relevance")) ? null : k;
+        }
+        catch (JsonException) { return null; }
+    }
+
+    // WHAT IS NEW, SAID ONCE: the items added or changed since this Domain Knowledge was last given. Said in the words of the items - the language model only makes them a sentence
+    // or two; it is told to add nothing. Nothing new, or the first time it is given: nothing is said.
+    private Message News(Message message, JsonObject given)
+    {
+        var none = new Message { MessageId = message.MessageId, MessageType = message.MessageType, Ports = new Dictionary<string, string>() };
+        var id = (string?)given["DomainKnowledgeID"] ?? "";
+        var now = new Dictionary<string, string>();
+        foreach (var i in (given["Items"] as JsonArray ?? []).OfType<JsonObject>())
+            if ((string?)i["ItemID"] is { Length: > 0 } item && (string?)i["Text"] is { Length: > 0 } text) now[item] = text;
+        var first = !_unaskedSeen.TryGetValue(id, out var before);
+        _unaskedSeen[id] = now;
+        if (first) return none;
+        var news = now.Where(kv => !before!.TryGetValue(kv.Key, out var was) || was != kv.Value).Select(kv => kv.Value).ToList();
+        if (news.Count == 0) return none;
+
+        const char Nl = (char)10;
+        var system =
+            $"You are {_persona}, a courteous conversational machine. Something has just changed in what you are part of, and you tell the person aloud, without being asked. " +
+            "Say it in one or two short, plain sentences, from the facts given and nothing else: never add a place, a time, a distance or a fact that is not in them; say the numbers as they are, rounded as a person would say them. " +
+            "Never mention identifiers, items, lists, JSON or the system. Return only what you say, as plain text.";
+        var prompt = new StringBuilder();
+        if ((string?)given["Domain"] is { Length: > 0 } domain) prompt.AppendLine("What this is about: " + domain);
+        prompt.AppendLine("What is new:");
+        foreach (var n in news) prompt.AppendLine("- " + n);
+        string reply;
+        try { reply = _llm.ChatAsync(system, prompt.ToString()).GetAwaiter().GetResult().Trim(); }
+        catch (Exception ex) { AimLog.Write(_instanceId, $"[news] the language model did not answer ({ex.Message}): the facts are said as they are"); reply = string.Join(" ", news); }
+        if (reply.Length == 0) reply = string.Join(" ", news);
+        var memory = (Read<Summary>(message, _summaryPort)?.Text() ?? "").Split(Nl, StringSplitOptions.RemoveEmptyEntries).ToList();
+        memory.Add(_persona + ": " + reply.Replace(Nl, ' ').Trim());
+        while (memory.Count > RecentExchanges * 2) memory.RemoveAt(0);
+        return new Message
+        {
+            MessageId = message.MessageId, MessageType = message.MessageType,
+            Ports = new Dictionary<string, string>
+            {
+                [_outTextPort] = MpaiJson.ToJson(BasicTextObject.FromText(reply)),
+                [_outSummaryPort] = MpaiJson.ToJson(Summary.Of(string.Join(Nl, memory)))
+            }
+        };
+    }
+
     private readonly string _factsPort;         // OSD-BTO #3: the Response Hint an application's response comes to
     private string? _heard;                     // what the person last said, until the Response Hint about it comes
 
@@ -169,6 +227,10 @@ public sealed class EdpAimProcessor : IAimProcessor
         {
             var knowledge = KnowledgeOf(message);
             var spoken = ReadText(message, _textPort);
+            // DOMAIN KNOWLEDGE WITH NOTHING SAID (N-70, 2026-12-04): what the application gives of itself, unasked (its items carry no Relevance: they are not retrieved for what the
+            // person said), is not an answer to keep for the next turn. What changed in it since the last time is news, said once; the first time, nothing is new.
+            if (knowledge is not null && string.IsNullOrWhiteSpace(spoken) && _waitingForKnowledge is null && Unasked(message.Ports[_knowledgePort]) is { } given)
+                return System.Threading.Tasks.Task.FromResult(News(message, given));
             if (knowledge is not null) { _known = knowledge; _knownJson = message.Ports.GetValueOrDefault(_knowledgePort); }
             if (!string.IsNullOrWhiteSpace(spoken) && _known is null) { _waitingForKnowledge = message; return System.Threading.Tasks.Task.FromResult(new Message { MessageId = message.MessageId, MessageType = message.MessageType, Ports = new Dictionary<string, string>() }); }
             if (string.IsNullOrWhiteSpace(spoken))

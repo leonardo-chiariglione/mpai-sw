@@ -27,12 +27,14 @@ internal sealed class ControllerApiRunner : IModuleRunner, IContinuousModuleRunn
     private readonly ConcurrentDictionary<string, (ControllerApi Api, int Id, string Name)> instances = new(StringComparer.Ordinal);
 
     // What a new Controller of a Module Instance must hold before it is used (the Shared Storage of its Module, where the Service keeps it).
-    public Action<ControllerApi, int, string>? Prepare { get; set; }
+    public Action<ControllerApi, int, string, string?>? Prepare { get; set; }      // Controller, Module id, Module name, the person
 
     private (ControllerApi Api, int Id, string Name) Of(string key) =>
         instances.TryGetValue(key, out var own) ? own : (north, IdOf(key), key);
 
-    public string? StartInstance(string moduleName, string instance)
+    public string? StartInstance(string moduleName, string instance) => StartInstance(moduleName, instance, null);
+
+    public string? StartInstance(string moduleName, string instance, string? person)
     {
         // A Controller with no Controller of its own for each user (a program such as AsmController): the Module is the Controller's own, and the instance key the server
         // gave it names that Module (N-59, 2026-12-01: without this every call by the instance key found no Module, -1, and answered NotStarted).
@@ -54,7 +56,7 @@ internal sealed class ControllerApiRunner : IModuleRunner, IContinuousModuleRunn
                 api.Dispose();
                 return said;
             }
-            Prepare?.Invoke(api, moduleId, moduleName);
+            Prepare?.Invoke(api, moduleId, moduleName, person);
             instances[instance] = (api, moduleId, moduleName);
             Started?.Invoke(moduleName);
             return null;

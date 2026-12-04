@@ -6,7 +6,7 @@ author: "the cabs are really too stylised. can you make them resemble more a veh
 The car faces south (-y) in its own frame, its wheels on z = 0; 4.6 m long, 1.8 m wide, 1.75 m high to the top of its sign - the size of the box it replaces, so the bays, the
 lay-by and the drive of the CAV are unchanged. Its side shape is drawn in (y, z) and extruded across the car (x).
 
-Axes: x east, y north, z up, metres (AllApps/MMM/AXES.md).
+Axes: x east, y north, z up, metres (AllApps/MMM/Docs/AXES.md).
 """
 import math, os
 

@@ -36,6 +36,12 @@ var root    = RepositoryRoot(AppContext.BaseDirectory);
 var assets  = Path.Combine(root, "AIF", "UserAgent", "Assets");
 var masOrch = Path.Combine(root, "AIF", "UserAgent", "Orchestration", "MPAI-MAS.orch");
 
+// THL WEB (MPAI-THL, 2026-12-04): --Thl true. This host serves the web application of THL Web to people on the internet. Each person signs in with their own email and password
+// (the accounts of the Service) and everything done for them carries their session: without one only the account routes are passed on. The address of whoever asks is passed on
+// (X-Forwarded-For), so the Service counts wrong passwords by the guesser. What is meant for a person at this machine (Test files, submissions to the Store) is not served.
+// The Service should be run with "RequireSession": true. Off by default: the other uses of this host are unchanged.
+var thl = string.Equals(builder.Configuration["Thl"], "true", StringComparison.OrdinalIgnoreCase);
+
 var app = builder.Build();
 // WHO USES THE SERVICE, when it is reached through a proxy whose own addresses are all a host sees:
 // off unless Usage:Enabled in appsettings.json (UsageLog.cs). It sits before everything else.
@@ -90,7 +96,7 @@ const string WebViewShim = """
       addEventListener: (type, handler) => {
         if (type === 'message')
           window.addEventListener('message', e => {
-            if (e.origin === window.location.origin) handler({ data: e.data });
+            if (e.origin === window.location.origin || (e.source === window.parent && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(e.origin))) handler({ data: e.data });
           });
       },
       postMessage: m => window.parent.postMessage(m, window.location.origin)
@@ -98,6 +104,13 @@ const string WebViewShim = """
   }
 </script>
 """;
+
+// THE WORKFLOW OF AUDIO SCENE MANAGEMENT, which its page in the browser runs (Client\Asm), from the App's folder.
+app.MapGet("/asm/ASM-VCI.orch", () =>
+{
+    var file = Path.Combine(root, "Apps", "CAE", "ASM", "ASM-VCI.orch");
+    return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
+});
 
 app.MapGet("/avatar/cav-webview.html", async () =>
 {
@@ -139,7 +152,7 @@ string? InTestData(string? relative)
     var full = Path.GetFullPath(Path.Combine(testData, (relative ?? "").Replace('/', Path.DirectorySeparatorChar)));
     return full.Equals(testData, StringComparison.OrdinalIgnoreCase) || full.StartsWith(testData + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) ? full : null;
 }
-bool Local(HttpContext ctx) => ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip);
+bool Local(HttpContext ctx) => !thl && ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip);   // THL Web: behind a front program every caller looks local
 app.MapGet("/testdata/list", (string? dir, string? kind, HttpContext ctx) =>
 {
     if (!Local(ctx) || !Directory.Exists(testData) || InTestData(dir) is not { } full || !Directory.Exists(full)) return Results.NotFound();
@@ -172,8 +185,39 @@ var forward = new HttpClient(new HttpClientHandler
 })
 { BaseAddress = service, Timeout = TimeSpan.FromMinutes(3) };
 
+// The session of the person signed in to the Service (N-74): read again only when Thalia has rewritten its file.
+var sessionFile = Environment.GetEnvironmentVariable("MPAI_MAS_SESSION_FILE") is { Length: > 0 } sf ? sf : null;
+string? sessionText = null; var sessionAt = DateTime.MinValue;
+string? SessionNow()
+{
+    if (sessionFile is null) return null;
+    try
+    {
+        if (!File.Exists(sessionFile)) return null;
+        var at = File.GetLastWriteTimeUtc(sessionFile);
+        if (at != sessionAt) { sessionText = File.ReadAllText(sessionFile).Trim(); sessionAt = at; }
+        return string.IsNullOrEmpty(sessionText) ? null : sessionText;
+    }
+    catch (IOException) { return sessionText; }
+}
+
 app.Map("/MPAI/AIFU/{**rest}", async (HttpContext http) =>
 {
+    // THL WEB: nothing is done for nobody. The account routes are how a session is obtained; everything else needs one (the Service says whether it is good).
+    // The session is the one in the person's cookie (ThlWeb.cs): the App client in the page needs to know nothing of it.
+    var cookieSession = thl && http.Request.Cookies[ThlWeb.SessionCookie] is { Length: > 0 } c ? c : null;
+    if (cookieSession is not null && !ThlWeb.FromThisSite(http.Request)) { http.Response.StatusCode = StatusCodes.Status403Forbidden; return; }
+    var rest = (http.Request.RouteValues["rest"] as string) ?? "";
+    // (and the description of the Apps - their list, icons and Workflows - which a page asks for as pictures and files, with no header of ours)
+    var describesApps = HttpMethods.IsGet(http.Request.Method) && (rest.Equals("Apps", StringComparison.OrdinalIgnoreCase) || rest.StartsWith("Apps/", StringComparison.OrdinalIgnoreCase));
+    // (and the count of the clients now present, and a page saying it is closing)
+    var counts = (HttpMethods.IsGet(http.Request.Method) && rest.Equals("Status", StringComparison.OrdinalIgnoreCase)) || rest.Equals("Leave", StringComparison.OrdinalIgnoreCase);
+    if (thl && !describesApps && !counts && !rest.StartsWith("Account/", StringComparison.OrdinalIgnoreCase) && http.Request.Headers["MPAI-Session"].ToString().Length == 0 && cookieSession is null)
+    {
+        http.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        await http.Response.WriteAsJsonAsync(new Dictionary<string, object> { ["Ok"] = false, ["Message"] = "Sign in with your email and password first." });
+        return;
+    }
     var target = new Uri(service, http.Request.Path.Value!.TrimStart('/') + http.Request.QueryString);
     using var request = new HttpRequestMessage(new HttpMethod(http.Request.Method), target);
 
@@ -190,15 +234,34 @@ app.Map("/MPAI/AIFU/{**rest}", async (HttpContext http) =>
     {
         request.Content = new ByteArrayContent(Array.Empty<byte>());
     }
+    // THL WEB: who asks, as seen here (what the caller itself says in this header is not passed on). Behind a front program of this machine, what that program says of its caller.
+    if (thl && ThlWeb.Caller(http) is { } caller)
+        request.Headers.TryAddWithoutValidation("X-Forwarded-For", caller);
     if (http.Request.Headers.TryGetValue("MPAI-Client", out var clientId))
         request.Headers.TryAddWithoutValidation("MPAI-Client", clientId.ToString());
+    // THE PERSON SIGNED IN (N-74, 2026-12-04): the session Thalia holds for the person, in the file Thalia names (MPAI_MAS_SESSION_FILE) and rewrites when it signs in again;
+    // what the browser sent otherwise. A host started without it sends none, as before.
+    if (SessionNow() is { } personSession)
+        request.Headers.TryAddWithoutValidation("MPAI-Session", personSession);
+    else if (http.Request.Headers.TryGetValue("MPAI-Session", out var sentSession))
+        request.Headers.TryAddWithoutValidation("MPAI-Session", sentSession.ToString());
+    else if (cookieSession is not null)
+        request.Headers.TryAddWithoutValidation("MPAI-Session", cookieSession);
     // The Service's token, where this host has one; otherwise what the browser sent.
     if (serviceToken is not null)
         request.Headers.TryAddWithoutValidation("Authorization", "Bearer " + serviceToken);
     else if (http.Request.Headers.Authorization.Count > 0)
         request.Headers.TryAddWithoutValidation("Authorization", http.Request.Headers.Authorization.ToString());
 
-    using var response = await forward.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, http.RequestAborted);
+    HttpResponseMessage answered;
+    try { answered = await forward.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, http.RequestAborted); }
+    catch (HttpRequestException) when (thl)          // the Service is starting, or stopped: said, in words
+    {
+        http.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+        await http.Response.WriteAsJsonAsync(new Dictionary<string, object> { ["Ok"] = false, ["Message"] = "The service does not answer now: try again in a few minutes." });
+        return;
+    }
+    using var response = answered;
     http.Response.StatusCode = (int)response.StatusCode;
     if (response.Content.Headers.ContentType is { } type)
         http.Response.ContentType = type.ToString();
@@ -245,6 +308,7 @@ app.MapGet("/mas/status", async () =>
 // A SUBMISSION to the Store, passed on with the two headers the Store knows (the administrator key; an Implementer's signature).
 app.MapPost("/mas/store/L3", async (HttpContext http) =>
 {
+    if (thl) { http.Response.StatusCode = StatusCodes.Status404NotFound; return; }
     try
     {
         using var body = new MemoryStream();
@@ -282,6 +346,9 @@ app.MapGet("/mas/store/{**rest}", async (string rest, HttpContext http) =>
     }
 });
 
+// THL WEB: Thalia's own screen, and what it asks (ThlWeb.cs); the App client is at /app/{id}, shown on that screen's stage.
+if (thl) ThlWeb.Map(app, root, forward, serviceToken);
+
 app.MapFallbackToFile("index.html");
 
 Console.WriteLine($"=== MPAI-MAS browser client ===");
@@ -289,6 +356,7 @@ Console.WriteLine($"  Open:     {builder.Configuration["Urls"] ?? "https://local
 Console.WriteLine($"  Service:  {service}{(serviceToken is null ? "" : " (with its bearer token)")}");
 Console.WriteLine($"  Store:    {storeUri}");
 Console.WriteLine($"  Assets:   {assets}");
+if (thl) Console.WriteLine("  THL Web:  sign-in required; run the Service with \"RequireSession\": true");
 app.Run();
 
 // The repository root is the first folder above this program holding AIF\UserAgent\Assets.

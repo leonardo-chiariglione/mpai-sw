@@ -2,7 +2,7 @@ r"""The ontology of MPAI-THL V1.0 (2026-11-30; request: "the standards without a
 
 MPAI-THL (Thalia) specifies the environment, designed for MPAI-AIF and MPAI-MAS, in which Users find, obtain, run, make and submit MPAI Apps and AIMs, local or
 MAS-based: its Functions for the App life cycle and the AIM life cycle (as requirements, Firm or Under discussion), the Workflow Description Language, the Data Types it
-uses, the extensions of the Controller-User Agent API of MPAI-AIF it needs and its services to the clients of Apps, and two Profiles. The Module, the AIMs, the
+uses, the extensions of the Controller-User Agent API of MPAI-AIF it needs and its services to the clients of Apps, and four hierarchical Profiles. The Module, the AIMs, the
 Controller and the User Agent are concepts of MPAI-AIF V3.0, the MPAI as a Service instance of MPAI-MAS V1.1: this ontology imports their ontologies.
 Built with ontologies\tools\simple_ontology.py from the pages read into sources\thl-pages.json on 2026-11-30.
 
@@ -41,14 +41,16 @@ C = dict(
              ('Requirement Under Discussion', ['Requirement'], 'An open point, with the options known today, expected to become Firm, be dropped or be left for a later version.', FN, {'group': 'own'}),
              ('Profile', [], 'A set of the Functions of Thalia that an implementation performs.', PRF, {'group': 'own'}),
              ('Data Type', [], 'A Data Type that the Functions of Thalia need in addition to those of MPAI-AIF; its JSON Schema is to be specified in a later Working Draft.', DTP, {'group': 'own', 'cid_': 'THLDataType'}),
-             ('App Description', ['THLDataType'], 'What is obtained when an App is obtained: its Workflow (written in the WDL), the devices it asks for, and its own client, if it has one.', DTP, {'group': 'dt'}),
+             ('App Description', ['THLDataType'], 'What is obtained when an App is obtained: its Workflow (written in the WDL), the descriptor and the devices it asks for. An App contains no program of its own.', DTP, {'group': 'dt'}),
              ('Catalogue Entry', ['THLDataType'], 'An App as the catalogue lists it: what the App itself needs (devices) and what its Module needs (AIMs, AIM Licences, computing resources).', DTP, {'group': 'dt'}),
              ('User Consents', ['THLDataType'], 'The User\'s identity, preferences and consents, and what of them each App is allowed.', DTP, {'group': 'dt'}),
              ('API Extension', [], 'An extension of the Controller–User Agent API of MPAI-AIF that a requirement of Thalia needs.', API, {'group': 'own'}),
              ('Thalia Service', [], 'A service Thalia gives to the clients of the Apps that run in it; an App uses only those it needs.', API, {'group': 'own'})],
-    values=[('ThaliaProfile', 'Thalia Profile', 'The two Profiles of MPAI-THL V1.0.', PRF, None,
-             [('Full', 'Thalia runs local and MAS-based Apps. The device has a Controller of its own.'),
-              ('Remote', 'Thalia runs MAS-based Apps only. The device has no Controller of its own; the Modules of the Apps are run by the Controllers of MPAI as a Service instances (for instance phones).')]),
+    values=[('ThaliaProfile', 'Thalia Profile', 'The four hierarchical Profiles of MPAI-THL V1.0: each includes all the functions of those that precede it.', PRF, None,
+             [('THL Web', 'The client device runs in its browser a web application that includes the Remote Client Application. The User can run MAS-based Apps, with nothing installed.'),
+              ('THL App', 'The client device runs an installed Remote Client Application. The User can run MAS-based Apps, with the services that the platform gives an installed program.'),
+              ('THL Local', 'The client device has a User Agent and a Controller, and a Remote Client Application. The User can run MAS-based Apps, obtain Apps from the MPAI Store and run them on the device, and define, make and test AIMs.'),
+              ('THL Full', 'The client device has a User Agent and a Controller, and a Remote Client Application. The User can run MAS-based and local Apps, define, make and test AIMs and submit Basic and Composite AIMs to the MPAI Store, as a registered Implementer.')]),
             ('ThaliaRequirement', 'Thalia Requirement', 'The requirements of the Functions and Profiles of MPAI-THL V1.0, by their numbers.', FN, None,
              [(k, ('Firm, ' if '-D' not in k else 'Under discussion, ') + GROUP[k.split('-')[0]] + ': ' + so.flat(v)) for k, v in dict(REQ).items()]),
             ('APIExtensionValue', 'Expected API Extension', 'The extensions of the Controller–User Agent API expected (Table 1 of the API chapter).', API, None, [(x, x + '.') for x in EXTS]),

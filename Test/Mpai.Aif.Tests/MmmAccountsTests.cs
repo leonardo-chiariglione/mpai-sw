@@ -116,6 +116,78 @@ public class MmmAccountsTests
         finally { http.Dispose(); await app.DisposeAsync(); Meeting.Reset(); }
     }
 
+    // 3 December 2026, the meeting that went wrong. A Persona left in a chair keeps it after a restart, and nobody is put on top of it; a chair kept by somebody not invited is freed.
+    // A guest that registered with another address waits: the chair is told with which address and may admit them (a seat is added), and until then the meeting room's door is closed to them.
+    [Fact]
+    public async Task AfterARestartChairsAreKeptAndWhoIsNotInvitedWaitsForTheChair()
+    {
+        JsonObject saved;
+        var tokens = new Dictionary<string, string>();
+        async Task<string> Join(MmmClient u, MeetingServices services)
+        {
+            var id = $"Join-{u.ProcessID}-{Guid.NewGuid():N}";
+            await u.PerformAsync("MM-Send", Uc2.C(id, to: Meeting.BuildingService, with: Uc2.Message(id, Meeting.JoinText($"{u.ProcessID}-Persona"))));
+            await services.PumpAsync();
+            return Meeting.TextOf((await u.ReadAsync($"Seat-{id}")).Item) ?? "";
+        }
+        string SeatOf(string answer) => Meeting.ParseSeat(answer).GetValueOrDefault("seat") ?? "";
+        string?[] Where(MInstance world, params string[] users) => users.Select(u => world.Get($"{u}-Persona")!.Location).ToArray();
+        Meeting.PlannedSeats = 3;                                   // the Secretary and the two invited
+        try
+        {
+            var (m, app, http) = await WorldAsync();
+            try
+            {
+                Assert.Equal(3, Meeting.Seats.Length);
+                var services = new MeetingServices(http, m);
+                services.PreinviteEmails(["anna@example.com", "bruno@example.com"]);
+                await services.StartAsync();
+                m.Catalogue = new HashSet<string>(["Female_Adult_01", "Male_Adult_01", "Female_Adult_02"], StringComparer.Ordinal);      // three guests, three Personae
+                foreach (var (user, persona) in new[] { ("Anna", "Female_Adult_01"), ("Bruno", "Male_Adult_01"), ("Carla", "Female_Adult_02") })
+                {
+                    var r = await Register(http, user, new JsonObject { ["AccountLevel"] = "Participant", ["Credential"] = "secret1", ["Data"] = new JsonArray(Data(user, "X", "ACME", $"{user.ToLowerInvariant()}@example.com")) }, persona);
+                    Assert.Equal(201, r.Http);
+                    tokens[user] = r.Tokens[user];
+                    Assert.Equal(200, (await new MmmClient(http, user, tokens[user]).PerformAsync("MM-Add", Uc2.C($"{user}-Persona", at: "MVS", with: Uc2.SpatialAttitude($"SA-{user}", 3, 0)))).Http);
+                }
+                var anna = await Join(new MmmClient(http, "Anna", tokens["Anna"]), services);
+                Assert.StartsWith("seat=", anna);
+                m.MoveOut("Anna-Persona", SeatOf(anna));                  // Anna sits
+                m.MoveOut("Carla-Persona", Meeting.Seats.Select(s => s.ID).Last(s => s != SeatOf(anna)));      // a Persona left in a chair from an earlier meeting
+                saved = m.SaveState();
+            }
+            finally { http.Dispose(); await app.DisposeAsync(); Meeting.Reset(); }
+
+            var (m2, app2, http2) = await WorldAsync(saved);              // the server is started again
+            try
+            {
+                var services = new MeetingServices(http2, m2);
+                services.PreinviteEmails(["anna@example.com", "bruno@example.com"]);
+                await services.StartAsync();
+                var (a, b, c) = (new MmmClient(http2, "Anna", tokens["Anna"]), new MmmClient(http2, "Bruno", tokens["Bruno"]), new MmmClient(http2, "Carla", tokens["Carla"]));
+                var annasChair = Where(m2, "Anna")[0]!;
+                var bruno = await Join(b, services);                      // Bruno asks first
+                Assert.StartsWith("seat=", bruno);
+                Assert.NotEqual(annasChair, SeatOf(bruno));               // not on Anna
+                Assert.Equal("Atrium", Where(m2, "Carla")[0]);            // the chair kept by somebody not invited is freed
+                Assert.Equal(annasChair, SeatOf(await Join(a, services)));
+                Assert.DoesNotContain("MeetingRoom-door", m2.DoorsNotPassable("Bruno", "Bruno-Persona"));
+
+                Assert.Contains("not invited", await Join(c, services));
+                Assert.Contains("MeetingsWing-door", m2.DoorsNotPassable("Carla", "Carla-Persona"));
+                Assert.Contains("Carla|carla@example.com", Meeting.TextOf((await a.ReadAsync("Waiting-for-Anna")).Item));
+                await a.PerformAsync("MM-Send", Uc2.C("Inv-C", to: Meeting.BuildingService, with: Uc2.Message("Inv-C", "invite;user=Carla")));
+                await services.PumpAsync();
+                Assert.StartsWith("seat=", await Join(c, services));      // admitted: a seat is added for her
+                Assert.Equal(4, Meeting.Seats.Length);
+                Assert.DoesNotContain("MeetingRoom-door", m2.DoorsNotPassable("Carla", "Carla-Persona"));
+                Assert.Equal("waiting:", Meeting.TextOf((await a.ReadAsync("Waiting-for-Anna")).Item));
+            }
+            finally { http2.Dispose(); await app2.DisposeAsync(); Meeting.Reset(); }
+        }
+        finally { Meeting.PlannedSeats = null; }
+    }
+
     // THE MANAGER: not offered; the Account with the Manager's email is the Manager's whatever level it ticked (also an Account opened before), called MMM Manager, with a seat in any meeting.
     [Fact]
     public async Task TheManagerIsTheAccountWithTheManagersEmailAndCoversEveryLevel()
@@ -145,6 +217,17 @@ public class MmmAccountsTests
             await services.PumpAsync();
             Assert.StartsWith("seat=", Meeting.TextOf((await boss.ReadAsync($"Seat-{id}")).Item));
             // a new Account with the Manager's email is the Manager's whatever it ticked
+            // THE CHAIR WHO IS THE MANAGER convenes the meeting (2026-12-03: it did not)
+            var chaired = new MeetingServices(http, m);
+            chaired.PreinviteEmails(["boss@example.com"]);
+            await chaired.StartAsync();
+            for (var i = 0; i < 2; i++)
+            {
+                var again = $"Join-Boss-{Guid.NewGuid():N}";
+                await boss.PerformAsync("MM-Send", Uc2.C(again, to: Meeting.BuildingService, with: Uc2.Message(again, Meeting.JoinText("Boss-Persona"))));
+                await chaired.PumpAsync();
+                Assert.Contains(";convener=1", Meeting.TextOf((await boss.ReadAsync($"Seat-{again}")).Item));
+            }
             m.ManagerEmail = "new.boss@example.com";
             Assert.Equal(201, (await Register(http, "NewBoss", new JsonObject { ["AccountLevel"] = "Visitor", ["Credential"] = "secret2", ["Data"] = new JsonArray(Data("New", "Boss", "MPAI", "new.boss@example.com")) }, "Female_Adult_01")).Http);
             Assert.Equal("MMM Manager", m.LevelNameOf("NewBoss"));

@@ -29,7 +29,7 @@ public static class MmmServer
     // of the M-Instance as it is now (a step already performed, shown again).
     public static WebApplication Build(MInstance m, string url, string? viewer = null, Action? onNext = null,
                                        Action? onBack = null, Func<System.Text.Json.Nodes.JsonObject>? state = null,
-                                       string? code = null, string? avatars = null, string? internalKey = null, Identity? identity = null, ISet<string>? officers = null, DirectHttps? https = null)
+                                       string? code = null, string? avatars = null, string? internalKey = null, Identity? identity = null, ISet<string>? officers = null, DirectHttps? https = null, string? serviceKey = null)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
@@ -169,6 +169,46 @@ public static class MmmServer
                 }
             }));
 
+        // THL WEB (2026-12-04): MPAI as a Service of this machine enters a person it has signed in. Only a caller of this machine itself, with nothing in between, holding the key the
+        // server wrote for it (service-link.json) is answered. {Email, FirstName, LastName, Organisation} -> {User, Token}; 422 with NeedsName where the email has no Account yet.
+        if (serviceKey is not null)
+            app.MapPost("/api/service/enter", async (HttpContext ctx) =>
+            {
+                if (!Identity.Direct(ctx) || !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                        System.Text.Encoding.UTF8.GetBytes(ctx.Request.Headers["MMM-Service-Key"].ToString()), System.Text.Encoding.UTF8.GetBytes(serviceKey)))
+                    return Results.Json(new Dictionary<string, object> { ["Message"] = "Not asked by the MPAI as a Service of this machine." }, statusCode: 403);
+                var given = await JsonNode.ParseAsync(ctx.Request.Body) as JsonObject;
+                string G(string n) => ((string?)given?[n] ?? "").Trim();
+                var email = G("Email");
+                if (email.Length == 0) return Results.Json(new Dictionary<string, object> { ["Message"] = "No email was given." }, statusCode: 400);
+                var human = m.HumanOfEmail(email);
+                JsonObject profile;
+                if (human is not null)
+                    profile = new JsonObject { ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = m.ID, ["humanID"] = human, ["PersonalProfileID"] = $"Profile-{human}", ["PersonalProfile"] = new JsonObject() };
+                else
+                {
+                    // the User's identifier: the letters of the name, as the world's own page makes it
+                    var user = new string((G("FirstName") + G("LastName")).Normalize(System.Text.NormalizationForm.FormD).Where(c => c < 128 && char.IsLetterOrDigit(c)).ToArray());
+                    if (G("FirstName").Length == 0 || G("LastName").Length == 0 || G("Organisation").Length == 0 || user.Length == 0)
+                        return Results.Json(new Dictionary<string, object> { ["Message"] = "The first time, give your first name, last name and organisation.", ["NeedsName"] = true }, statusCode: 422);
+                    profile = new JsonObject
+                    {
+                        ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = m.ID, ["humanID"] = user + "-human", ["PersonalProfileID"] = $"Profile-{user}-human",
+                        ["PersonalProfile"] = new JsonObject
+                        {
+                            ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = G("FirstName"), ["LastName"] = G("LastName"), ["Organisation"] = G("Organisation"), ["Email"] = email }),
+                            ["Processes"] = new JsonArray(new JsonObject { ["ProcessIDOrProcess"] = new JsonArray(new JsonObject { ["ProcessID"] = user }), ["PersonaIDOrPersona"] = new JsonArray(new JsonObject { ["PersonaID"] = user + "-Persona" }) })
+                        }
+                    };
+                }
+                var outcome = m.RegisterVouched("identity", profile);
+                // the person's own User, not its A-User (<name>-A)
+                var entered = outcome.Tokens.Where(t => !t.Key.EndsWith("-A", StringComparison.Ordinal)).Select(t => (t.Key, t.Value)).FirstOrDefault();
+                return entered.Value is null
+                    ? Results.Json(new Dictionary<string, object> { ["Message"] = "Not entered: " + (outcome.Response.PaStatus?.Detail ?? outcome.Http.ToString()) }, statusCode: 409)
+                    : Results.Json(new Dictionary<string, object> { ["User"] = entered.Key, ["Token"] = entered.Value, ["New"] = outcome.Http == 201 });
+            });
+
         foreach (var (path, action) in Api.Paths)
         {
             app.MapPost($"/api/v3.0/{path}", async (HttpContext ctx) =>
@@ -214,7 +254,9 @@ public static class MmmServer
                     officerRequest = (string?)asksOfficer["humanID"];
                 }
                 var outcome = m.Perform(caller, rq);
-                if (officerRequest is not null && outcome.Http is 200 or 201) m.RequestOfficer(officerRequest);
+                // the human the M-Instance took (N-71: the email decides, not the humanID proposed): its Account is in the answer
+                if (officerRequest is not null && outcome.Http is 200 or 201)
+                    m.RequestOfficer(outcome.Response.Complements?.With?.FirstOrDefault()?.GetValue<string>() is { } acc && acc.StartsWith("Account-", StringComparison.Ordinal) ? acc["Account-".Length..] : officerRequest);
                 var reply = (outcome.Http, JsonSerializer.Serialize(outcome.Response, Wire.Json),
                              outcome.Tokens.Count == 0 ? null : string.Join(",", outcome.Tokens.Select(t => $"{Uri.EscapeDataString(t.Key)}={t.Value}")));   // a header is ASCII: a name with an accent (Gérard) goes percent-encoded
                 replies.TryAdd(memo, reply);
@@ -330,13 +372,18 @@ public static class MmmServer
         {
             var root = Path.GetFullPath(viewer);
             app.MapGet("/viewer/state", () => Results.Json(state?.Invoke() ?? m.Snapshot()));
+            var thisRun = Guid.NewGuid().ToString("N");                  // a page left open sees the server was started again, and asks for its seat again
+            app.MapGet("/viewer/run", () => Results.Text(thisRun));
+            app.MapGet("/viewer/doors/locked", (HttpContext ctx, string persona) => Caller(ctx) is { } user ? Results.Json(m.DoorsNotPassable(user, persona)) : Results.Unauthorized());
             app.MapGet("/viewer/seats", () => Results.Json(Mpai.Mmm.Client.Meeting.Seats.Select(s => s.ID)));      // the seats that were planned for the meeting (the viewer draws only their chairs)
             // Who the person is, through Tailscale; and if it registered before (its browser was closed), its Process is given a new token and told where its Persona stands.
             // On this machine (loopback), where nobody is told by Tailscale, the person is the one the address names (?user=): so that reloading the page does not lose its place either.
             app.MapGet("/viewer/whoami", (HttpContext ctx) =>
             {
                 var (name, kind) = ctx.Items["who"] is Identity.Who w ? (w.Name, w.Kind)
-                    : ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip) && ctx.Request.Query["user"].ToString() is { Length: > 0 } u ? (u, "local") : (null, "");
+                    // N-75 (night 2026-12-04): loopback is not enough - a tunnel, Tailscale serve or a reverse proxy on this machine also connects from loopback, for people of the
+                    // internet; only a browser of this machine itself, with nothing in between (Identity.Direct), is named by ?user=
+                    : Identity.Direct(ctx) && ctx.Request.Query["user"].ToString() is { Length: > 0 } u ? (u, "local") : (null, "");
                 if (name is null) return Results.NotFound();
                 // WITH ACCOUNTS (2026-11-26) nobody is let in by being named: the person enters with the credentials of its Account (Register), or registers first.
                 if (m.RequireCredentials)

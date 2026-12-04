@@ -4,5 +4,5 @@ rem M-Instance of a room with one door (the reference software of MPAI-MMM). It 
 rem On the page: "Enter the room", send or speak the command when it says "The A-User is ready.", then let the Visitor knock or ring. Ctrl+C in this window stops it.
 call "%~dp0..\_support\_settings.bat"
 call "%~dp0..\_support\_ollama.bat"
-call "%~dp0..\MMM\Run-Door.cmd"
+call "%~dp0..\MMM\Run\Run-Door.cmd"
 if errorlevel 1 pause

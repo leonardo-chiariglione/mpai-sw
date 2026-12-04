@@ -48,9 +48,15 @@ Identity? identity = args.Contains("--identity") || args.Contains("--tailscale")
 // THE ONE WHO INVITES IS INVITED: the chair (who convenes) and the host (who runs the meeting on this machine) are always the first of the invited, whether or not they are on the list.
 if (identity is not null || Arg("--chair") is not null || Arg("--host") is not null)
     invite = [.. new[] { chairName, hostName }.Concat(invite).Concat(tokens.Values).Concat(guests.Values).Distinct()];
+// WHAT THE SERVER SAYS IS KEPT IN A FILE (2026-12-03): its window closes with it.
+if (worldMode && ServerLog.Start() is { } logFile) Console.WriteLine($"This run is written in {logFile}.");
 if (worldMode)
 {
-    if (identity is not null) Mpai.Mmm.Client.Meeting.PlannedSeats = invite.Length + 1;      // the people invited and the Secretary: the room has that many seats
+    // The people invited and the Secretary: the room has that many seats. WITH ACCOUNTS the invited are the emails of --invite-emails (and the Manager), not the names of --invite
+    // (2026-12-03: counting the names left one chair for all the people).
+    var emailsInvited = args.Contains("--no-accounts") ? [] : (Arg("--invite-emails") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .Concat(Arg("--invite-emails") is null || Arg("--manager") is null ? [] : new[] { Arg("--manager")! }).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    if (identity is not null) Mpai.Mmm.Client.Meeting.PlannedSeats = (emailsInvited.Length > 0 ? emailsInvited.Length : invite.Length) + 1;
     World.Setup(m, repo);
     // The Personae a registering human chooses from (AllApps/MMM/Viewer/personae/catalogue): the Rocketbox avatars.
     var catalogue = Path.Combine(repo, "AllApps", "MMM", "Viewer", "personae", "catalogue", "catalogue.json");
@@ -156,7 +162,18 @@ var https = int.TryParse(Arg("--https-port"), out var httpsPort)
                          Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MMM", "direct-https.pfx"))
     : null;
 if (https is not null) Console.WriteLine($"Also at https on port {https.Port}, with a certificate of this PC's own (a browser warns the first time).");
-var app = MmmServer.Build(m, url, Path.Combine(repo, "AllApps", "MMM", "Viewer"), manual ? Next : null, manual ? Back : null, manual ? Shown : null, code, Directory.Exists(avatarFolder) ? avatarFolder : null, internalKey, identity, officerNames, https);
+// THL WEB (2026-12-04): a world with Accounts lets MPAI as a Service of this machine enter the people it has signed in, with a key written beside the world at each start
+// (%LOCALAPPDATA%\MPAI\MMM\service-link.json; a world with a state folder of its own writes it there).
+var serviceKey = worldMode && m.RequireCredentials ? Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)) : null;
+if (serviceKey is not null)
+    try
+    {
+        var linkFolder = Arg("--state") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MMM");
+        Directory.CreateDirectory(linkFolder);
+        File.WriteAllText(Path.Combine(linkFolder, "service-link.json"), new System.Text.Json.Nodes.JsonObject { ["Url"] = url.TrimEnd('/') + "/", ["Key"] = serviceKey }.ToJsonString());
+    }
+    catch (Exception e) { Console.WriteLine($"service-link.json not written ({e.Message}): MPAI as a Service cannot enter people into this world"); }
+var app = MmmServer.Build(m, url, Path.Combine(repo, "AllApps", "MMM", "Viewer"), manual ? Next : null, manual ? Back : null, manual ? Shown : null, code, Directory.Exists(avatarFolder) ? avatarFolder : null, internalKey, identity, officerNames, https, serviceKey);
 // THE A-USERS (2026-11-27): the human commands its A-User from its page, as its H-User (its token): the words written or spoken, and what the A-User says back.
 AUserAgents? aUsers = null;
 WhisperAsr? aUserEars = null;

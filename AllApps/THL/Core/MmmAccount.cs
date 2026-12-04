@@ -177,6 +177,10 @@ static class MmmAccount
             rq.Headers.Add("Idempotency-Key", Guid.NewGuid().ToString());
             using var rs = await http.SendAsync(rq);
             var said = JsonNode.Parse(await rs.Content.ReadAsStringAsync()) as JsonObject;
+            // THE PERSON THE WORLD TOOK (N-71, 2026-12-04): the email decides, not the name - the Account in the answer names the human, and its User is the human's identifier
+            // (another person of the same name has a distinct one).
+            if (said?["complements"]?["With"]?[0]?.GetValue<string>() is { } took && took.StartsWith("Account-", StringComparison.Ordinal) && took.EndsWith("-human", StringComparison.Ordinal))
+                user = took["Account-".Length..^"-human".Length];
             var tokens = rs.Headers.TryGetValues("MMM-Tokens", out var t) ? t.FirstOrDefault() ?? "" : "";
             var token = tokens.Split(',').Select(p => p.Split('=')).FirstOrDefault(p => p.Length == 2 && Uri.UnescapeDataString(p[0]) == user)?[1];
             if (token is null) return Results.Json(new { ok = false, text = $"Not entered: {(string?)said?["paStatus"]?["detail"] ?? ((int)rs.StatusCode).ToString()}" });

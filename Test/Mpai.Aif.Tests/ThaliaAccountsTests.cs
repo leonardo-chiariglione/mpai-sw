@@ -160,6 +160,16 @@ public class ThaliaAccountsTests : IDisposable
     }
 
     [Fact]
+    public void WithoutMailJsonThereIsNoMailboxAndAnIncompleteOneIsSaid()
+    {
+        Directory.CreateDirectory(folder);
+        var file = Path.Combine(folder, "mail.json");
+        Assert.Null(SmtpMailSender.Load(file));
+        File.WriteAllText(file, "{\"Host\":\"smtp.example.org\",\"User\":\"a@example.org\"}");
+        Assert.Contains("Password", Assert.Throws<InvalidOperationException>(() => SmtpMailSender.Load(file)).Message);
+    }
+
+    [Fact]
     public async Task TheRoutesOfTheAccountsRefuseHttp()
     {
         var port = 46100 + Environment.ProcessId % 500;

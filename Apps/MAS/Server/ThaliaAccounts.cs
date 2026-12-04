@@ -179,17 +179,21 @@ public sealed class ThaliaAccounts
 public interface IMailSender
 {
     void Send(string to, string subject, string body);
+    // N-72 (night 2026-12-04): a mail sent for a person (the invitations of the chair of an MMM Conference): the replies go to that person.
+    void Send(string to, string subject, string body, string? replyTo) => Send(to, subject, body);
 }
 
 public sealed class OutboxMailSender(string? folder = null) : IMailSender
 {
     public List<(string To, string Subject, string Body)> Sent { get; } = [];
-    public void Send(string to, string subject, string body)
+    public List<string?> ReplyTo { get; } = [];                  // beside Sent, one for each mail
+    public void Send(string to, string subject, string body) => Send(to, subject, body, null);
+    public void Send(string to, string subject, string body, string? replyTo)
     {
-        lock (Sent) Sent.Add((to, subject, body));
+        lock (Sent) { Sent.Add((to, subject, body)); ReplyTo.Add(replyTo); }
         if (folder is null) return;
         Directory.CreateDirectory(folder);
-        File.WriteAllText(Path.Combine(folder, $"{DateTimeOffset.UtcNow:yyyyMMdd-HHmmssfff}-{Guid.NewGuid():N}.txt"), $"To: {to}\nSubject: {subject}\n\n{body}\n");
+        File.WriteAllText(Path.Combine(folder, $"{DateTimeOffset.UtcNow:yyyyMMdd-HHmmssfff}-{Guid.NewGuid():N}.txt"), $"To: {to}\n{(replyTo is null ? "" : $"Reply-To: {replyTo}\n")}Subject: {subject}\n\n{body}\n");
     }
 
     // The six digits of the last code sent to that address (tests).

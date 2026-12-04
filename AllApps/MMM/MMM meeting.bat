@@ -11,5 +11,5 @@ if /i "%MMM_VERSION%"=="written" set WRITTEN=-Written
 if /i "%MMM_VERSION%"=="w" set WRITTEN=-Written
 if /i "%MMM_VERSION%"=="spoken" set WRITTEN=-Spoken
 if /i "%MMM_VERSION%"=="s" set WRITTEN=-Spoken
-call "%~dp0Run-Meeting.bat" %WRITTEN% %*
+call "%~dp0Run\Run-Meeting.bat" %WRITTEN% %*
 pause

@@ -48,6 +48,7 @@ var appsRoot = Path.Combine(root, "Apps");
 var amds     = Path.Combine(root, "AIMs", "AMDs");
 var thaliaData   = builder.Configuration["Data"] ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Thalia");     // --Data: another folder of the User's data (tests)
 var prefsFile = builder.Configuration["Prefs"] ?? Path.Combine(thaliaData, "preferences.json");
+var outcomeFile = Path.Combine(thaliaData, "conference-now.json");          // the MMM Conference now (Run-Meeting.ps1 -Outcome, N-72/N-73)
 JsonObject ReadPrefsEarly() { try { return File.Exists(prefsFile) ? (JsonNode.Parse(File.ReadAllText(prefsFile)) as JsonObject ?? new JsonObject()) : new JsonObject(); } catch { return new JsonObject(); } }
 // ANOTHER MACHINE AS THIS THALIA'S SERVICE (2026-12-03): the Thalia built from the code, on a laptop say, uses the MPAI as a Service of the person's desktop where
 // direct-service.json - the remote.json that desktop writes: Service, Token, Mmm - is in Thalia's folder of this User. The token is the Service's; without the file, as before.
@@ -85,9 +86,17 @@ var ollamaExe     = Path.Combine(root, "Support", "Ollama", "bin", RuntimeInform
 var masHandler = new HttpClientHandler { ServerCertificateCustomValidationCallback = (message, _, _, errors) => errors == System.Net.Security.SslPolicyErrors.None || (message.RequestUri?.IsLoopback ?? false) };
 var masHttp = new HttpClient(masHandler) { Timeout = TimeSpan.FromSeconds(10) };
 if (!string.IsNullOrEmpty(masToken)) masHttp.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", masToken);
+// THE DISTRIBUTED THALIA IS USED BY A REGISTERED PERSON (ServiceAccount.cs): email and password, given to the Service over https only.
+var account = remote ? new ServiceAccount(masHttp, () => masUrl, thaliaData) : null;
 var running = new ConcurrentDictionary<string, Run>();
 var shownReset = 0;
 var gpu = Gpu.Probe();
+
+// THE SERVICE OF THIS MACHINE, STARTED WHEN THE USER LOOKS THERE (2026-12-04): with no App listed there was no Run to press, so an instance that was off stayed off. The page asks
+// when the User chooses MPAI as a Service and the instance - on this machine - does not answer; one start at a time; the instance is left running, as when an App starts it.
+Task? masStart = null;
+string? masStartFailed = null;
+var masStartLock = new object();
 
 // ---- the catalogue (APP-2): local Apps and MAS-based Apps, each with the needs of its Module ----------------------------------------------------
 app.MapGet("/api/catalogue", async () =>
@@ -119,23 +128,50 @@ app.MapGet("/api/catalogue", async () =>
         foreach (var a in offered.OrderBy(a => Rank((string)a["id"]!)).ThenBy(a => (string?)a["name"] ?? "", StringComparer.CurrentCultureIgnoreCase))
         {
             var id = (string)a["id"]!;
+            // THE MMM CONFERENCE (N-72): the Service offers it to the distributed Thalia, and has the Thalia of its desktop create it; the desktop's own Thalia creates it itself
+            if (!remote && id == "TEC") continue;
             var software = known.Apps.FirstOrDefault(l => l.Id == id);
             items.Add(Item(id, (string?)a["name"] ?? id, (string?)a["description"] ?? "", "mas", software?.Module, $"/api/icon/mas/{id}", software));
         }
     }
     catch (Exception ex) { masProblem = remote
         ? $"MPAI as a Service ({masUrl.Host}) does not answer now: its Apps appear here while it is on (during the MPAI meetings). Your MMM User is on Home."
-        : $"The MPAI as a Service instance at {masUrl} does not answer ({ex.GetBaseException().Message.Split('\n')[0]}). Its Apps appear when it runs; Run on MAS starts it if it is on this machine."; }
+        : masUrl.IsLoopback
+            ? (masStart is { IsCompleted: false } ? "MPAI as a Service is starting on this machine: its Apps appear here when it is ready (a few minutes; the first time, longer)."
+               : masStartFailed is not null ? $"MPAI as a Service did not start on this machine: {masStartFailed}"
+               : "MPAI as a Service is not running on this machine: choose MPAI as a Service to start it.")
+            : $"The MPAI as a Service instance at {masUrl} does not answer ({ex.GetBaseException().Message.Split('\n')[0]}). Its Apps appear when it runs."; }
 
     return Results.Json(new JsonObject
     {
         ["machine"] = new JsonObject { ["os"] = RuntimeInformation.OSDescription, ["arch"] = RuntimeInformation.OSArchitecture.ToString(), ["gpu"] = gpu.Text },
         ["profile"] = remote ? "remote" : "full",
+        ["account"] = account?.Json(),
         ["mas"] = masUrl.ToString(),
         ["masProblem"] = masProblem,
+        ["masStartable"] = !remote && masUrl.IsLoopback && masProblem is not null && masStart is not { IsCompleted: false },
+        ["masStarting"] = masProblem is not null && masStart is { IsCompleted: false },
         ["apps"] = items,
-        ["running"] = new JsonArray(running.Values.Select(r => (JsonNode)r.Json()).ToArray())
+        ["running"] = new JsonArray(running.Values.Select(r => (JsonNode)RunJson(r)).ToArray())
     });
+});
+
+app.MapPost("/api/mas/start", (HttpRequest req) =>
+{
+    if (req.Headers.Origin.ToString() is { Length: > 0 } origin && !string.Equals(origin, $"{req.Scheme}://{req.Host}", StringComparison.OrdinalIgnoreCase)) return Results.StatusCode(403);
+    if (remote || !masUrl.IsLoopback) return Results.BadRequest(new { error = "this Thalia does not start that Service" });
+    lock (masStartLock)
+    {
+        if (masStart is { IsCompleted: false }) return Results.Ok();
+        masStartFailed = null;
+        var run = new Run("mas:service", "", "mas");
+        masStart = Task.Run(async () =>
+        {
+            try { await EnsureMasAsync(run); }
+            catch (Exception e) { masStartFailed = e.Message; Console.WriteLine("  MPAI as a Service: " + e.Message); }
+        });
+    }
+    return Results.Ok();
 });
 
 app.MapGet("/api/icon/{where}/{id}", async (string where, string id) =>
@@ -199,18 +235,36 @@ app.MapPost("/api/run/{where}/{id}", async (string where, string id, HttpRequest
     // An App of the MPAI as a Service instance is run from here whether or not it is also in this Thalia's own list: the catalogue shows every App the instance offers.
     if (where != "mas" && !AllIds().Contains(id)) return Results.BadRequest(new { error = $"{id} is not in the catalogue" });
     if (remote && where != "mas") return Results.BadRequest(new { error = "this is a Remote Thalia: it runs the Apps of MPAI as a Service only" });
+    if (account is { SignedIn: false }) return Results.BadRequest(new { error = "sign in with your email and password first" });
     var key = $"{where}:{id}";
+    // WHAT THE USER SAID BEFORE RUN (TEC, 2026-11-30: the guests, how long, spoken or written): given to the App with its start
+    var said = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    if (req.ContentLength is > 0) { try { if (await JsonNode.ParseAsync(req.Body) is JsonObject given) foreach (var (k, v) in given) if (v is JsonValue && k is not ("ChairEmail" or "ChairName" or "By")) said[k] = v.ToString(); } catch { } }
+    // THE MMM CONFERENCE OF THIS DESKTOP (N-73): one at a time - a second Run is told who convened the running one and until when, not given the running one in silence
+    if (where == "local" && id == "TEC")
+    {
+        var (made, busy) = await StartConferenceAsync(said);
+        return made is null ? Results.Json(new { error = busy, busy = true }, statusCode: 409) : Results.Json(made.Json());
+    }
     if (running.TryGetValue(key, out var already) && already.Alive) return Results.Json(already.Json());
     var run = new Run(key, id, where);
-    // WHAT THE USER SAID BEFORE RUN (TEC, 2026-11-30: the guests, how long, spoken or written): given to the App with its start
-    if (req.ContentLength is > 0) { try { if (await JsonNode.ParseAsync(req.Body) is JsonObject given) foreach (var (k, v) in given) if (v is JsonValue) run.Given[k] = v.ToString(); } catch { } }
+    foreach (var (k, v) in said) run.Given[k] = v;
     running[key] = run;
     _ = Task.Run(() => StartAsync(run));
     return Results.Json(run.Json());
 });
 
-app.MapPost("/api/stop/{where}/{id}", (string where, string id) =>
+app.MapPost("/api/stop/{where}/{id}", async (string where, string id) =>
 {
+    // THE MMM CONFERENCE (N-73): ended only by its chair - here, the person of this Thalia when that person convened it
+    if (where == "local" && id == "TEC" && running.TryGetValue("local:TEC", out var conf) && conf.Alive && !conf.MineFor(OwnEmail()))
+        return Results.Json(new { error = $"Only its chair ends the conference ({conf.Given.GetValueOrDefault("ChairName") ?? conf.Given.GetValueOrDefault("ChairEmail")})." }, statusCode: 403);
+    // THE CONFERENCE ASKED OF MPAI AS A SERVICE (N-72): ended at the desktop, by the Service, for its chair (the session's email)
+    if (where == "mas" && id == "TEC" && running.TryGetValue("mas:TEC", out var asked) && asked.Alive && account?.Session is { } session)
+    {
+        var (status, body) = await AskServiceAsync(HttpMethod.Delete, null, session);
+        if (status != 200 && status != 404) return Results.Json(new { error = (string?)body["Message"] ?? "The Service did not end the conference." }, statusCode: status == 0 ? 503 : status);
+    }
     if (running.TryRemove($"{where}:{id}", out var run)) run.Stop("stopped by the User");
     return Results.Ok();
 });
@@ -220,7 +274,7 @@ app.MapPost("/api/stop/{where}/{id}", (string where, string id) =>
 app.MapPost("/api/pause/{id}", (string id) => Control(id, "Pause"));
 app.MapPost("/api/resume/{id}", (string id) => Control(id, "Resume"));
 
-app.MapGet("/api/runs", () => Results.Json(new JsonArray(running.Values.Select(r => (JsonNode)r.Json()).ToArray())));
+app.MapGet("/api/runs", () => Results.Json(new JsonArray(running.Values.Select(r => (JsonNode)RunJson(r)).ToArray())));
 app.MapGet("/api/log/{where}/{id}", (string where, string id) =>
     running.TryGetValue($"{where}:{id}", out var r) ? Results.Text(string.Join('\n', r.Lines.TakeLast(200))) : Results.NotFound());
 
@@ -327,6 +381,137 @@ if (!remote)
 // THE PERSON'S MMM USER (MmmAccount.cs, 2026-11-26): Thalia keeps the person's Account of the MMM world and registers or enters for it.
 UserProfile.Map(app, thaliaData);                                   // the person registers once, with Thalia; the Apps obtain it from Thalia
 MmmAccount.Map(app, thaliaData, mmmJoin, autoEnter: true);        // every Thalia enters the MMM by itself at start (2026-11-26: no MMM tile)
+if (account is not null)
+{
+    account.SignedOut = () => { foreach (var key in running.Keys) if (running.TryRemove(key, out var r)) r.Stop("signed out"); };
+    account.Map(app); _ = Task.Run(account.SignInFromProfileAsync);
+    // N-74: a session that ends (12 hours, or the Service restarted) is renewed by Thalia itself
+    _ = Task.Run(() => account.WatchAsync(app.Lifetime.ApplicationStopping));
+}
+
+// ---- THE MMM CONFERENCE: ONE AT A TIME (N-73), AND ASKED BY MPAI AS A SERVICE FOR A PERSON OF THE DISTRIBUTED THALIA (N-72, night 2026-12-04) --------------------------------------
+// The conference is the run "local:TEC" of this Thalia (Run-Meeting.ps1 -Stay). When the world is up the script writes conference-now.json (-Outcome): its address, its end, its chair,
+// who is invited and - asked by the Service - the invitations composed, which the Service sends from its mailbox. This Thalia is not opened to the network: the Service of this
+// machine asks it over loopback, with the key written in service-link.json at each start (the Service reads it there); nobody else is answered.
+var serviceKey = Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
+if (!remote)
+{
+    try
+    {
+        Directory.CreateDirectory(thaliaData);
+        var linkUrl = (builder.Configuration["Urls"] ?? "http://localhost:5199").Split(';')[0].Replace("://+", "://localhost").Replace("://*", "://localhost").Replace("://0.0.0.0", "://localhost").TrimEnd('/') + "/";
+        File.WriteAllText(Path.Combine(thaliaData, "service-link.json"), new JsonObject { ["Url"] = linkUrl, ["Key"] = serviceKey }.ToJsonString());
+    }
+    catch (Exception e) { Console.WriteLine($"  service-link.json not written ({e.Message}): MPAI as a Service cannot ask this Thalia for a conference"); }
+
+    app.MapMethods("/api/service/conference", new[] { "GET", "POST", "DELETE" }, async (HttpContext ctx) =>
+    {
+        var from = ctx.Connection.RemoteIpAddress;
+        if (from is null || !IPAddress.IsLoopback(from) || !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                System.Text.Encoding.UTF8.GetBytes(ctx.Request.Headers["MPAI-Thalia-Key"].ToString()), System.Text.Encoding.UTF8.GetBytes(serviceKey)))
+            return Results.Json(new JsonObject { ["Message"] = "Not asked by the MPAI as a Service of this machine." }, statusCode: 403);
+        JsonObject given = new();
+        if (ctx.Request.ContentLength is > 0) { try { given = await JsonNode.ParseAsync(ctx.Request.Body) as JsonObject ?? new JsonObject(); } catch { } }
+        string G(string n) => ((string?)given[n] ?? "").Trim();
+        switch (ctx.Request.Method)
+        {
+            case "GET":
+                return Results.Json(await ConferenceNowAsync(withMails: true));
+            case "DELETE":
+            {
+                var now = await ConferenceNowAsync(withMails: false);
+                if ((string?)now["State"] is not ("starting" or "running")) return Results.Json(new JsonObject { ["Message"] = "No conference is running." }, statusCode: 404);
+                if (!string.Equals((string?)now["ChairEmail"], G("ChairEmail"), StringComparison.OrdinalIgnoreCase))
+                    return Results.Json(new JsonObject { ["Message"] = "Only its chair ends the conference." }, statusCode: 403);
+                if (running.TryRemove("local:TEC", out var r)) r.Stop("stopped by its chair");
+                return Results.Json(new JsonObject { ["Ok"] = true, ["Message"] = "The conference is ended." });
+            }
+            default:
+            {
+                if (!System.Text.RegularExpressions.Regex.IsMatch(G("ChairEmail"), @"^[\w.+-]+@[\w.-]+\.\w+$")) return Results.Json(new JsonObject { ["Message"] = "The Service gave no chair." }, statusCode: 400);
+                var given2 = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var k in new[] { "Guests", "Hours", "Mode", "Via" }) if (G(k).Length > 0) given2[k] = G(k);
+                given2["ChairEmail"] = G("ChairEmail"); given2["ChairName"] = G("ChairName");
+                given2["Mail"] = G("Mail") == "none" ? "none" : "file";               // composed here, sent by the Service
+                given2["By"] = "service";
+                var (run, busy) = await StartConferenceAsync(given2);
+                if (run is null) return Results.Json(new JsonObject { ["Message"] = busy }, statusCode: 409);
+                return Results.Json(new JsonObject { ["Ok"] = true, ["Message"] = "OK: the Thalia of the desktop is creating the conference; the guests are emailed when the world is up." });
+            }
+        }
+    });
+}
+
+// THE CONFERENCE NOW: none, starting, running, failed or ended; its chair, its end, its address and who is invited. A meeting started outside Thalia (MMM meeting.bat) is running too:
+// its chair and end are those of the meeting's settings.
+async Task<JsonObject> ConferenceNowAsync(bool withMails)
+{
+    JsonObject? outcome = null;
+    running.TryGetValue("local:TEC", out var run);
+    try { if (File.Exists(outcomeFile) && (run is null || File.GetLastWriteTimeUtc(outcomeFile) >= run.Started)) outcome = JsonNode.Parse(File.ReadAllText(outcomeFile)) as JsonObject; } catch { }
+    var worldUp = await PortOpenAsync(7099);
+    string state;
+    if (run is not null && run.Phase.StartsWith("failed", StringComparison.Ordinal)) state = "failed";
+    else if (run is not null && run.Alive) state = run.Phase == "running" ? (worldUp ? "running" : "ended") : "starting";
+    else if (worldUp) state = "running";
+    else state = run is null ? "none" : "ended";
+    var now = new JsonObject { ["State"] = state, ["Phase"] = run?.Phase };
+    if (state is "starting" or "running")
+    {
+        now["ChairName"] = run?.Given.GetValueOrDefault("ChairName") is { Length: > 0 } cn ? cn : (string?)outcome?["Chair"];
+        now["ChairEmail"] = run?.Given.GetValueOrDefault("ChairEmail") is { Length: > 0 } ce ? ce : (string?)outcome?["ChairEmail"];
+        now["Until"] = (string?)outcome?["Until"] ?? run?.Given.GetValueOrDefault("Until");
+        now["Address"] = (string?)outcome?["Address"];
+        now["Invited"] = outcome?["Invited"]?.DeepClone();
+        now["Outside"] = run is null;
+        if (run is null)                                          // started outside Thalia: what the meeting's settings say
+        {
+            try
+            {
+                var s = JsonNode.Parse(File.ReadAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MMM", "MI1-world", "meeting-settings.json")));
+                now["ChairName"] ??= (string?)s?["Chair"];
+                now["Until"] ??= (string?)s?["Until"] is { Length: > 0 } u ? u : null;
+            }
+            catch { }
+        }
+        if (withMails && state == "running" && outcome?["Mails"] is JsonArray mails) now["Mails"] = mails.DeepClone();
+    }
+    return now;
+}
+
+// ONE CONFERENCE AT A TIME (N-73): a second one is not created; the answer says who convened the one that runs and until when.
+async Task<(Run? Run, string Busy)> StartConferenceAsync(Dictionary<string, string> given)
+{
+    var now = await ConferenceNowAsync(withMails: false);
+    if ((string?)now["State"] is "starting" or "running") return (null, ConferenceBusy(now));
+    var run = new Run("local:TEC", "TEC", "local");
+    foreach (var (k, v) in given) run.Given[k] = v;
+    // the chair of a conference this Thalia's own person creates: that person, as registered with Thalia
+    if (!run.Given.ContainsKey("ChairEmail"))
+    {
+        var p = UserProfile.Read(thaliaData);
+        run.Given["ChairEmail"] = ((string?)p["email"] ?? "").Trim();
+        run.Given["ChairName"] = PersonName();
+    }
+    if (run.Given.TryGetValue("Hours", out var h) && double.TryParse(h, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var hours) && hours is > 0 and <= 24)
+        run.Given["Until"] = DateTime.Now.AddHours(hours).ToString("HH:mm");
+    try { File.Delete(outcomeFile); } catch { }
+    if (!running.TryAdd(run.Key, run))
+    {
+        if (running.TryGetValue(run.Key, out var old) && !old.Alive) { running[run.Key] = run; }
+        else return (null, ConferenceBusy(await ConferenceNowAsync(withMails: false)));
+    }
+    _ = Task.Run(() => StartAsync(run));
+    return (run, "");
+}
+
+static string ConferenceBusy(JsonObject now)
+{
+    var who = (string?)now["ChairName"] is { Length: > 0 } n ? n : (string?)now["ChairEmail"] is { Length: > 0 } e ? e : null;
+    var until = (string?)now["Until"] is { Length: > 0 } u ? $" until {u}" : "";
+    var outside = (bool?)now["Outside"] == true ? " (started outside Thalia)" : "";
+    return $"A conference is already running{outside}{(who is null ? "" : $", convened by {who}")}{until}. Only one conference at a time: no other was created.";
+}
 
 app.MapGet("/api/settings", () => Results.Json(new JsonObject
 {
@@ -400,7 +585,7 @@ app.Lifetime.ApplicationStopping.Register(() => { foreach (var r in running.Valu
 if (!remote && builder.Configuration["NoWindows"] != "true")
 {
     var demo = thaliaData.TrimEnd('\\', '/').EndsWith("Thalia-demo", StringComparison.OrdinalIgnoreCase);
-    ThaliaWindow.Keep(Path.Combine(app.Environment.WebRootPath, "thalia.ico"), $"\"{Path.Combine(root, "AllApps", "THL", demo ? "Thalia-demo.bat" : "Thalia.bat")}\"",
+    ThaliaWindow.Keep(Path.Combine(app.Environment.WebRootPath, "thalia.ico"), $"\"{Path.Combine(root, "AllApps", "THL", demo ? "Thalia-demo.bat" : "Thalia-server.bat")}\"",
                       () => app.Lifetime.ApplicationStopping.IsCancellationRequested);
 }
 
@@ -417,6 +602,8 @@ async Task StartAsync(Run run)
 {
     try
     {
+        // THE MMM CONFERENCE OF MPAI AS A SERVICE (N-72): asked of the Service, which has the Thalia of its desktop create it; nothing runs here
+        if (run.Where == "mas" && run.App == "TEC") { await ServiceConferenceAsync(run); return; }
         // AN APP WITH ITS OWN CONTROLLER AND CLIENT (OwnClients.cs, N-49): started as its launcher of AllApps starts it, on a port Thalia chooses.
         if (!remote && run.Where == "local" && OwnClients.Of(run.App, root) is { } own) { await StartOwnAsync(run, own); return; }
         // An App of the MPAI as a Service instance that needs its own window (ASM, CAS, CPS, TMA: the browser client has not the devices they use): the window is started on this machine and told where
@@ -460,6 +647,7 @@ async Task StartAsync(Run run)
         var hostEnv = new Dictionary<string, string>();
         if (!remote) hostEnv["ASPNETCORE_ENVIRONMENT"] = "Development";
         if (!string.IsNullOrEmpty(masToken) && run.Where == "mas") hostEnv["MPAI_MAS_TOKEN"] = masToken;   // the client adds it to what it passes to the Service
+        if (account is not null && run.Where == "mas") hostEnv["MPAI_MAS_SESSION_FILE"] = account.SessionFile;   // N-74: and the session of the person signed in (MPAI-Session)
         var host = run.Spawn("client", hostFile, $"{hostArgs}--Service {service} --Urls {scheme}://localhost:{hostPort}", hostProject, hostEnv);
         if (!await run.WaitForAsync(host, "Now listening on", TimeSpan.FromMinutes(2)))
             throw new InvalidOperationException("the App's client did not come up: " + run.LastLine(host));
@@ -564,7 +752,20 @@ string MeetingArgs(Run run)
 {
     string Safe(string s) => new string(s.Where(ch => char.IsLetterOrDigit(ch) || ch is ' ' or ',' or '@' or '.' or '-' or '_' or '=').ToArray());
     var a = new List<string>();
-    try { var p = UserProfile.Read(thaliaData); var first = new string(((string?)p["first"] ?? "").Normalize(System.Text.NormalizationForm.FormD).Where(char.IsLetter).ToArray()); if (first.Length > 0) a.Add($"-Chair {first}"); } catch { }
+    // WHOEVER CREATES THE MEETING (2026-12-03): the chair is that person - its email and name as registered with Thalia, not those of the last meeting; the invitations are signed so.
+    // N-72 (2026-12-04): the person may be one of the distributed Thalia, signed in to MPAI as a Service: the run says who (ChairEmail, ChairName - StartConferenceAsync).
+    string Letters(string s) => new(s.Normalize(System.Text.NormalizationForm.FormD).Where(char.IsLetter).ToArray());
+    var chairEmail = run.Given.GetValueOrDefault("ChairEmail") ?? "";
+    var chairName = run.Given.GetValueOrDefault("ChairName") ?? "";
+    if (run.Given.GetValueOrDefault("By") != "service")
+        try { var p = UserProfile.Read(thaliaData); if (chairEmail.Length == 0) chairEmail = ((string?)p["email"] ?? "").Trim(); if (chairName.Length == 0) chairName = PersonName(); } catch { }
+    var first = Letters(chairName.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "");
+    if (first.Length == 0) first = Letters(chairEmail.Split('@')[0]);
+    if (first.Length > 0) a.Add($"-Chair {first}");
+    if (System.Text.RegularExpressions.Regex.IsMatch(chairEmail, @"^[\w.+-]+@[\w.-]+\.\w+$")) a.Add($"-ChairEmail \"{chairEmail}\"");
+    if (Safe(chairName).Trim() is { Length: > 0 } name) a.Add($"-ChairName \"{name}\"");
+    // what Thalia shows and passes on when the world is up: the address, the end, the invited - and the invitations composed, for the Service to send (-Mail file)
+    a.Add($"-Outcome \"{outcomeFile}\"");
     if (run.Given.TryGetValue("Guests", out var g) && Safe(g).Trim() is { Length: > 0 } guests) a.Add($"-Guests \"{guests}\"");
     if (run.Given.TryGetValue("Hours", out var h) && double.TryParse(h, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var hours) && hours is > 0 and <= 24) a.Add($"-Hours {hours.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
     if (run.Given.TryGetValue("Mode", out var m)) a.Add(m == "written" ? "-Written" : "-Spoken");
@@ -572,8 +773,72 @@ string MeetingArgs(Run run)
     if (run.Given.TryGetValue("Via", out var via) && via is "tailscale" or "cloudflare" or "direct") a.Add($"-Via {via}");
     // Over Cloudflare the guests have no Tailscale and the chair may have none: no join page (it is a Tailscale Funnel; asking Funnel could wait for the Tailscale console) - the address is sent by the chair (2026-12-02).
     if (run.Given.TryGetValue("Via", out var viaCf) && viaCf is "cloudflare" or "direct") a.Add("-Join none");
+    // THE INVITATIONS (2026-12-03): sent to the guests when the chair creates the meeting; none only if the User said so, or if nothing was asked (nothing is sent unasked).
+    // N-72: "file" - asked by MPAI as a Service: composed, not sent here (the Service sends them from its mailbox, not this PC's Outlook)
+    a.Add(run.Given.TryGetValue("Mail", out var mail) && mail is "send" or "file" ? $"-Mail {mail}" : "-Mail none");
     return string.Join(" ", a);
 }
+
+// THE MMM CONFERENCE ASKED OF MPAI AS A SERVICE (N-72): the request with the person's session; the Service answers OK (or why not) at once, then the run follows the conference
+// at the desktop: starting, running (its address, who was emailed), ended. The chair is the person signed in.
+async Task ServiceConferenceAsync(Run run)
+{
+    if (account?.Session is not { } session) throw new InvalidOperationException("sign in with your email and password first: the chair is the person signed in");
+    run.Phase = "asking MPAI as a Service";
+    var request = new JsonObject { ["Name"] = PersonName() };
+    foreach (var k in new[] { "Guests", "Hours", "Mode", "Via", "Mail" }) if (run.Given.TryGetValue(k, out var v)) request[k] = v;
+    var (status, body) = await AskServiceAsync(HttpMethod.Post, request, session);
+    if (status != 200) throw new InvalidOperationException((string?)body["Message"] ?? $"the Service answered {status}");
+    run.Lines.Enqueue("[conference] " + ((string?)body["Message"] ?? "OK"));
+    run.Phase = "the desktop is creating the conference (the world takes a few minutes)";
+    var said = new HashSet<string>();
+    void Say(string line) { if (said.Add(line)) run.Lines.Enqueue("[conference] " + line); }
+    var quiet = 0;
+    while (!run.Cancelled)
+    {
+        await Task.Delay(TimeSpan.FromSeconds(run.Phase == "running" ? 15 : 3));
+        if (run.Cancelled) return;
+        var (s, now) = await AskServiceAsync(HttpMethod.Get, null, session);
+        if (s == 0 || s >= 500) { if (++quiet >= 20) { run.Stop("MPAI as a Service no longer answers: " + ((string?)now["Message"] ?? "")); return; } continue; }
+        quiet = 0;
+        var state = (string?)now["State"];
+        if (state is "failed") { run.Phase = "failed: the desktop could not create the conference: " + ((string?)now["Phase"] ?? ""); run.Stop(null); return; }
+        if (state is "none" or "ended" || (state == "running" && (bool?)now["Yours"] == false)) { run.Stop("ended"); return; }
+        if ((string?)now["Address"] is { Length: > 0 } address)
+        {
+            Say($"the address, the same for everybody: {address}");
+            run.Url = address;
+            if ((string?)now["Until"] is { Length: > 0 } until) Say($"until {until}");
+        }
+        if (now["Mailed"] is JsonArray mailed && mailed.Count > 0) run.Note = "Emailed by MPAI as a Service: " + string.Join(", ", mailed.Select(m => (string?)m));
+        if ((string?)now["MailProblem"] is { Length: > 0 } problem) run.Note = (run.Note is null ? "" : run.Note + ". ") + problem;
+        if (state == "running" && run.Url is not null) run.Phase = "running";
+    }
+}
+
+async Task<(int Status, JsonObject Body)> AskServiceAsync(HttpMethod method, JsonObject? given, string session)
+{
+    using var request = new HttpRequestMessage(method, new Uri(masUrl, "MPAI/AIFU/Conference"));
+    request.Headers.Add("MPAI-Session", session);
+    if (given is not null) request.Content = new StringContent(given.ToJsonString(), System.Text.Encoding.UTF8, "application/json");
+    try
+    {
+        using var answer = await masHttp.SendAsync(request);
+        JsonObject? body = null;
+        try { body = JsonNode.Parse(await answer.Content.ReadAsStringAsync()) as JsonObject; } catch { }
+        // a session the Service no longer knows (12 hours, or the Service restarted): signed in again by the account, then asked once more (N-74)
+        if ((int)answer.StatusCode == 401 && account is not null && given is not null && await account.RenewAsync() is { } renewed && renewed != session)
+            return await AskServiceAsync(method, given, renewed);
+        return ((int)answer.StatusCode, body ?? new JsonObject { ["Message"] = $"MPAI as a Service answered {(int)answer.StatusCode}." });
+    }
+    catch (Exception e) { return (0, new JsonObject { ["Message"] = $"MPAI as a Service ({masUrl.Host}) does not answer: the desktop is off or the Service is not running ({e.GetBaseException().Message.Split('\n')[0]})." }); }
+}
+
+// The email of the person of this Thalia, as registered with it (signed in, for the distributed Thalia)
+string OwnEmail() { if (account?.Email is { } signed) return signed; try { return ((string?)UserProfile.Read(thaliaData)["email"] ?? "").Trim(); } catch { return ""; } }
+
+// A run as the page sees it: with "mine" - whether the person of this Thalia is its chair (the conference's Stop is offered only to its chair, N-73)
+JsonObject RunJson(Run r) { var j = r.Json(); j["mine"] = r.Where == "mas" || r.MineFor(OwnEmail()); return j; }
 
 // THE PERSON, AS REGISTERED WITH THALIA: first and last name (the AVS gives it to the organiser and to the participants; nobody types a name)
 string PersonName()
@@ -770,6 +1035,10 @@ sealed class Run(string key, string app, string where)
     public string Key { get; } = key; public string App { get; } = app; public string Where { get; } = where;
     public volatile string Phase = "starting";
     public volatile string? Url;
+    public volatile string? Note;                // what the App's card says besides its state (N-72: who was emailed)
+    public DateTime Started { get; } = DateTime.UtcNow;
+    // THE CONFERENCE'S CHAIR (N-73): the person whose email convened it; a run with no chair's email is everybody's
+    public bool MineFor(string email) => Given.GetValueOrDefault("ChairEmail") is not { Length: > 0 } chair || string.Equals(chair, email, StringComparison.OrdinalIgnoreCase);
     public volatile bool Paused;
     public Uri? Controller;                     // the local Controller of this App: where Thalia, as a User Agent, asks it to pause and resume
     public bool Cancelled { get; private set; }
@@ -819,7 +1088,9 @@ sealed class Run(string key, string app, string where)
                 if (!keep) try { if (!p.HasExited) p.Kill(entireProcessTree: true); } catch { }
     }
 
-    public JsonObject Json() => new() { ["key"] = Key, ["app"] = App, ["where"] = Where, ["phase"] = Phase, ["url"] = Url, ["controller"] = Controller?.ToString(), ["paused"] = Paused, ["share"] = Share() };
+    public JsonObject Json() => new() { ["key"] = Key, ["app"] = App, ["where"] = Where, ["phase"] = Phase, ["url"] = Url, ["controller"] = Controller?.ToString(), ["paused"] = Paused, ["share"] = Share(),
+                                        ["note"] = Note, ["chair"] = Given.GetValueOrDefault("ChairName") is { Length: > 0 } cn ? cn : Given.GetValueOrDefault("ChairEmail"),
+                                        ["chairEmail"] = Given.GetValueOrDefault("ChairEmail"), ["until"] = Given.GetValueOrDefault("Until") };
 
     // THE ADDRESS FOR THE GUESTS, as the App printed it (TEC: Run-Meeting.ps1 "the address, the same for everybody"): shown on the App's card for the organiser to send
     string? Share()

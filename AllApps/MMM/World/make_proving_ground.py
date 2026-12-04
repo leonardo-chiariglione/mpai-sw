@@ -16,7 +16,7 @@ the time of day, the weather, the grip of the road (Properties of the Proving Gr
   - the Entrance Plaza, at the west end, where Street y=-66 of the city round the Metaverse Square comes in (2026-11-28, M3329: the Proving Ground is part of the street grid;
     before, it was reached through a Gate on the Square).
 
-Axes: x east, y north, z up, metres (AllApps/MMM/AXES.md). The glTF's origin is the centre of the Proving Ground; world.json says where it is in the world (AT).
+Axes: x east, y north, z up, metres (AllApps/MMM/Docs/AXES.md). The glTF's origin is the centre of the Proving Ground; world.json says where it is in the world (AT).
 """
 import json, math, os, random
 

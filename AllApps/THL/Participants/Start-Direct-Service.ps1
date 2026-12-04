@@ -30,7 +30,7 @@ foreach ($p in $base.PSObject.Properties) { if ($p.Name -ne 'WarmUpDirectory') {
 $cfg['ListenUrl']       = "https://0.0.0.0:$Port/"
 $cfg['BearerToken']     = $token
 $cfg['CertificatePath'] = $pfx
-$cfg['Apps']            = @('MTS', 'MCA', 'AMQ', 'NPR', 'AMC', 'ACR', 'MAC', 'TST', 'MQA')
+$cfg['Apps']            = @('MTS', 'MCA', 'AMQ', 'NPR', 'AMC', 'ACR', 'MAC', 'TST', 'MQA', 'TEC')   # TEC: MMM Conference (2026-12-04)
 $cfgFile = Join-Path $dir 'mas-server-direct.json'
 [IO.File]::WriteAllText($cfgFile, ($cfg | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding($false)))
 [IO.File]::WriteAllText((Join-Path $dir 'remote.json'), ([ordered]@{ Service = "https://$($address):$Port/"; Token = $token; Mmm = "https://$($address):$MmmPort/" } | ConvertTo-Json), (New-Object Text.UTF8Encoding($false)))

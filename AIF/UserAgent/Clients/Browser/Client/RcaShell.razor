@@ -1,10 +1,15 @@
 @* THE SHELL. The avatar, what she asks, the App list, the text box with its
    Enter, and Stop - the same things the desktop RCA shows. *@
 
+@if (directApp == "ASM")
+{
+  <Mpai.RcaWeb.Asm.AsmShell />   @* Audio Scene Management has a page of its own (Asm\AsmShell.razor) *@
+}
+else
+{
 <div class="rca">
   <header>
-    <span class="title">MPAI as a Service</span>
-    <span class="service">@AppTitle</span>
+    <span class="title">@(string.IsNullOrEmpty(AppTitle) ? "Apps" : AppTitle)</span>
   </header>
 
   <main>
@@ -222,3 +227,4 @@
 
   <footer>@StatusLine</footer>
 </div>
+}

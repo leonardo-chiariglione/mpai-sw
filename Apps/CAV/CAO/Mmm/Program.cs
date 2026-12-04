@@ -89,6 +89,10 @@ if (Arg(args, "--token", "") is { Length: > 0 } given) token = given;          /
 else
 {
     var reg = await new MmmClient(http, $"{who}-human").PerformAsync("Register", new Complements { With = [profile] });
+    // THE EMAIL IS THE PERSON (N-71, 2026-12-04): the world may take this human by its email under another identifier; the CAV is then the Process of that human
+    if (reg.Response.Complements?.With?.FirstOrDefault()?.GetValue<string>() is { } took && took.StartsWith("Account-", StringComparison.Ordinal) && took.EndsWith("-human", StringComparison.Ordinal)
+        && took["Account-".Length..^"-human".Length] is var person && person != who)
+        cav = $"CAV-{person}";
     if (!reg.Tokens.TryGetValue(cav, out var registered)) { Console.WriteLine($"Register: {reg.Http} {reg.Response.PaStatus?.Detail}"); return 1; }
     token = registered;
 }
@@ -322,16 +326,8 @@ var reading = Task.Run(async () =>
     }
 });
 
-// ---- the moment the taxi sets off with the passenger on board, said as it happens
-var setOff = Task.Run(async () =>
-{
-    while (!moving.IsCancellationRequested)
-    {
-        double speed; lock (sim) speed = sim.EgoSpeed;
-        if (ride.Persona is not null && speed > 1.0) { await Announce($"We are on our way to the {to}."); return; }
-        await Task.Delay(300);
-    }
-});
+// ---- the moment the taxi sets off with the passenger on board: said by the CAV itself (N-70, 2026-12-04). Its Route Selection Planning gives its Domain Knowledge again at each
+// change - the Route Executing, Arrived - and Entity Dialogue Processing says what is new, unasked. This program no longer says "We are on our way" or "We have arrived".
 
 // ---- the CAV: the workflow over its Module, the devices of its User Agent
 var all = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AIMs", "aim-settings.json")))!.AsObject();
@@ -436,7 +432,8 @@ finally
         // the Right for the ride - sets the Persona down on the pavement beside the door.
         await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
         var here = latest ?? Pose(sim);
-        var arrived = new JsonObject { ["Say"] = $"We have arrived{(sim.Path.Length - sim.EgoS < 30 ? $" at the {to}" : "")}. The door is open: you may get out.", ["Arrived"] = true };
+        // the arrival is said by the CAV (N-70); the door is this program's: it says only that
+        var arrived = new JsonObject { ["Say"] = "The door is open: you may get out.", ["Arrived"] = true };
         await ride.Tell(process, passengerUser, arrived);
         Console.WriteLine($"  arrived: the door is open for {passengerUser}");
         for (var i = 0; i < 600 && !ride.Out; i++) { await ride.Read(process); await Task.Delay(200); }

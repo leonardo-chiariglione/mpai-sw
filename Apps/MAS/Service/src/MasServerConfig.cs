@@ -144,6 +144,22 @@ public sealed class MasServerConfig
     // gallery is kept, as a local Service's.
     public bool ForgetOnClose { get; init; }
 
+    // WHAT IS DONE IN A PERSON'S NAME (N-74, 2026-12-04): true - an App's Controller session is made only for a person signed in (header MPAI-Session, Thalia's accounts). Absent or
+    // false: a session given is recorded with the Controller session, and one not given is accepted - the browser clients of the participants' package send none.
+    public bool RequireSession { get; init; }
+
+    // Where the accounts and the private storage are kept (the mailbox settings, mail.json, beside it); by default %LOCALAPPDATA%\MPAI\MASccounts. A Service for tests
+    // names a folder of its own: it then reads no mailbox of the machine and sends nothing.
+    public string? AccountsDirectory { get; init; }
+
+    // The MMM world of this machine (THL Web): the file it writes at each start (by default %LOCALAPPDATA%\MPAI\MMM\service-link.json), and the address under which people's
+    // browsers reach it (by default that of the conference now, else the one on this machine).
+    public string? MmmLinkFile { get; init; }
+    public string? MmmAddress { get; init; }
+
+    // Invited people only (THL Web): a file with one email per line; only they register, sign in and are served. None: everybody.
+    public string? AllowedEmailsFile { get; init; }
+
     // THE FIRST ANSWER WARM (WarmUp.cs). Before accepting anyone, each Module
     // answers a few canned turns, so that loading the language model, starting the
     // voices and the first run of each model happen here and not at a person's

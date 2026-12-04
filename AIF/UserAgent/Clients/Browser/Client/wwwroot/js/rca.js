@@ -30,6 +30,7 @@ window.rca = (() => {
 
   // THE AVATAR: the same message the desktop sends it through WebView2.
   function present(faceDescriptorsJson, speechWavBase64, bodyDescriptorsJson) {
+    if (toThalia({ Kind: 'render', FaceDescriptors: faceDescriptorsJson || null, SpeechWavBase64: speechWavBase64 || '', BodyDescriptors: bodyDescriptorsJson || null })) return;
     const frame = document.getElementById('avatar');
     if (!frame || !frame.contentWindow) return;
     stamp(`present: to the avatar${speechWavBase64 ? ', with speech' : ''}`);
@@ -40,6 +41,7 @@ window.rca = (() => {
 
   // STOP MUST STOP HER: the avatar's page plays her voice through the Units; it is told to be silent.
   function silence() {
+    if (toThalia({ Kind: 'silence' })) return;
     const frame = document.getElementById('avatar');
     if (!frame || !frame.contentWindow) return;
     frame.contentWindow.postMessage({ Kind: 'silence' }, window.location.origin);      // the avatar's page cuts her voice and lets her mouth and body return to rest
@@ -89,5 +91,30 @@ window.rca = (() => {
     if (e && e.requestFullscreen) e.requestFullscreen().catch(err => console.error(err));
   }
 
-  return { unlock, captureSpeech, abandonCapture, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
+  // AUDIO SCENE MANAGEMENT: the sound being played stops; and where a mouse or a finger is on the picture of the scene, in the picture's own units (a pointer pressed stays the picture's).
+  const stopWav = () => U.loudspeaker.stopWav();
+  function svgPoint(id, clientX, clientY, pointerId, type) {
+    const svg = document.getElementById(id), m = svg && svg.getScreenCTM();
+    if (!m) return null;
+    if (type === 'pointerdown') { try { svg.setPointerCapture(pointerId); } catch (e) { } }
+    const p = new DOMPoint(clientX, clientY).matrixTransform(m.inverse());
+    return [p.x, p.y];
+  }
+
+  // IN THALIA, THE LADY IS IN THALIA'S PANE (2026-12-04): shown in Thalia, this page asks for her; where Thalia answers, what she is to say goes to her there, and this page draws no
+  // avatar of its own. Thalia is this web application itself, or Thalia on this machine; nothing else may show this page (Content-Security-Policy).
+  let thalia = null, paneVoice = null, words = null;
+  const trusted = origin => origin === window.location.origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  function toThalia(message) { if (thalia) window.parent.postMessage({ Kind: 'thalia-lady', Message: message }, thalia); return !!thalia; }
+  const sendWords = () => { if (thalia && words) window.parent.postMessage(words, thalia); };
+  function paneWords(heard, answered, voice, canVoice) { words = { Kind: 'thalia-words', Heard: heard, Answered: answered, Voice: voice, CanVoice: canVoice }; sendWords(); }
+  function paneListen(page) { paneVoice = page; }
+  window.addEventListener('message', e => {
+    if (e.source !== window.parent || window.parent === window || !trusted(e.origin) || !e.data) return;
+    if (e.data.Kind === 'thalia-lady-here') { thalia = e.origin; document.body.classList.add('lady-in-pane'); sendWords(); }
+    if (e.data.Kind === 'thalia-voice' && paneVoice) paneVoice.invokeMethodAsync('PaneVoice', !!e.data.On);
+  });
+  if (window.parent !== window) window.parent.postMessage({ Kind: 'thalia-lady-ask' }, '*');      // the question says nothing about the person
+
+  return { paneWords, paneListen, stopWav, svgPoint, unlock, captureSpeech, abandonCapture, captureFrame, abandonFrame, present, playWav, silence, focus, imagePoint, watchVideo, fullScreen, presence, stamp };
 })();

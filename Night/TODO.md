@@ -1299,7 +1299,7 @@ NOTE (night 2026-12-03, 03:30-04:00): DONE but (3) for a sound's loudness and th
 
 
 ### N-70 CAV: the CAV announces the proposed Routes and the trip's state to the passenger without being asked (2026-12-03)
-Status: open
+Status: doing (night 2026-12-04, from 00:35, after N-72..N-75 per the ORDER)
 
 Request (the author, 2026-12-03): the CAV tells the passenger, unasked, the Routes the AMS proposes and the state of the trip (on our way, arrived). No input of its own for CAV data on Entity Dialogue Processing: "if we dont do this we will have zillion connections to EDP" - the AMS's news reaches MMC-EDP as Domain Knowledge (MMC-DKN), a general type.
 - What is there: CAV-RSP already gives its Domain Knowledge again at each change (the Routes proposed, the item "RouteNow"); in Human-CAV Interaction it reaches EDP only through Domain Knowledge Retrieval, and only when the passenger says something.
@@ -1308,8 +1308,14 @@ Request (the author, 2026-12-03): the CAV tells the passenger, unasked, the Rout
 - Web pages (CAV-TEC V2.0 Human-CAV Interaction; MMC V2.5 EDP if its inputs change): prepare them with the change marked in red; the night job does not publish unless the author allows it.
 - Schema and standard changes are reported in the morning; MKG\pending-changes.md: note "(night, N-70)".
 
+Notes (day 2026-12-04, tests run at the author's request; logs in Night\logs-2026-12-04):
+- N-71..N-75: 63 related tests pass, after two fixes (the desktop Thalia's /api/service/conference answered "message" for "Message", so the Service lost its reasons; one test expected 200 for 201). Full Fast run: 1125 passed, 9 failed, 2 skipped (not examined, except that BrowserUnitsOnly's two pages open sound at HEAD too).
+- N-70 NOT done: with the new connection, CaoTests.Step4OneModule, Step5TheOtherCases and CaoWorkflowTests.Step4 fail; the announcements are noisy ("We are now using a new map") and the test takes them for replies.
+- Step4OneModule and Step5TheOtherCases run once more WITHOUT the connection (file restored afterwards): both still fail (arrival answered "No, we are still en route."; the change of Destination while driving does not start). So these failures are not all from N-70; cause not found.
+- TEC added to Start-Direct-Service.ps1 (the direct Service listed no MMM Conference).
+
 ### N-71 MMM: a person is identified by the email, not by the first and last name (2026-12-03)
-Status: open
+Status: doing (night 2026-12-04, from 00:40; N-70 coded, its CAO tests wait for the M3306 run)
 
 Request (the author, 2026-12-03): "there could well be another leonardo chiariglione in the world". The email is the identity (decided 2026-12-02). Today the humanID and the User ID are made from first+last name (MmmAccount.AccountId in AllApps\THL\Core, and the world's web page), so a second person with the same name is taken for the first and asked for that person's password.
 - A person is found by email: registering or entering with an email that has an Account is that Account; another email is another person, whatever the name.
@@ -1318,3 +1324,37 @@ Request (the author, 2026-12-03): "there could well be another leonardo chiarigl
 - The Accounts of the kept world go on working (backup the state folder %LOCALAPPDATA%\MPAI\MMM\MI1-world before the first run); invitations stay by email. A Visitor without an email: as today.
 - Tests (MmmAccountsTests, MmmUsersTests, MmmKeptStateTests): two people of one name with two emails; the same person again; an old Account enters.
 - No change of a schema is expected; report any. MKG\pending-changes.md: note "(night, N-71)".
+
+NOTE FOR THE NIGHT OF 2026-12-04/05: the day session started the HSP fall-detection rerun (Test\FlFall\run-thesis.sh, thesis labelling and joint federation) at 13:50 on 2026-12-04; it needs the processor for about 16 hours. While Test\Results\2026-12-04\fl-fall-thesis\progress.log has no line "erciyes central seed 10 done", do no work that loads the processor (no builds of everything, no test batches, no models): read and write code only.
+
+ORDER FOR THE NIGHT OF 2026-12-03/04 (author, 2026-12-03 about 23:00: "after this, as night work, develop software for Thalia as we have discussed tonight"): N-72, then N-73, N-74, N-75, then the earlier requests. "After this": the day session was still working on the M3306 paper and its tests - if Downloads\M3306-tests-running.txt exists, do no work that loads the processor until it is gone (read and write code meanwhile).
+
+HARD RULE OF THAT NIGHT: D:\AI holds the day's UNCOMMITTED work of 2026-12-03 (a copy: Downloads\AI-uncommitted-2026-12-03.zip). Never run git checkout, restore, reset, stash, clean, merge, pull, switch or rm, never delete or regenerate a file you did not make that night, and edit by changing the lines needed in the file as it now is (never write a file again from an older text).
+
+### N-72 Thalia: the distributed Thalia creates an MMM Conference through MPAI as a Service (2026-12-03)
+Status: doing (night 2026-12-04, from 00:05)
+Request (the author, 2026-12-03): in the distributed (Remote) Thalia the MMM Conference tab asks the Thalia on the desktop to create the conference; the request goes to MPAI as a Service, which hands it to the desktop's Thalia ("OK"); Thalia on the desktop is NOT opened to the network (it answers on localhost only: it fetches the request, or the Service on the same machine passes it over loopback). MMM Conference is also offered by the MPAI Store and by MAS. Whoever creates the conference is its chair and the guests are emailed at once.
+- The Remote Thalia shows MMM Conference, the same form as the desktop (guests, duration, Secretary), and the result (the address, who was emailed).
+- Only a signed-in person: the Service requires MPAI-Session for this request (ServiceAccount.Session); the chair is the session's email, never an email given in the request.
+- One conference at a time: a second request while one runs gets a clear message (do not build several conferences).
+- Desktop off or Thalia not running: a clear message, nothing queued for later.
+- Invitations: sent by the Service's mailbox (SmtpMailSender, mail.json) when there is one, replies to the chair; Outlook stays only for the desktop's own Thalia as today. The author wants the sender experts@mpai.community (a mailbox, not a list): which mailbox is in mail.json is the author's choice.
+- Tests with the outbox sender and test accounts only: never send mail to a person. Do not restart the author's running MAS Service or Thalia. No participants zip.
+Needs: nothing to start. Report what the author must do to try it from the laptop (new package, MAS restart).
+
+### N-73 Thalia: one conference at a time, said clearly on the desktop too (2026-12-03)
+Status: todo
+Request: today a second Run of MMM Conference while one runs silently answers with the running one. Say that a conference is already running, who convened it and until when, and offer to stop it only to its chair. (The author asked whether several at a time is complicated; answered yes; not requested.)
+
+### N-74 Thalia and MAS: sign-in, what is left (2026-12-03)
+Status: doing (night 2026-12-04, from 00:20; N-72 and N-73 coded, their tests wait for the M3306 run)
+Request (decisions of 2026-12-02, the author 2026-12-03 "please implement it"): built and uncommitted today: sign-in in the Remote Profile (AllApps\THL\Core\ServiceAccount.cs), SmtpMailSender, Apps\MAS\Service\Set-Mail.ps1. Left: MAS asks for the session on what is done in a person's name (App routes: only if the browser client of the Apps can carry MPAI-Session - find out; do not break the participants' package without saying so); Thalia signs in again when a session ends (12 h, or the Service restarted); Settings shows what the Service keeps for the person (GET /Private) and deletes it. AllApps\THL\README.md says how sign-in works.
+
+### N-75 thalia.mpai.community: what the desktop needs to answer under that name (2026-12-03)
+Status: done (night 2026-12-04: prepared in Night\N-75-thalia-mpai-community.md; nothing changed outside the repository, nothing downloaded; one defect of the world fixed on the way)
+Request: prepare, change nothing outside the repository: how https on 443 (and 80 for the certificate and the redirect) serves that name on this desktop and routes to MPAI as a Service and the MMM world. The A record is unchanged and still points elsewhere; the router is the author's; any download (certificate client, library) is asked first - write what would be downloaded, from where, how big. Report in the night report.
+Notes (night 2026-12-04):
+- Built: Night\N-75-thalia-mpai-community.md - what is on the desktop now (nothing on 80/443; Tailscale on 8443; the Service on 5105, the world on 7099; no path shared by the two), the plan (one reverse proxy on the LAN address for 80/443 with the Let's Encrypt certificate: /MPAI/* to the Service, the rest - WebSockets too - to the world), its Caddyfile, and what the author does (download, A record, router).
+- Download proposed (not made): Caddy 2.11.9, https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_amd64.zip, about 18.4 MB, Apache-2.0 (size from a summary of the release page: to confirm). Alternative: win-acme 2.4.1 (about 38.2 MB) plus a proxy of our own.
+- Defect found and fixed: the world's /viewer/whoami?user=X named anybody coming from loopback - also people of the internet through a tunnel or proxy of this machine (cloudflared, Tailscale serve, a future Caddy); without Accounts it gave them X's token. Now only a browser of this machine with nothing in between (Identity.Direct). Test: MmmBehindAProxyTests.
+- Must be decided before opening the name: the Service counts wrong passwords by the caller's address; behind a local proxy every caller is 127.0.0.1 (one guesser would make everybody wait). Proposed: ForwardedHeaders from loopback in MasServer. The proxy must strip Tailscale-User-* headers (the world trusts them from loopback).

@@ -188,7 +188,7 @@ public partial class MainWindow : Window
     private const string AvatarModel = "cav-avatar.glb";
 
     private Task SpeakWelcomeAsync() =>
-        SpeakAsync("Welcome to MPAI as a Service. Select an app and enjoy.");
+        SpeakAsync("Welcome. Choose an App.");
 
     // THE LAST THING THE MICROPHONE HEARD, kept as Test/Reports/mic-last.wav (16 kHz, 16 bit, mono) so that what the recogniser was given
     // can be listened to and tried: when a spoken answer is not understood, the first question is whether the audio was any good.
@@ -999,7 +999,7 @@ public partial class MainWindow : Window
                 using var status = new AppDirectory(ServiceUrl, ServiceToken, MasClientIdentity.Id, Collection);
                 var count = await status.ActiveClientsAsync();
                 return count is int n && n > 1
-                    ? MpaiJson.ToJson(BasicTextObject.FromText($"You are the {Ordinal(n)} concurrent user of the MPAI as a Service App."))
+                    ? MpaiJson.ToJson(BasicTextObject.FromText($"You are the {Ordinal(n)} concurrent user."))
                     : null;
             }
 

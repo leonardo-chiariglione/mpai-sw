@@ -28,7 +28,7 @@ on Start:
 
         offer Scene (OSD-BVO-V1.5:1)
         offer UserAudio (OSD-BAO-V1.5:1)
-        offer MachineID (string:1) = "MPAI as a Service"
+        offer MachineID (string:1) = "Conversation About a Scene"
 
         ask   MachinePortableAvatar (PAF-PAV-V1.6)
         present MachinePortableAvatar

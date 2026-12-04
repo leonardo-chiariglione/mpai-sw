@@ -1,0 +1,445 @@
+// THL WEB SHOWS THALIA'S OWN SCREEN (MPAI-THL, 2026-12-04). The four Profiles of Thalia have one interface: the page is AllApps\THL\Core\wwwroot\launcher.html, the one the
+// installed Thalia shows, and it is not copied or redrawn here. THL Web differs in what it offers: the Apps of MPAI as a Service only - no "This machine", no "MPAI Store".
+// This file answers, for a browser on the internet, the requests that page makes of its program. Nothing is kept on this machine for a person: the session, the choices and
+// the person's details are in cookies of the person's browser; the runs are remembered only while this host runs. The accounts are the Service's.
+
+using System.Collections.Concurrent;
+using System.Text;
+using System.Text.Json.Nodes;
+using Microsoft.Extensions.FileProviders;
+
+static class ThlWeb
+{
+    public const string SessionCookie = "thl_session";
+    private static readonly SemaphoreSlim Rendering = new(1, 1);
+    private const string EmailCookie = "thl_email", ProfileCookie = "thl_profile", PrefsCookie = "thl_prefs";
+    // THE APPS OF MPAI AS A SERVICE THAT A BROWSER DOES NOT RUN YET: their client is a window or a program of their own (AllApps\THL\Core\OwnClients.cs). They are in the table, as in
+    // every Thalia, and their card says so. CAO is the CAV taxi: its client is the MMM world, which a browser opens.
+    private static readonly string[] NotYet = ["CAS", "CPS", "CEC", "HCI", "TMA", "ARP", "EES", "EAE", "LTP", "AUA"];
+    private static readonly string[] AlsoListed = [.. NotYet, "CAO"];
+
+    private static readonly string[] PrefKeys = ["season", "side", "welcomeHidden", "micLabel", "camLabel", "screenLabel"];
+
+    private sealed class Person
+    {
+        public string? Email;                                                  // whose session this is, as the Service says
+        public ConcurrentDictionary<string, string?> Runs { get; } = new();    // App -> null while it runs, or why it did not start
+        public DateTime Seen = DateTime.MinValue;                             // when the Service last accepted the session
+        public (DateTime At, int Status, JsonObject Body) Conference;
+    }
+    private static readonly ConcurrentDictionary<string, Person> People = new();
+
+    // A request that changes something, made with the cookie, is answered only if it comes from this site's own pages.
+    public static bool FromThisSite(HttpRequest req) =>
+        HttpMethods.IsGet(req.Method) || HttpMethods.IsHead(req.Method) || req.Headers.Origin.ToString() is not { Length: > 0 } origin ||
+        (Uri.TryCreate(origin, UriKind.Absolute, out var o) && string.Equals(o.Authority, req.Host.Value, StringComparison.OrdinalIgnoreCase));
+
+    public static void Map(WebApplication app, string root, HttpClient service, string? serviceToken)
+    {
+        var screen = Path.Combine(root, "AllApps", "THL", "Core", "wwwroot");
+        var seasons = Path.Combine(root, "Access", "THL", "seasons");
+        app.UseStaticFiles(new StaticFileOptions { FileProvider = new PhysicalFileProvider(screen) });
+        if (Directory.Exists(seasons))
+            app.UseStaticFiles(new StaticFileOptions { FileProvider = new PhysicalFileProvider(seasons), RequestPath = "/seasons" });
+        app.Use(async (ctx, next) =>
+        {
+            if (ctx.Request.Path.StartsWithSegments("/api") && !FromThisSite(ctx.Request)) { ctx.Response.StatusCode = 403; return; }
+            if (ctx.Request.Path.StartsWithSegments("/api")) ctx.Response.Headers.CacheControl = "no-store";
+            await next();
+        });
+
+        app.MapGet("/", (HttpContext ctx) => { ctx.Response.Headers.CacheControl = "no-store"; return Results.File(Path.Combine(screen, "launcher.html"), "text/html; charset=utf-8"); });
+        app.MapGet("/mpai-units.js", (HttpContext ctx) =>
+        {
+            var inRepository = Path.Combine(root, "AIF", "UserAgent", "PhysicalLayer", "Browser", "mpai-units.js");
+            var file = File.Exists(inRepository) ? inRepository : Path.Combine(AppContext.BaseDirectory, "units", "mpai-units.js");
+            ctx.Response.Headers.CacheControl = "no-store";
+            return File.Exists(file) ? Results.File(file, "text/javascript") : Results.NotFound();
+        });
+
+        // ---- the Service ----------------------------------------------------------------------------------------------------------------------------
+        async Task<(int Status, JsonNode? Body)> Ask(HttpContext ctx, HttpMethod method, string route, JsonObject? given = null, string? session = null)
+        {
+            using var request = new HttpRequestMessage(method, "MPAI/AIFU/" + route);
+            if (given is not null) request.Content = new StringContent(given.ToJsonString(), Encoding.UTF8, "application/json");
+            else if (method == HttpMethod.Post) request.Content = new ByteArrayContent([]);
+            if (session is not null) request.Headers.TryAddWithoutValidation("MPAI-Session", session);
+            if (serviceToken is not null) request.Headers.TryAddWithoutValidation("Authorization", "Bearer " + serviceToken);
+            if (Caller(ctx) is { } caller) request.Headers.TryAddWithoutValidation("X-Forwarded-For", caller);   // who asks: the Service counts wrong passwords by the guesser
+            try
+            {
+                using var answer = await service.SendAsync(request);
+                JsonNode? body = null;
+                try { body = JsonNode.Parse(await answer.Content.ReadAsStringAsync()); } catch (System.Text.Json.JsonException) { }
+                return ((int)answer.StatusCode, body);
+            }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { return (0, null); }
+        }
+        static string Said((int Status, JsonNode? Body) r, string otherwise) =>
+            r.Status == 0 ? "The service does not answer now: try again in a few minutes." : (string?)(r.Body as JsonObject)?["Message"] ?? otherwise;
+
+        // ---- the person -----------------------------------------------------------------------------------------------------------------------------
+        static string? Session(HttpContext ctx) => ctx.Request.Cookies[SessionCookie] is { Length: > 0 } t ? t : null;
+        static CookieOptions Kept(bool secret = true, bool lasting = true) => new()
+            { HttpOnly = secret, Secure = true, SameSite = SameSiteMode.Strict, Path = "/", IsEssential = true, Expires = lasting ? DateTimeOffset.UtcNow.AddYears(1) : null };
+        static void Forget(HttpContext ctx)
+        {
+            if (Session(ctx) is { } t) People.TryRemove(t, out _);
+            ctx.Response.Cookies.Delete(SessionCookie, Kept(lasting: false));
+        }
+        // The session of a request, if the Service still accepts it (asked again after a minute). A Service that does not answer leaves it alone.
+        async Task<(string Token, Person Person)?> SignedIn(HttpContext ctx)
+        {
+            if (Session(ctx) is not { } token) return null;
+            var person = People.GetOrAdd(token, _ => new Person());
+            if (DateTime.UtcNow - person.Seen > TimeSpan.FromMinutes(1))
+            {
+                var r = await Ask(ctx, HttpMethod.Get, "Private", session: token);
+                if (r.Status == 401) { Forget(ctx); return null; }
+                if (r.Status == 200) { person.Seen = DateTime.UtcNow; person.Email = (string?)(r.Body as JsonObject)?["Email"] ?? person.Email; }
+            }
+            return (token, person);
+        }
+        static JsonObject Cookie(HttpContext ctx, string name)
+        {
+            try { return ctx.Request.Cookies[name] is { Length: > 0 } text ? JsonNode.Parse(text) as JsonObject ?? new JsonObject() : new JsonObject(); }
+            catch (System.Text.Json.JsonException) { return new JsonObject(); }
+        }
+        static async Task<JsonObject> Given(HttpContext ctx)
+        {
+            if (!ctx.Request.HasJsonContentType()) return new JsonObject();
+            try { return await JsonNode.ParseAsync(ctx.Request.Body) as JsonObject ?? new JsonObject(); }
+            catch (System.Text.Json.JsonException) { return new JsonObject(); }
+        }
+        // the details the person registered with Thalia, in this browser; those of another person who used the browser are not given
+        static JsonObject ProfileOf(HttpContext ctx)
+        {
+            var email = ctx.Request.Cookies[EmailCookie] ?? "";
+            var p = Cookie(ctx, ProfileCookie);
+            if (!string.Equals((string?)p["email"], email, StringComparison.OrdinalIgnoreCase)) p = new JsonObject { ["email"] = email };
+            return p;
+        }
+        static bool Registered(JsonObject p) => (string?)p["first"] is { Length: > 0 } && (string?)p["last"] is { Length: > 0 };
+
+        // ---- the Apps of MPAI as a Service, as their folders describe them ------------------------------------------------------------------------------
+        var described = new ConcurrentDictionary<string, JsonObject>();
+        JsonObject Described(string id) => described.GetOrAdd(id, key =>
+        {
+            var apps = Path.Combine(root, "Apps");
+            if (key.Length == 0 || !key.All(char.IsLetterOrDigit) || !Directory.Exists(apps)) return new JsonObject();
+            foreach (var folder in Directory.GetDirectories(apps))
+            {
+                var file = Path.Combine(folder, key, "app.json");
+                if (File.Exists(file)) try { return JsonNode.Parse(File.ReadAllText(file)) as JsonObject ?? new JsonObject(); } catch (System.Text.Json.JsonException) { }
+            }
+            return new JsonObject();
+        });
+
+        // ---- the MMM Conference (the desktop of MPAI as a Service creates it) --------------------------------------------------------------------------
+        async Task<(int Status, JsonObject Body)> Conference(HttpContext ctx, string token, Person person)
+        {
+            if (DateTime.UtcNow - person.Conference.At < TimeSpan.FromSeconds(5)) return (person.Conference.Status, person.Conference.Body);
+            var r = await Ask(ctx, HttpMethod.Get, "Conference", session: token);
+            person.Conference = (DateTime.UtcNow, r.Status, r.Body as JsonObject ?? new JsonObject());
+            return (person.Conference.Status, person.Conference.Body);
+        }
+        static JsonObject RunJson(string id, string phase, string? url) => new() { ["key"] = "mas:" + id, ["app"] = id, ["where"] = "mas", ["phase"] = phase, ["url"] = url, ["paused"] = false, ["mine"] = true };
+        async Task<JsonArray> Runs(HttpContext ctx, string token, Person person, bool conference)
+        {
+            var runs = new JsonArray();
+            foreach (var (id, failed) in person.Runs)
+                if (id != "TEC") runs.Add((JsonNode)RunJson(id, failed ?? "running", failed is null ? "/app/" + Uri.EscapeDataString(id) : null));
+            if (!conference) return runs;
+            var (status, now) = await Conference(ctx, token, person);
+            var state = status == 200 ? (string?)now["State"] : null;
+            if (state is "starting" or "running")
+            {
+                var run = RunJson("TEC", state == "running" ? "running" : "the conference is being created (the world takes a few minutes)", null);
+                run["mine"] = (bool?)now["Yours"] == true;
+                run["chair"] = (string?)now["ChairName"] is { Length: > 0 } n ? n : (string?)now["ChairEmail"];
+                run["until"] = (string?)now["Until"];
+                run["share"] = (string?)now["Address"];
+                var note = (now["Mailed"] as JsonArray) is { Count: > 0 } m ? "Emailed by MPAI as a Service: " + string.Join(", ", m.Select(x => (string?)x)) : "";
+                if ((string?)now["MailProblem"] is { Length: > 0 } problem) note = note.Length > 0 ? note + ". " + problem : problem;
+                if (note.Length > 0) run["note"] = note;
+                runs.Add((JsonNode)run);
+            }
+            else if (person.Runs.TryGetValue("TEC", out var why) && why is not null) runs.Add((JsonNode)RunJson("TEC", why, null));
+            return runs;
+        }
+
+        // ---- what the page asks ------------------------------------------------------------------------------------------------------------------------
+        app.MapGet("/api/catalogue", async Task<IResult> (HttpContext ctx) =>
+        {
+            var who = await SignedIn(ctx);
+            var items = new JsonArray();
+            var running = new JsonArray();
+            string? problem = null;
+            if (who is { } w)
+            {
+                var r = await Ask(ctx, HttpMethod.Get, "Apps", session: w.Token);
+                if (r.Status == 200 && r.Body is JsonArray list)
+                {
+                    foreach (var a in list.OfType<JsonObject>())
+                    {
+                        if ((string?)a["id"] is not { } id) continue;
+                        var d = Described(id);
+                        items.Add((JsonNode)new JsonObject
+                        {
+                            ["id"] = id, ["name"] = (string?)a["name"] ?? id, ["description"] = (string?)a["description"] ?? "", ["where"] = "mas",
+                            ["module"] = (string?)d["Module"], ["icon"] = "/api/icon/mas/" + Uri.EscapeDataString(id), ["warning"] = (string?)d["Warning"]
+                        });
+                    }
+                    foreach (var id in AlsoListed)
+                    {
+                        if (items.Any(i => (string?)i!["id"] == id) || Described(id) is not { Count: > 0 } d) continue;
+                        items.Add((JsonNode)new JsonObject
+                        {
+                            ["id"] = id, ["name"] = (string?)d["Name"] ?? id, ["description"] = (string?)d["Description"] ?? "", ["where"] = "mas",
+                            ["module"] = (string?)d["Module"], ["icon"] = "/api/icon/mas/" + id, ["warning"] = (string?)d["Warning"]
+                        });
+                    }
+                    foreach (var item in items.OfType<JsonObject>())
+                        if (NotYet.Contains((string?)item["id"])) item["notInBrowser"] = true;
+                    running = await Runs(ctx, w.Token, w.Person, items.Any(i => (string?)i!["id"] == "TEC"));
+                }
+                else problem = "MPAI as a Service does not answer now: its Apps appear here in a few minutes.";
+            }
+            return Results.Json(new JsonObject
+            {
+                ["machine"] = new JsonObject { ["os"] = "", ["arch"] = "", ["gpu"] = "" },
+                ["profile"] = "remote", ["web"] = true,
+                ["account"] = new JsonObject { ["required"] = true, ["signedIn"] = who is not null, ["email"] = ctx.Request.Cookies[EmailCookie] ?? "" },
+                ["mas"] = $"https://{ctx.Request.Host.Host}/", ["masProblem"] = problem, ["apps"] = items, ["running"] = running
+            });
+        });
+
+        app.MapGet("/api/icon/mas/{id}", async (string id) =>
+        {
+            // an App the Service does not offer to browsers: its picture from its folder
+            if (AlsoListed.Contains(id) && (string?)Described(id)["Icon"] is { Length: > 0 } picture && Directory.GetDirectories(Path.Combine(root, "Apps"))
+                    .Select(f => Path.Combine(f, id, Path.GetFileName(picture))).FirstOrDefault(File.Exists) is { } file)
+                return Results.File(file, file.EndsWith(".svg", StringComparison.OrdinalIgnoreCase) ? "image/svg+xml" : "image/png");
+            try
+            {
+                using var r = await service.GetAsync($"MPAI/AIFU/Apps/{Uri.EscapeDataString(id)}/Icon");
+                return r.IsSuccessStatusCode ? Results.File(await r.Content.ReadAsByteArrayAsync(), r.Content.Headers.ContentType?.ToString() ?? "image/svg+xml") : Results.NotFound();
+            }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { return Results.NotFound(); }
+        });
+
+        app.MapGet("/api/appinfo/{id}", (string id) =>
+        {
+            var d = Described(id);
+            return Results.Json(new JsonObject
+            {
+                ["id"] = id, ["name"] = (string?)d["Name"], ["whatItDoes"] = (string?)d["WhatItDoes"] ?? (string?)d["Description"],
+                ["manual"] = d["Manual"]?.DeepClone(), ["warning"] = (string?)d["Warning"]
+            });
+        });
+
+        app.MapGet("/api/runs", async Task<IResult> (HttpContext ctx) =>
+            Results.Json(await SignedIn(ctx) is { } w ? await Runs(ctx, w.Token, w.Person, true) : new JsonArray()));
+
+        // THE SCENE AS THE USER HEARS IT (ASM): the page gives the Audio Scene Descriptors the Module gave; the host renders them (Steam Audio) and gives the WAV, which the browser plays.
+        // Nothing is kept. Only for a person signed in; one rendering at a time.
+        app.MapPost("/api/asm/render", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
+            if (await SignedIn(ctx) is null) return Results.Text("Sign in with your email and password first.", statusCode: 401);
+            if (ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit) limit.MaxRequestBodySize = 200_000_000;
+            var scene = await new StreamReader(ctx.Request.Body, Encoding.UTF8).ReadToEndAsync();
+            await Rendering.WaitAsync(ctx.RequestAborted);
+            try
+            {
+                var wav = await Task.Run(() => new Mpai.SpatialAudio.AudioRendering(AppContext.BaseDirectory).Render(scene).Data);
+                return wav is { Length: > 0 } ? Results.Bytes(wav, "audio/wav") : Results.Text("The scene gave no sound.", statusCode: 422);
+            }
+            catch (Exception e) { Console.WriteLine("[ASM] a scene was not rendered: " + e.Message); return Results.Text("The scene could not be rendered.", statusCode: 422); }
+            finally { Rendering.Release(); }
+        });
+
+        // THE SCENES A PERSON SAVED IN ASM, each with the names of what is in it: what the page of ASM keeps for itself, as the window of ASM does in a file, so that what was saved is not
+        // deleted at the next start. One file for each person, named by a hash of their email.
+        string? SavedFile(Person person) => person.Email is not { Length: > 0 } email ? null : Path.Combine(root, "Support", "THL-Web", "asm-saved",
+            Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(email.Trim().ToLowerInvariant())))[..24] + ".json");
+
+        app.MapGet("/api/asm/saved", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is not { } w) return Results.StatusCode(401);
+            if (SavedFile(w.Person) is not { } file) return Results.StatusCode(503);      // without knowing whose they are, the page is told nothing - and deletes nothing
+            return Results.Text(File.Exists(file) ? await File.ReadAllTextAsync(file) : "{}", "application/json");
+        });
+
+        app.MapPost("/api/asm/saved", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
+            if (await SignedIn(ctx) is not { } w) return Results.StatusCode(401);
+            var text = await new StreamReader(ctx.Request.Body, Encoding.UTF8).ReadToEndAsync();
+            if (text.Length > 200_000) return Results.StatusCode(413);
+            try { if (JsonNode.Parse(text) is not JsonObject) return Results.BadRequest(); } catch (System.Text.Json.JsonException) { return Results.BadRequest(); }
+            if (SavedFile(w.Person) is not { } file) return Results.StatusCode(503);
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            await File.WriteAllTextAsync(file, text);
+            return Results.Ok();
+        });
+
+        app.MapPost("/api/run/mas/{id}", async (string id, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is not { } w) return Results.Json(new { error = "Sign in with your email and password first." }, statusCode: 401);
+            if (NotYet.Contains(id) || id == "CAO") return Results.BadRequest(new { error = "This App is not working yet in a browser." });
+            if (id != "TEC")
+            {
+                if (!id.All(char.IsLetterOrDigit)) return Results.BadRequest(new { error = "No such App." });
+                w.Person.Runs[id] = null;
+                return Results.Json(RunJson(id, "running", "/app/" + id));
+            }
+            var said = await Given(ctx);
+            var p = ProfileOf(ctx);
+            var request = new JsonObject { ["Name"] = $"{(string?)p["first"]} {(string?)p["last"]}".Trim() };
+            foreach (var k in new[] { "Guests", "Hours", "Mode", "Via", "Mail" }) if (said[k] is JsonValue v) request[k] = v.ToString();
+            var r = await Ask(ctx, HttpMethod.Post, "Conference", request, w.Token);
+            w.Person.Conference = default;
+            if (r.Status == 200) { w.Person.Runs.TryRemove("TEC", out _); return Results.Json(new { ok = true }); }
+            var why = Said(r, "The conference was not created.");
+            if (r.Status == 409) return Results.Json(new { error = why, busy = true }, statusCode: 409);
+            w.Person.Runs["TEC"] = "failed: " + why;
+            return Results.Json(new { error = why }, statusCode: 400);
+        });
+
+        app.MapPost("/api/stop/mas/{id}", async (string id, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is not { } w) return Results.Json(new { error = "Sign in with your email and password first." }, statusCode: 401);
+            if (id == "TEC" && !(w.Person.Runs.TryGetValue("TEC", out var failed) && failed is not null))
+            {
+                var r = await Ask(ctx, HttpMethod.Delete, "Conference", session: w.Token);
+                w.Person.Conference = default;
+                if (r.Status is not (200 or 404)) return Results.Json(new { error = Said(r, "The conference was not ended.") }, statusCode: r.Status == 0 ? 503 : r.Status);
+            }
+            w.Person.Runs.TryRemove(id, out _);
+            return Results.Ok();
+        });
+
+        // the choices of the page (season, side, devices): in the person's browser
+        app.MapGet("/api/prefs", (HttpContext ctx) => Results.Json(Cookie(ctx, PrefsCookie)));
+        app.MapPost("/api/prefs", async Task<IResult> (HttpContext ctx) =>
+        {
+            var change = await Given(ctx);
+            var now = Cookie(ctx, PrefsCookie);
+            foreach (var k in PrefKeys)
+                if (change.ContainsKey(k)) now[k] = change[k] is JsonValue v && v.ToString().Length <= 200 ? v.DeepClone() : null;
+            ctx.Response.Cookies.Append(PrefsCookie, now.ToJsonString(), Kept(secret: false));
+            return Results.Json(now);
+        });
+
+        // ---- the account: the Service's -----------------------------------------------------------------------------------------------------------------
+        async Task<(bool Ok, string Text, int? Wait)> SignIn(HttpContext ctx, string email, string password)
+        {
+            var r = await Ask(ctx, HttpMethod.Post, "Account/Login", new JsonObject { ["Email"] = email, ["Password"] = password });
+            if (r.Status != 200 || (string?)(r.Body as JsonObject)?["Token"] is not { } token)
+                return (false, Said(r, "Not signed in."), (int?)(r.Body as JsonObject)?["WaitSeconds"]);
+            ctx.Response.Cookies.Append(SessionCookie, token, Kept(lasting: false));
+            ctx.Response.Cookies.Append(EmailCookie, email.Trim().ToLowerInvariant(), Kept());
+            People[token] = new Person { Seen = DateTime.UtcNow, Email = email.Trim() };
+            return (true, "You are signed in.", null);
+        }
+        app.MapPost("/api/account/{step}", async (string step, HttpContext ctx) =>
+        {
+            if (!ctx.Request.HasJsonContentType()) return Results.BadRequest(new { ok = false, text = "Not a request of Thalia." });
+            var given = await Given(ctx);
+            string F(string n) => ((string?)given[n] ?? "").Trim();
+            var password = (string?)given["Password"] ?? "";
+            switch (step)
+            {
+                case "signin":
+                {
+                    var r = await SignIn(ctx, F("Email"), password);
+                    // THE PASSWORD IS RIGHT, THE EMAIL NEVER PROVED (an account the installed Thalia or the MMM made without a code): the code is sent now, with that same
+                    // password, and the person gives only the code.
+                    if (!r.Ok && r.Text.Contains("not confirmed", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var sent = await Ask(ctx, HttpMethod.Post, "Account/Register", new JsonObject { ["Email"] = F("Email"), ["Password"] = password });
+                        if (sent.Status == 200)
+                            return Results.Json(new { ok = false, next = "confirm", text = "Your password is right. Before the first sign-in here, your email must be proved once: a code was sent to it." });
+                        return Results.Json(new { ok = false, text = Said(sent, r.Text) });
+                    }
+                    return Results.Json(new { ok = r.Ok, text = r.Text, wait = r.Wait });
+                }
+                case "signout":
+                    if (Session(ctx) is { } t) await Ask(ctx, HttpMethod.Post, "Account/Logout", new JsonObject(), t);
+                    Forget(ctx);
+                    return Results.Json(new { ok = true, text = "You are signed out." });
+                case "forget":
+                {
+                    var appName = F("App"); var key = F("Key");
+                    if (appName.Length == 0 || appName.Contains('/') || key.Contains('/') || appName.Contains('.') && appName.Trim('.').Length == 0) return Results.Json(new { ok = false, text = "Say what to delete." });
+                    if (Session(ctx) is not { } mine) return Results.Json(new { ok = false, text = "Sign in first." });
+                    var r = await Ask(ctx, HttpMethod.Delete, "Private/" + Uri.EscapeDataString(appName) + (key.Length > 0 ? "/" + Uri.EscapeDataString(key) : ""), session: mine);
+                    return Results.Json(new { ok = r.Status == 200, text = Said(r, r.Status == 200 ? "Deleted." : "Not deleted.") });
+                }
+                case "register" or "confirm" or "recover" or "reset" or "askunlock" or "unlock":
+                {
+                    var route = step switch { "register" => "Register", "confirm" => "Confirm", "recover" => "Recover", "reset" => "Reset", "askunlock" => "AskUnlock", _ => "Unlock" };
+                    var r = await Ask(ctx, HttpMethod.Post, "Account/" + route, new JsonObject { ["Email"] = F("Email"), ["Code"] = F("Code"), ["Password"] = password });
+                    var text = Said(r, r.Status == 200 ? "Done." : "Not done.");
+                    // a registration confirmed, or a new password set: the person is signed in with it at once
+                    if (r.Status == 200 && step is "confirm" or "reset" && password.Length > 0)
+                    {
+                        var after = await SignIn(ctx, F("Email"), password);
+                        return Results.Json(new { ok = after.Ok, text = after.Ok ? text : text + " " + after.Text, wait = after.Wait });
+                    }
+                    return Results.Json(new { ok = r.Status == 200, text });
+                }
+                default: return Results.NotFound();
+            }
+        });
+
+        app.MapGet("/api/account/private", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (Session(ctx) is not { } t) return Results.Json(new { ok = false, text = "Sign in first." });
+            var r = await Ask(ctx, HttpMethod.Get, "Private", session: t);
+            if (r.Status != 200 || r.Body is not JsonObject b) return Results.Json(new { ok = false, text = Said(r, "The Service did not say.") });
+            return Results.Json(new { ok = true, used = (long?)b["UsedBytes"], quota = (long?)b["QuotaBytes"], kept = b["Kept"]?.DeepClone() });
+        });
+
+        // ---- the person's details, the settings, the MMM -------------------------------------------------------------------------------------------------
+        app.MapGet("/api/profile", (HttpContext ctx) => { var p = ProfileOf(ctx); p["registered"] = Registered(p); return Results.Json(p); });
+        app.MapPost("/api/profile", async Task<IResult> (HttpContext ctx) =>
+        {
+            var given = await Given(ctx);
+            var p = new JsonObject { ["email"] = ctx.Request.Cookies[EmailCookie] ?? "" };
+            foreach (var k in new[] { "first", "last", "organisation" })
+            {
+                var v = ((string?)given[k] ?? "").Trim();
+                if (v.Length == 0 || v.Length > 100) return Results.Json(new { ok = false, text = "Your first name, last name and organisation are all needed." });
+                p[k] = v;
+            }
+            ctx.Response.Cookies.Append(ProfileCookie, p.ToJsonString(), Kept());
+            return Results.Json(new { ok = true });
+        });
+
+        app.MapGet("/api/settings", (HttpContext ctx) => Results.Json(new { profile = "remote", mas = $"https://{ctx.Request.Host.Host}/", @fixed = true }));
+
+        // ENTERING THE MMM: the Service gives the address that opens the world, entered; the page opens it in a window of its own.
+        app.MapPost("/api/mmm/enter", async (string? go, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is not { } w) return Results.Json(new { ok = false, text = "Sign in with your email and password first." });
+            var p = ProfileOf(ctx);
+            var r = await Ask(ctx, HttpMethod.Post, "Mmm", new JsonObject { ["FirstName"] = (string?)p["first"], ["LastName"] = (string?)p["last"], ["Organisation"] = (string?)p["organisation"] }, w.Token);
+            if (r.Status != 200 || (string?)(r.Body as JsonObject)?["Url"] is not { } url)
+                return Results.Json(new { ok = false, needsName = (bool?)(r.Body as JsonObject)?["NeedsName"] == true, text = Said(r, "The MMM did not let you in.") });
+            if (go is "taxi" or "life") url = url.Replace("&mic=1", "&mic=1&go=" + go);
+            return Results.Json(new { ok = true, url });
+        });
+
+        app.MapGet("/api/conference", () => Results.Json(new { open = false, problem = "The Avatar-Based Videoconference is not reached from THL Web: no conference of it is open here." }));
+    }
+
+    // who asks, as seen here; behind a front program of this machine, what that program says of its caller
+    public static string? Caller(HttpContext ctx)
+    {
+        if (ctx.Connection.RemoteIpAddress is not { } caller) return null;
+        var behind = System.Net.IPAddress.IsLoopback(caller) ? ctx.Request.Headers["X-Forwarded-For"].ToString().Split(',')[^1].Trim() : "";
+        return behind.Length > 0 ? behind : caller.ToString();
+    }
+}

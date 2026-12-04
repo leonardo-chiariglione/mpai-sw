@@ -82,6 +82,9 @@ public interface IInstanceModuleRunner
 {
     // Start a Module of its own for the Module Instance. Returns null on success, or a reason to report.
     string? StartInstance(string moduleName, string instance);
+
+    // The same, for the person signed in (their email), so that what the Module keeps can be that person's alone (2026-12-04, ASM on THL Web). A runner that keeps nothing per person starts it as above.
+    string? StartInstance(string moduleName, string instance, string? person) => StartInstance(moduleName, instance);
 }
 
 // A MODULE THAT RUNS CONTINUOUSLY (Execution Continuous in its L3) is not run an exchange at a time: what is written to its Port is written at once

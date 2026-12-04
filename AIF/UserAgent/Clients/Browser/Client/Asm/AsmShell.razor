@@ -1,0 +1,59 @@
+@namespace Mpai.RcaWeb.Asm
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+
+@* AUDIO SCENE MANAGEMENT IN A BROWSER: the words, the scene from above, the avatar, what the person loads and says. See AsmShell.razor.cs. *@
+
+<div class="asm">
+  <div class="top">
+    <div class="said">
+      <div><b>I heard:</b> @heard</div>
+      <div class="answer">@answer</div>
+    </div>
+  </div>
+
+  <div class="middle">
+    <svg id="asmscene" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"
+         @onpointerdown="PointerDown" @onpointermove="PointerMove" @onpointerup="PointerUp" @onpointercancel="PointerUp">
+      @((MarkupString)Picture)
+    </svg>
+    <div class="side">
+      <iframe id="avatar" src="/avatar/cav-webview.html" allow="autoplay"></iframe>
+      @if (started)
+      {
+        <div class="mode">
+          <button class="@(voice ? "on" : "")" disabled="@(!ready)" @onclick="() => SetVoice(true)">Voice</button>
+          <button class="@(voice ? "" : "on")" @onclick="() => SetVoice(false)">Text</button>
+        </div>
+        <label class="act @(ready ? "" : "off")">Load a sound<InputFile OnChange="SoundChosen" accept=".wav,audio/wav,audio/x-wav" disabled="@(!ready)" /></label>
+        <label class="act @(ready ? "" : "off")">Load speech<InputFile OnChange="SpeechChosen" accept=".wav,audio/wav,audio/x-wav" disabled="@(!ready)" /></label>
+        <button class="act go" disabled="@(!ready)" @onclick="() => HearAsync(null)">Hear the scene</button>
+        <button class="act" disabled="@(!ready)" @onclick="AskProfile">Room acoustics</button>
+        <button class="act stop" @onclick="StopSounds">Stop sound</button>
+      }
+    </div>
+
+    @if (profileShown)
+    {
+      <div class="profile">
+        <div class="head"><b>Acoustic Profile of the room</b><button class="act" @onclick="() => profileShown = false">Close</button></div>
+        <table>@foreach (var (name, value) in ProfileRows()) { <tr><th>@name</th><td>@value</td></tr> }</table>
+        <p>Say, for example: set the absorption of the walls to 0.4 - set the reverberation time to 1.2 seconds - make the left wall carpet.</p>
+      </div>
+    }
+  </div>
+
+  <div class="bottom">
+    @if (!started)
+    {
+      <button class="start" @onclick="StartAsync">Start</button>
+    }
+    else
+    {
+      <input id="asmtyped" @bind="typed" @bind:event="oninput" @onkeydown="Key" disabled="@(voice && naming is null)"
+             placeholder="@(naming is null ? "Type what you want, for example: move the violin 2 metres to the right" : "Type the name and press Enter")" />
+      <button class="act go" disabled="@(voice && naming is null)" @onclick="Submit">Enter</button>
+    }
+  </div>
+  <footer>@status</footer>
+</div>

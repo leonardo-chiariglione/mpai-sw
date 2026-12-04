@@ -1,5 +1,5 @@
 {
-    "Name": "Metaverse Conference",
+    "Name": "MMM Conference",
     "Description": "Hold a conference in the MMM world: in the meeting room of the MPAI building, the people you invited come with their Personae, over Tailscale or Cloudflare; a Secretary takes the minutes.",
     "WhatItDoes": "You open a conference in the MMM world on this PC and chair it. The people invited reach the MPAI building over Tailscale or through a Cloudflare address, as you choose, walk their Persona into the meeting room and sit at its table; the doors open only to them, for the meeting. A Secretary follows what is said and, when a participant asks, gives the summary to every participant.",
     "Manual": [

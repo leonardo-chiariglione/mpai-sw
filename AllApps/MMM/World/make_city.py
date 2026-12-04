@@ -10,7 +10,7 @@ The Square, the MPAI building, the Library and the Cafe stay as they are: they a
 first street: on it, by the Square, the taxi rank - a lay-by with three bays, where the taxis wait facing south. The roads are described exactly in world.json ("city.roads"),
 as those of the Proving Ground are: what the Offline Map of a taxi is made from. Later: roads on hills, with curves, beyond the grid.
 
-Axes: x east, y north, z up, metres (AllApps/MMM/AXES.md).
+Axes: x east, y north, z up, metres (AllApps/MMM/Docs/AXES.md).
 """
 import json, math, os, random
 

@@ -1,6 +1,6 @@
 """Boxes and prisms grouped by material, written as glTF (.glb): what the buildings of the MMM's world are made of (make_world.py, make_proving_ground.py).
 
-Axes: space - x east, y north, z up, metres (AllApps/MMM/AXES.md). glTF is Y-up, so a point (x, y, z) of space is written as (x, z, -y).
+Axes: space - x east, y north, z up, metres (AllApps/MMM/Docs/AXES.md). glTF is Y-up, so a point (x, y, z) of space is written as (x, z, -y).
 """
 import json, math, struct
 

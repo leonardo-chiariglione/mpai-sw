@@ -68,7 +68,7 @@ internal static class Program
             var total = microphone ? turnLimit : turns.Count;
 
             using var api = new RemoteControllerApi(controller);
-            using var voice = new Mpai.Mmc.Voice.MachineVoice(api, "MPAI as a Service");           // the machine's voice: the Module that makes speech from the words of the answer
+            using var voice = new Mpai.Mmc.Voice.MachineVoice(api, "Conversation with Personal Status");           // the machine's voice: the Module that makes speech from the words of the answer
 
             // THE SAME WORKFLOW AS FOR ANY CLIENT: the face, then what the person says, turn after turn. The face comes from the Camera Unit and the speech from the Microphone Unit, or from files or
             // typed words; the source of what does not come waits until the workflow abandons it. The workflow repeats until it is stopped: the App stops it when every turn is answered, or

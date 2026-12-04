@@ -13,6 +13,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.*" />
     <ProjectReference Include="..\Client\RcaWeb.Client.csproj" />
+    <!-- what the User hears of an audio scene (ASM in a browser): rendering is the User Agent's, and Steam Audio is not in a browser, so this host renders -->
+    <ProjectReference Include="..\..\..\UaKit\SpatialAudio\Mpai.SpatialAudio.csproj" />
   </ItemGroup>
 
   <ItemGroup>

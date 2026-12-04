@@ -40,7 +40,7 @@ on Start:
             offer UserAudio (OSD-BAO-V1.5:1)
         }
         offer TurnSelector (OSD-SEL-V1.5:1)
-        offer MachineID (string:1) = "MPAI as a Service"
+        offer MachineID (string:1) = "Communicating Entities in Context"
         ask   MachinePortableAvatar (PAF-PAV-V1.6)
         present MachinePortableAvatar
 

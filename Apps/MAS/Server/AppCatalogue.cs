@@ -96,7 +96,7 @@ public sealed class AppCatalogue
                 continue;
             }
             var orch = Directory.EnumerateFiles(folder, "*.orch").FirstOrDefault();
-            // AN APP WITH NO AIF MODULE (2026-12-01: the Metaverse Conference, TEC, is an M-Instance of MPAI-MMM operated with Process Actions) has no Workflow Description: a workflow
+            // AN APP WITH NO AIF MODULE (2026-12-01: the MMM Conference, TEC, is an M-Instance of MPAI-MMM operated with Process Actions) has no Workflow Description: a workflow
             // runs over a Module. Its app.json says "NoModule": true, and its program is started by the launcher of its own (Thalia's OwnClients).
             if (orch is null && !SaysNoModule(Path.Combine(folder, "app.json")))
             {

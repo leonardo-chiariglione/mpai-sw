@@ -1,0 +1,31 @@
+/* AUDIO SCENE MANAGEMENT in a browser: black on white, strong colours, and everything on a laptop screen without scrolling. */
+.asm { position:fixed; inset:0; display:flex; flex-direction:column; background:#fff; color:#000; font:14px/1.3 "Segoe UI", system-ui, sans-serif; }
+.asm .said { padding:4px 10px; border-bottom:2px solid #000; min-height:44px; max-height:76px; overflow:auto; }
+.asm .said .answer { font-size:16px; font-weight:700; color:#0033b3; }
+.asm .middle { flex:1; min-height:0; display:flex; gap:8px; padding:6px 10px; position:relative; }
+.asm svg { flex:1; min-width:0; min-height:0; height:100%; border:2px solid #000; touch-action:none; cursor:pointer; user-select:none; font-family:"Segoe UI", system-ui, sans-serif; }
+.asm .side { width:170px; display:flex; flex-direction:column; gap:4px; min-height:0; overflow:auto; }
+.asm .side iframe { width:100%; height:150px; flex:1 1 150px; min-height:60px; border:0; border-radius:8px; }
+.asm button.act, .asm label.act, .asm .start { flex:none; font:600 14px "Segoe UI", system-ui, sans-serif; padding:4px 10px; border-radius:7px; border:2px solid #0033b3; background:#0033b3; color:#fff; cursor:pointer; text-align:center; }
+.asm button.act.go, .asm .start { background:#08752b; border-color:#08752b; }
+.asm button.act.stop { background:#b00020; border-color:#b00020; }
+.asm button:disabled, .asm label.act.off { background:#d5d8e0; border-color:#9aa0ad; color:#4a505c; cursor:default; }
+.asm label.act input { display:none; }
+.asm .mode { display:flex; gap:4px; flex:none; }
+.asm .mode button { flex:1; font:600 14px "Segoe UI", system-ui, sans-serif; padding:4px; border-radius:7px; border:2px solid #000; background:#fff; color:#000; cursor:pointer; }
+.asm .mode button.on { background:#000; color:#fff; }
+.asm .mode button:disabled { border-color:#9aa0ad; color:#9aa0ad; }
+.asm .bottom { display:flex; gap:8px; padding:0 10px; }
+.asm .bottom input { flex:1; min-width:0; font:16px "Segoe UI", system-ui, sans-serif; padding:5px 10px; border:2px solid #000; border-radius:7px; color:#000; background:#fff; }
+.asm .bottom input:disabled { border-color:#9aa0ad; background:#eef0f5; }
+.asm .start { margin:0 auto; font-size:20px; padding:6px 60px; }
+.asm footer { padding:2px 10px 4px; min-height:22px; font-weight:600; }
+.asm .profile { position:absolute; top:12px; left:20px; max-width:430px; max-height:calc(100% - 24px); overflow:auto; background:#fff; border:3px solid #000; border-radius:10px; padding:10px 14px; }
+.asm .profile .head { display:flex; justify-content:space-between; gap:16px; align-items:center; }
+.asm .profile th { text-align:left; padding-right:14px; }
+/* in Thalia, she, Voice/Text and the words are in Thalia's pane; what she says at length stays above the scene as well */
+body.lady-in-pane .asm .side iframe, body.lady-in-pane .asm .mode { display:none; }
+/* with her gone there is no column at the right: the scene takes the whole width and what the person presses is in one line under it */
+body.lady-in-pane .asm .middle { flex-direction:column; gap:5px; }
+body.lady-in-pane .asm svg { flex:1 1 0; width:100%; height:auto; }
+body.lady-in-pane .asm .side { width:auto; flex:none; flex-direction:row; flex-wrap:wrap; justify-content:center; overflow:visible; }

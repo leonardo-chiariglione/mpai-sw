@@ -23,7 +23,7 @@ static class OwnClients
     public static Own? Of(string id, string root)
     {
         string P(string relative) => Path.Combine(root, relative);
-        string Asking(string script) => $"-NoProfile -ExecutionPolicy Bypass -File \"{P(@"AllApps\_support\" + script)}\" -Controller {{controller}}";
+        string Asking(string script) => $"-NoProfile -ExecutionPolicy Bypass -File \"{P(script)}\" -Controller {{controller}}";      // the App's own script, under the App (Run)
         return id switch
         {
             // the window of ASM (the User Agent) on the ASM Controller
@@ -33,17 +33,17 @@ static class OwnClients
                          // (%LOCALAPPDATA%\MPAI\ASM\module-storage); before, Thalia's was {data}\ASM\module-storage and a scene saved in one was not known to the other.
             // CAS, CPS, TMA: the App's own questions (camera and microphone, or the files), as its launcher asks them, then its program on the Controller
             "CAS" => new(P(@"Apps\MMC\CAS\Controller\bin\Debug\net10.0\CasController.exe"), @"Apps\MMC\CAS\Controller\CasController.csproj",
-                         "powershell", Asking("_cas.ps1"), true),
+                         "powershell", Asking(@"Apps\MMC\CAS\Run\_cas.ps1"), true),
             "CPS" => new(P(@"Apps\MMC\CPS\Controller\bin\Debug\net10.0\CpsController.exe"), @"Apps\MMC\CPS\Controller\CpsController.csproj",
-                         "powershell", Asking("_cps.ps1"), true),
+                         "powershell", Asking(@"Apps\MMC\CPS\Run\_cps.ps1"), true),
             // HMC-CEC (2026-11-25, N-50 e): as CPS, with the Controller of HMC
             "CEC" => new(P(@"Apps\HMC\CEC\Controller\bin\Debug\net10.0\HmcController.exe"), @"Apps\HMC\CEC\Controller\HmcController.csproj",
-                         "powershell", Asking("_cec.ps1"), true),
+                         "powershell", Asking(@"Apps\HMC\CEC\Run\_cec.ps1"), true),
             // CAV-HCI (2026-11-25): the passenger's window (camera, microphone, the avatar of the car) on the HCI Controller, as AllApps\CAV\HCI.bat starts them
             "HCI" => new(P(@"Apps\CAV\HCIApps\Controller\bin\Debug\net10.0\HciController.exe"), @"Apps\CAV\HCIApps\Controller\HciController.csproj",
                          P(@"Apps\CAV\HCIApps\HciApp\src\bin\Debug\net10.0-windows10.0.19041.0\HciApp.exe"), "--controller {controller}", false),
             "TMA" => new(P(@"Apps\OSD\TMA\Controller\bin\Debug\net10.0\TmaController.exe"), @"Apps\OSD\TMA\Controller\TmaController.csproj",
-                         "powershell", Asking("_tma.ps1"), false),
+                         "powershell", Asking(@"Apps\OSD\TMA\Run\_tma.ps1"), false),
             // ARP, EES, EAE (2026-11-25): their workflows take files and give files through devices of their own (the tape, the selectors, the room's capture) that the browser client has
             // not; their launcher asks for the files with dialogs, as AllApps\CAE does, and runs the App on the Controller - Thalia's local one, or the MPAI as a Service instance
             "ARP" or "EES" or "EAE" => new(P(@"AllApps\THL\Controller\bin\Debug\net10.0\ThaliaController.exe"), @"AllApps\THL\Controller\ThaliaController.csproj",
@@ -59,11 +59,11 @@ static class OwnClients
             // that makes the page the chair's; offered on the Tailscale network at port 8444 while it runs; the minutes kept in Downloads\MPAI ABV at the end
             "AVS" => new(null, null, "dotnet", $"run -c Release --project \"{P(@"Apps\ABV\AVS\Server")}\"", false, Page: "http://localhost:{port}/?name={nameq}&chair={key}",
                          Env: new() { ["ABV_PORT"] = "{port}", ["ABV_CHAIR_KEY"] = "{key}", ["ABV_ORGANISER"] = "{name}", ["ABV_MINUTES_DIR"] = @"{downloads}\MPAI ABV" }, Tailnet: 8444),
-            // Metaverse Conference (MMM, 2026-11-30): the MMM meeting as AllApps\MMM\MMM meeting.bat holds it, with the settings of the last meeting and no emails, offered on the Tailscale
+            // MMM Conference (MMM, 2026-11-30): the MMM meeting as AllApps\MMM\MMM meeting.bat holds it, with the settings of the last meeting and no emails, offered on the Tailscale
             // network by its script; the chair's view on this PC; stopped as "Stop the MMM meeting.bat" stops it
-            "TEC" => new(null, null, "powershell", $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{P(@"AllApps\_support\Run-Meeting.ps1")}\" -Mail none -Stay {{meeting}}", false,
+            "TEC" => new(null, null, "powershell", $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{P(@"AllApps\MMM\Run\Run-Meeting.ps1")}\" -Stay {{meeting}}", false,
                          Page: "http://127.0.0.1:7099/viewer/?world=1&mic=1", PagePort: 7099, Detached: true,
-                         StopFile: "powershell", StopArgs: $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{P(@"AllApps\_support\_stop-mmm.ps1")}\""),
+                         StopFile: "powershell", StopArgs: $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{P(@"AllApps\MMM\Run\_stop-mmm.ps1")}\""),
             // A-User opens the door (PGM-AUA): the MMM server of the room with its door, the Host User (the A-User App) and the Visitor, and its page; the language model of Basic Knowledge first
             "AUA" => new(null, null, "dotnet", $"run --project \"{P(@"AllApps\MMM\Server\Mpai.Mmm.Server.csproj")}\" -- http://127.0.0.1:{{port}} --door --llm llama3.2:3b", true, Page: "http://127.0.0.1:{port}/viewer/door.html?from=thalia",
                          MasArgs: "--controller {controller}"),

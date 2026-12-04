@@ -62,6 +62,7 @@ public static class World
                 }
                 Meeting.ParcelX = (double)b["x"]! + (double)r["x"]!; Meeting.ParcelY = (double)b["y"]! + (double)r["y"]!;      // where the centre of the meeting room is in the world
                 Meeting.Seats = r["seats"]!.AsArray().OfType<JsonObject>().Select(s => ((string)s["id"]!, (double)s["x"]!, (double)s["y"]!, (double)s["yaw"]!)).ToArray();
+                Meeting.AllSeats = Meeting.Seats;
                 if (Meeting.PlannedSeats is int planned) Meeting.Seats = Meeting.Plan(Meeting.Seats, planned);      // the room has the seats that were planned, and no more
                 foreach (var s in Meeting.Seats) m.AddLocation(s.ID, holder: Meeting.BuildingService, x: s.X, y: s.Y, size: 0.8, perceptible: false, at: Meeting.Room);
             }

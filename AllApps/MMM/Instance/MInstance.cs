@@ -581,6 +581,28 @@ public sealed class MInstance
         }
     }
 
+    // The Personae at the given M-Locations (the chairs of a meeting room): each with its Process and where it is.
+    public IReadOnlyList<(string Persona, string Holder, string At)> PersonaeAt(IEnumerable<string> locations)
+    {
+        var at = locations.ToHashSet(StringComparer.Ordinal);
+        lock (gate) return items.Values.Where(i => i.DataType == "OSD-3DO-V1.5" && i.Kind is null && i.Holder is not null && i.Location is not null && at.Contains(i.Location))
+                                       .Select(i => (i.ID, i.Holder!, i.Location!)).OrderBy(p => p.Item1, StringComparer.Ordinal).ToList();
+    }
+    // The M-Instance puts a Persona left behind at another M-Location, at its centre (a chair kept by somebody who is not in this meeting). Nothing if there is no such place.
+    public void MoveOut(string persona, string to)
+    {
+        lock (gate)
+        {
+            if (!items.TryGetValue(persona, out var it) || !items.ContainsKey(to)) return;
+            it.Location = to; it.SpatialAttitude = null;
+        }
+    }
+    // The doors (Items that give access to an M-Location) beyond which a Process may not take its Persona: a client draws them closed.
+    public IReadOnlyList<string> DoorsNotPassable(string process, string persona)
+    {
+        lock (gate) return items.Values.Where(i => i.Kind == "Door" && i.Leads is not null && !MayEnter(process, "MM-Move", persona, i.Leads)).Select(i => i.ID).OrderBy(x => x, StringComparer.Ordinal).ToList();
+    }
+
     // The snapshot in one line: where each Persona is, which Locations are perceptible.
     public string View()
     {
@@ -659,6 +681,20 @@ public sealed class MInstance
     // ---------------------------------------------------------------- the Services
     // RGSrvc. The Personal Profile lists the User Processes the human asks for and
     // their Personae: an Account is opened, the Users created, the Personae theirs.
+    // ENTRY OF A PERSON WHOSE EMAIL A SERVICE OF THIS MACHINE HAS ALREADY VERIFIED (THL Web, 2026-12-04): MPAI as a Service signed the person in with the one password of the email,
+    // so none is asked or kept here. The same Register as any: an email that has an Account enters it; another opens its Account. Only the M-Instance's server calls this, for a
+    // caller of this machine that holds its key (MmmServer, /api/service/enter).
+    public Outcome RegisterVouched(string service, JsonObject profile)
+    {
+        lock (gate)
+        {
+            vouched = true;
+            try { return Register(service, [profile]); }
+            finally { vouched = false; }
+        }
+    }
+    private bool vouched;
+
     private Outcome Register(string service, List<JsonObject> with, string? caller = null)
     {
         var profile = with.FirstOrDefault(i => Header(i) == "MMM-PPR-V3.0");
@@ -666,10 +702,24 @@ public sealed class MInstance
         if (profile is null || human is null) return Fail(422, service, "FaultyPA", "Register takes a Personal Profile with its humanID");
         var secret = profile["PersonalProfile"]?["Credential"]?.GetValue<string>();
         var deviceKey = profile["PersonalProfile"]?["DeviceKey"]?.GetValue<string>();      // "<device id>:<secret>": a device linked to the Account (2026-11-26)
+        // THE EMAIL IS THE PERSON (N-71, 2026-12-04: "there could well be another leonardo chiariglione in the world"). A client makes the humanID from the first and last name; with
+        // Accounts, the email decides: an email that has an Account is that Account, whatever humanID was proposed; a name whose Account has another email is another person, who is
+        // given a distinct identifier (the name shown stays as given). The Account the request was for is in the answer (Complements: "Account-<humanID>"). No email (a Visitor):
+        // as before.
+        if (RequireCredentials && deviceKey is null && profile["PersonalProfile"]?["Data"]?[0]?["Email"]?.GetValue<string>()?.Trim() is { Length: > 0 } givenEmail)
+        {
+            var owner = HumanOfEmail(givenEmail);
+            if (owner is not null && owner != human) { profile = Renamed(profile, human, owner); human = owner; }
+            else if (owner is null && processes.ContainsKey(human) && AccountEmail(human) is { } theirs && !string.Equals(theirs.Trim(), givenEmail, StringComparison.OrdinalIgnoreCase))
+            {
+                var distinct = DistinctHuman(human);
+                profile = Renamed(profile, human, distinct); human = distinct;
+            }
+        }
         // A human that has an Account ENTERS with its credentials, with the key of a device linked to it, or as one of its Users (holding its token): its Users are given new tokens.
         if (processes.ContainsKey(human))
         {
-            if (secret is null && deviceKey is null && (caller is null || processes.GetValueOrDefault(caller)?.HumanID != human)) return Fail(409, service, "Clash", $"{human} is registered already");
+            if (secret is null && deviceKey is null && !vouched && (caller is null || processes.GetValueOrDefault(caller)?.HumanID != human)) return Fail(409, service, "Clash", $"{human} is registered already");
             if (deviceKey is not null && secret is null && !VerifiesDevice(human, deviceKey)) return Fail(403, service, "InsRights", "this device is not linked to the Account (or its link was removed)");
             return Enter(service, human, secret, profile);
         }
@@ -682,7 +732,7 @@ public sealed class MInstance
             // first name, last name, organisation and email (all four are required in Thalia).
             var lvl = profile["PersonalProfile"]?["AccountLevel"]?.GetValue<string>();
             if (Of("FirstName") is null || Of("LastName") is null) return Fail(422, service, "FaultyPA", "the first name and the last name are needed");
-            if (secret is null || secret.Length < MinimumPassword) return Fail(422, service, "FaultyPA", $"a password of at least {MinimumPassword} characters is needed");
+            if (!vouched && (secret is null || secret.Length < MinimumPassword)) return Fail(422, service, "FaultyPA", $"a password of at least {MinimumPassword} characters is needed");
             if (lvl != "Visitor" && (Of("Email") is null || Of("Organisation") is null))
                 return Fail(422, service, "FaultyPA", lvl is null ? "the first name, the last name, the organisation and the email are needed" : $"the {lvl} Account Level needs an email and an organisation too");
         }
@@ -766,6 +816,44 @@ public sealed class MInstance
         };
         foreach (var u in users) OpenWallet(u, StartingMV);              // each User's Wallet, with the MV$ the M-Instance gives at registration
         return Ok(201, service, new Complements { With = [JsonValue.Create(account)] }) with { Tokens = tokens };
+    }
+
+    // ---- THE EMAIL IS THE PERSON (N-71) ------------------------------------------------------------------------------------------------------------------------------------
+    // The human whose Account has this email, if any.
+    public string? HumanOfEmail(string email)
+    {
+        lock (gate)
+            return items.Values.Where(i => i.DataType == "MMM-ACC-V3.0" && i.Body is not null)
+                        .FirstOrDefault(i => string.Equals(i.Body!["Email"]?.GetValue<string>()?.Trim(), email.Trim(), StringComparison.OrdinalIgnoreCase))?.Body!["HumanID"]?.GetValue<string>();
+    }
+
+    // A humanID for another person of the same name: the name's identifier with the first number that names nobody (LeonardoChiariglione2-human, its User LeonardoChiariglione2).
+    private string DistinctHuman(string human)
+    {
+        var name = human.EndsWith("-human", StringComparison.Ordinal) ? human[..^"-human".Length] : human;
+        for (var n = 2; ; n++)
+        {
+            var candidate = name + n.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (!processes.ContainsKey(candidate + "-human") && !processes.ContainsKey(candidate) && !items.ContainsKey(candidate + "-Persona") && !items.ContainsKey($"Account-{candidate}-human"))
+                return candidate + "-human";
+        }
+    }
+
+    // The Personal Profile proposed for one human, made for another: its humanID, its Personal Profile ID, and the Process and Persona IDs made from the name.
+    private static JsonObject Renamed(JsonObject profile, string fromHuman, string toHuman)
+    {
+        static string Base(string h) => h.EndsWith("-human", StringComparison.Ordinal) ? h[..^"-human".Length] : h;
+        var (from, to) = (Base(fromHuman), Base(toHuman));
+        string Id(string s) => s == from ? to : s.StartsWith(from + "-", StringComparison.Ordinal) ? to + s[from.Length..] : s.EndsWith("-" + from, StringComparison.Ordinal) ? s[..^from.Length] + to : s;
+        var p = (JsonObject)profile.DeepClone();
+        p["humanID"] = toHuman;
+        if (p["PersonalProfileID"]?.GetValue<string>() is { } ppid) p["PersonalProfileID"] = ppid.Replace(fromHuman, toHuman, StringComparison.Ordinal);
+        foreach (var proc in p["PersonalProfile"]?["Processes"]?.AsArray() ?? [])
+        {
+            foreach (var e in proc?["ProcessIDOrProcess"]?.AsArray() ?? []) if (e?["ProcessID"]?.GetValue<string>() is { } id) e["ProcessID"] = Id(id);
+            foreach (var e in proc?["PersonaIDOrPersona"]?.AsArray() ?? []) if (e?["PersonaID"]?.GetValue<string>() is { } id) e["PersonaID"] = Id(id);
+        }
+        return p;
     }
 
     // ---------------------------------------------------------------- Wallets (2026-11-28)
