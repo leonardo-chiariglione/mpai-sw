@@ -1412,3 +1412,9 @@ Request: "Doing both at once needs a new construct, which is a change to the sta
 Work: choose the smallest construct that fits the language as published (say why, and what else was considered); implement it in AIF/UserAgent/Wdl and Ua/WorkflowInterpreter.cs with tests; use it in MMC-NPR.orch; change the AIF V3.0 web specification (Workflow Description, page 44176; publishing is asked by this request) - the schema too where one describes the language (none was found in Services/schemas/AIF/V3.0 on 2026-12-05: if there is none, say so and do not invent one).
 Done: tests; the NPR timing before and after on a private copy; the published page checked; the report says exactly what changed in the standard; MKG/pending-changes.md note "(night, N-78)".
 Needs: the browser signed in to mpai.community for the page (if it is not, leave the new text in Downloads and say so). Download nothing. Do not commit, do not restart Thalia-web.
+
+### N-79 Find out why two standalone-app tests fail (2026-12-05)
+Status: todo
+Request: "find out why the two tests fail as night work". Test/Mpai.Aif.Tests/StandaloneAppsTests.cs: McaHoldsAConversationAndSpeaksEachReply fails with "the first reply has no text" (line 69), AmcAnswersWhatItHearsAndSeesAndSpeaksTheReply with "the reply carries no speech" (line 138). Seen on 2026-12-05 at commit 571c38aa; the commit did not change those Apps, and whether the tests failed before it was not checked.
+Done: the cause of each, and since which change; if it is a defect, the fix with the tests passing; if the test is out of date, say what it expects and what the software now does. Report.
+Needs: nothing. Download nothing. Do not commit, do not restart Thalia-web.

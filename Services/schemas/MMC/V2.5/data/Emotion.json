@@ -43,7 +43,8 @@
 
       "PRIDE/SHAME":          { "type": "object", "additionalProperties": false, "properties": {
         "GeneralAdjectival":  { "type": "object", "additionalProperties": false, "properties": {
-          "proud":            { "type": "string", "enum": ["ashamed", "guilty/remorseful/sorry", "embarrassed"] } } } } },
+          "proud":            { "type": "string", "enum": ["proud"] },
+          "ashamed":          { "type": "string", "enum": ["guilty/remorseful/sorry", "embarrassed"] } } } } },
 
       "RETROSPECTION":        { "type": "object", "additionalProperties": false, "properties": {
         "GeneralAdjectival":  { "type": "object", "additionalProperties": false, "properties": {

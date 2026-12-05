@@ -494,11 +494,11 @@ mmc:EmotionCategoryPrideShame a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:
 mmc:EmotionTermProud a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "proud"@en ; skos:notation "proud" ;
     skos:broader mmc:EmotionCategoryPrideShame .
 mmc:EmotionTermAshamed a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "ashamed"@en ; skos:notation "ashamed" ;
-    skos:broader mmc:EmotionTermProud .
+    skos:broader mmc:EmotionCategoryPrideShame .
 mmc:EmotionTermGuiltyRemorsefulSorry a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "guilty/remorseful/sorry"@en ; skos:notation "guilty/remorseful/sorry" ;
-    skos:broader mmc:EmotionTermProud .
+    skos:broader mmc:EmotionTermAshamed .
 mmc:EmotionTermEmbarrassed a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "embarrassed"@en ; skos:notation "embarrassed" ;
-    skos:broader mmc:EmotionTermProud .
+    skos:broader mmc:EmotionTermAshamed .
 mmc:EmotionCategoryRetrospection a owl:NamedIndividual, mmc:EmotionCategory ; rdfs:label "RETROSPECTION"@en ; skos:notation "RETROSPECTION" .
 mmc:EmotionTermNostalgic a owl:NamedIndividual, mmc:EmotionTerm ; rdfs:label "nostalgic"@en ; skos:notation "nostalgic" ;
     skos:broader mmc:EmotionCategoryRetrospection .
