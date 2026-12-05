@@ -85,7 +85,7 @@ static class SceneKept
     // has its Audio Scene sent to the page the same way.
     private static readonly ConcurrentDictionary<string, bool> GivenKept = new(StringComparer.Ordinal);
     private static readonly Regex CaptureInput = new(@"^(?<module>[^/]+/MODULE/[^/]+)/Input/OSD-BAO-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
-    private static readonly Regex VoicesOutput = new(@"^(?<module>[^/]+/MODULE/[^/]+)/Output/OSD-BAS-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
+    private static readonly Regex VoicesOutput = new(@"^(?<module>[^/]+/MODULE/[^/]+)/Output/OSD-(BAS|BAO)-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
 
     public static bool TakesCapture(string rest) => CaptureInput.IsMatch(rest);
     public static void Gave(string session, string rest) => GivenKept[session + "|" + CaptureInput.Match(rest).Groups["module"].Value] = true;

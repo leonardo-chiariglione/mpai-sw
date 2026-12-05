@@ -77,10 +77,10 @@ public partial class EaeShell : ComponentBase
     private async Task OwnArrayChosen(InputFileChangeEventArgs e)
     {
         try { using var s = e.File.OpenReadStream(100 * 1024); ownArray = await new StreamReader(s).ReadToEndAsync(); ownArrayName = e.File.Name; await OwnAsync(); }
-        catch (IOException) { said = "That file is too large to be a description of an array."; }
+        catch (IOException) { said = "That file is too large to be a Microphone Array Geometry."; }
     }
 
-    // A person's own: an Audio Object, which may say itself where the microphones are, or an audio file with the array file. The host says what is missing.
+    // A person's own: an Audio Object, which may say itself where the microphones are, or an audio file with the Microphone Array Geometry. The host says what is missing.
     private async Task OwnAsync()
     {
         mixes.RemoveAll(m => m.Name == Own);

@@ -34,10 +34,10 @@
     <div class="own">
       <h2>Try your own multi-speaker Audio Object</h2>
       <p>Made with a microphone array, one channel for each microphone: an Audio Object, whose Audio Qualifier states its format, or an audio file (WAV, FLAC, OGG, M4A, AIFF), whose format is read and stated for you.
-         Where the Audio Object does not say where the microphones are, or with an audio file, give the array file (JSON) too. Use of compressed audio may negatively affect the voice separation capability of this reference software.</p>
+         Where the microphones are is said by a Microphone Array Geometry (CAE-MAG-V2.5, JSON), with the Point of View of each microphone. An Audio Object may carry it; if it does not, or with an audio file, give it too. Use of compressed audio may negatively affect the voice separation capability of this reference software.</p>
       <div class="picks">
         <label class="act">Your Audio Object or audio file...<InputFile OnChange="OwnFileChosen" accept=".wav,.flac,.ogg,.opus,.m4a,.mp4,.mp3,.aif,.aiff,.json" /></label> <span>@ownFileName</span>
-        <label class="act">Your array (JSON)...<InputFile OnChange="OwnArrayChosen" accept=".json" /></label> <span>@ownArrayName</span>
+        <label class="act">Your Microphone Array Geometry (JSON)...<InputFile OnChange="OwnArrayChosen" accept=".json" /></label> <span>@ownArrayName</span>
       </div>
     </div>
   </div>

@@ -18,6 +18,9 @@
 .eae .voice { margin-top:12px; padding-top:8px; border-top:2px solid #000; }
 .eae .voice span { margin-left:8px; }
 .eae .voice audio { margin-top:6px; }
+.arp .note { font-size:13px; color:#444; }
+.arp .voice table { border-collapse:collapse; width:100%; margin-top:4px; font-size:14px; }
+.arp .voice td, .arp .voice th { border:1px solid #999; padding:2px 6px; text-align:left; }
 .asm .said { padding:4px 10px; border-bottom:2px solid #000; min-height:44px; max-height:76px; overflow:auto; }
 .asm .said .answer { font-size:16px; font-weight:700; color:#0033b3; }
 .asm .middle { flex:1; min-height:0; display:flex; gap:8px; padding:6px 10px; position:relative; }
@@ -51,3 +54,8 @@ body.lady-in-pane .asm .side iframe, body.lady-in-pane .asm .mode { display:none
 body.lady-in-pane .asm .middle { flex-direction:column; gap:5px; }
 body.lady-in-pane .asm svg { flex:1 1 0; width:100%; height:auto; }
 body.lady-in-pane .asm .side { width:auto; flex:none; flex-direction:row; flex-wrap:wrap; justify-content:center; overflow:visible; }
+/* Newspaper Reading: the page of the newspaper where ASM has the scene */
+.npr .paper { flex:1; min-width:0; min-height:0; display:flex; justify-content:center; align-items:flex-start; overflow:auto; border:2px solid #000; }
+.npr .paper img { max-width:100%; max-height:100%; width:auto; height:auto; }
+.npr .paper img.point { cursor:crosshair; }
+body.lady-in-pane .npr .paper { flex:1 1 0; width:100%; }

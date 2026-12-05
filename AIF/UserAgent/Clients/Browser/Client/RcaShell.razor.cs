@@ -823,6 +823,8 @@ public partial class RcaShell : ComponentBase
     private async Task StartTestData(string kind)
     {
         testKind = kind;
+        // 2026-12-05: Read newspapers starts at its pages, Test\Data\Newspapers
+        if (runningApp == "NPR") { await OpenTestData("Data/Newspapers"); if (testData is not null) return; }
         if (runningApp is { Length: > 0 } a) { await OpenTestData("App/" + a); if (testData is not null) return; }
         await OpenTestData(kind == "audio" ? "Data/Speech" : "Data");
         if (testData is null) await OpenTestData("Data");

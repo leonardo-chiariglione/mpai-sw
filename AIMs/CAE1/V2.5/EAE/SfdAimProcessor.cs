@@ -31,7 +31,7 @@ public sealed class SfdAimProcessor(string instanceId, string transformKey, stri
         try
         {
             var (t, geometryNode) = TransformObject.Read(transformJson);
-            if (geometryNode is null) throw new FormatException("The Qualifier of the Audio Object carries no Microphone Array Geometry (Attributes.Device.MicrophoneArrayGeometry).");
+            if (geometryNode is null) throw new FormatException("The Audio Object carries no Microphone Array Geometry (BasicAudioObjectProperties.MicrophoneArrayGeometry).");
             var geometry = ArrayGeometry.FromJson(geometryNode);
             if (t.Channels != geometry.Count) throw new FormatException($"The array has {geometry.Count} microphones and the transform {t.Channels} channels.");
             var order = SphericalHarmonics.OrderOf(geometry.Count);

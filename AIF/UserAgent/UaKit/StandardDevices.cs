@@ -25,12 +25,12 @@ public static class StandardDevices
     }
 
     // A PICTURE THE PERSON CHOOSES (OSD-BVO): the file chooser opens; null when the person gives none.
-    public static async Task<string?> PictureAsync(Dispatcher ui)
+    public static async Task<string?> PictureAsync(Dispatcher ui, string? app = null)
     {
         var chosen = await ui.InvokeAsync(() =>
         {
             var dialog = new OpenFileDialog { Title = "Choose a picture", Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp;*.gif|All files|*.*" };
-            if (TestData() is { } start) dialog.InitialDirectory = start;
+            if (TestData(app) is { } start) dialog.InitialDirectory = start;
             return dialog.ShowDialog() == true ? dialog.FileName : null;
         });
         if (chosen is null) return null;
@@ -40,9 +40,10 @@ public static class StandardDevices
 
     // WHERE THE FILE CHOOSER STARTS (the author, 2026-11-27, testing the Apps in Thalia): Test\Data of the software, where the test pictures are; where there is
     // none (a participant's machine) the chooser starts where Windows would.
-    public static string? TestData()
+    // Read newspapers (NPR) starts at its pages, Test\Data\Newspapers (2026-12-05).
+    public static string? TestData(string? app = null)
     {
-        try { var d = Path.Combine(MpaiPaths.Root, "Test", "Data"); return Directory.Exists(d) ? d : null; }
+        try { var d = Path.Combine(MpaiPaths.Root, "Test", "Data", app == "NPR" ? "Newspapers" : ""); return Directory.Exists(d) ? d : null; }
         catch { return null; }
     }
 

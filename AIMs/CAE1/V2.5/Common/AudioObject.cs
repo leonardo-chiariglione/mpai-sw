@@ -88,9 +88,20 @@ public static class AudioObject
             ["AudioQualifier"] = new JsonObject { ["Header"] = "TFA-AUQ-V1.5", ["AudioQualifierID"] = "q-" + id, ["SubTypes"] = "Mixed", ["Formats"] = new JsonObject() }
         }.ToJsonString();
 
-    // The audio of a microphone array: ONE WAV file whose channels are those of the array, and the Microphone Array Geometry the Qualifier carries (Attributes.Device), if it does.
-    public static string MakeMultichannel(string id, MultiAudio audio, ArrayGeometry? geometry = null) =>
-        new JsonObject
+    // The Microphone Array Geometry of an Audio Object: where the Object carries it (BasicAudioObjectProperties.MicrophoneArrayGeometry), else where its Qualifier may (Attributes.Device).
+    public static JsonNode? GeometryOf(JsonNode? audioObject) =>
+        audioObject?["BasicAudioObjectProperties"]?["MicrophoneArrayGeometry"] ?? audioObject?["AudioQualifier"]?["Attributes"]?["Device"]?["MicrophoneArrayGeometry"];
+
+    public static void SetGeometry(JsonObject audioObject, ArrayGeometry geometry)
+    {
+        if (audioObject["BasicAudioObjectProperties"] is not JsonObject properties) audioObject["BasicAudioObjectProperties"] = properties = new JsonObject();
+        properties["MicrophoneArrayGeometry"] = geometry.ToJson();
+    }
+
+    // The audio of a microphone array: ONE WAV file whose channels are those of the array, and the Microphone Array Geometry of the Object, if it is given.
+    public static string MakeMultichannel(string id, MultiAudio audio, ArrayGeometry? geometry = null)
+    {
+        var o = new JsonObject
         {
             ["Header"] = Header, ["BasicAudioObjectID"] = id,
             ["BasicAudioObjectData"] = new JsonArray(new JsonObject { ["Data"] = Convert.ToBase64String(audio.ToWav()) }),
@@ -102,17 +113,21 @@ public static class AudioObject
                     ["ContentFormat"] = new JsonObject { ["RawData"] = new JsonObject { ["SampleSpace"] = new JsonObject { ["Header"] = "TFA-PCM-V1.5", ["PCM"] = new JsonObject { ["SamplingFrequency"] = audio.Rate, ["SamplePrecision"] = 16 } } } },
                     ["TransportFormat"] = new JsonObject { ["FileFormats"] = "WAV" }
                 },
-                ["Attributes"] = geometry is null ? new JsonObject() : new JsonObject { ["Device"] = new JsonObject { ["DeviceRole"] = "Capture", ["DeviceType"] = "MicrophoneArray", ["MicrophoneArrayGeometry"] = geometry.ToJson() } }
+                ["Attributes"] = geometry is null ? new JsonObject() : new JsonObject { ["Device"] = new JsonObject { ["DeviceRole"] = "Capture", ["DeviceType"] = "MicrophoneArray" } }
             }
-        }.ToJsonString();
+        };
+        if (geometry is not null) SetGeometry(o, geometry);
+        return o.ToJsonString();
+    }
 
     public static (MultiAudio Audio, ArrayGeometry? Geometry) ReadMultichannel(string json)
     {
         var files = Files(json, "BasicAudioObjectData");
         if (files.Count != 1) throw new FormatException($"The multichannel audio is one audio file: it holds {files.Count}.");
-        var qualifier = JsonNode.Parse(json)?["AudioQualifier"];
+        var root = JsonNode.Parse(json);
+        var qualifier = root?["AudioQualifier"];
         var format = qualifier?["Formats"]?["TransportFormat"]?["FileFormats"]?.GetValue<string>();      // what the data is: the Qualifier says (ArrayDecoding.cs)
-        var node = qualifier?["Attributes"]?["Device"]?["MicrophoneArrayGeometry"];
+        var node = GeometryOf(root);
         return (ArrayDecoding.Decode(files[0].Bytes, format), node is null ? null : ArrayGeometry.FromJson(node));
     }
 

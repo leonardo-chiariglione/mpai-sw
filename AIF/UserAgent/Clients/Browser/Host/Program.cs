@@ -112,6 +112,20 @@ app.MapGet("/asm/ASM-VCI.orch", () =>
     return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
 });
 
+// THE WORKFLOW OF NEWSPAPER READING, which its page in the browser runs (Client\Npr), from the App's folder.
+app.MapGet("/npr/MMC-NPR.orch", () =>
+{
+    var file = Path.Combine(root, "Apps", "MMC", "NPR", "MMC-NPR.orch");
+    return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
+});
+
+// THE WORKFLOW OF AUDIO RECORDING PRESERVATION, which its page in the browser runs (Client\Arp), from the App's folder.
+app.MapGet("/arp/ARP.orch", () =>
+{
+    var file = Path.Combine(root, "Apps", "CAE", "ARP", "ARP.orch");
+    return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
+});
+
 // THE WORKFLOW OF ENHANCED AUDIOCONFERENCE EXPERIENCE, which its page in the browser runs (Client\Eae), from the App's folder.
 app.MapGet("/eae/EAE.orch", () =>
 {
@@ -145,9 +159,9 @@ app.MapGet("/avatar/{file}", (string file) =>
         ? Results.File(Path.Combine(assets, file), type)
         : Results.NotFound());
 
-// THE PICTURES OF TEST\DATA (the author, 2026-11-27, testing the MAS Apps in Thalia: the search for a file starts from Test\Data). A browser's file chooser cannot be
-// told where to start, so the client shows the folders and pictures of Test\Data here, and the browser's chooser stays for any other file. Only to a person on this
-// same machine (a published host is a public site), only below Test\Data, and only pictures.
+// THE PICTURES OF TEST (2026-11-27: the search for a file starts from the test folders). A browser's file window cannot be told where to start, so the client lists the folders here,
+// and (2026-12-05: no folder outside the repository is opened) the browser's own window is not offered beside the list. Listed to a person on this same machine, and in THL Web to a
+// person signed in; only below Test, and only pictures (and WAV files, for speech).
 // 2026-11-30: all of Test - Test\App\<App> holds the files to try each App with (the choosing starts there), Test\Data the rest - and WAV files too, for the Apps
 // that take speech from a file (AES, SME, SRS).
 var testData = Path.Combine(root, "Test");
@@ -160,18 +174,24 @@ string? InTestData(string? relative)
     return full.Equals(testData, StringComparison.OrdinalIgnoreCase) || full.StartsWith(testData + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) ? full : null;
 }
 bool Local(HttpContext ctx) => !thl && ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip);   // THL Web: behind a front program every caller looks local
-app.MapGet("/testdata/list", (string? dir, string? kind, HttpContext ctx) =>
+// THL Web is reached from other machines: Test\App, the newspaper pages and the speech of Test\Data are shown, nothing else of Test (reports, results, recordings)
+Func<HttpContext, Task<bool>>? signedIn = null;                          // given by ThlWeb.Map, below
+string[] shown = ["App", "Data/Newspapers", "Data/Speech"];
+string Rel(string p) => Path.GetRelativePath(testData, p).Replace(Path.DirectorySeparatorChar, '/');
+bool Holds(string rel) => !thl || shown.Any(s => rel.Equals(s, StringComparison.OrdinalIgnoreCase) || rel.StartsWith(s + "/", StringComparison.OrdinalIgnoreCase));   // its files are shown
+bool Leads(string rel) => Holds(rel) || rel == "." || shown.Any(s => s.StartsWith(rel + "/", StringComparison.OrdinalIgnoreCase));                                   // it is walked through
+async Task<bool> May(HttpContext ctx) => thl ? signedIn is not null && await signedIn(ctx) : Local(ctx);
+app.MapGet("/testdata/list", async Task<IResult> (string? dir, string? kind, HttpContext ctx) =>
 {
-    if (!Local(ctx) || !Directory.Exists(testData) || InTestData(dir) is not { } full || !Directory.Exists(full)) return Results.NotFound();
-    string Rel(string p) => Path.GetRelativePath(testData, p).Replace(Path.DirectorySeparatorChar, '/');
-    var folders = Directory.GetDirectories(full).Select(Rel).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToArray();
+    if (!await May(ctx) || !Directory.Exists(testData) || InTestData(dir) is not { } full || !Directory.Exists(full) || !Leads(Rel(full))) return Results.NotFound();
+    var folders = Directory.GetDirectories(full).Select(Rel).Where(Leads).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToArray();
     var types = TypesOf(kind);
-    var files = Directory.GetFiles(full).Where(f => types.Contains(Path.GetExtension(f).ToLowerInvariant())).Select(Rel).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToArray();
+    var files = !Holds(Rel(full)) ? [] : Directory.GetFiles(full).Where(f => types.Contains(Path.GetExtension(f).ToLowerInvariant())).Select(Rel).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToArray();
     var here = Rel(full);
     return Results.Json(new { dir = here == "." ? "" : here, folders, files });
 });
-app.MapGet("/testdata/file", (string path, HttpContext ctx) =>
-    Local(ctx) && InTestData(path) is { } full && File.Exists(full) && (pictureTypes.Contains(Path.GetExtension(full).ToLowerInvariant()) || audioTypes.Contains(Path.GetExtension(full).ToLowerInvariant()))
+app.MapGet("/testdata/file", async Task<IResult> (string path, HttpContext ctx) =>
+    await May(ctx) && InTestData(path) is { } full && File.Exists(full) && Holds(Rel(Path.GetDirectoryName(full)!)) && (pictureTypes.Contains(Path.GetExtension(full).ToLowerInvariant()) || audioTypes.Contains(Path.GetExtension(full).ToLowerInvariant()))
         ? Results.File(full, "application/octet-stream", Path.GetFileName(full))
         : Results.NotFound());
 
@@ -373,7 +393,7 @@ app.MapGet("/mas/store/{**rest}", async (string rest, HttpContext http) =>
 });
 
 // THL WEB: Thalia's own screen, and what it asks (ThlWeb.cs); the App client is at /app/{id}, shown on that screen's stage.
-if (thl) ThlWeb.Map(app, root, forward, serviceToken);
+if (thl) signedIn = ThlWeb.Map(app, root, forward, serviceToken);
 
 app.MapFallbackToFile("index.html");
 

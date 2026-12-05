@@ -34,6 +34,10 @@ on Start:
 
         acquire Column (OSD-PNT-V1.5)
 
+        # --- said before the work on the column starts: a step completes before the next begins ---
+
+        prompt "Thank you, wait while the model is uploaded."
+
         # --- the Module is given the page, the point and the machine's ID ---
 
         offer Page (OSD-BVO-V1.5)

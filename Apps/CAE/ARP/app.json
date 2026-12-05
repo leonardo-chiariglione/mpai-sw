@@ -15,6 +15,13 @@
         "The folder opens in Windows; Show the results on Thalia's stage lists the files, plays the WAV files and reads the JSON files.",
         "Cancelling a dialog ends the App; Stop on Thalia's stage ends it at any time."
     ],
+    "WebManual": [
+        "The page shows the demonstration tapes, each with a player: the tape as it was digitised.",
+        "Press Preserve the tape. ARP asks nothing about the tape: it finds where the sound is irregular, says what each irregularity is, restores the Access Copy where it can, and packages the Preservation Master. It takes about half a minute.",
+        "tape-speed-change: the speed changes after 5 s; the Access Copy plays the music at one speed. tape-beethoven-op101: two clicks are repaired in the Access Copy; the dropout is documented.",
+        "You can download the Access Copy and each file of the Preservation Master.",
+        "Your own tape: a 16-bit WAV file of at most 10 MB, audio alone."
+    ],
     "Icon": "icon.svg",
     "Version": "1.0",
     "Standard": "MPAI-CAE V2.5",

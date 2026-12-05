@@ -15,7 +15,7 @@ static class ThlWeb
     private const string EmailCookie = "thl_email", ProfileCookie = "thl_profile", PrefsCookie = "thl_prefs";
     // THE APPS OF MPAI AS A SERVICE THAT A BROWSER DOES NOT RUN YET: their client is a window or a program of their own (AllApps\THL\Core\OwnClients.cs). They are in the table, as in
     // every Thalia, and their card says so. CAO is the CAV taxi: its client is the MMM world, which a browser opens.
-    private static readonly string[] NotYet = ["CAS", "CPS", "CEC", "HCI", "TMA", "ARP", "EES", "LTP", "AUA"];
+    private static readonly string[] NotYet = ["CAS", "CPS", "CEC", "HCI", "TMA", "EES", "LTP", "AUA"];
     private static readonly string[] AlsoListed = [.. NotYet, "CAO"];
 
     private static readonly string[] PrefKeys = ["season", "side", "welcomeHidden", "micLabel", "camLabel", "screenLabel"];
@@ -34,7 +34,7 @@ static class ThlWeb
         HttpMethods.IsGet(req.Method) || HttpMethods.IsHead(req.Method) || req.Headers.Origin.ToString() is not { Length: > 0 } origin ||
         (Uri.TryCreate(origin, UriKind.Absolute, out var o) && string.Equals(o.Authority, req.Host.Value, StringComparison.OrdinalIgnoreCase));
 
-    public static void Map(WebApplication app, string root, HttpClient service, string? serviceToken)
+    public static Func<HttpContext, Task<bool>> Map(WebApplication app, string root, HttpClient service, string? serviceToken)
     {
         var screen = Path.Combine(root, "AllApps", "THL", "Core", "wwwroot");
         var seasons = Path.Combine(root, "Access", "THL", "seasons");
@@ -300,12 +300,10 @@ static class ThlWeb
                 {
                     var o = JsonNode.Parse(Encoding.UTF8.GetString(given).TrimStart('\uFEFF')) as JsonObject;
                     if ((string?)o?["Header"] != Mpai.Cae.Usc.AudioObject.Header) return Results.Text("That JSON file is not an Audio Object.", statusCode: 422);
-                    if (o["AudioQualifier"]?["Attributes"]?["Device"]?["MicrophoneArrayGeometry"] is null)
+                    if (Mpai.Cae.Usc.AudioObject.GeometryOf(o) is null)
                     {
-                        if (array is null) return Results.Text("This Audio Object does not say where the microphones are: choose the array file too.", statusCode: 422);
-                        var qualifier = o["AudioQualifier"] as JsonObject ?? throw new FormatException("The Audio Object has no Audio Qualifier.");
-                        var attributes = qualifier["Attributes"] as JsonObject; if (attributes is null) qualifier["Attributes"] = attributes = new JsonObject();
-                        attributes["Device"] = new JsonObject { ["DeviceRole"] = "Capture", ["DeviceType"] = "MicrophoneArray", ["MicrophoneArrayGeometry"] = array.ToJson() };
+                        if (array is null) return Results.Text("This Audio Object carries no Microphone Array Geometry: give it too.", statusCode: 422);
+                        Mpai.Cae.Usc.AudioObject.SetGeometry(o, array);
                     }
                     capture = o.ToJsonString();
                 }
@@ -314,7 +312,7 @@ static class ThlWeb
                     bool At(int i, string mark) => given.Length >= i + mark.Length && Encoding.ASCII.GetString(given, i, mark.Length) == mark;
                     var format = Mpai.Core.AudioFileFormat.Of(given) ?? (At(4, "ftyp") ? "MP4" : At(0, "FORM") && At(8, "AIF") ? "AIFF" : null);
                     if (format is null) return Results.Text("The format of that file is not recognised: give WAV, FLAC, OGG, M4A, AIFF or MP3, or an Audio Object.", statusCode: 422);
-                    if (array is null) return Results.Text("Choose the file that says where the microphones are too.", statusCode: 422);
+                    if (array is null) return Results.Text("Give the Microphone Array Geometry too.", statusCode: 422);
                     capture = Mpai.Cae.Usc.AudioObject.MakeMultichannelFile("capture", given, format, array);
                 }
                 var (audio, said) = Mpai.Cae.Usc.AudioObject.ReadMultichannel(capture);
@@ -363,6 +361,43 @@ static class ThlWeb
                 var given = JsonNode.Parse(await new StreamReader(ctx.Request.Body, Encoding.UTF8).ReadToEndAsync()) as JsonObject;
                 if ((string?)given?["file"] is not { } file) return Results.BadRequest();
                 return CaptureOf(ctx.Request.Cookies[SessionCookie] ?? "", Convert.FromBase64String(file), (string?)given["array"]);
+            }
+            catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException) { return Results.BadRequest(); }
+        });
+
+        // THE TAPES OF AUDIO RECORDING PRESERVATION (2026-12-05): those of Test\App\ARP (not the known answers beside them), or the person's own. The audio stays here: the page is given
+        // the Audio Object and what it plays with marks in the place of the audio (SceneKept.cs).
+        var tapeFolder = Path.Combine(root, "Test", "App", "ARP");
+        Dictionary<string, string> TapeFiles() => !Directory.Exists(tapeFolder) ? new() : Directory.GetFiles(tapeFolder, "*.wav").Where(f => !Path.GetFileName(f).Contains(".expected-"))
+            .OrderByDescending(f => f, StringComparer.OrdinalIgnoreCase).ToDictionary(f => Path.GetFileNameWithoutExtension(f), f => f, StringComparer.Ordinal);
+        static IResult TapeOf(string session, string name, byte[] wav)
+        {
+            if (wav.Length < 44 || Encoding.ASCII.GetString(wav, 0, 4) != "RIFF") return Results.Text("That file is not a WAV file.", statusCode: 422);
+            string Kept(string json) => Encoding.UTF8.GetString(SceneKept.Slim(session, Encoding.UTF8.GetBytes(json)));
+            var heard = (string?)JsonNode.Parse(Kept(new JsonObject { ["Data"] = Convert.ToBase64String(wav) }.ToJsonString()))!["Data"];
+            return Results.Json(new Dictionary<string, object?> { ["object"] = Kept(Mpai.Cae.Usc.AudioObject.MakeFiles("tape", [(name, wav)])), ["listen"] = heard });
+        }
+        app.MapGet("/api/arp/tapes", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(TapeFiles().Keys));
+        app.MapGet("/api/arp/tapes/{name}", async Task<IResult> (string name, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            if (!TapeFiles().TryGetValue(name, out var file)) return Results.NotFound();
+            return TapeOf(ctx.Request.Cookies[SessionCookie] ?? "", Path.GetFileName(file), await File.ReadAllBytesAsync(file));
+        });
+        app.MapGet("/api/arp/listen/{name}", async Task<IResult> (string name, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            return TapeFiles().TryGetValue(name, out var file) ? Results.File(file, "audio/wav", enableRangeProcessing: true) : Results.NotFound();
+        });
+        app.MapPost("/api/arp/own", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            if (ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit) limit.MaxRequestBodySize = 15_000_000;
+            try
+            {
+                var given = JsonNode.Parse(await new StreamReader(ctx.Request.Body, Encoding.UTF8).ReadToEndAsync()) as JsonObject;
+                return (string?)given?["file"] is { } file ? TapeOf(ctx.Request.Cookies[SessionCookie] ?? "", "tape.wav", Convert.FromBase64String(file)) : Results.BadRequest();
             }
             catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException) { return Results.BadRequest(); }
         });
@@ -579,7 +614,9 @@ static class ThlWeb
         });
 
         app.MapGet("/api/conference", () => Results.Json(new { open = false, problem = "The Avatar-Based Videoconference is not reached from THL Web: no conference of it is open here." }));
+        return async ctx => await SignedIn(ctx) is not null;      // for the test files the host lists (Program.cs)
     }
+
 
     // THE MMM MANAGER (2026-12-05): the email this web application is started with (THL_MMM_MANAGER, Start-THL-Web.ps1); the one signed in is compared with it. None given: nobody.
     private static bool IsMmmManager(HttpContext ctx) =>

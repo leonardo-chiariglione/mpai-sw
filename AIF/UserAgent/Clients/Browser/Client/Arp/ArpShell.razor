@@ -1,0 +1,62 @@
+@namespace Mpai.RcaWeb.Arp
+@using Microsoft.AspNetCore.Components.Forms
+
+@* AUDIO RECORDING PRESERVATION IN A BROWSER: the tapes side by side, each to be heard as digitised; for any of them the person asks to preserve it, sees what was found, hears the Access
+   Copy and can take the files of the Preservation Master. See ArpShell.razor.cs. *@
+
+<div class="asm eae arp">
+  <header>
+    <h1>Demo implementation of Audio Recording Preservation (CAE-ARP)</h1>
+    <p>See what the ARP Reference Software finds on a digitised open-reel tape, and hear the restored Access Copy. Try ARP on your own digitised tape.</p>
+  </header>
+  <div class="said"><div class="answer">@said</div></div>
+
+  <div class="eaebody">
+    <div class="mixes">
+      @foreach (var tape in tapes)
+      {
+        <div class="mix">
+          <h2>@tape.Name</h2>
+          <div class="note">The tape as digitised</div>
+          <audio controls preload="none" src="@tape.Listen"></audio>
+          <button class="act go" disabled="@busy" @onclick="() => PreserveAsync(tape)">@(tape.Working ? "Preserving..." : "Preserve the tape")</button>
+
+          @if (tape.Result is { } r)
+          {
+            <div class="voice">
+              <b>Found on the tape</b>
+              @if (r.Found.Count == 0) { <div>No irregularity.</div> }
+              else
+              {
+                <table>
+                  <tr><th>At (s)</th><th>Irregularity</th><th>Access Copy</th></tr>
+                  @foreach (var f in r.Found) { <tr><td>@f.When</td><td>@f.What</td><td>@f.Done</td></tr> }
+                </table>
+              }
+            </div>
+            @foreach (var a in r.Access)
+            {
+              <div class="voice">
+                <b>Access Copy</b> <span>@(r.Restorations == 0 ? "no restoration: the same audio as the tape" : "restored")</span>
+                <audio controls preload="none" src="@a.Url"></audio>
+                <a href="@a.Url" download="@a.Name">@a.Name</a>
+              </div>
+            }
+            <div class="voice">
+              <b>Preservation Master</b>
+              @foreach (var m in r.Master) { <div><a href="@m.Url" download="@m.Name">@m.Name</a></div> }
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="own">
+      <h2>Try your own digitised tape</h2>
+      <p>A WAV file, 16 bit, at most 10 MB. This page works on the audio of the tape alone, without a film of the playback head.</p>
+      <div class="picks">
+        <label class="act">Your tape (WAV)...<InputFile OnChange="OwnChosen" accept=".wav" /></label>
+      </div>
+    </div>
+  </div>
+</div>

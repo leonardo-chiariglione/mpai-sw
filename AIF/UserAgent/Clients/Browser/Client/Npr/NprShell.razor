@@ -1,0 +1,35 @@
+@namespace Mpai.RcaWeb.Npr
+
+@* NEWSPAPER READING IN A BROWSER, on the model of the page of Audio Scene Management: the words, the newspaper page, the avatar, the pages to choose, the green button. See NprShell.razor.cs. *@
+
+<div class="asm npr">
+  <div class="top">
+    <div class="said"><div class="answer">@answer</div></div>
+  </div>
+
+  <div class="middle">
+    <div class="paper">
+      @if (image is not null)
+      {
+        <img id="nprpage" src="@image" alt="@pageName" @onclick="Clicked" class="@(pointing is null ? "" : "point")" />
+      }
+    </div>
+    <div class="side">
+      <iframe id="avatar" src="/avatar/cav-webview.html" allow="autoplay"></iframe>
+      <button class="act stop" disabled="@(!speaking)" @onclick="StopReading">Stop reading</button>
+    </div>
+
+    @if (listShown)
+    {
+      <div class="profile files">
+        <div class="head"><b>Choose a page</b>@if (image is not null) { <button class="act" @onclick="() => listShown = false">Close</button> }</div>
+        @foreach (var p in pages) { <button class="file" @onclick="() => ChooseAsync(p)">@p.Name</button> }
+      </div>
+    }
+  </div>
+
+  <div class="bottom">
+    <button class="start" @onclick="() => listShown = true">Choose a page</button>
+  </div>
+  <footer>@status</footer>
+</div>
