@@ -242,13 +242,15 @@ static class ThlWeb
             Results.Json(await SignedIn(ctx) is { } w ? await Runs(ctx, w.Token, w.Person, true) : new JsonArray()));
 
         // THE SCENE AS THE USER HEARS IT (ASM): the page gives the Audio Scene Descriptors the Module gave; the host renders them (Steam Audio) and gives the WAV, which the browser plays.
-        // Nothing is kept. Only for a person signed in; one rendering at a time.
+        // The descriptors the page holds carry marks in place of the audio, which this host kept for the session (SceneKept.cs) and puts back. Only for a person signed in; one rendering at a time.
         app.MapPost("/api/asm/render", async Task<IResult> (HttpContext ctx) =>
         {
             if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
             if (await SignedIn(ctx) is null) return Results.Text("Sign in with your email and password first.", statusCode: 401);
             if (ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit) limit.MaxRequestBodySize = 200_000_000;
-            var scene = await new StreamReader(ctx.Request.Body, Encoding.UTF8).ReadToEndAsync();
+            var given = await new StreamReader(ctx.Request.Body, Encoding.UTF8).ReadToEndAsync();
+            if (SceneKept.Restore(ctx.Request.Cookies[SessionCookie] ?? "", given) is not { } scene)
+                return Results.Text("A sound of this scene is no longer kept here: stop ASM, run it again and load the sound.", statusCode: 422);
             await Rendering.WaitAsync(ctx.RequestAborted);
             try
             {
@@ -257,6 +259,20 @@ static class ThlWeb
             }
             catch (Exception e) { Console.WriteLine("[ASM] a scene was not rendered: " + e.Message); return Results.Text("The scene could not be rendered" + (e is InvalidOperationException ? ": " + e.Message : "."), statusCode: 422); }
             finally { Rendering.Release(); }
+        });
+
+        // THE MATERIALS AND SURFACES ASM UNDERSTANDS (its Room acoustics panel), from the grammar it is built from; each material with its absorption at 1 kHz.
+        app.MapGet("/api/asm/acoustics-known", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            var file = Path.Combine(root, "Apps", "CAE", "ASM", "Grammar", "asm-grammar.json");
+            if (!File.Exists(file) || JsonNode.Parse(await File.ReadAllTextAsync(file)) is not JsonObject grammar) return Results.NotFound();
+            static double? Number(JsonNode? n) => n is JsonValue v && v.TryGetValue<double>(out var d) ? d : null;
+            var at1k = (grammar["Materials"]?["Bands"] as JsonArray)?.Select(Number).ToList().FindIndex(b => b == 1000) ?? -1;
+            var materials = string.Join(", ", (grammar["Materials"] as JsonObject ?? new JsonObject()).Where(m => m.Key is not ("_" or "Bands") && m.Value is JsonArray)
+                .Select(m => at1k >= 0 && Number(((JsonArray)m.Value!)[at1k]) is { } a ? $"{m.Key} ({a.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)})" : m.Key));
+            var surfaces = string.Join(", ", (grammar["Faces"] as JsonObject ?? new JsonObject()).Select(f => f.Key).Append("walls (the four sides)"));
+            return Results.Json(new { materials, surfaces });
         });
 
         // THE SCENES A PERSON SAVED IN ASM, each with the names of what is in it: what the page of ASM keeps for itself, as the window of ASM does in a file, so that what was saved is not

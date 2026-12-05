@@ -47,11 +47,18 @@
       <div class="profile">
         <div class="head"><b>Acoustic Profile of the room</b><button class="act" @onclick="() => profileShown = false">Close</button></div>
         <table>@foreach (var (name, value) in ProfileRows()) { <tr><th>@name</th><td>@value</td></tr> }</table>
-        <p>Say, for example: set the absorption of the walls to 0.4 - set the reverberation time to 1.2 seconds - make the left wall carpet.</p>
+        @if (profile is null) { <p>The room has no acoustic profile yet: it is heard dry.</p> }
+        <p><b>Materials ASM understands (absorption at 1 kHz)</b><br />@materials</p>
+        <p><b>Surfaces it can set</b><br />@surfaces</p>
+        <p>Say, for example: set the absorption of the walls to 0.4 - the diffusion to 0.6 - the reverberation time to 1.2 seconds - the reflection times to 0.05 and 0.3 - the left wall to carpet - cover the ceiling with foam.</p>
       </div>
     }
   </div>
 
+  @if (naming is not null)
+  {
+    <div class="ask">What do I call it? Press Enter to keep the name in the box, or type another and press Enter.</div>
+  }
   <div class="bottom">
     @if (!started)
     {

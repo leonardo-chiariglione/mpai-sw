@@ -15,6 +15,7 @@
 .asm .mode button { flex:1; font:600 14px "Segoe UI", system-ui, sans-serif; padding:4px; border-radius:7px; border:2px solid #000; background:#fff; color:#000; cursor:pointer; }
 .asm .mode button.on { background:#000; color:#fff; }
 .asm .mode button:disabled { border-color:#9aa0ad; color:#9aa0ad; }
+.asm .ask { margin:0 10px 4px; padding:5px 10px; background:#0033b3; color:#fff; font-weight:600; border-radius:7px; }
 .asm .bottom { display:flex; gap:8px; padding:0 10px; }
 .asm .bottom input { flex:1; min-width:0; font:16px "Segoe UI", system-ui, sans-serif; padding:5px 10px; border:2px solid #000; border-radius:7px; color:#000; background:#fff; }
 .asm .bottom input:disabled { border-color:#9aa0ad; background:#eef0f5; }

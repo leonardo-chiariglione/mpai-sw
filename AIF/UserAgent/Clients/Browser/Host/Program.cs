@@ -265,6 +265,15 @@ app.Map("/MPAI/AIFU/{**rest}", async (HttpContext http) =>
     http.Response.StatusCode = (int)response.StatusCode;
     if (response.Content.Headers.ContentType is { } type)
         http.Response.ContentType = type.ToString();
+    // THL WEB: a scene goes to the page without its audio, which is kept here (SceneKept.cs).
+    if (cookieSession is not null && HttpMethods.IsGet(http.Request.Method) && response.StatusCode == System.Net.HttpStatusCode.OK
+        && response.Content.Headers.ContentType?.MediaType == "application/json" && SceneKept.Carries("/" + rest))
+    {
+        var slim = SceneKept.Slim(cookieSession, await response.Content.ReadAsByteArrayAsync(http.RequestAborted));
+        http.Response.ContentLength = slim.Length;
+        await http.Response.Body.WriteAsync(slim, http.RequestAborted);
+        return;
+    }
     await response.Content.CopyToAsync(http.Response.Body, http.RequestAborted);
 });
 

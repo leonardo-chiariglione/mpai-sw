@@ -336,25 +336,100 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
 
     private void AskProfile()
     {
+        _ = KnownAsync();
         profileAsk = Guid.NewGuid().ToString("N")[..8];
         sceneCommand.Give(Command(new UserCommandRQ { ListedObjects = new ObjectListing { Kind = "Acoustic Profile", ObjectID = sceneName } }, profileAsk));
     }
 
+    // EVERY PROPERTY OF THE ACOUSTIC PROFILE OF A SCENE (CAE-ACP-V1.0), each with its value or "not set": the list of the window of ASM (AcousticPanel.cs).
     private IEnumerable<(string, string)> ProfileRows()
     {
-        if (profile is null) { yield return ("Profile", "none: the room is heard dry"); yield break; }
-        static string Show(JsonNode? n) => n switch { null => "not set", JsonValue v => v.ToString(), _ => n.ToJsonString() };
-        var reverberation = profile["Reverberation"] is JsonArray { Count: > 0 } rv ? rv[0] : null;
-        yield return ("Absorption", Show(profile["Absorption"]));
-        yield return ("Diffusion", Show(profile["Diffusion"]));
-        yield return ("Reverberation time (RT60)", Show(reverberation?["RT60"]?["Plot"]?["2D"]));
-        yield return ("Default material", Show((profile["DefaultMaterial"] as JsonArray)?.FirstOrDefault()?["MaterialID"] ?? (profile["DefaultMaterial"] as JsonArray)?.FirstOrDefault()));
-        foreach (var wall in (profile["Walls"] as JsonArray ?? []).OfType<JsonObject>())
-            yield return ("Wall " + (string?)wall["Face"], Show((wall["MaterialIDOrMaterial"] as JsonArray)?.FirstOrDefault()?["MaterialID"] ?? (wall["MaterialIDOrMaterial"] as JsonArray)?.FirstOrDefault()));
+        static JsonNode? First(JsonNode? n) => n is JsonArray { Count: > 0 } a ? a[0] : null;
+        static double? Num(JsonNode? n) => n is JsonValue v && v.TryGetValue<double>(out var d) ? d : null;
+        static string F(double d) => d.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+        static string One(JsonNode? n, string unit = "") => Num(n) is { } d ? F(d) + unit : "not set";
+        static string Pairs(JsonNode? time)
+        {
+            if (time?["Plot"]?["2D"] is not JsonArray pairs) return "not set";
+            var shown = pairs.OfType<JsonArray>().Where(q => q.Count >= 2 && Num(q[0]) is not null && Num(q[1]) is not null).Select(q => (Hz: Num(q[0])!.Value, S: Num(q[1])!.Value)).ToList();
+            return shown.Count == 0 ? "not set" : shown.Count == 1 ? F(shown[0].S) + " s" : string.Join("; ", shown.Select(x => F(x.S) + " s at " + F(x.Hz) + " Hz"));
+        }
+        static string Material(JsonNode? m) => (m is JsonValue v && v.TryGetValue<string>(out var id) ? id : (string?)m?["MaterialID"]) is { Length: > 0 } name ? name : "not set";
+        static string Wall(JsonObject w) => (string?)w["Face"] is { } f
+            ? f + f switch { "Left" => " (west)", "Right" => " (east)", "Front" => " (north)", "Back" => " (south)", _ => "" } + (w["Region"] is not null ? " (part)" : "")
+            : w["Polygon"] is not null ? "polygon" : (string?)w["SurfaceID"] ?? "wall";
+
+        var reflectivity = First(profile?["Reflectivity"]); var reverberation = First(profile?["Reverberation"]); var doppler = First(profile?["Doppler"]);
+        yield return ("Profile", (string?)profile?["AcousticProfileID"] is { Length: > 0 } p ? p : "not set");
+        yield return ("Absorption", One(profile?["Absorption"]));
+        yield return ("Diffusion", One(profile?["Diffusion"]));
+        foreach (var time in new[] { "RT60", "RT30", "RT20" }) yield return ($"Reverberation time ({time})", Pairs(reverberation?[time]));
+        yield return ("Early decay time (EDT)", One(reverberation?["EDT"], " s"));
+        yield return ("Early reflection time", One(reflectivity?["EarlyReflectionTime"], " s"));
+        yield return ("Late reflection time", One(reflectivity?["LateReflectionTime"], " s"));
+        yield return ("Doppler, direct sound", One(doppler?["DirectSoundFactor"]));
+        yield return ("Doppler, reflected sound", One(doppler?["IndirectSound"]));
+        yield return ("Default material", Material(First(profile?["DefaultMaterial"])));
+        if (profile?["Walls"] is JsonArray { Count: > 0 } walls)
+            foreach (var wall in walls.OfType<JsonObject>()) yield return ("Wall: " + Wall(wall), Material(First(wall["MaterialIDOrMaterial"])));
+        else yield return ("Walls", "not set");
+    }
+
+    // The materials and surfaces ASM understands, as its grammar has them: asked of the host once, when the panel is first opened.
+    private string materials = "not available", surfaces = "not available";
+    private bool knownAsked;
+
+    private async Task KnownAsync()
+    {
+        if (knownAsked) return;
+        knownAsked = true;
+        try
+        {
+            var known = JsonNode.Parse(await Http.GetStringAsync("api/asm/acoustics-known"));
+            materials = (string?)known?["materials"] ?? materials; surfaces = (string?)known?["surfaces"] ?? surfaces;
+            StateHasChanged();
+        }
+        catch (Exception e) { knownAsked = false; Console.WriteLine("[asm] no list of materials: " + e.Message); }
     }
 
     // ---- the words, typed -----------------------------------------------------------------------------------------------------------------------
-    private void Key(KeyboardEventArgs e) { if (e.Key == "Enter") Submit(); }
+    private void Key(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") Submit();
+        else if (naming is null && e.Key is "ArrowUp" or "ArrowDown") Recall(e.Key == "ArrowUp" ? -1 : 1);
+    }
+
+    // THE INSTRUCTIONS TYPED BEFORE (2026-12-05): the up arrow brings back the one before, the down arrow the one after, and past the newest the box is empty again. They are
+    // kept by this browser, so they are there after the page is loaded again; the last fifty.
+    private const string PastKey = "asm-typed";
+    private List<string>? past;
+    private int back;                                  // where the arrows are: past.Count is the empty box after the newest
+
+    private List<string> Past()
+    {
+        if (past is not null) return past;
+        try { past = JsonSerializer.Deserialize<List<string>>(((IJSInProcessRuntime)Js).Invoke<string?>("localStorage.getItem", PastKey) ?? "[]") ?? []; }
+        catch (Exception) { past = []; }               // a browser that keeps nothing, or something else kept under the name
+        back = past.Count;
+        return past;
+    }
+
+    private void Remember(string words)
+    {
+        var list = Past();
+        if (list.Count == 0 || list[^1] != words) list.Add(words);
+        if (list.Count > 50) list.RemoveAt(0);
+        back = list.Count;
+        try { ((IJSInProcessRuntime)Js).InvokeVoid("localStorage.setItem", PastKey, JsonSerializer.Serialize(list)); } catch (Exception) { }
+    }
+
+    private void Recall(int step)
+    {
+        var list = Past();
+        if (list.Count == 0) return;
+        back = Math.Clamp(back + step, 0, list.Count);
+        typed = back == list.Count ? "" : list[back];
+    }
 
     private void Submit()
     {
@@ -362,6 +437,7 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
         if (words.Length == 0) return;
         typed = "";
         if (naming is { } name) { name.TrySetResult(words); return; }      // the name of a sound, not a command
+        Remember(words);
         heard = words; status = ready ? "Thinking..." : "It is answered when the module has started.";
         Owe(false);
         typedIn.Give(MpaiJson.ToJson(BasicTextObject.FromText(words)));
@@ -401,8 +477,32 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
         byte[] bytes;
         try { bytes = await Http.GetByteArrayAsync($"api/asm/testfiles/{kind}/{string.Join('/', file.Split('/').Select(Uri.EscapeDataString))}"); }
         catch (Exception) { Tell($"I could not read {file}."); return; }
-        if (await NamedAsync(Path.GetFileName(file), bytes, kind == "speech") is not { } f) return;
+        if (await NamedAsync(file, bytes, kind == "speech") is not { } f) return;
         if (kind == "speech") GiveSpeech(f); else GiveSound(f, AudioSubType.Music);      // the files of the list of sounds are those of Test\Data\Music
+        StateHasChanged();
+    }
+
+    // THE NAME SUGGESTED FOR A FILE: a short one that can be typed in an instruction (2026-12-05: whole file names covered the drawing and could not be typed): a composer the file
+    // name holds; else the group of the list it is in (piano, guitar, choir); else its first word. A name in the scene already is given a number.
+    private static readonly string[] Composers = ["bach", "beethoven", "brahms", "chopin", "debussy", "handel", "haydn", "liszt", "mozart", "schubert", "schumann", "tchaikovsky", "verdi", "vivaldi"];
+
+    private string ShortName(string file)
+    {
+        var parts = file.Split('/', '\\');
+        var words = System.Text.RegularExpressions.Regex.Matches(Path.GetFileNameWithoutExtension(parts[^1]).ToLowerInvariant(), @"\p{L}+").Select(m => m.Value).ToList();
+        var name = words.FirstOrDefault(w => Composers.Contains(w)) ?? (parts.Length > 1 ? parts[^2].ToLowerInvariant() : words.FirstOrDefault(w => w.Length > 1)) ?? "sound";
+        var free = name;
+        for (var n = 2; Has(free); n++) free = $"{name} {n}";
+        return free;
+    }
+
+    // False, and said, when the bytes are not a sound this page takes.
+    private bool Usable(byte[] bytes, bool speech)
+    {
+        var format = AudioFileFormat.Of(bytes);
+        if (bytes.Length >= 44 && (speech ? format == AudioFileFormat.Wav : format is not null)) return true;
+        Tell(speech ? "That is not a WAV file." : "That is not a WAV, FLAC, MP3 or OGG file.");
+        return false;
     }
 
     private async Task<(string Name, byte[] Bytes)?> NamedAsync(InputFileChangeEventArgs e, bool speech)
@@ -417,17 +517,18 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
     // A sound is WAV, FLAC, MP3 or OGG (its Audio Qualifier says which); a speech segment, which the recogniser and the translation read, is WAV.
     private async Task<(string Name, byte[] Bytes)?> NamedAsync(string file, byte[] bytes, bool speech)
     {
-        var format = AudioFileFormat.Of(bytes);
-        if (bytes.Length < 44 || (speech ? format != AudioFileFormat.Wav : format is null)) { Tell(speech ? "That is not a WAV file." : "That is not a WAV, FLAC, MP3 or OGG file."); return null; }
+        if (!Usable(bytes, speech)) return null;
         naming?.TrySetResult(null);
         var asked = naming = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
-        typed = Path.GetFileNameWithoutExtension(file);
+        typed = ShortName(file);
         Tell("What do I call it? Type the name and press Enter.");
         await Task.Yield();
-        _ = Js.InvokeVoidAsync("rca.focus", "asmtyped");
+        StateHasChanged();                                  // the box shows the suggestion, and then it is selected: what is typed replaces it
+        await Task.Delay(50);
+        _ = Js.InvokeVoidAsync("rca.focus", "asmtyped", true);
         var name = await asked.Task;
-        if (naming == asked) naming = null;
-        typed = ""; StateHasChanged();
+        // A request given up for a newer one leaves the box alone: it holds the newer file's name (2026-12-05: it was emptied).
+        if (naming == asked) { naming = null; typed = ""; StateHasChanged(); }
         return string.IsNullOrWhiteSpace(name) ? null : (name, bytes);
     }
 

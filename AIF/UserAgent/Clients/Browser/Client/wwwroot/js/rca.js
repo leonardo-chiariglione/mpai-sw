@@ -51,7 +51,7 @@ window.rca = (() => {
   // SPEECH TO HEAR, by itself (not the avatar's): a WAV played to its end (Loudspeaker Unit); the promise is kept when it has ended.
   function playWav(wavBase64) { stamp('playWav: speech to hear'); return U.loudspeaker.playWav(wavBase64); }
 
-  function focus(id) { const e = document.getElementById(id); if (e) e.focus(); }
+  function focus(id, all) { const e = document.getElementById(id); if (e) { e.focus(); if (all && e.select) e.select(); } }
 
   // THE PIXEL OF A PICTURE UNDER A CLICK: the picture's own pixels (X to the right, Y down), whatever size it is shown at; null outside it.
   function imagePoint(id, clientX, clientY) {
