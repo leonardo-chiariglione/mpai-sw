@@ -76,10 +76,17 @@ internal static class Program
         if (speech.Count == 0) capture = Room.Demo(array);
         else
         {
-            if (speech.Count != 2) throw new ArgumentException("--speech takes two recordings: the speakers.");
-            var a = Inputs.Speech(speech[0]); var b = Inputs.Speech(speech[1]);
-            var seconds = Math.Max(a.Seconds, 2.0 + b.Seconds) + 0.5;
-            capture = Room.Speech(array, seconds, noise, new Room.Voice(a, 60, 20, 0.9), new Room.Voice(b, -90, 0, 0.9, 2.0));          // the second starts 2 s after the first: they speak together for a while
+            if (speech.Count is not (2 or 3)) throw new ArgumentException("--speech takes two or three recordings: the speakers.");
+            // Each starts 2 s after the one before: they speak together for a while. The third (2026-12-05) comes from behind, on the left.
+            var places = new (double Azimuth, double Elevation)[] { (60, 20), (-90, 0), (170, 10) };
+            // The voices are brought to one level, as people round a table: recordings differ much in level, and a voice far weaker than another is not told apart as a speaker.
+            var voices = speech.Select((file, i) =>
+            {
+                var s = Inputs.Speech(file);
+                var rms = Math.Sqrt(s.Samples.Average(v => (double)v * v));
+                return new Room.Voice(s, places[i].Azimuth, places[i].Elevation, rms > 0 ? Math.Min(2500 / rms, 20) : 1, 2.0 * i);
+            }).ToArray();
+            capture = Room.Speech(array, voices.Max(v => v.Start + v.Speech.Seconds) + 0.5, noise, voices);
         }
         File.WriteAllBytes(Path.Combine(folder, "room.wav"), capture.ToWav());
         File.WriteAllText(Path.Combine(folder, "array.json"), array.ToJson().ToJsonString());

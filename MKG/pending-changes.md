@@ -2625,3 +2625,8 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 
 ## 2026-12-05 (night, N-71) MMM: the email is the person - no schema changed
 - A second person of the same first and last name gets the next number in its humanID and User ID (LeonardoChiariglione2-human); the name shown stays as given. Implementation of the MMM world (AllApps/MMM/Instance/MInstance.cs) and of Thalia; MMM-TEC V3.0 schemas unchanged.
+
+## 2026-12-05 My MMM Life in Thalia-web; two A-Users for a Participant (software; proposal for MMM-TEC V3.0)
+- Rule changed in the reference software (user, 2026-12-05): a Participant or Officer Account may hold TWO A-Users (one before); the MMM Manager any number; a Visitor none. PROPOSAL for MMM-TEC V3.0: how many A-Users an Account may hold is a rule of the M-Instance. No published schema changed.
+- My MMM Life in Thalia-web, for the MMM Manager: the press starts the world (AllApps\MMM\Run\Run-Life.ps1); the first time the two A-Users are named and registered; the H-User sits at its desk with the two A-Users in front.
+- A world left running behind a public address opens new Accounts, from outside the machine, only to the invited emails (--register-only).

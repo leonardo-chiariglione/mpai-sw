@@ -1215,6 +1215,8 @@ function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: th
 // ON THL WEB the world opens in a window of the person's browser: opened by the click itself (a window opened later is blocked as a pop-up) and closed again if the MMM does not let in.
 async function enterWeb(go) {
   const w = window.open('about:blank', '_blank');
+  // the world of My MMM Life is started by this press when it is not up: it takes a while, and the window says so
+  if (w && go === 'life') { w.document.title = 'My MMM Life'; w.document.body.style.cssText = 'background:#14181d;color:#e8e8e8;font:18px system-ui,Arial;text-align:center;padding-top:30vh'; w.document.body.textContent = 'Starting the MMM... (up to a minute)'; }
   const r = await (await fetch('/api/mmm/enter' + (go ? '?go=' + go : ''), { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (r.ok && r.url) { if (w) { w.opener = null; w.location = r.url; } else location.href = r.url; return; }
   try { w?.close(); } catch { }

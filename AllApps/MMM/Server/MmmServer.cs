@@ -27,6 +27,9 @@ public static class MmmServer
     // onNext, onBack: what the viewer's "next step" (Space, up arrow, a click) and "previous
     // step" (down arrow) do in a manual demonstration; state: what the viewer is shown instead
     // of the M-Instance as it is now (a step already performed, shown again).
+    // --register-only: who may open an Account for a request that comes from outside this machine (null: anybody)
+    public static Func<string?, bool>? MayRegisterFromOutside { get; set; }
+
     public static WebApplication Build(MInstance m, string url, string? viewer = null, Action? onNext = null,
                                        Action? onBack = null, Func<System.Text.Json.Nodes.JsonObject>? state = null,
                                        string? code = null, string? avatars = null, string? internalKey = null, Identity? identity = null, ISet<string>? officers = null, DirectHttps? https = null, string? serviceKey = null)
@@ -202,8 +205,8 @@ public static class MmmServer
                     };
                 }
                 var outcome = m.RegisterVouched("identity", profile);
-                // the person's own User, not its A-User (<name>-A)
-                var entered = outcome.Tokens.Where(t => !t.Key.EndsWith("-A", StringComparison.Ordinal)).Select(t => (t.Key, t.Value)).FirstOrDefault();
+                // the person's own User, not one of its A-Users
+                var entered = outcome.Tokens.Where(t => !m.IsAUser(t.Key)).Select(t => (t.Key, t.Value)).FirstOrDefault();
                 return entered.Value is null
                     ? Results.Json(new Dictionary<string, object> { ["Message"] = "Not entered: " + (outcome.Response.PaStatus?.Detail ?? outcome.Http.ToString()) }, statusCode: 409)
                     : Results.Json(new Dictionary<string, object> { ["User"] = entered.Key, ["Token"] = entered.Value, ["New"] = outcome.Http == 201 });
@@ -252,6 +255,15 @@ public static class MmmServer
                     if (!m.RequireCredentials) return Results.Json(new { paStatus = new { code = "InsRights", detail = "The Officer Account Level is not offered to you" } }, statusCode: 403);
                     asksOfficer["PersonalProfile"]!["AccountLevel"] = "Participant";
                     officerRequest = (string?)asksOfficer["humanID"];
+                }
+                // WHO MAY OPEN AN ACCOUNT FROM OUTSIDE (--register-only): a Register that would make a new human is refused to an email that is not on the list
+                if (action == "Register" && MayRegisterFromOutside is { } may && !Identity.Direct(ctx)
+                    && (rq.Complements?.With ?? []).FirstOrDefault(w => (string?)w?["Header"] == "MMM-PPR-V3.0") is { } asked)
+                {
+                    var email = (string?)asked["PersonalProfile"]?["Data"]?[0]?["Email"];
+                    var isThere = (string?)asked["humanID"] is { } h && m.Get($"Account-{h}") is not null || email is { Length: > 0 } && m.HumanOfEmail(email.Trim()) is not null;
+                    if (!isThere && !may(email))
+                        return Results.Json(new { paStatus = new { code = "InsRights", detail = "This M-Instance opens Accounts by invitation only" } }, statusCode: 403);
                 }
                 var outcome = m.Perform(caller, rq);
                 // the human the M-Instance took (N-71: the email decides, not the humanID proposed): its Account is in the answer

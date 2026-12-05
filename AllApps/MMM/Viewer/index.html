@@ -584,7 +584,7 @@ async function registrationOptions() {
 // kind 'H': the Persona of the H-User, which the human drives (any Persona but the A-Users'); kind 'A': the Persona of the A-User, which the human commands with words and which
 // acts with autonomy - one of the military Personae, so that everybody sees it is an A-User (2026-11-27). The A-User may be deployed later: 'Not now' gives no choice.
 // kind 'V': the H-User of a Visitor, its only User, with one of the Visitors' (sports) Personae, so that everybody sees it is a Visitor (2026-11-27).
-async function choosePersona(kind = 'H') {
+async function choosePersona(kind = 'H', title = null) {
   if (new URLSearchParams(location.search).has('persona') || new URLSearchParams(location.search).has('nochoice')) return null;
   const list = (await fetch('/api/v3.0/register/personae', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []))
     .filter(e => kind === 'A' ? e.AUser : kind === 'V' ? e.Visitor : !e.AUser && !e.Visitor);
@@ -610,7 +610,7 @@ async function choosePersona(kind = 'H') {
     .pcBtn.primary:hover:not(:disabled) { background: #379068; }
     .pcBtn:disabled { opacity: .45; cursor: default; }
   </style>
-  <div class="pcCard"><h2>${head}</h2><p>${text}${note ? '<br>' + note : ''}</p>
+  <div class="pcCard"><h2>${title ?? head}</h2><p>${text}${note ? '<br>' + note : ''}</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
       <div id="pcList" style="flex:1 1 220px;max-height:min(420px,48vh);overflow:auto;background:#222831;border-radius:10px;padding:6px;align-self:flex-start"></div>
       <div id="pcView" style="position:relative;flex:0 0 280px;height:min(420px,48vh);background:#262d36;border-radius:10px;overflow:hidden"><div id="pcHint" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);font-size:14px">Click a name to see the Persona</div></div>
@@ -842,14 +842,15 @@ async function enterWithAccount() {
   let hasAUser = !!info.AUser;
   // THE MANAGER REGISTERS ITS A-USERS (any number of them: Anna, Leo, ...) in the Manager Console; the others are offered one, as before (2026-12-01)
   const manager = info.AccountLevelName === 'MMM Manager';
-  if (!manager && !info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
+  const life = new URLSearchParams(location.search).get('go') === 'life';      // My MMM Life sets its own two A-Users up (myMmmLife)
+  if (!life && !manager && !info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
   if ((info.AUsers ?? []).length) for (const a of info.AUsers) aUserPanel(a); else if (hasAUser) aUserPanel();
   // the token the User has now (a Register while choosing the Persona or deploying the A-User gives a new one) is the one a reload enters with
   if (fromThalia) try { sessionStorage.setItem('mmm-thalia', JSON.stringify({ token: client.token, user: client.name })); } catch { }
   officerOutcome(info); setInterval(async () => officerOutcome(await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)), 30000);
   if (info.AccountLevelName === 'MMM Manager') managerButton();
   const q = new URLSearchParams(location.search);
-  if (q.get('go') === 'life') await myMmmLife();          // MY MMM LIFE (2026-12-01): seated at the desk of the studio, with the desk and the A-Users' panels
+  if (q.get('go') === 'life') await myMmmLife(info);      // MY MMM LIFE (2026-12-01): seated at the desk of the studio, with the desk and the A-Users' panels
   if (q.get('link') || q.has('devices')) linkPanel(q.get('link'));
 }
 // THE ROLE AT THE FIRST ENTRY (2026-11-27): the Account Levels from the bottom - Visitor, Participant, Officer (the Manager's is never offered).
@@ -1046,15 +1047,74 @@ async function sitAt(user, persona, from, seat, yaw, token) {
   }
   return act('locate/mm-move', user, { Nil: persona, From: from, To: seat.seat, With: [spatial('SA-' + user + '-Seat', 0, 0, yaw), sitPA, right] }, token);
 }
-async function myMmmLife() {
+// THE TWO A-USERS OF MY MMM LIFE (2026-12-05): the first time, the person names them and chooses their Personae; they are registered as its A-Users. Those it has with a name of
+// their own count; the A-User deployed at an entry (<name>-A, shown as "A-User") cannot be called by name at the desk and does not - but it counts against the number a person may have.
+const namedAUsers = list => list.filter(a => a.Name !== 'A-User');
+async function lifeAUsers(info) {
+  const have = await aUsersOfMine(), named = namedAUsers(have), allowed = info?.AUsersAllowed ?? 2;
+  let need = 2 - named.length;
+  if (allowed >= 0) need = Math.min(need, allowed - have.length);
+  if (need <= 0) return;
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const proposed = ['Anna', 'Leo', 'Maria'].filter(n => !named.some(a => a.Name === n)).slice(0, need);
+  const names = await new Promise(res => {
+    const box = document.createElement('div'); box.id = 'lifeSetup';
+    Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: 40, background: 'rgba(10,13,18,.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' });
+    box.innerHTML = `<div style="background:#1b2027;border:1px solid #39424e;border-radius:14px;padding:22px 26px;max-width:480px;width:100%;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0">${need === 2 ? 'Your two A-Users' : 'Your second A-User'}</h2>
+      <p style="margin:0;color:var(--muted);line-height:1.45">An A-User is a User of yours that you tell in words what to do, and that does it by itself. Name ${need === 2 ? 'each' : 'it'}, then choose ${need === 2 ? 'their Personae' : 'its Persona'}.${named.length ? ' You have ' + named.map(a => esc(a.Name)).join(', ') + ' already.' : ''}</p>
+      ${proposed.map((n, i) => `<input class="lifeName" value="${n}" aria-label="Name of A-User ${i + 1}" style="font-size:17px;padding:7px 10px;border-radius:7px;border:1px solid #556;background:#1d2128;color:inherit">`).join('')}
+      <div class="lifeWhy" style="min-height:1.3em;color:#f8b;font-size:14px"></div>
+      <button class="lifeGo" style="align-self:flex-end;font-size:16px;padding:8px 22px;border-radius:8px;cursor:pointer;background:#2f7a5b;border:1px solid #5a8;color:#fff">Choose the Personae</button></div>`;
+    for (const ev of ['keydown', 'keyup', 'keypress']) box.addEventListener(ev, e => e.stopPropagation());
+    document.body.appendChild(box);
+    box.querySelector('.lifeGo').onclick = () => {
+      const given = [...box.querySelectorAll('.lifeName')].map(e => e.value.trim()), taken = have.map(a => a.Name.toLowerCase());
+      const why = given.some(n => !/^[A-Z][a-zA-Z]{1,19}$/.test(n)) ? 'A name is one word of letters, with a capital first: Anna, Leo.'
+        : new Set(given.map(n => n.toLowerCase())).size !== given.length || given.some(n => taken.includes(n.toLowerCase())) ? 'Give each A-User a different name.' : '';
+      if (why) { box.querySelector('.lifeWhy').textContent = why; return; }
+      box.remove(); res(given);
+    };
+  });
+  for (const name of names)
+    for (;;) {
+      const choice = await choosePersona('A', `The Persona of ${name}`);
+      if (!choice || choice === '!never') break;                                 // Later: asked again at the next entry
+      const problem = await registerAUser(name, choice);
+      if (!problem) break;
+      if (!/was chosen by/.test(problem)) { client.notice = `${name} was not registered: ${problem}`; break; }
+    }
+}
+// THE TWO IN FRONT OF THE DESK: on the two chairs that look at it. One that the person has put in another room of the apartment stays where it is.
+async function seatAUsersAtDesk() {
+  const free = ['Apt-Studio-S2', 'Apt-Studio-S3'];
+  const mine = namedAUsers(await aUsersOfMine()).slice(0, 2);
+  for (const a of mine) { const i = free.indexOf(a.Location); if (i >= 0) free.splice(i, 1); }
+  const problems = [];
+  for (const a of mine) {
+    if (a.Location && lifeSeat(a.Location)) continue;
+    const seat = lifeSeat(free.shift()); if (!seat) break;
+    const tk = await fetch('auser/token?a=' + encodeURIComponent(a.User), { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!tk?.token) { problems.push(`I cannot act for ${a.Name} now.`); continue; }
+    const r = await sitAt(a.User, a.Persona, a.Location, seat, seat.yaw, tk.token);
+    if (r.http !== 200) problems.push(`${a.Name} could not be seated: ${r.body?.paStatus?.detail ?? r.http}`);
+  }
+  return problems;
+}
+async function myMmmLife(info) {
+  if (info?.AccountLevel === 'Visitor') { client.notice = 'My MMM Life needs an Account that may have A-Users: a Visitor has none.'; return; }
+  if (!lifeSeat(LIFE.desk)) { client.notice = 'My MMM Life: there is no apartment in this world.'; return; }
+  await lifeAUsers(info);
   const desk = lifeSeat(LIFE.desk);
-  if (!desk) { client.notice = 'My MMM Life: there is no apartment in this world.'; return; }
   if (client.loc !== desk.seat) {
     const mv = await sitAt(client.name, client.persona, client.loc, desk, desk.yaw, client.token);
     if (mv.http === 200) Object.assign(client, { loc: desk.seat, at: desk.room, ox: desk.x, oy: desk.y, x: desk.x, y: desk.y, yaw: desk.yaw, seated: true, sent: '' });
     else client.notice = `You could not be seated at your desk: ${mv.body?.paStatus?.detail ?? mv.http}`;
   }
-  if (client.loc === desk.seat) client.notice = 'You are at your desk, in the studio. Tell the desk how you talk to your A-Users and where they go.';
+  if (client.loc === desk.seat) {
+    const problems = await seatAUsersAtDesk();
+    client.notice = problems.length ? problems.join(' ') : 'You are at your desk, in the studio, with your A-Users in front of you. Tell the desk how you talk to them and where they go.';
+  }
   for (const a of await aUsersOfMine()) aUserPanel(a);
   deskPanel();
 }
@@ -2592,7 +2652,8 @@ function drive(dt) {   // the keys: W/S or up/down walk, A/D or left/right turn;
   client.x = W || client.seated ? client.x : Math.max(-HALF, Math.min(HALF, client.x - Math.sin(rad) * fwd * 2 * dt));   // yaw 0 looks north (+y); positive yaw turns to the west (-x)
   client.y = W || client.seated ? client.y : Math.max(-HALF, Math.min(HALF, client.y + Math.cos(rad) * fwd * 2 * dt));
   client.eye = (client.eye ?? 1.6) + ((client.seated ? 1.6 - SIT_DROP : 1.6) - (client.eye ?? 1.6)) * Math.min(1, dt * 6);   // the eyes sit lower when seated, easing down and up
-  camera.position.set(client.x, client.eye, -client.y); camera.rotation.set(0, rad, 0, 'YXZ');
+  // seated at its desk of the apartment (2026-12-05) the Persona looks a little down, so that the top of the desk is seen
+  camera.position.set(client.x, client.eye, -client.y); camera.rotation.set(client.seated && client.loc === LIFE.desk ? -0.22 : 0, rad, 0, 'YXZ');
   const L = MpaiUnits.loudspeaker.peek()?.listener;   // the ears are where the eyes are
   if (L?.positionX) { L.positionX.value = client.x; L.positionY.value = client.eye; L.positionZ.value = -client.y; L.forwardX.value = -Math.sin(rad); L.forwardY.value = 0; L.forwardZ.value = -Math.cos(rad); L.upX.value = 0; L.upY.value = 1; L.upZ.value = 0; }   // three.js looks along -z (north) at rotation 0
 }

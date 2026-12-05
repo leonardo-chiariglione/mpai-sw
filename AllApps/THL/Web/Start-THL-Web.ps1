@@ -22,11 +22,30 @@ if (-not $NoPublish) {
     if ($LASTEXITCODE -ne 0) { throw 'The web application did not publish.' }
 }
 
+# MY MMM LIFE (2026-12-05): the MMM world is published here and started at the first press (AllApps\MMM\Run\Run-Life.ps1). Its Manager - the one the App is shown to - is the one the
+# last meeting named, else the President of the registry. A world already running is left as it is (it keeps its published files).
+$worldDir = Join-Path $dir 'mmm'
+if (-not $NoPublish) {
+    if (Get-Process dotnet -ErrorAction SilentlyContinue | Where-Object { try { $_.Modules.FileName -contains (Join-Path $worldDir 'Mpai.Mmm.Server.dll') } catch { $false } }) { Write-Host 'The MMM world is running: not rebuilt.' }
+    else {
+        dotnet publish (Join-Path $root 'AllApps\MMM\Server\Mpai.Mmm.Server.csproj') -c Release -o $worldDir -nologo -v q -clp:ErrorsOnly
+        if ($LASTEXITCODE -ne 0) { Write-Host 'The MMM world did not publish: My MMM Life will not start.' -ForegroundColor Yellow }
+    }
+}
+if (-not $env:THL_MMM_MANAGER) {
+    $kept = Join-Path $env:LOCALAPPDATA 'MPAI\MMM\MI1-world\meeting-settings.json'
+    if (Test-Path $kept) { try { $env:THL_MMM_MANAGER = (Get-Content $kept -Raw -Encoding UTF8 | ConvertFrom-Json).Manager } catch { } }
+    if (-not $env:THL_MMM_MANAGER) {
+        $env:THL_MMM_MANAGER = @(Get-Content (Join-Path $root 'AllApps\MMM\Registry\people.json') -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.Role -eq 'President' -and $_.Email })[0].Email
+    }
+}
+$env:THL_MMM_ALLOWED = $Allowed
+
 $base = Get-Content (Join-Path $root 'Apps\MAS\Service\mas-server-AI.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $cfg = [ordered]@{}
 foreach ($p in $base.PSObject.Properties) { if ($p.Name -ne 'WarmUpDirectory') { $cfg[$p.Name] = $p.Value } }
 $cfg['ListenUrl']         = "https://localhost:$ServicePort/"
-$cfg['Apps']              = @('MTS', 'MCA', 'AMQ', 'NPR', 'AMC', 'ACR', 'MAC', 'TST', 'MQA', 'AES', 'SME', 'SRS', 'CPP', 'TEC', 'ASM')
+$cfg['Apps']              = @('MTS', 'MCA', 'AMQ', 'NPR', 'AMC', 'ACR', 'MAC', 'TST', 'MQA', 'AES', 'SME', 'SRS', 'CPP', 'TEC', 'ASM', 'EAE')
 $cfg['RequireSession']    = $true
 $cfg['AllowedEmailsFile'] = $Allowed
 if ($Public)   { $cfg['MmmAddress'] = $Public }

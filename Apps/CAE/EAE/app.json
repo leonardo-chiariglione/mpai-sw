@@ -2,6 +2,14 @@
     "Name": "Enhanced Audioconference Experience",
     "Description": "Find the speakers in the audio of a microphone array, separate them, take the noise away, and describe the audio scene.",
     "WhatItDoes": "Enhanced Audioconference Experience works on a recording made by a microphone array in a meeting room: it finds the people speaking, separates their voices and takes the noise away. You get a description of the audio scene, saying in which direction each speaker is and when each speaks, and a clean recording of each speaker.",
+    "WebManual": [
+        "Press Run: the App opens on Thalia's stage.",
+        "Choose one of the recordings (two with two voices, one with three), or give your own: a WAV made by a microphone array, one channel for each microphone, and the JSON file that says where the microphones are.",
+        "Listen to the recording as one microphone heard it.",
+        "Press Separate the voices: each voice found is given with the direction it comes from, and you can play it.",
+        "It works on a recording of at most one minute, not on a live conference.",
+        "The recordings offered are made for demonstration: real speech placed around an array in a simulated noisy room."
+    ],
     "Manual": [
         "Press Run: the App asks its questions in dialog windows of its own, in front of Thalia, and Thalia's stage shows what it is doing.",
         "Answer Yes to try a demonstration: the App makes the recording of two voices in a noisy simulated room.",

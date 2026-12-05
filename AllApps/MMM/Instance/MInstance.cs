@@ -67,7 +67,7 @@ public sealed class MInstance
     // A VISITOR (the author, 2026-11-27) has one H-User only, no A-User, and its Persona is of another class, the sports Personae: everybody sees it is a Visitor. The other
     // humans' H-Users take neither the Visitors' Personae nor the A-Users'.
     public Func<string, bool> ForVisitors { get; set; } = name => name.StartsWith("Sports_", StringComparison.Ordinal);
-    public const int HUsersPerHuman = 1, AUsersPerHuman = 1;
+    public const int HUsersPerHuman = 1, AUsersPerHuman = 2;      // two A-Users for a Participant or an Officer (2026-12-05; one before)
     // THE MANAGER MAY HAVE ANY NUMBER OF A-USERS (2026-12-01, "My MMM Life": Anna, Leo, ...), each registered with its own name and Persona; the other humans one, as before.
     public static int AUsersAllowed(string? level) => level == Manager ? int.MaxValue : AUsersPerHuman;
 
@@ -104,7 +104,7 @@ public sealed class MInstance
                 return autonomous ? $"the Persona of {u}, an A-User, is one of the A-Users' Personae" : $"{choice} is a Persona for an A-User: the H-User {u} chooses another";
             if (existing is not null) continue;
             if (autonomous ? ++a > AUsersAllowed(level) : ++h > HUsersPerHuman)
-                return autonomous ? $"{human} has an A-User already" : $"{human} has an H-User already";
+                return autonomous ? $"{human} has its {AUsersPerHuman} A-Users already" : $"{human} has an H-User already";
         }
         return null;
     }

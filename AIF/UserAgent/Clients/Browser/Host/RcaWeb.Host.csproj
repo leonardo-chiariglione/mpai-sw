@@ -15,6 +15,7 @@
     <ProjectReference Include="..\Client\RcaWeb.Client.csproj" />
     <!-- what the User hears of an audio scene (ASM in a browser): rendering is the User Agent's, and Steam Audio is not in a browser, so this host renders -->
     <ProjectReference Include="..\..\..\UaKit\SpatialAudio\Mpai.SpatialAudio.csproj" />
+    <ProjectReference Include="..\..\..\..\..\AIMs\CAE1\V2.5\Common\Mpai.Cae.Usc.Common.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -173,6 +173,11 @@ if (serviceKey is not null)
         File.WriteAllText(Path.Combine(linkFolder, "service-link.json"), new System.Text.Json.Nodes.JsonObject { ["Url"] = url.TrimEnd('/') + "/", ["Key"] = serviceKey }.ToJsonString());
     }
     catch (Exception e) { Console.WriteLine($"service-link.json not written ({e.Message}): MPAI as a Service cannot enter people into this world"); }
+// --register-only <file> (2026-12-05, "My MMM Life" from Thalia-web): a world that stays up behind a public address opens a new Account, for a request that comes from outside this
+// machine, only to the emails of the file (one per line). Entering an Account that is there is unchanged.
+if (Arg("--register-only") is { Length: > 0 } onlyFile)
+    MmmServer.MayRegisterFromOutside = email => File.Exists(onlyFile) && email is { Length: > 0 }
+        && File.ReadAllLines(onlyFile).Any(l => string.Equals(l.Trim(), email.Trim(), StringComparison.OrdinalIgnoreCase));
 var app = MmmServer.Build(m, url, Path.Combine(repo, "AllApps", "MMM", "Viewer"), manual ? Next : null, manual ? Back : null, manual ? Shown : null, code, Directory.Exists(avatarFolder) ? avatarFolder : null, internalKey, identity, officerNames, https, serviceKey);
 // THE A-USERS (2026-11-27): the human commands its A-User from its page, as its H-User (its token): the words written or spoken, and what the A-User says back.
 AUserAgents? aUsers = null;

@@ -112,6 +112,13 @@ app.MapGet("/asm/ASM-VCI.orch", () =>
     return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
 });
 
+// THE WORKFLOW OF ENHANCED AUDIOCONFERENCE EXPERIENCE, which its page in the browser runs (Client\Eae), from the App's folder.
+app.MapGet("/eae/EAE.orch", () =>
+{
+    var file = Path.Combine(root, "Apps", "CAE", "EAE", "EAE.orch");
+    return File.Exists(file) ? Results.Content(File.ReadAllText(file), "text/plain; charset=utf-8") : Results.NotFound();
+});
+
 app.MapGet("/avatar/cav-webview.html", async () =>
 {
     var html = await File.ReadAllTextAsync(Path.Combine(assets, "cav-webview.html"));

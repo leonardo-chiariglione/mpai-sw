@@ -1,0 +1,41 @@
+@namespace Mpai.RcaWeb.Eae
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+
+@* ENHANCED AUDIOCONFERENCE EXPERIENCE IN A BROWSER: choose a recording of a microphone array, hear it, have its voices separated, hear each. See EaeShell.razor.cs. *@
+
+<div class="asm eae">
+  <div class="said"><div class="answer">@said</div></div>
+
+  <div class="eaebody">
+    <h2>1. Choose a recording</h2>
+    <div class="picks">
+      @foreach (var name in recordings)
+      {
+        <button class="act @(chosen == name ? "go" : "")" disabled="@busy" @onclick="() => ChooseAsync(name)">@name</button>
+      }
+    </div>
+    <p>Or your own, made with a microphone array: the recording (a WAV with one channel for each microphone) and the file that says where the microphones are (JSON).</p>
+    <div class="picks">
+      <label class="act">Your recording (WAV)...<InputFile OnChange="OwnWavChosen" accept=".wav" /></label> <span>@ownWavName</span>
+      <label class="act">Your array (JSON)...<InputFile OnChange="OwnArrayChosen" accept=".json" /></label> <span>@ownArrayName</span>
+    </div>
+
+    @if (listen is not null)
+    {
+      <h2>2. Listen to it as recorded</h2>
+      <audio controls src="data:audio/wav;base64,@listen"></audio>
+
+      <h2>3. Separate the voices</h2>
+      <button class="act go" disabled="@busy" @onclick="SeparateAsync">@(busy ? "Separating..." : "Separate the voices")</button>
+    }
+
+    @foreach (var s in speakers)
+    {
+      <div class="voice">
+        <b>Voice @s.Number</b> <span>@s.From</span>
+        <audio controls src="data:audio/wav;base64,@s.Wav"></audio>
+      </div>
+    }
+  </div>
+</div>

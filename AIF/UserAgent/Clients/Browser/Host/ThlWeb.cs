@@ -15,7 +15,7 @@ static class ThlWeb
     private const string EmailCookie = "thl_email", ProfileCookie = "thl_profile", PrefsCookie = "thl_prefs";
     // THE APPS OF MPAI AS A SERVICE THAT A BROWSER DOES NOT RUN YET: their client is a window or a program of their own (AllApps\THL\Core\OwnClients.cs). They are in the table, as in
     // every Thalia, and their card says so. CAO is the CAV taxi: its client is the MMM world, which a browser opens.
-    private static readonly string[] NotYet = ["CAS", "CPS", "CEC", "HCI", "TMA", "ARP", "EES", "EAE", "LTP", "AUA"];
+    private static readonly string[] NotYet = ["CAS", "CPS", "CEC", "HCI", "TMA", "ARP", "EES", "LTP", "AUA"];
     private static readonly string[] AlsoListed = [.. NotYet, "CAO"];
 
     private static readonly string[] PrefKeys = ["season", "side", "welcomeHidden", "micLabel", "camLabel", "screenLabel"];
@@ -190,6 +190,13 @@ static class ThlWeb
                             ["module"] = (string?)d["Module"], ["icon"] = "/api/icon/mas/" + Uri.EscapeDataString(id), ["warning"] = (string?)d["Warning"]
                         });
                     }
+                    // MY MMM LIFE (2026-12-05): its client is the MMM world, which this machine starts at the press; for the MMM Manager only (the apartment is the Manager's)
+                    if (IsMmmManager(ctx) && Described("LIFE") is { Count: > 0 } life)
+                        items.Add((JsonNode)new JsonObject
+                        {
+                            ["id"] = "LIFE", ["name"] = (string?)life["Name"] ?? "My MMM Life", ["description"] = (string?)life["Description"] ?? "", ["where"] = "mas",
+                            ["module"] = (string?)life["Module"], ["icon"] = "/api/icon/mas/LIFE"
+                        });
                     foreach (var id in AlsoListed)
                     {
                         if (items.Any(i => (string?)i!["id"] == id) || Described(id) is not { Count: > 0 } d) continue;
@@ -217,7 +224,7 @@ static class ThlWeb
         app.MapGet("/api/icon/mas/{id}", async (string id) =>
         {
             // an App the Service does not offer to browsers: its picture from its folder
-            if (AlsoListed.Contains(id) && (string?)Described(id)["Icon"] is { Length: > 0 } picture && Directory.GetDirectories(Path.Combine(root, "Apps"))
+            if ((AlsoListed.Contains(id) || id == "LIFE") && (string?)Described(id)["Icon"] is { Length: > 0 } picture && Directory.GetDirectories(Path.Combine(root, "Apps"))
                     .Select(f => Path.Combine(f, id, Path.GetFileName(picture))).FirstOrDefault(File.Exists) is { } file)
                 return Results.File(file, file.EndsWith(".svg", StringComparison.OrdinalIgnoreCase) ? "image/svg+xml" : "image/png");
             try
@@ -234,7 +241,7 @@ static class ThlWeb
             return Results.Json(new JsonObject
             {
                 ["id"] = id, ["name"] = (string?)d["Name"], ["whatItDoes"] = (string?)d["WhatItDoes"] ?? (string?)d["Description"],
-                ["manual"] = d["Manual"]?.DeepClone(), ["warning"] = (string?)d["Warning"]
+                ["manual"] = (d["WebManual"] ?? d["Manual"])?.DeepClone(), ["warning"] = (string?)d["Warning"]
             });
         });
 
@@ -273,6 +280,52 @@ static class ThlWeb
                 .Select(m => at1k >= 0 && Number(((JsonArray)m.Value!)[at1k]) is { } a ? $"{m.Key} ({a.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)})" : m.Key));
             var surfaces = string.Join(", ", (grammar["Faces"] as JsonObject ?? new JsonObject()).Select(f => f.Key).Append("walls (the four sides)"));
             return Results.Json(new { materials, surfaces });
+        });
+
+        // ENHANCED AUDIOCONFERENCE EXPERIENCE (2026-12-05). The recordings to try it with are the folders of Test\Data\Capture, each a room.wav (a channel for each microphone) and the
+        // array.json that says where the microphones are. The page is given the Audio Object the App gives the Module; a person's own two files are made into the same.
+        var captures = Path.Combine(root, "Test", "Data", "Capture");
+        Dictionary<string, string> Captures() => !Directory.Exists(captures) ? new() : Directory.GetDirectories(captures)
+            .Where(d => File.Exists(Path.Combine(d, "room.wav")) && File.Exists(Path.Combine(d, "array.json")))
+            .Order(StringComparer.OrdinalIgnoreCase).ToDictionary(d => Path.GetFileName(d), d => d, StringComparer.Ordinal);
+
+        // The object, and what a person hears of the recording as it is: the first microphone alone.
+        static IResult CaptureOf(byte[] wav, string geometry)
+        {
+            try
+            {
+                var array = Mpai.Cae.Usc.ArrayGeometry.FromJson(JsonNode.Parse(geometry));
+                var audio = Mpai.Cae.Usc.MultiAudio.FromWav(wav);
+                if (audio.Channels.Length != array.Count)
+                    return Results.Text($"The array has {array.Count} microphones and the recording {audio.Channels.Length} channels: there must be a channel for each microphone.", statusCode: 422);
+                var seconds = audio.Length / (double)audio.Rate;
+                if (seconds > 60) return Results.Text("The recording is longer than a minute.", statusCode: 422);
+                var first = new Mpai.Cae.Usc.MultiAudio([audio.Channels[0]], audio.Rate).ToWav();
+                return Results.Json(new { capture = Mpai.Cae.Usc.AudioObject.MakeMultichannel("capture", audio, array), listen = Convert.ToBase64String(first), microphones = array.Count, seconds = Math.Round(seconds, 1) });
+            }
+            catch (Exception e) when (e is ArgumentException or FormatException or InvalidOperationException or System.Text.Json.JsonException or IndexOutOfRangeException or KeyNotFoundException)
+            { return Results.Text("These files could not be read as a microphone array recording and its geometry: " + e.Message, statusCode: 422); }
+        }
+
+        app.MapGet("/api/eae/recordings", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(Captures().Keys));
+        app.MapGet("/api/eae/recordings/{name}", async Task<IResult> (string name, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            if (!Captures().TryGetValue(name, out var folder)) return Results.NotFound();
+            return CaptureOf(await File.ReadAllBytesAsync(Path.Combine(folder, "room.wav")), await File.ReadAllTextAsync(Path.Combine(folder, "array.json")));
+        });
+        app.MapPost("/api/eae/own", async Task<IResult> (HttpContext ctx) =>
+        {
+            if (!FromThisSite(ctx.Request)) return Results.StatusCode(403);
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            if (ctx.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit) limit.MaxRequestBodySize = 15_000_000;
+            try
+            {
+                var given = JsonNode.Parse(await new StreamReader(ctx.Request.Body, Encoding.UTF8).ReadToEndAsync()) as JsonObject;
+                if ((string?)given?["wav"] is not { } wav || (string?)given["array"] is not { } geometry) return Results.BadRequest();
+                return CaptureOf(Convert.FromBase64String(wav), geometry);
+            }
+            catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException) { return Results.BadRequest(); }
         });
 
         // THE SCENES A PERSON SAVED IN ASM, each with the names of what is in it: what the page of ASM keeps for itself, as the window of ASM does in a file, so that what was saved is not
@@ -474,6 +527,11 @@ static class ThlWeb
         {
             if (await SignedIn(ctx) is not { } w) return Results.Json(new { ok = false, text = "Sign in with your email and password first." });
             var p = ProfileOf(ctx);
+            if (go == "life")
+            {
+                if (!IsMmmManager(ctx)) return Results.Json(new { ok = false, text = "My MMM Life is for the MMM Manager." });
+                if (await StartMmmWorld(root) is { } why) return Results.Json(new { ok = false, text = why });
+            }
             var r = await Ask(ctx, HttpMethod.Post, "Mmm", new JsonObject { ["FirstName"] = (string?)p["first"], ["LastName"] = (string?)p["last"], ["Organisation"] = (string?)p["organisation"] }, w.Token);
             if (r.Status != 200 || (string?)(r.Body as JsonObject)?["Url"] is not { } url)
                 return Results.Json(new { ok = false, needsName = (bool?)(r.Body as JsonObject)?["NeedsName"] == true, text = Said(r, "The MMM did not let you in.") });
@@ -482,6 +540,32 @@ static class ThlWeb
         });
 
         app.MapGet("/api/conference", () => Results.Json(new { open = false, problem = "The Avatar-Based Videoconference is not reached from THL Web: no conference of it is open here." }));
+    }
+
+    // THE MMM MANAGER (2026-12-05): the email this web application is started with (THL_MMM_MANAGER, Start-THL-Web.ps1); the one signed in is compared with it. None given: nobody.
+    private static bool IsMmmManager(HttpContext ctx) =>
+        Environment.GetEnvironmentVariable("THL_MMM_MANAGER") is { Length: > 0 } manager && string.Equals(ctx.Request.Cookies[EmailCookie], manager, StringComparison.OrdinalIgnoreCase);
+
+    // THE WORLD, STARTED AT THE PRESS (2026-12-05): when nothing answers on its port, AllApps\MMM\Run\Run-Life.ps1 starts it and returns when it answers. One start at a time.
+    private static readonly SemaphoreSlim WorldStart = new(1, 1);
+    private static async Task<string?> StartMmmWorld(string root)
+    {
+        var port = int.TryParse(Environment.GetEnvironmentVariable("THL_MMM_PORT"), out var given) ? given : 7099;
+        static bool Listening(int p) => System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(e => e.Port == p);
+        await WorldStart.WaitAsync();
+        try
+        {
+            if (Listening(port)) return null;
+            var script = Path.Combine(root, "AllApps", "MMM", "Run", "Run-Life.ps1");
+            var start = new System.Diagnostics.ProcessStartInfo("powershell.exe") { UseShellExecute = false, CreateNoWindow = true };
+            foreach (var a in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script }) start.ArgumentList.Add(a);
+            using var run = System.Diagnostics.Process.Start(start);
+            if (run is null) return "The MMM could not be started.";
+            using var limit = new CancellationTokenSource(TimeSpan.FromMinutes(3));
+            try { await run.WaitForExitAsync(limit.Token); } catch (OperationCanceledException) { return "The MMM did not start in time."; }
+            return run.ExitCode == 0 ? null : "The MMM could not be started (see Support\\THL-Web\\mmm-world.log).";
+        }
+        finally { WorldStart.Release(); }
     }
 
     // who asks, as seen here; behind a front program of this machine, what that program says of its caller
