@@ -2,40 +2,43 @@
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Components.Web
 
-@* ENHANCED AUDIOCONFERENCE EXPERIENCE IN A BROWSER: choose a recording of a microphone array, hear it, have its voices separated, hear each. See EaeShell.razor.cs. *@
+@* ENHANCED AUDIOCONFERENCE EXPERIENCE IN A BROWSER: the mixed recordings side by side, each to be heard; for any of them the person asks to separate the audio objects, and hears each.
+   See EaeShell.razor.cs. *@
 
 <div class="asm eae">
+  <header>
+    <h1>Demo implementation of the Enhanced Audioconference Experience (CAE-EAE)</h1>
+    <p>See the result of the EAE Reference Software on multi-speaker Audio Objects. Try EAE on your own multi-speaker Audio Objects.</p>
+  </header>
   <div class="said"><div class="answer">@said</div></div>
 
   <div class="eaebody">
-    <h2>1. Choose a recording</h2>
-    <div class="picks">
-      @foreach (var name in recordings)
+    <div class="mixes">
+      @foreach (var mix in mixes)
       {
-        <button class="act @(chosen == name ? "go" : "")" disabled="@busy" @onclick="() => ChooseAsync(name)">@name</button>
+        <div class="mix">
+          <h2>@mix.Name</h2>
+          <audio controls preload="none" src="@mix.Listen"></audio>
+          <button class="act go" disabled="@busy" @onclick="() => SeparateAsync(mix)">@(mix.Working ? "Separating..." : "Separate the audio objects")</button>
+          @foreach (var s in mix.Voices)
+          {
+            <div class="voice">
+              <b>Voice @s.Number</b> <span>@s.From</span>
+              <audio controls preload="none" src="@s.Audio"></audio>
+            </div>
+          }
+        </div>
       }
     </div>
-    <p>Or your own, made with a microphone array: the recording (a WAV with one channel for each microphone) and the file that says where the microphones are (JSON).</p>
-    <div class="picks">
-      <label class="act">Your recording (WAV)...<InputFile OnChange="OwnWavChosen" accept=".wav" /></label> <span>@ownWavName</span>
-      <label class="act">Your array (JSON)...<InputFile OnChange="OwnArrayChosen" accept=".json" /></label> <span>@ownArrayName</span>
-    </div>
 
-    @if (listen is not null)
-    {
-      <h2>2. Listen to it as recorded</h2>
-      <audio controls src="data:audio/wav;base64,@listen"></audio>
-
-      <h2>3. Separate the voices</h2>
-      <button class="act go" disabled="@busy" @onclick="SeparateAsync">@(busy ? "Separating..." : "Separate the voices")</button>
-    }
-
-    @foreach (var s in speakers)
-    {
-      <div class="voice">
-        <b>Voice @s.Number</b> <span>@s.From</span>
-        <audio controls src="data:audio/wav;base64,@s.Wav"></audio>
+    <div class="own">
+      <h2>Try your own multi-speaker Audio Object</h2>
+      <p>Made with a microphone array, one channel for each microphone: an Audio Object, whose Audio Qualifier states its format, or an audio file (WAV, FLAC, OGG, M4A, AIFF), whose format is read and stated for you.
+         Where the Audio Object does not say where the microphones are, or with an audio file, give the array file (JSON) too. Use of compressed audio may negatively affect the voice separation capability of this reference software.</p>
+      <div class="picks">
+        <label class="act">Your Audio Object or audio file...<InputFile OnChange="OwnFileChosen" accept=".wav,.flac,.ogg,.opus,.m4a,.mp4,.mp3,.aif,.aiff,.json" /></label> <span>@ownFileName</span>
+        <label class="act">Your array (JSON)...<InputFile OnChange="OwnArrayChosen" accept=".json" /></label> <span>@ownArrayName</span>
       </div>
-    }
+    </div>
   </div>
 </div>

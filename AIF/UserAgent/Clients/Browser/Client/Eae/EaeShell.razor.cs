@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -15,52 +15,62 @@ namespace Mpai.RcaWeb.Eae;
 // ENHANCED AUDIOCONFERENCE EXPERIENCE, THE USER AGENT, IN A BROWSER (2026-12-05). As the App of this computer (Apps/CAE/EAE/App), it runs the Workflow Description EAE.orch against
 // ONE Module, 1CAE-EAE-V2.5-I01, held by the Controller of MPAI as a Service, and supplies only devices: "Capture", the recording of a microphone array with its geometry, and the
 // screen that presents the Audio Scene. The recording is one of those this host offers (Test\Data\Capture) or the person's own two files. It names no AIM.
+// THE AUDIO STAYS ON THE MACHINE OF THE HOST: what the page holds of a recording and of a voice is a mark in the place of its audio (Host\SceneKept.cs), and what is played is asked then.
 public partial class EaeShell : ComponentBase
 {
     [Inject] private HttpClient Http { get; set; } = default!;
     [Inject] private IJSRuntime Js { get; set; } = default!;
 
-    private sealed record Speaker(int Number, string From, string Wav);
+    private sealed record Speaker(int Number, string From, string Audio);
 
-    private List<string> recordings = [];
-    private string? chosen;                               // the name of the recording the page holds
-    private string? capture, listen;                      // the Audio Object for the Module; what the person hears of the recording (first microphone)
-    private string said = "Choose a recording, listen to it, then press Separate the voices.";
-    private List<Speaker> speakers = [];
+    private sealed class Mix
+    {
+        public required string Name; public required string Listen;
+        public string? Capture;                            // the Audio Object for the Module, its audio kept at the host
+        public bool Working;
+        public List<Speaker> Voices = [];
+    }
+
+    private const string Own = "Your recording";
+    private List<Mix> mixes = [];
+    private string said = "Listen to a recording, then press Separate the audio objects.";
     private bool busy;
-    private string? ownWavName, ownArrayName, ownArray;
-    private byte[]? ownWav;
+    private string? ownFileName, ownArrayName, ownArray;
+    private byte[]? ownFile;
 
     protected override async Task OnInitializedAsync()
     {
-        try { recordings = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/eae/recordings")) ?? []; }
+        try
+        {
+            var names = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/eae/recordings")) ?? [];
+            mixes = [.. names.Select(n => new Mix { Name = n, Listen = "api/eae/listen/" + Uri.EscapeDataString(n) })];
+        }
         catch (Exception e) { said = "The recordings could not be listed: " + e.Message; }
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
             try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
     }
 
-    private async Task ChooseAsync(string name)
-    {
-        if (busy) return;
-        chosen = name; capture = listen = null; speakers = []; said = "Reading the recording...";
-        try { await Take(await Http.GetAsync("api/eae/recordings/" + Uri.EscapeDataString(name)), name); }
-        catch (Exception e) { said = "The recording could not be read: " + e.Message; }
-    }
-
-    private async Task Take(HttpResponseMessage answer, string name)
+    // What the host says of a recording: the Audio Object for the Module and what a person hears of it, both with a mark where the audio is.
+    private async Task<(string Capture, string Listen)?> Take(HttpResponseMessage answer)
     {
         using (answer)
         {
-            if (!answer.IsSuccessStatusCode) { chosen = null; said = await answer.Content.ReadAsStringAsync(); return; }
+            if (!answer.IsSuccessStatusCode) { said = await answer.Content.ReadAsStringAsync(); return null; }
             var o = JsonNode.Parse(await answer.Content.ReadAsStringAsync())!;
-            chosen = name; capture = (string?)o["capture"]; listen = (string?)o["listen"];
-            said = $"{name}: {(int)o["microphones"]!} microphones, {(double)o["seconds"]!:0.0} seconds. Listen to it, then press Separate the voices.";
+            return ((string)o["capture"]!, Playable((string)o["listen"]!));
         }
     }
 
-    private async Task OwnWavChosen(InputFileChangeEventArgs e)
+    // A mark is asked for at the host when played; a very short audio comes as it is.
+    private static string Playable(string data)
     {
-        try { using var s = e.File.OpenReadStream(10 * 1024 * 1024); var all = new MemoryStream(); await s.CopyToAsync(all); ownWav = all.ToArray(); ownWavName = e.File.Name; await OwnAsync(); }
+        var kept = data.Length < 200 && data.StartsWith(Convert.ToBase64String("mpai-kept"u8.ToArray()), StringComparison.Ordinal);
+        return kept ? "api/eae/audio?m=" + Uri.EscapeDataString(data) : "data:audio/wav;base64," + data;
+    }
+
+    private async Task OwnFileChosen(InputFileChangeEventArgs e)
+    {
+        try { using var s = e.File.OpenReadStream(10 * 1024 * 1024); var all = new MemoryStream(); await s.CopyToAsync(all); ownFile = all.ToArray(); ownFileName = e.File.Name; await OwnAsync(); }
         catch (IOException) { said = "That recording is too large: at most 10 MB."; }
     }
 
@@ -70,39 +80,50 @@ public partial class EaeShell : ComponentBase
         catch (IOException) { said = "That file is too large to be a description of an array."; }
     }
 
-    // A person's own recording needs both files: the sound, a channel for each microphone, and where the microphones are.
+    // A person's own: an Audio Object, which may say itself where the microphones are, or an audio file with the array file. The host says what is missing.
     private async Task OwnAsync()
     {
-        speakers = []; capture = listen = chosen = null;
-        if (ownWav is null || ownArray is null) { said = ownWav is null ? "Now choose the recording (WAV)." : "Now choose the file that says where the microphones are (JSON)."; return; }
+        mixes.RemoveAll(m => m.Name == Own);
+        if (ownFile is null) { said = "Now choose your Audio Object or audio file."; return; }
         said = "Reading your recording..."; StateHasChanged();
-        try { await Take(await Http.PostAsync("api/eae/own", new StringContent(JsonSerializer.Serialize(new { wav = Convert.ToBase64String(ownWav), array = ownArray }), System.Text.Encoding.UTF8, "application/json")), "Your recording"); }
+        try
+        {
+            if (await Take(await Http.PostAsync("api/eae/own", new StringContent(JsonSerializer.Serialize(new { file = Convert.ToBase64String(ownFile), array = ownArray }), System.Text.Encoding.UTF8, "application/json"))) is not { } got) return;
+            mixes.Add(new Mix { Name = Own, Listen = got.Listen, Capture = got.Capture });
+            said = "Your recording is beside the others.";
+        }
         catch (Exception e) { said = "Your recording could not be read: " + e.Message; }
     }
 
-    private async Task SeparateAsync()
+    private async Task SeparateAsync(Mix mix)
     {
-        if (busy || capture is null) return;
-        busy = true; speakers = []; said = "Separating the voices..."; StateHasChanged();
+        if (busy) return;
+        busy = mix.Working = true; mix.Voices = []; said = $"{mix.Name}: separating the audio objects..."; StateHasChanged();
         var clock = System.Diagnostics.Stopwatch.StartNew();
         string? scene = null;
         try
         {
+            if (mix.Name != Own)
+            {
+                // asked each time: the host keeps the audio only for a while
+                if (await Take(await Http.GetAsync("api/eae/recordings/" + Uri.EscapeDataString(mix.Name))) is not { } got) return;
+                mix.Capture = got.Capture;
+            }
             var workflow = new WorkflowReader().Read(await Http.GetStringAsync("eae/EAE.orch"));
             var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
             var devices = new DeviceRegistry();
-            devices.RegisterDevice("Capture", new Once("OSD-BAO-V1.5", capture));
+            devices.RegisterDevice("Capture", new Once("OSD-BAO-V1.5", mix.Capture!));
             devices.RegisterPresent("screen", d => { if (d.TryGetValue("OSD-BAS-V1.5", out var s)) scene = s; return Task.CompletedTask; });
             using var limit = new CancellationTokenSource(TimeSpan.FromMinutes(3));
             await new WorkflowInterpreter(north, devices, line => Console.WriteLine("[workflow] " + line)).RunAsync(workflow, limit.Token);
-            if (scene is null) { said = "The voices could not be separated: the Module gave no result."; return; }
-            speakers = Read(scene);
-            said = speakers.Count switch { 0 => "No voice was found in this recording.", 1 => "One voice was found", _ => $"{speakers.Count} voices were found" };
-            if (speakers.Count > 0) said += $", in {clock.Elapsed.TotalSeconds:0.0} seconds.";
+            if (scene is null) { said = "The audio objects could not be separated: the Module gave no result."; return; }
+            mix.Voices = Read(scene);
+            said = $"{mix.Name}: " + mix.Voices.Count switch { 0 => "no voice was found", 1 => "one voice", var n => $"{n} voices" }
+                 + (mix.Voices.Count > 0 ? $", in {clock.Elapsed.TotalSeconds:0.0} seconds. Press play on each." : ".");
         }
         catch (OperationCanceledException) { said = "It took too long and was stopped."; }
-        catch (Exception e) { Console.Error.WriteLine(e); said = "The voices could not be separated: " + e.Message; }
-        finally { busy = false; StateHasChanged(); }
+        catch (Exception e) { Console.Error.WriteLine(e); said = "The audio objects could not be separated: " + e.Message; }
+        finally { busy = mix.Working = false; StateHasChanged(); }
     }
 
     // The members of the Audio Scene Descriptors: each an Audio Object (a voice) and the direction it comes from (azimuth anticlockwise from the front, in degrees).
@@ -115,7 +136,7 @@ public partial class EaeShell : ComponentBase
             if (wav is null) continue;
             var place = member!["AudioObjectSpaceTime"]?["SpatialAttitude1"]?["Position"]?["SpherPosition"] as JsonArray;
             var azimuth = place is { Count: > 1 } ? (double)place[1]! : double.NaN;
-            found.Add(new Speaker(found.Count + 1, Direction(azimuth), wav));
+            found.Add(new Speaker(found.Count + 1, Direction(azimuth), Playable(wav)));
         }
         return found;
     }

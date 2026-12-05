@@ -289,30 +289,69 @@ static class ThlWeb
             .Where(d => File.Exists(Path.Combine(d, "room.wav")) && File.Exists(Path.Combine(d, "array.json")))
             .Order(StringComparer.OrdinalIgnoreCase).ToDictionary(d => Path.GetFileName(d), d => d, StringComparer.Ordinal);
 
-        // The object, and what a person hears of the recording as it is: the first microphone alone.
-        static IResult CaptureOf(byte[] wav, string geometry)
+        // given: an audio file of any format FFmpeg decodes (its format found in its first bytes and stated in the Qualifier), or an Audio Object (JSON) whose Qualifier states it.
+        static IResult CaptureOf(string session, byte[] given, string? geometry)
         {
             try
             {
-                var array = Mpai.Cae.Usc.ArrayGeometry.FromJson(JsonNode.Parse(geometry));
-                var audio = Mpai.Cae.Usc.MultiAudio.FromWav(wav);
-                if (audio.Channels.Length != array.Count)
-                    return Results.Text($"The array has {array.Count} microphones and the recording {audio.Channels.Length} channels: there must be a channel for each microphone.", statusCode: 422);
+                string capture;
+                var array = string.IsNullOrWhiteSpace(geometry) ? null : Mpai.Cae.Usc.ArrayGeometry.FromJson(JsonNode.Parse(geometry));
+                if (given.AsSpan().TrimStart("\uFEFF \t\r\n"u8).StartsWith("{"u8))
+                {
+                    var o = JsonNode.Parse(Encoding.UTF8.GetString(given).TrimStart('\uFEFF')) as JsonObject;
+                    if ((string?)o?["Header"] != Mpai.Cae.Usc.AudioObject.Header) return Results.Text("That JSON file is not an Audio Object.", statusCode: 422);
+                    if (o["AudioQualifier"]?["Attributes"]?["Device"]?["MicrophoneArrayGeometry"] is null)
+                    {
+                        if (array is null) return Results.Text("This Audio Object does not say where the microphones are: choose the array file too.", statusCode: 422);
+                        var qualifier = o["AudioQualifier"] as JsonObject ?? throw new FormatException("The Audio Object has no Audio Qualifier.");
+                        var attributes = qualifier["Attributes"] as JsonObject; if (attributes is null) qualifier["Attributes"] = attributes = new JsonObject();
+                        attributes["Device"] = new JsonObject { ["DeviceRole"] = "Capture", ["DeviceType"] = "MicrophoneArray", ["MicrophoneArrayGeometry"] = array.ToJson() };
+                    }
+                    capture = o.ToJsonString();
+                }
+                else
+                {
+                    bool At(int i, string mark) => given.Length >= i + mark.Length && Encoding.ASCII.GetString(given, i, mark.Length) == mark;
+                    var format = Mpai.Core.AudioFileFormat.Of(given) ?? (At(4, "ftyp") ? "MP4" : At(0, "FORM") && At(8, "AIF") ? "AIFF" : null);
+                    if (format is null) return Results.Text("The format of that file is not recognised: give WAV, FLAC, OGG, M4A, AIFF or MP3, or an Audio Object.", statusCode: 422);
+                    if (array is null) return Results.Text("Choose the file that says where the microphones are too.", statusCode: 422);
+                    capture = Mpai.Cae.Usc.AudioObject.MakeMultichannelFile("capture", given, format, array);
+                }
+                var (audio, said) = Mpai.Cae.Usc.AudioObject.ReadMultichannel(capture);
+                if (audio.Channels.Length != said!.Count)
+                    return Results.Text($"The array has {said.Count} microphones and the recording {audio.Channels.Length} channels: there must be a channel for each microphone.", statusCode: 422);
                 var seconds = audio.Length / (double)audio.Rate;
                 if (seconds > 60) return Results.Text("The recording is longer than a minute.", statusCode: 422);
                 var first = new Mpai.Cae.Usc.MultiAudio([audio.Channels[0]], audio.Rate).ToWav();
-                return Results.Json(new { capture = Mpai.Cae.Usc.AudioObject.MakeMultichannel("capture", audio, array), listen = Convert.ToBase64String(first), microphones = array.Count, seconds = Math.Round(seconds, 1) });
+                string Kept(string json) => Encoding.UTF8.GetString(SceneKept.Slim(session, Encoding.UTF8.GetBytes(json)));
+                var heard = (string?)JsonNode.Parse(Kept(new JsonObject { ["Data"] = Convert.ToBase64String(first) }.ToJsonString()))!["Data"];
+                var stated = (string?)JsonNode.Parse(capture)!["AudioQualifier"]?["Formats"]?["TransportFormat"]?["FileFormats"] ?? "WAV";
+                return Results.Json(new { capture = Kept(capture), listen = heard, microphones = said.Count, seconds = Math.Round(seconds, 1), format = stated });
             }
-            catch (Exception e) when (e is ArgumentException or FormatException or InvalidOperationException or System.Text.Json.JsonException or IndexOutOfRangeException or KeyNotFoundException)
+            catch (Exception e) when (e is ArgumentException or FormatException or InvalidOperationException or System.Text.Json.JsonException or IndexOutOfRangeException or KeyNotFoundException or NullReferenceException)
             { return Results.Text("These files could not be read as a microphone array recording and its geometry: " + e.Message, statusCode: 422); }
         }
 
-        app.MapGet("/api/eae/recordings", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(Captures().Keys));
+        app.MapGet("/api/eae/recordings", async Task<IResult> (HttpContext ctx) => await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(Captures().Keys.OrderBy(n => n.StartsWith("three", StringComparison.OrdinalIgnoreCase)).ThenBy(n => n, StringComparer.OrdinalIgnoreCase)));   // two voices first, then three
         app.MapGet("/api/eae/recordings/{name}", async Task<IResult> (string name, HttpContext ctx) =>
         {
             if (await SignedIn(ctx) is null) return Results.StatusCode(401);
             if (!Captures().TryGetValue(name, out var folder)) return Results.NotFound();
-            return CaptureOf(await File.ReadAllBytesAsync(Path.Combine(folder, "room.wav")), await File.ReadAllTextAsync(Path.Combine(folder, "array.json")));
+            return CaptureOf(ctx.Request.Cookies[SessionCookie] ?? "", await File.ReadAllBytesAsync(Path.Combine(folder, "room.wav")), await File.ReadAllTextAsync(Path.Combine(folder, "array.json")));
+        });
+        // a recording as it is (the first microphone), and an audio the page holds as a mark: sent when the person plays it
+        app.MapGet("/api/eae/listen/{name}", async Task<IResult> (string name, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            if (!Captures().TryGetValue(name, out var folder)) return Results.NotFound();
+            var audio = Mpai.Cae.Usc.MultiAudio.FromWav(await File.ReadAllBytesAsync(Path.Combine(folder, "room.wav")));
+            return Results.Bytes(new Mpai.Cae.Usc.MultiAudio([audio.Channels[0]], audio.Rate).ToWav(), "audio/wav", enableRangeProcessing: true);
+        });
+        app.MapGet("/api/eae/audio", async Task<IResult> (string m, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            return SceneKept.Take(ctx.Request.Cookies[SessionCookie] ?? "", m) is { } data
+                ? Results.Bytes(Convert.FromBase64String(data), "audio/wav", enableRangeProcessing: true) : Results.NotFound();
         });
         app.MapPost("/api/eae/own", async Task<IResult> (HttpContext ctx) =>
         {
@@ -322,8 +361,8 @@ static class ThlWeb
             try
             {
                 var given = JsonNode.Parse(await new StreamReader(ctx.Request.Body, Encoding.UTF8).ReadToEndAsync()) as JsonObject;
-                if ((string?)given?["wav"] is not { } wav || (string?)given["array"] is not { } geometry) return Results.BadRequest();
-                return CaptureOf(Convert.FromBase64String(wav), geometry);
+                if ((string?)given?["file"] is not { } file) return Results.BadRequest();
+                return CaptureOf(ctx.Request.Cookies[SessionCookie] ?? "", Convert.FromBase64String(file), (string?)given["array"]);
             }
             catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException) { return Results.BadRequest(); }
         });

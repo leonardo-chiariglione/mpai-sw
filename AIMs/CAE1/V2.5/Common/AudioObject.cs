@@ -110,8 +110,19 @@ public static class AudioObject
     {
         var files = Files(json, "BasicAudioObjectData");
         if (files.Count != 1) throw new FormatException($"The multichannel audio is one audio file: it holds {files.Count}.");
-        var node = JsonNode.Parse(json)?["AudioQualifier"]?["Attributes"]?["Device"]?["MicrophoneArrayGeometry"];
-        return (MultiAudio.FromWav(files[0].Bytes), node is null ? null : ArrayGeometry.FromJson(node));
+        var qualifier = JsonNode.Parse(json)?["AudioQualifier"];
+        var format = qualifier?["Formats"]?["TransportFormat"]?["FileFormats"]?.GetValue<string>();      // what the data is: the Qualifier says (ArrayDecoding.cs)
+        var node = qualifier?["Attributes"]?["Device"]?["MicrophoneArrayGeometry"];
+        return (ArrayDecoding.Decode(files[0].Bytes, format), node is null ? null : ArrayGeometry.FromJson(node));
+    }
+
+    // The same, of an audio file as it is, whatever its format: the data of the Object is the file's, and its Qualifier states the format.
+    public static string MakeMultichannelFile(string id, byte[] file, string format, ArrayGeometry geometry)
+    {
+        var o = JsonNode.Parse(MakeMultichannel(id, new MultiAudio([Array.Empty<short>()], 16000), geometry))!.AsObject();
+        o["BasicAudioObjectData"] = new JsonArray(new JsonObject { ["Data"] = Convert.ToBase64String(file) });
+        o["AudioQualifier"]!["Formats"] = new JsonObject { ["TransportFormat"] = new JsonObject { ["FileFormats"] = format } };
+        return o.ToJsonString();
     }
 
     // An Audio Object of WAV files, its Qualifier saying so and giving the PCM they hold (that of the first).

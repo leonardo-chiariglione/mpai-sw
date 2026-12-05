@@ -1,11 +1,21 @@
 /* AUDIO SCENE MANAGEMENT in a browser: black on white, strong colours, and everything on a laptop screen without scrolling. */
 .asm { position:fixed; inset:0; display:flex; flex-direction:column; background:#fff; color:#000; font:14px/1.3 "Segoe UI", system-ui, sans-serif; }
 .eae .eaebody { flex:1; min-height:0; overflow:auto; padding:6px 16px 16px; font-size:16px; }
+.eae header { display:block; flex:none; height:auto; padding:8px 16px 6px; border-bottom:2px solid #000; text-align:left; }
+.eae header h1 { margin:0; font-size:22px; }
+.eae header p { margin:2px 0 0; font-size:15px; color:#333; }
 .eae h2 { font-size:18px; margin:14px 0 8px; }
+.eae .own p { max-width:900px; font-size:14px; margin:0 0 8px; }
+.eae .mixes { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; align-items:start; margin-top:8px; }
+.eae .mix { border:2px solid #000; border-radius:10px; padding:8px 12px; }
+.eae .mix h2 { margin:0 0 6px; }
+.eae .mix > .act { margin-top:8px; }
+.eae .mix audio { width:100%; }
+.eae .own { margin-top:18px; border-top:2px solid #000; }
 .eae .picks { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .eae .picks .act { white-space:nowrap; }
 .eae audio { display:block; width:min(560px,100%); }
-.eae .voice { margin-top:12px; padding:8px 12px; border:2px solid #000; border-radius:10px; max-width:600px; }
+.eae .voice { margin-top:12px; padding-top:8px; border-top:2px solid #000; }
 .eae .voice span { margin-left:8px; }
 .eae .voice audio { margin-top:6px; }
 .asm .said { padding:4px 10px; border-bottom:2px solid #000; min-height:44px; max-height:76px; overflow:auto; }

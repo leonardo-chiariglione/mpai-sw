@@ -81,6 +81,23 @@ static class SceneKept
         catch (System.Text.Json.JsonException) { return scene; }
     }
 
+    // THE RECORDINGS AND VOICES OF EAE STAY HERE TOO (2026-12-05): the page holds marks; the audio travels only when the person plays it. A Module that was given a kept capture
+    // has its Audio Scene sent to the page the same way.
+    private static readonly ConcurrentDictionary<string, bool> GivenKept = new(StringComparer.Ordinal);
+    private static readonly Regex CaptureInput = new(@"^(?<module>[^/]+/MODULE/[^/]+)/Input/OSD-BAO-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
+    private static readonly Regex VoicesOutput = new(@"^(?<module>[^/]+/MODULE/[^/]+)/Output/OSD-BAS-V[\d.]+/\d+$", RegexOptions.CultureInvariant);
+
+    public static bool TakesCapture(string rest) => CaptureInput.IsMatch(rest);
+    public static void Gave(string session, string rest) => GivenKept[session + "|" + CaptureInput.Match(rest).Groups["module"].Value] = true;
+    public static bool CarriesVoices(string session, string rest) => VoicesOutput.Match(rest) is { Success: true } m && GivenKept.ContainsKey(session + "|" + m.Groups["module"].Value);
+
+    // The audio a mark stands for, as base64; null when it is not (or no longer) kept for this session.
+    public static string? Take(string session, string mark)
+    {
+        if (!BySession.TryGetValue(session, out var kept)) return null;
+        lock (kept) return kept.ByMark.GetValueOrDefault(mark);
+    }
+
     private static Kept Of(string session)
     {
         var kept = BySession.GetOrAdd(session, _ => new Kept());

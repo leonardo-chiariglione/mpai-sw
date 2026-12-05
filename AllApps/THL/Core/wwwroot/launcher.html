@@ -333,7 +333,7 @@ function render() {
   $('.searchbar').hidden = false; $('#q').hidden = false;
   $('#scope').hidden = isRemote();
   $('#webWelcome').hidden = !catalogue.web; $('.searchbar').style.flexWrap = catalogue.web ? 'wrap' : '';
-  $('#machine').textContent = isRemote() ? `${catalogue.web ? 'Thalia' : 'Remote Thalia'}: the Apps of MPAI as a Service at ${new URL(catalogue.mas).hostname}` : `${m.os}, ${m.arch}; graphics: ${m.gpu}`;
+  $('#machine').textContent = isRemote() ? `${catalogue.web ? 'Thalia: the demo Apps' : 'Remote Thalia: the Apps'} of MPAI as a Service at ${new URL(catalogue.mas).hostname}` : `${m.os}, ${m.arch}; graphics: ${m.gpu}`;
   $('#notice').hidden = view === 'home' || !(catalogue.masProblem && wheres().includes('mas'));        // said where the User looks in that place, not on Home
   $('#notice').textContent = catalogue.masProblem || '';
   $('#q').placeholder = view === 'running' ? 'Search running Apps' : 'Search Apps by name or by what they do';
@@ -1132,7 +1132,7 @@ function signInView() {
   columnCard = null; registerAsked = false;                     // the registration of the person's details is asked after signing in, with the account's email
   $('#scope').hidden = true; $('.searchbar').hidden = !catalogue.web; $('#webWelcome').hidden = !catalogue.web; $('#q').hidden = !!catalogue.web;   // THL Web: the welcome is there before signing in too
   $('#notice').hidden = !catalogue.masProblem; $('#notice').textContent = catalogue.masProblem || '';
-  $('#machine').textContent = `Thalia: the Apps of MPAI as a Service at ${new URL(catalogue.mas).hostname}`;
+  $('#machine').textContent = `${catalogue.web ? 'Thalia: the demo Apps' : 'Thalia: the Apps'} of MPAI as a Service at ${new URL(catalogue.mas).hostname}`;
   signCard = signCard || signInCard(catalogue.account.email || '');
   const v = $('#view');
   if (signCard.parentElement !== v) { v.innerHTML = ''; v.appendChild(signCard); }      // drawn once: what is being typed stays

@@ -233,6 +233,14 @@ app.Map("/MPAI/AIFU/{**rest}", async (HttpContext http) =>
         var body = new MemoryStream();
         await http.Request.Body.CopyToAsync(body);
         body.Position = 0;
+        // THL WEB: a capture the page holds as a mark (EAE) is given to the Module with its audio, which is kept here (SceneKept.cs)
+        if (cookieSession is not null && HttpMethods.IsPost(http.Request.Method) && SceneKept.TakesCapture(rest))
+        {
+            var given = System.Text.Encoding.UTF8.GetString(body.ToArray());
+            var whole = SceneKept.Restore(cookieSession, given);
+            if (whole is null) { http.Response.StatusCode = StatusCodes.Status422UnprocessableEntity; return; }
+            if (!ReferenceEquals(whole, given)) { SceneKept.Gave(cookieSession, rest); body = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(whole)); }
+        }
         request.Content = new StreamContent(body);
         if (http.Request.ContentType is { } contentType)
             request.Content.Headers.TryAddWithoutValidation("Content-Type", contentType);
@@ -274,7 +282,7 @@ app.Map("/MPAI/AIFU/{**rest}", async (HttpContext http) =>
         http.Response.ContentType = type.ToString();
     // THL WEB: a scene goes to the page without its audio, which is kept here (SceneKept.cs).
     if (cookieSession is not null && HttpMethods.IsGet(http.Request.Method) && response.StatusCode == System.Net.HttpStatusCode.OK
-        && response.Content.Headers.ContentType?.MediaType == "application/json" && SceneKept.Carries("/" + rest))
+        && response.Content.Headers.ContentType?.MediaType == "application/json" && (SceneKept.Carries("/" + rest) || SceneKept.CarriesVoices(cookieSession, rest)))
     {
         var slim = SceneKept.Slim(cookieSession, await response.Content.ReadAsByteArrayAsync(http.RequestAborted));
         http.Response.ContentLength = slim.Length;
