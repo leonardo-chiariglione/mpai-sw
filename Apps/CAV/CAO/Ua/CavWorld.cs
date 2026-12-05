@@ -104,7 +104,7 @@ public sealed class CavWorld : IDisposable
     public double OverLimit { get { lock (gate) return overLimit; } }
     public double? ArrivedAt { get { lock (gate) return arrivedAt; } }
     // THE ARRIVAL ASKED (N-62, 2026-12-03): where set, once every line is said and the Autonomous Motion Subsystem has recorded the Route Arrived, the passenger asks it, and the end
-    // cue is looked for only in what the CAV says after it - the CAV does not tell the arrival unasked.
+    // cue is looked for only in what the CAV says after it, or (N-70, 2026-12-05: the CAV tells the state of the trip unasked) after the AMS recorded the arrival.
     public string? ArrivalQuestion { get; init; }
     // What Route Selection Planning decided, as the AMS Data record it ("Routes proposed: ...", "Route RTE0001: Executing", ...), with the time of the drive.
     public IReadOnlyList<(double At, string What)> Decisions { get { lock (gate) return decisions.ToList(); } }
@@ -267,7 +267,9 @@ public sealed class CavWorld : IDisposable
                 lock (w.gate)
                 {
                     w.said.Add((w.sim.Time, text));
-                    if (w.endCue is not null && w.arrivedAt is null && (w.ArrivalQuestion is null || w.askedArrival) && text.Contains(w.endCue, StringComparison.OrdinalIgnoreCase)) w.arrivedAt = w.sim.Time;
+                    // N-70 (2026-12-05): the CAV tells the arrival unasked too - the cue counts once the AMS has recorded the arrival, or the passenger has asked
+                    if (w.endCue is not null && w.arrivedAt is null && (w.ArrivalQuestion is null || w.askedArrival || w.decisions.Any(d => d.What.EndsWith(": Arrived", StringComparison.Ordinal)))
+                        && text.Contains(w.endCue, StringComparison.OrdinalIgnoreCase)) w.arrivedAt = w.sim.Time;
                 }
             }
             else if (dataType == "PAF-PAV-V1.6")

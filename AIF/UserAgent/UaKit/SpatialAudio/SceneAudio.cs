@@ -190,6 +190,11 @@ public static class SceneAudio
                                        pov.Orientation is { Length: >= 3 } o2 ? o2[1] : 0);
 
     // A WAV (PCM 16 or 32 bit, IEEE float 32 bit; any channels) as mono at rate.
+    // HOW LONG A RENDERING MAY BE (2026-12-04): a small file can hold, or state, hours of sound, and the samples are held in memory. One sound, with the time it waits before it
+    // starts, at most 20 minutes; all the sounds of one rendering at most 40. Beyond that the rendering is refused with the reason, never cut in silence.
+    public const double LongestSound = 20 * 60, LongestInAll = 40 * 60;
+    public static InvalidOperationException TooLong(string what) => new($"{what}: a sound may last, from the start of the scene, at most {LongestSound / 60:0} minutes, and the sounds of a scene {LongestInAll / 60:0} in all.");
+
     public static float[] Mono(byte[] wav, int rate)
     {
         if (wav.Length < 44 || System.Text.Encoding.ASCII.GetString(wav, 0, 4) != "RIFF") return [];
@@ -202,8 +207,9 @@ public static class SceneAudio
             if (id == "data") { offset = pos + 8; length = Math.Min(len, wav.Length - offset); break; }
             pos += 8 + len + (len & 1);
         }
-        if (offset < 0 || channels <= 0) return [];
+        if (offset < 0 || channels <= 0 || sampleRate <= 0 || bits < 8 || length < 0) return [];
         var bytes = bits / 8; var frames = length / (bytes * channels);
+        if ((double)frames / sampleRate > LongestSound) throw TooLong("the sound is too long");
         var mono = new float[frames];
         for (var f = 0; f < frames; f++)
         {

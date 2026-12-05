@@ -157,8 +157,8 @@ public class CaoTests
         result["the passenger's Destination"] = proposed.What is not null && d.Said.Count > 0 && (agreedAt is null || proposed.At <= agreedAt) ? "understood; the Routes to it proposed" : $"not understood: {(proposed.What ?? "no Route proposed")}";
         result["before the passenger agrees"] = d.MovedAt is { } m && agreedAt is { } a && m >= a ? "the CAV stands" : $"moved at {d.MovedAt:0.0} s, agreed at {agreedAt:0.0} s";
         result["the drive"] = $"{(sim.Collided ? "collision" : "no collision")}; {(sim.Path.Length - sim.EgoS < 15 ? "Destination reached" : "Destination not reached")}; {(d.OverLimit <= 0.5 ? "within the speed limit" : "above the speed limit")}";
-        result["the arrival"] = d.ArrivalAnswer is { } answer && answer.Contains("Central Station", StringComparison.OrdinalIgnoreCase) ? "told when asked" :
-                                d.ArrivedAt is null ? "not arrived" : $"asked, answered \"{d.ArrivalAnswer}\"";
+        result["the arrival"] = d.ToldArrivalAt("Central Station") ? "told" :
+                                d.ArrivedAt is null ? "not arrived" : $"not told: said \"{d.ArrivalSaid}\"";
         var latencies = d.Latencies.Order().ToList();
         report["heard"] = d.Heard;
         report["said"] = d.Said;
@@ -177,7 +177,13 @@ public class CaoTests
     private sealed record Line(When When, string Says, double After = 0);
 
     private sealed record Drove(Simulation Sim, List<string> Said, List<string> Heard, List<(double At, string Says)> Spoke, List<(double At, string What, double Speed)> Decisions,
-                                double? MovedAt, double? ArrivedAt, string? ArrivalAnswer, double OverLimit, List<double> Latencies, int Steps);
+                                double? MovedAt, double? ArrivedAt, string? ArrivalAnswer, double OverLimit, List<double> Latencies, int Steps, List<(double At, string Says)> SaidAt)
+    {
+        // THE ARRIVAL TOLD (N-70, night 2026-12-05): the CAV tells the state of the trip unasked, so the arrival is told when, once the AMS has recorded it, the CAV names the
+        // place - unasked, or answering "Have we arrived?". Before, only the answer to the question counted, and an announcement said meanwhile was taken for that answer.
+        public bool ToldArrivalAt(string place) => ArrivedAt is { } a && SaidAt.Any(x => x.At >= a - 0.05 && x.Says.Contains(place, StringComparison.OrdinalIgnoreCase));
+        public string? ArrivalSaid => ArrivedAt is { } a ? string.Join(" / ", SaidAt.Where(x => x.At >= a - 0.05).Select(x => x.Says)) : null;
+    }
 
     // A drive of the CAV as one Module on the free road, the passenger saying the lines in turn; once the AMS has recorded the arrival and every line is said, the passenger asks
     // whether they have arrived ("Where are we?" is, in the CAV-TEC Domain Knowledge, a Synonym of the definition Point of View, and is answered with it). Until the CAV answers that, collides, or maxSeconds pass.
@@ -189,6 +195,7 @@ public class CaoTests
         using var cav = new CaoInTheLoop(sim);
         const string voice = "en_GB-alan-medium";
         var said = new List<string>();
+        var saidAt = new List<(double At, string Says)>();
         var spoke = new List<(double At, string Says)>();
         var decisions = new List<(double At, string What, double Speed)>();
         var latencies = new List<double>();
@@ -208,6 +215,7 @@ public class CaoTests
             for (; seen < cav.Said.Count; seen++)
             {
                 said.Add($"{sim.Time:0.0} s: {cav.Said[seen]}");
+                saidAt.Add((sim.Time, cav.Said[seen]));
                 if (askedWhere is not null && seen >= saidBeforeWhere) arrivalAnswer ??= cav.Said[seen];
             }
             for (; decided < cav.Decisions.Count; decided++)
@@ -223,7 +231,7 @@ public class CaoTests
         }
         if (report is not null) report["the passenger"] = spoke.Select(x => $"{x.At:0.0} s: {x.Says}").ToList();
         if (report is not null) report["placed at the end"] = $"{cav.Data?["FED"]?["EgoPlacement"]?.ToJsonString()}; {cav.Data?["DescrMetadata"]}; truth: {sim.EgoS:0.0} m of {sim.Path.Length:0.0}, {sim.EgoSpeed:0.00} m/s";
-        return new(sim, said, cav.Recognised.ToList(), spoke, decisions, movedAt, arrivedAt, arrivalAnswer, overLimit, latencies, steps);
+        return new(sim, said, cav.Recognised.ToList(), spoke, decisions, movedAt, arrivedAt, arrivalAnswer, overLimit, latencies, steps, saidAt);
 
         void Say(string text)
         {
@@ -284,8 +292,8 @@ public class CaoTests
                                               AnyProposed(d, At(d, 1), At(d, 2)) ? "a station chosen by the CAV" : "the station said not proposed";
         result["a Route declined"] = d.MovedAt is null || d.MovedAt >= At(d, 5) ? "the CAV stays until another is agreed" : $"moved at {d.MovedAt:0.0} s";
         result["then the hospital"] = Proposed(d, "W20", At(d, 4), At(d, 5) + 1) && d.ArrivedAt is not null && !sim.Collided && Math.Abs(sim.EgoS - Hospital(sim)) < 15
-                                      && d.ArrivalAnswer?.Contains("Hospital", StringComparison.OrdinalIgnoreCase) == true
-            ? "driven to, arrived at, told when asked" : $"{(sim.Collided ? "collision" : "no collision")}; {sim.EgoS - Hospital(sim):0.0} m from it; arrival answered \"{d.ArrivalAnswer}\"";
+                                      && d.ToldArrivalAt("Hospital")
+            ? "driven to, arrived at, the arrival told" : $"{(sim.Collided ? "collision" : "no collision")}; {sim.EgoS - Hospital(sim):0.0} m from it; after the arrival said \"{d.ArrivalSaid}\"";
         report["unknown, ambiguous, declined, the hospital"] = new { passenger = d.Spoke.Select(x => $"{x.At:0.0} s: {x.Says}"), heard = d.Heard, said = d.Said, decided = d.Decisions.Select(x => $"{x.At:0.0} s: {x.What}"),
                                                                      drive = $"moved at {d.MovedAt:0.0} s, arrived at {d.ArrivedAt:0.0} s, {sim.EgoS - Hospital(sim):0.0} m from the hospital" };
 

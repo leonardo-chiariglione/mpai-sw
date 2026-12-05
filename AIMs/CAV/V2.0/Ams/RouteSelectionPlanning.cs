@@ -47,6 +47,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
     // THE DOMAIN KNOWLEDGE OF THE CAV (MMC-DKN, 2026-11-27): what the dialogue of the passenger is told of the CAV's domain - the places of its Offline Map, each with the
     // Way Point it is (its Reference), and what the passenger may ask. Given when the Offline Map comes; Domain Knowledge Retrieval in HCI finds in it what fits what was said.
     public const string KnowledgeType = "MMC-DKN-V2.5";
+    public const string AgreeItem = "Agree";
     public static JsonObject Knowledge(RoadMap map)
     {
         var items = new JsonArray();
@@ -59,6 +60,14 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         items.Add(new JsonObject { ["ItemID"] = "Places", ["Text"] = $"The places the car can take the passenger to: {string.Join(", ", map.WayPoints.Where(w => w.Name is { Length: > 0 }).Select(w => w.Name))}." });
         items.Add(new JsonObject { ["ItemID"] = "Routes", ["Text"] = "Asked for a place, the car proposes the Routes to it with the time each takes, and moves only when the passenger agrees." });
         items.Add(new JsonObject { ["ItemID"] = "Commands", ["Text"] = "On the way the passenger may ask the car to stop, to wait (suspend) and to go on (resume), or to go to another place." });
+        // A PLAIN YES (N-70, night 2026-12-05): after the Routes were proposed the passenger agrees with "Yes." or "Yes, go." - words no item of the Domain Type knowledge named, so
+        // the CAV never set off (CaoTests.Step5TheOtherCases, "changed while driving"). Always in the knowledge (so never news); acted on only while Routes proposed are not driven.
+        items.Add(new JsonObject
+        {
+            ["ItemID"] = AgreeItem, ["Name"] = "yes", ["Synonyms"] = new JsonArray("yeah", "yes please", "ok", "okay", "sure", "agreed", "all right"),
+            ["Reference"] = "HCIMessage.RouteCommand:Execute", ["Source"] = AmsTypes.Hci,
+            ["Text"] = "When the car has proposed Routes, the passenger agrees by saying yes: the car then drives the first Route, or the one the passenger chose."
+        });
         return new JsonObject
         {
             ["Header"] = KnowledgeType, ["DomainKnowledgeID"] = $"DKN-{map.Id}",
@@ -135,13 +144,22 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
                     continue;
                 case KnowledgeType:
                     // The items the passenger named, and the identifiers this AMS gave them.
-                    var named = (json["Items"] as JsonArray ?? []).OfType<JsonObject>().Where(i => (double?)i["Relevance"] >= 1).Select(i => (string?)i["Reference"]).OfType<string>().ToList();
+                    var namedItems = (json["Items"] as JsonArray ?? []).OfType<JsonObject>().Where(i => (double?)i["Relevance"] >= 1).ToList();
+                    // A plain yes (the item Agree alone) is agreement only while Routes proposed are not driven; otherwise it says nothing to the AMS (N-70, 2026-12-05).
+                    var pending = candidates.Count > 0 && !candidates.Any(x => x.Id == routeId);
+                    if (!pending) namedItems.RemoveAll(i => (string?)i["ItemID"] == AgreeItem);
+                    var named = namedItems.Select(i => (string?)i["Reference"]).OfType<string>().ToList();
                     var place = map is null ? null : named.FirstOrDefault(r => map.WayPoints.Any(w => w.Id == r));
                     var chosenRoute = named.FirstOrDefault(r => candidates.Any(x => x.Id == r));
-                    if (named.Contains("HCIMessage.RequestedRoutes") && place is not null)
+                    // A PLACE NAMED ALONE while the CAV is not driving (N-70, 2026-12-05): "The North Station." said to answer which station - before, no Route was proposed because no
+                    // words of a request were said with it. A place already proposed is not proposed again.
+                    var alone = place is not null && status != "Executing" && !named.Any(r => r.StartsWith("HCIMessage.", StringComparison.Ordinal))
+                                && (place != destination || candidates.Count == 0);
+                    if ((named.Contains("HCIMessage.RequestedRoutes") || alone) && place is not null)
                     {
                         destination = place; propose = true; candidates = [];
                         executeFirst = false;
+                        selected = null;                         // a Route chosen among the earlier proposals is not one of the new ones
                     }
                     if (named.Contains("HCIMessage.SelectedRouteID") && chosenRoute is not null) selected = chosenRoute;
                     if (named.FirstOrDefault(r => r.StartsWith("HCIMessage.RouteCommand:", StringComparison.Ordinal)) is { } said)
@@ -160,6 +178,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
                     {
                         destination = to; propose = true; candidates = [];
                         executeFirst = false;
+                        selected = null;
                     }
                     if (hci?["RouteCommand"]?.GetValue<string>() is { } c)
                     {

@@ -332,6 +332,8 @@ app.MapPost("/mas/store/L3", async (HttpContext http) =>
 
 app.MapGet("/mas/store/{**rest}", async (string rest, HttpContext http) =>
 {
+    // THL WEB: the Store of this machine is not reached from the internet through this host (2026-12-04).
+    if (thl) { http.Response.StatusCode = StatusCodes.Status404NotFound; return; }
     try
     {
         using var response = await storeHttp.GetAsync("MPAI/Store/" + rest + http.Request.QueryString, http.RequestAborted);

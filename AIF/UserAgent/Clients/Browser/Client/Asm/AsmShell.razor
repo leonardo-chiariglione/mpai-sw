@@ -25,13 +25,22 @@
           <button class="@(voice ? "on" : "")" disabled="@(!ready)" @onclick="() => SetVoice(true)">Voice</button>
           <button class="@(voice ? "" : "on")" @onclick="() => SetVoice(false)">Text</button>
         </div>
-        <label class="act @(ready ? "" : "off")">Load a sound<InputFile OnChange="SoundChosen" accept=".wav,audio/wav,audio/x-wav" disabled="@(!ready)" /></label>
-        <label class="act @(ready ? "" : "off")">Load speech<InputFile OnChange="SpeechChosen" accept=".wav,audio/wav,audio/x-wav" disabled="@(!ready)" /></label>
+        <button class="act" disabled="@(!ready)" @onclick='() => PickAsync("sounds")'>Load a sound</button>
+        <button class="act" disabled="@(!ready)" @onclick='() => PickAsync("speech")'>Load speech</button>
         <button class="act go" disabled="@(!ready)" @onclick="() => HearAsync(null)">Hear the scene</button>
         <button class="act" disabled="@(!ready)" @onclick="AskProfile">Room acoustics</button>
         <button class="act stop" @onclick="StopSounds">Stop sound</button>
       }
     </div>
+
+    @if (picking is not null)
+    {
+      <div class="profile files">
+        <div class="head"><b>@(picking == "speech" ? "Load speech" : "Load a sound")</b><button class="act" @onclick="() => picking = null">Close</button></div>
+        @foreach (var file in testFiles) { <button class="file" @onclick="() => TestFileChosen(file)">@TestName(file)</button> }
+        <label class="act">Another file...<InputFile OnChange='picking == "speech" ? SpeechChosen : SoundChosen' accept='@(picking == "speech" ? ".wav" : ".wav,.flac,.mp3,.ogg,.oga,.opus")' /></label>
+      </div>
+    }
 
     @if (profileShown)
     {

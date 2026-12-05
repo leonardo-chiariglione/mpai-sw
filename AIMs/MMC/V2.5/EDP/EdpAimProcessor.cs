@@ -148,6 +148,17 @@ public sealed class EdpAimProcessor : IAimProcessor
         catch (JsonException) { return null; }
     }
 
+    // The names in a text: its words written with a capital that are not the first of a sentence and have no digit.
+    public static IEnumerable<string> NamesIn(string text)
+    {
+        foreach (var sentence in System.Text.RegularExpressions.Regex.Split(text, @"(?<=[.!?:;])\s+"))
+        {
+            var words = System.Text.RegularExpressions.Regex.Matches(sentence, @"[\p{L}\p{N}]+").Select(m => m.Value).ToList();
+            for (var i = 1; i < words.Count; i++)
+                if (char.IsUpper(words[i][0]) && !words[i].Any(char.IsDigit)) yield return words[i];
+        }
+    }
+
     // WHAT IS NEW, SAID ONCE: the items added or changed since this Domain Knowledge was last given. Said in the words of the items - the language model only makes them a sentence
     // or two; it is told to add nothing. Nothing new, or the first time it is given: nothing is said.
     private Message News(Message message, JsonObject given)
@@ -176,6 +187,15 @@ public sealed class EdpAimProcessor : IAimProcessor
         try { reply = _llm.ChatAsync(system, prompt.ToString()).GetAwaiter().GetResult().Trim(); }
         catch (Exception ex) { AimLog.Write(_instanceId, $"[news] the language model did not answer ({ex.Message}): the facts are said as they are"); reply = string.Join(" ", news); }
         if (reply.Length == 0) reply = string.Join(" ", news);
+        // NO NAME LOST (2026-12-05): "The car has arrived at the Central Station." was said "It has arrived." - the place, what the news is about, gone. A word of the facts written
+        // with a capital and not first in its sentence (a name: Central Station, Hospital), and without digits (identifiers are not said), must be in what is said; if one is
+        // missing, the facts are said as they are.
+        var lost = news.SelectMany(NamesIn).Distinct(StringComparer.OrdinalIgnoreCase).Where(n => reply.IndexOf(n, StringComparison.OrdinalIgnoreCase) < 0).ToList();
+        if (lost.Count > 0)
+        {
+            AimLog.Write(_instanceId, $"[news] the language model left out {string.Join(", ", lost)}: the facts are said as they are");
+            reply = string.Join(" ", news);
+        }
         var memory = (Read<Summary>(message, _summaryPort)?.Text() ?? "").Split(Nl, StringSplitOptions.RemoveEmptyEntries).ToList();
         memory.Add(_persona + ": " + reply.Replace(Nl, ' ').Trim());
         while (memory.Count > RecentExchanges * 2) memory.RemoveAt(0);

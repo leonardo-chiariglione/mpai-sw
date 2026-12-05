@@ -372,17 +372,56 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
 
     // ---- loading --------------------------------------------------------------------------------------------------------------------------------
     private (string Id, string Name)? loading, loadingSpeech;
-    private const long Largest = 20 * 1024 * 1024;
+    private const long Largest = 10 * 1024 * 1024;      // on the way to the Service a sound grows about 2.7 times, and one request holds 30 MB
 
-    private async Task<(string Name, byte[] Bytes)?> NamedAsync(InputFileChangeEventArgs e)
+    // THE LIST OF TEST FILES: shown by Load a sound and Load speech, with the person's own files at the end ("Another file"). With no list, only that is offered.
+    private string? picking;                            // "sounds" or "speech" while the list is shown
+    private List<string> testFiles = [];
+
+    private async Task PickAsync(string kind)
     {
+        profileShown = false; testFiles = []; picking = kind;
+        try { testFiles = JsonSerializer.Deserialize<List<string>>(await Http.GetStringAsync("api/asm/testfiles/" + kind)) ?? []; }
+        catch (Exception e) { Console.WriteLine("[asm] no list of test files: " + e.Message); }
+    }
+
+    // "corpus/piano/Some_Piece.ogg" is shown as "piano: Some Piece (OGG)".
+    private static string TestName(string file)
+    {
+        var ext = Path.GetExtension(file).TrimStart('.').ToUpperInvariant();
+        var known = ext is "WAV" or "FLAC" or "MP3" or "OGG" or "OGA" or "OPUS";
+        var parts = file.Split('/');
+        var name = (known ? Path.GetFileNameWithoutExtension(parts[^1]) : parts[^1]).Replace('_', ' ').Trim();
+        return (parts.Length > 1 ? parts[^2] + ": " : "") + name + (known && ext != "WAV" ? $" ({ext})" : "");
+    }
+
+    private async Task TestFileChosen(string file)
+    {
+        var kind = picking; picking = null;
+        byte[] bytes;
+        try { bytes = await Http.GetByteArrayAsync($"api/asm/testfiles/{kind}/{string.Join('/', file.Split('/').Select(Uri.EscapeDataString))}"); }
+        catch (Exception) { Tell($"I could not read {file}."); return; }
+        if (await NamedAsync(Path.GetFileName(file), bytes, kind == "speech") is not { } f) return;
+        if (kind == "speech") GiveSpeech(f); else GiveSound(f, AudioSubType.Music);      // the files of the list of sounds are those of Test\Data\Music
+    }
+
+    private async Task<(string Name, byte[] Bytes)?> NamedAsync(InputFileChangeEventArgs e, bool speech)
+    {
+        picking = null;
         byte[] bytes;
         try { using var stream = e.File.OpenReadStream(Largest); var all = new MemoryStream(); await stream.CopyToAsync(all); bytes = all.ToArray(); }
-        catch (IOException) { Tell("That file is too large: at most 20 MB."); return null; }
-        if (bytes.Length < 44 || bytes[0] != 'R' || bytes[8] != 'W') { Tell("That is not a WAV file."); return null; }
+        catch (IOException) { Tell("That file is too large: at most 10 MB."); return null; }
+        return await NamedAsync(e.File.Name, bytes, speech);
+    }
+
+    // A sound is WAV, FLAC, MP3 or OGG (its Audio Qualifier says which); a speech segment, which the recogniser and the translation read, is WAV.
+    private async Task<(string Name, byte[] Bytes)?> NamedAsync(string file, byte[] bytes, bool speech)
+    {
+        var format = AudioFileFormat.Of(bytes);
+        if (bytes.Length < 44 || (speech ? format != AudioFileFormat.Wav : format is null)) { Tell(speech ? "That is not a WAV file." : "That is not a WAV, FLAC, MP3 or OGG file."); return null; }
         naming?.TrySetResult(null);
         var asked = naming = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
-        typed = Path.GetFileNameWithoutExtension(e.File.Name);
+        typed = Path.GetFileNameWithoutExtension(file);
         Tell("What do I call it? Type the name and press Enter.");
         await Task.Yield();
         _ = Js.InvokeVoidAsync("rca.focus", "asmtyped");
@@ -394,8 +433,13 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
 
     private async Task SoundChosen(InputFileChangeEventArgs e)
     {
-        if (await NamedAsync(e) is not { } f) return;
-        var sound = new BasicAudioObject { BasicAudioObjectID = f.Name, DescrMetadata = f.Name, BasicAudioObjectData = [new InlineAudioData(Convert.ToBase64String(f.Bytes))] };
+        if (await NamedAsync(e, false) is { } f) GiveSound(f, AudioSubType.Mixed);        // a file of the person: Audio, what kind is not said
+    }
+
+    private void GiveSound((string Name, byte[] Bytes) f, string subType)
+    {
+        var sound = new BasicAudioObject { BasicAudioObjectID = f.Name, DescrMetadata = f.Name, BasicAudioObjectData = [new InlineAudioData(Convert.ToBase64String(f.Bytes))],
+                                           AudioQualifier = AudioFileFormat.QualifierOf(AudioFileFormat.Of(f.Bytes)!, subType) };
         var id = Guid.NewGuid().ToString("N")[..8];
         loading = (id, f.Name);
         soundIn.Give(Command(new UserCommandRQ { AcquiredObject = new ManagedObject { BasicAudioObject = sound } }, id));
@@ -404,7 +448,11 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
 
     private async Task SpeechChosen(InputFileChangeEventArgs e)
     {
-        if (await NamedAsync(e) is not { } f) return;
+        if (await NamedAsync(e, true) is { } f) GiveSpeech(f);
+    }
+
+    private void GiveSpeech((string Name, byte[] Bytes) f)
+    {
         int rate = BitConverter.ToInt32(f.Bytes, 24), bits = BitConverter.ToInt16(f.Bytes, 34);
         var speech = new BasicSpeechObject
         {

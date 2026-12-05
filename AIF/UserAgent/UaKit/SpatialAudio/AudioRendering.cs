@@ -82,11 +82,22 @@ public sealed class AudioRendering(string steamAudioFolder, SpatialRenderer.Layo
             throw new InvalidOperationException($"no spatial renderer - Steam Audio is not in {steamAudioFolder}.");
 
         using var renderer = new SpatialRenderer(steamAudioFolder, use);
+        // the length of what is to be rendered is looked at as each sound is read: the time it waits counts, as it is held as silence
+        double inAll = 0;
+        float[] Placed(SceneAudio.Member m)
+        {
+            if (m.StartSeconds > SceneAudio.LongestSound) throw SceneAudio.TooLong($"the sound {m.Object.BasicAudioObjectID} starts too late");
+            var samples = AudioDecoding.Mono(m.Object, SpatialRenderer.Rate);
+            var seconds = Math.Max(0, m.StartSeconds) + (double)samples.Length / SpatialRenderer.Rate;
+            inAll += seconds;
+            if (seconds > SceneAudio.LongestSound || inAll > SceneAudio.LongestInAll) throw SceneAudio.TooLong("the scene is too long");
+            return SceneAudio.Shape(SceneAudio.WithLevel(m.Object, samples, SpatialRenderer.Rate), m.StartSeconds, m.EndSeconds, SpatialRenderer.Rate);
+        }
         float[] mix = [];
         foreach (var group in members.GroupBy(m => m.User))
         {
             var sources = group.Select(m => new SpatialRenderer.Source(
-                SceneAudio.Shape(SceneAudio.WithLevel(m.Object, SceneAudio.Mono(m.Object.Data, SpatialRenderer.Rate), SpatialRenderer.Rate), m.StartSeconds, m.EndSeconds, SpatialRenderer.Rate), m.Position, m.YawDeg, m.PitchDeg, 1,
+                Placed(m), m.Position, m.YawDeg, m.PitchDeg, 1,
                 DirectionalPattern.FromPlot(m.Object.BasicAudioObjectProperties?.AcousticProfile?.DirectionalPatterns))).ToList();
             var part = renderer.Render(sources, SceneAudio.UserOf(group.Key), room);
             if (part.Length > mix.Length) Array.Resize(ref mix, part.Length);

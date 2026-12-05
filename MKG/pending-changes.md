@@ -2617,3 +2617,11 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 ## 2026-12-04 (night, N-72, N-74) MPAI as a Service: routes of the implementation, not of a standard
 - /MPAI/AIFU/Conference (POST, GET, DELETE; https; header MPAI-Session): the MMM Conference asked from the distributed Thalia, handed to the desktop's Thalia over loopback. Like /Account and /Private, a route of this Service, not of MPAI-AIF/MAS text.
 - MPAI-Session on an App's run (POST /Controller): recorded with the Controller session; required only with "RequireSession": true in the Service's configuration. If MAS V1.1 is to say that a Controller session may be made in a person's name, that is a change of its API text: for a decision.
+
+## 2026-12-05 (night, N-70) CAV: a plain yes, a place named alone, the arrival told - implementation only, no schema
+- No schema and no standard text changed. CAV-RSP (AIMs/CAV/V2.0/Ams/RouteSelectionPlanning.cs) adds to the Domain Knowledge it gives of its map an item "Agree" (Name "yes"; Synonyms yeah, yes please, ok, okay, sure, agreed, all right; Reference HCIMessage.RouteCommand:Execute): agreement only while Routes proposed are not driven. A place named alone while the CAV is not driving is taken as a request for the Routes to it. A new proposal forgets the Route selected before. These words are MPAI choices of the implementation; Apps/CAV/CAO/Access/CavTecDomainKnowledge.json (SHA-256 pinned by the L3 1MMC-DKR-V2.5-I02) is unchanged.
+- MMC-EDP news (implementation): a name of the facts the language model leaves out - the facts are said as they are.
+- GAP (unchanged, for a decision): the answer of the language model to "Have we arrived?" often does not name the place ("We have arrived at the destination."); the arrival is now judged told when the CAV names the place, unasked or asked.
+
+## 2026-12-05 (night, N-71) MMM: the email is the person - no schema changed
+- A second person of the same first and last name gets the next number in its humanID and User ID (LeonardoChiariglione2-human); the name shown stays as given. Implementation of the MMM world (AllApps/MMM/Instance/MInstance.cs) and of Thalia; MMM-TEC V3.0 schemas unchanged.

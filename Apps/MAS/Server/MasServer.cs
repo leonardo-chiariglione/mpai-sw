@@ -127,6 +127,8 @@ public sealed class MasServer
         // Module Instance id -> running Module.
         public ConcurrentDictionary<string, ModuleInstance> Modules { get; } = new();
 
+        public DateTime Made { get; } = DateTime.UtcNow;
+
         // THE CONTROLLER OF THE SCI AS A TRUST ANCHOR: its key signs the Bouts it gives on output Ports and the Instance Credential it issues to the
         // RCA (MPAI-MAS V1.1, API 2.1), with which the RCA gives Bouts on input Ports.
         public ECDsa Key { get; } = ECDsa.Create(ECCurve.NamedCurves.nistP256);
@@ -526,7 +528,18 @@ public sealed class MasServer
                 response["credential"] = credential.DeepClone();
             }
         }
-        instances[id] = sci;
+        // SO MANY RUNS FOR ONE PERSON (2026-12-04), where a run is made only for a person: each holds Modules, memory and engines of this machine. One more closes the oldest
+        // (a page that was reloaded leaves its run behind, and its person is not to be locked out by it).
+        lock (instances)
+        {
+            if (RequireSession)
+                foreach (var old in instances.Values.Where(i => string.Equals(i.Person, sci.Person, StringComparison.OrdinalIgnoreCase)).OrderByDescending(i => i.Made).Skip(MaxRunsPerPerson - 1).ToList())
+                {
+                    Console.WriteLine($"[MAS] a person has {MaxRunsPerPerson} runs: the oldest, {old.Id}, is closed");
+                    Close(old.Id);
+                }
+            instances[id] = sci;
+        }
 
         Console.WriteLine($"[MAS] Controller Instance {id}");
 
@@ -534,6 +547,8 @@ public sealed class MasServer
         // standard /MPAI/AIFU prefix, and an RCA must cope with either.
         await Write(ctx, 201, "application/json", response.ToJsonString());
     }
+
+    private const int MaxRunsPerPerson = 3, MaxModulesPerRun = 4;
 
     private bool Owns(HttpContext ctx, Sci sci) => SessionFor(ctx) is { } s && string.Equals(s.Email, sci.Person, StringComparison.OrdinalIgnoreCase);
 
@@ -574,6 +589,12 @@ public sealed class MasServer
         if (string.IsNullOrWhiteSpace(name))
         {
             await Write(ctx, 400, "text/plain", "Body must be {\"module\": \"...\"}.");
+            return;
+        }
+
+        if (RequireSession && sci.Modules.Count >= MaxModulesPerRun)
+        {
+            await Write(ctx, 429, "text/plain", $"A run holds at most {MaxModulesPerRun} Modules.");
             return;
         }
 

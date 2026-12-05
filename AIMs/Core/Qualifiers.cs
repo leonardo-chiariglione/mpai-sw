@@ -1,4 +1,4 @@
-namespace Mpai.Core;
+﻿namespace Mpai.Core;
 
 // ---------------------------------------------------------------------------
 //  Qualifier types, projecting the TFA/V1.5 Qualifier schemas. A Qualifier is
@@ -170,6 +170,25 @@ public static class AudioFileFormat
     public const string Aac  = "AAC";
     public const string Aiff = "AIFF";
     public const string Alac = "ALAC";
+
+    // WHICH OF WAV, FLAC, MP3 AND OGG a file is, by its first bytes - not by its name; null for anything else. What loads a file states it in the Object's Audio Qualifier.
+    public static string? Of(byte[] file)
+    {
+        bool At(int i, string mark) { if (file.Length < i + mark.Length) return false; for (var k = 0; k < mark.Length; k++) if (file[i + k] != mark[k]) return false; return true; }
+        if (At(0, "RIFF") && At(8, "WAVE")) return Wav;
+        if (At(0, "fLaC")) return Flac;
+        if (At(0, "OggS")) return Ogg;
+        if (At(0, "ID3") || (file.Length > 2 && file[0] == 0xFF && (file[1] & 0xE0) == 0xE0 && (file[1] & 0x06) == 0x02)) return Mp3;
+        return null;
+    }
+
+    // The Audio Qualifier of a sound taken from a file of that format: it says what the bytes are.
+    public static AudioQualifier QualifierOf(string format, string subType) => new()
+    {
+        AudioQualifierID = System.Guid.NewGuid().ToString(),
+        SubTypes = subType,                  // required by TFA-AUQ: Music for a file of the music; the file itself does not say
+        Formats = new AudioFormats { TransportFormat = new AudioTransportFormat { FileFormats = format } }
+    };
 }
 
 public static class AudioSubType

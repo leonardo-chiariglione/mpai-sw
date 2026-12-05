@@ -1299,7 +1299,7 @@ NOTE (night 2026-12-03, 03:30-04:00): DONE but (3) for a sound's loudness and th
 
 
 ### N-70 CAV: the CAV announces the proposed Routes and the trip's state to the passenger without being asked (2026-12-03)
-Status: doing (night 2026-12-04, from 00:35, after N-72..N-75 per the ORDER)
+Status: done (night 2026-12-05 07:05: causes found and fixed, the CAO tests pass - see the note)
 
 Request (the author, 2026-12-03): the CAV tells the passenger, unasked, the Routes the AMS proposes and the state of the trip (on our way, arrived). No input of its own for CAV data on Entity Dialogue Processing: "if we dont do this we will have zillion connections to EDP" - the AMS's news reaches MMC-EDP as Domain Knowledge (MMC-DKN), a general type.
 - What is there: CAV-RSP already gives its Domain Knowledge again at each change (the Routes proposed, the item "RouteNow"); in Human-CAV Interaction it reaches EDP only through Domain Knowledge Retrieval, and only when the passenger says something.
@@ -1314,8 +1314,22 @@ Notes (day 2026-12-04, tests run at the author's request; logs in Night\logs-202
 - Step4OneModule and Step5TheOtherCases run once more WITHOUT the connection (file restored afterwards): both still fail (arrival answered "No, we are still en route."; the change of Destination while driving does not start). So these failures are not all from N-70; cause not found.
 - TEC added to Start-Direct-Service.ps1 (the direct Service listed no MMM Conference).
 
+Notes (night 2026-12-05):
+- Causes found, from the reports of the day (Night/logs-2026-12-04, Test/Reports/cav-ua-cao.json):
+  1. "changed while driving": the passenger's "Yes." after the Routes were proposed named no item of the Domain Knowledge (only "let's go", "go ahead"... do), so the AMS never had Execute and the CAV never moved; the line "Actually, take me to the hospital instead" was then said after the 30 s fallback, standing. "Yes, go." would have failed too ("go" is a stop word of DKR). Not from N-70: it fails the same without the new connection.
+  2. "a place named ambiguously": "The North Station." said alone names the place but no words of a request, and the AMS proposes only on a request.
+  3. A defect of the AMS seen while reading: a Route chosen among earlier proposals (or the first one, when request and Execute came together) stayed selected after a new proposal, so a later Execute found "no Route ... proposed".
+  4. The arrival: with N-70 the CAV tells it unasked, but the language model said "It has arrived." - the place lost; the test judged only the answer to "Have we arrived?", and that answer ("We have arrived at the destination.") does not name the place either. The workflow test (CavWorld) looked for the place only after the question.
+- Fixed (code, no schema):
+  - AIMs/CAV/V2.0/Ams/RouteSelectionPlanning.cs: an item "Agree" (Name "yes"; Synonyms yeah, yes please, ok, okay, sure, agreed, all right; Reference HCIMessage.RouteCommand:Execute) in the knowledge the AMS gives of its map - always there, so never news; acted on only while Routes proposed are not driven. A place named alone, the CAV not driving, is a request for the Routes to it (not again if already proposed). A new proposal forgets the Route selected before.
+  - AIMs/MMC/V2.5/EDP/EdpAimProcessor.cs (news): a name of the facts (a word with a capital, not first in its sentence, no digits) missing from the language model's sentence: the facts are said as they are.
+  - Test/Mpai.Aif.Tests/CaoTests.cs, CaoWorkflowTests.cs, Apps/CAV/CAO/Ua/CavWorld.cs: the arrival is "told" when, once the AMS recorded it, the CAV names the place - unasked or when asked. Test/Expected/cav-stage1-cao.json ("told") and cav-stage1-cao-cases.json ("driven to, arrived at, the arrival told") changed accordingly.
+  - New Test/Mpai.Aif.Tests/AmsAgreementTests.cs (Fast, no model): plain yes sets off; yes with nothing proposed does nothing; a place named alone is proposed once; a new proposal forgets the earlier choice; the names of the news.
+- Choices I made: "yes" is agreement only while Routes are proposed and not driven (simplest reading of "moves only when the passenger agrees"); the words of the Agree item are MPAI choices of the implementation, put in the AMS's Domain Instance knowledge, not in Apps/CAV/CAO/Access/CavTecDomainKnowledge.json, because that file is SHA-256 pinned by the L3 1MMC-DKR-V2.5-I02 and obtained from GitHub (a change would need a push).
+- Tests (after the HSP rerun ended 06:33): build passed; AmsAgreementTests + EdpNewsTests 8/8; CaoTests.Step4OneModule passed (4 min); CaoTests.Step5TheOtherCases passed (5 min: changed while driving, the place named ambiguously, then the hospital); CaoWorkflowTests.Step4 passed (3 min); AmsStage1Tests, CavDialogueTests, DkrTests 7/8 - CavDialogueTests.Step2EdpInDialogue fails "No Input port 1 found for DataType OSD-BOO-V1.5": the test still gives EDP the Offline Map, the L3 1MMC-EDP-V2.5-I01 has had no such Port since 2026-11-28 (41514838) - not from N-70, not changed. Thalia/MMM related 33/33. Whole Fast group 07:02-09:10: 1129 passed, 10 failed, 2 skipped - 8 failures as on 2026-12-04, 2 new in AccessProcessTests (an hour each, NotFound when obtaining by hash; no code of N-70), not examined.
+
 ### N-71 MMM: a person is identified by the email, not by the first and last name (2026-12-03)
-Status: doing (night 2026-12-04, from 00:40; N-70 coded, its CAO tests wait for the M3306 run)
+Status: done (night 2026-12-05 00:20: checked against the request - built and committed 2026-12-03/04 (bdc35a19, ef08b1e0), its tests passed by day; see the note)
 
 Request (the author, 2026-12-03): "there could well be another leonardo chiariglione in the world". The email is the identity (decided 2026-12-02). Today the humanID and the User ID are made from first+last name (MmmAccount.AccountId in AllApps\THL\Core, and the world's web page), so a second person with the same name is taken for the first and asked for that person's password.
 - A person is found by email: registering or entering with an email that has an Account is that Account; another email is another person, whatever the name.
@@ -1325,6 +1339,12 @@ Request (the author, 2026-12-03): "there could well be another leonardo chiarigl
 - Tests (MmmAccountsTests, MmmUsersTests, MmmKeptStateTests): two people of one name with two emails; the same person again; an old Account enters.
 - No change of a schema is expected; report any. MKG\pending-changes.md: note "(night, N-71)".
 
+Notes (night 2026-12-05, checking the work of 2026-12-03/04):
+- Built: AllApps/MMM/Instance/MInstance.cs (the email decides: HumanOfEmail; a second person of the same name gets the next number, LeonardoChiariglione2-human, the name shown as given), AllApps/MMM/Server/MmmServer.cs (the human taken is in the answer), AllApps/THL/Core/MmmAccount.cs (Thalia takes the identifier the world gives). Clients that propose a humanID from the name (viewer, CAV taxi) need no change: the world decides by the email.
+- Tests: Test/Mpai.Aif.Tests/MmmEmailIdentityTests.cs - two people of one name with two emails (and a third), the same person again with its name written otherwise, an Account of an earlier run by email and by name, a Visitor without email; with MmmAccountsTests, MmmUsersTests, MmmKeptStateTests in the 63 related tests passed 2026-12-04 by day.
+- The kept world was backed up before: Downloads/MI1-world-backup-2026-12-04.
+- No schema changed (noted in MKG/pending-changes.md, night N-71).
+
 NOTE FOR THE NIGHT OF 2026-12-04/05: the day session started the HSP fall-detection rerun (Test\FlFall\run-thesis.sh, thesis labelling and joint federation) at 13:50 on 2026-12-04; it needs the processor for about 16 hours. While Test\Results\2026-12-04\fl-fall-thesis\progress.log has no line "erciyes central seed 10 done", do no work that loads the processor (no builds of everything, no test batches, no models): read and write code only.
 
 ORDER FOR THE NIGHT OF 2026-12-03/04 (author, 2026-12-03 about 23:00: "after this, as night work, develop software for Thalia as we have discussed tonight"): N-72, then N-73, N-74, N-75, then the earlier requests. "After this": the day session was still working on the M3306 paper and its tests - if Downloads\M3306-tests-running.txt exists, do no work that loads the processor until it is gone (read and write code meanwhile).
@@ -1332,7 +1352,7 @@ ORDER FOR THE NIGHT OF 2026-12-03/04 (author, 2026-12-03 about 23:00: "after thi
 HARD RULE OF THAT NIGHT: D:\AI holds the day's UNCOMMITTED work of 2026-12-03 (a copy: Downloads\AI-uncommitted-2026-12-03.zip). Never run git checkout, restore, reset, stash, clean, merge, pull, switch or rm, never delete or regenerate a file you did not make that night, and edit by changing the lines needed in the file as it now is (never write a file again from an older text).
 
 ### N-72 Thalia: the distributed Thalia creates an MMM Conference through MPAI as a Service (2026-12-03)
-Status: doing (night 2026-12-04, from 00:05)
+Status: done (night 2026-12-05 00:20: checked against the request - built 2026-12-04, committed ef08b1e0, tests passed by day; see the note)
 Request (the author, 2026-12-03): in the distributed (Remote) Thalia the MMM Conference tab asks the Thalia on the desktop to create the conference; the request goes to MPAI as a Service, which hands it to the desktop's Thalia ("OK"); Thalia on the desktop is NOT opened to the network (it answers on localhost only: it fetches the request, or the Service on the same machine passes it over loopback). MMM Conference is also offered by the MPAI Store and by MAS. Whoever creates the conference is its chair and the guests are emailed at once.
 - The Remote Thalia shows MMM Conference, the same form as the desktop (guests, duration, Secretary), and the result (the address, who was emailed).
 - Only a signed-in person: the Service requires MPAI-Session for this request (ServiceAccount.Session); the chair is the session's email, never an email given in the request.
@@ -1342,13 +1362,28 @@ Request (the author, 2026-12-03): in the distributed (Remote) Thalia the MMM Con
 - Tests with the outbox sender and test accounts only: never send mail to a person. Do not restart the author's running MAS Service or Thalia. No participants zip.
 Needs: nothing to start. Report what the author must do to try it from the laptop (new package, MAS restart).
 
+Notes (night 2026-12-05, checking the work of 2026-12-04):
+- Built: Apps/MAS/Server/ConferenceRelay.cs (/MPAI/AIFU/Conference POST/GET/DELETE, https, MPAI-Session; the chair is the session's email; one at a time; desktop's Thalia not running said at once, nothing kept; invitations from the Service's mailbox with Reply-To the chair, or written to the outbox and the chair told they were NOT sent); AllApps/THL/Core/Program.cs (route /api/service/conference on localhost only, with the key of service-link.json written at each start); launcher.html (the same form in the Remote Thalia, the result on the card); AllApps/MMM/Run/Run-Meeting.ps1 -Outcome; AllApps/THL/Docs/README.md "The MMM Conference".
+- Tests: Test/Mpai.Aif.Tests/ThaliaConferenceTests.cs (11 facts: chair from the session, second request refused with who and until when, desktop off, invitations once with Reply-To, without a mailbox, none when the person said none or the conference failed, only the chair ends it, the desktop's route answers only its key, a link naming another machine is not asked); outbox sender and test accounts only. Passed by day 2026-12-04.
+- To try it from the laptop: the MPAI as a Service of this desktop restarted with the current code (it runs since 2026-12-04 16:01; restarting stops the Modules of open Apps), the desktop's Thalia running (it writes service-link.json), a new participants package for the laptop (made only when asked), then MMM Conference in the laptop's Remote Thalia, signed in. The mailbox is set (%LOCALAPPDATA%/MPAI/MAS/mail.json exists); which mailbox it is, is the author's choice.
+
 ### N-73 Thalia: one conference at a time, said clearly on the desktop too (2026-12-03)
-Status: todo
+Status: done (night 2026-12-05 00:20: built 2026-12-04 with N-72, committed ef08b1e0, tested by day; see the note)
 Request: today a second Run of MMM Conference while one runs silently answers with the running one. Say that a conference is already running, who convened it and until when, and offer to stop it only to its chair. (The author asked whether several at a time is complicated; answered yes; not requested.)
 
+Notes (night 2026-12-05): built with N-72 (AllApps/THL/Core/Program.cs, launcher.html): a second Run on the desktop is not built; it says a conference is already running, who convened it and until when (also for one started outside Thalia with MMM meeting.bat); Stop is offered only to its chair. Tested in ThaliaConferenceTests (TheDesktopsThaliaAnswersOnlyWithItsKeyAndRefusesASecondConference, OnlyTheChairEndsTheConference). Several at a time: not built, as asked.
+
 ### N-74 Thalia and MAS: sign-in, what is left (2026-12-03)
-Status: doing (night 2026-12-04, from 00:20; N-72 and N-73 coded, their tests wait for the M3306 run)
+Status: done (night 2026-12-05 00:20: checked against the request - built 2026-12-04, committed ef08b1e0, tests passed by day; see the note)
 Request (decisions of 2026-12-02, the author 2026-12-03 "please implement it"): built and uncommitted today: sign-in in the Remote Profile (AllApps\THL\Core\ServiceAccount.cs), SmtpMailSender, Apps\MAS\Service\Set-Mail.ps1. Left: MAS asks for the session on what is done in a person's name (App routes: only if the browser client of the Apps can carry MPAI-Session - find out; do not break the participants' package without saying so); Thalia signs in again when a session ends (12 h, or the Service restarted); Settings shows what the Service keeps for the person (GET /Private) and deletes it. AllApps\THL\README.md says how sign-in works.
+
+Notes (night 2026-12-05, checking the work of 2026-12-04):
+- Session on what is done in a person's name: the browser client of the Apps (RcaWeb.Host) CAN carry MPAI-Session - Thalia gives it the file service-session.txt (MPAI_MAS_SESSION_FILE), which follows every sign-in, renewal and sign-out; the Service records the person with the Controller session. Required only with "RequireSession": true in the Service's configuration: off by default, because the participants' package made before 2026-12-04 sends no session and would be refused (said in AllApps/THL/Docs/README.md).
+- A session that ends (12 h, Service restarted) is renewed by Thalia when a request is refused and every 10 minutes (AllApps/THL/Core/ServiceAccount.cs); once, never again with a refused password.
+- Settings shows what the Service keeps (GET /Private, App by App, size, quota) and deletes one thing or all of an App (DELETE /Private/{App}[/{Key}]).
+- README: AllApps/THL/Docs/README.md "Signing in to MPAI as a Service".
+- Tests: ThaliaConferenceTests.AnAppsRunRecordsThePersonAndIsRefusedWithoutASessionOnlyWhereRequired, ThaliaAccountsTests; passed by day. Uncommitted work of 2026-12-04 evening (not mine) in Apps/MAS/Server/MasServer.cs adds limits with RequireSession (3 runs per person, 4 Modules per run).
+- MAS V1.1: if its API text is to say that a Controller session may be made in a person's name, that is a change for a decision (MKG/pending-changes.md, night N-72, N-74).
 
 ### N-75 thalia.mpai.community: what the desktop needs to answer under that name (2026-12-03)
 Status: done (night 2026-12-04: prepared in Night\N-75-thalia-mpai-community.md; nothing changed outside the repository, nothing downloaded; one defect of the world fixed on the way)

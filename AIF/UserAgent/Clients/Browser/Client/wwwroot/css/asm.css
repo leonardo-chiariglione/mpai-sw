@@ -23,6 +23,9 @@
 .asm .profile { position:absolute; top:12px; left:20px; max-width:430px; max-height:calc(100% - 24px); overflow:auto; background:#fff; border:3px solid #000; border-radius:10px; padding:10px 14px; }
 .asm .profile .head { display:flex; justify-content:space-between; gap:16px; align-items:center; }
 .asm .profile th { text-align:left; padding-right:14px; }
+.asm .files { display:flex; flex-direction:column; gap:4px; min-width:300px; }
+.asm .files .file { flex:none; text-align:left; font:15px "Segoe UI", system-ui, sans-serif; padding:4px 10px; border:1px solid #000; border-radius:7px; background:#fff; color:#000; cursor:pointer; }
+.asm .files .file:hover { background:#0033b3; color:#fff; }
 /* in Thalia, she, Voice/Text and the words are in Thalia's pane; what she says at length stays above the scene as well */
 body.lady-in-pane .asm .side iframe, body.lady-in-pane .asm .mode { display:none; }
 /* with her gone there is no column at the right: the scene takes the whole width and what the person presses is in one line under it */

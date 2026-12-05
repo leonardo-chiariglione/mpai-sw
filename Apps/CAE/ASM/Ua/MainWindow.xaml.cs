@@ -1059,14 +1059,18 @@ public partial class MainWindow : Window
         else SetStatus("Ready.");
     }
 
+    // Where the two file windows open: the test data (2026-12-04). With no such folder, where Windows opens them.
+    private static string TestFolder(string name) => Path.Combine(MpaiPaths.TestData, name) is var folder && Directory.Exists(folder) ? folder : "";
+
     // A SOUND FROM A FILE: chosen by the person, named by them (she asks, shown and said), and sent to the Module in a User Command that acquires it.
     private async void LoadButton_Click(object sender, RoutedEventArgs e)
     {
         try
         {
-            var dialog = new OpenFileDialog { Title = "Choose a sound", Filter = "Sounds (*.wav)|*.wav" };
+            var dialog = new OpenFileDialog { Title = "Choose a sound", Filter = "Sounds (WAV, FLAC, MP3, OGG)|*.wav;*.flac;*.mp3;*.ogg;*.oga;*.opus|All files|*.*", InitialDirectory = TestFolder("Music") };
             if (dialog.ShowDialog(this) != true) return;
             var bytes = await File.ReadAllBytesAsync(dialog.FileName);
+            if (AudioFileFormat.Of(bytes) is null) { _ = TellAsync("That is not a WAV, FLAC, MP3 or OGG file."); return; }
             _naming = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
             ApplyMode();
             InputBox.Text = Path.GetFileNameWithoutExtension(dialog.FileName); InputBox.SelectAll(); InputBox.Focus();
@@ -1076,16 +1080,18 @@ public partial class MainWindow : Window
             ApplyMode();
             InputBox.Clear();
             if (string.IsNullOrWhiteSpace(name)) return;
-            LoadSound(name, bytes);
+            var music = TestFolder("Music") is { Length: > 0 } folder && Path.GetFullPath(dialog.FileName).StartsWith(Path.GetFullPath(folder) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+            LoadSound(name, bytes, music ? AudioSubType.Music : AudioSubType.Mixed);
         }
         catch (Exception ex) { _naming = null; App.Record("load a sound", ex); SetStatus("The sound could not be loaded: " + ex.Message); }
     }
 
     // A sound with its name, sent to the Module in a User Command that acquires it.
-    private void LoadSound(string name, byte[] bytes)
+    private void LoadSound(string name, byte[] bytes, string subType = AudioSubType.Mixed)
     {
-        if (_purging) { lock (_held) _held.Add(() => LoadSound(name, bytes)); return; }          // a sound loaded while the old session is cleared would be cleared with it
-        var sound = new BasicAudioObject { BasicAudioObjectID = name, DescrMetadata = name, BasicAudioObjectData = [new InlineAudioData(Convert.ToBase64String(bytes))] };
+        if (_purging) { lock (_held) _held.Add(() => LoadSound(name, bytes, subType)); return; }          // a sound loaded while the old session is cleared would be cleared with it
+        var sound = new BasicAudioObject { BasicAudioObjectID = name, DescrMetadata = name, BasicAudioObjectData = [new InlineAudioData(Convert.ToBase64String(bytes))],
+                                           AudioQualifier = AudioFileFormat.Of(bytes) is { } format ? AudioFileFormat.QualifierOf(format, subType) : null };
         var command = new UserCommand
         {
             UserCommandID = Guid.NewGuid().ToString("N")[..8], UserCommandTime = SimpleTime.At(DateTimeOffset.UtcNow),
@@ -1102,7 +1108,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            var dialog = new OpenFileDialog { Title = "Choose a speech segment", Filter = "Speech (*.wav)|*.wav" };
+            var dialog = new OpenFileDialog { Title = "Choose a speech segment", Filter = "Speech (*.wav)|*.wav", InitialDirectory = TestFolder("Speech") };
             if (dialog.ShowDialog(this) != true) return;
             var bytes = await File.ReadAllBytesAsync(dialog.FileName);
             _naming = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);

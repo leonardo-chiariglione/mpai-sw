@@ -255,7 +255,7 @@ static class ThlWeb
                 var wav = await Task.Run(() => new Mpai.SpatialAudio.AudioRendering(AppContext.BaseDirectory).Render(scene).Data);
                 return wav is { Length: > 0 } ? Results.Bytes(wav, "audio/wav") : Results.Text("The scene gave no sound.", statusCode: 422);
             }
-            catch (Exception e) { Console.WriteLine("[ASM] a scene was not rendered: " + e.Message); return Results.Text("The scene could not be rendered.", statusCode: 422); }
+            catch (Exception e) { Console.WriteLine("[ASM] a scene was not rendered: " + e.Message); return Results.Text("The scene could not be rendered" + (e is InvalidOperationException ? ": " + e.Message : "."), statusCode: 422); }
             finally { Rendering.Release(); }
         });
 
@@ -282,6 +282,39 @@ static class ThlWeb
             Directory.CreateDirectory(Path.GetDirectoryName(file)!);
             await File.WriteAllTextAsync(file, text);
             return Results.Ok();
+        });
+
+        // THE TEST FILES a person may load in ASM (2026-12-04): the sounds are the files directly in Test\Data\Music and the pieces of its corpus (WAV, FLAC, MP3, OGG, told by
+        // their first bytes), the speech the WAV files directly in Test\Data\Speech. A web page cannot open the file window of the browser in a folder of this machine, so the
+        // page lists them. Only for a person signed in; only a name that is in the list is read.
+        Dictionary<string, string> TestFiles(string kind)
+        {
+            var found = new Dictionary<string, string>(StringComparer.Ordinal);
+            var folder = kind == "sounds" ? "Music" : kind == "speech" ? "Speech" : null;
+            if (folder is null) return found;
+            var top = Path.Combine(root, "Test", "Data", folder);
+            if (!Directory.Exists(top)) return found;
+            var corpus = Path.Combine(top, "corpus");
+            var folders = new List<string> { top };
+            if (kind == "sounds" && Directory.Exists(corpus)) folders.AddRange(Directory.GetDirectories(corpus).Order(StringComparer.OrdinalIgnoreCase));
+            foreach (var d in folders)
+                foreach (var f in new DirectoryInfo(d).GetFiles().OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase))
+                {
+                    if (f.Length < 44 || f.Length > 10 * 1024 * 1024) continue;
+                    var head = new byte[12];
+                    using (var s = f.OpenRead()) s.ReadAtLeast(head, 12, false);
+                    var format = Mpai.Core.AudioFileFormat.Of(head);
+                    if (format is null || (kind == "speech" && format != Mpai.Core.AudioFileFormat.Wav)) continue;
+                    found[Path.GetRelativePath(top, f.FullName).Replace('\\', '/')] = f.FullName;
+                }
+            return found;
+        }
+        app.MapGet("/api/asm/testfiles/{kind}", async Task<IResult> (string kind, HttpContext ctx) =>
+            await SignedIn(ctx) is null ? Results.StatusCode(401) : Results.Json(TestFiles(kind).Keys));
+        app.MapGet("/api/asm/testfiles/{kind}/{**name}", async Task<IResult> (string kind, string name, HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.StatusCode(401);
+            return TestFiles(kind).TryGetValue(name, out var file) ? Results.File(file, "application/octet-stream") : Results.NotFound();
         });
 
         app.MapPost("/api/run/mas/{id}", async (string id, HttpContext ctx) =>

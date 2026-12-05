@@ -1,0 +1,222 @@
+{
+ "local": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "seconds": 205,
+  "Local PrAuc": [
+   0.9554,
+   0.0035
+  ],
+  "Local RocAuc": [
+   0.9706,
+   0.0024
+  ],
+  "Local F1": [
+   0.7904,
+   0.0363
+  ],
+  "Local MissRate": [
+   0.1044,
+   0.0044
+  ],
+  "Local FalseAlarmRate": [
+   0.0606,
+   0.0049
+  ],
+  "Global PrAuc": [
+   0.5357,
+   0.0247
+  ],
+  "Global RocAuc": [
+   0.5765,
+   0.0113
+  ],
+  "Global F1": [
+   0.461,
+   0.0188
+  ],
+  "Global MissRate": [
+   0.4996,
+   0.0155
+  ],
+  "Global FalseAlarmRate": [
+   0.38,
+   0.0205
+  ]
+ },
+ "central": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "seconds": 459,
+  "Local PrAuc": [
+   0.933,
+   0.0082
+  ],
+  "Local RocAuc": [
+   0.9591,
+   0.0041
+  ],
+  "Local F1": [
+   0.7603,
+   0.0361
+  ],
+  "Local MissRate": [
+   0.1501,
+   0.0108
+  ],
+  "Local FalseAlarmRate": [
+   0.0804,
+   0.0144
+  ],
+  "Global PrAuc": [
+   0.8384,
+   0.0443
+  ],
+  "Global RocAuc": [
+   0.8585,
+   0.0365
+  ],
+  "Global F1": [
+   0.7317,
+   0.0565
+  ],
+  "Global MissRate": [
+   0.2443,
+   0.1007
+  ],
+  "Global FalseAlarmRate": [
+   0.2356,
+   0.0649
+  ]
+ },
+ "fedavg": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "seconds": 1059,
+  "Local PrAuc": [
+   0.9596,
+   0.0032
+  ],
+  "Local RocAuc": [
+   0.9717,
+   0.0021
+  ],
+  "Local F1": [
+   0.7891,
+   0.0344
+  ],
+  "Local MissRate": [
+   0.108,
+   0.0078
+  ],
+  "Local FalseAlarmRate": [
+   0.0619,
+   0.0041
+  ],
+  "Global PrAuc": [
+   0.7339,
+   0.0288
+  ],
+  "Global RocAuc": [
+   0.7492,
+   0.0248
+  ],
+  "Global F1": [
+   0.569,
+   0.0192
+  ],
+  "Global MissRate": [
+   0.5073,
+   0.024
+  ],
+  "Global FalseAlarmRate": [
+   0.1847,
+   0.0446
+  ]
+ },
+ "teacher": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "seconds": 1441,
+  "Local PrAuc": [
+   0.9483,
+   0.0046
+  ],
+  "Local RocAuc": [
+   0.9642,
+   0.0031
+  ],
+  "Local F1": [
+   0.7789,
+   0.0362
+  ],
+  "Local MissRate": [
+   0.1269,
+   0.0079
+  ],
+  "Local FalseAlarmRate": [
+   0.0612,
+   0.0058
+  ],
+  "Global PrAuc": [
+   0.6571,
+   0.025
+  ],
+  "Global RocAuc": [
+   0.6248,
+   0.0294
+  ],
+  "Global F1": [
+   0.5163,
+   0.0642
+  ],
+  "Global MissRate": [
+   0.456,
+   0.1832
+  ],
+  "Global FalseAlarmRate": [
+   0.4065,
+   0.2158
+  ]
+ }
+}
