@@ -90,12 +90,18 @@ public static class EmotionOf
 
 internal static class Insertion
 {
-    // The speech moved from its own features towards the target ones, `mix` of the way (1: all the way).
+    // The speech moved from its own features towards the target ones, `mix` of the way (1: all the way). The move is bounded to what an emotion does to speech (the table of
+    // EmotionOf: pitch and rate up to 1.3 times or down to 0.75, the level 6 dB up or down): the absolute level and rate of a model utterance say how it was recorded and who spoke it,
+    // not the emotion (2026-12-06: a quiet recording of sadness made the speech inaudible, and a fast one speeded it up 1.6 times). The peaks are kept below clipping.
     public static Audio Apply(Audio speech, SpeechFeatures target, double mix = 1)
     {
         var own = Prosody.Measure(speech);
-        double Ratio(double to, double from) => to > 0 && from > 0 ? Math.Pow(to / from, mix) : 1;
-        return Prosody.Modify(speech, Ratio(target.MeanF0Hz, own.MeanF0Hz), Ratio(target.SpeakingRate, own.SpeakingRate), Math.Pow(10, (target.RmsDb - own.RmsDb) * mix / 20));
+        double Ratio(double to, double from, double low, double high) => to > 0 && from > 0 ? Math.Clamp(Math.Pow(to / from, mix), low, high) : 1;
+        var gainDb = Math.Clamp((target.RmsDb - own.RmsDb) * mix, -6, 6);
+        var result = Prosody.Modify(speech, Ratio(target.MeanF0Hz, own.MeanF0Hz, 0.75, 1.3), Ratio(target.SpeakingRate, own.SpeakingRate, 0.75, 1.3), Math.Pow(10, gainDb / 20));
+        var peak = result.Samples.Length == 0 ? 0 : result.Samples.Max(x => Math.Abs((int)x));
+        if (peak > 30000) result = new Audio(result.Samples.Select(x => (short)(x * 30000.0 / peak)).ToArray(), result.Rate);
+        return result;
     }
 
     public static Message Give(Message m, string id, string port, string type, string json) =>

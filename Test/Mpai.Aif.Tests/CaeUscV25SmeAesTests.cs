@@ -85,7 +85,7 @@ public class CaeUscV25SmeAesTests
         var read = rig.Api.OutputRead(rig.ModuleId, "OSD-BSO-V1.5", 1, 20_000);
         Assert.True(read.Error == AifError.OK, $"nothing at Speech with Emotion: {read.Error}");
         var f = Prosody.Measure(SpeechObject.Read(read.Json!).Single());
-        Assert.InRange(f.MeanF0Hz, 285, 315);                                                       // the pitch of the model utterance
+        Assert.InRange(f.MeanF0Hz, 248, 272);                                                       // towards the pitch of the model utterance, at most 1.3 times
         Assert.InRange(f.RmsDb - Prosody.Measure(neutral).RmsDb, 5, 7);                            // and its level
     }
 

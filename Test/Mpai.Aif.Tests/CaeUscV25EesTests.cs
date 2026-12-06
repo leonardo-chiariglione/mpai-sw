@@ -53,9 +53,9 @@ public class CaeUscV25EesTests
             Of(("speech", SpeechObject.Make("neutral", emotionless)), ("features", sfa.Ports["out"]))));
         Assert.True(Valid(["OSD", "V1.5", "data", "BasicSpeechObject.json"], pei.Ports["out"]));
         var f = Prosody.Measure(SpeechObject.Read(pei.Ports["out"]).Single());
-        Assert.InRange(f.MeanF0Hz, 285, 315);                                                // the pitch of the model utterance
-        Assert.InRange(f.SpeakingRate, 4.0, 6.0);                                            // its rate
-        Assert.InRange(f.RmsDb - Prosody.Measure(emotionless).RmsDb, 5, 7);                  // twice the level
+        Assert.InRange(f.MeanF0Hz, 248, 272);                                                // towards the pitch of the model utterance (1.5 times), at most 1.3 times
+        Assert.InRange(f.SpeakingRate, 3.5, 4.3);                                            // towards its rate (1.67 times), at most 1.3 times
+        Assert.InRange(f.RmsDb - Prosody.Measure(emotionless).RmsDb, 5, 7);                  // twice the level: 6 dB, the most
     }
 
     [Fact]
@@ -70,8 +70,8 @@ public class CaeUscV25EesTests
             return Prosody.Measure(SpeechObject.Read(pei.Ports["out"]).Single()).MeanF0Hz;
         }
         var low = await Pitch(0.25); var medium = await Pitch(0.5);
-        Assert.InRange(medium, 285, 315);                                                    // Medium: all the way
-        Assert.InRange(low, 235, 265);                                                       // half of the way (in ratio) at 0.25
+        Assert.InRange(medium, 248, 272);                                                    // Medium: all the way, as far as an emotion goes (1.3 times)
+        Assert.InRange(low, 235, 255);                                                       // half of the way (in ratio) at 0.25
     }
 
     // ---- pathway 2 ----------------------------------------------------------------------------------------------------------------------------------------------------------

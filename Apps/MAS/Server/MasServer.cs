@@ -533,11 +533,19 @@ public sealed class MasServer
         lock (instances)
         {
             if (RequireSession)
-                foreach (var old in instances.Values.Where(i => string.Equals(i.Person, sci.Person, StringComparison.OrdinalIgnoreCase)).OrderByDescending(i => i.Made).Skip(MaxRunsPerPerson - 1).ToList())
+            {
+                // The runs of this person left with no Module (the Module was stopped; the lady of a page that was reloaded) go first, when they are older than a few seconds (one
+                // just made has not started its Module yet); then the oldest. A run that is working is closed only if nothing else is left (2026-12-06: the Speak Model with
+                // Emotion run was closed under a person who had only reloaded the page, because the runs of the lady were counted).
+                var mine = instances.Values.Where(i => string.Equals(i.Person, sci.Person, StringComparison.OrdinalIgnoreCase)).ToList();
+                while (mine.Count >= MaxRunsPerPerson)
                 {
-                    Console.WriteLine($"[MAS] a person has {MaxRunsPerPerson} runs: the oldest, {old.Id}, is closed");
+                    var old = mine.Where(i => i.Modules.IsEmpty && DateTime.UtcNow - i.Made > TimeSpan.FromSeconds(10)).OrderBy(i => i.Made).FirstOrDefault() ?? mine.OrderBy(i => i.Made).First();
+                    mine.Remove(old);
+                    Console.WriteLine($"[MAS] a person has {MaxRunsPerPerson} runs: {(old.Modules.IsEmpty ? "the oldest without a Module" : "the oldest")}, {old.Id}, is closed");
                     Close(old.Id);
                 }
+            }
             instances[id] = sci;
         }
 
