@@ -143,7 +143,7 @@
   .sw.app button.ask { animation:askvoice 1s ease-in-out infinite; } @keyframes askvoice { 0%,100% { box-shadow:0 0 0 0 rgba(255,255,255,0); } 50% { box-shadow:0 0 0 4px #ffd54f; } }
   /* red: not enabled; blue: enabled (as in the Apps) */
   .sw button { background:#b3261e; color:#fff; border-color:#b3261e; font-weight:600; } .sw button:disabled { cursor:default; }
-  .sw:not(.app) button:not(:disabled) { background:#1d3f9e; border-color:#1d3f9e; }      /* with an App: red is not chosen, blue is the one chosen (.sw.app above) */
+  .sw:not(.app) button.on { background:#1d3f9e; border-color:#1d3f9e; }      /* red: not chosen; blue: the one chosen (with an App too: .sw.app above) */
   body:has(.body.flip) .credit { left:auto; right:calc(var(--rail) + 12px); text-align:right; }
   .ack { font-size:10.5px; line-height:1.3; color:var(--muted); text-align:center; }
   .credit { position:fixed; left:calc(var(--rail) + 12px); bottom:8px; font-size:11px; color:rgba(255,255,255,.75); text-shadow:0 1px 2px #000; max-width:max(220px, calc(100% - var(--rail) - 640px)); }   /* beside the column of the Apps, never over it */
@@ -166,7 +166,7 @@
 <div class="slot" id="faceSlot" aria-label="Thalia">
   <img class="face" src="/thalia.png?v=2" alt="Thalia">
   <div class="name">Thalia</div>
-  <div class="sw" id="sw"><button disabled title="Coming: Thalia listens to you">Voice</button><button title="Thalia is used by writing and pressing">Text</button></div>
+  <div class="sw" id="sw"><button title="Choose to speak to Thalia">Voice</button><button title="Choose to write to Thalia">Text</button></div>
   <div class="talk"><b>What I heard:</b><div id="heard"></div><b>What she answered:</b><div id="answered"></div></div>
   <div class="ack">Avatar by Ready Player Me (CC BY-NC-SA 4.0), used for demonstration. Other uses are subject to restrictions.</div>
 </div>
@@ -1045,8 +1045,20 @@ function showLady(origin) {
 function hideLady() {
   if (!lady && !ladyUsesWords) return;
   lady?.remove(); lady = null; $('#faceSlot').classList.remove('alive');
-  if (ladyUsesWords) { ladyUsesWords = false; $('#heard').textContent = ''; $('#answered').textContent = ''; $('#sw').classList.remove('app'); const [v, t] = $('#sw').children; v.disabled = true; t.disabled = false; v.className = t.className = ''; v.onclick = t.onclick = null; }
+  if (ladyUsesWords) { ladyUsesWords = false; $('#heard').textContent = ''; $('#answered').textContent = ''; $('#sw').classList.remove('app'); const [v, t] = $('#sw').children; v.disabled = t.disabled = false; v.className = t.className = ''; v.onclick = t.onclick = null; thaliaMedium(); }
 }
+// THALIA'S OWN MEDIUM (2026-12-06, the user: "both voice and text are red; the user selects the medium and the button becomes blue"): with no App running both buttons are red until one is chosen; the chosen one is blue.
+// Thalia does not listen yet: choosing Voice says so, in the pane, and the person writes.
+let ladyMedium = '';
+function thaliaMedium(choose) {
+  const sw = $('#sw'); if (sw.classList.contains('app')) return;
+  if (choose !== undefined) ladyMedium = choose;
+  const [v, t] = sw.children;
+  v.classList.toggle('on', ladyMedium === 'voice'); t.classList.toggle('on', ladyMedium === 'text');
+  v.onclick = () => { thaliaMedium('voice'); $('#answered').textContent = 'I do not listen yet: please write to me.'; };
+  t.onclick = () => { thaliaMedium('text'); $('#answered').textContent = ''; };
+}
+thaliaMedium();
 window.addEventListener('message', e => {
   const frame = $('#stFrame'), m = e.data || {};
   if (!staged || e.source !== frame.contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;      // only the App on the stage

@@ -24,20 +24,26 @@ on Start:
 
     loop until Stop:
 
-        # --- the emotionless speech: from the microphone, or a WAV file ---
-        prompt "Say a sentence in a flat voice, without emotion, or choose a WAV file."
+        # --- the emotionless speech: from the microphone, a WAV file, or one of six readings, ready-made (7 s to 11 s of read speech: Files/emotionless) ---
+        prompt "Say a sentence in a flat voice, without emotion, choose a WAV file, or pick one of my six readings: Reading 1 to Reading 6."
         acquire Speech (OSD-BSO-V1.5) via VAD
              or Speech (OSD-BSO-V1.5) = { "BasicSpeechDataQualifier": { "Formats": { "TransportFormats": { "FileFormat": "WAV" } } } }
+             or Speech (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Reading 1", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/emotionless/reading-1.wav" } ] }
+             or Speech (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Reading 2", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/emotionless/reading-2.wav" } ] }
+             or Speech (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Reading 3", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/emotionless/reading-3.wav" } ] }
+             or Speech (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Reading 4", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/emotionless/reading-4.wav" } ] }
+             or Speech (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Reading 5", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/emotionless/reading-5.wav" } ] }
+             or Speech (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Reading 6", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/emotionless/reading-6.wav" } ] }
 
-        # --- the model utterance: from the microphone, a WAV file, or one of four ready-made sentences (CREMA-D, actor 1074, "It's eleven o'clock",
-        #     High; Test/Data/Speech/CREMA-D/README.md says where they come from and under which licence) ---
-        prompt "Now the model: say a sentence with a clear emotion, choose a WAV file, or pick one of my examples: enraged, sad, happy or fearful."
+        # --- the model utterance: from the microphone, a WAV file, or one of four ready-made sentences (CREMA-D, actor 1074, "It's eleven o'clock"; Files/README.md says where they
+        #     come from and under which licence) ---
+        prompt "Now the model: say a sentence with a clear emotion, choose a WAV file, or pick one of my examples: Anger, Sadness, Happiness or Fear."
         acquire Model (OSD-BSO-V1.5) via VAD
              or Model (OSD-BSO-V1.5) = { "BasicSpeechDataQualifier": { "Formats": { "TransportFormats": { "FileFormat": "WAV" } } } }
-             or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Enraged", "BasicSpeechObjectData": [ { "DataURI": "https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/master/AudioWAV/1074_IEO_ANG_HI.wav" } ] }
-             or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Sad", "BasicSpeechObjectData": [ { "DataURI": "https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/master/AudioWAV/1074_IEO_SAD_HI.wav" } ] }
-             or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Happy", "BasicSpeechObjectData": [ { "DataURI": "https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/master/AudioWAV/1074_IEO_HAP_HI.wav" } ] }
-             or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Fearful", "BasicSpeechObjectData": [ { "DataURI": "https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/master/AudioWAV/1074_IEO_FEA_HI.wav" } ] }
+             or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Anger", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/models/anger.wav" } ] }
+             or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Sadness", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/models/sadness.wav" } ] }
+             or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Happiness", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/models/happiness.wav" } ] }
+             or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Fear", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/models/fear.wav" } ] }
 
         # --- the Module is given the App's pathway, the model and the speech ---
         offer ModeSelector (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "SelectorID": "prosodic" }
