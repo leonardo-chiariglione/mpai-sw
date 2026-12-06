@@ -2646,3 +2646,8 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - Software: AIF/UserAgent/Wdl (Workflow.cs Step.Meanwhile, WorkflowReader.cs incl. the step-word list), Ua/WorkflowInterpreter.cs; Apps/MMC/NPR/MMC-NPR.orch uses it. Read newspapers, click to Portable Avatar on a private copy: 6.20 s -> 3.17 s (words 3.01 s). Tests WdlMeanwhileTests (4).
 - The clients built before (Thalia-web of 2026-12-05, NPR window, desktop client, participants' package) do not know the word: until rebuilt, they read the line as a continuation of the `offer MachineID` above it.
 - 2026-12-06: AIF V3.0 Workflow Description (page 44176) PUBLISHED with the new step `meanwhile` (Section 1 sentence, Table 1 row, WDL-3, one more example), as N-78 built it; no schema describes the language. AES.orch prompts shortened.
+
+## 2026-12-06 - CAE-USC V2.5 Reference Software chapter: Add Emotion to Speech section (live, WordPress page 48690)
+- New section 1 Add Emotion to Speech (1.1 methods incl. Table 1 of the emotion rule, 1.2 assumptions, 1.3 limitations - no neural network, only pitch/rate/level, language not used, no listening tests -, 1.4 Application and tests); the Enhanced Audioconference Experience section is now 2 (2.1-2.5), its tables 1-5 are now 2-6, the introduction says two Use Cases.
+- Written from AIMs/CAE1/V2.5/EES (EesAims.cs, Prosody.cs). If the rule table or the methods change, the section changes with them.
+- Email to the ESD authors (zhoukun@u.nus.edu) asking to use the Emotional Speech Dataset for the reference software: Downloads\Email-to-ESD-rights-holders.md; not yet sent by the user.
