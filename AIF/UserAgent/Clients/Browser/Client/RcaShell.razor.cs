@@ -272,7 +272,8 @@ public partial class RcaShell : ComponentBase
             stopEnabled = true;
             Refresh();
 
-            var interpreter = new WorkflowInterpreter(north, Devices(), Status);
+            // THE INTERPRETER'S TRACE ("acquire ...", "[C] give ...") IS FOR THE BROWSER CONSOLE: the person is told by the workflow's prompts, not by its steps.
+            var interpreter = new WorkflowInterpreter(north, Devices(), t => Console.WriteLine($"{DateTime.Now:HH:mm:ss.fff}  {t}"));
 
             // STOP ENDS THE APP THAT IS RUNNING, NOT MPAI-MAS.
             using var appStop = appId == "MAS" ? null : new CancellationTokenSource();

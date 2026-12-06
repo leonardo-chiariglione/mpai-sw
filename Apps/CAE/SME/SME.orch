@@ -60,5 +60,16 @@ on Start:
         prompt "Here is your sentence, with the emotion of the model."
         present Result
 
+        # --- a new turn is the person's decision: yes goes round again, no ends the App ---
+        prompt "Do you want to try another sentence?"
+        acquire Another (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "YesNo" } } }
+
+        branch on Another contains "yes" {
+            wait 1s
+        } else {
+            prompt "Thank you. Goodbye."
+            end
+        }
+
 on Stop:
     ask Controller to stop
