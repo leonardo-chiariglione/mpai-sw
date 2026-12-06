@@ -90,17 +90,22 @@ public static class EmotionOf
 
 internal static class Insertion
 {
-    // The speech moved from its own features towards the target ones, `mix` of the way (1: all the way). The move is bounded to what an emotion does to speech (the table of
-    // EmotionOf: pitch and rate up to 1.3 times or down to 0.75, the level 6 dB up or down): the absolute level and rate of a model utterance say how it was recorded and who spoke it,
-    // not the emotion (2026-12-06: a quiet recording of sadness made the speech inaudible, and a fast one speeded it up 1.6 times). The peaks are kept below clipping.
-    public static Audio Apply(Audio speech, SpeechFeatures target, double mix = 1)
+    // The speech moved from its own features towards the target ones, `mix` of the way (1: all the way), and no further than `bounds`: what an emotion does to speech. The absolute level
+    // and rate of a model utterance say how it was recorded and who spoke it, not the emotion (2026-12-06: a quiet recording of sadness made the speech inaudible, and a fast one speeded
+    // it up 1.6 times, to what could not be understood), so Prosodic Emotion Insertion keeps to the small bounds Model; the features of an emotion, which Emotion Feature Production
+    // makes from the table of EmotionOf at the Degree asked, are given more room (Emotion). The peaks are kept below clipping.
+    public sealed record Bounds(double PitchLow, double PitchHigh, double RateLow, double RateHigh, double Db);
+    public static readonly Bounds Model = new(0.87, 1.15, 0.8, 1.2, 4), Emotion = new(0.7, 1.5, 0.7, 1.5, 8);
+
+    public static Audio Apply(Audio speech, SpeechFeatures target, double mix = 1, Bounds? bounds = null)
     {
+        bounds ??= Emotion;
         var own = Prosody.Measure(speech);
         double Ratio(double to, double from, double low, double high) => to > 0 && from > 0 ? Math.Clamp(Math.Pow(to / from, mix), low, high) : 1;
-        var gainDb = Math.Clamp((target.RmsDb - own.RmsDb) * mix, -6, 6);
-        var result = Prosody.Modify(speech, Ratio(target.MeanF0Hz, own.MeanF0Hz, 0.75, 1.3), Ratio(target.SpeakingRate, own.SpeakingRate, 0.75, 1.3), Math.Pow(10, gainDb / 20));
+        var gainDb = Math.Clamp((target.RmsDb - own.RmsDb) * mix, -bounds.Db, bounds.Db);
+        var result = Prosody.Modify(speech, Ratio(target.MeanF0Hz, own.MeanF0Hz, bounds.PitchLow, bounds.PitchHigh), Ratio(target.SpeakingRate, own.SpeakingRate, bounds.RateLow, bounds.RateHigh), Math.Pow(10, gainDb / 20));
         var peak = result.Samples.Length == 0 ? 0 : result.Samples.Max(x => Math.Abs((int)x));
-        if (peak > 30000) result = new Audio(result.Samples.Select(x => (short)(x * 30000.0 / peak)).ToArray(), result.Rate);
+        if (peak > 26000) result = new Audio(result.Samples.Select(x => (short)(x * 26000.0 / peak)).ToArray(), result.Rate);
         return result;
     }
 
@@ -181,7 +186,7 @@ public sealed class PeiAimProcessor(string instanceId, string speechKey, string 
         try
         {
             var mix = Insertion.Get(message, emotionKey) is string e ? Math.Clamp(EmotionOf.Read(e).Degree / 0.5, 0, 1.5) : 1.0;
-            var result = Insertion.Apply(SpeechObject.Read(speech).Single(), SpeechDescriptors.Read(features), mix);
+            var result = Insertion.Apply(SpeechObject.Read(speech).Single(), SpeechDescriptors.Read(features), mix, Insertion.Model);
             return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, SpeechObject.Header, SpeechObject.Make("pei-" + Guid.NewGuid().ToString("N")[..12], result)));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-PEI-V2.5: " + ex.Message)); }

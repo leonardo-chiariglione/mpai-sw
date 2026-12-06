@@ -53,15 +53,15 @@ public class CaeUscV25EesTests
             Of(("speech", SpeechObject.Make("neutral", emotionless)), ("features", sfa.Ports["out"]))));
         Assert.True(Valid(["OSD", "V1.5", "data", "BasicSpeechObject.json"], pei.Ports["out"]));
         var f = Prosody.Measure(SpeechObject.Read(pei.Ports["out"]).Single());
-        Assert.InRange(f.MeanF0Hz, 248, 272);                                                // towards the pitch of the model utterance (1.5 times), at most 1.3 times
-        Assert.InRange(f.SpeakingRate, 3.5, 4.3);                                            // towards its rate (1.67 times), at most 1.3 times
-        Assert.InRange(f.RmsDb - Prosody.Measure(emotionless).RmsDb, 5, 7);                  // twice the level: 6 dB, the most
+        Assert.InRange(f.MeanF0Hz, 223, 237);                                                // towards the pitch of the model utterance (1.5 times), at most 1.15 times
+        Assert.InRange(f.SpeakingRate, 3.3, 4.1);                                            // towards its rate (1.67 times), at most 1.2 times
+        Assert.InRange(f.RmsDb - Prosody.Measure(emotionless).RmsDb, 3, 5);                  // twice the level: 4 dB, the most
     }
 
     [Fact]
     public async Task TheEmotionListSaysHowFarTheProsodicPathwayGoes()
     {
-        var model = Syllables(300, 3, 8000); var emotionless = Syllables(200, 3, 8000);
+        var model = Syllables(230, 3, 8000); var emotionless = Syllables(200, 3, 8000);        // the pitch of the model is within the bounds of Prosodic Emotion Insertion (1.15 times)
         var sfa = await Ok(new SfaAimProcessor("sfa", "sel", "utt", "out").ProcessAsync(Of(("sel", Selector("s1")), ("utt", SpeechObject.Make("model", model)))));
         async Task<double> Pitch(double degree)
         {
@@ -70,8 +70,8 @@ public class CaeUscV25EesTests
             return Prosody.Measure(SpeechObject.Read(pei.Ports["out"]).Single()).MeanF0Hz;
         }
         var low = await Pitch(0.25); var medium = await Pitch(0.5);
-        Assert.InRange(medium, 248, 272);                                                    // Medium: all the way, as far as an emotion goes (1.3 times)
-        Assert.InRange(low, 235, 255);                                                       // half of the way (in ratio) at 0.25
+        Assert.InRange(medium, 223, 237);                                                    // Medium: all the way, as far as an emotion goes (1.15 times)
+        Assert.InRange(low, 207, 222);                                                       // half of the way (in ratio) at 0.25
     }
 
     // ---- pathway 2 ----------------------------------------------------------------------------------------------------------------------------------------------------------
