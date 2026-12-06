@@ -10,10 +10,11 @@ namespace Mpai.Cae.Sme;
 
 // SPEAK MODEL WITH EMOTION, the App.
 //
-//   SmeApp --speech neutral.wav --model model.wav --out out.wav
+//   SmeApp --speech neutral.wav --model model.wav [--degree 0.5] --out out.wav
 //
 // --speech    the emotionless speech
 // --model     a model utterance: the speech takes its prosody
+// --degree    the Degree of the Emotion List, from 0 to 1 (0.5, Medium: all the way)
 // --out       the speech with emotion
 internal static class Program
 {
@@ -24,8 +25,9 @@ internal static class Program
         var (controller, rest) = ModuleConnection.Take(args); args = rest;          // --controller <url>: the Module on that Controller (Thalia's, or an MPAI as a Service instance)
         try
         {
-            var o = new Options(args, "--speech", "--model", "--out");
+            var o = new Options(args, "--speech", "--model", "--degree", "--out");
             var speech = o.Need("--speech"); var model = o.Need("--model"); var output = o.Need("--out");
+            var degree = double.Parse(o.One("--degree") ?? "0.5", System.Globalization.CultureInfo.InvariantCulture);
 
             Console.WriteLine("Starting the Module (a first start takes a while)...");
             using var module = ModuleConnection.Open(Module, controller, null, Console.WriteLine);
@@ -37,6 +39,7 @@ internal static class Program
             var files = new SpeechFiles(Inputs.SpeechObjectOf("neutral", speech), Inputs.SpeechObjectOf("model", model));
             var devices = new DeviceRegistry()
                 .RegisterAcquire("OSD-BSO-V1.5", files.AcquireAsync)
+                .RegisterAcquire("MMC-EEM-V2.5", (_, _) => Task.FromResult<string?>(new JsonObject { ["Header"] = "MMC-EEM-V2.5", ["EmotionCategory"] = new JsonObject(), ["Degree"] = degree }.ToJsonString()))      // the Degree given; the emotion is the model's
                 .RegisterPresent("file", d =>
                 {
                     if (d.TryGetValue("Prompt", out var said)) Console.WriteLine(said);

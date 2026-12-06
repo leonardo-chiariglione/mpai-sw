@@ -8,7 +8,8 @@
         "The avatar says what the App does, then asks for a sentence.",
         "Say a sentence in a flat voice, without emotion, or choose a WAV file instead.",
         "Give the model: say a sentence with a clear emotion, choose a WAV file, or press one of the four examples: Enraged, Sad, Happy or Fearful.",
-        "The four examples are recordings of the CREMA-D collection, fetched from the internet when you press them.",
+        "The four examples are recordings of the CREMA-D collection.",
+        "Then choose the emotion of the model from the list and set how strong it is with the slider, and press OK.",
         "Your sentence is played back with the emotion of the model; press Play again to hear it once more.",
         "The App then asks for a new sentence: go round again to try another model.",
         "Press Stop on Thalia's stage to end the App. Nothing is kept."
@@ -18,9 +19,21 @@
     "Standard": "MPAI-CAE V2.5",
     "UseCase": "USC",
     "Module": "1CAE-SME-V2.5-I01",
-    "Keywords": ["speech", "emotion", "prosody"],
-    "Categories": ["Audio"],
-    "Languages": ["en"],
-    "Asks": ["the emotionless speech", "a model utterance"],
+    "Keywords": [
+        "speech",
+        "emotion",
+        "prosody"
+    ],
+    "Categories": [
+        "Audio"
+    ],
+    "Languages": [
+        "en"
+    ],
+    "Asks": [
+        "the emotionless speech",
+        "a model utterance",
+        "the emotion of the model and its degree"
+    ],
     "Keeps": "Nothing: the speech with emotion is written where the user says."
 }

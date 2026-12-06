@@ -8,7 +8,7 @@
 #  pathway), and Prosodic Emotion Insertion applies them to the emotionless speech.
 #
 #  The same workflow for the stand-alone App and for the MAS App: the person gives
-#  the emotionless speech and the model utterance (each from the microphone, or a WAV
+#  the emotionless speech, the model utterance and the Emotion List (the emotion of the model, with its Degree) (each from the microphone, or a WAV
 #  file; the model also one of four ready-made sentences, by their address); the
 #  alternatives of one datum share its label, so whichever comes first is offered. The Mode Selector is the App's, written here as an instance of its Data Type
 #  (AIF V3.0, Workflow Description, 3).
@@ -45,9 +45,14 @@ on Start:
              or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Happiness", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/models/happiness.wav" } ] }
              or Model (OSD-BSO-V1.5) = { "BasicSpeechObjectID": "Fear", "BasicSpeechObjectData": [ { "DataURI": "Apps/SME/Files/models/fear.wav" } ] }
 
+        # --- the Emotion List: the emotion the model shows, and how strong it is (a Degree from 0 to 1; 0.5 is Medium): how far the speech takes the prosody of the model ---
+        prompt "Now choose the emotion of the model and how strong it should be."
+        acquire Emotion (MMC-EEM-V2.5) = { "Header": "MMC-EEM-V2.5", "EmotionCategory": { "ANGER": {}, "CALMNESS": {}, "DISGUST": {}, "FEAR": {}, "HAPPINESS": {}, "HURT": {}, "PRIDE/SHAME": {}, "RETROSPECTION": {}, "SADNESS": {} }, "Degree": 0.5 }
+
         # --- the Module is given the App's pathway, the model and the speech ---
         offer ModeSelector (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "SelectorID": "prosodic" }
         offer Model (OSD-BSO-V1.5:1)
+        offer Emotion (MMC-EEM-V2.5:1)
         offer Speech (OSD-BSO-V1.5:2)
 
         # --- and gives the speech with the emotion of the model, which is played ---
