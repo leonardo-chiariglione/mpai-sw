@@ -2,6 +2,7 @@
     "Name": "Add Emotion to Speech",
     "Demo": "A demo implementation of the CAE-AES use case \u201cAdd your preferred emotion to an utterance\u201d.",
     "Interaction": "Choose your preferred interaction - voice or text - under the face of the lady.",
+    "Start": "Choose Voice or Text in the right pane, then press Start.",
     "Description": "Give emotionless speech an emotion you name, at the degree you say.",
     "WhatItDoes": "Add Emotion to Speech takes a sentence spoken in a flat voice and gives it the emotion you choose, as strong as you want it. You hear your sentence again, spoken with that emotion, and you can try other emotions and other sentences as many times as you like.",
     "Manual": [

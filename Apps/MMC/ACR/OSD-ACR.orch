@@ -23,31 +23,25 @@ on Start:
 
     ask Controller to start
 
-    # The Avatar this client holds and draws: every utterance animates it.
-    acquire AvatarModel (OSD-B3O-V1.5)
+    # WHAT THE AVATAR SAYS IS SAID BY `prompt`: written in Text, spoken in Voice (the person chooses which, under the face of the lady). The Module is asked once, to register.
 
-    offer Welcome (OSD-BTO-V1.5:1) = "Welcome to Access Control Registration.
-        Please type your name."
-    offer AvatarModel (OSD-B3O-V1.5:1)
-    ask   WelcomePortableAvatar (PAF-PAV-V1.6)
-    present WelcomePortableAvatar
+    prompt "Welcome to Access Control Registration. You will register your face and voice as descriptors. After this Thalia-web session, the descriptors will be deleted. Please type your name."
 
     acquire UserName (OSD-BTO-V1.5)
 
-    offer Look (OSD-BTO-V1.5:1) = "Thank you, {UserName}. Please look at the camera."
-    offer AvatarModel (OSD-B3O-V1.5:1)
-    ask   LookPortableAvatar (PAF-PAV-V1.6)
-    present LookPortableAvatar
+    prompt "Thank you, {UserName}. Please look at the camera."
+    wait 2s
 
     acquire UserFace (OSD-BVO-V1.5) = { "VisualQualifier": { "Attributes": { "VisualObjectType": "Face" } } }
+    present UserFace
+    prompt "This is what the camera captured."
 
-    offer Speak (OSD-BTO-V1.5:1) = "Now please say a short sentence, so that I can learn your voice."
-    offer AvatarModel (OSD-B3O-V1.5:1)
-    ask   SpeakPortableAvatar (PAF-PAV-V1.6)
-    present SpeakPortableAvatar
+    prompt "Now please say a short sentence, so that I can learn your voice. This step needs Voice: choose it under the face of the lady."
 
     acquire UserSpeech (OSD-BSO-V1.5) via VAD
 
+    # The avatar this client holds and draws, and the words the registration is confirmed with, are what the Module's exchange asks for.
+    acquire AvatarModel (OSD-B3O-V1.5)
     offer UserFace (OSD-BVO-V1.5)
     offer UserSpeech (OSD-BSO-V1.5)
     offer UserName (OSD-BTO-V1.5:2)
@@ -56,7 +50,13 @@ on Start:
         session, your face and speech descriptors will be deleted."
     offer AvatarModel (OSD-B3O-V1.5:1)
     ask   RegisteredPortableAvatar (PAF-PAV-V1.6)
-    present RegisteredPortableAvatar
+
+    # The Module gives its answer only when it registered the person: nothing means it did not (no face was found, or the voice was not clear).
+    branch on RegisteredPortableAvatar {
+        prompt "{UserName}, you are registered: Access Control will know your face and your voice. When you close the session, your face and speech descriptors will be deleted."
+    } else {
+        prompt "I could not register you: no face was found in the picture, or the voice was not clear. Press Start to try again, with your face well lit in front of the camera."
+    }
 
 on Stop:
 

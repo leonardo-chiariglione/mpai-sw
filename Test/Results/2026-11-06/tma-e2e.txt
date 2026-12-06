@@ -263,3 +263,11 @@ faces: Angelina_Jolie (0.68) | Angelina_Jolie (0.69) | Bill_Clinton (0.46) | Bil
 voices: Angelina_Jolie (0.79) | speech (1.00) | Arnold_Schwarzenegger (0.63) | Bill_Clinton (0.50) | Arnold_Schwarzenegger (0.57)
 texts: Better than those belonging to different nations, even when they... | "All perfect, all beautiful" or rather when people | And his lance leaning against a tree. | And in all hidden away, I'm short. | Completely defenseless.
 users: 
+--- 2026-12-06T01:57:12: 16.5 s, turns: Angelina_Jolie 0.0-3.0; Bill_Clinton 3.0-6.0; Angelina_Jolie 5.0-8.0; Arnold_Schwarzenegger 8.0-11.0; Bill_Clinton 10.0-13.0; Arnold_Schwarzenegger 13.0-16.0
+run: 278.2 s
+Event Descriptors: 11 scenes: 5 of speech, 6 of pictures
+valid against the schema: valid
+faces: Angelina_Jolie (0.68) | Angelina_Jolie (0.69) | Bill_Clinton (0.46) | Bill_Clinton (0.45) | Arnold_Schwarzenegger (0.63)
+voices: Angelina_Jolie (0.79) | speech (1.00) | Arnold_Schwarzenegger (0.63) | Bill_Clinton (0.50) | Arnold_Schwarzenegger (0.57)
+texts: Better than those belonging to different nations, even when they... | "All perfect, all beautiful" or rather when people | And his lance leaning against a tree. | And in all hidden away, I'm short. | Completely defenseless.
+users: 

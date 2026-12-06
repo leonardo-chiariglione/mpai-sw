@@ -1,0 +1,32 @@
+--- 2026-12-06 00:11 train 16006 clips (18598 shown an epoch), val 1379; 360549 parameters
+epoch 1/24 loss 0.9862 val 0.7121 163 s
+epoch 2/24 loss 0.7043 val 0.6795 197 s
+epoch 3/24 loss 0.6167 val 0.7752 187 s
+epoch 4/24 loss 0.5600 val 0.7288 159 s
+epoch 5/24 loss 0.5122 val 0.7585 156 s
+epoch 6/24 loss 0.4784 val 0.7194 157 s
+epoch 7/24 loss 0.4400 val 0.7868 153 s
+epoch 8/24 loss 0.4091 val 0.7411 150 s
+epoch 9/24 loss 0.3882 val 0.8209 151 s
+epoch 10/24 loss 0.3641 val 0.8318 150 s
+epoch 11/24 loss 0.3487 val 0.8506 150 s
+epoch 12/24 loss 0.3323 val 0.8448 150 s
+epoch 13/24 loss 0.3186 val 0.8434 150 s
+epoch 14/24 loss 0.3062 val 0.8245 149 s
+epoch 15/24 loss 0.2936 val 0.8615 149 s
+epoch 16/24 loss 0.2843 val 0.8586 151 s
+epoch 17/24 loss 0.2731 val 0.8129 150 s
+epoch 18/24 loss 0.2663 val 0.8629 149 s
+epoch 19/24 loss 0.2625 val 0.8644 149 s
+epoch 20/24 loss 0.2568 val 0.8637 150 s
+epoch 21/24 loss 0.2545 val 0.8622 150 s
+epoch 22/24 loss 0.2523 val 0.8673 149 s
+epoch 23/24 loss 0.2511 val 0.8680 150 s
+epoch 24/24 loss 0.2505 val 0.8651 150 s
+best val 0.8680
+val per second {"n": 1379, "accuracy": 0.868020304568528, "right_or_not_accuracy": 0.939811457577955, "accuracy_music": 0.8596078431372549, "n_music": 1275, "accuracy_speech": 0.9711538461538461, "n_speech": 104}
+test per second {"n": 2701, "accuracy": 0.7974824139207701, "right_or_not_accuracy": 0.8992965568308035, "accuracy_music": 0.7911708253358926, "n_music": 2605, "accuracy_speech": 0.96875, "n_speech": 96}
+whole recordings {"n": 316, "accuracy": 0.9272151898734177, "right_or_not_accuracy": 0.9746835443037974, "accuracy_music": 0.9206896551724137, "n_music": 290, "accuracy_speech": 1.0, "n_speech": 26}
+D:\AI\Test\Tools\TapeSpeed\train_speed.py:118: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(model, torch.zeros(1, ss.CLIP), path, input_names=['waveform'], output_names=['logits'],
+exported D:\AI\Test\Data\Music\speed-dataset\TapeSpeedClassifier.onnx 2490618 bytes

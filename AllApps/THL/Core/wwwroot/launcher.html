@@ -140,6 +140,7 @@
   .slot .name { font-size:13px; color:var(--muted); margin-top:-4px; }
   .sw { width:100%; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   .sw button { all:unset; cursor:pointer; text-align:center; font-size:12.5px; padding:6px 4px; border-radius:8px; border:1px solid var(--line); color:var(--muted); }
+  .sw.app button.ask { animation:askvoice 1s ease-in-out infinite; } @keyframes askvoice { 0%,100% { box-shadow:0 0 0 0 rgba(255,255,255,0); } 50% { box-shadow:0 0 0 4px #ffd54f; } }
   /* red: not enabled; blue: enabled (as in the Apps) */
   .sw button { background:#b3261e; color:#fff; border-color:#b3261e; font-weight:600; } .sw button:disabled { cursor:default; }
   .sw:not(.app) button:not(:disabled) { background:#1d3f9e; border-color:#1d3f9e; }      /* with an App: red is not chosen, blue is the one chosen (.sw.app above) */
@@ -294,6 +295,13 @@ $('#full').onclick = fullscreen;
 $('#ret').onclick = async () => { if (document.fullscreenElement) await document.exitFullscreen().catch(() => { }); fetch('/api/windows', { method: 'POST' }); };
 // CLOSE ends Thalia: the window closes, the Apps it started stop. Where Apps run, the User is asked first.
 $('#quit').onclick = async () => {
+  if (catalogue && catalogue.web) {   // THL WEB: Exit leaves the full screen and signs the person out; the window is the browser's
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => { });
+    try { await fetch('/api/account/signout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }); } catch { }
+    try { window.close(); } catch { }
+    location.replace('/bye.html');
+    return;
+  }
   let n = 0; try { n = (await (await fetch('/api/runs')).json()).length; } catch { }
   if (n > 0 && !confirm(n === 1 ? 'Close Thalia? The App that is running will stop.' : `Close Thalia? The ${n} Apps that are running will stop.`)) return;
   if (document.fullscreenElement) await document.exitFullscreen().catch(() => { });
@@ -301,7 +309,10 @@ $('#quit').onclick = async () => {
   setTimeout(() => { try { window.close(); } catch { } }, 1500);
 };
 // THE FIRST CLICK ANYWHERE FILLS THE SCREEN (a browser allows it only on a click), so that its bars take no room; on THL Web the first click after signing in (2026-12-04). Esc leaves it.
-document.addEventListener('click', function fill() { if (catalogue?.web && !catalogue.account?.signedIn) return; document.removeEventListener('click', fill); fullscreen(); });
+document.addEventListener('click', async function fill() {   // kept until it has worked: a click the browser refused is tried again on the next one
+  if (document.fullscreenElement) { document.removeEventListener('click', fill); return; }
+  try { await document.documentElement.requestFullscreen(); document.removeEventListener('click', fill); } catch { }
+}, true);
 document.addEventListener('fullscreenchange', () => { $('#full').hidden = !!document.fullscreenElement; });
 
 // ---- the catalogue -----------------------------------------------------------------------------------------------------------------------------------
@@ -313,7 +324,7 @@ async function load() {
   if (text === shown) { drawStage(); return; }
   shown = text; catalogue = JSON.parse(text);
   // THL WEB (2026-12-04): this same page, in a browser on the internet: there is no window of Thalia to hide or close.
-  if (catalogue.web) { $('#ret').hidden = true; $('#quit').hidden = true; }
+  if (catalogue.web) { $('#ret').hidden = true; $('#quit').textContent = 'Exit'; $('#quit').title = 'Leave Thalia: you are signed out'; }
   if (new URLSearchParams(location.search).has('first')) { catalogue.apps = []; catalogue.running = []; }   // ?first=1 shows Thalia as a User sees it the first time: no Apps yet
   const open = new Set([...document.querySelectorAll('details[open]')].map(d => d.dataset.id));
   render(); drawStage();
@@ -1047,6 +1058,7 @@ window.addEventListener('message', e => {
     const [v, t] = $('#sw').children; $('#sw').classList.add('app');
     v.disabled = !m.CanVoice; t.disabled = false; v.title = 'Speak to her'; t.title = 'Write to her';
     v.classList.toggle('on', m.Chosen !== false && !!m.Voice); t.classList.toggle('on', m.Chosen !== false && !m.Voice);      // none chosen yet: both are red
+    v.classList.toggle('ask', !!m.Ask);      // the App waits for the voice: the button asks to be pressed
     v.onclick = () => frame.contentWindow.postMessage({ Kind: 'thalia-voice', On: true }, e.origin);
     t.onclick = () => frame.contentWindow.postMessage({ Kind: 'thalia-voice', On: false }, e.origin);
   }
@@ -1381,12 +1393,15 @@ function row(id, where, entry) {
   const live = liveRun(run);
   // THL WEB: the conference has no window of its own to show here; whoever is in it - its chair or a guest - enters the MMM from its card
   if (catalogue.web && id === 'TEC') { const e = document.createElement('button'); e.className = 'act'; e.textContent = 'Enter the MMM'; e.onclick = () => enterWeb(); b.appendChild(e); }
-  if (live && !otherScreen() && !(catalogue.web && id === 'TEC') && !(staged && staged.id === id && staged.where === where)) { const o = document.createElement('button'); o.className = 'act'; o.textContent = 'Show'; o.title = 'Show the App here, between the rail and the functions'; o.onclick = () => stage(id, where); b.appendChild(o); }
+  // NO 'SHOW' BUTTON (2026-12-06, the user: "show is confusing"): an App that runs and is not on the stage is brought back by its Run button
+  const showable = live && !otherScreen() && !(catalogue.web && id === 'TEC') && !(staged && staged.id === id && staged.where === where);
+  if (showable) { /* Run shows it */ }
   else if (live && run.url && otherScreen()) { const o = document.createElement('a'); o.className = 'btn'; o.href = run.url; o.target = '_blank'; o.rel = 'noopener'; o.textContent = 'Open'; b.appendChild(o); }
   const go = document.createElement('button'); go.className = 'act go'; go.textContent = 'Run';
-  go.disabled = !!live || (where === 'local' && entry && !entry.canRun) || (!entry && where === 'local') || !!(entry && entry.notInBrowser);
+  go.disabled = (!!live && !showable) || (where === 'local' && entry && !entry.canRun) || (!entry && where === 'local') || !!(entry && entry.notInBrowser);
   // The App's tab is opened by the click itself (a tab opened later is blocked as a pop-up); it shows the start and becomes the App when ready.
   go.onclick = async () => {
+    if (showable) { stage(id, where); return; }      // already running: the stage shows it again
     // THE CAV (2026-11-28, the author: "under MPAI as a Service there is no CAV - take a taxi"): its client is the MMM world of the User's Account, opened at the taxi rank
     if (id === 'CAO') { toTaxi(); return; }
     // MY MMM LIFE (2026-12-01): its client is the MMM world of the User's Account, opened with the Persona seated at its desk, in the studio of its apartment (go=life)

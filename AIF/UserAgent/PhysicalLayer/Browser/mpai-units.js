@@ -458,7 +458,7 @@ registerProcessor('mpai-p16',P);`;
       clearTimeout(timer); frameWait = null;
       if (!s) { log('camera: no answer, the turn goes on without the face'); ask.then(late => late.getTracks().forEach(t => t.stop())).catch(() => {}); return null; }
       const v = document.createElement('video'); v.srcObject = s; v.muted = true; v.playsInline = true; await v.play();
-      await new Promise(r => setTimeout(r, 400));                             // let exposure settle
+      await new Promise(r => setTimeout(r, 1500));                            // let exposure settle: a webcam's first frames are dark, and a face is not found in a dark picture (2026-12-06: 400 ms was too short)
       const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
       s.getTracks().forEach(t => t.stop());
       const url = c.toDataURL('image/jpeg', 0.9);

@@ -35,29 +35,30 @@ public class AcrWorkflowTests
                 lock (log) log.Add("speech");
                 return Task.FromResult<string?>("{\"Header\":\"OSD-BSO-V1.5\",\"Data\":\"AQIDBA==\"}");
             })
-            .RegisterPresent("avatar", data => { if (data.ContainsKey("PAF-PAV-V1.6")) lock (log) log.Add("avatar"); return Task.CompletedTask; });
+            .RegisterPresent("avatar", data => { if (data.ContainsKey("PAF-PAV-V1.6")) lock (log) log.Add("avatar"); return Task.CompletedTask; })
+            .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var said)) lock (log) log.Add("said " + said[..Math.Min(14, said.Length)]); return Task.CompletedTask; });
 
         var why = await AppWorkflow.RunAsync(AppWorkflow.Load("ACR"), api, devices, stop.Token);
 
+        // What the avatar says is said by `prompt` (written in Text, spoken in Voice); the Module is asked once, to register.
         Assert.Equal(new[]
         {
-            "start 1OSD-ACR-V1.5-I01", "model",
-            "advance 1OSD-ACR-V1.5-I01", "avatar", "name",
-            "advance 1OSD-ACR-V1.5-I01", "avatar", "face True",
-            "advance 1OSD-ACR-V1.5-I01", "avatar", "speech",
-            "advance 1OSD-ACR-V1.5-I01", "avatar",
+            "start 1OSD-ACR-V1.5-I01",
+            "said Welcome to Acc", "name",
+            "said Thank you, Ada", "face True",
+            "said This is what t", "said Now please say", "speech",
+            "model",
+            "advance 1OSD-ACR-V1.5-I01",
+            "said Ada, you are r",
             "stop 1OSD-ACR-V1.5-I01"
         }, log);
 
-        Assert.Equal(4, api.Turns.Count);
-        Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("Welcome to Access Control Registration"));
-        Assert.Contains(api.Turns[1], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("Thank you, Ada"));
-        Assert.Contains(api.Turns[2], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("short sentence"));
-        // The last exchange gives the Module the face, the speech and the name (#2), and the words of the confirmation (#1).
-        Assert.Contains(api.Turns[3], d => d.DataType == "OSD-BVO-V1.5");
-        Assert.Contains(api.Turns[3], d => d.DataType == "OSD-BSO-V1.5");
-        Assert.Contains(api.Turns[3], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 2 && d.Json.Contains("Ada"));
-        Assert.Contains(api.Turns[3], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("Ada, you are registered"));
+        Assert.Single(api.Turns);
+        // The exchange gives the Module the face, the speech and the name (#2), and the words of the confirmation (#1).
+        Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BVO-V1.5");
+        Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BSO-V1.5");
+        Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 2 && d.Json.Contains("Ada"));
+        Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("Ada, you are registered"));
         Assert.True(why.Length > 0);
     }
 }

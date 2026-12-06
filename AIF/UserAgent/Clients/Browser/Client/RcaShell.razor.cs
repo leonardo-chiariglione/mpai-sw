@@ -41,12 +41,13 @@ public partial class RcaShell : ComponentBase
         }
     }
 
-    // WHAT THE PAGE SAYS AT ITS TOP is what the App says of itself (app.json: Name, Demo, Interaction).
+    // WHAT THE PAGE SAYS AT ITS TOP is what the App says of itself (app.json: Name, Demo, Interaction; Start is the first line in the pane).
     private WebAppDirectory.Descriptor? intro;
     protected override async Task OnInitializedAsync()
     {
         if (directApp is { Length: > 0 } && directApp is not ("ASM" or "ARP" or "EAE" or "NPR"))
             try { intro = await Directory().DescriptorAsync(directApp); } catch { }
+        if (intro is { Start.Length: > 0 }) Instruction = intro.Start;      // what the App says before Start (app.json: Start)
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -55,7 +56,7 @@ public partial class RcaShell : ComponentBase
         {
             try { self ??= DotNetObjectReference.Create(this); await Js.InvokeVoidAsync("rca.paneListen", self); } catch { }
         }
-        try { await Js.InvokeVoidAsync("rca.paneWords", "", Instruction, voiceOn, true, modeChosen); } catch { }
+        try { await Js.InvokeVoidAsync("rca.paneWords", "", Instruction, voiceOn, true, modeChosen, needsVoice); } catch { }
     }
 
     // FINDING AN APP, and its page before it starts.
@@ -85,7 +86,13 @@ public partial class RcaShell : ComponentBase
     private CancellationTokenSource? _typingClaims;
 
     // VOICE OR TEXT: the person talks to the App by voice only after pressing Voice (here, or in Thalia's pane, which sends the same); until then nothing listens and the microphone is not open.
-    private bool voiceOn, modeChosen;        // modeChosen: the person pressed Voice or Text (Start with none chosen is Text)
+    // AN `await` STEP: a button with the word the workflow gives; the App goes on when the person presses it (2026-12-06: the first client to implement it).
+    private string? awaitWord;
+    private TaskCompletionSource? awaiting;
+    private void Awaited() => awaiting?.TrySetResult();
+
+    private bool voiceOn, modeChosen, needsVoice;      // needsVoice: the App waits for the person's voice and the microphone is closed: the Voice button asks to be pressed
+        // modeChosen: the person pressed Voice or Text (Start with none chosen is Text)
     private TaskCompletionSource? voiceChanged;
 
     [JSInvokable] public Task PaneVoice(bool on) => SetVoiceAsync(on);
@@ -118,8 +125,10 @@ public partial class RcaShell : ComponentBase
     {
         while (!voiceOn)
         {
+            needsVoice = true; Refresh();
             voiceChanged = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             try { await Task.WhenAny(voiceChanged.Task, Task.Delay(Timeout.Infinite, stop)); } catch (OperationCanceledException) { }
+            needsVoice = false; Refresh();
             if (stop.IsCancellationRequested) return null;
         }
         return await Js.InvokeAsync<string?>("rca.captureSpeech");
@@ -283,6 +292,7 @@ public partial class RcaShell : ComponentBase
         {
             Status($"{appId}: {ex.Message}");
             Console.Error.WriteLine(ex);
+            Show("The App stopped: " + ex.Message);       // said where the person reads, not only on the status line (2026-12-06: the app seemed to restart, with no word)
         }
         finally
         {
@@ -442,7 +452,7 @@ public partial class RcaShell : ComponentBase
                 if (SpeechWav.Pcm16kMono(c.Data) is not { Length: > 0 } fromFile) { Instruct("That is not a WAV file I can read."); return null; }
                 return MpaiJson.ToJson(SpeechPackaging.FromPcm16k(fromFile, _sourceLanguage));
             }
-            Instruct(voiceOn ? "Speak when you are ready." : "Press Voice to speak.");
+            Instruct(voiceOn ? "Speak when you are ready." : "This step needs your voice: choose Voice under the face of the lady, then speak.");
             var stop = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
             using var claims = new CancellationTokenSource();
             _typingClaims = claims;
@@ -506,7 +516,7 @@ public partial class RcaShell : ComponentBase
             // given. What is spoken is turned into words by the launcher's Module, which is this client's ears.
             if ((wanted ?? "").Contains("YesNo", StringComparison.OrdinalIgnoreCase))
             {
-                Instruct("Say yes or no, or type it and press Enter.");
+                Instruct(voiceOn ? "Say yes or no, or type it and press Enter." : "Type yes or no and press Enter.");
                 var typedYesNo = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
                 typed = typedYesNo; typedText = ""; typing = true;
                 Refresh();
@@ -537,7 +547,7 @@ public partial class RcaShell : ComponentBase
             }
             if (!(wanted ?? "").Contains("AppName", StringComparison.OrdinalIgnoreCase))
             {
-                Instruct("Speak, or type and press Enter.");
+                Instruct(voiceOn ? "Speak, or type and press Enter." : "Type and press Enter.");
                 var tcs = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
                 typed = tcs; typedText = ""; typing = true;
                 Refresh();
@@ -652,6 +662,14 @@ public partial class RcaShell : ComponentBase
                 $"{{\"Header\":\"OSD-PNT-V1.5\",\"Coordinates\":{{\"X\":{p.X:0.#},\"Y\":{p.Y:0.#}}}}}");
         });
         devices.Run = async app => await RunAppAsync(app);
+        devices.Await = async word =>
+        {
+            awaitWord = word; awaiting = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously); Refresh();
+            var stopWait = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
+            using var r = stopWait.Register(() => awaiting.TrySetResult());
+            await awaiting.Task;
+            awaitWord = null; Refresh();
+        };
 
         // THE AVATAR: a Portable Avatar - speech, face and body together - and the
         // time it takes to say it.
@@ -733,7 +751,8 @@ public partial class RcaShell : ComponentBase
             foreach (var kv in data)
             {
                 // She says it, and the step is done when she has: what follows does not run over her words.
-                if (kv.Key == "Prompt") { Instruct(kv.Value); await SpeakAsync(kv.Value); continue; }
+                // WHAT SHE SAYS STAYS WRITTEN (2026-12-06): the line above tells the person what to do next and is replaced by the next step at once (in Text there is no speaking time to read it in)
+                if (kv.Key == "Prompt") { Instruct(kv.Value); Show(kv.Value); await SpeakAsync(kv.Value); continue; }
                 if (kv.Key.StartsWith("Display:OSD-BTO", StringComparison.OrdinalIgnoreCase) ||
                     kv.Key.Equals("OSD-BTO-V1.5", StringComparison.OrdinalIgnoreCase))
                 { Show(Words(kv.Value)); continue; }

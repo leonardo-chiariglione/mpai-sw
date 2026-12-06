@@ -1,5 +1,6 @@
 ﻿{
     "Name": "Register for access",
+    "Demo": "Register your face and voice as descriptors. After this Thalia-web session, the descriptors will be deleted.",
     "Description": "Register your face and your voice, so that Access Control can recognise you.",
     "WhatItDoes": "Register for access records who you are, so that the App Qualify for access (MAC) can recognise you afterwards. You type your name, look at the camera and say a short sentence; the Module keeps the descriptors of your face and of your voice under your name, not the pictures or the sound. Run it before Qualify for access.",
     "Manual": [

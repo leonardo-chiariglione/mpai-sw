@@ -235,6 +235,10 @@ else
   }
 
   <div class="row">
+    @if (awaitWord is not null)
+    {
+      <button class="start" @onclick="Awaited">@awaitWord</button>
+    }
     @if (!started)
     {
       <button class="start" @onclick="StartAsync">Start</button>
@@ -244,7 +248,7 @@ else
       <button class="stop" disabled="@(!stopEnabled)" @onclick="StopClicked">Stop</button>
     }
     <div class="mode">
-      <button class="@(modeChosen && voiceOn ? "on" : "")" @onclick="() => SetVoiceAsync(true)">Voice</button>
+      <button class="@(modeChosen && voiceOn ? "on" : "") @(needsVoice ? "ask" : "")" @onclick="() => SetVoiceAsync(true)">Voice</button>
       <button class="@(modeChosen && !voiceOn ? "on" : "")" @onclick="() => SetVoiceAsync(false)">Text</button>
     </div>
     <textarea id="typed" rows="3" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput"
