@@ -94,15 +94,18 @@ internal static class Insertion
     // and rate of a model utterance say how it was recorded and who spoke it, not the emotion (2026-12-06: a quiet recording of sadness made the speech inaudible, and a fast one speeded
     // it up 1.6 times, to what could not be understood), so Prosodic Emotion Insertion keeps to the small bounds Model; the features of an emotion, which Emotion Feature Production
     // makes from the table of EmotionOf at the Degree asked, are given more room (Emotion). The peaks are kept below clipping.
-    public sealed record Bounds(double PitchLow, double PitchHigh, double RateLow, double RateHigh, double Db);
-    public static readonly Bounds Model = new(0.87, 1.15, 0.8, 1.2, 4), Emotion = new(0.7, 1.5, 0.7, 1.5, 8);
+    public sealed record Bounds(double PitchLow, double PitchHigh, double RateLow, double RateHigh, double Db, double? LevelTo = null);
+    public const double SpeechLevelDb = -26;
+    public static readonly Bounds Model = new(0.87, 1.15, 0.8, 1.2, 4, SpeechLevelDb), Emotion = new(0.7, 1.5, 0.7, 1.5, 8);
 
     public static Audio Apply(Audio speech, SpeechFeatures target, double mix = 1, Bounds? bounds = null)
     {
         bounds ??= Emotion;
         var own = Prosody.Measure(speech);
         double Ratio(double to, double from, double low, double high) => to > 0 && from > 0 ? Math.Clamp(Math.Pow(to / from, mix), low, high) : 1;
-        var gainDb = Math.Clamp((target.RmsDb - own.RmsDb) * mix, -bounds.Db, bounds.Db);
+        // Prosodic Emotion Insertion: the level of the speech given is not that of speech heard (a recording may be very quiet or very loud): it is brought to a usual level of speech
+        // (-26 dB below full scale, RMS of the active frames), and the level of the emotion is added to that.
+        var gainDb = Math.Clamp((target.RmsDb - own.RmsDb) * mix, -bounds.Db, bounds.Db) + (bounds.LevelTo is { } level && own.RmsDb < 0 ? level - own.RmsDb : 0);
         var result = Prosody.Modify(speech, Ratio(target.MeanF0Hz, own.MeanF0Hz, bounds.PitchLow, bounds.PitchHigh), Ratio(target.SpeakingRate, own.SpeakingRate, bounds.RateLow, bounds.RateHigh), Math.Pow(10, gainDb / 20));
         var peak = result.Samples.Length == 0 ? 0 : result.Samples.Max(x => Math.Abs((int)x));
         if (peak > 26000) result = new Audio(result.Samples.Select(x => (short)(x * 26000.0 / peak)).ToArray(), result.Rate);

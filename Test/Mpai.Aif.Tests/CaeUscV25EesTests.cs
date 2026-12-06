@@ -55,7 +55,7 @@ public class CaeUscV25EesTests
         var f = Prosody.Measure(SpeechObject.Read(pei.Ports["out"]).Single());
         Assert.InRange(f.MeanF0Hz, 223, 237);                                                // towards the pitch of the model utterance (1.5 times), at most 1.15 times
         Assert.InRange(f.SpeakingRate, 3.3, 4.1);                                            // towards its rate (1.67 times), at most 1.2 times
-        Assert.InRange(f.RmsDb - Prosody.Measure(emotionless).RmsDb, 3, 5);                  // twice the level: 4 dB, the most
+        Assert.InRange(f.RmsDb, -27, -21);                                                   // a usual level of speech (-26 dB) and the 4 dB of the model, at the most
     }
 
     [Fact]

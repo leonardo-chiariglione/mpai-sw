@@ -86,7 +86,7 @@ public class CaeUscV25SmeAesTests
         Assert.True(read.Error == AifError.OK, $"nothing at Speech with Emotion: {read.Error}");
         var f = Prosody.Measure(SpeechObject.Read(read.Json!).Single());
         Assert.InRange(f.MeanF0Hz, 223, 237);                                                       // towards the pitch of the model utterance, at most 1.15 times
-        Assert.InRange(f.RmsDb - Prosody.Measure(neutral).RmsDb, 3, 5);                            // and its level, at most 4 dB
+        Assert.InRange(f.RmsDb, -27, -21);                                                          // and its level, on a usual level of speech (-26 dB), at most 4 dB more
     }
 
     [Fact]
@@ -131,7 +131,7 @@ public class CaeUscV25SmeAesTests
             var prosodic = Path.Combine(work, "prosodic.wav");
             var (code, text, error) = Run(Exe("SME", "SmeApp"), "--speech", neutral, "--model", model, "--out", prosodic);
             Assert.True(code == 0, text + error);
-            Assert.True(Level(prosodic) > Level(neutral), "the model utterance is louder, and the speech takes its level");
+            Assert.InRange(20 * Math.Log10(Level(prosodic) / 32768), -30, -18);                  // the speech is brought to a usual level of speech, 4 dB more at the most for a louder model
             Assert.Equal(1, Run(Exe("SME", "SmeApp"), "--speech", neutral, "--out", Path.Combine(work, "z.wav")).Code);             // no model utterance
 
             var sad = Path.Combine(work, "sad.wav");
