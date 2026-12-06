@@ -47,7 +47,7 @@ public class CaeUscV25EesTests
         var model = Syllables(300, 5, 16000); var emotionless = Syllables(200, 3, 8000);
         var sfa = await Ok(new SfaAimProcessor("sfa", "sel", "utt", "out").ProcessAsync(Of(("sel", Selector("s1")), ("utt", SpeechObject.Make("model", model)))));
         Assert.True(Valid(["MMC", "V2.5", "data", "SpeechDescriptorsObject.json"], sfa.Ports["out"]));
-        Assert.Equal("Prosodic", SpeechDescriptors.Read(sfa.Ports["out"]).Kind);
+        Assert.Contains(SpeechDescriptors.ProsodicFormat, sfa.Ports["out"]);                     // the Qualifier states the Format of the three numbers
 
         var pei = await Ok(new PeiAimProcessor("pei", "speech", "features", "emotion", "out").ProcessAsync(
             Of(("speech", SpeechObject.Make("neutral", emotionless)), ("features", sfa.Ports["out"]))));
@@ -83,8 +83,7 @@ public class CaeUscV25EesTests
         var efpInputs = new List<(string, string)> { ("features", sfb.Ports["out"]), ("emotion", Emotion(category, degree)) };
         if (language is not null) efpInputs.Add(("lang", new JsonObject { ["Header"] = "OSD-SEL-V1.5", ["Language"] = new JsonObject { ["InputLanguage"] = language, ["OutputLanguage"] = language } }.ToJsonString()));
         var efp = await Ok(new EfpAimProcessor("efp", "features", "lang", "emotion", "out").ProcessAsync(Of(efpInputs.ToArray())));
-        Assert.Equal("Neural", SpeechDescriptors.Read(efp.Ports["out"]).Kind);
-        Assert.Equal(language, SpeechDescriptors.Read(efp.Ports["out"]).Language);           // the language is carried
+        Assert.Contains(SpeechDescriptors.NeuralFormat, efp.Ports["out"]);
         var nei = await Ok(new NeiAimProcessor("nei", "speech", "features", "out").ProcessAsync(Of(("speech", SpeechObject.Make("neutral", emotionless)), ("features", efp.Ports["out"]))));
         Assert.True(Valid(["OSD", "V1.5", "data", "BasicSpeechObject.json"], nei.Ports["out"]));
         return SpeechObject.Read(nei.Ports["out"]).Single();
@@ -124,7 +123,7 @@ public class CaeUscV25EesTests
         Assert.True((await new NeiAimProcessor("nei", "speech", "features", "out").ProcessAsync(Of(("speech", SpeechObject.Make("m", Syllables()))))).IsError);   // no features
         var notFeatures = await new NeiAimProcessor("nei", "speech", "features", "out").ProcessAsync(Of(("speech", SpeechObject.Make("m", Syllables())), ("features", "{\"Header\":\"X\"}")));
         Assert.True(notFeatures.IsError); Assert.Contains("Not Speech Descriptors", notFeatures.Payload);
-        var notEmotion = await new EfpAimProcessor("efp", "f", "l", "e", "out").ProcessAsync(Of(("f", SpeechDescriptors.Make("EmotionlessSpeech", new SpeechFeatures(200, -20, 3))), ("e", "{\"Header\":\"X\"}")));
+        var notEmotion = await new EfpAimProcessor("efp", "f", "l", "e", "out").ProcessAsync(Of(("f", SpeechDescriptors.MakeEmotionless(new SpeechFeatures(200, -20, 3))), ("e", "{\"Header\":\"X\"}")));
         Assert.True(notEmotion.IsError); Assert.Contains("Not an Emotion", notEmotion.Payload);
     }
 

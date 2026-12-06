@@ -15,7 +15,7 @@ static class ThlWeb
     private const string EmailCookie = "thl_email", ProfileCookie = "thl_profile", PrefsCookie = "thl_prefs";
     // THE APPS OF MPAI AS A SERVICE THAT A BROWSER DOES NOT RUN YET: their client is a window or a program of their own (AllApps\THL\Core\OwnClients.cs). They are in the table, as in
     // every Thalia, and their card says so. CAO is the CAV taxi: its client is the MMM world, which a browser opens.
-    private static readonly string[] NotYet = ["CAS", "CPS", "CEC", "HCI", "TMA", "EES", "LTP", "AUA"];
+    private static readonly string[] NotYet = ["CAS", "CPS", "CEC", "HCI", "TMA", "LTP", "AUA"];
     private static readonly string[] AlsoListed = [.. NotYet, "CAO"];
 
     private static readonly string[] PrefKeys = ["season", "side", "welcomeHidden", "micLabel", "camLabel", "screenLabel"];

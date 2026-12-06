@@ -389,7 +389,7 @@ function render() {
 // their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
 const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'Connected Autonomous Vehicle', CAO: 'Connected Autonomous Vehicle', TEC: 'Conference', AVS: 'Conference', VCA: 'Conference',
   MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
-  CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LIFE: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', EES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
+  CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LIFE: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
 const TYPE_ORDER = ['Access', 'Audio', 'Conference', 'Connected Autonomous Vehicle', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
 const typeOf = id => APP_TYPES[id] || 'Other';
 const NOT_PICKED = new Set(['VMS']);                                    // not an App to run: VMS is part of Avatar-Based Videoconference (the user: "NO TO VMS")

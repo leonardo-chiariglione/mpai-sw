@@ -80,25 +80,6 @@ public class CaeUscV25AppTests : IDisposable
         var path = Path.Combine(work, name); File.WriteAllBytes(path, new Audio(s, 16000).ToWav()); return path;
     }
 
-    [Fact]
-    public void EmotionEnhancedSpeechByTheEmotionAndByTheModelUtterance()
-    {
-        var neutral = Syllables("neutral.wav", 200, 3, 8000); var model = Syllables("model.wav", 300, 5, 16000);
-        var sad = Path.Combine(work, "sad.wav");
-        var (code, text, error) = Run(Exe("EES", "EesApp"), "--speech", neutral, "--emotion", "SADNESS", "--degree", "0.5", "--out", sad);
-        Assert.True(code == 0, text + error);
-        var heard = Audio.FromWav(File.ReadAllBytes(sad)); Assert.InRange(heard.Seconds, 2.5, 4.5);
-        var level = (string wav) => Math.Sqrt(Audio.FromWav(File.ReadAllBytes(wav)).Samples.Average(v => (double)v * v));
-        Assert.True(level(sad) < level(neutral), "sadness is quieter");                                  // the features of sadness: lower level (the test of the Module says by how much)
-
-        var prosodic = Path.Combine(work, "prosodic.wav");
-        (code, text, error) = Run(Exe("EES", "EesApp"), "--speech", neutral, "--model", model, "--out", prosodic);
-        Assert.True(code == 0, text + error);
-        Assert.True(level(prosodic) > level(neutral), "the model utterance is louder, and the speech takes its level");
-
-        Assert.Equal(1, Run(Exe("EES", "EesApp"), "--speech", neutral, "--out", Path.Combine(work, "z.wav")).Code);                   // no emotion and no model
-    }
-
     // ---- Audio Recording Preservation -----------------------------------------------------------------------------------------------------------------------------
 
     [Fact]

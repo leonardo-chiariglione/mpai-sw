@@ -9,34 +9,54 @@ using Mpai.Osd.Speech;
 
 namespace Mpai.Cae.Usc.Ees;
 
-// The Speech Descriptors Object (MMC-SDO-V2.5) as Emotion Enhanced Speech uses it to carry the speech features between its SubAIMs: its data is a text, here JSON with the Kind
-// of features (Prosodic: of a model utterance; EmotionlessSpeech: of the input speech; Neural: what Emotion Feature Production makes), the pitch (Hz), the level (dB) and the
-// speaking rate (syllables a second).
+// The Speech Descriptors Object (MMC-SDO-V2.5) as the AIMs of Add Emotion to Speech and of Speak Model with Emotion use it to carry the speech features between them. Its Data is a
+// text in the format of CAE-USC V2.5 (CAE1/V2.5/formats), and its Qualifier (TFA-SDQ-V1.5) states which: Prosodic Speech Features (what Speech Feature Analysis 1 gives Prosodic Emotion
+// Insertion): one intonation, with the pitch (Hz), the intensity (the level, dB) and the duration of a syllable (s, the inverse of the speaking rate); Emotionless Speech Features
+// (Speech Feature Analysis 2 to Emotion Feature Production) and Neural Speech Features (Emotion Feature Production to Neural Emotion Insertion): the three numbers pitch (Hz),
+// level (dB) and speaking rate (syllables a second), in this order.
 public static class SpeechDescriptors
 {
     public const string Header = "MMC-SDO-V2.5";
+    // The Formats the Qualifier states (TFA-SDQ-V1.5, Formats, OtherSpeechDescriptorsFormats: SpeechDescriptorsFormats.json of MPAI-TFA V1.5).
+    public const string ProsodicFormat = "Prosodic Speech Features (CAE-USC V2.5)";
+    public const string EmotionlessFormat = "Emotionless Speech Features (CAE-USC V2.5)";
+    public const string NeuralFormat = "Neural Speech Features (CAE-USC V2.5)";
 
-    public static string Make(string kind, SpeechFeatures f, string? language = null)
+    public static string MakeProsodic(SpeechFeatures f) => Wrap(ProsodicFormat, new JsonObject
     {
-        var data = new JsonObject { ["Kind"] = kind, ["MeanF0Hz"] = f.MeanF0Hz, ["RmsDb"] = f.RmsDb, ["SpeakingRate"] = f.SpeakingRate };
-        if (language is not null) data["Language"] = language;
+        ["intonations"] = new JsonArray(new JsonObject { ["pitch"] = f.MeanF0Hz, ["intensity"] = f.RmsDb, ["duration"] = f.SpeakingRate > 0 ? 1 / f.SpeakingRate : 0 }),
+        ["unit"] = "Hz, dB, s"
+    });
+    public static string MakeEmotionless(SpeechFeatures f) => Wrap(EmotionlessFormat, Numbers(f));
+    public static string MakeNeural(SpeechFeatures f) => Wrap(NeuralFormat, Numbers(f));
+
+    private static JsonArray Numbers(SpeechFeatures f) => new(f.MeanF0Hz, f.RmsDb, f.SpeakingRate);
+
+    private static string Wrap(string format, JsonNode data)
+    {
         var id = Guid.NewGuid().ToString("N")[..12];
         return new JsonObject
         {
             ["Header"] = Header, ["SpeechDescriptorsObjectID"] = "sdo-" + id,
             ["SpeechDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = data.ToJsonString() }),
-            ["SpeechDescriptorsQualifier"] = new JsonObject { ["Header"] = "TFA-SDQ-V1.5", ["SpeechDescriptorsQualifierID"] = "sdq-" + id, ["SubTypes"] = new JsonObject(), ["Formats"] = new JsonObject() }
+            ["SpeechDescriptorsQualifier"] = new JsonObject { ["Header"] = "TFA-SDQ-V1.5", ["SpeechDescriptorsQualifierID"] = "sdq-" + id, ["SubTypes"] = new JsonObject(), ["Formats"] = new JsonObject { ["OtherSpeechDescriptorsFormats"] = format } }
         }.ToJsonString();
     }
 
-    public static (string Kind, SpeechFeatures Features, string? Language) Read(string json)
+    public static SpeechFeatures Read(string json)
     {
         var root = JsonNode.Parse(json) as JsonObject ?? throw new FormatException("Speech Descriptors are a JSON object.");
         if (root["Header"]?.GetValue<string>() != Header) throw new FormatException($"Not Speech Descriptors: Header {root["Header"]}.");
         var text = (root["SpeechDescriptorsData"] as JsonArray)?.OfType<JsonObject>().Select(o => o["Data"]?.GetValue<string>()).FirstOrDefault(d => !string.IsNullOrEmpty(d))
                    ?? throw new FormatException("The Speech Descriptors carry no data.");
-        var d = JsonNode.Parse(text) as JsonObject ?? throw new FormatException("The Speech Descriptors data is not what Emotion Enhanced Speech makes.");
-        return (d["Kind"]?.GetValue<string>() ?? "", new SpeechFeatures(d["MeanF0Hz"]!.GetValue<double>(), d["RmsDb"]!.GetValue<double>(), d["SpeakingRate"]!.GetValue<double>()), d["Language"]?.GetValue<string>());
+        var data = JsonNode.Parse(text);
+        if (data is JsonArray n && n.Count == 3) return new SpeechFeatures(n[0]!.GetValue<double>(), n[1]!.GetValue<double>(), n[2]!.GetValue<double>());
+        if (data is JsonObject o && o["intonations"] is JsonArray { Count: > 0 } tones && tones[0] is JsonObject t)
+        {
+            var duration = t["duration"]!.GetValue<double>();
+            return new SpeechFeatures(t["pitch"]!.GetValue<double>(), t["intensity"]!.GetValue<double>(), duration > 0 ? 1 / duration : 0);
+        }
+        throw new FormatException("The Speech Descriptors data is not in the format of the speech features of CAE-USC V2.5.");
     }
 }
 
@@ -97,7 +117,7 @@ public sealed class SfaAimProcessor(string instanceId, string selectorKey, strin
         try
         {
             var f = Prosody.Measure(SpeechObject.Read(utterance).Single());
-            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", SpeechDescriptors.Make("Prosodic", f)));
+            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", SpeechDescriptors.MakeProsodic(f)));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-SFA-V2.5: " + ex.Message)); }
     }
@@ -116,14 +136,14 @@ public sealed class SfbAimProcessor(string instanceId, string speechKey, string 
         try
         {
             var f = Prosody.Measure(SpeechObject.Read(speech).Single());
-            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", SpeechDescriptors.Make("EmotionlessSpeech", f)));
+            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", SpeechDescriptors.MakeEmotionless(f)));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-SFB-V2.5: " + ex.Message)); }
     }
 }
 
 // CAE-EFP-V2.5, Emotion Feature Production: the features of the Emotionless Speech, the Language Selector and the Emotion in; the Neural Speech Features out: where the features of
-// speech with that emotion lie, for that language. The specification has a neural network here; this is the rule of EmotionOf.Table (the language is carried, not used).
+// speech with that emotion lie, for that language. The specification has a neural network here; this is the rule of EmotionOf.Table (the Language Selector is not used).
 public sealed class EfpAimProcessor(string instanceId, string featuresKey, string languageKey, string emotionKey, string outputKey) : IAimProcessor
 {
     public string InstanceId { get; } = instanceId;
@@ -134,10 +154,9 @@ public sealed class EfpAimProcessor(string instanceId, string featuresKey, strin
             return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-EFP-V2.5: it needs the Emotionless Speech Features and the Emotion."));
         try
         {
-            var own = SpeechDescriptors.Read(features).Features;
+            var own = SpeechDescriptors.Read(features);
             var (category, degree) = EmotionOf.Read(emotion);
-            var language = Insertion.Get(message, languageKey) is string l ? (JsonNode.Parse(l)?["Language"]?["OutputLanguage"]?.GetValue<string>()) : null;
-            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", SpeechDescriptors.Make("Neural", EmotionOf.Target(own, category, degree), language)));
+            return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, "MMC-SDO-V2.5", SpeechDescriptors.MakeNeural(EmotionOf.Target(own, category, degree))));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-EFP-V2.5: " + ex.Message)); }
     }
@@ -156,7 +175,7 @@ public sealed class PeiAimProcessor(string instanceId, string speechKey, string 
         try
         {
             var mix = Insertion.Get(message, emotionKey) is string e ? Math.Clamp(EmotionOf.Read(e).Degree / 0.5, 0, 1.5) : 1.0;
-            var result = Insertion.Apply(SpeechObject.Read(speech).Single(), SpeechDescriptors.Read(features).Features, mix);
+            var result = Insertion.Apply(SpeechObject.Read(speech).Single(), SpeechDescriptors.Read(features), mix);
             return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, SpeechObject.Header, SpeechObject.Make("pei-" + Guid.NewGuid().ToString("N")[..12], result)));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-PEI-V2.5: " + ex.Message)); }
@@ -174,7 +193,7 @@ public sealed class NeiAimProcessor(string instanceId, string speechKey, string 
             return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-NEI-V2.5: it needs the Emotionless Speech and the Neural Speech Features."));
         try
         {
-            var result = Insertion.Apply(SpeechObject.Read(speech).Single(), SpeechDescriptors.Read(features).Features);
+            var result = Insertion.Apply(SpeechObject.Read(speech).Single(), SpeechDescriptors.Read(features));
             return Task.FromResult(Insertion.Give(message, InstanceId, outputKey, SpeechObject.Header, SpeechObject.Make("nei-" + Guid.NewGuid().ToString("N")[..12], result)));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException) { return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-NEI-V2.5: " + ex.Message)); }

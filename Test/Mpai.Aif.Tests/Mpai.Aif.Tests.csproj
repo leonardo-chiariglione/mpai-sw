@@ -76,7 +76,6 @@
     <ProjectReference Include="..\..\AIMs\CAE1\V2.5\Voice\Mpai.Cae.Usc.Voice.csproj" />
     <!-- the four Apps of CAE-USC, run as programs by CaeUscV25AppTests: built with the tests, their output not referenced -->
     <ProjectReference Include="..\..\Apps\CAE\SRS\App\SrsApp.csproj" ReferenceOutputAssembly="false" />
-    <ProjectReference Include="..\..\Apps\CAE\EES\App\EesApp.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\..\Apps\CAE\SME\App\SmeApp.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\..\Apps\CAE\AES\App\AesApp.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\..\Apps\CAE\ARP\App\ArpApp.csproj" ReferenceOutputAssembly="false" />

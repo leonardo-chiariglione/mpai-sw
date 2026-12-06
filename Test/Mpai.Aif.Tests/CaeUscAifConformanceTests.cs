@@ -117,7 +117,7 @@ public class CaeUscAifConformanceTests
     {
         var problems = new List<string>();
         // The Apps of CAE-USC V2.5 and what they share; the Apps of CAE-ASM V1.0 are another standard's.
-        var usc = new[] { "ARP", "EAE", "EES", "SRS", "Support" }.Select(d => Path.Combine(Repository.Root, "Apps", "CAE", d)).ToList();
+        var usc = new[] { "ARP", "EAE", "SRS", "Support" }.Select(d => Path.Combine(Repository.Root, "Apps", "CAE", d)).ToList();
         var sources = Directory.EnumerateFiles(Path.Combine(Repository.Root, "Apps", "CAE"), "*.cs", SearchOption.AllDirectories)
             .Where(f => usc.Any(d => f.StartsWith(d + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)))
             .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")).ToList();
@@ -191,7 +191,7 @@ public class CaeUscAifConformanceTests
     public void EveryCaeWorkflowIsReadAndOffersToAndAsksOfPortsItsModuleDeclares()
     {
         var problems = new List<string>();
-        // The workflows of CAE-USC V2.5 (ARP, EAE, EES, SRS); those of CAE-ASM V1.0 are another standard's.
+        // The workflows of CAE-USC V2.5 (ARP, EAE, SRS); those of CAE-ASM V1.0 are another standard's.
         var files = Directory.EnumerateFiles(Path.Combine(Repository.Root, "Apps", "CAE"), "*.orch", SearchOption.AllDirectories)
             .Where(f => Regex.IsMatch(File.ReadAllText(f), @"^workflow\s+\S+\s+over\s+1CAE-[A-Z]{3}-V2\.5-", RegexOptions.Multiline)).ToList();
         Assert.NotEmpty(files);

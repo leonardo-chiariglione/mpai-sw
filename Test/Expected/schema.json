@@ -20,7 +20,6 @@
   "CAE1/V2.5/AIMs/AudioSourceLocalisation.json": "valid",
   "CAE1/V2.5/AIMs/AudioSynthesisTransform.json": "valid",
   "CAE1/V2.5/AIMs/BasicAudioSceneDescription.json": "valid",
-  "CAE1/V2.5/AIMs/EmotionEnhancedSpeech.json": "valid",
   "CAE1/V2.5/AIMs/EmotionFeatureProduction.json": "valid",
   "CAE1/V2.5/AIMs/EnhancedAudioconferenceExperience.json": "valid",
   "CAE1/V2.5/AIMs/NeuralEmotionInsertion.json": "valid",

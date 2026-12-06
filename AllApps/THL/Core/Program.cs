@@ -315,7 +315,7 @@ app.MapPost("/api/place/{where}/{id}", (string where, string id, int x, int y, i
     return Results.Json(new { windows = ThaliaWindow.Place(run.Pids(), x, y, w, h, hide == true, fx ?? 0, fy ?? 0, fw ?? 0, fh ?? 0) });
 });
 
-// THE RESULTS OF AN APP, SHOWN IN THALIA (2026-11-25). An App that works with files (ARP, EES, EAE, CAS, ...) writes its results in a folder under the User's Downloads and says where;
+// THE RESULTS OF AN APP, SHOWN IN THALIA (2026-11-25). An App that works with files (ARP, EAE, CAS, ...) writes its results in a folder under the User's Downloads and says where;
 // Thalia lists that folder and gives its files to its page (a WAV to play, a JSON to read), and opens it in Windows when the User asks. Only folders under Downloads.
 string? UnderDownloads(string? path)
 {

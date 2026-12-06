@@ -105,28 +105,6 @@ public class CaeUscV25SmeAesTests
         Assert.InRange(f.RmsDb - Prosody.Measure(neutral).RmsDb, -5, -3);
     }
 
-    [Fact]
-    public void TheTwoModulesAreTheSubAIMsOfEmotionEnhancedSpeechAndHaveItsPorts()
-    {
-        // The L3s: each Module's SubAIMs are among those of Emotion Enhanced Speech, and every Port of each is a Port of the Module of the same Data Type.
-        JsonNode Read(string aim) => JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Amds, aim + ".json")))!;
-        var ees = Read("1CAE-EES-V2.5-I01");
-        var eesAims = ees["SubAIMs"]!.AsArray().Select(s => (string)s!["Identifier"]!["AIMInstID"]!).ToHashSet();
-        foreach (var (module, expect) in new[] { ("1CAE-SME-V2.5-I01", new[] { "1CAE-SFA-V2.5-I01", "1CAE-PEI-V2.5-I01" }),
-                                                 ("1CAE-AES-V2.5-I01", new[] { "1CAE-SFB-V2.5-I01", "1CAE-EFP-V2.5-I01", "1CAE-NEI-V2.5-I01" }) })
-        {
-            var l3 = Read(module);
-            var aims = l3["SubAIMs"]!.AsArray().Select(s => (string)s!["Identifier"]!["AIMInstID"]!).ToArray();
-            Assert.Equal(expect, aims);
-            Assert.All(aims, a => Assert.Contains(a, eesAims));
-            var types = ees["ExternalPorts"]!.AsArray().Select(p => (string)p!["DataType"]!).ToHashSet();
-            Assert.All(l3["ExternalPorts"]!.AsArray(), p => Assert.Contains((string)p!["DataType"]!, types));
-            Assert.Single(l3["ExternalPorts"]!.AsArray(), p => (string)p!["Direction"]! == "Output");
-        }
-    }
-
-    // ---- The two Apps, as a person runs them ------------------------------------------------------------------------------------------------------------------------
-
     private static string Exe(string use, string name) => Path.Combine(Repository.Root, "Apps", "CAE", use, "App", "bin", "Debug", "net10.0", name + ".exe");
 
     private static (int Code, string Out, string Error) Run(string exe, params string[] args)

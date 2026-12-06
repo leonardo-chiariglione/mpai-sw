@@ -64,177 +64,174 @@ tfa:GroupSpaceTime a owl:Class ; rdfs:label "Space-Time Qualifiers (group)"@en ;
     rdfs:subClassOf tfa:Qualifier .
 tfa:GroupTheatrical a owl:Class ; rdfs:label "Theatrical Qualifiers (group)"@en ; skos:definition "A Qualifier of a Data Type of the Theatrical group of the Data Types page."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/> ;
     rdfs:subClassOf tfa:Qualifier .
-tfa:GNSSQualifier a owl:Class ; rdfs:label "GNSS Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition GNSS Qualifier is a set of Data providing additional information on GNSS Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/gnss/> ;
-    rdfs:subClassOf tfa:GroupAutomotive ;
-    skos:notation "TFA-GNQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/GNSSQualifier.json> .
-tfa:LiDARQualifier a owl:Class ; rdfs:label "LiDAR Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition LiDAR Qualifier is a set of Data providing additional information on LiDAR Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/lidar/> ;
-    rdfs:subClassOf tfa:GroupAutomotive ;
-    skos:notation "TFA-LIQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/LiDARQualifier.json> .
-tfa:OfflineMapQualifier a owl:Class ; rdfs:label "Offline Map Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Offline Map Qualifier is a set of Data providing additional information on Offline Map Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/offline-map/> ;
-    rdfs:subClassOf tfa:GroupAutomotive ;
-    skos:notation "TFA-OMQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/OfflineMapQualifier.json> .
-tfa:RADARQualifier a owl:Class ; rdfs:label "RADAR Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition RADAR Qualifier is a set of Data providing additional information on RADAR Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/radar/> ;
-    rdfs:subClassOf tfa:GroupAutomotive ;
-    skos:notation "TFA-RAQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/RADARQualifier.json> .
-tfa:UltrasoundQualifier a owl:Class ; rdfs:label "Ultrasound Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Ultrasound Qualifier is a set of Data providing additional information on Ultrasound Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ultrasound/> ;
-    rdfs:subClassOf tfa:GroupAutomotive ;
-    skos:notation "TFA-USQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/UltrasoundQualifier.json> .
-tfa:AnimationQualifier a owl:Class ; rdfs:label "Animation Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Animation Qualifier is a set of Data providing additional information on Animation Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/animation/> ;
-    rdfs:subClassOf tfa:GroupAvatar ;
-    skos:notation "TFA-AMQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AnimationQualifier.json> .
-tfa:BodyDescriptorsQualifier a owl:Class ; rdfs:label "Body Descriptors Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Body Descriptors Qualifier is a set of Data providing additional information on Body Descriptors Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/body-descriptors/> ;
-    rdfs:subClassOf tfa:GroupAvatar ;
-    skos:notation "TFA-BDQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/BodyDescriptorsQualifier.json> .
-tfa:FaceDescriptorsQualifier a owl:Class ; rdfs:label "Face Descriptors Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Face Descriptors Qualifier is a set of Data providing additional information on Face Descriptors Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/face-descriptors/> ;
-    rdfs:subClassOf tfa:GroupAvatar ;
-    skos:notation "TFA-FDQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/FaceDescriptorsQualifier.json> .
-tfa:GestureDescriptorsQualifier a owl:Class ; rdfs:label "Gesture Descriptors Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Gesture Descriptors Qualifier is a set of Data providing additional information on Gesture Descriptors Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/gesture-descriptors/> ;
-    rdfs:subClassOf tfa:GroupAvatar ;
-    skos:notation "TFA-GDQ" .
-tfa:MoCapQualifier a owl:Class ; rdfs:label "MoCap Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition MoCap Qualifier is a set of Data providing additional information on MoCap Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/mocap/> ;
-    rdfs:subClassOf tfa:GroupAvatar ;
-    skos:notation "TFA-MCQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MoCapQualifier.json> .
-tfa:BehaviouralSignalQualifier a owl:Class ; rdfs:label "Behavioural Signal Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition A Behavioural Signal Qualifier specifies metadata describing a Behavioural Signal Data instance. It does not contain signal samples; instead, it provides information about: the Sub-Type of the behavioural signal (e.g., gait trajectory, hand gesture sequence, facial action units, touchscreen interaction trace), the Format used to encode the signal (e.g., JSON event stream, CSV time-series, motion-capture binary format, interaction log format), and The Behavioural Signal Qualifier is used in conjunction with Behavioural Signal Data and is aggregated by the Behavioural Signal Object defined in MPAI-AIH/HSP."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/behavioural-signal/> ;
-    rdfs:subClassOf tfa:GroupHealth ;
-    skos:notation "TFA-BSQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/BehaviouralSignalQualifier.json> .
-tfa:ClinicalRecordQualifier a owl:Class ; rdfs:label "Clinical Record Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition A Clinical Record Qualifier specifies metadata describing a Clinical Record Data instance including: the Type of clinical record (e.g. diagnosis, observation, procedure, medication, laboratory result), the Representation and coding system used to encode the clinical record (e.g. ICD, SNOMED CT, LOINC), the Clinical context and scope of the record (e.g. encounter-based, longitudinal, problem-oriented). The Clinical Record Qualifier is used in conjunction with Clinical Record Data and is aggregated by a Clinical Record Object."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/clinical-record/> ;
-    rdfs:subClassOf tfa:GroupHealth ;
-    skos:notation "TFA-CRQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ClinicalRecordQualifier.json> .
-tfa:ECGQualifier a owl:Class ; rdfs:label "ECG Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition ECG Qualifier is a set of Data providing additional information on ECG Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ecg/> ;
-    rdfs:subClassOf tfa:GroupHealth ;
-    skos:notation "TFA-ECQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ECGQualifier.json> .
-tfa:EEGQualifier a owl:Class ; rdfs:label "EEG Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition EEG Qualifier is a set of Data providing additional information on EEG Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/eeg/> ;
-    rdfs:subClassOf tfa:GroupHealth ;
-    skos:notation "TFA-EEQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/EEGQualifier.json> .
-tfa:EHRQualifier a owl:Class ; rdfs:label "EHR Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition EHR Qualifier is a set of Data providing additional information on EHR Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ehr/> ;
-    rdfs:subClassOf tfa:GroupHealth ;
-    skos:notation "TFA-EHQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/EHRQualifier.json> .
-tfa:MedicalImagingQualifier a owl:Class ; rdfs:label "Medical Imaging Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Medical Imaging Qualifier is a set of data providing additional information on medical imaging data for potential use by a machine. Medical imaging data represent spatial or spatio-temporal measurements of anatomical, functional, or molecular properties of biological tissues obtained using imaging modalities such as X-ray, Computed Tomography (CT), Magnetic Resonance Imaging (MRI), Ultrasound, Nuclear Medicine, and Optical Imaging. The Medical Imaging Qualifier specifies the sub-types, formats, and attributes of medical imaging data and enables a machine to correctly interpret, process, exchange, or analyze such data independently of the container in which the data are conveyed."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/medical-imaging/> ;
-    rdfs:subClassOf tfa:GroupHealth ;
-    skos:notation "TFA-MIQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MedicalImagingQualifier.json> .
-tfa:NeurophysiologicalSignalQualifier a owl:Class ; rdfs:label "Neurophysiological Signal Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition A Neurophysiological Signal Qualifier specifies metadata describing a Neurophysiological Signal Data instance. It does not contain signal samples; instead, it provides information about: the Sub-Type of the neurophysiological signal (e.g., EEG-Standard-10-20, MEG-Magnetometers, fNIRS-CW, EyeTracking-Gaze2D), the Format used to encode the signal (e.g., EDF, BDF, FIF, SNIRF, EyeLink ASC), and additional Attributes required to interpret the data (e.g., channel names, units, sampling rate, sensor layout). The Neurophysiological Signal Qualifier is used in conjunction with Neurophysiological Signal Data and is aggregated by the Neurophysiological Signal Object defined in MPAI-AIH/HSP."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/neurophysiological-signal/> ;
-    rdfs:subClassOf tfa:GroupHealth ;
-    skos:notation "TFA-NPQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/NeurophysiologicalSignalQualifier.json> .
-tfa:OmicsQualifier a owl:Class ; rdfs:label "Omics Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition A Genomics Omics Qualifier specifies metadata describing a Genomics Omics Data instance and providing information about: the Sub-Type of the genomics/omics data (e.g., whole-genome sequencing variants, RNA-seq expression matrix, methylation profiles, proteomics abundance tables), the Format used to encode the data (e.g., VCF variant representation, FASTQ/BAM reads, TSV/CSV matrices, HDF5-based assay containers), and"@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/omics/> ;
-    rdfs:subClassOf tfa:GroupHealth ;
-    skos:notation "TFA-OCQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/OmicsQualifier.json> .
-tfa:PhysiologicalSignalQualifier a owl:Class ; rdfs:label "Physiological Signal Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Physiological Signal Qualifier is a set of Data providing additional information on Physiological Signal Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/physiological-signal/> ;
-    rdfs:subClassOf tfa:GroupHealth ;
-    skos:notation "TFA-PSQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/PhysiologicalSignalQualifier.json> .
-tfa:MLModelQualifier a owl:Class ; rdfs:label "ML Model Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Machine Learning Model Qualifier is a set of Data providing additional information on Machine Learning Model Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ml-model/> ;
-    rdfs:subClassOf tfa:GroupMachineLearning ;
-    skos:notation "TFA-MMQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MLModelQualifier.json> .
-tfa:ThreeDModelQualifier a owl:Class ; rdfs:label "3D Model Qualifier"@en ; skos:definition "The 3D Model Qualifier is a set of Data providing additional information on 3D Model Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/3d-model/> ;
-    rdfs:subClassOf tfa:GroupMedia ;
+tfa:ThreeDModelQualifier a owl:Class ; rdfs:label "3D Model Qualifier"@en ; skos:definition "Specifies Sub-Type, Content and Transport Formats for 3D models."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/3DModelQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
     skos:notation "TFA-3MQ" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/3DModelQualifier.json> .
-tfa:AudioQualifier a owl:Class ; rdfs:label "Audio Qualifier"@en ; skos:definition "The Audio Qualifier is a set of Data providing additional information on Audio Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio/> ;
-    rdfs:subClassOf tfa:GroupMedia ;
-    skos:notation "TFA-AUQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AudioQualifier.json> .
-tfa:AudioVisualQualifier a owl:Class ; rdfs:label "Audio-Visual Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Audio-Visual Qualifier is a set of Data providing additional information on Audio-Visual Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio-visual/> ;
-    rdfs:subClassOf tfa:GroupMedia ;
-    skos:notation "TFA-AVQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AudioVisualQualifier.json> .
-tfa:ColourQualifier a owl:Class ; rdfs:label "Colour Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Colour Qualifier is Data providing additional information on Colour Space for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/colour/> ;
-    rdfs:subClassOf tfa:GroupMedia ;
-    skos:notation "TFA-CLQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ColourQualifier.json> .
-tfa:SpeechQualifier a owl:Class ; rdfs:label "Speech Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition The Speech Qualifier is a set of Data providing additional information on Speech Data for potential use by a machine. It describes: The structure of the signal (Formats) The origin of the speech (Source) The linguistic content (Metadata) The perceptual characteristics (SpeechCharacteristics) The systems interacting with the signal (Device)"@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech/> ;
-    rdfs:subClassOf tfa:GroupMedia ;
-    skos:notation "TFA-SPQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/SpeechQualifier.json> .
-tfa:TextQualifier a owl:Class ; rdfs:label "Text Qualifier"@en ; skos:definition "Text Qualifier is a set of Data providing additional information on Text Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/text/> ;
-    rdfs:subClassOf tfa:GroupMedia ;
-    skos:notation "TFA-TXQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/TextQualifier.json> .
-tfa:VisualQualifier a owl:Class ; rdfs:label "Visual Qualifier"@en ; skos:definition "The Visual Qualifier is a set of Data providing additional information on Visual Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/visual/> ;
-    rdfs:subClassOf tfa:GroupMedia ;
-    skos:notation "TFA-VIQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/VisualQualifier.json> .
-tfa:CertificateQualifier a owl:Class ; rdfs:label "Certificate Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Certificate Qualifier is a set of Data providing additional information on Certificate Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/certificate/> ;
-    rdfs:subClassOf tfa:GroupMetaverse ;
-    skos:notation "TFA-CTQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/CertificateQualifier.json> .
-tfa:ContractQualifier a owl:Class ; rdfs:label "Contract Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Contract Qualifier is a set of Data providing additional information on Contract Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/contract/> ;
-    rdfs:subClassOf tfa:GroupMetaverse ;
-    skos:notation "TFA-CCQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ContractQualifier.json> .
-tfa:CurrencyQualifier a owl:Class ; rdfs:label "Currency Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Currency Qualifier is a set of Data providing additional information on Currency Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/currency/> ;
-    rdfs:subClassOf tfa:GroupMetaverse ;
-    skos:notation "TFA-CUQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/CurrencyQualifier.json> .
-tfa:DiscoveryQualifier a owl:Class ; rdfs:label "Discovery Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Discovery Qualifier is a set of Data providing additional information on Discovery Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/discovery/> ;
-    rdfs:subClassOf tfa:GroupMetaverse ;
-    skos:notation "TFA-DVQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/DiscoveryQualifier.json> .
-tfa:InterpretationQualifier a owl:Class ; rdfs:label "Interpretation Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Interpretation Qualifier is a set of Data providing additional information on Interpretation Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/interpretation/> ;
-    rdfs:subClassOf tfa:GroupMetaverse ;
-    skos:notation "TFA-IFQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/InterpretationQualifier.json> .
-tfa:ProgramQualifier a owl:Class ; rdfs:label "Program Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Program Qualifier is a set of Data providing additional information on Program Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/program/> ;
-    rdfs:subClassOf tfa:GroupMetaverse ;
-    skos:notation "TFA-PRQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ProgramQualifier.json> .
-tfa:LocationQualifier a owl:Class ; rdfs:label "Location Qualifier"@en ; skos:definition "Location categories, formats, and implementation-defined attributes."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/Location/> ;
-    rdfs:subClassOf tfa:GroupSpaceTime ;
-    skos:notation "TFA-LCQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/LocationQualifier.json> .
-tfa:TimeQualifier a owl:Class ; rdfs:label "Time Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Time Qualifier is a set of data providing additional information on Time Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/time/> ;
-    rdfs:subClassOf tfa:GroupSpaceTime ;
-    skos:notation "TFA-TIQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/TimeQualifier.json> .
-tfa:SpatialQualifier a owl:Class ; rdfs:label "Spatial Qualifier"@en ; skos:definition "A Qualifier stating the conventions by which the numbers of a Spatial Attitude (OSD-OSA), of Spatial Data (CAV-SPD) and of Pointing Data (OSD-BPO) are to be read. It states what the data cannot state, and it does not change them. When the Qualifier is absent, the default conventions of the Data Type apply. For Position, Orientation and Spatial Attitude (OSD) they are those of ISO 8855: a right-handed East-North-Up frame; body axes X forward, Y left, Z up; Euler angles (α, β, γ) = (yaw, pitch, roll), intrinsic rotations about Z, Y′, X″, positive by the right-hand rule; degrees and metres; a quaternion (w, x, y, z). A Data Type with no stated default does not state its conventions."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/spatial/> ;
-    rdfs:subClassOf tfa:GroupSpaceTime ;
-    skos:notation "TFA-SAQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json> .
-tfa:ControlQualifier a owl:Class ; rdfs:label "Control Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Control Qualifier is a set of Data providing additional information on Control Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/control/> ;
-    rdfs:subClassOf tfa:GroupTheatrical ;
-    skos:notation "TFA-CXQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ControlQualifier.json> .
-tfa:DanceQualifier a owl:Class ; rdfs:label "Dance Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition DanceQualifier is a set of Data providing additional information on the limb movements of dancing humans or avatars for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/dance/> ;
-    rdfs:subClassOf tfa:GroupTheatrical ;
-    skos:notation "TFA-DNQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/DanceQualifier.json> .
-tfa:MetaverseQualifier a owl:Class ; rdfs:label "Metaverse Qualifier"@en ; skos:definition "2 Functional Requirements 3 Syntax 4 Semantics 1 Definition Metaverse Qualifier is a set of Data providing additional information on Metaverse API Data for potential use by a machine."@en ; dcterms:source <https://mpai.community/standards/mpai-tfa/v1-5/data-types/metaverse/> ;
-    rdfs:subClassOf tfa:GroupTheatrical ;
-    skos:notation "TFA-MAQ" ;
-    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MetaverseQualifier.json> .
+tfa:AnimationQualifier a owl:Class ; rdfs:label "Animation Qualifier"@en ; skos:definition "Specifies Sub-Type, Content and Transport Formats for Animations."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/AnimationQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-AMQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AnimationQualifier.json> .
 tfa:AnyQualifier a owl:Class ; rdfs:label "Any Qualifier"@en ; skos:definition "The Any Qualifier."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/AnyQualifier.json> ;
     rdfs:subClassOf tfa:Qualifier ;
     skos:notation "TFA-AYQ" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AnyQualifier.json> .
+tfa:AudioQualifier a owl:Class ; rdfs:label "Audio Qualifier"@en ; skos:definition "Specifies audio Sub-Type, encoding Formats, Attributes."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/AudioQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-AUQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AudioQualifier.json> .
+tfa:AudioVisualQualifier a owl:Class ; rdfs:label "AudioVisual Qualifier"@en ; skos:definition "Specifies Sub-Type, Content and Transport Formats for audio-visual (AV) data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/AudioVisualQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-AVQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/AudioVisualQualifier.json> .
+tfa:BehaviouralSignalQualifier a owl:Class ; rdfs:label "Behavioural Signal Qualifier"@en ; skos:definition "The Behavioural Signal Qualifier."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/BehaviouralSignalQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-BSQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/BehaviouralSignalQualifier.json> .
+tfa:BodyDescriptorsQualifier a owl:Class ; rdfs:label "Body Descriptors Qualifier"@en ; skos:definition "Qualifier describing subtypes, format, and attributes of body descriptors."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/BodyDescriptorsQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-BDQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/BodyDescriptorsQualifier.json> .
+tfa:CertificateQualifier a owl:Class ; rdfs:label "Certificate Qualifier"@en ; skos:definition "Qualifier for certificates describing subtypes, formats, and implementation-defined attributes."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/CertificateQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-CTQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/CertificateQualifier.json> .
+tfa:ClinicalRecordQualifier a owl:Class ; rdfs:label "Clinical Record Qualifier"@en ; skos:definition "Type-coding-context of symbolic clinical record data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/ClinicalRecordQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-CRQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ClinicalRecordQualifier.json> .
+tfa:ColourQualifier a owl:Class ; rdfs:label "Colour Qualifier"@en ; skos:definition "The Colour Qualifier."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/ColourQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-CLQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ColourQualifier.json> .
+tfa:ContractQualifier a owl:Class ; rdfs:label "Contract Qualifier"@en ; skos:definition "Subtypes, formats and implementation-defined attributes of contracts."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/ContractQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-CCQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ContractQualifier.json> .
+tfa:ControlQualifier a owl:Class ; rdfs:label "Control Qualifier"@en ; skos:definition "The Control Qualifier."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/ControlQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-CXQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ControlQualifier.json> .
+tfa:CurrencyQualifier a owl:Class ; rdfs:label "Currency Qualifier"@en ; skos:definition "Currency categories, formats, and implementation-defined attributes."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/CurrencyQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-CUQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/CurrencyQualifier.json> .
+tfa:DanceQualifier a owl:Class ; rdfs:label "Dance Qualifier"@en ; skos:definition "Qualifier describing dance notation formats and implementation-defined attributes."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/DanceQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-DNQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/DanceQualifier.json> .
+tfa:DiscoveryQualifier a owl:Class ; rdfs:label "Discovery Qualifier"@en ; skos:definition "Categories, formats and metadata for discovery content."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/DiscoveryQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-DVQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/DiscoveryQualifier.json> .
+tfa:ECGQualifier a owl:Class ; rdfs:label "ECG Qualifier"@en ; skos:definition "Qualifier for ECG content specifying subtype, format, and optional attributes."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/ECGQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-ECQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ECGQualifier.json> .
+tfa:EEGQualifier a owl:Class ; rdfs:label "EEG Qualifier"@en ; skos:definition "Qualifier for EEG/MEG content specifying subtype, format, and optional attributes."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/EEGQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-EEQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/EEGQualifier.json> .
+tfa:EHRQualifier a owl:Class ; rdfs:label "EHR Qualifier"@en ; skos:definition "Qualifier for EHR content indicating subtypes, format, and implementation-defined attributes."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/EHRQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-EHQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/EHRQualifier.json> .
+tfa:FaceDescriptorsQualifier a owl:Class ; rdfs:label "Face Descriptors Qualifier"@en ; skos:definition "Qualifier describing subtypes, format, and attributes of face descriptors."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/FaceDescriptorsQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-FDQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/FaceDescriptorsQualifier.json> .
+tfa:GNSSQualifier a owl:Class ; rdfs:label "GNSS Qualifier"@en ; skos:definition "Qualifier describing the structure, content format, subtype and attributes of GNSS data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/GNSSQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-GNQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/GNSSQualifier.json> .
 tfa:HealthDataQualifier a owl:Class ; rdfs:label "Health Data Qualifier"@en ; skos:definition "Unified entry point for Health Data Qualifiers, each specified by its own schema."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/HealthDataQualifier.json> ;
     rdfs:subClassOf tfa:Qualifier ;
     skos:notation "TFA-HDQ" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/HealthDataQualifier.json> .
+tfa:InterpretationQualifier a owl:Class ; rdfs:label "Interpretation Qualifier"@en ; skos:definition "Subtypes, formats, and attributes for Interpretation content. "@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/InterpretationQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-IFQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/InterpretationQualifier.json> .
+tfa:LiDARQualifier a owl:Class ; rdfs:label "LiDAR Qualifier"@en ; skos:definition "Qualifier describing subtypes, format, and attributes."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/LiDARQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-LIQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/LiDARQualifier.json> .
+tfa:LocationQualifier a owl:Class ; rdfs:label "Location Qualifier"@en ; skos:definition "Location categories, formats, and implementation-defined attributes."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/LocationQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-LCQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/LocationQualifier.json> .
+tfa:MLModelQualifier a owl:Class ; rdfs:label "ML Model Qualifier"@en ; skos:definition "Characteristics and regulatory attributes of a machine learning model."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/MLModelQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-MMQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MLModelQualifier.json> .
+tfa:MedicalImagingQualifier a owl:Class ; rdfs:label "Medical Imaging Qualifier"@en ; skos:definition "Specifies Sub-Types, Formats, and Attributes of medical imaging data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/MedicalImagingQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-MIQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MedicalImagingQualifier.json> .
+tfa:MetaverseQualifier a owl:Class ; rdfs:label "Metaverse Qualifier"@en ; skos:definition "Structure, content formats, subtype, and attributes of metaverse data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/MetaverseQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-MAQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MetaverseQualifier.json> .
+tfa:MoCapQualifier a owl:Class ; rdfs:label "MoCap Qualifier"@en ; skos:definition "Qualifier describing subtypes, format, and attributes of motion capture data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/MoCapQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-MCQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/MoCapQualifier.json> .
+tfa:NeurophysiologicalSignalQualifier a owl:Class ; rdfs:label "Neurophysiological Signal Qualifier"@en ; skos:definition "Sub-Types, Format, and Attributes of neurophysiological signals."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/NeurophysiologicalSignalQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-NPQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/NeurophysiologicalSignalQualifier.json> .
+tfa:OfflineMapQualifier a owl:Class ; rdfs:label "Offline Map Qualifier"@en ; skos:definition "Qualifier describing subtypes, format, and attributes of offline map data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/OfflineMapQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-OMQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/OfflineMapQualifier.json> .
+tfa:OmicsQualifier a owl:Class ; rdfs:label "Omics Qualifier"@en ; skos:definition "Omics Sub-Type groups, Format groups, and allowed pairings."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/OmicsQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-OCQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/OmicsQualifier.json> .
+tfa:PhysiologicalSignalQualifier a owl:Class ; rdfs:label "Physiological Signal Qualifier"@en ; skos:definition "Specifies Sub-Types, Formats, ans Attributes of of physiological signals."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/PhysiologicalSignalQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-PSQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/PhysiologicalSignalQualifier.json> .
+tfa:ProgramQualifier a owl:Class ; rdfs:label "Program Qualifier"@en ; skos:definition "Qualifier describing subtypes, formats, and implementation-defined attributes of program."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/ProgramQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-PRQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/ProgramQualifier.json> .
+tfa:RADARQualifier a owl:Class ; rdfs:label "RADAR Qualifier"@en ; skos:definition "Qualifier describing subtypes, format, and attributes of RADAR data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/RADARQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-RAQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/RADARQualifier.json> .
+tfa:SpatialQualifier a owl:Class ; rdfs:label "Spatial Qualifier"@en ; skos:definition "Qualifier stating the conventions by which the numbers of a Spatial Attitude, of Spatial Data and of Pointing Data are to be read: the representation, the reference frame, the axes and their handedness, the units and the order of the rotations. It states what the data cannot state, and it does not change them. When the Qualifier is absent, the default conventions of the Data Type apply. For Position, Orientation and Spatial Attitude (OSD) they are those of ISO 8855: a right-handed East-North-Up frame; body axes X forward, Y left, Z up; Euler angles (α, β, γ) = (yaw, pitch, roll), intrinsic rotations about Z, Y′, X″, positive by the right-hand rule; degrees and metres; a quaternion (w, x, y, z). A Data Type with no stated default does not state its conventions. A Qualifier carried by a Data Type that contains another (a Path of Points of View, a Spatial Attitude with its Position and Orientation) applies to what it contains, unless the contained Data Type carries its own."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-SAQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json> .
 tfa:SpeechDescriptorsQualifier a owl:Class ; rdfs:label "Speech Descriptors Qualifier"@en ; skos:definition "Qualifier describing subtypes, formats, and attributes of speech descriptors."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/SpeechDescriptorsQualifier.json> ;
     rdfs:subClassOf tfa:Qualifier ;
     skos:notation "TFA-SDQ" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/SpeechDescriptorsQualifier.json> .
+tfa:SpeechQualifier a owl:Class ; rdfs:label "Speech Qualifier"@en ; skos:definition "Qualifier describing the characteristics, structure, and provenance of speech data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/SpeechQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-SPQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/SpeechQualifier.json> .
 tfa:TextDescriptorsQualifier a owl:Class ; rdfs:label "Text Descriptors Qualifier"@en ; skos:definition "Qualifier describing subtypes, formats, and attributes of text descriptors."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/TextDescriptorsQualifier.json> ;
     rdfs:subClassOf tfa:Qualifier ;
     skos:notation "TFA-TDQ" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/TextDescriptorsQualifier.json> .
+tfa:TextQualifier a owl:Class ; rdfs:label "Text Qualifier"@en ; skos:definition "Qualifier describing the structure, metadata, linguistic properties and role of text data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/TextQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-TXQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/TextQualifier.json> .
+tfa:TimeQualifier a owl:Class ; rdfs:label "Time Qualifier"@en ; skos:definition "Qualifier describing subtypes, formats, and attributes for temporal structures."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/TimeQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-TIQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/TimeQualifier.json> .
+tfa:UltrasoundQualifier a owl:Class ; rdfs:label "Ultrasound Qualifier"@en ; skos:definition "Qualifier describing subtypes, format, and attributes of ultrasound data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/UltrasoundQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-USQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/UltrasoundQualifier.json> .
+tfa:VisualQualifier a owl:Class ; rdfs:label "Visual Qualifier"@en ; skos:definition "Characteristics, structure, formats, and metadata of visual data."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/data/VisualQualifier.json> ;
+    rdfs:subClassOf tfa:Qualifier ;
+    skos:notation "TFA-VIQ" ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/data/VisualQualifier.json> .
 tfa:ThreeDModelContentFormatsList a owl:Class ; rdfs:label "3DModel Content Formats"@en ; skos:definition "The values of 3DModel Content Formats."@en ; dcterms:source <https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelContentFormats.json> ;
     rdfs:subClassOf tfa:ContentFormat ;
     rdfs:seeAlso <https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelContentFormats.json> .
@@ -1077,6 +1074,9 @@ tfa:SpeechDescriptorsFormatsListWavLMSpeakerEmbedding a owl:NamedIndividual, tfa
 tfa:SpeechDescriptorsFormatsListWav2Vec20SpeakerEmbedding a owl:NamedIndividual, tfa:SpeechDescriptorsFormatsList ; rdfs:label "Wav2Vec 2.0 Speaker Embedding"@en ; skos:notation "Wav2Vec 2.0 Speaker Embedding" ; skos:definition "Speaker embedding derived from the self-supervised Wav2Vec 2.0 foundation model (Baevski et al. 2020)."@en .
 tfa:SpeechDescriptorsFormatsListOpenVoiceToneColourEmbedding256D a owl:NamedIndividual, tfa:SpeechDescriptorsFormatsList ; rdfs:label "OpenVoice Tone-Colour Embedding (256-d)"@en ; skos:notation "OpenVoice Tone-Colour Embedding (256-d)" ; skos:definition "Tone-colour (voice) embedding of the reference encoder of the OpenVoice V2 tone-colour converter (Qin et al. 2023): 256 numbers, the mean over the speech given, that the converter applies to speech in order to give it the voice described."@en .
 tfa:SpeechDescriptorsFormatsListWav2vec20DimensionalAffectValenceArousalDominance a owl:NamedIndividual, tfa:SpeechDescriptorsFormatsList ; rdfs:label "wav2vec 2.0 Dimensional Affect (valence, arousal, dominance)"@en ; skos:notation "wav2vec 2.0 Dimensional Affect (valence, arousal, dominance)" ; skos:definition "The valence, the arousal and the dominance of the speech, each about 0 to 1, as read by a wav2vec 2.0 model fine-tuned on dimensional speech emotion (audeering, Wagner et al. 2023): three numbers in this order."@en .
+tfa:SpeechDescriptorsFormatsListProsodicSpeechFeaturesCAEUSCV25 a owl:NamedIndividual, tfa:SpeechDescriptorsFormatsList ; rdfs:label "Prosodic Speech Features (CAE-USC V2.5)"@en ; skos:notation "Prosodic Speech Features (CAE-USC V2.5)" ; skos:definition "The prosodic features of a speech segment, as the Data of a Speech Descriptors Object in the format of MPAI-CAE CAE-USC V2.5 (CAE1/V2.5/formats/ProsodicSpeechFeatures.json): a list of intonations, each with a pitch, an intensity and a duration, and the unit of the numbers."@en .
+tfa:SpeechDescriptorsFormatsListEmotionlessSpeechFeaturesCAEUSCV25 a owl:NamedIndividual, tfa:SpeechDescriptorsFormatsList ; rdfs:label "Emotionless Speech Features (CAE-USC V2.5)"@en ; skos:notation "Emotionless Speech Features (CAE-USC V2.5)" ; skos:definition "The features of an emotionless speech segment, as the Data of a Speech Descriptors Object in the format of MPAI-CAE CAE-USC V2.5 (CAE1/V2.5/formats/EmotionlessSpeechFeatures.json): a list of numbers."@en .
+tfa:SpeechDescriptorsFormatsListNeuralSpeechFeaturesCAEUSCV25 a owl:NamedIndividual, tfa:SpeechDescriptorsFormatsList ; rdfs:label "Neural Speech Features (CAE-USC V2.5)"@en ; skos:notation "Neural Speech Features (CAE-USC V2.5)" ; skos:definition "The features of speech with an emotion, as the Data of a Speech Descriptors Object in the format of MPAI-CAE CAE-USC V2.5 (CAE1/V2.5/formats/NeuralSpeechFeatures.json): a list of numbers."@en .
 tfa:SpeechFileFormatsListWAV a owl:NamedIndividual, tfa:SpeechFileFormatsList ; rdfs:label "WAV"@en ; skos:notation "WAV" ; skos:definition "Waveform Audio File Format (WAV): an uncompressed or losslessly compressed audio container commonly used for high-quality speech recordings."@en .
 tfa:SpeechFileFormatsListMP4 a owl:NamedIndividual, tfa:SpeechFileFormatsList ; rdfs:label "MP4"@en ; skos:notation "MP4" ; skos:definition "MPEG-4 Part 14 (MP4): a multimedia container that can carry AAC/ALAC/Opus audio tracks, widely used for speech in mobile and web applications."@en .
 tfa:SpeechStreamFormatsListDASH a owl:NamedIndividual, tfa:SpeechStreamFormatsList ; rdfs:label "DASH"@en ; skos:notation "DASH" ; skos:definition "Dynamic Adaptive Streaming over HTTP (DASH), an ISO standard for segmented adaptive streaming of speech and audio over HTTP."@en .

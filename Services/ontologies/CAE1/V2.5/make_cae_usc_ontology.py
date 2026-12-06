@@ -2,8 +2,8 @@ r"""The ontology of CAE-USC V2.5 (2026-11-29; request: "build the CAE-USC ontolo
 
 One list of elements gives the OWL file - cae-usc.owl in RDF/XML, cae-usc.ttl the same in Turtle - and the HTML of the chapter "Ontology", so that they say the same thing.
 
-CAE-USC V2.5 specifies four Use Cases. Audio Recording Preservation (ARP) and Enhanced Audioconference Experience (EAE) are audio: the preservation of open-reel
-tapes, the audio scene of a meeting room. Emotion Enhanced Speech (EES) and Speech Restoration System (SRS) are speech: they add Emotion to speech and synthesise
+CAE-USC V2.5 specifies five Use Cases. Audio Recording Preservation (ARP) and Enhanced Audioconference Experience (EAE) are audio: the preservation of open-reel
+tapes, the audio scene of a meeting room. Add Emotion to Speech (AES), Speak Model with Emotion (SME) and Speech Restoration System (SRS) are speech: they add Emotion to speech and synthesise
 the damaged parts of a speaker's recording - the domain of MPAI-MMC, whose Emotion, Speech Features and Speech Descriptors Object they use (request, 2026-11-29:
 "the only use cases that are really CAE are EAE and ARP, while ERS and SRS are really MMC"). Every element says its Use Case; the published Standard is not changed.
 
@@ -31,7 +31,7 @@ WEB = 'https://mpai.community/standards/mpai-cae/usc/v2-5/'
 DEF, DT, AIM = WEB + 'definitions/', WEB + 'data-types/', WEB + 'ai-modules/'
 SCH = 'https://services.mpai.community/schemas/CAE1/V2.5/'
 CHOICE = 'MPAI choice'
-UCNAME = {'ARP': 'Audio Recording Preservation', 'EAE': 'Enhanced Audioconference Experience', 'EES': 'Emotion Enhanced Speech', 'SRS': 'Speech Restoration System', '': 'all'}
+UCNAME = {'ARP': 'Audio Recording Preservation', 'EAE': 'Enhanced Audioconference Experience', 'AES': 'Add Emotion to Speech', 'SME': 'Speak Model with Emotion', 'SRS': 'Speech Restoration System', '': 'all'}
 
 SRC = json.load(open(os.path.join(HERE, 'sources', 'cae-usc-pages.json'), encoding='utf-8'))
 PAGES = {p['slug']: p for p in SRC['pages']}
@@ -58,7 +58,8 @@ OWNERS = {'Audio Object': 'osd:AudioObject', 'Audio Scene Geometry': 'osd:AudioS
           'JSON': None}
 UC = {'ARP': ['Access Copy Files', 'Capstan', 'Editing List', 'Irregularity', 'Irregularity File', 'Irregularity Image', 'Preservation Audio File', 'Preservation Audio-Visual File',
               'Preservation Image', 'Preservation Master Files', 'Restored Audio Files', 'Useful Signal'],
-      'EES': ['Degree', 'Emotionless Speech', 'Model Utterance', 'Speech With Emotion File'],
+      'AES': ['Degree', 'Emotionless Speech', 'Speech With Emotion File'],
+      'SME': ['Model Utterance'],
       'EAE': ['Audio Channel', 'Microphone Array Geometry', 'Multichannel Audio', 'Multichannel Audio Stream', 'Spherical Coordinate System', 'Spherical Grid Resolution', 'Transform Audio',
               'Enhanced Transform Audio', 'Passthrough AIM'],
       'SRS': ['Damaged List', 'Damaged Section', 'Damaged Segment', 'Neural Network Speech Model', 'Restored Speech Segment', 'Speech Segments for Modelling', 'Text List']}
@@ -99,7 +100,7 @@ CLASSES['MicrophoneArrayGeometry']['matches'] = [('relatedMatch', 'sosa:Platform
 for f, d in (('EmotionlessSpeechFeatures', 'The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the features of emotionless speech.'),
              ('NeuralSpeechFeatures', 'The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the features of speech for the Neural Emotion Insertion.'),
              ('ProsodicSpeechFeatures', 'The format of the Data of a Speech Descriptors Object (MMC-SDO) giving the prosodic features of speech for the Prosodic Emotion Insertion.')):
-    cls(re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', f), [], d, SCH + 'formats/' + f + '.json', 'dt', 'EES', holder=SCH + 'formats/' + f + '.json')
+    cls(re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', f), [], d, SCH + 'formats/' + f + '.json', 'dt', 'AES', holder=SCH + 'formats/' + f + '.json')
 
 # ---- 3 the Use Cases and the AIMs
 ACR = {}
@@ -111,7 +112,7 @@ COMPOSITES = {}
 for k, s in AIMSCH.items():
     subs = [x.get('AIMType', '').rsplit('-V', 1)[0] for x in (s.get('SubAIMs') or [])]
     if subs: COMPOSITES[k] = subs
-USE = {'AudioRecordingPreservation': 'ARP', 'EnhancedAudioconferenceExperience': 'EAE', 'EmotionEnhancedSpeech': 'EES', 'SpeechRestorationSystem': 'SRS', 'AddEmotionToSpeech': 'EES', 'SpeakModelWithEmotion': 'EES'}
+USE = {'AudioRecordingPreservation': 'ARP', 'EnhancedAudioconferenceExperience': 'EAE', 'SpeechRestorationSystem': 'SRS', 'AddEmotionToSpeech': 'AES', 'SpeakModelWithEmotion': 'SME'}
 SLUGNAME = {'audio-description-packaging': 'Audio Descriptors Packaging', 'speech-feature-analysis-1': 'Speech Feature Analysis 1', 'speech-feature-analysis-2': 'Speech Feature Analysis 2',
             'short-time-fourier-transform': 'Short-time Fourier Transform'}
 AIMUC = {}
@@ -165,7 +166,7 @@ vals('SpeedStandard', 'Speed Standard', 'The tape speed standard of recording or
      [(v, f'{v} ips.', []) for v in (0.9375, 1.875, 3.75, 7.5, 15, 30)])
 vals('EqualisationStandard', 'Equalisation Standard', 'The equalisation standard of recording or digitisation (IEC 60094-1).', DT + 'irregularity-file/', SCH + 'data/IrregularityFile.json', 'ARP',
      [(v, f'The equalisation standard {v}.', []) for v in ('IEC', 'IEC1', 'IEC2')])
-vals('DegreeValue', 'Degree value', 'The strength of an Emotion.', DEF, None, 'EES', [(v, f'The Degree {v}.', []) for v in ('High', 'Medium', 'Low')])
+vals('DegreeValue', 'Degree value', 'The strength of an Emotion.', DEF, None, 'AES', [(v, f'The Degree {v}.', []) for v in ('High', 'Medium', 'Low')])
 
 # ---- relations
 RELATIONS = []
@@ -180,10 +181,11 @@ rel('restoredFrom', 'is restored from', 'RestoredAudioFiles', 'PreservationAudio
 rel('describesRestoration', 'describes', 'EditingList', 'RestoredAudioFiles', 'The Editing List describes the corrections occurred during the restoration process.', DEF, 'ARP')
 rel('packagedInto', 'is packaged into', 'PreservationAudioFile', 'PreservationMasterFiles', 'Packaging for Audio Preservation produces the Preservation Master Files and the Access Copy Files.', AIM + 'packaging-for-audio-preservation/', 'ARP')
 rel('accessCopyOf', 'is the access copy of', 'AccessCopyFiles', 'PreservationMasterFiles', 'Access Copy Files, including Restored Audio Files, are suitable for access, not for long-term preservation.', DEF, 'ARP')
-rel('addsEmotion', 'adds', 'EmotionEnhancedSpeech', 'mmc:Emotion', 'Emotion Enhanced Speech gives an emotionally charged version of an utterance, the Emotion named with its Degree or shown by a Model Utterance.', AIM + 'emotion-enhanced-speech/', 'EES')
-rel('hasDegree', 'has Degree', 'mmc:Emotion', 'DegreeValue', 'The Degree is the strength of a feature, with respect to Emotion High, Medium or Low.', DEF, 'EES')
-rel('modelOf', 'is a model of', 'ModelUtterance', 'mmc:Emotion', 'A Model Utterance demonstrates the Emotion to be added to Emotionless Speech.', DEF, 'EES')
-rel('describedBy', 'is described by', 'SpeechWithEmotionFile', 'mmc:SpeechDescriptorsObject', 'The speech features of EES are the Data of a Speech Descriptors Object, in one of three formats.', SCH + 'formats/NeuralSpeechFeatures.json', 'EES')
+rel('addsEmotion', 'adds', 'AddEmotionToSpeech', 'mmc:Emotion', 'Add Emotion to Speech gives an emotionally charged version of an utterance, the Emotion named with its Degree.', AIM + 'add-emotion-to-speech/', 'AES')
+rel('takesEmotionFrom', 'takes the Emotion from', 'SpeakModelWithEmotion', 'ModelUtterance', 'Speak Model with Emotion gives an emotionally charged version of an utterance, with the Emotion of a Model Utterance.', AIM + 'speak-model-with-emotion/', 'SME')
+rel('hasDegree', 'has Degree', 'mmc:Emotion', 'DegreeValue', 'The Degree is the strength of a feature, with respect to Emotion High, Medium or Low.', DEF, 'AES')
+rel('modelOf', 'is a model of', 'ModelUtterance', 'mmc:Emotion', 'A Model Utterance demonstrates the Emotion to be added to Emotionless Speech.', DEF, 'SME')
+rel('describedBy', 'is described by', 'SpeechWithEmotionFile', 'mmc:SpeechDescriptorsObject', 'The speech features of AES and SME are the Data of a Speech Descriptors Object; its Qualifier states which of the three formats they are in.', SCH + 'formats/NeuralSpeechFeatures.json', 'AES')
 rel('listsDamaged', 'lists', 'DamagedList', 'DamagedSegment', 'The Damaged List gives the text of the Damaged Segments requiring replacement with synthetic segments.', DEF, 'SRS')
 rel('containsSection', 'contains', 'DamagedSegment', 'DamagedSection', 'A Damaged Segment is damaged in its entirety or contains Damaged Sections.', DEF, 'SRS')
 rel('trainedOn', 'is trained on', 'NeuralNetworkSpeechModel', 'SpeechSegmentsForModelling', 'The Neural Network Speech Model is trained on the Speech Segments for Modelling.', DEF, 'SRS')
@@ -195,11 +197,11 @@ rel('madeOfBlocks', 'is made of', 'AudioChannel', 'AudioBlock', 'An Audio Channe
 rel('hasSubAIM', 'has Sub-AIM', 'aif:CompositeAIM', 'aif:AIM', 'A Composite AIM - a Use Case - is made of AIMs.', AIM, '')
 
 FINDINGS = [
-    ('Use Cases', 'ARP (preservation of open-reel tapes) and EAE (the audio scene of a meeting room) are audio. EES and SRS work on speech: they add an Emotion to speech and synthesise the damaged parts of a speaker\'s recording, using the Emotion, Speech Features and Speech Descriptors Object of MPAI-MMC - its domain. Each element of this ontology says its Use Case.'),
+    ('Use Cases', 'ARP (preservation of open-reel tapes) and EAE (the audio scene of a meeting room) are audio. AES, SME and SRS work on speech: they add an Emotion to speech and synthesise the damaged parts of a speaker\'s recording, using the Emotion, Speech Features and Speech Descriptors Object of MPAI-MMC - its domain. Each element of this ontology says its Use Case.'),
     ('Definitions', 'The Definitions define Audio Object, Audio Scene Geometry and Audio Data (MPAI-OSD), Emotion and Speech Features (MPAI-MMC) in other words; Degree (High, Medium, Low) is the Grade of MPAI-MMC; Irregularity refers to "Table 26 and Table 27", which are Table 1 and Table 2 of the Irregularity File page; JSON refers to a numbered reference.'),
     ('Irregularity File', 'The page gives CAE-IRF in its Conformance Testing, CAE-IRR in its Header and table; the class Damaged tape says "This class includes:" and lists nothing.'),
-    ('AIM pages', 'Add Emotion to Speech and Speak Model with Emotion (EES) have pages and schemas and are not in the AI Modules table; the pages of Neural Emotion Insertion, Prosodic Emotion Insertion, Emotion Feature Production and Speech Feature Analysis 1 and 2 have no Functions text (their definitions here are the Descriptions of their schemas); the slug audio-description-packaging carries Audio Descriptors Packaging.'),
-    ('Composites outside the Use Cases', 'Audio Scene Description (CAE-ASD) and Basic Audio Scene Description (CAE-BAS) are Composite AIMs of no Use Case; Audio Scene Object Identification, Audio Instance Identification, Audio Source Localisation, Audio Separation and Enhancement and Audio Descriptors Packaging are AIMs of none of the four Use Cases.'),
+    ('AIM pages', 'The pages of Neural Emotion Insertion, Prosodic Emotion Insertion, Emotion Feature Production and Speech Feature Analysis 1 and 2 have no Functions text (their definitions here are the Descriptions of their schemas); the slug audio-description-packaging carries Audio Descriptors Packaging.'),
+    ('Composites outside the Use Cases', 'Audio Scene Description (CAE-ASD) and Basic Audio Scene Description (CAE-BAS) are Composite AIMs of no Use Case; Audio Scene Object Identification, Audio Instance Identification, Audio Source Localisation, Audio Separation and Enhancement and Audio Descriptors Packaging are AIMs of none of the five Use Cases.'),
     ('Speech Restoration System', 'Its Composite has the Text-To-Speech of MPAI-MMC (MMC-TTS) as Sub-AIM; the Definitions name a "Speech Synthesis for Restoration AIM" (Text List), which does not exist.'),
     ('Other ontologies', 'Irregularities are preservation events (PREMIS Event); Preservation Master Files and Access Copy Files are PREMIS Representations; Audio Files, Channels and Streams are close to EBUCore (which also holds the Audio Definition Model of ITU-R BS.2088, referenced by CAE-USC); the microphones of an array are SOSA Sensors.'),
 ]
@@ -274,8 +276,8 @@ def chapter():
     H = ['Class', 'Use Case', 'Is a', 'Definition', 'Source', 'Close to']
     parts = ['<p>CAE-USC V2.5 specifies the ontology of Table 1 to Table 7: the Terms of its Definitions, its Data Types and formats, its Use Cases and AIMs, their relations and the values of its schemas. '
              'Every element has a definition, the source of that definition in this Technical Specification and its Use Case. An element marked <em>MPAI choice</em> has no definition of its own; the reason is given.</p>',
-             '<p>Of the four Use Cases, Audio Recording Preservation (ARP) and Enhanced Audioconference Experience (EAE) are audio: the preservation of open-reel tapes, the audio scene of a meeting room. '
-             'Emotion Enhanced Speech (EES) and Speech Restoration System (SRS) work on speech: they add an Emotion to speech and synthesise the damaged parts of a speaker\'s recording, with the Emotion, '
+             '<p>Of the five Use Cases, Audio Recording Preservation (ARP) and Enhanced Audioconference Experience (EAE) are audio: the preservation of open-reel tapes, the audio scene of a meeting room. '
+             'Add Emotion to Speech (AES), Speak Model with Emotion (SME) and Speech Restoration System (SRS) work on speech: they add an Emotion to speech and synthesise the damaged parts of a speaker\'s recording, with the Emotion, '
              'the Speech Features and the Speech Descriptors Object of MPAI-MMC. The tables give each element\'s Use Case.</p>',
              '<p>This ontology imports the ontologies of MPAI-AIF V3.0 (the AIMs), MPAI-OSD V1.5 (Audio and Speech Objects, Scene Descriptors and Geometry) and MPAI-MMC V2.5 (Emotion, Speech Features, '
              'Speech Descriptors Object); Table 6 gives the terms the Definitions define that they own. Close concepts of other ontologies are given by their identifiers, nothing copied: preservation in '

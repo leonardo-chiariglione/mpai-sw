@@ -1,7 +1,7 @@
 { "$schema":                "https://json-schema.org/draft/2020-12/schema",
   "$id":                    "https://services.mpai.community/schemas/CAE1/V2.5/formats/ProsodicSpeechFeatures.json",
   "title":                  "Prosodic Speech Features V2.5",
-  "description":            "The format of the Data of a Speech Descriptors Object (MMC-SDO-V2.5): the JSON text of its inline Data, or of what its DataURI gives, with no Qualifier that carries the prosodic features of a speech segment: what Speech Feature Analysis 1 (CAE-SFA) gives Prosodic Emotion Insertion (CAE-PEI). It replaces SpeechDescriptors1 and ProsodicSpeechDescriptors of CAE V2.1, which were the same schema.",
+  "description":            "The format of the Data of a Speech Descriptors Object (MMC-SDO-V2.5): the JSON text of its inline Data, or of what its DataURI gives, whose Qualifier (TFA-SDQ-V1.5) states the Format \"Prosodic Speech Features (CAE-USC V2.5)\" of the Speech Descriptors Formats of MPAI-TFA V1.5, that carries the prosodic features of a speech segment: what Speech Feature Analysis 1 (CAE-SFA) gives Prosodic Emotion Insertion (CAE-PEI). It replaces SpeechDescriptors1 and ProsodicSpeechDescriptors of CAE V2.1, which were the same schema.",
   "type":                   "object",
   "required":               [ "intonations", "unit" ],
   "properties":             {

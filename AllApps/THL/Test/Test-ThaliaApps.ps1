@@ -2,7 +2,7 @@
   Test-ThaliaApps.ps1 - one check per App that Thalia runs on this machine besides the browser Apps: Thalia starts the App, and the App does its job.
 
   It starts its own Thalia (port 5299) with its own folder of data: nothing of the User's Thalia, Store or Apps is touched (the Apps' storage is in that folder too).
-    - AES, SME, SRS, EES, ARP, EAE, CPP: Thalia starts the App's local Controller; the App's own program is then run with files on that Controller (--controller) and must give its result.
+    - AES, SME, SRS, ARP, EAE, CPP: Thalia starts the App's local Controller; the App's own program is then run with files on that Controller (--controller) and must give its result.
     - ASM: Thalia starts the ASM Controller and window; the window must show the Module's welcome.
     - CAS, CPS, TMA: Thalia starts the App's Controller and its questions (dialogs nobody answers here); the App's program is then run with files on that Controller and must give its result.
     - AUA: Thalia starts the door server and its page; the A-User is ready, is told to open the door when the bell rings, the Visitor rings, and the door opens.
@@ -17,7 +17,7 @@
   User runs it from the "MPAI as a Service" row; the App's own program is given the instance as its Controller.
   The browser Apps (MTS, MCA, ...): the Controller (local, or the instance) must also start the Module of the App (MODULE/Start), not only the page answer.
 #>
-param([string[]]$Apps = @('AES', 'SME', 'SRS', 'EES', 'ARP', 'EAE', 'CPP', 'ASM', 'CAS', 'CPS', 'TMA', 'LTP', 'VMS', 'AUA'), [string]$Data = '',
+param([string[]]$Apps = @('AES', 'SME', 'SRS', 'ARP', 'EAE', 'CPP', 'ASM', 'CAS', 'CPS', 'TMA', 'LTP', 'VMS', 'AUA'), [string]$Data = '',
       [ValidateSet('local', 'mas')][string]$Where = 'local', [switch]$FromStore)
 $Apps = @($Apps | ForEach-Object { $_ -split ',' })
 $ErrorActionPreference = 'Continue'
@@ -118,7 +118,6 @@ try {
         switch ($app) {
             'AES' { Check 'AES adds the emotion' ((RunWithFiles $exe @('--controller', $c, '--speech', $speech, '--emotion', 'SADNESS', '--degree', '0.7', '--out', "$out.wav") $app) -eq 0 -and (Test-Path "$out.wav")) }
             'SME' { Check 'SME gives the prosody of the model' ((RunWithFiles $exe @('--controller', $c, '--speech', $speech, '--model', $model, '--out', "$out.wav") $app) -eq 0 -and (Test-Path "$out.wav")) }
-            'EES' { Check 'EES adds the emotion' ((RunWithFiles $exe @('--controller', $c, '--speech', $speech, '--emotion', 'HAPPINESS', '--degree', '0.6', '--out', "$out.wav") $app) -eq 0 -and (Test-Path "$out.wav")) }
             'SRS' {
                 & $exe --demo "$out-demo" --original $speech --sections '1.0-1.8' | Out-Null
                 Check 'SRS restores the damaged section' ((RunWithFiles $exe @('--controller', $c, '--voice', (Join-Path $root 'Test\Data\Speech\clip1272.wav'), '--damaged', "$out-demo\damaged.wav", '--sections', '1.0-1.8', '--say', 'the', '--out', "$out.wav") $app) -eq 0 -and (Test-Path "$out.wav"))

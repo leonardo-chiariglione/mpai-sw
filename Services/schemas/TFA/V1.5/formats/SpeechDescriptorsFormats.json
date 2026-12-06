@@ -30,4 +30,10 @@
     { "const": "OpenVoice Tone-Colour Embedding (256-d)",
       "description": "Tone-colour (voice) embedding of the reference encoder of the OpenVoice V2 tone-colour converter (Qin et al. 2023): 256 numbers, the mean over the speech given, that the converter applies to speech in order to give it the voice described." },
     { "const": "wav2vec 2.0 Dimensional Affect (valence, arousal, dominance)",
-      "description": "The valence, the arousal and the dominance of the speech, each about 0 to 1, as read by a wav2vec 2.0 model fine-tuned on dimensional speech emotion (audeering, Wagner et al. 2023): three numbers in this order." } ] }
+      "description": "The valence, the arousal and the dominance of the speech, each about 0 to 1, as read by a wav2vec 2.0 model fine-tuned on dimensional speech emotion (audeering, Wagner et al. 2023): three numbers in this order." },
+    { "const": "Prosodic Speech Features (CAE-USC V2.5)",
+      "description": "The prosodic features of a speech segment, as the Data of a Speech Descriptors Object in the format of MPAI-CAE CAE-USC V2.5 (CAE1/V2.5/formats/ProsodicSpeechFeatures.json): a list of intonations, each with a pitch, an intensity and a duration, and the unit of the numbers." },
+    { "const": "Emotionless Speech Features (CAE-USC V2.5)",
+      "description": "The features of an emotionless speech segment, as the Data of a Speech Descriptors Object in the format of MPAI-CAE CAE-USC V2.5 (CAE1/V2.5/formats/EmotionlessSpeechFeatures.json): a list of numbers." },
+    { "const": "Neural Speech Features (CAE-USC V2.5)",
+      "description": "The features of speech with an emotion, as the Data of a Speech Descriptors Object in the format of MPAI-CAE CAE-USC V2.5 (CAE1/V2.5/formats/NeuralSpeechFeatures.json): a list of numbers." } ] }

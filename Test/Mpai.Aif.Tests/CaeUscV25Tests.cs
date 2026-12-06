@@ -44,11 +44,11 @@ public class CaeUscV25Tests
     }
 
     [Fact]
-    public void ThereAreThirtyOneAimsAndTheFourWorkflowsAreCompositeAims()
+    public void ThereAreThirtyAimsAndTheWorkflowsAreCompositeAims()
     {
         var files = Directory.EnumerateFiles(Folder, "*.json").ToList();
-        Assert.Equal(31, files.Count);
-        foreach (var name in new[] { "AudioRecordingPreservation", "EmotionEnhancedSpeech", "EnhancedAudioconferenceExperience", "SpeechRestorationSystem" })
+        Assert.Equal(30, files.Count);
+        foreach (var name in new[] { "AudioRecordingPreservation", "EnhancedAudioconferenceExperience", "SpeechRestorationSystem", "AddEmotionToSpeech" })
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Folder, name + ".json")));
             Assert.True(doc.RootElement.GetProperty("SubAIMs").GetArrayLength() >= 3, name);
