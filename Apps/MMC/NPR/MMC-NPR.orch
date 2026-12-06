@@ -12,7 +12,8 @@
 #  There is no welcome here: this App runs under the MAS launcher, which
 #  welcomes the person and offers the Apps (MPAI-MAS.orch).
 #
-#  A step completes before the next begins.
+#  A step completes before the next begins, except a step written meanwhile,
+#  which the next step does not wait for (AIF V3.0 WDL, N-78).
 # =============================================================================
 
 workflow MMC-NPR over 1MMC-NPR-V2.5-I01
@@ -34,15 +35,15 @@ on Start:
 
         acquire Column (OSD-PNT-V1.5)
 
-        # --- said before the work on the column starts: a step completes before the next begins ---
-
-        prompt "Thank you, wait while the model is uploaded."
-
         # --- the Module is given the page, the point and the machine's ID ---
 
         offer Page (OSD-BVO-V1.5)
         offer Column (OSD-PNT-V1.5)
         offer MachineID (string:1) = "Read newspapers"
+
+        # --- said WHILE the Module works on the column (meanwhile: the ask does not wait for the words) ---
+
+        meanwhile prompt "Thank you, wait while the model is uploaded."
 
         # --- and gives the text of the column, as the machine's Portable Avatar ---
 

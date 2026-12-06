@@ -112,10 +112,28 @@ public sealed class WorkflowInterpreter
 
     private async Task WalkAsync(IReadOnlyList<Step> steps, CancellationToken stop)
     {
-        foreach (var step in steps)
+        // MEANWHILE (N-78): a step written 'meanwhile' is begun and not waited for; the next step runs beside it, and it is waited for once
+        // that step has completed - before the step after the next begins, or before the block ends. What the step reads of the data (the
+        // words of a prompt, the data presented) it reads when it begins, before the next step can change them.
+        Task? meanwhile = null;
+        try
         {
-            if (stop.IsCancellationRequested && step.Kind != StepKind.StopModule) return;
-            await StepAsync(step, stop);
+            foreach (var step in steps)
+            {
+                if (stop.IsCancellationRequested && step.Kind != StepKind.StopModule) return;
+                if (step.Meanwhile)
+                {
+                    if (meanwhile is not null) { await meanwhile; meanwhile = null; }
+                    meanwhile = StepAsync(step, stop);
+                    continue;
+                }
+                await StepAsync(step, stop);
+                if (meanwhile is not null) { await meanwhile; meanwhile = null; }
+            }
+        }
+        finally
+        {
+            if (meanwhile is not null) await meanwhile;
         }
         if (bound.Count > 0) await PlayAsync(stop);
     }

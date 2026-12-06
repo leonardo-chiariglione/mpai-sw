@@ -1,0 +1,387 @@
+{
+ "classes": [
+  "x1",
+  "x2",
+  "x0.5",
+  "x4",
+  "x0.25"
+ ],
+ "factors": [
+  1.0,
+  2.0,
+  0.5,
+  4.0,
+  0.25
+ ],
+ "note": "TRAINED AND TESTED ON SIMULATED SPEED ERRORS (resampling) OF PUBLIC-DOMAIN/CC0 MUSIC AND OF SPEECH; NO REAL TAPE WAS USED.",
+ "per_second_val": {
+  "n": 1379,
+  "accuracy": 0.868020304568528,
+  "right_or_not_accuracy": 0.939811457577955,
+  "confusion_rows_truth_cols_answer": {
+   "x1": {
+    "x1": 235,
+    "x2": 18,
+    "x0.5": 24,
+    "x4": 1,
+    "x0.25": 1
+   },
+   "x2": {
+    "x1": 19,
+    "x2": 223,
+    "x0.5": 1,
+    "x4": 33,
+    "x0.25": 1
+   },
+   "x0.5": {
+    "x1": 19,
+    "x2": 3,
+    "x0.5": 223,
+    "x4": 0,
+    "x0.25": 34
+   },
+   "x4": {
+    "x1": 1,
+    "x2": 6,
+    "x0.5": 0,
+    "x4": 258,
+    "x0.25": 0
+   },
+   "x0.25": {
+    "x1": 0,
+    "x2": 0,
+    "x0.5": 21,
+    "x4": 0,
+    "x0.25": 258
+   }
+  },
+  "accuracy_music": 0.8596078431372549,
+  "n_music": 1275,
+  "accuracy_speech": 0.9711538461538461,
+  "n_speech": 104
+ },
+ "per_second_test": {
+  "n": 2701,
+  "accuracy": 0.7974824139207701,
+  "right_or_not_accuracy": 0.8992965568308035,
+  "confusion_rows_truth_cols_answer": {
+   "x1": {
+    "x1": 416,
+    "x2": 32,
+    "x0.5": 87,
+    "x4": 3,
+    "x0.25": 7
+   },
+   "x2": {
+    "x1": 85,
+    "x2": 397,
+    "x0.5": 3,
+    "x4": 54,
+    "x0.25": 1
+   },
+   "x0.5": {
+    "x1": 47,
+    "x2": 8,
+    "x0.5": 429,
+    "x4": 0,
+    "x0.25": 61
+   },
+   "x4": {
+    "x1": 7,
+    "x2": 98,
+    "x0.5": 2,
+    "x4": 419,
+    "x0.25": 0
+   },
+   "x0.25": {
+    "x1": 4,
+    "x2": 0,
+    "x0.5": 48,
+    "x4": 0,
+    "x0.25": 493
+   }
+  },
+  "accuracy_music": 0.7911708253358926,
+  "n_music": 2605,
+  "accuracy_speech": 0.96875,
+  "n_speech": 96
+ },
+ "whole_recording_test": {
+  "n": 316,
+  "accuracy": 0.9272151898734177,
+  "right_or_not_accuracy": 0.9746835443037974,
+  "confusion_rows_truth_cols_answer": {
+   "x1": {
+    "x1": 59,
+    "x2": 3,
+    "x0.5": 2,
+    "x4": 0,
+    "x0.25": 0
+   },
+   "x2": {
+    "x1": 1,
+    "x2": 60,
+    "x0.5": 0,
+    "x4": 3,
+    "x0.25": 0
+   },
+   "x0.5": {
+    "x1": 2,
+    "x2": 0,
+    "x0.5": 59,
+    "x4": 0,
+    "x0.25": 3
+   },
+   "x4": {
+    "x1": 0,
+    "x2": 6,
+    "x0.5": 0,
+    "x4": 54,
+    "x0.25": 0
+   },
+   "x0.25": {
+    "x1": 0,
+    "x2": 0,
+    "x0.5": 3,
+    "x4": 0,
+    "x0.25": 61
+   }
+  },
+  "accuracy_music": 0.9206896551724137,
+  "n_music": 290,
+  "accuracy_speech": 1.0,
+  "n_speech": 26,
+  "wrong": [
+   {
+    "cls": 2,
+    "key": "music/guitar/Audio_files_of_spanish_guitar_chords_05.wav",
+    "excerpt": 0,
+    "kind": "music",
+    "seconds": 59.69,
+    "answer": "x0.25",
+    "probability": 1.0,
+    "seconds_judged": 58
+   },
+   {
+    "cls": 2,
+    "key": "music/guitar/Enrique_Granados_-_danza_espanola_op._37_h._142_-_xii._arabesca.ogg",
+    "excerpt": 2,
+    "kind": "music",
+    "seconds": 58.59,
+    "answer": "x0.25",
+    "probability": 0.9946,
+    "seconds_judged": 59
+   },
+   {
+    "cls": 1,
+    "key": "music/guitar/Monplaisir_-_03_-_Grab_your_guitar_we_have_to_fight.ogg",
+    "excerpt": 2,
+    "kind": "music",
+    "seconds": 14.96,
+    "answer": "x1",
+    "probability": 0.9979,
+    "seconds_judged": 15
+   },
+   {
+    "cls": 3,
+    "key": "music/guitar/Monplaisir_-_03_-_Grab_your_guitar_we_have_to_fight.ogg",
+    "excerpt": 1,
+    "kind": "music",
+    "seconds": 7.7,
+    "answer": "x2",
+    "probability": 0.6103,
+    "seconds_judged": 8
+   },
+   {
+    "cls": 3,
+    "key": "music/guitar/Monplaisir_-_03_-_Grab_your_guitar_we_have_to_fight.ogg",
+    "excerpt": 2,
+    "kind": "music",
+    "seconds": 7.7,
+    "answer": "x2",
+    "probability": 0.9985,
+    "seconds_judged": 8
+   },
+   {
+    "cls": 3,
+    "key": "music/guitar/Monplaisir_-_03_-_Grab_your_guitar_we_have_to_fight.ogg",
+    "excerpt": 3,
+    "kind": "music",
+    "seconds": 7.7,
+    "answer": "x2",
+    "probability": 1.0,
+    "seconds_judged": 8
+   },
+   {
+    "cls": 0,
+    "key": "music/guitar/Monplaisir_-_10_-_Sometimes_my_guitar_talks_to_me.ogg",
+    "excerpt": 0,
+    "kind": "music",
+    "seconds": 30.32,
+    "answer": "x2",
+    "probability": 1.0,
+    "seconds_judged": 31
+   },
+   {
+    "cls": 1,
+    "key": "music/guitar/Monplaisir_-_10_-_Sometimes_my_guitar_talks_to_me.ogg",
+    "excerpt": 0,
+    "kind": "music",
+    "seconds": 15.38,
+    "answer": "x4",
+    "probability": 1.0,
+    "seconds_judged": 16
+   },
+   {
+    "cls": 2,
+    "key": "music/guitar/Monplaisir_-_10_-_Sometimes_my_guitar_talks_to_me.ogg",
+    "excerpt": 0,
+    "kind": "music",
+    "seconds": 60.11,
+    "answer": "x1",
+    "probability": 1.0,
+    "seconds_judged": 61
+   },
+   {
+    "cls": 3,
+    "key": "music/organ/J.S.Bach_BWV_578.oga",
+    "excerpt": 1,
+    "kind": "music",
+    "seconds": 7.68,
+    "answer": "x2",
+    "probability": 0.9885,
+    "seconds_judged": 8
+   },
+   {
+    "cls": 3,
+    "key": "music/organ/J.S.Bach_BWV_578.oga",
+    "excerpt": 2,
+    "kind": "music",
+    "seconds": 7.68,
+    "answer": "x2",
+    "probability": 1.0,
+    "seconds_judged": 8
+   },
+   {
+    "cls": 3,
+    "key": "music/organ/J.S.Bach_BWV_578.oga",
+    "excerpt": 3,
+    "kind": "music",
+    "seconds": 7.68,
+    "answer": "x2",
+    "probability": 0.9999,
+    "seconds_judged": 8
+   },
+   {
+    "cls": 4,
+    "key": "music/organ/J.S.Bach_BWV_578.oga",
+    "excerpt": 0,
+    "kind": "music",
+    "seconds": 119.08,
+    "answer": "x0.5",
+    "probability": 1.0,
+    "seconds_judged": 112
+   },
+   {
+    "cls": 0,
+    "key": "music/piano/Beethoven_-_Piano_Sonata_No._28_in_A_Major_Op._101_-_III._Langsam_und_sehnsuchtsvoll_and_I",
+    "excerpt": 1,
+    "kind": "music",
+    "seconds": 29.19,
+    "answer": "x0.5",
+    "probability": 0.9664,
+    "seconds_judged": 30
+   },
+   {
+    "cls": 2,
+    "key": "music/piano/Beethoven_-_Piano_Sonata_No._28_in_A_Major_Op._101_-_III._Langsam_und_sehnsuchtsvoll_and_I",
+    "excerpt": 1,
+    "kind": "music",
+    "seconds": 60.89,
+    "answer": "x0.25",
+    "probability": 1.0,
+    "seconds_judged": 61
+   },
+   {
+    "cls": 0,
+    "key": "music/piano/Schubert_-_Piano_Sonata_No._13_in_A_major_D664_-_II._Andante_Paul_Pitman_.flac",
+    "excerpt": 3,
+    "kind": "music",
+    "seconds": 30.15,
+    "answer": "x0.5",
+    "probability": 1.0,
+    "seconds_judged": 31
+   },
+   {
+    "cls": 0,
+    "key": "music/violin/J._S._Bach_Violin_Sonata_No.1_in_G_minor_BWV_1001_I._Adagio.ogg",
+    "excerpt": 1,
+    "kind": "music",
+    "seconds": 30.24,
+    "answer": "x2",
+    "probability": 1.0,
+    "seconds_judged": 31
+   },
+   {
+    "cls": 0,
+    "key": "music/violin/J._S._Bach_Violin_Sonata_No.1_in_G_minor_BWV_1001_I._Adagio.ogg",
+    "excerpt": 3,
+    "kind": "music",
+    "seconds": 30.24,
+    "answer": "x2",
+    "probability": 1.0,
+    "seconds_judged": 31
+   },
+   {
+    "cls": 4,
+    "key": "music/violin/J._S._Bach_Violin_Sonata_No.1_in_G_minor_BWV_1001_I._Adagio.ogg",
+    "excerpt": 2,
+    "kind": "music",
+    "seconds": 122.64,
+    "answer": "x0.5",
+    "probability": 1.0,
+    "seconds_judged": 107
+   },
+   {
+    "cls": 4,
+    "key": "music/violin/J._S._Bach_Violin_Sonata_No.1_in_G_minor_BWV_1001_I._Adagio.ogg",
+    "excerpt": 3,
+    "kind": "music",
+    "seconds": 122.64,
+    "answer": "x0.5",
+    "probability": 0.8822,
+    "seconds_judged": 123
+   },
+   {
+    "cls": 1,
+    "key": "music/voice/Daisy_Bell_sung_by_Edward_M._Favor.ogg",
+    "excerpt": 1,
+    "kind": "music",
+    "seconds": 14.7,
+    "answer": "x4",
+    "probability": 1.0,
+    "seconds_judged": 15
+   },
+   {
+    "cls": 1,
+    "key": "music/voice/Daisy_Bell_sung_by_Edward_M._Favor.ogg",
+    "excerpt": 2,
+    "kind": "music",
+    "seconds": 14.7,
+    "answer": "x4",
+    "probability": 0.9945,
+    "seconds_judged": 15
+   },
+   {
+    "cls": 2,
+    "key": "music/voice/_Marching_Through_Georgia_by_Henry_C._Work_sung_by_Harlan_Stanley_1904_.ogg",
+    "excerpt": 0,
+    "kind": "music",
+    "seconds": 58.35,
+    "answer": "x1",
+    "probability": 1.0,
+    "seconds_judged": 56
+   }
+  ]
+ }
+}

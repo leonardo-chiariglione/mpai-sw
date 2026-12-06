@@ -78,7 +78,7 @@ public class CaeUscV25EesTests
 
     private static async Task<Audio> Neural(Audio emotionless, string category, double? degree, string? language = null)
     {
-        var sfb = await Ok(new SfbAimProcessor("sfb", "sel", "speech", "out").ProcessAsync(Of(("sel", Selector("s2")), ("speech", SpeechObject.Make("neutral", emotionless)))));
+        var sfb = await Ok(new SfbAimProcessor("sfb", "speech", "out").ProcessAsync(Of(("speech", SpeechObject.Make("neutral", emotionless)))));
         Assert.True(Valid(["MMC", "V2.5", "data", "SpeechDescriptorsObject.json"], sfb.Ports["out"]));
         var efpInputs = new List<(string, string)> { ("features", sfb.Ports["out"]), ("emotion", Emotion(category, degree)) };
         if (language is not null) efpInputs.Add(("lang", new JsonObject { ["Header"] = "OSD-SEL-V1.5", ["Language"] = new JsonObject { ["InputLanguage"] = language, ["OutputLanguage"] = language } }.ToJsonString()));

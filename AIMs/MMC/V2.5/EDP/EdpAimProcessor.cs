@@ -115,6 +115,10 @@ public sealed class EdpAimProcessor : IAimProcessor
     // retrieved for it has come (whichever comes first).
     private readonly string _knowledgePort;
     private Message? _waitingForKnowledge;
+    // ONLY WHERE DOMAIN KNOWLEDGE COMES (N-79, 2026-12-06). The L3 of this AIM declares a Domain Knowledge Port since 2026-11-28, so every Module that uses it had its
+    // dialogue held until Domain Knowledge came - also the Modules that connect nothing to that Port (MCA, AMC, CAS, CPS), whose Entity Dialogue Processing then never
+    // answered. A turn waits for Domain Knowledge only once some has come on the Port: the application that gives it (CAV-HCI) gives it first, unasked.
+    private bool _knowledgeCame;
     private string? _known;
     private string? _knownJson;          // that Domain Knowledge as it came on its Port (MMC-DKN JSON); _known is its text, as the model is given it
     private string? _knownThisTurn;      // the Domain Knowledge the answer of this turn was given from, as JSON: the Passenger Request its HCI Data records
@@ -246,13 +250,14 @@ public sealed class EdpAimProcessor : IAimProcessor
         if (_knowledgePort.Length > 0)
         {
             var knowledge = KnowledgeOf(message);
+            if (message.Ports.TryGetValue(_knowledgePort, out var k) && !string.IsNullOrWhiteSpace(k)) _knowledgeCame = true;
             var spoken = ReadText(message, _textPort);
             // DOMAIN KNOWLEDGE WITH NOTHING SAID (N-70, 2026-12-04): what the application gives of itself, unasked (its items carry no Relevance: they are not retrieved for what the
             // person said), is not an answer to keep for the next turn. What changed in it since the last time is news, said once; the first time, nothing is new.
             if (knowledge is not null && string.IsNullOrWhiteSpace(spoken) && _waitingForKnowledge is null && Unasked(message.Ports[_knowledgePort]) is { } given)
                 return System.Threading.Tasks.Task.FromResult(News(message, given));
             if (knowledge is not null) { _known = knowledge; _knownJson = message.Ports.GetValueOrDefault(_knowledgePort); }
-            if (!string.IsNullOrWhiteSpace(spoken) && _known is null) { _waitingForKnowledge = message; return System.Threading.Tasks.Task.FromResult(new Message { MessageId = message.MessageId, MessageType = message.MessageType, Ports = new Dictionary<string, string>() }); }
+            if (!string.IsNullOrWhiteSpace(spoken) && _known is null && _knowledgeCame) { _waitingForKnowledge = message; return System.Threading.Tasks.Task.FromResult(new Message { MessageId = message.MessageId, MessageType = message.MessageType, Ports = new Dictionary<string, string>() }); }
             if (string.IsNullOrWhiteSpace(spoken))
             {
                 if (_waitingForKnowledge is not { } waiting || _known is null)

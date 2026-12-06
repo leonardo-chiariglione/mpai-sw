@@ -939,9 +939,9 @@ public partial class MainWindow : Window
         // one the person will speak or write, and the one the answer is to be in.
         // Both are asked for together and returned as one datum.
         // AN EMOTION AND ITS DEGREE: chosen from the list of MPAI-MMC and set with a slider.
-        devices.RegisterAcquire("MMC-EEM-V2.5", async (_, _) =>
+        devices.RegisterAcquire("MMC-EEM-V2.5", async (_, wanted) =>
         {
-            var picked = await Dispatcher.InvokeAsync(ChooseEmotion);
+            var picked = await Dispatcher.InvokeAsync(() => ChooseEmotion(wanted));
             if (picked is not { } p) return null;
             return new System.Text.Json.Nodes.JsonObject
             {
@@ -1299,14 +1299,32 @@ public partial class MainWindow : Window
     ];
     private string _lastEmotion = "SADNESS";
     private double _lastDegree = 0.5;
+    private bool _emotionPicked;           // after a first choice, that choice is offered again
     private byte[]? _lastSpeechWav;
 
-    // A small window with the list of emotions and a slider for how strong; the previous choice is offered again.
-    private (string Category, double Degree)? ChooseEmotion()
+    // THE EMOTIONS A WORKFLOW OFFERS: an acquire may state an Emotion whose categories are those to choose from and whose Degree is the one to start at; none stated, all of them.
+    private static ((string Category, string Name)[] Offered, double? Degree) EmotionsOf(string? wanted)
     {
+        try
+        {
+            if (wanted is not null && System.Text.Json.Nodes.JsonNode.Parse(wanted) is System.Text.Json.Nodes.JsonObject o)
+            {
+                var offered = o["EmotionCategory"] is System.Text.Json.Nodes.JsonObject c ? Emotions.Where(e => c.ContainsKey(e.Category)).ToArray() : [];
+                return (offered.Length > 0 ? offered : Emotions, (double?)o["Degree"]);
+            }
+        }
+        catch (System.Text.Json.JsonException) { }
+        return (Emotions, null);
+    }
+
+    // A small window with the list of emotions and a slider for how strong; the previous choice is offered again.
+    private (string Category, double Degree)? ChooseEmotion(string? wanted)
+    {
+        var (offered, start) = EmotionsOf(wanted);
+        if (start is { } degree && !_emotionPicked) _lastDegree = degree;
         var box = new System.Windows.Controls.ComboBox { Width = 200, Margin = new Thickness(0, 4, 0, 10) };
-        foreach (var (category, name) in Emotions) box.Items.Add(new System.Windows.Controls.ComboBoxItem { Content = name, Tag = category });
-        box.SelectedIndex = Math.Max(0, Array.FindIndex(Emotions, e => e.Category == _lastEmotion));
+        foreach (var (category, name) in offered) box.Items.Add(new System.Windows.Controls.ComboBoxItem { Content = name, Tag = category });
+        box.SelectedIndex = Math.Max(0, Array.FindIndex(offered, e => e.Category == _lastEmotion));
         var slider = new System.Windows.Controls.Slider { Minimum = 0, Maximum = 100, TickFrequency = 5, IsSnapToTickEnabled = true, Value = _lastDegree * 100, Width = 200 };
         var shown = new System.Windows.Controls.TextBlock { Margin = new Thickness(0, 2, 0, 10) };
         void Show() => shown.Text = $"{slider.Value:0} %";
@@ -1329,6 +1347,7 @@ public partial class MainWindow : Window
         if (dialog.ShowDialog() != true) return null;
         _lastEmotion = (box.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Tag as string ?? "SADNESS";
         _lastDegree = slider.Value / 100.0;
+        _emotionPicked = true;
         return (_lastEmotion, _lastDegree);
     }
 

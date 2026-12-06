@@ -44,7 +44,7 @@ public sealed class TapeIrregularityModel : IDisposable
     }
 
     // The clip at 16 kHz: above that rate it is low-passed first (a Butterworth of order four at 7 kHz, two second-order sections), so that what is above 8 kHz does not fold into the band.
-    private static Audio To16k(Audio clip)
+    internal static Audio To16k(Audio clip)
     {
         if (clip.Rate <= Rate) return clip.At(Rate);
         var x = clip.Samples.Select(s => (double)s).ToArray();

@@ -100,6 +100,12 @@ public sealed class Step
     public IReadOnlyList<Step> Alternatives { get; init; } = Array.Empty<Step>();
     public int      Line          { get; init; }   // so a message can name the place
 
+    // MEANWHILE (N-78, 2026-12-06): 'meanwhile prompt "..."', 'meanwhile display L', 'meanwhile present L'. The step begins and the NEXT step
+    // begins at once, without waiting for it; it completes before the step after the next begins (or before the block ends). So words are
+    // said while the Module works: 'meanwhile prompt "Wait while ..."' followed by 'ask L (T)'. Only the User Agent's renderings may be
+    // written so: a request of the Controller, an acquisition or a loop is never left running beside another step.
+    public bool     Meanwhile     { get; init; }
+
     public bool IsControllerRequest => Kind is
         StepKind.StartModule or StepKind.StopModule or StepKind.PauseModule or
         StepKind.ResumeModule or StepKind.Take or StepKind.Give or

@@ -50,7 +50,7 @@ public sealed class TicAimProcessor(string instanceId, string audioFilesKey, str
             if (Get(message, videoIrregularityKey) is string v) { var (list, offset) = IrregularityFile.Read(v); _video = list; _offset = offset ?? _offset; }
             if (_audio.Count == 0 && _video.Count == 0) return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "IrregularityFile", DataType = "CAE-IRR-V2.5" });
 
-            var selected = IrregularityFile.Union(_audio.Concat(_video)).Select(Classify).Select(Measure).Where(i => i.Type is not null).ToList();
+            var selected = MeasureAll(IrregularityFile.Union(_audio.Concat(_video)).Select(Classify).ToList()).Where(i => i.Type is not null).ToList();
             var signature = IrregularityFile.Signature(selected) + "#" + string.Join(",", selected.Where(i => _images.ContainsKey(i.Id)).Select(i => i.Id));
             if (selected.Count == 0 || signature == _lastSignature) return Task.FromResult(new Message { MessageId = message.MessageId, MessageType = "IrregularityFile", DataType = "CAE-IRR-V2.5" });
             _lastSignature = signature;
@@ -72,16 +72,34 @@ public sealed class TicAimProcessor(string instanceId, string audioFilesKey, str
     // reading is not in the audio: the tape is taken as read at 7.5 ips (DigitisationSpeed, the speed it was recorded at before the instant), and the speed of the writing follows from the
     // ratio - only the ratio changes the audio. An ssv whose shift cannot be measured is not selected (there is nothing to correct it with).
     public const double DigitisationSpeed = 7.5;
-    private Irregularity Measure(Irregularity i)
+    // A CHANGE AND A CHANGE BACK (N-76, 2026-12-06). The shift an instant has is the ratio of the speed of writing AFTER it to the speed of writing BEFORE it - not to the speed of
+    // the reading. So the changes are measured in the order of the tape, each from the speed of writing the one before left (at the start: the speed of the reading, or the speed an ssv
+    // already given says - the one the Audio Analysis gives for a tape wrong from its start, N-76). Before: each was measured from 7.5 ips, and the change back of a tape written at 7.5,
+    // then 3.75, then 7.5 again was given "written at 15" (the shift is one octave down) - Tape Audio Restoration then slowed the last section to half, which was wrong (it was right as it was).
+    private List<Irregularity> MeasureAll(List<Irregularity> irregularities)
     {
-        if (i.Type != "ssv" || i.Properties is not null) return i;
-        if (!_clips.TryGetValue(i.Id, out var clip)) return i with { Type = null };
+        var current = DigitisationSpeed;
+        var measured = new List<Irregularity>(irregularities.Count);
+        foreach (var i in irregularities.OrderBy(i => i.Start))
+        {
+            var (m, written) = Measure(i, current);
+            measured.Add(m);
+            if (written is double w) current = w;
+        }
+        return measured;
+    }
+
+    private (Irregularity Irregularity, double? Written) Measure(Irregularity i, double before)
+    {
+        if (i.Type != "ssv") return (i, null);
+        if (i.Properties is not null) return (i, i.Properties["WritingSpeedStandard"]?.GetValue<double>());
+        if (!_clips.TryGetValue(i.Id, out var clip)) return (i with { Type = null }, null);
         var clipStart = Math.Max(0, i.Start - AapAimProcessor.Margin);
         var octaves = AudioAnalysis.OctaveShift(clip, (i.Start + i.End) / 2 - clipStart);
-        if (octaves == 0) return i with { Type = null };
-        var written = DigitisationSpeed / Math.Pow(2, octaves);
-        if (!Tape.Speeds.Contains(written)) return i with { Type = null };
-        return i with { Properties = new System.Text.Json.Nodes.JsonObject { ["ReadingSpeedStandard"] = DigitisationSpeed, ["WritingSpeedStandard"] = written } };
+        if (octaves == 0) return (i with { Type = null }, null);
+        var written = before / Math.Pow(2, octaves);
+        if (!Tape.Speeds.Contains(written)) return (i with { Type = null }, null);
+        return (i with { Properties = new System.Text.Json.Nodes.JsonObject { ["ReadingSpeedStandard"] = DigitisationSpeed, ["WritingSpeedStandard"] = written } }, written);
     }
 
     private Irregularity Classify(Irregularity i)

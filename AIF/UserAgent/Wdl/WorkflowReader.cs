@@ -147,6 +147,15 @@ public sealed class WorkflowReader
 
         i++;
 
+        // MEANWHILE (N-78): a prefix of a rendering - prompt, display, present - that the next step does not wait for.
+        if (line.StartsWith("meanwhile ", StringComparison.OrdinalIgnoreCase))
+        {
+            var inner = ReadStep(here.Line, line.Substring("meanwhile ".Length).Trim());
+            if (inner.Kind is not (StepKind.Prompt or StepKind.Display or StepKind.Present))
+                throw new WorkflowSyntaxError(here.Line, "'meanwhile' is written before 'prompt', 'display' or 'present' only.");
+            return new Step { Kind = inner.Kind, Text = inner.Text, Labels = inner.Labels, Line = here.Line, Meanwhile = true };
+        }
+
         // TWO THINGS BEGIN WITH 'ask'. 'ask Controller to ...' is a request of the
         // Controller and is read as such; anything else beginning 'ask' is the User
         // Agent asking for data by Data Type and Port Number.
@@ -574,7 +583,7 @@ public sealed class WorkflowReader
     {
         "workflow ", "on Start:", "on Stop:", "on Degraded:", "ask ", "acquire ", "type ", "prompt ",
         "display ", "present ", "wait ", "set ", "loop ", "branch ", "await ", "end", "say ", "offer ", "ask ", "run ", "run ",
-        "stream ", "deliver "
+        "stream ", "deliver ", "meanwhile "
     };
 
     // A brace stands on its own: it closes a block and is not a continuation

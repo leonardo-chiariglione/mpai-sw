@@ -107,7 +107,7 @@ window.rca = (() => {
   const trusted = origin => origin === window.location.origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   function toThalia(message) { if (thalia) window.parent.postMessage({ Kind: 'thalia-lady', Message: message }, thalia); return !!thalia; }
   const sendWords = () => { if (thalia && words) window.parent.postMessage(words, thalia); };
-  function paneWords(heard, answered, voice, canVoice) { words = { Kind: 'thalia-words', Heard: heard, Answered: answered, Voice: voice, CanVoice: canVoice }; sendWords(); }
+  function paneWords(heard, answered, voice, canVoice, chosen) { words = { Kind: 'thalia-words', Heard: heard, Answered: answered, Voice: voice, CanVoice: canVoice, Chosen: chosen !== false }; sendWords(); }
   function paneListen(page) { paneVoice = page; }
   window.addEventListener('message', e => {
     if (e.source !== window.parent || window.parent === window || !trusted(e.origin) || !e.data) return;

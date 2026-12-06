@@ -75,12 +75,15 @@ public sealed class UscProvider : IAimProvider
                 : new StandInTtsAimProcessor(aimName, ports),
             // Emotion Enhanced Speech: each Port is found by its Data Type (and its ordinal, where an AIM has several of the same).
             Sfa => new SfaAimProcessor(aimName, ports.Input("OSD-SEL-V1.5"), ports.Input("OSD-BSO-V1.5"), ports.Output("MMC-SDO-V2.5")),
-            Sfb => new SfbAimProcessor(aimName, ports.Input("OSD-SEL-V1.5"), ports.Input("OSD-BSO-V1.5"), ports.Output("MMC-SDO-V2.5")),
+            Sfb => new SfbAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Output("MMC-SDO-V2.5")),
             Efp => new EfpAimProcessor(aimName, ports.Input("MMC-SDO-V2.5"), ports.Input("OSD-SEL-V1.5"), ports.Input("MMC-EEM-V2.5"), ports.Output("MMC-SDO-V2.5")),
             Pei => new PeiAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Input("MMC-SDO-V2.5"), ports.Input("MMC-EEM-V2.5"), ports.Output("OSD-BSO-V1.5")),
             Nei => new NeiAimProcessor(aimName, ports.Input("OSD-BSO-V1.5"), ports.Input("MMC-SDO-V2.5"), ports.Output("OSD-BSO-V1.5")),
             // Audio Recording Preservation (the Ports of an AIM that has several of a Data Type are told by their number).
-            Aap => new AapAimProcessor(aimName, ports.Input("OSD-BAO-V1.5"), ports.Input("OSD-BMO-V1.5"), ports.Input("CAE-IRR-V2.5"), ports.Output("OSD-BAO-V1.5"), ports.Output("CAE-IRR-V2.5")),
+            Aap => new AapAimProcessor(aimName, ports.Input("OSD-BAO-V1.5"), ports.Input("OSD-BMO-V1.5"), ports.Input("CAE-IRR-V2.5"), ports.Output("OSD-BAO-V1.5"), ports.Output("CAE-IRR-V2.5"),
+                                       // N-76: the spectral speed detector is the file the Controller obtained from Access (AccessSources of the L3, Setting "SpeedModel"); without it no tape is judged wrong from its start.
+                                       settings.TryGetValue("SpeedModel", out var speed) && speed.Length > 0 ? new TapeSpeedModel(speed) : null,
+                                       settings.TryGetValue("SpeedMinProbability", out var smin) && double.TryParse(smin, System.Globalization.CultureInfo.InvariantCulture, out var sp) ? sp : 0.9),
             Vap => new VapAimProcessor(aimName, ports.Input("OSD-BMO-V1.5"), ports.Input("CAE-IRR-V2.5"), ports.Output("CAE-IRR-V2.5"), ports.Output("OSD-BVO-V1.5")),
             Tic => new TicAimProcessor(aimName, ports.Input("OSD-BAO-V1.5"), ports.Input("CAE-IRR-V2.5", 1), ports.Input("OSD-BVO-V1.5"), ports.Input("CAE-IRR-V2.5", 2), ports.Output("CAE-IRR-V2.5"), ports.Output("OSD-BVO-V1.5"),
                                        settings.TryGetValue("FilmEndSeconds", out var end) && double.TryParse(end, System.Globalization.CultureInfo.InvariantCulture, out var seconds) ? seconds : null,

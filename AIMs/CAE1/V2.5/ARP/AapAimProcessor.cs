@@ -18,10 +18,32 @@ namespace Mpai.Cae.Usc.Arp;
 //      file is not what it gave last, which is what makes the loop with the Video Analysis come to an end.
 // The Offset is in MILLISECONDS (the Irregularity File says so), the time reference the Preservation Audio File, and zero or more: an Audio-Visual File that starts BEFORE the
 // Preservation Audio File has a negative offset, which the file cannot say, and the AIM says so. It runs whenever a Message arrives (continuous execution: it has a loop).
-public sealed class AapAimProcessor(string instanceId, string audioKey, string avKey, string videoIrregularityKey, string filesKey, string irregularityKey) : IAimProcessor
+//
+// A TAPE WRONG FROM START TO END (N-76, 2026-12-06). With the spectral speed detector (TapeSpeedModel, an ONNX model the Controller gave under the Setting "SpeedModel") the AIM judges the
+// speed of the whole Preservation Audio File, second by second, the seconds together. When they say the tape was played at a speed other than the one it was written at, with a
+// probability of at least MinSpeedProbability, the AIM gives one irregularity at the start of the tape (an instant: 0 s), already classified ssv, with the standards Tape Audio
+// Restoration corrects with: read at 7.5 ips (TicAimProcessor.DigitisationSpeed - the audio gives the ratio only), written at 7.5 / the ratio. WHY HERE: this is the only AIM that has
+// the whole Preservation Audio File (Tape Irregularity Classification has the Audio Files of irregularities only), and a tape wrong from start to end has no instant where the sound
+// changes for the classifier to hear: its verdict needs all its seconds. Tape Irregularity Classification keeps the type and properties an irregularity has. (A gap of the
+// specification: the Audio Analysis gives no type, and there is no IrregularityType for a whole tape at a wrong speed - see MKG/pending-changes.md, night N-76.)
+public sealed class AapAimProcessor(string instanceId, string audioKey, string avKey, string videoIrregularityKey, string filesKey, string irregularityKey, TapeSpeedModel? speedModel = null, double minSpeedProbability = 0.9) : IAimProcessor
 {
     public const double Margin = 1.0;                      // seconds of the tape kept before and after an irregularity in its Audio File (CAE-TIC knows it)
     public string InstanceId { get; } = instanceId;
+    public double MinSpeedProbability { get; } = minSpeedProbability;
+    public TapeSpeedModel.Verdict? LastSpeedVerdict { get; private set; }
+
+    // The irregularity of a tape wrong from its start, or none.
+    private Irregularity? WholeTapeSpeed(Audio audio)
+    {
+        if (speedModel is null) return null;
+        var v = LastSpeedVerdict = speedModel.Judge(audio);
+        if (v is null || v.Class == "x1" || v.Probability < MinSpeedProbability) return null;
+        var written = TicAimProcessor.DigitisationSpeed / v.Factor;
+        if (!Tape.Speeds.Contains(written)) return null;
+        return new Irregularity(Guid.NewGuid().ToString(), "a", 0, 0, "ssv",
+                                new System.Text.Json.Nodes.JsonObject { ["ReadingSpeedStandard"] = TicAimProcessor.DigitisationSpeed, ["WritingSpeedStandard"] = written });
+    }
 
     private Audio? _audio, _avAudio;
     private int? _offset;                                  // milliseconds
@@ -50,6 +72,7 @@ public sealed class AapAimProcessor(string instanceId, string audioKey, string a
                 if (items.Count != 1) throw new FormatException($"The Preservation Audio File is one audio file: it holds {items.Count}.");
                 _audio = items[0].Audio; _offset = null; _lastSignature = "";
                 _own = AudioAnalysis.Detect(_audio).Select(d => new Irregularity(Guid.NewGuid().ToString(), "a", d.Start, d.End)).ToList();
+                if (WholeTapeSpeed(_audio) is Irregularity whole) _own.Insert(0, whole);
                 SetOffset();
                 give = _own;
             }

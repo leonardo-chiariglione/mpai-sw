@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using AIF.Controller;
+using AIF.Metadata;
+using Json.Schema;
 using Mpai.Aif.Api;
 using Mpai.Cae.Usc;
 using Mpai.Cae.Usc.Ees;
@@ -57,6 +59,20 @@ public class CaeUscV25SmeAesTests
 
     private static string Selector(string id) => new JsonObject { ["Header"] = "OSD-SEL-V1.5", ["SelectorID"] = id }.ToJsonString();
 
+    // What AES offers is stated by its workflow: a valid Emotion (MMC-EEM-V2.5) naming the nine categories and the degree to start at.
+    [Fact]
+    public void TheAesWorkflowStatesTheEmotionsItOffersAndTheDegreeItStartsAt()
+    {
+        var line = File.ReadAllLines(Path.Combine(Repository.Root, "Apps", "CAE", "AES", "AES.orch")).Single(l => l.Trim().StartsWith("acquire Emotion", StringComparison.Ordinal));
+        var stated = line[line.IndexOf('{')..].Trim();
+        var root = Path.GetFullPath(Repository.Schemas);
+        var schema = PublishedSchemas.At(root)[Path.Combine(root, "MMC", "V2.5", "data", "Emotion.json")];
+        using var doc = JsonDocument.Parse(stated);
+        lock (PublishedSchemas.Lock) Assert.True(schema.Evaluate(doc.RootElement).IsValid);
+        Assert.Equal(9, JsonNode.Parse(stated)!["EmotionCategory"]!.AsObject().Count);
+        Assert.Equal(0.5, (double)JsonNode.Parse(stated)!["Degree"]!);
+    }
+
     [Fact]
     public void SpeakModelWithEmotionGivesTheEmotionlessSpeechTheProsodyOfTheModelUtterance()
     {
@@ -78,11 +94,9 @@ public class CaeUscV25SmeAesTests
     {
         using var rig = new ModuleRig("1CAE-AES-V2.5-I01", ["1CAE-SFB-V2.5-I01", "1CAE-EFP-V2.5-I01", "1CAE-NEI-V2.5-I01"]);
         var neutral = Syllables(200, 3, 8000);
-        rig.Write("OSD-SEL-V1.5", 1, Selector("neural"));
-        rig.Write("OSD-SEL-V1.5", 2, new JsonObject { ["Header"] = "OSD-SEL-V1.5", ["Language"] = new JsonObject { ["InputLanguage"] = "en", ["OutputLanguage"] = "en" } }.ToJsonString());
+        rig.Write("OSD-SEL-V1.5", 1, new JsonObject { ["Header"] = "OSD-SEL-V1.5", ["Language"] = new JsonObject { ["InputLanguage"] = "en", ["OutputLanguage"] = "en" } }.ToJsonString());
         rig.Write("MMC-EEM-V2.5", 1, new JsonObject { ["Header"] = "MMC-EEM-V2.5", ["EmotionCategory"] = new JsonObject { ["SADNESS"] = new JsonObject() }, ["Degree"] = 0.5 }.ToJsonString());
-        rig.Write("OSD-BSO-V1.5", 1, SpeechObject.Make("neutral-features", neutral));              // the emotionless speech, for its features
-        rig.Write("OSD-BSO-V1.5", 2, SpeechObject.Make("neutral", neutral));                       // and for the neural insertion
+        rig.Write("OSD-BSO-V1.5", 1, SpeechObject.Make("neutral", neutral));                       // the one emotionless speech: measured, and given the features
 
         var read = rig.Api.OutputRead(rig.ModuleId, "OSD-BSO-V1.5", 1, 20_000);
         Assert.True(read.Error == AifError.OK, $"nothing at Speech with Emotion: {read.Error}");

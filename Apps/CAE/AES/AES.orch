@@ -4,15 +4,15 @@
 #
 #  One Controller, one Module, which executes by exchange. Emotionless speech is
 #  given an emotion that is NAMED: Speech Feature Analysis 2 extracts the features of
-#  the emotionless speech (the Mode Selector says the neural pathway), Emotion Feature
-#  Production makes from them, from the Emotion List and in the Language Selector's
-#  language, the neural speech features of the emotion, and Neural Emotion Insertion
-#  gives them to the emotionless speech.
+#  the emotionless speech, Emotion Feature Production makes from them, from the Emotion
+#  List and in the Language Selector's language, the neural speech features of the
+#  emotion, and Neural Emotion Insertion gives them to the emotionless speech.
 #
-#  The same workflow for the stand-alone App and for the MAS App: the person gives
-#  the speech (the microphone, or a WAV file) and the emotion with its degree (a list
-#  and a slider); the Mode Selector and the Language Selector are the App's, written
-#  here as instances of their Data Type (AIF V3.0, Workflow Description, 3).
+#  The same workflow for the stand-alone App and for the MAS App: the person gives the
+#  speech (the microphone, or a WAV file chosen from the list) and the emotion with its
+#  degree, from the list of emotions and the degree stated below. The Language Selector
+#  is the App's, written here as an instance of its Data Type (AIF V3.0, Workflow
+#  Description, 3).
 # =============================================================================
 
 workflow AES over 1CAE-AES-V2.5-I01
@@ -21,25 +21,22 @@ on Start:
 
     ask Controller to start
 
-    prompt "Add Emotion to Speech gives an emotion to speech that has none. Say a sentence in a flat voice, then choose an emotion and how strong it should be, and you will hear your sentence again, with that emotion."
-
     loop until Stop:
 
         # --- the emotionless speech: from the microphone, or a WAV file ---
-        prompt "Say a sentence in a flat voice, without emotion, or choose a WAV file."
+        prompt "Speak a sentence or select one from the list."
         acquire Speech (OSD-BSO-V1.5) via VAD
              or Speech (OSD-BSO-V1.5) = { "BasicSpeechDataQualifier": { "Formats": { "TransportFormats": { "FileFormat": "WAV" } } } }
 
-        # --- the emotion and its degree: a list and a slider ---
+        # --- the emotion and its degree. The Emotion asked for states what is offered: the categories to choose from and the degree to start at
+        #     (a Degree is from 0 to 1; 0.5 is Medium) ---
         prompt "Now choose the emotion and how strong it should be."
-        acquire Emotion (MMC-EEM-V2.5)
+        acquire Emotion (MMC-EEM-V2.5) = { "Header": "MMC-EEM-V2.5", "EmotionCategory": { "ANGER": {}, "CALMNESS": {}, "DISGUST": {}, "FEAR": {}, "HAPPINESS": {}, "HURT": {}, "PRIDE/SHAME": {}, "RETROSPECTION": {}, "SADNESS": {} }, "Degree": 0.5 }
 
-        # --- the Module is given the App's pathway and language, the emotion and the speech twice: for its features and to receive them ---
-        offer ModeSelector (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "SelectorID": "neural" }
-        offer Language (OSD-SEL-V1.5:2) = { "Header": "OSD-SEL-V1.5", "Language": { "InputLanguage": "en", "OutputLanguage": "en" } }
+        # --- the Module is given the App's language, the emotion and the speech ---
+        offer Language (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "Language": { "InputLanguage": "en", "OutputLanguage": "en" } }
         offer Emotion (MMC-EEM-V2.5:1)
         offer Speech (OSD-BSO-V1.5:1)
-        offer Speech (OSD-BSO-V1.5:2)
 
         # --- and gives the speech with the emotion, which is played ---
         ask     Result (OSD-BSO-V1.5)

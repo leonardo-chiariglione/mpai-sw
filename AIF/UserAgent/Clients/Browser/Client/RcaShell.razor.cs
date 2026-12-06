@@ -41,13 +41,30 @@ public partial class RcaShell : ComponentBase
         }
     }
 
+    // WHAT THE PAGE SAYS AT ITS TOP is what the App says of itself (app.json: Name, Demo, Interaction).
+    private WebAppDirectory.Descriptor? intro;
+    protected override async Task OnInitializedAsync()
+    {
+        if (directApp is { Length: > 0 } && directApp is not ("ASM" or "ARP" or "EAE" or "NPR"))
+            try { intro = await Directory().DescriptorAsync(directApp); } catch { }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try { self ??= DotNetObjectReference.Create(this); await Js.InvokeVoidAsync("rca.paneListen", self); } catch { }
+        }
+        try { await Js.InvokeVoidAsync("rca.paneWords", "", Instruction, voiceOn, true, modeChosen); } catch { }
+    }
+
     // FINDING AN APP, and its page before it starts.
     private string searchWords = "", searchCategory = "";
     private IReadOnlyList<string> categories = Array.Empty<string>();
     private WebAppDirectory.Descriptor? appPage;
 
     private string AppTitle    = "";
-    private string Instruction = "Press Start. The browser will ask to use the microphone.";
+    private string Instruction = "Choose Voice or Text, then press Start.";
     private string StatusLine  = "";
 
     private bool started, stopEnabled;
@@ -66,6 +83,47 @@ public partial class RcaShell : ComponentBase
     // listens - and hears the keys. The first character typed ends the listening,
     // so the turn is the typed one.
     private CancellationTokenSource? _typingClaims;
+
+    // VOICE OR TEXT: the person talks to the App by voice only after pressing Voice (here, or in Thalia's pane, which sends the same); until then nothing listens and the microphone is not open.
+    private bool voiceOn, modeChosen;        // modeChosen: the person pressed Voice or Text (Start with none chosen is Text)
+    private TaskCompletionSource? voiceChanged;
+
+    [JSInvokable] public Task PaneVoice(bool on) => SetVoiceAsync(on);
+
+    private async Task SetVoiceAsync(bool on)
+    {
+        if (on)
+        {
+            Instruct("Voice: your browser may ask to use the microphone - allow it.");
+            try { await Js.InvokeVoidAsync("rca.unlock"); }
+            catch (Exception ex)
+            {
+                Status("microphone: " + ex.Message);
+                Instruct(ex.Message.Contains("NotAllowed", StringComparison.Ordinal) ? MicrophoneBlocked : "The microphone could not be opened: " + ex.Message);
+                voiceOn = false; Refresh(); return;       // the button stays as it was: Voice was not chosen
+            }
+            voiceOn = true; modeChosen = true;
+            Instruct("Voice: she speaks, and listens to you.");
+        }
+        else
+        {
+            voiceOn = false; modeChosen = true; _ = Js.InvokeVoidAsync("rca.abandonCapture");
+            Instruct("Text: you type, and she writes.");
+        }
+        voiceChanged?.TrySetResult(); Refresh();
+    }
+
+    // One spoken turn, once the person has pressed Voice; null if Text is pressed, or the turn is stopped or abandoned first.
+    private async Task<string?> ListenAsync(CancellationToken stop)
+    {
+        while (!voiceOn)
+        {
+            voiceChanged = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            try { await Task.WhenAny(voiceChanged.Task, Task.Delay(Timeout.Infinite, stop)); } catch (OperationCanceledException) { }
+            if (stop.IsCancellationRequested) return null;
+        }
+        return await Js.InvokeAsync<string?>("rca.captureSpeech");
+    }
     private readonly Dictionary<string, IAsyncControllerApi> _controllers = new();
 
     private IReadOnlyList<WebAppDirectory.App> apps = Array.Empty<WebAppDirectory.App>();
@@ -102,9 +160,26 @@ public partial class RcaShell : ComponentBase
         ("HURT", "Hurt"), ("PRIDE/SHAME", "Pride or shame"), ("RETROSPECTION", "Retrospection"), ("SADNESS", "Sadness")
     ];
     private bool choosingEmotion;
+    private (string Category, string Name)[] emotionsOffered = Emotions;
+    private bool emotionPicked;            // after a first choice, that choice is offered again
     private string emotionPick = "SADNESS";
     private int emotionDegree = 50;
     private TaskCompletionSource<(string Category, double Degree)?>? emotion;
+
+    // THE EMOTIONS A WORKFLOW OFFERS: an acquire may state an Emotion whose categories are those to choose from and whose Degree is the one to start at; none stated, all of them.
+    private static ((string Category, string Name)[] Offered, double? Degree) EmotionsOf(string? wanted)
+    {
+        try
+        {
+            if (wanted is not null && System.Text.Json.Nodes.JsonNode.Parse(wanted) is System.Text.Json.Nodes.JsonObject o)
+            {
+                var offered = o["EmotionCategory"] is System.Text.Json.Nodes.JsonObject c ? Emotions.Where(e => c.ContainsKey(e.Category)).ToArray() : [];
+                return (offered.Length > 0 ? offered : Emotions, (double?)o["Degree"]);
+            }
+        }
+        catch (System.Text.Json.JsonException) { }
+        return (Emotions, null);
+    }
 
     // SPEECH GIVEN BACK TO HEAR (a Speech Object an App presents): the last one, to play again.
     private string? lastSpeechWav;
@@ -151,8 +226,8 @@ public partial class RcaShell : ComponentBase
     private async Task StartAsync()
     {
         started = true;
-        try { await Js.InvokeVoidAsync("rca.unlock"); }
-        catch (Exception ex) { Status("microphone: " + ex.Message); if (ex.Message.Contains("NotAllowed", StringComparison.Ordinal)) Instruct(MicrophoneBlocked); }
+        if (!modeChosen) { modeChosen = true; voiceOn = false; }        // none chosen: Text
+        // THE MICROPHONE IS NEVER OPENED BY STARTING AN APP (2026-12-06): the person opens it by pressing Voice, and closes the way to it by pressing Text
 
         // PRESENT WHILE OPEN, GONE WHEN CLOSED: see rca.presence.
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
@@ -263,6 +338,7 @@ public partial class RcaShell : ComponentBase
     // The words, said by the launcher's Module (which gives this client its voice), in the language of the text when it has one.
     private async Task SpeakAsync(string words, string? language = null)
     {
+        if (!voiceOn) return;           // in Text the avatar writes and does not speak (2026-12-06): what she says is on the page
         try
         {
             var north = new RemoteControllerApiAsync(Http) { NewKey = () => Mas.WebCryptoKey.CreateAsync(Js), KeyFromSpki = spki => Mas.WebCryptoKey.FromSpkiAsync(Js, spki) };
@@ -366,13 +442,13 @@ public partial class RcaShell : ComponentBase
                 if (SpeechWav.Pcm16kMono(c.Data) is not { Length: > 0 } fromFile) { Instruct("That is not a WAV file I can read."); return null; }
                 return MpaiJson.ToJson(SpeechPackaging.FromPcm16k(fromFile, _sourceLanguage));
             }
-            Instruct("Speak when you are ready.");
+            Instruct(voiceOn ? "Speak when you are ready." : "Press Voice to speak.");
             var stop = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
             using var claims = new CancellationTokenSource();
             _typingClaims = claims;
             using var either = CancellationTokenSource.CreateLinkedTokenSource(stop, abandon, claims.Token);
             using var onEnd  = either.Token.Register(() => _ = Js.InvokeVoidAsync("rca.abandonCapture"));
-            var b64 = await Js.InvokeAsync<string?>("rca.captureSpeech");
+            var b64 = await ListenAsync(either.Token);
             // a refused microphone answers at once: wait before the workflow asks to listen again, or it floods the page
             if (b64 == "!blocked") { Instruct(MicrophoneBlocked); try { await Task.Delay(5000, either.Token); } catch (TaskCanceledException) { } return null; }
             if (either.IsCancellationRequested || string.IsNullOrEmpty(b64)) return null;
@@ -441,7 +517,7 @@ public partial class RcaShell : ComponentBase
                 {
                     while (!either.IsCancellationRequested)
                     {
-                        var b64 = await Js.InvokeAsync<string?>("rca.captureSpeech");
+                        var b64 = await ListenAsync(either.Token);
                         if (b64 == "!blocked") { Instruct(MicrophoneBlocked); return (string?)null; }
                         if (either.IsCancellationRequested) break;
                         if (string.IsNullOrEmpty(b64)) continue;
@@ -487,8 +563,12 @@ public partial class RcaShell : ComponentBase
         });
 
         // AN EMOTION AND ITS DEGREE: chosen from the list of MPAI-MMC and set with the slider.
-        devices.RegisterAcquire("MMC-EEM-V2.5", async (_, _) =>
+        devices.RegisterAcquire("MMC-EEM-V2.5", async (_, wanted) =>
         {
+            var (offered, degree) = EmotionsOf(wanted);
+            emotionsOffered = offered;
+            if (offered.All(e => e.Category != emotionPick)) emotionPick = offered[0].Category;
+            if (degree is { } start && !emotionPicked) emotionDegree = (int)Math.Round(start * 100);
             var tcs = new TaskCompletionSource<(string, double)?>(TaskCreationOptions.RunContinuationsAsynchronously);
             emotion = tcs; choosingEmotion = true;
             Refresh();
@@ -578,6 +658,7 @@ public partial class RcaShell : ComponentBase
         devices.RegisterPresent("avatar", async data =>
         {
             if (!data.TryGetValue("PAF-PAV-V1.6", out var sav)) return;
+            if (!voiceOn && AvatarUtterance.TextOfPortableAvatar(sav) is { } written) { Show(written); return; }      // in Text her words are shown, not spoken
             if (AvatarUtterance.FromPortableAvatar(sav) is not { } utterance)
             {
                 // A Portable Avatar that says its words as a Text Object and carries no speech (the answer of
@@ -805,6 +886,7 @@ public partial class RcaShell : ComponentBase
     private void EmotionChosen()
     {
         var waiting = emotion; emotion = null;
+        emotionPicked = true;
         waiting?.TrySetResult((emotionPick, emotionDegree / 100.0));
     }
 

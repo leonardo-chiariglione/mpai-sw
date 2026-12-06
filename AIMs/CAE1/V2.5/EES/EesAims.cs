@@ -103,15 +103,16 @@ public sealed class SfaAimProcessor(string instanceId, string selectorKey, strin
     }
 }
 
-// CAE-SFB-V2.5, Speech Feature Analysis 2: the Emotionless Speech in, its speech features out (for Emotion Feature Production).
-public sealed class SfbAimProcessor(string instanceId, string selectorKey, string speechKey, string outputKey) : IAimProcessor
+// CAE-SFB-V2.5, Speech Feature Analysis 2: the Emotionless Speech in, its speech features out (for Emotion Feature Production). Where a Module wires a Mode Selector to it (Emotion
+// Enhanced Speech), the Controller fires it only when that has arrived; Add Emotion to Speech has none.
+public sealed class SfbAimProcessor(string instanceId, string speechKey, string outputKey) : IAimProcessor
 {
     public string InstanceId { get; } = instanceId;
 
     public Task<Message> ProcessAsync(Message message)
     {
-        if (Insertion.Get(message, selectorKey) is null || Insertion.Get(message, speechKey) is not string speech)
-            return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-SFB-V2.5: it needs the Mode Selector and the Emotionless Speech."));
+        if (Insertion.Get(message, speechKey) is not string speech)
+            return Task.FromResult(Message.Error(message.MessageId, InstanceId, "CAE-SFB-V2.5: it needs the Emotionless Speech."));
         try
         {
             var f = Prosody.Measure(SpeechObject.Read(speech).Single());

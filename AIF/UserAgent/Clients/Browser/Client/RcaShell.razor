@@ -20,9 +20,20 @@ else if (directApp == "EAE")
 else
 {
 <div class="rca">
-  <header>
-    <span class="title">@(string.IsNullOrEmpty(AppTitle) ? "Apps" : AppTitle)</span>
-  </header>
+  @if (intro is { Name.Length: > 0 })
+  {
+    <header class="intro">
+      <h1>@intro.Name</h1>
+      @if (intro.Demo.Length > 0) { <p>@intro.Demo</p> }
+      @if (intro.Interaction.Length > 0) { <p>@intro.Interaction</p> }
+    </header>
+  }
+  else if (!string.IsNullOrEmpty(AppTitle))
+  {
+    <header>
+      <span class="title">@AppTitle</span>
+    </header>
+  }
 
   <main>
     <iframe id="avatar" src="avatar/cav-webview.html" allow="autoplay"></iframe>
@@ -209,7 +220,7 @@ else
   {
     <div class="languages">
       <label>Emotion
-        <select @bind="emotionPick">@foreach (var e in Emotions) { <option value="@e.Category">@e.Name</option> }</select>
+        <select @bind="emotionPick">@foreach (var e in emotionsOffered) { <option value="@e.Category">@e.Name</option> }</select>
       </label>
       <label>How strong
         <input type="range" min="0" max="100" step="5" @bind="emotionDegree" @bind:event="oninput" /> @emotionDegree %
@@ -232,6 +243,10 @@ else
     {
       <button class="stop" disabled="@(!stopEnabled)" @onclick="StopClicked">Stop</button>
     }
+    <div class="mode">
+      <button class="@(modeChosen && voiceOn ? "on" : "")" @onclick="() => SetVoiceAsync(true)">Voice</button>
+      <button class="@(modeChosen && !voiceOn ? "on" : "")" @onclick="() => SetVoiceAsync(false)">Text</button>
+    </div>
     <textarea id="typed" rows="3" disabled="@(!typing)" @bind="typedText" @bind:event="oninput" @bind:after="OnTypedInput"
               @onkeydown="OnTypedKey"></textarea>
     <button class="enter" disabled="@(!typing)" @onclick="SendTyped">Enter</button>

@@ -10,6 +10,7 @@
                        {"Name": "AudioIrregularityFile", "Direction": "Output", "DataType": "CAE-IRR-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false}],
   "SubAIMs":          [],
   "Topology":         [],
+  "AccessSources":    [{"Name": "tape-speed-classifier", "Uri": "file:///D:/AI/Access/CAE/TapeSpeedClassifier.onnx", "Sha256": "27E25E7457CC328FCB2CA3A470DA5A48D5C4EC8008BFC78D4C80166749FB4CAE", "Setting": "SpeedModel", "AsFile": "TapeSpeedClassifier.onnx", "Terms": {"Licence": "BSD-3-Clause (made by this repository; trained on simulated speed errors of public-domain and CC0 music and of LibriSpeech (CC BY 4.0) and LJ Speech (public domain) speech)", "Uri": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Test/Tools/TapeSpeed/README.md", "PersonalData": false}, "Description": "The spectral speed detector of Audio Analysis for Preservation (ONNX, 5 classes: the ratio of the speed of reading to the speed of writing; TRAINED ON SIMULATION, NOT ON REAL TAPES)."}],
   "Implementations":  [{"ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/ARP", "MASPort": 443, "BinaryName": "Mpai.Cae.Usc.Arp", "Architecture": "x86-64", "OperatingSystem": "Windows", "Version": "2.5", "Source": "AIMStorage"}],
   "ResourcePolicies": [{"Name": "Memory", "Minimum": "0.5 GB", "Request": "2 GB", "Maximum": "8 GB"},
                        {"Name": "CPU:Class", "Minimum": "Low", "Request": "Medium", "Maximum": "High"}],

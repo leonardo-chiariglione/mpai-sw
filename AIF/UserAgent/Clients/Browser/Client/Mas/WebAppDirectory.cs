@@ -18,7 +18,7 @@ public sealed class WebAppDirectory
 
     // WHAT A PERSON NEEDS TO CHOOSE AN APP AND CONSENT TO IT.
     public sealed record Descriptor(string Id, string Name, string Description, string Standard, string Version,
-                                    IReadOnlyList<string> Languages, IReadOnlyList<string> Asks, string Keeps);
+                                    IReadOnlyList<string> Languages, IReadOnlyList<string> Asks, string Keeps, string Demo = "", string Interaction = "");
 
     private readonly HttpClient http;
     // Where this client's Apps are: the Service's default offer, or one collection.
@@ -57,7 +57,7 @@ public sealed class WebAppDirectory
             string S(string n) => r.TryGetProperty(n, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
             IReadOnlyList<string> L(string n) => r.TryGetProperty(n, out var v) && v.ValueKind == JsonValueKind.Array
                 ? v.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x.Length > 0).ToList() : Array.Empty<string>();
-            return new Descriptor(appId, S("Name"), S("Description"), S("Standard"), S("Version"), L("Languages"), L("Asks"), S("Keeps"));
+            return new Descriptor(appId, S("Name"), S("Description"), S("Standard"), S("Version"), L("Languages"), L("Asks"), S("Keeps"), S("Demo"), S("Interaction"));
         }
         catch { return null; }
     }

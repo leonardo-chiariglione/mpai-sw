@@ -142,7 +142,7 @@
   .sw button { all:unset; cursor:pointer; text-align:center; font-size:12.5px; padding:6px 4px; border-radius:8px; border:1px solid var(--line); color:var(--muted); }
   /* red: not enabled; blue: enabled (as in the Apps) */
   .sw button { background:#b3261e; color:#fff; border-color:#b3261e; font-weight:600; } .sw button:disabled { cursor:default; }
-  .sw button:not(:disabled) { background:#1d3f9e; border-color:#1d3f9e; }
+  .sw:not(.app) button:not(:disabled) { background:#1d3f9e; border-color:#1d3f9e; }      /* with an App: red is not chosen, blue is the one chosen (.sw.app above) */
   body:has(.body.flip) .credit { left:auto; right:calc(var(--rail) + 12px); text-align:right; }
   .ack { font-size:10.5px; line-height:1.3; color:var(--muted); text-align:center; }
   .credit { position:fixed; left:calc(var(--rail) + 12px); bottom:8px; font-size:11px; color:rgba(255,255,255,.75); text-shadow:0 1px 2px #000; max-width:max(220px, calc(100% - var(--rail) - 640px)); }   /* beside the column of the Apps, never over it */
@@ -1046,7 +1046,7 @@ window.addEventListener('message', e => {
     $('#heard').textContent = m.Heard || ''; $('#answered').textContent = m.Answered || '';
     const [v, t] = $('#sw').children; $('#sw').classList.add('app');
     v.disabled = !m.CanVoice; t.disabled = false; v.title = 'Speak to her'; t.title = 'Write to her';
-    v.classList.toggle('on', !!m.Voice); t.classList.toggle('on', !m.Voice);
+    v.classList.toggle('on', m.Chosen !== false && !!m.Voice); t.classList.toggle('on', m.Chosen !== false && !m.Voice);      // none chosen yet: both are red
     v.onclick = () => frame.contentWindow.postMessage({ Kind: 'thalia-voice', On: true }, e.origin);
     t.onclick = () => frame.contentWindow.postMessage({ Kind: 'thalia-voice', On: false }, e.origin);
   }
