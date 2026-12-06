@@ -452,7 +452,8 @@ public partial class RcaShell : ComponentBase
                 if (SpeechWav.Pcm16kMono(c.Data) is not { Length: > 0 } fromFile) { Instruct("That is not a WAV file I can read."); return null; }
                 return MpaiJson.ToJson(SpeechPackaging.FromPcm16k(fromFile, _sourceLanguage));
             }
-            Instruct(voiceOn ? "Speak when you are ready." : "This step needs your voice: choose Voice under the face of the lady, then speak.");
+            // No instruction of its own here (2026-12-06: it replaced what the lady had just said, which also offered a WAV file and ready-made sentences, with "Speak when you are
+            // ready", and what the screen said was not what the lady said): the workflow's prompt is the instruction, written as it is spoken.
             var stop = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
             using var claims = new CancellationTokenSource();
             _typingClaims = claims;
