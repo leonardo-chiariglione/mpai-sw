@@ -43,7 +43,13 @@ public static class StandardDevices
     // Read newspapers (NPR) starts at its pages, Test\Data\Newspapers (2026-12-05).
     public static string? TestData(string? app = null)
     {
-        try { var d = Path.Combine(MpaiPaths.Root, "Test", "Data", app == "NPR" ? "Newspapers" : ""); return Directory.Exists(d) ? d : null; }
+        try
+        {
+            // THE APP'S OWN TEST FOLDER, Test\App\<App>, where there is one (N-81, 2026-12-07: the windows opened Test\Data while the browser opened Test\App\<App>).
+            // Not for NPR: which of its two folders is its own is still to be decided.
+            if (app is not null && app != "NPR" && Path.Combine(MpaiPaths.Root, "Test", "App", app) is var own && Directory.Exists(own)) return own;
+            var d = Path.Combine(MpaiPaths.Root, "Test", "Data", app == "NPR" ? "Newspapers" : ""); return Directory.Exists(d) ? d : null;
+        }
         catch { return null; }
     }
 

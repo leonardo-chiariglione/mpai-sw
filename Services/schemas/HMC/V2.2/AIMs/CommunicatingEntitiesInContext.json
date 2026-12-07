@@ -12,7 +12,7 @@
                       {"Name": "InputText", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "InputAudio", "Direction": "Input", "DataType": "OSD-BAO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "InputVisual", "Direction": "Input", "DataType": "OSD-BVO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "InputLiDAR", "Direction": "Input", "DataType": "OSD-BLO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "InputLiDAR", "Direction": "Input", "DataType": "OSD-BLO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "AvatarModel", "Direction": "Input", "DataType": "OSD-B3O-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "MachineID", "Direction": "Input", "DataType": "string", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "PortableAvatar", "Direction": "Output", "DataType": "PAF-PAV-V1.6", "Technology": "Software", "Protocol": "", "IsRemote": false},

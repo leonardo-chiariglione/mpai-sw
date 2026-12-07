@@ -69,6 +69,8 @@ public sealed class SubjectGallery
 
     public bool Remove(string subjectId) => _subjects.Remove(subjectId);
     public bool Contains(string subjectId) => _subjects.ContainsKey(subjectId);
+    public bool HasFace(string subjectId) => _subjects.TryGetValue(subjectId, out var s) && s.FaceEmbedding is { Length: > 0 };
+    public bool HasVoice(string subjectId) => _subjects.TryGetValue(subjectId, out var s) && s.VoiceEmbedding is { Length: > 0 };
 
     // What is matched against: the subjects as they are, a Refresh on another thread
     // notwithstanding.

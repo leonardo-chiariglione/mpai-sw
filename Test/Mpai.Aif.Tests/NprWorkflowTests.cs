@@ -74,9 +74,9 @@ public class NprWorkflowTests
         var why = string.Join(" / ", said);
 
         Assert.True(staged is not null, "the page was never presented: " + why);
-        Assert.Equal(new[] { "Click on a column and I will read it.", "Thank you, wait while the model is uploaded." }, prompts);
+        Assert.Equal(new[] { "Choose a newspaper page.", "Click on a column and I will read it.", "Thank you, wait while the model is uploaded." }, prompts);
         Assert.True(avatar is not null, "the Portable Avatar was never presented: " + why);
-        Assert.Equal(new[] { "page", "prompt", "prompt", "avatar" }, order);
+        Assert.Equal(new[] { "prompt", "page", "prompt", "prompt", "avatar" }, order);
 
         // The Module was started by the workflow, given the page, the Point and the machine's ID, and stopped by On Stop.
         Assert.Equal(new[] { "start 1MMC-NPR-V2.5-I01", "advance 1MMC-NPR-V2.5-I01", "stop 1MMC-NPR-V2.5-I01" }, api.Calls);

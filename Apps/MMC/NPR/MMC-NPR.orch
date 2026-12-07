@@ -24,6 +24,8 @@ on Start:
 
     # --- the page the person chooses, shown on the stage ---
 
+    prompt "Choose a newspaper page."
+
     acquire Page (OSD-BVO-V1.5)
     present Page
 

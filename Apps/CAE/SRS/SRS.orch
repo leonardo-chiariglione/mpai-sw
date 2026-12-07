@@ -62,8 +62,19 @@ on Start:
 
         # --- and gives the restored recording, which is played ---
         ask     Restored    (OSD-BSO-V1.5)
-        prompt "Here is the recording, restored. Play it again, or go round once more and choose another network to compare."
+        prompt "Here is the recording, restored."
         present Restored
+
+        # --- a new turn is the person's decision: yes goes round again (another network to compare), no ends the App (as SME; N-81, 2026-12-07) ---
+        prompt "Do you want to go round once more and choose another network to compare?"
+        acquire Another (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "YesNo" } } }
+
+        branch on Another contains "yes" {
+            wait 1s
+        } else {
+            prompt "Thank you. Goodbye."
+            end
+        }
 
 on Stop:
     ask Controller to stop

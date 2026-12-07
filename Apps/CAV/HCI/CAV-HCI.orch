@@ -11,33 +11,105 @@
 #  audio and visual scene, recognises the passenger and what is said, and
 #  answers with its Portable Avatar. The User Agent of this App is a window of
 #  its own (Apps\CAV\HCIApps\HciApp) with the camera and the microphone of the
-#  cabin.
+#  cabin; it runs this workflow and supplies only the devices.
 #
 #  Made 2026-11-25 from the turn of the HCI window (FrontEndTurnAsync).
+#  2026-12-07 (N-80): the whole dialogue of the window is here - the ride
+#  question, the identification, the conversation, the pause - and the window
+#  no longer decides any of it. One 'ask' names the three data the Module
+#  gives in a turn (three 'ask' lines were three exchanges, the second and the
+#  third with nothing offered).
+#
+#  A step completes before the next begins.
 # =============================================================================
 
 workflow CAV-HCI over 1CAV-HCI-V2.0-I01
 
 on Start:
 
+    await "Start"
     ask Controller to start
 
-    prompt "Human-CAV Interaction: look at the camera and talk with the car."
+    # the Avatar Model the window draws: acquired once, offered in every turn
+    acquire AvatarModel (OSD-B3O-V1.5)
 
-    loop until Stop:
+    prompt "Welcome to the M P A I Human C A V Interaction service."
+
+    # --- the ride: the passenger answers yes or no aloud, looking at the camera ---
+
+    prompt "Do you want a ride on the M P A I Connected Autonomous Vehicle? Look at the camera and answer yes or no."
+
+    acquire CabinAudio (OSD-BAO-V1.5) via VAD
+    acquire Face (OSD-BVO-V1.5)
+    acquire CabinLiDAR (OSD-BLO-V1.5)
+    offer CabinAudio (OSD-BAO-V1.5:1)
+    offer Face (OSD-BVO-V1.5:1)
+    offer CabinLiDAR (OSD-BLO-V1.5:1)
+    offer AvatarModel (OSD-B3O-V1.5:1)
+    ask   PassengerID (OSD-IID-V1.5), RecognisedText (OSD-BTO-V1.5:2), MachinePortableAvatar (PAF-PAV-V1.6)
+
+    branch on RecognisedText contains "yes" {
+
+        # --- the identification: the face and the passphrase ---
+
+        prompt "Look at the camera and speak your passphrase."
 
         acquire CabinAudio (OSD-BAO-V1.5) via VAD
         acquire Face (OSD-BVO-V1.5)
         acquire CabinLiDAR (OSD-BLO-V1.5)
-
         offer CabinAudio (OSD-BAO-V1.5:1)
         offer Face (OSD-BVO-V1.5:1)
         offer CabinLiDAR (OSD-BLO-V1.5:1)
-        offer AvatarModel (OSD-B3O-V1.5:1) = "cav-avatar.glb"
-        ask   PassengerID (OSD-IID-V1.5)
-        ask   RecognisedText (OSD-BTO-V1.5:2)
-        ask   MachinePortableAvatar (PAF-PAV-V1.6)
-        present MachinePortableAvatar
+        offer AvatarModel (OSD-B3O-V1.5:1)
+        ask   PassengerID (OSD-IID-V1.5), RecognisedText (OSD-BTO-V1.5:2), MachinePortableAvatar (PAF-PAV-V1.6)
+
+        # --- identified: the Module's Instance Identifier names a person of its gallery; "person" alone is the coarse identifier given when nobody was recognised ---
+
+        set Identified = false
+        branch on PassengerID {
+            set Identified = true
+            branch on PassengerID contains "person" {
+                set Identified = false
+            }
+        }
+
+        branch on Identified {
+
+            present PassengerID
+            prompt "Welcome {PassengerID}. While we have a comfortable travel, let us have a conversation. Say stop when you want to pause it."
+
+            # --- the conversation: each thing the passenger says is answered by the avatar ---
+
+            loop until Stop:
+
+                acquire CabinAudio (OSD-BAO-V1.5) via VAD
+                acquire Face (OSD-BVO-V1.5)
+                acquire CabinLiDAR (OSD-BLO-V1.5)
+                offer CabinAudio (OSD-BAO-V1.5:1)
+                offer Face (OSD-BVO-V1.5:1)
+                offer CabinLiDAR (OSD-BLO-V1.5:1)
+                offer AvatarModel (OSD-B3O-V1.5:1)
+                ask   PassengerID (OSD-IID-V1.5), RecognisedText (OSD-BTO-V1.5:2), MachinePortableAvatar (PAF-PAV-V1.6)
+
+                branch on RecognisedText contains "stop" {
+                    prompt "Conversation paused. Press Continue when you want to go on."
+                    await "Continue"
+                    prompt "Let us continue our conversation."
+                } else {
+                    present MachinePortableAvatar
+                }
+
+        } else {
+
+            prompt "I am sorry, you are not eligible to run the M P A I C A V."
+
+        }
+
+    } else {
+
+        prompt "Maybe on another occasion."
+
+    }
 
 on Stop:
 

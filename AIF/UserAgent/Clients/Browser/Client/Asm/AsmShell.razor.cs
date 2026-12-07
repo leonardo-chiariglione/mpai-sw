@@ -22,7 +22,7 @@ namespace Mpai.RcaWeb.Asm;
 // interpreter of the User Agent against ONE Module, 1CAE-ASM-V1.0-I01, held by the Controller of MPAI as a Service, and supplies only devices, each bound by the workflow to a Port by
 // Data Type and Port Number: the microphone or the words typed, the files the person loads, the screen, the avatar, the loudspeaker. It names no AIM and reads no storage.
 // DIFFERENCES FROM THE WINDOW: the scene is rendered by the host of this web application (Steam Audio is not in a browser) and played by the browser; it is played through the
-// output the browser uses; what the person did not save is not deleted at the next start (the window deletes it).
+// output the browser uses. (What the person did not save is deleted at the start here too, by PurgeAsync: the line that said otherwise was out of date - N-81.)
 public partial class AsmShell : ComponentBase, IAsyncDisposable
 {
     [Inject] private HttpClient Http { get; set; } = default!;
@@ -75,8 +75,7 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
     private async Task StartAsync()
     {
         started = true; answer = "Wait while the audio scene module starts. The first time takes a minute."; status = "Starting...";
-        try { await Js.InvokeVoidAsync("rca.unlock"); }
-        catch (Exception e) { status = "microphone: " + e.Message; }          // typing works without a microphone
+        // THE MICROPHONE OPENS ONLY BY VOICE (N-81, 2026-12-07: it was opened here, at Start): SetVoice(true) opens it, and a spoken turn opens it itself.
         if (Http.DefaultRequestHeaders.TryGetValues("MPAI-Client", out var ids))
             try { await Js.InvokeVoidAsync("rca.presence", ids.First()); } catch { }
         _ = RunAsync();
@@ -653,7 +652,12 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
     private async Task SetVoice(bool on)
     {
         voice = on; status = on ? "Speak when you are ready." : "Type what you want and press Enter.";
-        if (on) return;
+        if (on)
+        {
+            try { await Js.InvokeVoidAsync("rca.unlock"); }
+            catch (Exception e) { status = "microphone: " + e.Message; }          // typing works without a microphone
+            return;
+        }
         await Js.InvokeVoidAsync("rca.abandonCapture");
         await Js.InvokeVoidAsync("rca.silence");
         speakingStop?.Cancel();

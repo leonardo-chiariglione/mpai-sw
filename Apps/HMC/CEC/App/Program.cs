@@ -80,6 +80,7 @@ internal static class Program
             var next = 0; var answered = 0; var silent = false; var nextLock = new object();
             using var done = new CancellationTokenSource();
             var cameraUnit = new CameraUnit(); var microphoneUnit = new MicrophoneUnit();
+            string? lastWords = null; byte[]? lastSpeech = null;
             var devices = new DeviceRegistry()
                 .RegisterAcquire("OSD-BVO-V1.5", async (bool viaVad, string? wanted, CancellationToken abandon) =>
                 {
@@ -115,20 +116,37 @@ internal static class Program
                             }
                             lock (nextLock) next++;
                             lastMedia = "Speech";
+                            lastSpeech = Wav(heard.Data, microphoneUnit.SamplingFrequency);
                             return Microphone(heard.Data, microphoneUnit.SamplingFrequency);
                         }
                     }
-                    else lock (nextLock) if (next < turns.Count && turns[next].Speech) { lastMedia = "Speech"; return Microphone(File.ReadAllBytes(turns[next++].Value)); }
+                    else lock (nextLock) if (next < turns.Count && turns[next].Speech) { lastMedia = "Speech"; lastSpeech = File.ReadAllBytes(turns[next++].Value); return Microphone(lastSpeech); }
                     try { await Task.Delay(Timeout.Infinite, abandon); } catch (OperationCanceledException) { }
                     return null;
                 })
                 .RegisterAcquire("OSD-BTO-V1.5", async (bool viaVad, string? wanted, CancellationToken abandon) =>
                 {
-                    if (!microphone) lock (nextLock) if (next < turns.Count && !turns[next].Speech) { lastMedia = "Text"; return MpaiJson.ToJson(BasicTextObject.FromText(turns[next++].Value)); }
+                    if (!microphone) lock (nextLock) if (next < turns.Count && !turns[next].Speech) { lastMedia = "Text"; return lastWords = MpaiJson.ToJson(BasicTextObject.FromText(turns[next++].Value)); }
                     try { await Task.Delay(Timeout.Infinite, abandon); } catch (OperationCanceledException) { }
                     return null;
                 })
                 // THE SELECTOR OF THE TURN: the medium the person used (text or speech) and the languages - the one the person speaks and the one of the answer.
+                .RegisterAcquire("OSD-B3O-V1.5", (bool viaVad, string? wanted, CancellationToken abandon) => Task.FromResult<string?>(Mpai.Aif.Api.AvatarUtterance.AvatarDatum("cav-avatar.glb")))
+                // THE PERSON'S PORTABLE AVATAR: the avatar's Model, the languages, and what the person said this turn (the speech, or the typed words).
+                .RegisterAcquire("PAF-PAV-V1.6", (bool viaVad, string? wanted, CancellationToken abandon) =>
+                {
+                    var person = new System.Text.Json.Nodes.JsonObject
+                    {
+                        ["Header"] = "PAF-PAV-V1.6", ["PortableAvatarID"] = "person-" + Guid.NewGuid().ToString("N")[..12],
+                        ["AvatarOrAvatarID"] = new System.Text.Json.Nodes.JsonArray(System.Text.Json.Nodes.JsonNode.Parse(Mpai.Aif.Api.AvatarUtterance.AvatarDatum("cav-avatar.glb"))),
+                        ["LanguageSelector"] = new System.Text.Json.Nodes.JsonObject { ["Header"] = "OSD-SEL-V1.5", ["Language"] = new System.Text.Json.Nodes.JsonObject { ["InputLanguage"] = from, ["OutputLanguage"] = to ?? from } }
+                    };
+                    if (lastMedia == "Text" && lastWords is not null) person["TextObject"] = System.Text.Json.Nodes.JsonNode.Parse(lastWords);
+                    if (lastMedia == "Speech" && lastSpeech is not null)
+                        person["SPOOrSPOID"] = new System.Text.Json.Nodes.JsonArray(System.Text.Json.Nodes.JsonNode.Parse(MpaiJson.ToJson(
+                            BasicSpeechObject.FromData(lastSpeech, new SpeechQualifier { SpeechQualifierID = Guid.NewGuid().ToString(), Format = new SpeechFormat { TransportFormats = new SpeechTransportFormats { FileFormat = SpeechFileFormat.Wav } } }))));
+                    return Task.FromResult<string?>(person.ToJsonString());
+                })
                 .RegisterAcquire("OSD-SEL-V1.5", (bool viaVad, string? wanted, CancellationToken abandon) =>
                     Task.FromResult<string?>(new System.Text.Json.Nodes.JsonObject { ["Header"] = "OSD-SEL-V1.5", ["InputMedia"] = lastMedia, ["InputLanguage"] = from, ["OutputLanguage"] = to ?? from }.ToJsonString()))
                 .RegisterPresent("file", async d =>
@@ -194,6 +212,15 @@ internal static class Program
     }
 
     // What the Microphone Unit heard (raw 16-bit PCM, mono) as the Basic Audio Object a microphone gives.
+    // The microphone's 16-bit mono samples as a WAV file.
+    private static byte[] Wav(byte[] pcm, int rate)
+    {
+        using var m = new MemoryStream(); using var w = new BinaryWriter(m);
+        w.Write("RIFF"u8); w.Write(36 + pcm.Length); w.Write("WAVEfmt "u8); w.Write(16); w.Write((short)1); w.Write((short)1);
+        w.Write(rate); w.Write(rate * 2); w.Write((short)2); w.Write((short)16); w.Write("data"u8); w.Write(pcm.Length); w.Write(pcm); w.Flush();
+        return m.ToArray();
+    }
+
     private static string Microphone(byte[] pcm, int rate)
     {
         var qualifier = new AudioQualifier

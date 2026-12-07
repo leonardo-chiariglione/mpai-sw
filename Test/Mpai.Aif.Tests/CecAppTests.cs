@@ -28,6 +28,8 @@ public class CecAppTests
                 lock (log) log.Add("typed " + n);
                 return MpaiJson.ToJson(BasicTextObject.FromText("sentence " + n));
             })
+            .RegisterAcquire("OSD-B3O-V1.5", (_, _) => Task.FromResult<string?>("{\"Header\":\"OSD-B3O-V1.5\"}"))
+            .RegisterAcquire("PAF-PAV-V1.6", (_, _) => Task.FromResult<string?>("{\"Header\":\"PAF-PAV-V1.6\",\"PortableAvatarID\":\"person\"}"))
             .RegisterAcquire("OSD-SEL-V1.5", (_, _) => { lock (log) log.Add("selector"); return Task.FromResult<string?>("{\"Header\":\"OSD-SEL-V1.5\",\"InputMedia\":\"Text\",\"InputLanguage\":\"en\",\"OutputLanguage\":\"it\"}"); })
             .RegisterPresent("screen", _ => Task.CompletedTask)
             .RegisterPresent("file", data =>
@@ -50,7 +52,7 @@ public class CecAppTests
         {
             Assert.Contains(turn, d => d.DataType == "OSD-BVO-V1.5" && d.PortNumber == 1);
             Assert.Contains(turn, d => d.DataType == "OSD-SEL-V1.5" && d.PortNumber == 1 && d.Json.Contains("\"OutputLanguage\":\"it\""));
-            Assert.Contains(turn, d => d.DataType == "string" && d.Json == "\"MPAI as a Service\"");
+            Assert.Contains(turn, d => d.DataType == "string" && System.Text.Json.JsonSerializer.Deserialize<string>(d.Json) == "Communicating Entities in Context"   /* the machine's ID of the .orch since ef08b1e0 (2026-12-04); test followed 2026-12-07, N-80 */);
         }
         Assert.Contains(api.Turns[1], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("sentence 2"));
         Assert.True(why.Length > 0);

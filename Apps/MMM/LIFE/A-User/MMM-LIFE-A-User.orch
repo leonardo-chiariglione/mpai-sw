@@ -1,0 +1,49 @@
+# =============================================================================
+#  MMM-LIFE-A-User.orch - an A-User of "My MMM Life" (MPAI-MMM V3.0, with the A-User of MPAI-PGM V1.0)
+#  Workflow Description Language v0.3, AIF V3.0
+#
+#  My MMM Life itself has no Module: it is the world of the MMM (the MMM server), which
+#  has no Controller per App. Each A-User a person deploys in that world is an A-User App:
+#  its User Agent (AllApps\MMM\Server\AUserAgent.cs) runs this workflow, whose one Module,
+#  the A-User Module (PGM-ATU), runs on an AIF Controller of its own. The User Agent binds
+#  its devices to the boundary of the Module for the life of the workflow:
+#    Command         - the human's command, typed or spoken, and its words (a Text Object)
+#    Hearing         - what the A-User's Persona hears where it stands (a bell, a knock)
+#    Seeing          - what it sees (nothing is given today)
+#    Room            - the M-Instance: the Process Action Requests of the Module performed
+#                      as the A-User, and their Responses given back
+#    Response        - the Human Command Response, said on the human's panel when refused
+#    Doing           - the Actions of the Module
+#    Avatar          - the A-User's Portable Avatar: its speech and motion
+#  It names no AIM. The same binding as the door App (Apps\PGM\AUA\PGM-AUA.orch); the
+#  words differ.
+#
+#  Made 2026-12-07 (N-80): until then AUserAgent started the Module and read its Ports itself.
+# =============================================================================
+
+workflow MMM-LIFE-A-User over 1PGM-ATU-V1.0-I01
+
+on Start:
+
+    ask Controller to start
+
+    stream  Command         (PGM-HCM-V1.0)  from device "Command"
+    stream  Text            (OSD-BTO-V1.5)  from device "Command"
+    stream  Speech          (OSD-BSO-V1.5)  from device "Hearing"
+    stream  Sound           (OSD-BAO-V1.5)  from device "Hearing"
+    stream  Sight           (OSD-BVO-V1.5)  from device "Seeing"
+    stream  RoomAnswer      (MMM-PAC-V2.2)  from device "Room"
+
+    deliver Response        (PGM-HCM-V1.0)  to device "Response"
+    deliver Action          (MMM-ACT-V2.2)  to device "Doing"
+    deliver RoomRequest     (MMM-PAC-V2.2)  to device "Room"
+    deliver Avatar          (PAF-PAV-V1.6)  to device "Avatar"
+
+    prompt "I am ready: tell me what to do."
+
+    loop until Stop:
+        wait 1s
+
+on Stop:
+
+    ask Controller to stop

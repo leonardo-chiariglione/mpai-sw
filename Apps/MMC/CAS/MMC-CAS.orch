@@ -28,6 +28,8 @@ on Start:
 
         offer Scene (OSD-BVO-V1.5:1)
         offer UserAudio (OSD-BAO-V1.5:1)
+        offer ViewSelector (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "MediaOrDescriptors": { "View": "Avatar" } }
+        offer PointOfView (OSD-OPV-V1.5:1) = { "Header": "OSD-OPV-V1.5", "PointOfViewID": "front", "CartPosition": [0, 0, 1.5], "Orientation": [0, 0, 0] }
         offer MachineID (string:1) = "Conversation About a Scene"
 
         ask   MachinePortableAvatar (PAF-PAV-V1.6)

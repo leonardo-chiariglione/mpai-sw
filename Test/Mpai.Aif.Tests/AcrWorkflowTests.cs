@@ -15,7 +15,9 @@ public class AcrWorkflowTests
         using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         var api = new ScriptedController(log, (turn, _) => new[]
         {
-            new ControllerApi.Datum("PAF-PAV-V1.6", 1, AppWorkflow.PortableAvatar("line " + turn))
+            new ControllerApi.Datum("PAF-PAV-V1.6", 1, AppWorkflow.PortableAvatar("line " + turn)),
+            new ControllerApi.Datum("boolean", 1, "true"),      // the face is in the database
+            new ControllerApi.Datum("boolean", 2, "true")       // and the speech
         });
 
         var devices = new Mpai.Ua.DeviceRegistry()
@@ -58,7 +60,7 @@ public class AcrWorkflowTests
         Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BVO-V1.5");
         Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BSO-V1.5");
         Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 2 && d.Json.Contains("Ada"));
-        Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("Ada, you are registered"));
+        Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("Thank you, Ada."));
         Assert.True(why.Length > 0);
     }
 }

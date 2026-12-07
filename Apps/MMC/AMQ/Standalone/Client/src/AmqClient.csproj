@@ -7,8 +7,11 @@
        this package physically cannot load a model. About 150 MB smaller,
        nearly all of it ONNX Runtime natives a client never opens.
 
-       ITS OWN SOURCES. AMQ and its client are different applications for
-       different users: one runs a Module in process, the other drives one over MPAI-MAS and holds no model. They no longer share a window. -->
+       THE APP'S OWN WINDOW (N-80, 2026-12-07): MainWindow is AmqApp's, which runs
+       the workflow of the App (Apps/MMC/AMQ/MMC-AMQ.orch) with the interpreter of
+       the User Agent. Only Program.cs (the Controller on MPAI as a Service,
+       MPAI_MAS_SERVER and MPAI_MAS_TOKEN) and App.xaml.cs are the package's own.
+       One code base: the client no longer calls StartFlow and Advance itself. -->
 
   <PropertyGroup>
     <AssemblyName>AmqClient</AssemblyName>
@@ -27,8 +30,8 @@
 
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml" />
-    <Page Include="MainWindow.xaml" />
-    <Compile Include="MainWindow.xaml.cs" />
+    <Page Include="..\..\App\src\MainWindow.xaml" Link="MainWindow.xaml" />
+    <Compile Include="..\..\App\src\MainWindow.xaml.cs" Link="MainWindow.xaml.cs" />
     <Compile Include="App.xaml.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
@@ -44,6 +47,8 @@
     <ProjectReference Include="..\..\..\..\..\..\AIF\UserAgent\UaKit\Mpai.UaKit.csproj" />
     <ProjectReference Include="..\..\..\..\..\..\AIF\ControllerApi\Mpai.Aif.Api.csproj" />
     <ProjectReference Include="..\..\..\..\..\..\AIF\UserAgent\Remote\Mpai.Mas.Client.csproj" />
+    <ProjectReference Include="..\..\..\..\..\..\AIF\UserAgent\Ua\Mpai.Ua.csproj" />
+    <ProjectReference Include="..\..\..\..\..\..\AIF\UserAgent\Wdl\Mpai.Wdl.csproj" />
     <ProjectReference Include="..\..\..\..\..\..\AIMs\CAE3\V1.0\AOA\Mpai.Cae.Aoa.csproj" />
     <ProjectReference Include="..\..\..\..\..\..\AIMs\CAE3\V1.0\AOA.Windows\Mpai.Cae.Aoa.Windows.csproj" />
     <ProjectReference Include="..\..\..\..\..\..\AIMs\MMC\V2.5\SOD\Mpai.Mmc.Sod.csproj" />

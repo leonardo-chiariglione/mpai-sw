@@ -20,6 +20,14 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        if (Program.ControllerUrl.Length == 0)
+        {
+            MessageBox.Show("MPAI_MAS_SERVER is not set. This is the client package: it drives a Module over MPAI-MAS and holds no models.",
+                            "MMC-AMQ client");
+            Shutdown(1);
+            return;
+        }
+
         Mpai.Core.AimLog.Sink = (aim, message) =>
         {
             try

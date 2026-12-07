@@ -42,6 +42,7 @@ on Start:
 
             # --- the question, spoken or typed, whichever comes first ---
 
+            prompt "Ask your question: speak, or type it and press Enter."
             acquire UserQuestion (OSD-BSO-V1.5) via VAD
                  or TypedQuestion (OSD-BTO-V1.5)
 

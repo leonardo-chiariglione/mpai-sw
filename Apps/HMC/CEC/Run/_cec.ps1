@@ -4,16 +4,17 @@ param([string]$Controller = '')          # Thalia gives the address of the Contr
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName Microsoft.VisualBasic
+. "$PSScriptRoot\..\..\..\..\AllApps\_support\_front.ps1"      # its dialogs come up in front of Thalia (N-81: CEC's alone did not; CAS and CPS do)
 $root = $env:MPAI_ROOT; if (-not $root) { $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path }
 $title = 'Communicating Entities in Context'
 
 function Pick([string]$caption, [string]$filter) {
     $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = $caption; $d.Filter = $filter
     $t = Join-Path $root 'Test\App\CEC'; if (Test-Path $t) { $d.InitialDirectory = $t; $d.RestoreDirectory = $true }      # the files to try the App with (2026-11-30)
-    if ($d.ShowDialog() -ne 'OK') { throw 'Cancelled.' }
+    if ($d.ShowDialog($Front) -ne 'OK') { throw 'Cancelled.' }
     $d.FileName
 }
-function Yes([string]$question) { [Windows.Forms.MessageBox]::Show($question, $title, 'YesNo', 'Question') -eq 'Yes' }
+function Yes([string]$question) { [Windows.Forms.MessageBox]::Show($Front, $question, $title, 'YesNo', 'Question') -eq 'Yes' }
 
 $project = Join-Path $root 'Apps\HMC\CEC\App\CecApp.csproj'
 $exe = Join-Path $root 'Apps\HMC\CEC\App\bin\Debug\net10.0-windows10.0.19041.0\CecApp.exe'
@@ -27,15 +28,15 @@ try {
         $arguments += @('--face', (Pick 'A picture of your face' 'Pictures (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png|All files (*.*)|*.*'))
         do {
             if (Yes "Do you type what you say?`n`nYes: you type it.`nNo: you pick a WAV file of your voice.") {
-                $words = [Microsoft.VisualBasic.Interaction]::InputBox('What do you say?', $title, 'I am so excited about the concert tonight! Do you know what time it starts?')
+                $words = InputBoxFront('What do you say?', $title, 'I am so excited about the concert tonight! Do you know what time it starts?')
                 if ($words -eq '') { throw 'Cancelled.' }
                 $arguments += @('--text', $words)
             } else { $arguments += @('--speech', (Pick 'What you say (a 16-bit WAV file)' 'WAV files (*.wav)|*.wav|All files (*.*)|*.*')) }
         } while (Yes 'Another turn of the conversation?')
     }
-    $from = [Microsoft.VisualBasic.Interaction]::InputBox('The language you speak (en, it, fr, de, es, pt):', $title, 'en')
+    $from = InputBoxFront('The language you speak (en, it, fr, de, es, pt):', $title, 'en')
     if ($from -eq '') { throw 'Cancelled.' }
-    $to = [Microsoft.VisualBasic.Interaction]::InputBox('The language of the answer (en, it, fr, de, es, pt):', $title, $from)
+    $to = InputBoxFront('The language of the answer (en, it, fr, de, es, pt):', $title, $from)
     if ($to -eq '') { throw 'Cancelled.' }
     $arguments += @('--from', $from, '--to', $to)
 } catch { Write-Host $_.Exception.Message; Start-Sleep 2; exit 1 }

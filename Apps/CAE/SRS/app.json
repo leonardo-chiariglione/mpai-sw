@@ -10,7 +10,7 @@
         "Add a section or Remove one as needed; the sections go in order of time, each ends after it starts and has its words; press OK.",
         "Choose the network: LJ-01min, LJ-05min, LJ-15min, LJ-30min, LJ-60min, or LJ-00min (the voice generator before it heard the reader).",
         "The restored recording is played; press Play again to hear it once more.",
-        "The App then starts again: choose the same recording and another network to compare.",
+        "The avatar then asks whether you want to go round once more: yes, and you choose the same recording and another network to compare; no, and the App ends.",
         "Press Stop on Thalia's stage to end the App. Nothing is kept."
     ],
     "Icon": "icon.svg",

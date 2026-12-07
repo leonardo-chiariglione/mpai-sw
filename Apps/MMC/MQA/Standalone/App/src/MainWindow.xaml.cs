@@ -73,7 +73,7 @@ public partial class MainWindow : Window
             _stopping = new CancellationTokenSource();
             StopButton.IsEnabled = true;
             SetStatus("Running.");
-            var interpreter = new WorkflowInterpreter(_north!.Async(), Devices(), SetStatus);
+            var interpreter = new WorkflowInterpreter(_north!.Async(), Devices(), line => { try { System.IO.File.AppendAllText(Program.CrashLog, System.DateTime.Now.ToString("HH:mm:ss.fff") + "  " + line + System.Environment.NewLine); } catch { } })   /* the interpreter's trace to the log, not the status line: the person is told by the prompts (N-81) */;
             _running = interpreter.RunAsync(workflow, _stopping.Token);
             try { await _running; }
             catch (OperationCanceledException) { }
@@ -126,12 +126,12 @@ public partial class MainWindow : Window
         var stop = _stopping!.Token;
 
         // THE PICTURE, chosen by the person from the image folder (the prompt that precedes it has said so).
-        devices.RegisterAcquire(BVO, (_, _) => StandardDevices.PictureAsync(Dispatcher));
+        devices.RegisterAcquire(BVO, (_, _) => StandardDevices.PictureAsync(Dispatcher, "MQA"));
 
         // THE QUESTION, SPOKEN: from the microphone; it ends when the person stops speaking. The instruction is said once per question.
         devices.RegisterAcquire(BSO, async (_, _, abandon) =>
         {
-            if (!_told) { _told = true; await TellAsync("Ask your question by speaking, or type it and press Enter."); }
+            // the question is asked by the workflow's prompt (N-81: it was said here only, and never in the browser)
             return await _ears!.ListenAsync(stop, abandon) is { } speech ? MpaiJson.ToJson(speech) : null;
         });
 

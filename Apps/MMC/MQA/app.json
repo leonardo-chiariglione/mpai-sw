@@ -4,9 +4,9 @@
     "WhatItDoes": "You show the picture of an object and ask a question about it, spoken or typed in English. The App identifies the object and answers the question; the answer is shown on the screen and the avatar says it. You can go on with other pictures until you say you have finished.",
     "Manual": [
         "In Thalia, press Run on the App's card: the App appears on the stage with the avatar (starting can take a minute or two).",
-        "Press Start in the App; if the browser asks to use the microphone, allow it (Thalia gives the App the microphone chosen in Devices).",
+        "Press Start in the App. The microphone opens only when you choose Voice (Thalia gives the App the microphone chosen in Devices).",
         "The avatar asks whether you want to ask a question about an object in a picture: say yes or no, or type it and press Enter.",
-        "Choose a picture of the object: one of the Test\\Data folder shown, or a file of your own; it appears on the stage.",
+        "Choose a picture of the object from the list (the pictures of D:\\AI\\Test\\App\\MQA); it appears on the stage.",
         "Ask your question in English: speak it, or type it and press Enter.",
         "The answer is shown on the screen and the avatar says it.",
         "The avatar asks whether you want to ask about another picture: yes, and you choose the next picture; no, and the App ends.",

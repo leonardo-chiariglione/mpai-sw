@@ -45,17 +45,19 @@ on Start:
     offer UserFace (OSD-BVO-V1.5)
     offer UserSpeech (OSD-BSO-V1.5)
     offer UserName (OSD-BTO-V1.5:2)
-    offer Registered (OSD-BTO-V1.5:1) = "{UserName}, you are registered: Multimodal
-        Access Control will know your face and your voice. When you close the
-        session, your face and speech descriptors will be deleted."
+    offer Registered (OSD-BTO-V1.5:1) = "Thank you, {UserName}."
     offer AvatarModel (OSD-B3O-V1.5:1)
-    ask   RegisteredPortableAvatar (PAF-PAV-V1.6)
+    ask   RegisteredPortableAvatar (PAF-PAV-V1.6), FaceRegistered (boolean:1), SpeechRegistered (boolean:2)
 
-    # The Module gives its answer only when it registered the person: nothing means it did not (no face was found, or the voice was not clear).
-    branch on RegisteredPortableAvatar {
-        prompt "{UserName}, you are registered: Access Control will know your face and your voice. When you close the session, your face and speech descriptors will be deleted."
+    # THE MODULE SEARCHES ITS DATABASE AFTER STORING and answers for the face and for the speech; nothing means no.
+    branch on FaceRegistered {
+        branch on SpeechRegistered {
+            prompt "{UserName}, you are registered: your face and your voice are in the database. Access Control will know them. When you close the session, your face and speech descriptors will be deleted."
+        } else {
+            prompt "Your face is in the database, your voice is not: I could not take it. Press Start to try again, and speak clearly."
+        }
     } else {
-        prompt "I could not register you: no face was found in the picture, or the voice was not clear. Press Start to try again, with your face well lit in front of the camera."
+        prompt "You are not registered: no face was found in the picture. Press Start to try again, with your face well lit in front of the camera."
     }
 
 on Stop:

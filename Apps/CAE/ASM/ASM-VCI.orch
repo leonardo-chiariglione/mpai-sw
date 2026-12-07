@@ -9,7 +9,8 @@
 #  Ports of the Module, each by Data Type and Port Number.
 #
 #    what the person gives -
-#      OSD-BSO-V1.5:1  what the person says (or types, spoken by the machine's voice)
+#      OSD-BSO-V1.5:1  what the person says
+#      OSD-BTO-V1.5:1  what the person types (comment corrected 2026-12-07, N-81: typed words are no longer spoken into OSD-BSO-V1.5:1)
 #      CAE-UCM-V1.0:1  a User Command, by hand: a sound loaded from a file arrives in AcquiredObject,
 #                      under the name the person gives it
 #      CAE-UCM-V1.0:3  a User Command for Speech Object Editing, by hand: a speech segment loaded from a

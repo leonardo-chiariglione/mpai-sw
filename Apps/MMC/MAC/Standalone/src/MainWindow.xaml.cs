@@ -78,7 +78,7 @@ public partial class MainWindow : Window
         {
             var workflow = new WorkflowReader().Read(File.ReadAllText(WorkflowPath));
             SetStatus("Running.");
-            var interpreter = new WorkflowInterpreter(_north.Async(), Devices(), SetStatus);
+            var interpreter = new WorkflowInterpreter(_north.Async(), Devices(), line => { try { System.IO.File.AppendAllText(Program.CrashLog, System.DateTime.Now.ToString("HH:mm:ss.fff") + "  " + line + System.Environment.NewLine); } catch { } })   /* the interpreter's trace to the log, not the status line: the person is told by the prompts (N-81) */;
             _running = interpreter.RunAsync(workflow, _stopping.Token);
             try { await _running; }
             catch (OperationCanceledException) { }

@@ -30,6 +30,7 @@ public sealed class EsdAimProcessor : IAimProcessor
     private readonly string _inPort;
     private readonly string _outPort;
     private readonly string _textPort;
+    private readonly string _storedPort;
     private readonly AIF.SharedStorage.ISharedStorage _store;
 
     public EsdAimProcessor(
@@ -43,6 +44,7 @@ public sealed class EsdAimProcessor : IAimProcessor
         _inPort     = ports.Input("OSD-BSO-V1.5");
         _outPort    = ports.Output("MMC-SDO-V2.5");
         _textPort   = ports.InputOrDefault("OSD-BTO-V1.5", 1, string.Empty);   // the OSD-BTO the subject is keyed by, optional
+        _storedPort = ports.OutputOrDefault("boolean", 1, string.Empty);       // the answer to a registration: the database was searched and has them, optional
         _store      = store;
     }
 
@@ -77,6 +79,7 @@ public sealed class EsdAimProcessor : IAimProcessor
                 SpeechDescriptorsQualifier  = sdo.SpeechDescriptorsQualifier
             };
 
+        bool? stored = null;
         // Persist the VOICE half to the gallery (Shared Storage, via the Controller API).
         if (message.Ports.TryGetValue(_textPort, out var nmJson) && !string.IsNullOrWhiteSpace(nmJson))
         {
@@ -88,17 +91,13 @@ public sealed class EsdAimProcessor : IAimProcessor
                 g.EnrolEmbeddings(name!, voice: embedding, speechTime: stJson);
                 g.SaveSubject(_store, name!);
                 AimLog.Write("MMC-ESD-V2.5", $"enrolled the VOICE half of '{name}'.");
+                // THE ANSWER IS WHAT THE DATABASE HOLDS: it is searched again, from the storage.
+                stored = Mpai.Core.SubjectGallery.Load(_store).HasVoice(name!);
             }
         }
 
-        return System.Threading.Tasks.Task.FromResult(new Message
-        {
-            MessageId = message.MessageId,
-            MessageType = message.MessageType,
-            Ports = new System.Collections.Generic.Dictionary<string, string>
-            {
-                [_outPort] = MpaiJson.ToJson(sdo)
-            }
-        });
+        var outputs = new System.Collections.Generic.Dictionary<string, string> { [_outPort] = MpaiJson.ToJson(sdo) };
+        if (stored is bool found && _storedPort.Length > 0) outputs[_storedPort] = found ? "true" : "false";
+        return System.Threading.Tasks.Task.FromResult(new Message { MessageId = message.MessageId, MessageType = message.MessageType, Ports = outputs });
     }
 }

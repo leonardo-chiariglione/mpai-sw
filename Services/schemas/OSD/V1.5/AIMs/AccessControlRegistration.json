@@ -13,7 +13,9 @@
                         {"Name": "UserName", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "PortNumber": 2, "Technology": "", "Protocol": "", "IsRemote": ""},
                         {"Name": "AvatarModel", "Direction": "Input", "DataType": "OSD-B3O-V1.5", "Technology": "", "Protocol": "", "IsRemote": ""},
                         {"Name": "MachineID", "Direction": "Input", "DataType": "string", "Technology": "", "Protocol": "", "IsRemote": "", "IsOptional": true},
-                        {"Name": "PortableAvatar", "Direction": "Output", "DataType": "PAF-PAV-V1.6", "Technology": "", "Protocol": "", "IsRemote": ""}],
+                        {"Name": "PortableAvatar", "Direction": "Output", "DataType": "PAF-PAV-V1.6", "Technology": "", "Protocol": "", "IsRemote": ""},
+                        {"Name": "FaceRegistered", "Direction": "Output", "DataType": "boolean", "PortNumber": 1, "Technology": "", "Protocol": "", "IsRemote": ""},
+                        {"Name": "SpeechRegistered", "Direction": "Output", "DataType": "boolean", "PortNumber": 2, "Technology": "", "Protocol": "", "IsRemote": ""}],
 
   "SubAIMs":         [{ "AIMType": "PAF-EFD-V1.6", "Identifier": { "ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": "" } },
                      { "AIMType": "MMC-ESD-V2.5", "Identifier": { "ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": "" } },
@@ -26,7 +28,9 @@
                         {"Output": {"AIMCode": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}, "Input": {"AIMCode": "PAF-RSR-V1.6", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}},
                         {"Output": {"AIMCode": "PAF-RSR-V1.6", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMCode": "", "DataType": "PAF-PAV-V1.6"}},
                         {"Output": {"AIMCode": "", "DataType": "OSD-B3O-V1.5"}, "Input": {"AIMCode": "PAF-RSR-V1.6", "DataType": "OSD-B3O-V1.5"}},
-                        {"Output": {"AIMCode": "", "DataType": "string"}, "Input": {"AIMCode": "PAF-RSR-V1.6", "DataType": "string"}}],
+                        {"Output": {"AIMCode": "", "DataType": "string"}, "Input": {"AIMCode": "PAF-RSR-V1.6", "DataType": "string"}},
+                        {"Output": {"AIMCode": "PAF-EFD-V1.6", "DataType": "boolean"}, "Input": {"AIMCode": "", "DataType": "boolean", "PortNumber": 1}},
+                        {"Output": {"AIMCode": "MMC-ESD-V2.5", "DataType": "boolean"}, "Input": {"AIMCode": "", "DataType": "boolean", "PortNumber": 2}}],
 
 
   "AIMLicence":          "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",

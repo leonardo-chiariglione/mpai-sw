@@ -25,6 +25,8 @@ on Start:
     # The Avatar this client holds and draws: every utterance animates it.
     acquire AvatarModel (OSD-B3O-V1.5)
 
+    prompt "Welcome to the MPAI Multimodal Affective Dialogue Service. Tell me what is on your mind: speak, or type and press Enter. I look at your face while you do."
+
     loop until Stop:
 
         acquire UserSpeech (OSD-BSO-V1.5) via VAD

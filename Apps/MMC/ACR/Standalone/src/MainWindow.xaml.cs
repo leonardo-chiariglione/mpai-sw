@@ -38,6 +38,7 @@ public partial class MainWindow : Window
     private IControllerApi?           _north;
     private AvatarUaHost?             _avatar;
     private SpeechListener?           _ears;
+    private MachineVoice?             _voice;    // says the prompts of the workflow (N-81: this window had no screen presenter, so no prompt was shown or said)
     private readonly TypedInput       _typed;
     private CancellationTokenSource?  _stopping;
     private Task?                     _running;
@@ -58,6 +59,7 @@ public partial class MainWindow : Window
             _avatar = new AvatarUaHost(Web, Dispatcher, AmdDir, AssetsDir);
             await _avatar.InitAsync();
             _ears = new SpeechListener(_avatar);
+            _voice = new MachineVoice(_avatar, "Register for access", () => new RemoteControllerApi(Program.ControllerUrl), Program.Record);
             _north = new RemoteControllerApi(Program.ControllerUrl);   // the Controller is a program of its own; the workflow asks it to start the Module
             await Task.Delay(TimeSpan.FromSeconds(2.0));   // let the avatar/WebView settle before speaking
 
@@ -78,7 +80,7 @@ public partial class MainWindow : Window
         {
             var workflow = new WorkflowReader().Read(File.ReadAllText(WorkflowPath));
             SetStatus("Running.");
-            var interpreter = new WorkflowInterpreter(_north.Async(), Devices(), SetStatus);
+            var interpreter = new WorkflowInterpreter(_north.Async(), Devices(), line => { try { System.IO.File.AppendAllText(Program.CrashLog, System.DateTime.Now.ToString("HH:mm:ss.fff") + "  " + line + System.Environment.NewLine); } catch { } })   /* the interpreter's trace to the log, not the status line: the person is told by the prompts (N-81) */;
             _running = interpreter.RunAsync(workflow, _stopping.Token);
             try { await _running; }
             catch (OperationCanceledException) { }
@@ -117,6 +119,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        try { _voice?.Dispose(); } catch { }
         try { (_north as IDisposable)?.Dispose(); } catch { }
         base.OnClosed(e);
     }
@@ -155,6 +158,14 @@ public partial class MainWindow : Window
         {
             var speech = await _ears!.ListenAsync(stop, abandon);
             return speech is null ? null : MpaiJson.ToJson(speech);
+        });
+
+        // THE SCREEN: a prompt of the workflow is shown and said (the welcome, the name, the camera, the sentence, the confirmation).
+        devices.RegisterPresent("screen", async data =>
+        {
+            if (!data.TryGetValue("Prompt", out var words)) return;
+            Dispatcher.Invoke(() => InstructionText.Text = words);
+            if (_voice is not null) await _voice.SayAsync(words);
         });
 
         // THE AVATAR: the machine's Portable Avatar, which says what the workflow gave the Module to say; the step ends when she has

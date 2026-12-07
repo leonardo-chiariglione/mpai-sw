@@ -7,6 +7,8 @@ using Mpai.Core;
 using Mpai.Core.OSD;
 using Mpai.Mmm.Client;
 using Mpai.Pgm;
+using Mpai.Ua;          // WorkflowInterpreter, DeviceRegistry
+using Mpai.Wdl;         // WorkflowReader
 
 namespace Mpai.Mmm.Server;
 
@@ -15,6 +17,8 @@ namespace Mpai.Mmm.Server;
 // command (the Human Command and its words) and what the A-User's Persona hears, and performs the Process Action Requests of the Module on the M-Instance through the MMM-API,
 // as the A-User (its own token) - a walk is MM-Animate At the M-Location With the Portable Avatar the Module formed - writing back their Responses. What the A-User says goes to
 // its human's page (the words and the speech). It is the door demo's Host (DoorUseCase), for any A-User of the world: the places it knows are the world's.
+// THE WORKFLOW OF THE A-USER APP (N-80, 2026-12-07): it runs Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch with the interpreter of the User Agent, which starts and stops the
+// Module and binds this class's devices (HostDevice) to its boundary; it no longer starts the Module or reads its Ports itself.
 public sealed class AUserAgent
 {
     public const string Module = "1PGM-ATU-V1.0-I01";
@@ -34,8 +38,8 @@ public sealed class AUserAgent
     private readonly ISpeechSynthesiser voice;
     private readonly string repo;
     private ControllerApi api = null!;
-    private int moduleId, commands, acceptedOf;
-    private readonly SemaphoreSlim toModule = new(1, 1);
+    private int commands, acceptedOf;
+    private readonly HostDevice command = new(), hearing = new(), seeing = new(), room = new();
     private readonly ConcurrentDictionary<string, JsonObject> avatars = new(StringComparer.Ordinal);
     private readonly HashSet<string> heard = new(StringComparer.Ordinal);
     private readonly CancellationTokenSource stop = new();
@@ -80,21 +84,34 @@ public sealed class AUserAgent
         };
         File.WriteAllText(Path.Combine(folder, "settings.json"), settings.ToJsonString());
         api = new ControllerApi(folder, Path.Combine(folder, "settings.json"), store => provider = new Provider(store, model, voice));
-        AifError started;
-        try { started = api.StartFlow(Module, out moduleId); }
-        catch (Exception e) { Say("A-User", $"my Module did not start ({e.Message})."); Console.Error.WriteLine($"A-User {User}: {e}"); return; }
-        Say("A-User", started == AifError.OK ? "I am ready: tell me what to do." : $"my Module did not start ({started}).");
-        Ready = started == AifError.OK;
-        foreach (var type in new[] { "PGM-HCM-V1.0", "MMM-ACT-V2.2", "MMM-PAC-V2.2", "PAF-PAV-V1.6" })
-            _ = Task.Run(() => ReadLoopAsync(type));
+
+        // THE WORKFLOW asks the Controller to start the Module, binds the devices and says that the A-User is ready; it runs until the A-User is no more.
+        Workflow workflow;
+        try { workflow = new WorkflowReader().Read(File.ReadAllText(Path.Combine(repo, "Apps", "MMM", "LIFE", "A-User", "MMM-LIFE-A-User.orch"))); }
+        catch (Exception e) { Say("A-User", $"my workflow cannot be read ({e.Message})."); return; }
+        room.OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject());   // a Process Action Request, performed on the M-Instance
+        var devices = new DeviceRegistry()
+            .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room)
+            .RegisterDevice("Response", new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) })
+            .RegisterDevice("Doing",    new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) })
+            .RegisterDevice("Avatar",   new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) })
+            // the prompts of the workflow: said on the human's panel; the first says the A-User is ready
+            .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var words)) { Say("A-User", words); Ready = true; } return Task.CompletedTask; });
+        interpreter = new WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine($"A-User {User} [workflow] {line}"));
+        var run = interpreter;
+        _ = Task.Run(async () =>
+        {
+            try { await run.RunAsync(workflow, stop.Token); }
+            catch (OperationCanceledException) { }
+            catch (Exception e) { Ready = false; Say("A-User", $"my Module did not start ({e.Message})."); Console.Error.WriteLine($"A-User {User}: {e}"); }
+        });
         _ = Task.Run(ListenAsync);
     }
 
-    public void Stop()
-    {
-        stop.Cancel();
-        try { api.StopFlow(moduleId); } catch { }
-    }
+    private WorkflowInterpreter? interpreter;
+
+    // The A-User is no more: its workflow ends, and its On Stop asks the Controller to stop the Module.
+    public void Stop() => stop.Cancel();
 
     // The Module's provider: the PGM-AUA AIMs, with the language model, the voice, and PAF-PDX.
     private sealed class Provider(AmdStore store, ILanguageModel model, ISpeechSynthesiser voice) : IAimProvider
@@ -106,11 +123,13 @@ public sealed class AUserAgent
             Made[aimName] = aimName == "1PAF-PDX-V1.6-I01" ? new Mpai.Paf.Pdx.PdxAimProcessor(aimName, AimPortReader.Load(store, aimName)) : pgm.Make(aimName, settings);
     }
 
-    private async Task WriteAsync(string dataType, JsonNode data)
+    // What the User Agent gives the Module goes to the device the workflow streams it from: the command and its words to Command, a sound heard to Hearing, a Response of the
+    // M-Instance to Room. The interpreter writes them to the Module's Ports in the order each device produced them.
+    private Task WriteAsync(string dataType, JsonNode data)
     {
-        await toModule.WaitAsync();
-        try { var e = await Task.Run(() => api.InputWrite(moduleId, dataType, 1, data.ToJsonString(), 10000)); if (e != AifError.OK) Console.WriteLine($"A-User {User}: write {dataType}: {e}"); }
-        finally { toModule.Release(); }
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" => room, _ => hearing };
+        device.Produce(dataType, data.ToJsonString());
+        return Task.CompletedTask;
     }
 
     // The human's command: the Human Command (PGM-HCM, instruct) and its words (a Basic Text Object).
@@ -168,19 +187,14 @@ public sealed class AUserAgent
         }
     }
 
-    private async Task ReadLoopAsync(string type)
+    // What the Module gives, delivered by the workflow to a device of this User Agent.
+    private async Task OnOutputAsync(string type, JsonObject data)
     {
-        while (!stop.IsCancellationRequested)
-        {
-            var read = await Task.Run(() => api.OutputRead(moduleId, type, 1, 1000));
-            if (read.Error != AifError.OK && read.Error != AifError.Timeout) { await Task.Delay(200); continue; }
-            if (read.Error != AifError.OK || read.Json is null) continue;
-            try { await OnOutputAsync(type, JsonNode.Parse(read.Json)!.AsObject()); }
-            catch (Exception e) { Console.WriteLine($"A-User {User}: {type}: {e.Message}"); }
-        }
+        try { await OnOutputCoreAsync(type, data); }
+        catch (Exception e) { Console.WriteLine($"A-User {User}: {type}: {e.Message}"); }
     }
 
-    private async Task OnOutputAsync(string type, JsonObject data)
+    private async Task OnOutputCoreAsync(string type, JsonObject data)
     {
         switch (type)
         {

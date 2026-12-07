@@ -10,6 +10,8 @@ using Mpai.Core;
 using Mpai.Core.OSD;
 using Mpai.Mmm.Client;
 using Mpai.Pgm;
+using Mpai.Ua;          // WorkflowInterpreter, DeviceRegistry, IDevice
+using Mpai.Wdl;         // WorkflowReader
 
 namespace Mpai.Mmm.Server;
 
@@ -28,6 +30,10 @@ namespace Mpai.Mmm.Server;
 // the event; Context Description recognises the bell in the Basic Audio Object; A-User Control asks Basic Knowledge again, the Condition held; A-User Formation forms the walk;
 // A-User Control requests MM-Animate (walk), then Property Change (door), then has the speech formed and requests MM-Animate (speech).
 // What is a stand-in: the walk is a straight line at WalkSpeed (the M-Instance's reading of the Stream); the wave of the Greeting is drawn by the page while the Persona speaks.
+// THE WORKFLOW OF THE APP (N-80, 2026-12-07): the Host's User Agent runs Apps/PGM/AUA/PGM-AUA.orch with the interpreter of the User Agent. The workflow asks the Controller
+// to start and stop the Module and binds the User Agent's devices to its boundary: Command (the Human Command and its words), Hearing (the sounds of the room), Seeing, Room
+// (the M-Instance: Process Action Requests performed, their Responses given back), Response, Doing and Avatar. This class supplies those devices; it no longer starts the
+// Module or reads its Ports itself. A new scene ends the workflow (its On Stop stops the Module) and runs it again.
 public sealed class DoorUseCase
 {
     public const string Room = "Room", Doorway = "Doorway", Porch = "Porch", Hall = "Hall", Street = "Street", Door = "Door", Host = "Host", Visitor = "Visitor", HostPersona = "HostPersona", VisitorPersona = "VisitorPersona", Human = "ULocHuman";
@@ -50,7 +56,11 @@ public sealed class DoorUseCase
     private MmmClient host = null!, visitor = null!;
     private IControllerApi api = null!;
     private readonly string? controllerUrl;   // --controller: the A-User Module runs on that Controller (an instance of MPAI as a Service), not on one of this program
-    private int moduleId;
+    private WorkflowInterpreter? interpreter;          // the run of PGM-AUA.orch; its Module's MODULE_ID is the one the Controller returned
+    private CancellationTokenSource? workflowStop;
+    private Task? workflowRun;
+    private int moduleId => interpreter?.ModuleId ?? -1;
+    private readonly HostDevice command = new(), hearing = new(), seeing = new(), room = new();
     private readonly List<string> log = [];
     private readonly HashSet<string> heard = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, double[]> positions = new() { [HostPersona] = HostStart, [VisitorPersona] = VisitorStart };
@@ -171,8 +181,7 @@ public sealed class DoorUseCase
         if (controllerUrl is not null)
         {
             api = new Mpai.Mas.Client.RemoteControllerApi(controllerUrl, Environment.GetEnvironmentVariable("MPAI_MAS_TOKEN"));
-            var startedThere = await Task.Run(() => api.StartFlow(Module, out moduleId));
-            Say("Controller", $"the A-User Module {Module} started on {controllerUrl}: {startedThere}");
+            Say("Controller", $"the A-User Module {Module} runs on {controllerUrl}");
             llmReady = true;   // the language model is the instance's
         }
         else
@@ -194,14 +203,14 @@ public sealed class DoorUseCase
         // The language model stays loaded for the whole demonstration (Ollama unloads an idle model after 5 minutes: the next command would wait for it to load again).
         model = new OllamaModel(llm) { KeepAlive = "3h" };
         api = new ControllerApi(folder, Path.Combine(folder, "settings.json"), store => provider = new Provider(store, model, new Voice(voice)));
-        var started = api.StartFlow(Module, out moduleId);
-        Say("Controller", $"the A-User Module {Module} started: {started} (Basic Knowledge with {llm})");
+        Say("Controller", $"the A-User Module {Module} runs on the Controller of this program (Basic Knowledge with {llm})");
         }
 
-        foreach (var type in new[] { "PGM-HCM-V1.0", "MMM-ACT-V2.2", "MMM-PAC-V2.2", "PAF-PAV-V1.6" })
-            _ = Task.Run(() => ReadLoopAsync(type));
         _ = Task.Run(ListenAsync);
-        _ = Task.Run(WarmUpAsync);
+        // THE WORKFLOW AFTER THE WARM-UP (N-81): its prompt says "The A-User is ready"; started before, it said so while the page still said the language model, the voice and
+        // the speech recognition were loading. A command written meanwhile waits on its device and reaches the Module when the workflow starts. A New scene pressed during
+        // the warm-up has started it already.
+        _ = Task.Run(async () => { await WarmUpAsync(); if (interpreter is null) await StartWorkflowAsync(); });
     }
 
     private OllamaModel? model;
@@ -265,12 +274,12 @@ public sealed class DoorUseCase
             await toModule.WaitAsync();
             try
             {
-                api.StopFlow(moduleId);
+                await StopWorkflowAsync();                    // its On Stop asks the Controller to stop the Module
                 avatars.Clear(); pending = null; lastCommand = null;
                 foreach (var (id, _) in m.List("OSD-AUO-V1.5")) m.Remove(id);   // the sounds of the last scene
                 PlaceItems(m);
-                var started = api.StartFlow(Module, out moduleId);
                 scene++;
+                var started = await StartWorkflowAsync();
                 Say("M-Instance", $"New scene: the door closed, the Personae at their places; the A-User Module started again: {started}");
             }
             finally { toModule.Release(); }
@@ -308,11 +317,59 @@ public sealed class DoorUseCase
         }
     }
 
-    private async Task WriteAsync(string dataType, JsonNode data)
+    // WHAT THE USER AGENT GIVES THE MODULE goes to the device the workflow streams it from: the Human Command and its words to Command, the sounds of the room to Hearing,
+    // the Responses of the M-Instance to Room. The interpreter writes them to the Module's Ports, in the order each device produced them.
+    private Task WriteAsync(string dataType, JsonNode data)
     {
-        await toModule.WaitAsync();
-        try { var e = await Task.Run(() => api.InputWrite(moduleId, dataType, 1, data.ToJsonString(), 10000)); if (e != AifError.OK) Say("User Agent", $"write {dataType}: {e}"); }
-        finally { toModule.Release(); }
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" => room, _ => hearing };
+        device.Produce(dataType, data.ToJsonString());
+        return Task.CompletedTask;
+    }
+
+    // ---------------------------------------------------------------- the workflow of the App and its devices
+
+    private DeviceRegistry Devices()
+    {
+        room.OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject());   // a Process Action Request, performed on the M-Instance
+        var response = new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) };
+        var doing    = new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) };
+        var avatar   = new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) };
+        return new DeviceRegistry()
+            .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room)
+            .RegisterDevice("Response", response).RegisterDevice("Doing", doing).RegisterDevice("Avatar", avatar)
+            // the prompts of the workflow, said on the page's log
+            .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var words)) Say("A-User App", words); return Task.CompletedTask; });
+    }
+
+    // The workflow runs until a new scene or the end of the program; returns when the Module has been started (or the workflow ended without starting it).
+    private async Task<string> StartWorkflowAsync()
+    {
+        var workflow = new WorkflowReader().Read(File.ReadAllText(Path.Combine(repo, "Apps", "PGM", "AUA", "PGM-AUA.orch")));
+        // What a device produced after the last run stopped is NOT dropped: the new run writes it. The Response to an MM-Animate that was being performed when New scene was
+        // pressed comes after the old run stopped; A-User Control keeps its state across a new scene (seen on /door/status, a defect noted in N-80) and waits for that Response,
+        // which the code before the workflow also wrote to the new Module. A Response that comes after the scene changed is not given (PerformAsync checks the scene).
+        workflowStop = new CancellationTokenSource();
+        var run = new WorkflowInterpreter(api.Async(), Devices(), line => Console.WriteLine("[workflow] " + line));
+        interpreter = run;
+        workflowRun = Task.Run(async () =>
+        {
+            try { await run.RunAsync(workflow, workflowStop.Token); }
+            catch (OperationCanceledException) { }
+            catch (Exception e) { Say("User Agent", "the workflow ended: " + e.Message); }
+        });
+        for (var i = 0; i < 600 && run.ModuleId < 0 && !workflowRun.IsCompleted; i++) await Task.Delay(50);
+        return run.ModuleId >= 0 ? "OK" : "not started";
+    }
+
+    private async Task StopWorkflowAsync()
+    {
+        // WHAT WAS PRODUCED BEFORE THE NEW SCENE IS WRITTEN FIRST (found by the end-to-end test of N-80): the Response to the last MM-Animate, given back as "New scene" was
+        // pressed, was dropped, and A-User Control - whose state the next scene still showed - waited for it: in the second scene the command was accepted and nothing done.
+        // The code before the workflow wrote each Response at once.
+        for (var i = 0; i < 40 && (command.Pending + hearing.Pending + room.Pending) > 0; i++) await Task.Delay(50);
+        await Task.Delay(300);   // the last one read is being written
+        workflowStop?.Cancel();
+        if (workflowRun is { } r) try { await r.WaitAsync(TimeSpan.FromSeconds(20)); } catch { }
     }
 
     // The human's command: the Human Command (PGM-HCM, instruct) and its words (a Basic Text Object).
@@ -363,19 +420,14 @@ public sealed class DoorUseCase
         }
     }
 
-    private async Task ReadLoopAsync(string type)
+    // What the Module gives, delivered by the workflow to a device of this User Agent.
+    private async Task OnOutputAsync(string type, JsonObject data)
     {
-        while (true)
-        {
-            var read = await Task.Run(() => api.OutputRead(moduleId, type, 1, 1000));
-            if (read.Error != AifError.OK && read.Error != AifError.Timeout) { await Task.Delay(200); continue; }   // the Module is starting again (a new scene)
-            if (read.Error != AifError.OK || read.Json is null) continue;
-            try { await OnOutputAsync(type, JsonNode.Parse(read.Json)!.AsObject()); }
-            catch (Exception e) { Say("User Agent", $"{type}: {e.Message}"); }
-        }
+        try { await OnOutputCoreAsync(type, data); }
+        catch (Exception e) { Say("User Agent", $"{type}: {e.Message}"); }
     }
 
-    private async Task OnOutputAsync(string type, JsonObject data)
+    private async Task OnOutputCoreAsync(string type, JsonObject data)
     {
         switch (type)
         {

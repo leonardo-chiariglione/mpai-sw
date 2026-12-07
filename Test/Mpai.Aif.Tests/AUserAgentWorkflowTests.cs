@@ -1,0 +1,71 @@
+using System.Text.Json.Nodes;
+
+using Mpai.Pgm;
+
+namespace Mpai.Aif.Tests;
+
+// AN A-USER OF THE WORLD RUNS ITS WORKFLOW (night request N-80, 2026-12-07). AllApps/MMM/Server/AUserAgent.cs - the User Agent of each A-User of "My MMM Life" - runs
+// Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch with the interpreter of the User Agent: the workflow starts the A-User Module and binds the agent's devices to its boundary;
+// until then the agent started the Module and read its Ports itself. In process: the door M-Instance (DoorUseCase.Setup) and its MMM-API, an agent for the Host with a
+// language model of the test and the silent voice; the human commands "when the bell rings, open the door", the Visitor rings, and the door opens.
+[Trait("Group", "Fast")]
+public class AUserAgentWorkflowTests
+{
+    // The model of the test: the Condition of the command first; when it holds, open the door from the Doorway and say welcome.
+    private sealed class BellModel : ILanguageModel
+    {
+        public Task<string> AnswerAsync(string system, string user, JsonObject schema)
+        {
+            if (schema["properties"]?["condition"] is not null && schema["properties"]?["reply"] is null)
+                return Task.FromResult(new JsonObject { ["condition"] = "when the bell rings", ["sound"] = "Bell" }.ToJsonString());
+            var answer = system.Contains("it has happened now")
+                ? new JsonObject { ["reply"] = "Welcome!", ["worldActions"] = new JsonArray(new JsonObject { ["verb"] = "Property Change", ["target"] = "Door", ["change"] = "open" }), ["personaMoves"] = new JsonArray("Doorway"), ["processActions"] = new JsonArray() }
+                : new JsonObject { ["reply"] = "I will do it when the bell rings.", ["worldActions"] = new JsonArray(), ["personaMoves"] = new JsonArray(), ["processActions"] = new JsonArray() };
+            if (schema["properties"]?["processActions"] is null) answer.Remove("processActions");
+            if (schema["properties"]?["functions"] is not null) answer["functions"] = new JsonArray();
+            return Task.FromResult(answer.ToJsonString());
+        }
+    }
+
+    [Fact]
+    public async Task TheAUserRunsItsWorkflowAndOpensTheDoorWhenTheBellRings()
+    {
+        var m = new Mpai.Mmm.MInstance(Repository.Schemas);
+        Mpai.Mmm.Server.DoorUseCase.Setup(m);
+        await using var app = Mpai.Mmm.Server.MmmServer.Build(m, "http://127.0.0.1:0");
+        await app.StartAsync();
+        using var http = new HttpClient { BaseAddress = new Uri(app.Urls.First()) };
+
+        var places = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Room"] = "Room", ["Doorway"] = "Doorway", ["Hall"] = "Hall" };
+        var doors  = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Door"] = "Door" };
+        var agent = new Mpai.Mmm.Server.AUserAgent(m, http, "Host", "HostPersona", places, doors, new BellModel(), new SilentSynthesiser(), Repository.Root);
+        try
+        {
+            agent.Start();
+            string Said() => string.Join(" | ", agent.Since(0).Select(e => $"{e.Who}: {e.Text}"));
+            for (var i = 0; i < 200 && !agent.Ready; i++) await Task.Delay(100);
+            Assert.True(agent.Ready, "not ready: " + Said());
+            Assert.Contains(agent.Since(0), e => e.Text == "I am ready: tell me what to do.");   // the prompt of the workflow
+
+            await agent.CommandAsync("When the bell rings, open the door and say welcome.");
+            await Task.Delay(3000);   // the command is taken; the agent has begun to listen where the Persona stands
+
+            // The Visitor rings: the sound of the bell, an Audio Object added in the Room.
+            var visitor = new Mpai.Mmm.Client.MmmClient(http, "Visitor", m.TokenOf("Visitor"));
+            var bell = Mpai.Mmm.Server.DoorUseCase.AudioObject("Sound-1", Mpai.Mmm.Server.DoorUseCase.Bell(), "a sound at the door");
+            var rang = await visitor.PerformAsync("MM-Add", Mpai.Mmm.Client.Uc2.C("Sound-1", at: "Room", with: [bell, Mpai.Mmm.Server.DoorUseCase.Attitude("SA-Sound-1", 0, -2.7, 0)]));
+            Assert.True(rang.Http is >= 200 and < 300, $"{rang.Http} {rang.Response.PaStatus.Code}");
+
+            var open = false;
+            for (var i = 0; i < 120 && !open; i++)
+            {
+                var cap = await visitor.PerformAsync("MM-Capture", Mpai.Mmm.Client.Uc2.C(at: "Room", with: Mpai.Mmm.Client.Uc2.PointOfView("PoV-Visitor")));
+                var things = cap.Response.Complements?.With?.OfType<JsonObject>().FirstOrDefault()?["ItemValueOrRef"]?[0]?["Things"]?.AsArray().OfType<JsonObject>() ?? [];
+                open = things.Any(t => (string?)t["ID"] == "Door" && (string?)t["Properties"]?["OpenState"] == "Open");
+                if (!open) await Task.Delay(500);
+            }
+            Assert.True(open, "the door did not open: " + Said());
+        }
+        finally { agent.Stop(); await Task.Delay(500); }
+    }
+}

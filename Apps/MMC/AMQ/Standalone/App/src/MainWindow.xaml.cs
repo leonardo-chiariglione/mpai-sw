@@ -64,16 +64,17 @@ public partial class MainWindow : Window
             _avatar = new AvatarUaHost(Web, Dispatcher, AmdDir, AssetsDir);
             await _avatar.InitAsync();
             _ears  = new SpeechListener(_avatar);
-            _voice = new MachineVoice(_avatar, MachineName, () => new RemoteControllerApi(Program.ControllerUrl), Program.Record);
+            _voice = new MachineVoice(_avatar, MachineName, () => new RemoteControllerApi(Program.ControllerUrl, Program.ControllerToken), Program.Record);
             var workflow = new WorkflowReader().Read(File.ReadAllText(WorkflowPath));
             // THE CONTROLLER IS A PROGRAM OF ITS OWN (MmcController): this User Agent only speaks the Controller API to it, and the workflow, read above, asks it to start the Module.
-            _north = new RemoteControllerApi(Program.ControllerUrl);
+            // The client package (Standalone/Client) compiles this same window: its Controller is on MPAI as a Service (N-80, 2026-12-07).
+            _north = new RemoteControllerApi(Program.ControllerUrl, Program.ControllerToken);
             await Task.Delay(TimeSpan.FromSeconds(2.0));   // let the avatar/WebView settle before speaking
 
             _stopping = new CancellationTokenSource();
             StopButton.IsEnabled = true;
             SetStatus("Running.");
-            var interpreter = new WorkflowInterpreter(_north!.Async(), Devices(), SetStatus);
+            var interpreter = new WorkflowInterpreter(_north!.Async(), Devices(), line => { try { System.IO.File.AppendAllText(Program.CrashLog, System.DateTime.Now.ToString("HH:mm:ss.fff") + "  " + line + System.Environment.NewLine); } catch { } })   /* the interpreter's trace to the log, not the status line: the person is told by the prompts (N-81) */;
             _running = interpreter.RunAsync(workflow, _stopping.Token);
             try { await _running; }
             catch (OperationCanceledException) { }
@@ -126,12 +127,12 @@ public partial class MainWindow : Window
         var stop = _stopping!.Token;
 
         // THE PICTURE, chosen by the person from the image folder (the prompt that precedes it has said so).
-        devices.RegisterAcquire(BVO, (_, _) => StandardDevices.PictureAsync(Dispatcher));
+        devices.RegisterAcquire(BVO, (_, _) => StandardDevices.PictureAsync(Dispatcher, "AMQ"));
 
         // THE QUESTION, SPOKEN: from the microphone; it ends when the person stops speaking. The instruction is said once per question.
         devices.RegisterAcquire(BSO, async (_, _, abandon) =>
         {
-            if (!_told) { _told = true; await TellAsync("Ask your question by speaking, or type it and press Enter."); }
+            // the question is asked by the workflow's prompt (N-81: it was said here only, and never in the browser)
             return await _ears!.ListenAsync(stop, abandon) is { } speech ? MpaiJson.ToJson(speech) : null;
         });
 

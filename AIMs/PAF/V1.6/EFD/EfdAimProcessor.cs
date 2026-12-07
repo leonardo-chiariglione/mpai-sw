@@ -38,6 +38,7 @@ public sealed class EfdAimProcessor : IAimProcessor
     private readonly string _inPort;
     private readonly string _outPort;
     private readonly string _textPort;
+    private readonly string _storedPort;
     private readonly AIF.SharedStorage.ISharedStorage _store;
 
     public EfdAimProcessor(
@@ -53,6 +54,7 @@ public sealed class EfdAimProcessor : IAimProcessor
         _inPort     = ports.Input("OSD-BVO-V1.5");
         _outPort    = ports.Output("PAF-FDO-V1.6");
         _textPort   = ports.InputOrDefault("OSD-BTO-V1.5", 1, string.Empty);   // the OSD-BTO the subject is keyed by, optional
+        _storedPort = ports.OutputOrDefault("boolean", 1, string.Empty);       // the answer to a registration: the database was searched and has them, optional
         _store      = store;
     }
 
@@ -93,6 +95,7 @@ public sealed class EfdAimProcessor : IAimProcessor
                 FaceDescriptorsQualifier  = fdo.FaceDescriptorsQualifier
             };
 
+        bool? stored = null;
         // Persist the FACE half to the gallery (Shared Storage, via the Controller API).
         if (message.Ports.TryGetValue(_textPort, out var nmJson) && !string.IsNullOrWhiteSpace(nmJson))
         {
@@ -104,17 +107,13 @@ public sealed class EfdAimProcessor : IAimProcessor
                 g.EnrolEmbeddings(name!, face: embedding, faceTime: ftJson);
                 g.SaveSubject(_store, name!);
                 AimLog.Write("PAF-EFD-V1.6", $"enrolled the FACE half of '{name}'.");
+                // THE ANSWER IS WHAT THE DATABASE HOLDS: it is searched again, from the storage.
+                stored = Mpai.Core.SubjectGallery.Load(_store).HasFace(name!);
             }
         }
 
-        return System.Threading.Tasks.Task.FromResult(new Message
-        {
-            MessageId = message.MessageId,
-            MessageType = message.MessageType,
-            Ports = new System.Collections.Generic.Dictionary<string, string>
-            {
-                [_outPort] = MpaiJson.ToJson(fdo)
-            }
-        });
+        var outputs = new System.Collections.Generic.Dictionary<string, string> { [_outPort] = MpaiJson.ToJson(fdo) };
+        if (stored is bool found && _storedPort.Length > 0) outputs[_storedPort] = found ? "true" : "false";
+        return System.Threading.Tasks.Task.FromResult(new Message { MessageId = message.MessageId, MessageType = message.MessageType, Ports = outputs });
     }
 }

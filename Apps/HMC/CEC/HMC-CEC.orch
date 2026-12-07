@@ -26,12 +26,16 @@ on Start:
 
     prompt "Communicating Entities in Context: show your face and talk with me; I understand you and where you are, and I answer in the language you chose."
 
+    acquire AvatarModel (OSD-B3O-V1.5)
+
     loop until Stop:
 
         acquire Face (OSD-BVO-V1.5)
         acquire UserAudio (OSD-BAO-V1.5) via VAD
              or UserText  (OSD-BTO-V1.5)
         acquire TurnSelector (OSD-SEL-V1.5)
+        # THE PERSON COMES INTO THE SCENE AS A PORTABLE AVATAR, the Data Type CEC is founded on: the avatar with what the person said this turn.
+        acquire PersonAvatar (PAF-PAV-V1.6)
 
         offer Face (OSD-BVO-V1.5:1)
         branch on UserText {
@@ -40,6 +44,8 @@ on Start:
             offer UserAudio (OSD-BAO-V1.5:1)
         }
         offer TurnSelector (OSD-SEL-V1.5:1)
+        offer AvatarModel (OSD-B3O-V1.5:1)
+        offer PersonAvatar (PAF-PAV-V1.6:1)
         offer MachineID (string:1) = "Communicating Entities in Context"
         ask   MachinePortableAvatar (PAF-PAV-V1.6)
         present MachinePortableAvatar

@@ -20,7 +20,7 @@ on Start:
 
     prompt "Asking the Auditing AIM whether any operation on the AIH Data of this End User was not licensed."
 
-    offer AuditRequest (AIH-ADT-V1.1:1) = { "Header": "AIH-ADT-V1.1", "UserID": "end-user-1", "AuditID": "audit-1", "AuditTime": { "Header": "OSD-TIM-V1.5", "TimeID": "t-1", "Data": "2026-11-22T09:00:00Z" }, "Audit": { "Request": { "AuditPeriod": { "Header": "OSD-TIM-V1.5", "TimeID": "t-0", "Data": "2026-11-01T00:00:00Z" }, "ProcessingOperations": [], "Tokens": { "Header": "AIH-TKN-V1.1", "UserID": "end-user-1", "TokensID": "tk-1", "TokensTime": { "Header": "OSD-TIM-V1.5", "TimeID": "t-2", "Data": "2026-11-22T09:00:00Z" }, "Tokens": [ { "ProcessType": "Auditing" } ] } } } }
+    offer AuditRequest (AIH-ADT-V1.1:1) = { "Header": "AIH-ADT-V1.1", "UserID": "end-user-1", "AuditID": "audit-1", "AuditTime": { "Header": "OSD-TIM-V1.5", "TimeID": "t-1", "Data": "2026-11-22T09:00:00Z" }, "Audit": { "Request": { "AuditPeriod": { "Header": "OSD-TIM-V1.5", "TimeID": "t-0", "Data": "2026-11-01T00:00:00Z" }, "ProcessingOperations": [ { "ProcessingOperation": "PhysiologicalRiskPrediction", "DataClass": "AIH-ECO" } ], "Tokens": { "Header": "AIH-TKN-V1.1", "UserID": "end-user-1", "TokensID": "tk-1", "TokensTime": { "Header": "OSD-TIM-V1.5", "TimeID": "t-2", "Data": "2026-11-22T09:00:00Z" }, "Tokens": [ { "ProcessType": "Auditing" } ] } } } }
     ask AuditResponse (AIH-ADT-V1.1)
     display AuditResponse
 

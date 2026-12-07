@@ -98,7 +98,7 @@ public class MqaAppTests
         var turn = api.Turns.Single();
         Assert.Contains(turn, d => d.DataType == "OSD-BVO-V1.5");
         Assert.Contains(turn, d => d.DataType == "OSD-BTO-V1.5" && d.Json.Contains("What is it?"));
-        Assert.Contains(turn, d => d.DataType == "string" && d.Json == "\"MPAI as a Service\"");
+        Assert.Contains(turn, d => d.DataType == "string" && System.Text.Json.JsonSerializer.Deserialize<string>(d.Json) == "Ask about an object"   /* the machine's ID of the .orch since ef08b1e0 (2026-12-04); test followed 2026-12-07, N-80 */);
         Assert.True(why.Length > 0);
     }
 

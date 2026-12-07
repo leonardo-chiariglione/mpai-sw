@@ -14,7 +14,7 @@
 #  Portable Avatar carries the answer as text (the Module has no Text-To-Speech):
 #  the User Agent has it said with its machine voice.
 #
-#  An App of its own (the author, 2026-11-24): not CPS, not AMQ.
+#  An App of its own (2026-11-24): not CPS, not AMQ.
 #
 #  A step completes before the next begins.
 # =============================================================================
@@ -42,6 +42,7 @@ on Start:
 
             # --- the question, spoken or typed, whichever comes first ---
 
+            prompt "Ask your question: speak, or type it and press Enter."
             acquire UserQuestion (OSD-BSO-V1.5) via VAD
                  or TypedQuestion (OSD-BTO-V1.5)
 
@@ -50,8 +51,10 @@ on Start:
             offer Picture (OSD-BVO-V1.5)
             branch on TypedQuestion {
                 offer TypedQuestion (OSD-BTO-V1.5)
+                offer InputSelector (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "InputMedia": "Text" }
             } else {
                 offer UserQuestion (OSD-BSO-V1.5)
+                offer InputSelector (OSD-SEL-V1.5:1) = { "Header": "OSD-SEL-V1.5", "InputMedia": "Speech" }
             }
             offer MachineID (string:1) = "Ask about an object"
 

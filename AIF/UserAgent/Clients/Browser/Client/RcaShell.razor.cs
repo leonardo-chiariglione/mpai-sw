@@ -300,6 +300,10 @@ public partial class RcaShell : ComponentBase
             AppTitle = "";
             Instruction = "";
             Shown = "";
+            lastSpeechWav = null;      // Play again belongs to the run that gave the speech (N-81: it stayed for the next run and after the end, and played the old result)
+            // the company panel and its reports belong to the run of Company Performance Prediction (N-81: they stayed on screen into the next App)
+            choosingCompany = false; report = previousReport = null; reportName = previousName = null; companyProblem = null;
+            foreach (var k in whatIf.Keys.ToList()) whatIf[k] = 0;
             typing = false;
             stageImage = null;
             stageVideo = null;
@@ -312,6 +316,7 @@ public partial class RcaShell : ComponentBase
     {
         (_appStopping ?? _stopping)?.Cancel();
         _ = Js.InvokeVoidAsync("rca.silence");
+        _ = Js.InvokeVoidAsync("rca.stopWav");   // the speech an App gave back, playing (N-81: Stop silenced only the avatar; the ASM page does both)
     }
 
     // How long she takes to say what she says, ended early by Stop.
@@ -518,7 +523,6 @@ public partial class RcaShell : ComponentBase
             // given. What is spoken is turned into words by the launcher's Module, which is this client's ears.
             if ((wanted ?? "").Contains("YesNo", StringComparison.OrdinalIgnoreCase))
             {
-                Instruct(voiceOn ? "Say yes or no, or type it and press Enter." : "Type yes or no and press Enter.");
                 var typedYesNo = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
                 typed = typedYesNo; typedText = ""; typing = true;
                 Refresh();
@@ -549,7 +553,6 @@ public partial class RcaShell : ComponentBase
             }
             if (!(wanted ?? "").Contains("AppName", StringComparison.OrdinalIgnoreCase))
             {
-                Instruct(voiceOn ? "Speak, or type and press Enter." : "Type and press Enter.");
                 var tcs = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
                 typed = tcs; typedText = ""; typing = true;
                 Refresh();
@@ -600,7 +603,6 @@ public partial class RcaShell : ComponentBase
         // THE LANGUAGES, input and output together, as one Language Selector.
         devices.RegisterAcquire("OSD-SEL-V1.5", async (_, _) =>
         {
-            Instruct("Choose the input and output languages.");
             var tcs = new TaskCompletionSource<(string, string)?>(TaskCreationOptions.RunContinuationsAsynchronously);
             languages = tcs; choosingLanguages = true;
             Refresh();
@@ -634,7 +636,6 @@ public partial class RcaShell : ComponentBase
                 return string.IsNullOrEmpty(frame) ? null
                      : MpaiJson.ToJson(BasicVisualObject.FromFile("webcam.jpg", Convert.FromBase64String(frame), "Face"));
             }
-            Instruct("Choose a picture.");
             var tcs = new TaskCompletionSource<(string Name, byte[] Data)?>(TaskCreationOptions.RunContinuationsAsynchronously);
             picture = tcs; choosingPicture = true;
             await StartTestData("picture");
@@ -651,7 +652,6 @@ public partial class RcaShell : ComponentBase
         // X and Y in the picture's own pixels). Stop gives nothing.
         devices.RegisterAcquire("OSD-PNT-V1.5", async (_, _, abandon) =>
         {
-            Instruct("Click on a column.");
             var tcs = new TaskCompletionSource<(double X, double Y)?>(TaskCreationOptions.RunContinuationsAsynchronously);
             pointing = tcs; Refresh();
             var stop = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
@@ -694,6 +694,8 @@ public partial class RcaShell : ComponentBase
                 }
                 return;
             }
+            // in Voice her words are written too: the screen says what she says (N-81: they were heard and not written)
+            if (AvatarUtterance.TextOfPortableAvatar(sav) is { Length: > 0 } spokenWords) Show(spokenWords);
             var wav = utterance.MachineSpeechWav;
             await Js.InvokeVoidAsync("rca.present",
                 utterance.FaceDescriptors is null ? null : MpaiJson.ToJson(utterance.FaceDescriptors),

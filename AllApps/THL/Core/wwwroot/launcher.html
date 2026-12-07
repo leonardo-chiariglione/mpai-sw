@@ -1012,15 +1012,32 @@ function placeOwnWindow(on, hide) {
   fetch(`/api/place/${on.where}/${encodeURIComponent(on.id)}?${q}`, { method: 'POST' }).catch(() => { });
 }
 const ownWindowShown = () => { const r = staged && runOf(staged.id, staged.where); return r && liveRun(r) && !r.url && r.phase === 'running' ? staged : null; };
+// HIDE PUTS AN APP OUT OF SIGHT AND LEAVES IT RUNNING (2026-12-07): its page is kept, not shown, and comes back as it was. A frame that is blanked or moved is a page that
+// leaves, and MPAI as a Service then ends the App; so the frame stays where it is and a new, empty one takes its place on the stage.
+const hiddenApps = new Map();                              // 'where:id' -> { frame, url }
+function putAway() {
+  if (!staged || !stagedUrl || !liveRun(runOf(staged.id, staged.where))) { $('#stFrame').src = 'about:blank'; return; }
+  const f = $('#stFrame'), n = f.cloneNode(false);
+  f.removeAttribute('id'); f.style.display = 'none';
+  n.src = 'about:blank'; n.style.display = ''; f.after(n);
+  hiddenApps.set(`${staged.where}:${staged.id}`, { frame: f, url: stagedUrl });
+}
+function takeBack(key) {                                    // the page kept for that App, back on the stage; its address
+  const h = hiddenApps.get(key); if (!h) return '';
+  hiddenApps.delete(key); $('#stFrame').remove(); h.frame.id = 'stFrame'; h.frame.style.display = '';
+  return h.url;
+}
+setInterval(() => { if (!catalogue) return; for (const [key, h] of hiddenApps) { const [where, id] = key.split(':'); if (!liveRun(runOf(id, where))) { h.frame.remove(); hiddenApps.delete(key); } } }, 1000);   // stopped: its page goes
 function stage(id, where) {
+  if (staged && (staged.id !== id || staged.where !== where)) putAway();
   placeOwnWindow(ownWindowShown(), true);                 // the window of the App shown before goes away
-  hideLady(); shownApp = null; document.querySelectorAll('.pinfo').forEach(x => x.innerHTML = ''); staged = { id, where }; stagedUrl = ''; shownResults = null; resultsDrawnFor = null; $('#stFrame').src = 'about:blank';
+  hideLady(); shownApp = null; document.querySelectorAll('.pinfo').forEach(x => x.innerHTML = ''); staged = { id, where }; shownResults = null; resultsDrawnFor = null; stagedUrl = takeBack(`${where}:${id}`); if (!stagedUrl) $('#stFrame').src = 'about:blank';
   document.querySelector('.body').classList.add('playing');
   drawStage();
 }
 function unstage() {
   placeOwnWindow(ownWindowShown(), true);
-  staged = null; stagedUrl = ''; shownResults = null; resultsDrawnFor = null; $('#stFrame').src = 'about:blank';
+  putAway(); staged = null; stagedUrl = ''; shownResults = null; resultsDrawnFor = null;
   document.querySelector('.body').classList.remove('playing');
   thaliaIn(false);
 }
@@ -1130,7 +1147,7 @@ $('#stStop').onclick = async () => {
   if (!staged) return;
   const { id, where } = staged; $('#stStop').disabled = true;
   try { await fetch(`/api/stop/${where}/${id}`, { method: 'POST' }); } catch { }
-  $('#stStop').disabled = false; unstage(); shown = ''; load();
+  $('#stStop').disabled = false; stagedUrl = ''; unstage(); shown = ''; load();
 };
 $('#stHide').onclick = () => unstage();
 

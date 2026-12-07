@@ -13,7 +13,9 @@
                         {"Name": "UserName", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false},
                         {"Name": "AvatarModel", "Direction": "Input", "DataType": "OSD-B3O-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                         {"Name": "MachineID", "Direction": "Input", "DataType": "string", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                        {"Name": "PortableAvatar", "Direction": "Output", "DataType": "PAF-PAV-V1.6", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                        {"Name": "PortableAvatar", "Direction": "Output", "DataType": "PAF-PAV-V1.6", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                        {"Name": "FaceRegistered", "Direction": "Output", "DataType": "boolean", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                        {"Name": "SpeechRegistered", "Direction": "Output", "DataType": "boolean", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs": [
     { "Identifier": { "ImplementerID": "1", "ImplementationID": "PAF-EFD-V1.6-I01", "AIMInstID": "1PAF-EFD-V1.6-I01", "Relation": "Internal" } },
@@ -28,7 +30,9 @@
                         {"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-BTO-V1.5"}},
                         {"Output": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMInstID": "", "DataType": "PAF-PAV-V1.6", "PortNumber": 1}},
                         {"Output": {"AIMInstID": "", "DataType": "OSD-B3O-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-B3O-V1.5"}},
-                        {"Output": {"AIMInstID": "", "DataType": "string", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "string"}}],
+                        {"Output": {"AIMInstID": "", "DataType": "string", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "string"}},
+                        {"Output": {"AIMInstID": "1PAF-EFD-V1.6-I01", "DataType": "boolean"}, "Input": {"AIMInstID": "", "DataType": "boolean", "PortNumber": 1}},
+                        {"Output": {"AIMInstID": "1MMC-ESD-V2.5-I01", "DataType": "boolean"}, "Input": {"AIMInstID": "", "DataType": "boolean", "PortNumber": 2}}],
 
 
   "Implementations": [{ "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1OSD-ACR-V1.5-I01.json", "MASPort": 443, "BinaryName": "Mpai.Osd.Acr", "Architecture": "x86-64", "OperatingSystem": "Windows", "Version": "1.5", "Source": "AIMStorage" }],

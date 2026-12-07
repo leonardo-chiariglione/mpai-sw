@@ -921,8 +921,12 @@ public sealed class WorkflowInterpreter
         try
         {
             // A Portable Avatar that says its words as a Text Object (the answer of Answer to Multimodal Question): its words.
-            if (System.Text.Json.Nodes.JsonNode.Parse(json) is System.Text.Json.Nodes.JsonObject avatar && avatar["TextObject"] is System.Text.Json.Nodes.JsonObject words)
+            var node = System.Text.Json.Nodes.JsonNode.Parse(json);
+            if (node is System.Text.Json.Nodes.JsonObject avatar && avatar["TextObject"] is System.Text.Json.Nodes.JsonObject words)
                 json = words.ToJsonString();
+            // An Instance Identifier (OSD-IID): the label of its first candidate, the most likely - "Welcome {PassengerID}." (N-80, CAV-HCI).
+            if (node is System.Text.Json.Nodes.JsonObject iid && iid["InstanceIdentifierData"] is System.Text.Json.Nodes.JsonArray { Count: > 0 } candidates)
+                return candidates[0]?["InstanceLabel"]?.GetValue<string>() ?? "";
             var t = Mpai.Core.MpaiJson.FromJson<Mpai.Core.BasicTextObject>(json);
             return t?.GetText() ?? "";
         }

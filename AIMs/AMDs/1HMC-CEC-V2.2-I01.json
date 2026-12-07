@@ -63,7 +63,7 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
-    },
+    , "IsOptional": true},
     {
       "Name": "AvatarModel",
       "Direction": "Input",

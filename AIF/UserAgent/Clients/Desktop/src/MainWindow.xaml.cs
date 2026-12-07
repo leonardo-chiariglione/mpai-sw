@@ -571,7 +571,7 @@ public partial class MainWindow : Window
             if (!_controllers.TryGetValue(_appId!, out var north))
                 _controllers[_appId!] = north = new RemoteControllerApi(ServiceUrl, ServiceToken);
 
-            var interpreter = new WorkflowInterpreter(north.Async(), Devices(), Status);
+            var interpreter = new WorkflowInterpreter(north.Async(), Devices(), Trace);
             await interpreter.RunAsync(_workflow, _stopping.Token);
             Status("the workflow finished");
         }
@@ -708,7 +708,7 @@ public partial class MainWindow : Window
                 ShowStage(pane);
             });
 
-            var interpreter = new WorkflowInterpreter(north.Async(), Devices(), Status);
+            var interpreter = new WorkflowInterpreter(north.Async(), Devices(), Trace);
             using var appStop = appId == "MAS" ? null : new CancellationTokenSource();
             _appStopping = appStop;
             try     { await interpreter.RunAsync(workflow, appStop?.Token ?? _stopping?.Token ?? default); }
@@ -738,6 +738,7 @@ public partial class MainWindow : Window
                 StageTitle.Text      = "No image displayed";
                 StageText.Text       = "";
                 TypedBox.Text        = "";
+                _lastSpeechWav = null; PlayAgainButton.Visibility = Visibility.Collapsed;   // Play again belongs to the run that gave the speech (N-81)
                 ShowStage("none");
                 if (appId == "MAS") { StopButton.Content = "Start"; StopButton.IsEnabled = true; }   // the launcher ended: Start begins it again
             });
@@ -856,11 +857,27 @@ public partial class MainWindow : Window
         var devices = new DeviceRegistry();
 
         // THE BUTTON TAKES ITS WORD FROM THE APP. A workflow that says
-        // await "Ask" turns Start into Ask and waits: only the App knows what
-        // the person is about to be invited to do.
-        // 'await "<word>"' has no button in this client: choosing an App starts
-        // it, and the workflows here wait on the microphone rather than on a
-        // press. The verb stands; nothing in this client answers it yet.
+        // await "Ask" shows a button that says Ask and waits until it is pressed
+        // (or Stop): only the App knows what the person is about to be invited
+        // to do. Until 2026-12-07 nothing in this client answered the step and
+        // the interpreter skipped it (N-77, N-80).
+        devices.Await = async word =>
+        {
+            var pressed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            RoutedEventHandler onPress = (_, _) => pressed.TrySetResult();
+            var stopWait = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
+            using var onStop = stopWait.Register(() => pressed.TrySetResult());
+            await Dispatcher.InvokeAsync(() =>
+            {
+                AwaitButton.Content = word; AwaitButton.Click += onPress;
+                AwaitButton.Visibility = Visibility.Visible; AwaitButton.Focus();
+            });
+            try { await pressed.Task; }
+            finally
+            {
+                await Dispatcher.InvokeAsync(() => { AwaitButton.Click -= onPress; AwaitButton.Visibility = Visibility.Collapsed; });
+            }
+        };
 
         // SPEECH, FROM THE MICROPHONE. The capture returns the Object that Speech
         // Object Acquisition built, Qualifier and all: the sampling frequency and
@@ -916,7 +933,8 @@ public partial class MainWindow : Window
                 if (_sourceLanguage is { } fileLanguage) fromFile = WithLanguage(fromFile, fileLanguage);
                 return MpaiJson.ToJson(fromFile);
             }
-            Instruct("Speak when you are ready.");
+            // (N-81, 2026-12-07: "Speak when you are ready." is no longer written here: it replaced the prompt she had just said, e.g. "Speak a sentence or
+            // select one from the list."; the browser page stopped doing it on 2026-12-06)
             // STOP DOES NOT WAIT FOR THE MICROPHONE. A capture ends only when the
             // person stops speaking; a Stop pressed while listening is answered at
             // once, and the capture is left to end on its own, its words dropped.
@@ -963,7 +981,6 @@ public partial class MainWindow : Window
 
         devices.RegisterAcquire("OSD-SEL-V1.5", async (_, _) =>
         {
-            Instruct("Choose the input and output languages.");
             var chosen = await Dispatcher.InvokeAsync(ChooseLanguages);
             if (chosen is not { } pair) return null;
             _sourceLanguage = pair.From;
@@ -1008,7 +1025,6 @@ public partial class MainWindow : Window
             // an App that has no recogniser of its own asks its question this way.
             if ((wanted ?? "").Contains("YesNo", StringComparison.OrdinalIgnoreCase))
             {
-                Instruct("Say yes or no, or type it and press Enter.");
                 var stop  = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
                 using var either = CancellationTokenSource.CreateLinkedTokenSource(stop, abandon);
                 var typed = TypedAsync();
@@ -1039,7 +1055,6 @@ public partial class MainWindow : Window
             // whichever comes first, speaking closes the box again.
             if (!(wanted ?? "").Contains("AppName", StringComparison.OrdinalIgnoreCase))
             {
-                Instruct("Speak, or type and press Enter.");
                 var stop  = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
                 var typed = TypedAsync();
                 using var onStop    = stop.Register(() => Dispatcher.Invoke(CancelTyped));
@@ -1099,7 +1114,6 @@ public partial class MainWindow : Window
                     BasicVisualObject.FromFile(Path.GetFileName(again), had, "Visual Object"));
             }
 
-            Instruct("Choose a picture.");
             var chosen = await Dispatcher.InvokeAsync(() =>
             {
                 var dialog = new OpenFileDialog
@@ -1144,7 +1158,6 @@ public partial class MainWindow : Window
         // the picture are not points; stopping the App or abandoning the step gives nothing.
         devices.RegisterAcquire("OSD-PNT-V1.5", async (_, _, abandon) =>
         {
-            Instruct("Click at the top of a column.");
             var stop    = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
             var clicked = new TaskCompletionSource<(double X, double Y)?>(TaskCreationOptions.RunContinuationsAsynchronously);
             System.Windows.Input.MouseButtonEventHandler onClick = (_, e) =>
@@ -1193,6 +1206,8 @@ public partial class MainWindow : Window
                 return;
             }
 
+            // her words are written as well as said: the screen says what she says (N-81: they were heard and not written)
+            if (AvatarUtterance.TextOfPortableAvatar(sav) is { Length: > 0 } spokenWords) Show(spokenWords);
             await _avatar!.PresentAsync(utterance);
             await Task.Delay(TimeSpan.FromSeconds(AvatarUaHost.WavDurationSeconds(utterance.MachineSpeechWav) + 0.8));
         });
@@ -1368,6 +1383,8 @@ public partial class MainWindow : Window
             pick.Click += (_, _) =>
             {
                 var dialog = new OpenFileDialog { Filter = "WAV files (*.wav)|*.wav", Title = "Speech" };
+                // the App's own test folder, Test\App\<App>, where there is one (N-81: it opened wherever Windows chose)
+                try { var own = Path.Combine(MpaiPaths.Root, "Test", "App", _runningApp ?? ""); if (_runningApp is not null && Directory.Exists(own)) dialog.InitialDirectory = own; } catch { }
                 if (dialog.ShowDialog(window) == true) chosen.TrySetResult(dialog.FileName);
             };
             window.Closed += (_, _) => chosen.TrySetResult(null);
@@ -1737,6 +1754,13 @@ public partial class MainWindow : Window
     // THE STATUS LINE KEEPS ONLY THE LAST THING SAID. Every step the interpreter
     // takes is also written down, so that a run can be read afterwards rather
     // than watched.
+    // THE INTERPRETER'S TRACE goes to the log only: the person is told by the prompts, not by "acquire ..." or "[C] give ..." on the status line (N-81).
+    private void Trace(string text)
+    {
+        try { System.IO.File.AppendAllText(Program.CrashLog, $"{DateTime.Now:HH:mm:ss}  {text}{Environment.NewLine}"); }
+        catch { }
+    }
+
     private void Status(string text)
     {
         Dispatcher.Invoke(() => StatusText.Text = text);

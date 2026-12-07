@@ -110,11 +110,12 @@ public class AppModulesTests
         Assert.True(staged is not null, "the picture was never put on the stage: " + string.Join(" / ", said));
         // She asks whether the person wants to ask about a picture and, told yes, asks to select one; the machine's Portable Avatar, with the
         // answer as text and as speech, is presented; she asks about another picture and, told no, says maybe another time, and the App ends.
-        Assert.True(prompts.Count >= 4, "what she said: " + string.Join(" / ", prompts) + " :: " + string.Join(" / ", said));
+        Assert.True(prompts.Count >= 5, "what she said: " + string.Join(" / ", prompts) + " :: " + string.Join(" / ", said));
         Assert.Equal("Do you want to ask a question about a picture?", prompts[0]);
         Assert.Equal("Please select a picture.", prompts[1]);
-        Assert.Equal("Do you want to ask a question about another picture?", prompts[2]);
-        Assert.Equal("Maybe another time.", prompts[3]);
+        Assert.Equal("Ask your question: speak, or type it and press Enter.", prompts[2]);
+        Assert.Equal("Do you want to ask a question about another picture?", prompts[3]);
+        Assert.Equal("Maybe another time.", prompts[4]);
         Assert.True(avatar is not null, "the Portable Avatar was never presented: " + string.Join(" / ", said));
         Assert.Contains("red", AvatarUtterance.TextOfPortableAvatar(avatar!) ?? "", StringComparison.OrdinalIgnoreCase);
         Assert.True(AvatarUtterance.FromPortableAvatar(avatar!) is { } utterance && utterance.MachineSpeechWav.Length > 0, "the Portable Avatar carries no speech");

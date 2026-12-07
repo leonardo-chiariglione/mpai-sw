@@ -8,9 +8,9 @@
         "The avatar asks whether you want a ride: look at the camera and answer yes or no aloud.",
         "If you say no, or nothing is understood, the avatar says Maybe on another occasion and stops.",
         "If you say yes, look at the camera, then speak your passphrase when asked.",
-        "If you are recognised, Welcome and your name appear; if not, Not identified appears and the ride ends.",
+        "If you are recognised, your name appears and the avatar welcomes you; if not, the avatar says you are not eligible and the ride ends.",
         "Then talk: the avatar answers each thing you say.",
-        "Say stop to pause the conversation, and press Start to continue it.",
+        "Say stop to pause the conversation, and press Continue to go on.",
         "Close the window, or press Stop in Thalia, to end the App."
     ],
     "Icon": "icon.svg",
