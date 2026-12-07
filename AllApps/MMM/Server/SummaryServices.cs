@@ -43,14 +43,27 @@ public sealed class SummaryServices(string root, string model = "llama3.1") : ID
         english, temperature: 0);
 
     // The text spoken in the language, as 16 kHz, 16 bit, mono PCM (what the clients play).
-    public async Task<byte[]> SynthesiseAsync(string text, string language)
+    // A MALE ENGLISH VOICE (2026-12-07: "Leo is male"): the Piper voice "alan" of Text-To-Speech, which the settings hold for en-GB.
+    private readonly Lazy<PiperTtsAim> male = new(() =>
+    {
+        var s = new Dictionary<string, string>(ModelFiles.SettingsOf(root, "1MMC-TTS-V2.5-I01", new Dictionary<string, string>()));
+        var voice = (s["Voice:en-GB"], s["VoiceConfig:en-GB"]);
+        foreach (var key in s.Keys.Where(k => k.StartsWith("Voice:", StringComparison.OrdinalIgnoreCase) || k.StartsWith("VoiceConfig:", StringComparison.OrdinalIgnoreCase)).ToList()) s.Remove(key);
+        (s["VoiceModel"], s["VoiceConfig"]) = voice;
+        return TtsFactory.Create(s);
+    });
+
+    public Task<byte[]> SynthesiseMaleAsync(string text) => SpeakAsync(male.Value, text, "en");
+    public Task<byte[]> SynthesiseAsync(string text, string language) => SpeakAsync(tts.Value, text, language);
+
+    private static async Task<byte[]> SpeakAsync(PiperTtsAim speaker, string text, string language)
     {
         var qualifier = new TextQualifier
         {
             TextQualifierID = Guid.NewGuid().ToString(),
             Attributes = new TextAttributes { Language = new Language { LanguageCode = language, LanguageFormat = LanguageFormat.Iso639_1 } }
         };
-        var spoken = await tts.Value.ProcessAsync(BasicTextObject.FromText(text, qualifier));
+        var spoken = await speaker.ProcessAsync(BasicTextObject.FromText(text, qualifier));
         var wav = spoken.Data;
         if (wav.Length < 44) throw new InvalidOperationException($"no voice spoke the summary in '{language}'");
         var rate = BitConverter.ToInt32(wav, 24);

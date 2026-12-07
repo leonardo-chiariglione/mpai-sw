@@ -379,7 +379,7 @@ registerProcessor('mpai-p16',P);`;
   function speechListener(o = {}) {
     const RING_MS = 1000, START = o.startLevel ?? 0.015, QUIET = o.quietLevel ?? 0.012, PAUSE_MS = o.pauseMs ?? 900, MAX_MS = o.maxMs ?? 20000, PREROLL_MS = o.prerollMs ?? 1000;
     const log = o.log || (() => {});
-    let lctx = null, mic = null, capture = null, hear = null;
+    let lctx = null, mic = null, capture = null, hear = null, deaf = 0;      // deaf: what was heard up to this time is not the person's
     const ring = [];
     const level = x => { let sum = 0; for (let i = 0; i < x.length; i++) sum += x[i] * x[i]; return Math.sqrt(sum / x.length); };
     const trim = (list, ms) => {
@@ -408,6 +408,7 @@ registerProcessor('mpai-p16',P);`;
         const source = lctx.createMediaStreamSource(mic), node = lctx.createScriptProcessor(4096, 1, 1);
         node.onaudioprocess = e => {
           const block = new Float32Array(e.inputBuffer.getChannelData(0));
+          block.at = performance.now();
           ring.push(block); trim(ring, RING_MS);
           if (hear) hear(block);
         };
@@ -417,11 +418,11 @@ registerProcessor('mpai-p16',P);`;
     function captureSpeech() {
       return new Promise(async resolve => {
         try { await unlock(); } catch (e) { resolve(e && e.name === 'NotAllowedError' ? '!blocked' : null); return; }    // a microphone the browser refuses: said so, so that the person is told what to do
-        // WHAT WAS HEARD BEFORE LISTENING BEGAN IS NOT SPEECH TO KEEP (2026-12-06): the avatar had just spoken, and her own voice and its echo, in the last second, were taken for the person's, so
-        // that a turn ended before the person could answer or choose a file. Only the last moment is kept, as the start of a first syllable.
-        const rate = lctx.sampleRate, before = ring.slice(), kept = [];
-        trim(before, Math.min(PREROLL_MS, 300));
-        let speaking = false, quietMs = 0, spokenMs = 0, done = false;
+        // A PERSON WHO ANSWERS AT ONCE SPEAKS BEFORE LISTENING HAS BEGUN: what was heard just before is kept, as speech already started (2026-12-07: dropped on 12-06, "yes, please" reached the
+        // recogniser without its "yes"). What was heard while the avatar was speaking is her own voice, not the person's, and is left out (ignoreUntil).
+        const rate = lctx.sampleRate, before = ring.filter(b => b.at > deaf), kept = [];
+        let speaking = before.some(b => level(b) > START), quietMs = 0, spokenMs = 0, done = false;
+        if (speaking) { kept.push(...before); log('speech: already started when listening began'); }
         function finish(keep) {
           if (done) return; done = true; hear = null; capture = null;
           if (keep && speaking) log(`speech: ended, ${Math.round(spokenMs)} ms heard, the pause of ${PAUSE_MS} ms confirmed`);
@@ -441,7 +442,7 @@ registerProcessor('mpai-p16',P);`;
         };
       });
     }
-    return { unlock, captureSpeech, abandon: () => { if (capture) capture.abandon(); } };
+    return { unlock, captureSpeech, abandon: () => { if (capture) capture.abandon(); }, ignoreUntil: t => { deaf = t; } };
   }
 
   // THE CAMERA: a face, from one frame, as JPEG, base64; null when there is none. The browser asks the person for the camera the first time; a request nobody answers must not hold the

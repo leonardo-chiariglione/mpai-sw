@@ -959,12 +959,22 @@ public partial class RcaShell : ComponentBase
     // browser's chooser is shown.
     private sealed record TestDataFolder(string Dir, string[] Folders, string[] Files);
     private TestDataFolder? testData;
+    private sealed record PictureRow(string Group, string Subject, string[] Files);
+    private PictureRow[]? pictureTable;
     private string testKind = "picture";      // pictures, or WAV files (speech from a file)
 
     // 2026-11-30: the choosing starts in Test\App\<the App that runs> (the files to try it with), else in Test\Data
     private async Task StartTestData(string kind)
     {
         testKind = kind;
+        // 2026-12-07: Multimodal Question Answering lists its pictures in a table, as ASM lists its sounds, with a file of one's own beside
+        pictureTable = null;
+        if (runningApp == "AMQ" && kind == "picture")
+        {
+            try { pictureTable = System.Text.Json.JsonSerializer.Deserialize<PictureRow[]>(await Http.GetStringAsync("testdata/pictures"), new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true }); } catch { }
+            if (pictureTable is { Length: > 0 }) { testData = null; Refresh(); return; }
+            pictureTable = null;
+        }
         // 2026-12-05: Read newspapers starts at its pages, Test\Data\Newspapers
         if (runningApp == "NPR") { await OpenTestData("Data/Newspapers"); if (testData is not null) return; }
         if (runningApp is { Length: > 0 } a) { await OpenTestData("App/" + a); if (testData is not null) return; }

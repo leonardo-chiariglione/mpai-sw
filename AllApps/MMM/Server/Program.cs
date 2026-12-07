@@ -181,6 +181,8 @@ if (Arg("--register-only") is { Length: > 0 } onlyFile)
 var app = MmmServer.Build(m, url, Path.Combine(repo, "AllApps", "MMM", "Viewer"), manual ? Next : null, manual ? Back : null, manual ? Shown : null, code, Directory.Exists(avatarFolder) ? avatarFolder : null, internalKey, identity, officerNames, https, serviceKey);
 // THE A-USERS (2026-11-27): the human commands its A-User from its page, as its H-User (its token): the words written or spoken, and what the A-User says back.
 AUserAgents? aUsers = null;
+ILanguageModel? thaliaModel = null;      // Thalia's: the same language model
+SummaryServices? thaliaVoice = null;
 WhisperAsr? aUserEars = null;
 // WHICH A-USER (2026-12-01: the Manager may have several): ?a=<its ProcessID>, one of the caller's human's A-Users; without it, the first, as before.
 AUserAgent? AUserOfCaller(HttpContext ctx)
@@ -218,6 +220,32 @@ app.MapPost("/viewer/desk/hear", async (HttpContext ctx) =>
     if (aUserEars is not { Available: true } ears) return Results.Text("");
     using var ms = new MemoryStream(); await ctx.Request.Body.CopyToAsync(ms);
     return Results.Text((await ears.RecognizeAsync(ms.ToArray())).Trim());
+});
+// THALIA, TO WHOM ONE TALKS (2026-12-07): what is said to her goes to the language model, which answers as her and says what is to be done; her words are also given as speech.
+app.MapPost("/viewer/thalia/ask", async (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    var asked = await System.Text.Json.Nodes.JsonNode.ParseAsync(ctx.Request.Body) as System.Text.Json.Nodes.JsonObject;
+    var said = (string?)asked?["said"] ?? "";
+    // INVITATIONS (2026-12-07): the Manager's, whose members' list it is; understood and said back - nothing is sent yet
+    if (System.Text.RegularExpressions.Regex.IsMatch(said, @"\binvite\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+    {
+        var words = m.AccountLevelOf(caller) != MInstance.Manager ? "Only the MMM Manager invites the members."
+            : Mpai.Mmm.Server.ThaliaInvites.Words(Mpai.Mmm.Server.ThaliaInvites.Read(said, Mpai.Mmm.Server.ThaliaInvites.Members(Path.Combine(repo, "AllApps", "MMM", "Registry", "people.json")), DateTimeOffset.UtcNow));
+        return Results.Json(new { action = "none", reply = words });
+    }
+    if (said.Length == 0 || thaliaModel is null) return Results.Json(new { action = "none", reply = "I cannot answer now." });
+    var names = (asked?["aUsers"] as System.Text.Json.Nodes.JsonArray)?.Select(n => (string?)n ?? "").Where(n => n.Length > 0).ToList() ?? [];
+    Console.WriteLine($"Thalia - {caller}: {said}");
+    try
+    {
+        var answer = await Mpai.Mmm.Server.Thalia.AskAsync(thaliaModel, said, (string?)asked?["before"], names);
+        Console.WriteLine($"Thalia - answers: {answer.ToJsonString()}");
+        if (thaliaVoice is not null && (string?)answer["reply"] is { Length: > 0 } words)
+            try { answer["wav"] = Convert.ToBase64String(Mpai.Mmm.Server.DoorUseCase.Wav(await thaliaVoice.SynthesiseAsync(words, "en"))); } catch (Exception e) { Console.WriteLine("Thalia has no voice now: " + e.Message); }
+        return Results.Content(answer.ToJsonString(), "application/json");
+    }
+    catch (Exception e) { Console.WriteLine("Thalia: " + e.Message); return Results.Json(new { action = "none", reply = "I could not answer: " + e.Message }); }
 });
 app.MapPost("/viewer/auser/command", async (HttpContext ctx) =>
 {
@@ -297,6 +325,11 @@ if (m.RequireCredentials)
 {
     aUserEars = !noAsr && whisper.Available ? whisper : null;
     aUsers = new AUserAgents(m, inside, AUserAgents.PlacesOf(repo), AUserAgents.DoorsOf(repo), new OllamaModel(llm) { KeepAlive = "30m" }, new AUserAgents.Voice(summary), repo);
+    aUsers.MaleVoice = new AUserAgents.Voice(summary, male: true);
+    aUsers.OrdersFolder = kept is null ? null : Path.Combine(kept.Folder, "waiting-orders");
+    if (args.Contains("--fresh") && aUsers.OrdersFolder is { } old && Directory.Exists(old)) Directory.Delete(old, true);
+    thaliaModel = new OllamaModel(llm) { KeepAlive = "30m" }; thaliaVoice = summary;
+    aUsers.GrantSeat = async (user, persona, seat) => seatsGiver is not null && await seatsGiver.GrantSeatAsync(user, persona, seat);
     _ = Task.Run(() => aUsers.KeepAsync(app.Lifetime.ApplicationStopping));
     Console.WriteLine("A-Users: each deployed A-User runs its A-User Module (PGM-AUA); its human commands it from its page.");
 }

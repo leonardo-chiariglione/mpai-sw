@@ -4,7 +4,8 @@
 
 @* AUDIO SCENE MANAGEMENT IN A BROWSER: the words, the scene from above, the avatar, what the person loads and says. See AsmShell.razor.cs. *@
 
-<div class="asm">
+@* the arrows bring back past instructions from anywhere on the page, whatever is displayed (2026-12-07): tabindex, so that a click on a table or the scene stays within it *@
+<div class="asm" tabindex="-1" style="outline:none" @onkeydown="ArrowsAsync">
   <div class="top">
     <div class="said">
       <div><b>I heard:</b> @heard</div>
@@ -66,7 +67,7 @@
     }
     else
     {
-      <input id="asmtyped" @bind="typed" @bind:event="oninput" @onkeydown="Key" disabled="@(voice && naming is null)"
+      <input id="asmtyped" @ref="typedBox" @bind="typed" @bind:event="oninput" @onkeydown="Key" disabled="@(voice && naming is null)"
              placeholder="@(naming is null ? "Type what you want, for example: move the violin 2 metres to the right" : "Type the name and press Enter")" />
       <button class="act go" disabled="@(voice && naming is null)" @onclick="Submit">Enter</button>
     }

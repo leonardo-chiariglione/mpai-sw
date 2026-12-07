@@ -38,7 +38,9 @@ public class AUserAgentWorkflowTests
 
         var places = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Room"] = "Room", ["Doorway"] = "Doorway", ["Hall"] = "Hall" };
         var doors  = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Door"] = "Door" };
-        var agent = new Mpai.Mmm.Server.AUserAgent(m, http, "Host", "HostPersona", places, doors, new BellModel(), new SilentSynthesiser(), Repository.Root);
+        var order = Path.Combine(Path.GetTempPath(), "mmm-order-test-" + Guid.NewGuid().ToString("N"), "Host.txt");
+        Mpai.Mmm.Server.AUserAgent Agent() => new(m, http, "Host", "HostPersona", places, doors, new BellModel(), new SilentSynthesiser(), Repository.Root) { OrderFile = order };
+        var agent = Agent();
         try
         {
             agent.Start();
@@ -49,6 +51,14 @@ public class AUserAgentWorkflowTests
 
             await agent.CommandAsync("When the bell rings, open the door and say welcome.");
             await Task.Delay(3000);   // the command is taken; the agent has begun to listen where the Persona stands
+            Assert.True(File.Exists(order), "the waiting order was not kept");
+
+            // THE WORLD IS CLOSED AND OPENED AGAIN (2026-12-07): the A-User stops; another is started for the same User, and still waits for the bell.
+            agent.Stop(); await Task.Delay(1000);
+            agent = Agent(); agent.Start();
+            for (var i = 0; i < 200 && !agent.Ready; i++) await Task.Delay(100);
+            await Task.Delay(3000);
+            Assert.Contains(agent.Since(0), e => e.Text.StartsWith("I still remember what you told me"));
 
             // The Visitor rings: the sound of the bell, an Audio Object added in the Room.
             var visitor = new Mpai.Mmm.Client.MmmClient(http, "Visitor", m.TokenOf("Visitor"));
@@ -65,6 +75,10 @@ public class AUserAgentWorkflowTests
                 if (!open) await Task.Delay(500);
             }
             Assert.True(open, "the door did not open: " + Said());
+            Assert.False(File.Exists(order), "the order was carried out and is still kept");
+            // every reply of the A-User can be heard
+            foreach (var reply in agent.Since(0).Where(e => e.Who == "A-User").Take(3))
+                Assert.True(agent.SpeechOf(reply.Speech ?? "") is { Length: > 44 }, "no speech for: " + reply.Text);
         }
         finally { agent.Stop(); await Task.Delay(500); }
     }

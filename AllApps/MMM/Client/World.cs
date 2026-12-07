@@ -84,6 +84,13 @@ public static class World
                 m.AddItem(id, "OSD-3DO-V1.5", Meeting.BuildingService, from, (double)d["x"]! - o.X, (double)d["y"]! - o.Y, kind: "Door",
                           properties: [("OpenState", JsonValue.Create("Open")), ("LockState", JsonValue.Create("Unlocked"))]);
                 m.SetLeads(id, to);
+                // THE DOORSTEP (2026-12-07): outside the front door of a home there is a place to stand and ring - there are no bells inside. A public M-Location of the Square, a step out of the door.
+                if (from == (string)sq["id"]! && b["rooms"]!.AsArray().OfType<JsonObject>().Any(r => (string?)r["id"] == to && (bool?)r["public"] != true))
+                {
+                    var step = 0.9 * ((double?)d["outside"] ?? -1);
+                    var alongX = (string?)d["axis"] == "x";
+                    m.AddLocation(to + "-Doorstep", isPublic: true, x: (double)d["x"]! - o.X + (alongX ? step : 0), y: (double)d["y"]! - o.Y + (alongX ? 0 : step), size: 1, perceptible: false, at: from);
+                }
             }
         Meeting.DoorsNeedRights = true;
         Meeting.Doors = DoorsTo(world, Meeting.Room);

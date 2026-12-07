@@ -50,8 +50,13 @@ public sealed class AUserAgent
     private readonly List<Entry> log = [];
     public IReadOnlyList<Entry> Since(int n) { lock (log) return log.Where(e => e.N > n).ToList(); }
     public volatile bool Ready;
+    // EVERY REPLY OF AN A-USER CAN BE HEARD (2026-12-07: "I did not hear anything from Leo"): one that A-User Formation gave no speech for is given its words to be spoken.
+    private readonly ConcurrentDictionary<string, string> toSpeak = new();
+    private int said;
+
     private void Say(string who, string text, string? speech = null)
     {
+        if (who == "A-User" && speech is null) toSpeak[speech = $"say-{Interlocked.Increment(ref said)}"] = text;
         lock (log) { log.Add(new Entry(log.Count + 1, DateTime.Now.ToString("HH:mm:ss"), who, text, speech)); if (log.Count > 400) log.RemoveRange(0, 100); }
         Console.WriteLine($"A-User {User} - {who}: {text}");
     }
@@ -96,7 +101,7 @@ public sealed class AUserAgent
             .RegisterDevice("Doing",    new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) })
             .RegisterDevice("Avatar",   new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) })
             // the prompts of the workflow: said on the human's panel; the first says the A-User is ready
-            .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var words)) { Say("A-User", words); Ready = true; } return Task.CompletedTask; });
+            .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var words)) { Say("A-User", words); var first = !Ready; Ready = true; if (first) _ = Task.Run(RememberAsync); } return Task.CompletedTask; });
         interpreter = new WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine($"A-User {User} [workflow] {line}"));
         var run = interpreter;
         _ = Task.Run(async () =>
@@ -138,6 +143,28 @@ public sealed class AUserAgent
         if (string.IsNullOrWhiteSpace(text)) return;
         text = text.Trim();
         Say("You", text);
+        // TO SIT IS THE A-USER'S OWN DOING (2026-12-07: "what happens is their doing"; until then the human's page moved the Persona for it). A command for later ("when ...") goes to the Module.
+        if (System.Text.RegularExpressions.Regex.IsMatch(text, @"\bsits?\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+            && !System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(when|if|once|as soon)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            try { await SitAsync(text.ToLowerInvariant()); }
+            catch (Exception e) { Say("A-User", $"I could not sit: {e.Message}"); }
+            return;
+        }
+        if (ForLater(text)) Keep(text);
+        await GiveAsync(text);
+    }
+
+    // The order, given to the Module.
+    // "THE FRONT DOOR" IS OUTSIDE (2026-12-07): one who is told to go there goes to the doorstep, to ring; inside only if the order is also to open or close it, or says inside or the hall.
+    private string lastCommand = "";
+    public static bool MeansDoorstep(string command) =>
+        System.Text.RegularExpressions.Regex.IsMatch(command, @"\bfront door\b|\bapartment('s)? door\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+        && !System.Text.RegularExpressions.Regex.IsMatch(command, @"\b(open|close|shut|inside|hall)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    private async Task GiveAsync(string text)
+    {
+        lastCommand = text;
         var hc = new JsonObject
         {
             ["Header"] = "PGM-HCM-V1.0", ["Mode"] = "RQ", ["MInstance"] = m.ID, ["UEnvironment"] = "ULocHuman", ["SessionID"] = $"{User}-session",
@@ -145,6 +172,75 @@ public sealed class AUserAgent
         };
         await WriteAsync("PGM-HCM-V1.0", hc);
         await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text));
+    }
+
+    // The Building Service's grant of a seat (user, persona, seat): the host gives it.
+    public Func<string, string, string, Task<bool>>? GrantSeat { get; set; }
+
+    // A WAITING ORDER SURVIVES A RESTART OF THE WORLD (2026-12-07: "MMM is an intermittently persistent world"). An order for later ("when the bell rings, ...") is kept in a file
+    // with the world; the A-User that starts again is given it again; once it has acted on what it waited for, the file goes - unless the order is for every time.
+    public string? OrderFile { get; set; }
+    private volatile bool heardSinceOrder;
+    private static bool ForLater(string text) => System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(when|whenever|if|once|as soon|every time)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    private void Keep(string text)
+    {
+        if (OrderFile is null) return;
+        Directory.CreateDirectory(Path.GetDirectoryName(OrderFile)!);
+        File.WriteAllText(OrderFile, text);
+        heardSinceOrder = false;
+    }
+
+    private void Acted()
+    {
+        if (!heardSinceOrder || OrderFile is null || !File.Exists(OrderFile)) return;
+        var order = File.ReadAllText(OrderFile);
+        if (!System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(whenever|every time)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) File.Delete(OrderFile);
+        heardSinceOrder = false;
+    }
+
+    private async Task RememberAsync()
+    {
+        if (OrderFile is null || !File.Exists(OrderFile)) return;
+        var order = (await File.ReadAllTextAsync(OrderFile)).Trim();
+        if (order.Length == 0) return;
+        Say("A-User", $"I still remember what you told me: {order}");
+        await GiveAsync(order);
+    }
+
+    // The A-User takes a seat of the room named, else of the room it is in: it asks the Building Service for the Right, and moves its Persona there itself (MM-Move, sitting).
+    private async Task SitAsync(string said)
+    {
+        var world = World.Load(repo);
+        var all = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>().Select(r => (Building: b, Room: r))).ToList();
+        var from = Where();
+        if (from is null) { Say("A-User", "I am nowhere yet: I cannot sit."); return; }
+        bool Named((JsonObject Building, JsonObject Room) x) => x.Room["seats"] is JsonArray && (said.Contains(((string?)x.Room["name"] ?? "").ToLowerInvariant()) || (string?)x.Room["kind"] is { } k && said.Contains(k));
+        var home = HomeOf(from);
+        var target = all.Where(Named).OrderByDescending(x => (string?)x.Building["id"] == home).FirstOrDefault();
+        if (target.Room is null && said.Contains("sofa")) target = all.FirstOrDefault(x => (string?)x.Room["kind"] == "living");
+        if (target.Room is null) target = all.FirstOrDefault(x => x.Room["seats"] is JsonArray s && ((string?)x.Room["id"] == from || s.Any(q => (string?)q?["id"] == from)));
+        if (target.Room is null) { Say("A-User", "Where shall I sit? Say for example: sit down in the living room."); return; }
+        var name = ((string?)target.Room["name"] ?? "room").ToLowerInvariant();
+        var taken = m.View().Split(", ").Select(v => v.TrimEnd('~')).Where(v => !v.StartsWith(Persona + "@", StringComparison.Ordinal)).Select(v => v[(v.IndexOf('@') + 1)..]).ToHashSet();
+        var seat = target.Room["seats"]!.AsArray().OfType<JsonObject>().FirstOrDefault(q => (string?)q["id"] == from) ?? target.Room["seats"]!.AsArray().OfType<JsonObject>().FirstOrDefault(q => !taken.Contains((string)q["id"]!));
+        if (seat is null) { Say("A-User", $"There is no free seat in the {name}."); return; }
+        var id = (string)seat["id"]!;
+        var yaw = (double)seat["yaw"]!;
+        if (said.Contains("looking at me") || said.Contains("facing me"))
+        {
+            var human = m.HumanOf(User) is { } h && h.EndsWith("-human", StringComparison.Ordinal) ? h[..^6] : null;
+            if (human is not null && m.InfoOf(human) is { } info && info["X"] is not null)
+            {
+                var x = (double)target.Building["x"]! + (double)target.Room["x"]! + (double)seat["x"]!; var y = (double)target.Building["y"]! + (double)target.Room["y"]! + (double)seat["y"]!;
+                yaw = (Math.Atan2(-((double)info["X"]! - x), (double)info["Y"]! - y) * 180 / Math.PI + 360) % 360;
+            }
+        }
+        if (GrantSeat is null || !await GrantSeat(User, Persona, id)) { Say("A-User", $"I was not given a seat in the {name}."); return; }
+        var pa = $"PA-Sit-{Persona}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
+        var sit = Uc2.PA("MMM-2MP-V3.0", "MMMove", pa, ("RQ1", "Nil", "ItemID", Persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(id)));
+        var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, from: from, to: id, with: [DoorUseCase.Attitude($"SA-{User}-Seat", 0, 0, yaw), sit, Uc2.Rights($"Seat-Move-{Persona}", "May", "Acquired", pa)]));
+        Say("A-User", r.Http is >= 200 and < 300 ? $"I am sitting in the {name}." : $"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
     // Where the A-User's Persona is: the M-Location it stands in.
@@ -178,7 +274,7 @@ public sealed class AUserAgent
                     foreach (var t in things.Where(t => (string?)t["Kind"] == "Audio" && heard.Add((string)t["ID"]!)))
                     {
                         var (_, item) = await me.ReadAsync((string)t["ID"]!);
-                        if ((item?["ItemValueOrRef"]?[0]?["BasicAudioObjects"]?[0]?["BAObjectIDOrBAObject"]?[0] as JsonObject)?.DeepClone() is { } bao) await WriteAsync("OSD-BAO-V1.5", bao);
+                        if ((item?["ItemValueOrRef"]?[0]?["BasicAudioObjects"]?[0]?["BAObjectIDOrBAObject"]?[0] as JsonObject)?.DeepClone() is { } bao) { heardSinceOrder = true; await WriteAsync("OSD-BAO-V1.5", bao); }
                     }
                 }
             }
@@ -219,11 +315,18 @@ public sealed class AUserAgent
     }
 
     // The speech of a Portable Avatar the A-User formed, as a WAV file (for its human's page).
-    public byte[]? SpeechOf(string avatarId) => avatars.TryGetValue(avatarId, out var a) && DoorUseCase.PcmOf(a) is { } pcm ? DoorUseCase.Wav(pcm) : null;
+    public byte[]? SpeechOf(string avatarId)
+    {
+        if (avatars.TryGetValue(avatarId, out var a) && DoorUseCase.PcmOf(a) is { } pcm) return DoorUseCase.Wav(pcm);
+        if (!toSpeak.TryGetValue(avatarId, out var words)) return null;
+        try { return DoorUseCase.PcmOf(new JsonObject { ["SPOOrSPOID"] = new JsonArray(voice.SynthesiseAsync(words).GetAwaiter().GetResult()) }) is { } spoken ? DoorUseCase.Wav(spoken) : null; }
+        catch (Exception e) { Console.WriteLine($"A-User {User}: no voice now: {e.Message}"); return null; }
+    }
 
     // A Process Action Request of the Module, performed on the M-Instance as the A-User; its Response written back to the Module.
     private async Task PerformAsync(JsonObject pac)
     {
+        Acted();                                    // something heard, and now something done: the order waited for it
         var kind = (string?)pac["DescrMetadata"] ?? "";
         var rq = pac["RQ-Complements"] as JsonArray ?? [];
         string? Of(string key) => rq.OfType<JsonObject>().Select(o => (string?)o[key]).FirstOrDefault(v => v is not null);
@@ -239,6 +342,12 @@ public sealed class AUserAgent
                 if (avatar is null) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                 // the place as the Module names it (the name the human says) is the M-Location of that name
                 var at = Of("AtItem") is { } place ? places.GetValueOrDefault(place, place) : null;
+                if (at is not null && MeansDoorstep(lastCommand))
+                {
+                    // the room behind the door, or the door itself, as the Module names it: its doorstep
+                    var room = doors.Values.Contains(at) || doors.ContainsKey(at) ? BehindNearestFrontDoor() : at;
+                    if (room is not null && m.Get(room + "-Doorstep") is not null) at = room + "-Doorstep";
+                }
                 // A CLOSED DOOR ON THE WAY is opened first, as the A-User may (2026-11-27: the doors are Items; closed, a door stops a Persona)
                 if (at is not null)
                     foreach (var door in m.ClosedBetween(Where(), at))
@@ -313,7 +422,9 @@ public sealed class AUserAgent
             var room = rooms.FirstOrDefault(r => (string?)r["id"] == id);
             var door = room?["door"] as JsonObject;
             var text = room is null ? $"{name}: a place of the MMM." : $"{name}: a room." + (door is not null ? $" It is entered by the {(string?)door["name"]} ({(string?)door["id"]}): a Persona stands here to open the {(string?)door["name"]} ({(string?)door["id"]})." : "");
-            items.Add(new JsonObject { ["ItemID"] = id, ["Name"] = name, ["Synonyms"] = new JsonArray(), ["Reference"] = id, ["Type"] = Mmm + "MLocation", ["Text"] = text });
+            // the room behind a front door is also what is meant by "the front door" and by the name of its home
+            var synonyms = (string?)door?["from"] == "MVS" && (bool?)room?["public"] != true ? new JsonArray("the front door", "front door", "the apartment front door", "the apartment") : new JsonArray();
+            items.Add(new JsonObject { ["ItemID"] = id, ["Name"] = name, ["Synonyms"] = synonyms, ["Reference"] = id, ["Type"] = Mmm + "MLocation", ["Text"] = text });
         }
         foreach (var (name, id) in doors)
             items.Add(new JsonObject { ["ItemID"] = id, ["Name"] = name, ["Synonyms"] = new JsonArray(), ["Reference"] = id, ["Type"] = Mmm + "Item",
@@ -359,7 +470,7 @@ public sealed class AUserAgent
         new() { ["Header"] = "MMM-IPR-V3.0", ["ItemID"] = item, ["Properties"] = new JsonArray(new JsonObject { ["Name"] = "OpenState", ["Value"] = value }) };
     private string NameOfDoor(string id) => "the " + (doors.FirstOrDefault(d => d.Value == id).Key ?? id).ToLowerInvariant();
     // A place by the name a human says (the living room, the entrance hall), not its ID (2026-12-01: the panels said "walking to Apt-Living")
-    private string NameOfPlace(string id) => places.FirstOrDefault(p => p.Value == id).Key is { Length: > 1 } n ? (char.IsUpper(n[1]) ? n : "the " + char.ToLowerInvariant(n[0]) + n[1..]) : id;
+    private string NameOfPlace(string id) => id.EndsWith("-Doorstep", StringComparison.Ordinal) ? "the front door, outside" : places.FirstOrDefault(p => p.Value == id).Key is { Length: > 1 } n ? (char.IsUpper(n[1]) ? n : "the " + char.ToLowerInvariant(n[0]) + n[1..]) : id;
     // What a Property Change made of the Item: its OpenState (open, closed), else "done"
     private static string StateIn(IEnumerable<JsonNode> with) =>
         with.OfType<JsonObject>().SelectMany(w => (w["Properties"] as JsonArray ?? []).OfType<JsonObject>()).Select(p => (string?)p["Value"]).FirstOrDefault(v => v is not null)?.ToLowerInvariant() ?? "done";
@@ -383,6 +494,11 @@ public sealed class AUserAgent
 // stopped when the A-User is no more (a Visitor's Account removed).
 public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDictionary<string, string> places, IReadOnlyDictionary<string, string> doors, ILanguageModel model, ISpeechSynthesiser voice, string repo)
 {
+    public ISpeechSynthesiser? MaleVoice { get; set; }
+    public string? OrdersFolder { get; set; }      // where the A-Users' waiting orders are kept, with the world's state
+    // The Building Service's grant of a seat, given by the host to each A-User's agent.
+    public Func<string, string, string, Task<bool>>? GrantSeat { get; set; }
+
     private readonly ConcurrentDictionary<string, AUserAgent> agents = new(StringComparer.Ordinal);
     public AUserAgent? Of(string aUser) => agents.GetValueOrDefault(aUser);
 
@@ -396,7 +512,9 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
                 foreach (var (user, persona) in now)
                     if (!agents.ContainsKey(user) && m.InfoOf(user)?["Location"] is not null)
                     {
-                        var a = new AUserAgent(m, inside, user, persona, places, doors, model, voice, repo);
+                        // the voice follows the Persona: a male one speaks with the male voice
+                        var speaks = m.Get(persona)?.Model?.Contains("_Male_", StringComparison.Ordinal) == true && MaleVoice is not null ? MaleVoice : voice;
+                        var a = new AUserAgent(m, inside, user, persona, places, doors, model, speaks, repo) { GrantSeat = GrantSeat, OrderFile = OrdersFolder is null ? null : Path.Combine(OrdersFolder, user + ".txt") };
                         agents[user] = a;
                         _ = Task.Run(a.Start);
                     }
@@ -426,16 +544,23 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
         var w = JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "AllApps", "MMM", "Viewer", "world", "world.json")))!;
         void Add(JsonNode? n) { if ((string?)n?["id"] is { } id) places.TryAdd(((string?)n["name"] ?? id).Replace(",", ""), id); }
         Add(w["square"]);
-        foreach (var b in w["buildings"]?.AsArray() ?? []) { Add(b); foreach (var r in b?["rooms"]?.AsArray() ?? []) Add(r); }
+        foreach (var b in w["buildings"]?.AsArray() ?? [])
+        {
+            // A HOME ITSELF IS NOT A PLACE TO STAND IN, its rooms are (2026-12-07: "go to the Apartment front door" was taken as going to the Apartment, which is refused).
+            var rooms = b?["rooms"]?.AsArray() ?? [];
+            var home = rooms.Count > 0 && (bool?)b?["public"] != true && rooms.All(r => (bool?)r?["public"] != true);
+            if (!home) Add(b);
+            foreach (var r in rooms) Add(r);
+        }
         return places;
     }
 
     // The voice of A-User Formation: the Text-To-Speech of MMC (Piper), as a Speech Object whose data is a WAV file (16 kHz, 16 bit, mono).
-    public sealed class Voice(SummaryServices tts) : ISpeechSynthesiser
+    public sealed class Voice(SummaryServices tts, bool male = false) : ISpeechSynthesiser
     {
         public async Task<JsonObject> SynthesiseAsync(string text)
         {
-            var pcm = await tts.SynthesiseAsync(text, "en");
+            var pcm = male ? await tts.SynthesiseMaleAsync(text) : await tts.SynthesiseAsync(text, "en");
             var speech = BasicSpeechObject.FromData(DoorUseCase.Wav(pcm), new SpeechQualifier
             {
                 SpeechQualifierID = PgmAim.NewId("sq"),

@@ -30,6 +30,10 @@ window.rca = (() => {
 
   // THE AVATAR: the same message the desktop sends it through WebView2.
   function present(faceDescriptorsJson, speechWavBase64, bodyDescriptorsJson) {
+    if (speechWavBase64) {   // while she speaks, what the microphone hears is her: its length from the WAV's byte rate, and a moment for it to start and its echo to end
+      const h = atob(speechWavBase64.slice(0, 64)), rate = [31, 30, 29, 28].reduce((n, i) => n * 256 + h.charCodeAt(i), 0);
+      if (rate > 0) listener.ignoreUntil(performance.now() + speechWavBase64.length * 750 / rate + 300);
+    }
     if (toThalia({ Kind: 'render', FaceDescriptors: faceDescriptorsJson || null, SpeechWavBase64: speechWavBase64 || '', BodyDescriptors: bodyDescriptorsJson || null })) return;
     const frame = document.getElementById('avatar');
     if (!frame || !frame.contentWindow) return;
@@ -41,6 +45,7 @@ window.rca = (() => {
 
   // STOP MUST STOP HER: the avatar's page plays her voice through the Units; it is told to be silent.
   function silence() {
+    listener.ignoreUntil(performance.now() + 150);      // cut short: what follows is the person
     if (toThalia({ Kind: 'silence' })) return;
     const frame = document.getElementById('avatar');
     if (!frame || !frame.contentWindow) return;

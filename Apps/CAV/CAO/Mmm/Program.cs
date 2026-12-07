@@ -688,6 +688,12 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                     await ride.Tell(process, from, new JsonObject { ["Say"] = "Welcome aboard. Where would you like to go?" });
                 }
                 else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) ride.Out = true;
+                // A DESTINATION IN WRITING (2026-12-07, "Thalia, take me to the Proving Ground"): the passenger on board names it, and the CAV hears it as the passenger's words
+                else if (words.StartsWith("go ", StringComparison.OrdinalIgnoreCase) && ride.Passenger == from)
+                {
+                    cabin.Hear(from, Passenger(Root(),$"Take me to {words[3..].Trim()}", "en_GB-alan-medium"));
+                    Console.WriteLine($"  {from}: {words} (written)");
+                }
                 continue;
             }
             if (ride.Passenger != from)

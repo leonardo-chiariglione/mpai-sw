@@ -395,7 +395,15 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
     private void Key(KeyboardEventArgs e)
     {
         if (e.Key == "Enter") Submit();
-        else if (naming is null && e.Key is "ArrowUp" or "ArrowDown") Recall(e.Key == "ArrowUp" ? -1 : 1);
+    }
+
+    // The arrows, wherever on the page they are pressed: the instruction is brought into the box, and the box is given the keyboard, so that Enter sends it.
+    private ElementReference typedBox;
+    private async Task ArrowsAsync(KeyboardEventArgs e)
+    {
+        if (!started || naming is not null || voice || e.Key is not ("ArrowUp" or "ArrowDown")) return;
+        Recall(e.Key == "ArrowUp" ? -1 : 1);
+        try { await typedBox.FocusAsync(); } catch (Exception) { }
     }
 
     // THE INSTRUCTIONS TYPED BEFORE (2026-12-05): the up arrow brings back the one before, the down arrow the one after, and past the newest the box is empty again. They are

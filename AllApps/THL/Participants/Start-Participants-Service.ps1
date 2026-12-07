@@ -30,7 +30,7 @@ $cfg = [ordered]@{}
 foreach ($p in $base.PSObject.Properties) { if ($p.Name -ne 'WarmUpDirectory') { $cfg[$p.Name] = $p.Value } }
 $cfg['ListenUrl']   = "http://127.0.0.1:$Port/"
 $cfg['BearerToken'] = $token
-$cfg['Apps']        = @('MTS', 'MCA', 'AMQ', 'NPR', 'AMC', 'ACR', 'MAC', 'TST', 'MQA')
+$cfg['Apps']        = @('MTS', 'MCA', 'AMQ', 'NPR', 'AMC', 'ACR', 'MAC', 'TST')
 $cfgFile = Join-Path $dir 'mas-server-participants.json'
 $cfg | ConvertTo-Json -Depth 6 | Set-Content $cfgFile -Encoding UTF8
 

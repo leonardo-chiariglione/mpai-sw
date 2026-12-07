@@ -168,6 +168,10 @@
   <div class="name">Thalia</div>
   <div class="sw" id="sw"><button title="Choose to speak to Thalia">Voice</button><button title="Choose to write to Thalia">Text</button></div>
   <div class="talk"><b>What I heard:</b><div id="heard"></div><b>What she answered:</b><div id="answered"></div></div>
+  <div id="lifeCmd" hidden style="display:flex;flex-direction:column;gap:6px;width:100%;box-sizing:border-box;padding:0 6px">
+    <input id="lifeText" placeholder="Thalia, ... - Leo, ... - Anna, ..." style="width:100%;box-sizing:border-box;padding:6px 8px;border-radius:6px;border:1px solid #888;font:inherit">
+    <button id="lifeTalk" class="act" style="touch-action:none;user-select:none">Hold to speak</button>
+  </div>
   <div class="ack">Avatar by Ready Player Me (CC BY-NC-SA 4.0), used for demonstration. Other uses are subject to restrictions.</div>
 </div>
 <aside class="dock" aria-label="MPAI">
@@ -331,7 +335,25 @@ async function load() {
   for (const d of document.querySelectorAll('details')) if (open.has(d.dataset.id)) d.open = true;
 }
 
-function runOf(id, where) { return (catalogue.running || []).find(r => r.app === id && r.where === where); }
+// MY MMM LIFE RUNS INSIDE THALIA (2026-12-07): the world is not a run of the catalogue; Thalia keeps its address, and it is shown on the stage as an App is.
+let lifeRun = null;
+function runOf(id, where) { return id === 'LIFE' ? (lifeRun && lifeRun.where === where ? lifeRun : undefined) : (catalogue.running || []).find(r => r.app === id && r.where === where); }
+const tellLife = message => { const f = $('#stFrame'); if (staged?.id === 'LIFE' && stagedUrl) f.contentWindow.postMessage(message, new URL(stagedUrl).origin); };
+// THE CONVERSATION IS IN HER PANE: what is written or said there goes to the world on the stage, and what is answered is shown there. The arrows bring the commands back.
+const lifePast = []; let lifeAt = 0;
+$('#lifeText').onkeydown = e => {
+  const box = e.target;
+  if (e.key === 'Enter' && box.value.trim()) { const t = box.value.trim(); lifePast.push(t); lifeAt = lifePast.length; box.value = ''; $('#heard').textContent = t; $('#answered').textContent = '...'; tellLife({ type: 'mmm-command', text: t }); }
+  else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && lifePast.length) { e.preventDefault(); lifeAt = Math.max(0, Math.min(lifePast.length, lifeAt + (e.key === 'ArrowUp' ? -1 : 1))); box.value = lifePast[lifeAt] ?? ''; }
+};
+$('#lifeTalk').onpointerdown = e => { e.preventDefault(); e.target.setPointerCapture(e.pointerId); e.target.textContent = 'Listening...'; tellLife({ type: 'mmm-talk', on: true }); };
+for (const ev of ['pointerup', 'pointercancel']) $('#lifeTalk').addEventListener(ev, e => { if (e.target.textContent !== 'Listening...') return; e.target.textContent = 'Hold to speak'; tellLife({ type: 'mmm-talk', on: false }); });
+addEventListener('message', e => {
+  if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || e.origin !== location.origin) return;
+  if (e.data?.type === 'mmm-answer') $('#answered').textContent = e.data.text;
+  if (e.data?.type === 'mmm-heard') { $('#heard').textContent = e.data.text; $('#answered').textContent = '...'; }
+});
+setInterval(() => { const box = $('#lifeCmd'), on = staged?.id === 'LIFE' && lifeRun?.phase === 'running'; if (box.hidden === on) box.hidden = !on; box.style.display = on ? 'flex' : 'none'; }, 500);
 
 function render() {
   document.querySelectorAll('.pinfo').forEach(x => x.remove());           // the App panel belongs to the picker being drawn
@@ -1146,7 +1168,8 @@ function drawStage() {
 $('#stStop').onclick = async () => {
   if (!staged) return;
   const { id, where } = staged; $('#stStop').disabled = true;
-  try { await fetch(`/api/stop/${where}/${id}`, { method: 'POST' }); } catch { }
+  try { if (id !== 'LIFE') await fetch(`/api/stop/${where}/${id}`, { method: 'POST' }); } catch { }
+  if (id === 'LIFE') lifeRun = null;                          // the world's page is closed; the world keeps everybody where they are
   $('#stStop').disabled = false; stagedUrl = ''; unstage(); shown = ''; load();
 };
 $('#stHide').onclick = () => unstage();
@@ -1279,7 +1302,17 @@ async function toTaxi() {
 }
 // MY MMM LIFE (2026-12-01): Thalia enters the MMM for the person, and the world opens with the Persona seated at its desk in the studio of its apartment (go=life).
 async function toLife() {
-  if (catalogue?.web) return enterWeb('life');
+  // IN THALIA, not in a window of its own (2026-12-07): her environment stays around the world.
+  if (catalogue?.web) {
+    if (lifeRun?.phase === 'running') { stage('LIFE', lifeRun.where); return; }
+    lifeRun = { app: 'LIFE', where: 'mas', phase: 'starting the MMM (up to a minute)', url: null };
+    stage('LIFE', 'mas');
+    const r = await (await fetch('/api/mmm/enter?go=life', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
+    if (r.ok && r.url) lifeRun = { app: 'LIFE', where: 'mas', phase: 'running', url: r.url };
+    else { lifeRun = null; unstage(); alert(r.text || 'The MMM world does not answer.'); return; }
+    drawStage();
+    return;
+  }
   const r = await (await fetch('/api/mmm/enter?launch=1&go=life', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (!r.ok && /address/i.test(r.text || '') && !isRemote()) { askMmmAddress(toLife); return; }
   if (!r.ok) alert(r.text || 'The MMM world does not answer.');

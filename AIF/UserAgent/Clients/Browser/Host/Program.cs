@@ -176,7 +176,9 @@ string? InTestData(string? relative)
 bool Local(HttpContext ctx) => !thl && ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip);   // THL Web: behind a front program every caller looks local
 // THL Web is reached from other machines: Test\App, the newspaper pages and the speech of Test\Data are shown, nothing else of Test (reports, results, recordings)
 Func<HttpContext, Task<bool>>? signedIn = null;                          // given by ThlWeb.Map, below
-string[] shown = ["App", "Data/Newspapers", "Data/Speech"];
+// AMQ's pictures by subject (2026-12-07). Not shown: the photographs of persons by name, of the faces of the research set and of the single expressions.
+string[] pictureGroups = ["Data/Images/Animals", "Data/Images/Landscapes", "Data/Images/Landscapes-public-domain", "Data/Images/Monuments", "Data/Images/People"];
+string[] shown = ["App", "Data/Newspapers", "Data/Speech", .. pictureGroups];
 string Rel(string p) => Path.GetRelativePath(testData, p).Replace(Path.DirectorySeparatorChar, '/');
 bool Holds(string rel) => !thl || shown.Any(s => rel.Equals(s, StringComparison.OrdinalIgnoreCase) || rel.StartsWith(s + "/", StringComparison.OrdinalIgnoreCase));   // its files are shown
 bool Leads(string rel) => Holds(rel) || rel == "." || shown.Any(s => s.StartsWith(rel + "/", StringComparison.OrdinalIgnoreCase));                                   // it is walked through
@@ -190,7 +192,24 @@ app.MapGet("/testdata/list", async Task<IResult> (string? dir, string? kind, Htt
     var here = Rel(full);
     return Results.Json(new { dir = here == "." ? "" : here, folders, files });
 });
-app.MapGet("/testdata/file", async Task<IResult> (string path, HttpContext ctx) =>
+// The table of pictures to ask about: the App's own, then each group of Test\Data\Images, one row a subject.
+app.MapGet("/testdata/pictures", async Task<IResult> (HttpContext ctx) =>
+{
+    if (!await May(ctx)) return Results.NotFound();
+    var rows = new List<object>();
+    void Add(string group, string subject, string dir)
+    {
+        var files = Directory.GetFiles(dir).Where(f => pictureTypes.Contains(Path.GetExtension(f).ToLowerInvariant())).Select(Rel).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToArray();
+        if (files.Length > 0) rows.Add(new { group, subject, files });
+    }
+    if (InTestData("App/AMQ") is { } own && Directory.Exists(own)) Add("Examples", "", own);
+    foreach (var g in pictureGroups)
+        if (InTestData(g) is { } full && Directory.Exists(full))
+            foreach (var subject in Directory.GetDirectories(full).OrderBy(n => n, StringComparer.OrdinalIgnoreCase))
+                Add(g[(g.LastIndexOf('/') + 1)..].Replace("-public-domain", " (public domain)"), Path.GetFileName(subject).Replace('-', ' '), subject);
+    return Results.Json(rows);
+});
+app.MapGet("/testdata/file",async Task<IResult> (string path, HttpContext ctx) =>
     await May(ctx) && InTestData(path) is { } full && File.Exists(full) && Holds(Rel(Path.GetDirectoryName(full)!)) && (pictureTypes.Contains(Path.GetExtension(full).ToLowerInvariant()) || audioTypes.Contains(Path.GetExtension(full).ToLowerInvariant()))
         ? Results.File(full, "application/octet-stream", Path.GetFileName(full))
         : Results.NotFound());

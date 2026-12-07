@@ -120,7 +120,29 @@ else
         </div>
       </div>
   }
-  @if (choosingPicture)
+  @if (choosingPicture && pictureTable is { } rows)
+  {
+    <div class="pictures">
+      <div class="head"><b>Choose a picture</b><label>Another file... <InputFile OnChange="PictureChosen" accept="image/*" /></label></div>
+      <table>
+        @foreach (var row in rows)
+        {
+          <tr>
+            <th>@row.Group</th>
+            <td>@row.Subject</td>
+            <td>
+              @for (var i = 0; i < row.Files.Length; i++)
+              {
+                var file = row.Files[i];
+                <button @onclick="() => TestDataPictureChosen(file)">@(row.Subject.Length == 0 ? Path.GetFileNameWithoutExtension(file) : (i + 1).ToString())</button>
+              }
+            </td>
+          </tr>
+        }
+      </table>
+    </div>
+  }
+  else if (choosingPicture)
   {
     @if (testData is null) { <div class="picture"><InputFile OnChange="PictureChosen" accept="image/*" /></div> }
   }
