@@ -110,27 +110,27 @@ public class MmmWorldTests
         Task<MmmClient.Result> Drive(string who, string taxi, double x, double y) =>
             cav[who].PerformAsync("MM-Move", Uc2.C(taxi, from: "MVS", to: "MVS", with: Taxis.Place($"SA-{who}-{taxi}-{++asked}", x, y, 180)));
 
-        Assert.Equal(403, (await Drive("CavA", "Taxi-1", -9, -50)).Http);            // not hired: not its to move
-        Assert.Equal("Taxi-1", await Ask("CavA", "hire"));
-        Assert.Equal("Occupied", (string?)w.M.Get("Taxi-1")!.Properties["Occupancy"]);
-        Assert.Equal(200, (await Drive("CavA", "Taxi-1", -9, -50)).Http);
-        Assert.Equal(403, (await Drive("CavB", "Taxi-1", -9, -52)).Http);            // another CAV Process may not
+        Assert.Equal(403, (await Drive("CavA", "Taxi-3", -9, -50)).Http);            // not hired: not its to move
+        Assert.Equal("Taxi-3", await Ask("CavA", "hire"));
+        Assert.Equal("Occupied", (string?)w.M.Get("Taxi-3")!.Properties["Occupancy"]);
+        Assert.Equal(200, (await Drive("CavA", "Taxi-3", -9, -50)).Http);
+        Assert.Equal(403, (await Drive("CavB", "Taxi-3", -9, -52)).Http);            // another CAV Process may not
         Assert.Equal("Taxi-2", await Ask("CavB", "hire"));
-        Assert.Equal("Taxi-3", await Ask("CavC", "hire"));
+        Assert.Equal("Taxi-1", await Ask("CavC", "hire"));
         Assert.Equal("busy", await Ask("CavD", "hire"));
-        Assert.Equal("not yours", await Ask("CavD", "release Taxi-1"));
+        Assert.Equal("not yours", await Ask("CavD", "release Taxi-3"));
         // nor may a CAV Process give itself the Right to move a taxi: it is given by the Process holding the taxi
-        var self = Taxis.DrivePA("Taxi-3");
-        Assert.Equal(403, (await cav["CavD"].PerformAsync("Rights Change", Uc2.C("CavD", with: [self, Uc2.Rights("CavD-Self", "May", "Granted", Taxis.DriveID("Taxi-3"))]))).Http);
+        var self = Taxis.DrivePA("Taxi-1");
+        Assert.Equal(403, (await cav["CavD"].PerformAsync("Rights Change", Uc2.C("CavD", with: [self, Uc2.Rights("CavD-Self", "May", "Granted", Taxis.DriveID("Taxi-1"))]))).Http);
 
-        Assert.Equal("released", await Ask("CavA", "release Taxi-1"));
-        var back = w.M.Get("Taxi-1")!; var bay = Taxis.Bays[0];
+        Assert.Equal("released", await Ask("CavA", "release Taxi-3"));
+        var back = w.M.Get("Taxi-3")!; var bay = Taxis.Bays[2];
         Assert.Equal(("MVS", "Free"), (back.Location, (string?)back.Properties["Occupancy"]));
         Assert.Equal(bay.Y, (double)back.SpatialAttitude!["Position"]!["CartPosition"]![1]!);
-        Assert.Equal(403, (await Drive("CavA", "Taxi-1", -9, -50)).Http);            // released: no longer
-        Assert.Equal("Taxi-1", await Ask("CavA", "hire"));                             // hired again by the same Process: it may again
-        Assert.Equal(200, (await Drive("CavA", "Taxi-1", -9, -50)).Http);
-        Assert.Equal(new Dictionary<string, string> { ["Taxi-1"] = "CavA", ["Taxi-2"] = "CavB", ["Taxi-3"] = "CavC" }, service.Hired);
+        Assert.Equal(403, (await Drive("CavA", "Taxi-3", -9, -50)).Http);            // released: no longer
+        Assert.Equal("Taxi-3", await Ask("CavA", "hire"));                             // hired again by the same Process: it may again
+        Assert.Equal(200, (await Drive("CavA", "Taxi-3", -9, -50)).Http);
+        Assert.Equal(new Dictionary<string, string> { ["Taxi-3"] = "CavA", ["Taxi-2"] = "CavB", ["Taxi-1"] = "CavC" }, service.Hired);
     }
 
     // THE FARE (2026-11-28, the author: 10,000 MV$ at registration, a taxi ride is 5 MV$): a User registers with a Wallet of 10,000 MV$; it pays the fare to the Taxi Service with
@@ -153,7 +153,7 @@ public class MmmWorldTests
             await service.PumpAsync();
             return Taxis.TextOf(w.M.Get(w.M.Inbox("CavA")[^1])!.Body);
         }
-        Assert.Equal("Taxi-1", await Ask("hire"));
+        Assert.Equal("Taxi-3", await Ask("hire"));
         Assert.Equal("not paid", await Ask("paid Anna"));
 
         Assert.Equal(200, (await anna.PerformAsync("Transact", Uc2.C(with: [Taxis.FareTransaction("Fare-Anna-1", "Anna")]))).Http);

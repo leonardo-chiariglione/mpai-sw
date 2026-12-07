@@ -400,9 +400,38 @@ public partial class RcaShell : ComponentBase
         var at = await Js.InvokeAsync<double[]?>("rca.imagePoint", "stageimg", e.ClientX, e.ClientY);
         if (at is { Length: 2 }) waiting.TrySetResult((at[0], at[1]));
     }
+    // WHAT THE PERSON SAID IN THIS TURN, and in which languages (CEC): the medium, the typed words or the speech, kept for the turn's Selector and the person's Portable Avatar.
+    private string turnMedia = "Text";
+    private string? turnWords;
+    private byte[]? turnSpeech;
+    private (string From, string To)? turnLanguages;
+
     private DeviceRegistry Devices()
     {
         var devices = new DeviceRegistry();
+        turnLanguages = null; turnWords = null; turnSpeech = null; turnMedia = "Text";
+
+        // AUDIO, from the microphone (CEC): what the person says, as a Basic Audio Object. Typed words first end the capture.
+        devices.RegisterAcquire("OSD-BAO-V1.5", async (viaVad, wanted, abandon) =>
+        {
+            var stop = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
+            using var claims = new CancellationTokenSource();
+            _typingClaims = claims;
+            using var either = CancellationTokenSource.CreateLinkedTokenSource(stop, abandon, claims.Token);
+            using var onEnd  = either.Token.Register(() => _ = Js.InvokeVoidAsync("rca.abandonCapture"));
+            var b64 = await ListenAsync(either.Token);
+            if (b64 == "!blocked") { Instruct(MicrophoneBlocked); try { await Task.Delay(5000, either.Token); } catch (TaskCanceledException) { } return null; }
+            if (either.IsCancellationRequested || string.IsNullOrEmpty(b64)) return null;
+            var pcm = Convert.FromBase64String(b64);
+            if (pcm.Length == 0) return null;
+            turnMedia = "Speech"; turnSpeech = AvatarUtterance.Wav(pcm, 16000);
+            return AvatarUtterance.MicrophoneAudio(pcm, 16000);
+        });
+
+        // THE PERSON'S PORTABLE AVATAR (CEC).
+        devices.RegisterAcquire("PAF-PAV-V1.6", (_, _) =>
+            Task.FromResult<string?>(AvatarUtterance.PersonAvatar("cav-avatar.glb", turnLanguages?.From ?? "en", turnLanguages?.To ?? "en",
+                turnMedia == "Text" ? turnWords : null, turnMedia == "Speech" ? turnSpeech : null)));
 
         // SPEECH, from the microphone, until the person stops speaking. Stop, or
         // text typed first, ends the capture at once.
@@ -560,7 +589,9 @@ public partial class RcaShell : ComponentBase
                 using var r1 = stop.Register(CancelTyped);
                 using var r2 = abandon.Register(CancelTyped);
                 var words = await tcs.Task;
-                return string.IsNullOrWhiteSpace(words) ? null : MpaiJson.ToJson(BasicTextObject.FromText(words.Trim()));
+                if (string.IsNullOrWhiteSpace(words)) return null;
+                turnMedia = "Text";
+                return turnWords = MpaiJson.ToJson(BasicTextObject.FromText(words.Trim()));
             }
 
             // MPAI-MAS IS NOT AN APP, so it is not offered.
@@ -603,6 +634,11 @@ public partial class RcaShell : ComponentBase
         // THE LANGUAGES, input and output together, as one Language Selector.
         devices.RegisterAcquire("OSD-SEL-V1.5", async (_, _) =>
         {
+            // CEC: the languages are chosen once; then each turn's Selector says the medium the person used, with them.
+            string TurnSelector((string From, string To) l) => new System.Text.Json.Nodes.JsonObject
+                { ["Header"] = "OSD-SEL-V1.5", ["InputMedia"] = turnMedia, ["InputLanguage"] = l.From, ["OutputLanguage"] = l.To }.ToJsonString();
+            if (runningApp == "CEC" && turnLanguages is { } kept) return TurnSelector(kept);
+
             var tcs = new TaskCompletionSource<(string, string)?>(TaskCreationOptions.RunContinuationsAsynchronously);
             languages = tcs; choosingLanguages = true;
             Refresh();
@@ -613,6 +649,7 @@ public partial class RcaShell : ComponentBase
             choosingLanguages = false; Refresh();
             if (pair is not { } p) return null;
             _sourceLanguage = p.Item1;
+            if (runningApp == "CEC") { turnLanguages = p; return TurnSelector(p); }
             return MpaiJson.ToJson(BasicSelectorObject.Languages(p.Item1, p.Item2));
         });
 

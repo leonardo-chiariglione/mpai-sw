@@ -44,6 +44,7 @@ public class CecAppTests
         Assert.Equal(new[]
         {
             "start " + Module,
+            "selector",                       // the languages, chosen first
             "face", "typed 1", "selector", "advance " + Module, "answer",
             "face", "typed 2", "selector", "advance " + Module, "answer",
             "stop " + Module

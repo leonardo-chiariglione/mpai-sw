@@ -129,7 +129,7 @@ public sealed class TaxiService(HttpClient http, MInstance m)
     public async Task<string?> HireAsync(string process)
     {
         if (hiredBy.FirstOrDefault(h => h.Value == process).Key is { } already) return already;
-        foreach (var (taxi, _, _, _) in Taxis.Bays)
+        foreach (var (taxi, _, _, _) in Taxis.Bays.Reverse())      // the first of the rank is the southernmost: the taxis face south
         {
             if (hiredBy.ContainsKey(taxi) || (string?)m.Get(taxi)?.Properties["Occupancy"] == "Occupied") continue;
             var r = await svc.PerformAsync("Rights Change", Uc2.C(process, with: [Taxis.DrivePA(taxi), Uc2.Rights($"Taxi-Hire-{taxi}-{process}", "May", "Granted", Taxis.DriveID(taxi))]));

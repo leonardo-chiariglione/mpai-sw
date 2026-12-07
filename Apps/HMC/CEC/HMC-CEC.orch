@@ -28,7 +28,13 @@ on Start:
 
     acquire AvatarModel (OSD-B3O-V1.5)
 
+    # THE LANGUAGES ARE CHOSEN FIRST: what the person says is understood in the one chosen.
+    prompt "First choose the language you speak and the language of my answer."
+    acquire Languages (OSD-SEL-V1.5)
+
     loop until Stop:
+
+        prompt "Look at the camera, and speak, or type and press Enter."
 
         acquire Face (OSD-BVO-V1.5)
         acquire UserAudio (OSD-BAO-V1.5) via VAD

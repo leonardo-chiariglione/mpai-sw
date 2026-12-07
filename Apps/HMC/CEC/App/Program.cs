@@ -116,7 +116,7 @@ internal static class Program
                             }
                             lock (nextLock) next++;
                             lastMedia = "Speech";
-                            lastSpeech = Wav(heard.Data, microphoneUnit.SamplingFrequency);
+                            lastSpeech = Mpai.Aif.Api.AvatarUtterance.Wav(heard.Data, microphoneUnit.SamplingFrequency);
                             return Microphone(heard.Data, microphoneUnit.SamplingFrequency);
                         }
                     }
@@ -133,20 +133,8 @@ internal static class Program
                 // THE SELECTOR OF THE TURN: the medium the person used (text or speech) and the languages - the one the person speaks and the one of the answer.
                 .RegisterAcquire("OSD-B3O-V1.5", (bool viaVad, string? wanted, CancellationToken abandon) => Task.FromResult<string?>(Mpai.Aif.Api.AvatarUtterance.AvatarDatum("cav-avatar.glb")))
                 // THE PERSON'S PORTABLE AVATAR: the avatar's Model, the languages, and what the person said this turn (the speech, or the typed words).
-                .RegisterAcquire("PAF-PAV-V1.6", (bool viaVad, string? wanted, CancellationToken abandon) =>
-                {
-                    var person = new System.Text.Json.Nodes.JsonObject
-                    {
-                        ["Header"] = "PAF-PAV-V1.6", ["PortableAvatarID"] = "person-" + Guid.NewGuid().ToString("N")[..12],
-                        ["AvatarOrAvatarID"] = new System.Text.Json.Nodes.JsonArray(System.Text.Json.Nodes.JsonNode.Parse(Mpai.Aif.Api.AvatarUtterance.AvatarDatum("cav-avatar.glb"))),
-                        ["LanguageSelector"] = new System.Text.Json.Nodes.JsonObject { ["Header"] = "OSD-SEL-V1.5", ["Language"] = new System.Text.Json.Nodes.JsonObject { ["InputLanguage"] = from, ["OutputLanguage"] = to ?? from } }
-                    };
-                    if (lastMedia == "Text" && lastWords is not null) person["TextObject"] = System.Text.Json.Nodes.JsonNode.Parse(lastWords);
-                    if (lastMedia == "Speech" && lastSpeech is not null)
-                        person["SPOOrSPOID"] = new System.Text.Json.Nodes.JsonArray(System.Text.Json.Nodes.JsonNode.Parse(MpaiJson.ToJson(
-                            BasicSpeechObject.FromData(lastSpeech, new SpeechQualifier { SpeechQualifierID = Guid.NewGuid().ToString(), Format = new SpeechFormat { TransportFormats = new SpeechTransportFormats { FileFormat = SpeechFileFormat.Wav } } }))));
-                    return Task.FromResult<string?>(person.ToJsonString());
-                })
+                .RegisterAcquire("PAF-PAV-V1.6", (bool viaVad, string? wanted, CancellationToken abandon) => Task.FromResult<string?>(
+                    Mpai.Aif.Api.AvatarUtterance.PersonAvatar("cav-avatar.glb", from, to ?? from, lastMedia == "Text" ? lastWords : null, lastMedia == "Speech" ? lastSpeech : null)))
                 .RegisterAcquire("OSD-SEL-V1.5", (bool viaVad, string? wanted, CancellationToken abandon) =>
                     Task.FromResult<string?>(new System.Text.Json.Nodes.JsonObject { ["Header"] = "OSD-SEL-V1.5", ["InputMedia"] = lastMedia, ["InputLanguage"] = from, ["OutputLanguage"] = to ?? from }.ToJsonString()))
                 .RegisterPresent("file", async d =>
@@ -212,23 +200,5 @@ internal static class Program
     }
 
     // What the Microphone Unit heard (raw 16-bit PCM, mono) as the Basic Audio Object a microphone gives.
-    // The microphone's 16-bit mono samples as a WAV file.
-    private static byte[] Wav(byte[] pcm, int rate)
-    {
-        using var m = new MemoryStream(); using var w = new BinaryWriter(m);
-        w.Write("RIFF"u8); w.Write(36 + pcm.Length); w.Write("WAVEfmt "u8); w.Write(16); w.Write((short)1); w.Write((short)1);
-        w.Write(rate); w.Write(rate * 2); w.Write((short)2); w.Write((short)16); w.Write("data"u8); w.Write(pcm.Length); w.Write(pcm); w.Flush();
-        return m.ToArray();
-    }
-
-    private static string Microphone(byte[] pcm, int rate)
-    {
-        var qualifier = new AudioQualifier
-        {
-            AudioQualifierID = Guid.NewGuid().ToString(),
-            Formats = new AudioFormats { ContentFormat = new AudioContentFormat { RawData = new AudioRawData { SampleSpace = new Pcm { SamplingFrequency = rate, Precision = 16 } } } },
-            Attributes = new AudioAttributes { Source = "Real", Device = new AudioDevice { DeviceRole = "Capture", DeviceType = "Microphone", CaptureConfiguration = new CaptureConfiguration { ChannelCount = 1, SamplingMode = "Mono" } } }
-        };
-        return MpaiJson.ToJson(BasicAudioObject.FromData(pcm, qualifier));
-    }
+    private static string Microphone(byte[] pcm, int rate) => Mpai.Aif.Api.AvatarUtterance.MicrophoneAudio(pcm, rate);
 }

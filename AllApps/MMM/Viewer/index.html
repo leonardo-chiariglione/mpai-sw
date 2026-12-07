@@ -387,6 +387,26 @@ function armsOnTable(frame, reach, top) {
   }
   frame.updateMatrixWorld(true);
 }
+// AN A-USER KEEPS ITS ARMS OFF THE TABLE (2026-12-07: "It would be improper for them to put their arms of my desk"): sitting, the upper arms hang and the forearms come a
+// little forward, the hands over its own legs.
+function armsInLap(frame) {
+  frame.updateMatrixWorld(true);
+  const A = armBones(frame), x = axisOf(frame, 1, 0, 0);
+  for (const [u, f, h] of [[A.lu, A.lf, A.lh], [A.ru, A.rf, A.rh]]) {
+    if (!u || !f || !h || !u.userData.armDown) continue;
+    const forearm = f.userData.armRest ??= f.quaternion.clone(), flat = h.userData.handRest ??= h.quaternion.clone();
+    u.quaternion.copy(u.userData.armDown); h.quaternion.copy(flat);
+    let best = { cost: 1e9, b: 0 };
+    for (let b = -100; b <= 100; b += 4) {
+      f.quaternion.copy(forearm); swing(f, x, b); u.updateMatrixWorld(true);
+      const e = placeOf(frame, f), p = placeOf(frame, h), cost = Math.abs(p.z - e.z - 0.18) + (p.y > e.y ? 5 : 0);
+      if (cost < best.cost) best = { cost, b };
+    }
+    f.quaternion.copy(forearm); swing(f, x, best.b); u.updateMatrixWorld(true);
+    u.userData.tableQ = u.quaternion.clone(); f.userData.tableQ = f.quaternion.clone(); h.userData.tableQ = h.quaternion.clone();     // where a raised hand comes back to
+  }
+  frame.updateMatrixWorld(true);
+}
 // THE RAISED HAND (MC-3): the Persona's right arm goes straight up, the forearm and the hand as the model came. As for the arms down, nothing is assumed about the model: the upper arm is
 // turned about the Persona's front-to-back axis and the angle that points it upwards is looked for. Lowering it, the arm goes back to the table (seated) or to the side (standing).
 function handUp(g, up) {
@@ -434,6 +454,7 @@ async function persona(t) {
   root.scale.setScalar(1.7 / h); root.updateMatrixWorld(true);
   box.setFromObject(root, true); root.position.y -= box.min.y;
   const g = new THREE.Group(); g.add(root);
+  g.userData.aUser = /Military_/.test(file);                              // the A-Users' Personae (the military ones)
   const bone = re => { let b = null; root.traverse(o => { if (o.isBone && re.test(o.name)) b = o; }); return b; };
   g.userData.legs = { lt: bone(/L.?Thigh$/i), rt: bone(/R.?Thigh$/i), lc: bone(/L.?Calf$/i), rc: bone(/R.?Calf$/i), lf: bone(/L.?Foot$/i), rf: bone(/R.?Foot$/i) };
   const l = label(t.ID); l.position.set(0, 1.95, 0); g.add(l); g.userData.label = l;
@@ -459,6 +480,7 @@ function sitPose(g, on) {
     c.rotateZ(Math.PI / 2); g.updateMatrixWorld(true);
     if (f && here(f).y > here(c).y - 0.15) { c.rotateZ(-Math.PI); g.updateMatrixWorld(true); }            // the foot below the knee
   }
+  if (g.userData.aUser) { try { armsInLap(g); } catch (e) { console.warn('arms', e); } return; }
   try { armsOnTable(g, TABLE_REACH, 0.78 - (0.05 - SIT_DROP)); } catch (e) { console.warn('arms', e); }                                         // the hands on the table (its top 0.78 m high; the Persona is lowered by SIT_DROP)
 }
 
@@ -943,11 +965,19 @@ function aUserPanel(a = null) {
     <div style="display:flex;gap:6px"><input class="auText" placeholder="Tell ${esc(a ? a.Name : 'it')} what to do" style="flex:1;min-width:0;padding:5px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit">
     <button class="auSend" style="cursor:pointer;padding:0 10px;border-radius:6px">Send</button><button class="auTalk" style="cursor:pointer;padding:0 10px;border-radius:6px;touch-action:none;user-select:none" hidden>Hold to speak</button></div></div>`;
   aUserPanelsColumn().appendChild(p);
+  let heardBefore = false;
   const $p = s => p.querySelector(s), logEl = $p('.auLog');
   for (const ev of ['keydown', 'keyup', 'keypress']) p.addEventListener(ev, e => e.stopPropagation());     // the keys typed here do not walk the H-User's Persona
   $p('.auHide').onclick = () => { const b = $p('.auBody'); b.hidden = !b.hidden; $p('.auHide').textContent = b.hidden ? '+' : '-'; };
   const send = async () => { const t = $p('.auText').value.trim(); if (!t) return; $p('.auText').value = ''; await fetch('auser/command' + qs, { method: 'POST', headers: auth, body: t }); poll(); };
-  $p('.auSend').onclick = send; $p('.auText').onkeydown = e => { if (e.key === 'Enter') send(); };
+  // THE PAST COMMANDS (2026-12-07): up and down arrows bring them back into the box, to be read, changed or sent again.
+  const commands = []; let at = 0;
+  $p('.auSend').onclick = send; $p('.auText').onkeydown = e => {
+    if (e.key === 'Enter') send();
+    else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && commands.length) {
+      e.preventDefault(); at = Math.max(0, Math.min(commands.length, at + (e.key === 'ArrowUp' ? -1 : 1))); $p('.auText').value = commands[at] ?? '';
+    }
+  };
   let rec = null, speechOn = false;
   $p('.auTalk').onpointerdown = async e => { e.preventDefault(); $p('.auTalk').setPointerCapture(e.pointerId); $p('.auTalk').textContent = 'Listening...'; try { rec = await MpaiUnits.microphone.record(); } catch { rec = null; $p('.auTalk').textContent = 'No microphone'; } };
   const release = async () => {
@@ -974,12 +1004,13 @@ function aUserPanel(a = null) {
     speechOn = !!r.speech; setMode(aUserMode(a?.User ?? 'A'));
     for (const e of r.entries) {
       since = Math.max(since, e.n);
-      const d = document.createElement('div'); d.innerHTML = `<span style="color:var(--muted);font-size:12px">${esc(e.time)}</span> <b>${esc(e.who)}:</b> ${esc(e.text)}`;
-      logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+      // THE WINDOW SHOWS THE RESPONSE TO THE LAST COMMAND (2026-12-07), and nothing before one is given; the commands themselves are brought back with the arrows.
+      if (e.who === 'You') { commands.push(e.text); at = commands.length; logEl.textContent = ''; } else if (commands.length) logEl.textContent = e.text;
+      if (client.oneWindow && heardBefore && e.who !== 'You' && deskTo === (a?.User ?? '')) deskShows(a?.Name ?? 'A-User', e.text);
       if (e.speech && aUserMode(a?.User ?? 'A') !== 'text') fetch('auser/speech/' + encodeURIComponent(e.speech) + qs, { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) new Audio(URL.createObjectURL(b)).play().catch(() => { }); });
     }
   };
-  poll(); setInterval(poll, 1500);
+  poll().then(() => heardBefore = true); setInterval(poll, 1500);
   return aUserPanels[key] = { setMode, element: p };
 }
 
@@ -1115,26 +1146,39 @@ async function myMmmLife(info) {
     const problems = await seatAUsersAtDesk();
     client.notice = problems.length ? problems.join(' ') : 'You are at your desk, in the studio, with your A-Users in front of you. Tell the desk how you talk to them and where they go.';
   }
-  for (const a of await aUsersOfMine()) aUserPanel(a);
+  client.oneWindow = true;
+  aUserPanelsColumn().style.display = 'none';              // also those made at the entry
   deskPanel();
+  for (const a of await aUsersOfMine()) aUserPanel(a);
+}
+// ONE COMMAND WINDOW (2026-12-07): a sentence that begins with a name is for that A-User, one that begins with "MMM" is for the M-Instance. The window shows the response to the
+// last command, and nothing before one is given; the up and down arrows bring the commands back.
+let deskTo = null;                                           // the A-User the last command was for: its answer is what the window shows
+function deskShows(who, text, colour) {
+  const log = document.getElementById('dkLog'); if (!log) return;
+  log.textContent = who ? `${who}: ${text}` : text; log.style.color = colour ?? '';
 }
 function deskPanel() {
   if (document.getElementById('deskPanel')) return;
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const p = document.createElement('div'); p.id = 'deskPanel';
   Object.assign(p.style, { position: 'fixed', left: '10px', top: '10px', zIndex: 26, width: 'min(420px, calc(100vw - 20px))', background: 'rgba(30,26,18,.92)', border: '1px solid #8a7a50', borderRadius: '10px', padding: '8px 10px', fontSize: '14px', boxSizing: 'border-box' });
-  p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>Your desk</b><button id="dkHide" style="cursor:pointer;padding:0 8px;border-radius:6px">-</button></div>
-    <div id="dkBody"><div id="dkLog" style="max-height:160px;overflow:auto;margin:6px 0;display:flex;flex-direction:column;gap:3px"><div style="color:var(--muted)">For example: I talk to Leo in text - Leo, sit down in the living room - Anna, sit down in the studio looking at me.</div></div>
-    <div style="display:flex;gap:6px"><input id="dkText" placeholder="Write here, or hold to speak" style="flex:1;min-width:0;padding:5px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit">
+  p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>Your commands</b><button id="dkHide" style="cursor:pointer;padding:0 8px;border-radius:6px">-</button></div>
+    <div id="dkBody"><div id="dkLog" style="max-height:160px;overflow:auto;margin:6px 0"></div>
+    <div style="display:flex;gap:6px"><input id="dkText" placeholder="Leo, ... - Anna, ... - MMM, take me to my studio" style="flex:1;min-width:0;padding:5px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit">
     <button id="dkSend" style="cursor:pointer;padding:0 10px;border-radius:6px">Send</button><button id="dkTalk" style="cursor:pointer;padding:0 10px;border-radius:6px;touch-action:none;user-select:none">Hold to speak</button></div></div>`;
   document.body.appendChild(p);
   const $p = s => p.querySelector(s), logEl = $p('#dkLog');
   for (const ev of ['keydown', 'keyup', 'keypress']) p.addEventListener(ev, e => e.stopPropagation());
   $p('#dkHide').onclick = () => { const b = $p('#dkBody'); b.hidden = !b.hidden; $p('#dkHide').textContent = b.hidden ? '+' : '-'; };
-  const say = (who, text, colour) => { const d = document.createElement('div'); d.innerHTML = `<b>${esc(who)}:</b> ${esc(text)}`; if (colour) d.style.color = colour; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; };
-  const handle = async text => { if (!text) return; say('You', text); const r = await deskUnderstand(text); say('Desk', r.text, r.ok ? '#9fd28c' : '#f8b'); };
+  const say = (who, text, colour) => deskShows(who === 'Desk' ? '' : who, text, colour);
+  const past = []; let at = 0;
+  const handle = async text => { if (!text) return; past.push(text); at = past.length; deskTo = null; deskShows('', ''); const r = await deskUnderstand(text); if (r.text) deskShows('', r.text, r.ok ? '#9fd28c' : '#f8b'); };
   const send = () => { const t = $p('#dkText').value.trim(); $p('#dkText').value = ''; handle(t); };
-  $p('#dkSend').onclick = send; $p('#dkText').onkeydown = e => { if (e.key === 'Enter') send(); };
+  $p('#dkSend').onclick = send; $p('#dkText').onkeydown = e => {
+    if (e.key === 'Enter') send();
+    else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && past.length) { e.preventDefault(); at = Math.max(0, Math.min(past.length, at + (e.key === 'ArrowUp' ? -1 : 1))); $p('#dkText').value = past[at] ?? ''; }
+  };
   $p('#dkTalk').hidden = !MpaiUnits.microphone.available();
   let rec = null;
   $p('#dkTalk').onpointerdown = async e => { e.preventDefault(); $p('#dkTalk').setPointerCapture(e.pointerId); $p('#dkTalk').textContent = 'Listening...'; try { rec = await MpaiUnits.microphone.record(); } catch { rec = null; $p('#dkTalk').textContent = 'No microphone'; } };
@@ -1147,6 +1191,25 @@ function deskPanel() {
   };
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $p('#dkTalk').addEventListener(ev, release);
 }
+// "MMM, take me to my studio / the living room / the entrance hall / the Square".
+async function takeMe(wanted) {
+  if (/\bsquare\b|\bout\b/.test(wanted)) { await document.getElementById('outBtn').onclick(); return { ok: client.loc === 'MVS', text: client.notice }; }
+  const room = LIFE.rooms.find(r => r.words.some(w => new RegExp('\\b' + w + '\\b').test(wanted)));
+  if (!room || !lifeRoom(room.id)) return { ok: false, text: 'Where? Say for example: MMM, take me to my studio - the living room - the entrance hall - the Square.' };
+  for (const d of doors.filter(d => d.id.startsWith('Apt-'))) await setDoor(d, true);
+  if (client.seated) await standUp();
+  client.path = null; marker.visible = false;
+  const lr = lifeRoom(room.id), desk = lifeSeat(LIFE.desk);
+  if (desk.room === room.id) {                                  // the studio: at the desk
+    const mv = await sitAt(client.name, client.persona, client.loc, desk, desk.yaw, client.token);
+    if (mv.http === 200) Object.assign(client, { loc: desk.seat, at: desk.room, ox: desk.x, oy: desk.y, x: desk.x, y: desk.y, yaw: desk.yaw, seated: true, sent: '' });
+    return mv.http === 200 ? { ok: true, text: 'You are at your desk, in the studio.' } : { ok: false, text: `You could not be taken there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  }
+  const x = lr.b.x + lr.r.x, y = lr.b.y + lr.r.y;
+  const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: room.id, With: [spatial('SA-' + client.name + '-' + room.id, 0, 0, client.yaw)] });
+  if (mv.http === 200) Object.assign(client, { loc: room.id, at: room.id, ox: x, oy: y, x, y, seated: false, sent: '' });
+  return mv.http === 200 ? { ok: true, text: `You are in the ${lr.r.name.toLowerCase()}.` } : { ok: false, text: `You could not be taken there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+}
 // WHAT THE DESK UNDERSTANDS: { ok, text } - text is what it says back.
 async function deskUnderstand(said) {
   const t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
@@ -1154,6 +1217,9 @@ async function deskUnderstand(said) {
   const aUsers = await aUsersOfMine();
   const named = n => aUsers.find(a => a.Name.toLowerCase() === n.toLowerCase());
   const names = aUsers.map(a => a.Name).join(', ') || 'none yet - register them in the Manager Console';
+  // "MMM, take me to my studio": the M-Instance is asked to move the User's own Persona
+  const mine = low.match(/^mmm\b[,:]?\s*(.+)$/);
+  if (mine) return takeMe(mine[1]);
   // "I talk to Leo in text", "I'll speak with Anna by voice"
   let m = low.match(/^i(?: will|'ll)? (?:talk|speak|write|chat) (?:to|with) (\w+)(?: (?:in|by|with|using|through))? (text|writing|written|voice|speech|speaking|spoken)$/);
   if (m) {
@@ -1163,8 +1229,9 @@ async function deskUnderstand(said) {
     aUserPanel(a).setMode(mode);
     return { ok: true, text: mode === 'text' ? `You talk to ${a.Name} in text: you write, and ${a.Name} answers in writing.` : `You talk to ${a.Name} in voice: you hold to speak, and ${a.Name} answers aloud.` };
   }
-  // "<Name>, <what to do>"
+  // "<Name>, <what to do>"; and without the comma, when the first word is the name of an A-User (2026-12-07: "Leo come and sit on the Living room's sofa" did nothing)
   m = t.match(/^(\w+)\s*[,:]\s*(.+)$/);
+  if (!m) { const bare = t.match(/^(\w+) (.+)$/); if (bare && named(bare[1])) m = bare; }
   if (m) {
     const a = named(m[1]); if (!a) return { ok: false, text: `I do not know an A-User called ${m[1]}. Your A-Users: ${names}.` };
     const rest = m[2].toLowerCase();
@@ -1192,8 +1259,9 @@ async function deskUnderstand(said) {
     }
     if (!a.Location) return { ok: false, text: `${a.Name} is not in the apartment yet. Say first where ${a.Name} sits, for example: ${a.Name}, sit down in the living room.` };
     // anything else is for the A-User itself, which decides how to do it
+    deskTo = a.User; aUserPanel(a);
     await fetch('auser/command?a=' + encodeURIComponent(a.User), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: m[2] });
-    return { ok: true, text: `Told ${a.Name}: "${m[2]}". ${a.Name} answers in its panel.` };
+    return { ok: true, text: '' };                              // what the window shows is the A-User's answer
   }
   return { ok: false, text: `I did not understand "${said}". At the desk you can say: I talk to Leo in text - Leo, sit down in the living room - Anna, sit down in the studio looking at me. Your A-Users: ${names}.` };
 }
@@ -2033,9 +2101,9 @@ function startTaxi() {
   // FROM THALIA'S CAV ENTRY (2026-11-28, M3329): the address says go=taxi - the Persona is taken to the taxi rank, beside the first bay, facing the taxi (an MM-Move on the Square).
   if (new URLSearchParams(location.search).get('go') === 'taxi' && !client.atRank && client.loc === 'MVS' && W?.city?.taxiRank?.bays?.length) {
     client.atRank = true;
-    // beside a taxi waiting at its bay (a taxi a driver has taken out is not there), the first bay if none is seen yet
+    // beside the FIRST taxi of the rank (2026-12-07): they face south, so the first is the southernmost waiting at its bay (a taxi a driver has taken out is not there)
     const bays = W.city.taxiRank.bays, at = (b, i) => { const t = drawn.get(`Taxi-${i + 1}`)?.target; return t && Math.hypot(t.x - b.x, -t.z - b.y) < 1.5; };
-    const bay = bays.find(at) ?? bays[0];
+    const bay = bays.map((b, i) => [b, i]).reverse().find(([b, i]) => at(b, i))?.[0] ?? bays[bays.length - 1];
     // A FREE PLACE ON THE PAVEMENT (2026-11-28: the author's Persona was put 44 cm behind another one standing at the rank): beside the bay, or the nearest place along the
     // pavement where no other Persona stands within a metre
     const others = [...drawn.entries()].filter(([id, d]) => d.shape === 'persona' && id !== client.persona).map(([, d]) => d.target).filter(Boolean);
@@ -2527,6 +2595,13 @@ function buildGrid() {       // the cells a Persona cannot stand in: the walls a
     const i0 = Math.max(0, Math.floor((r[0] - R - x0) / CELL)), i1 = Math.min(nx - 1, Math.floor((r[2] + R - x0) / CELL));
     const j0 = Math.max(0, Math.floor((r[1] - R - y0) / CELL)), j1 = Math.min(ny - 1, Math.floor((r[3] + R - y0) / CELL));
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) cells[j * nx + i] = 1;
+  }
+  // THE DOORWAYS STAY OPEN TO THE PLAN (2026-12-07, "I want to leave my studio but the door stays closed"): the margin of the two jambs of a 1.2 m door met in the middle, so no
+  // way through it was ever found and a click did nothing. Along the middle of each door, from one side of the wall to the other, the cells are free.
+  for (const d of doors) for (let t = -1.0; t <= 1.0; t += CELL / 4) for (const k of [-0.12, 0, 0.12]) {
+    const x = d.axis === 'x' ? d.x + t : d.x + k, y = d.axis === 'x' ? d.y + k : d.y + t;
+    const i = Math.floor((x - x0) / CELL), j = Math.floor((y - y0) / CELL);
+    if (i >= 0 && j >= 0 && i < nx && j < ny) cells[j * nx + i] = 0;
   }
   return { x0, y0, nx, ny, cells, CELL, key: b.join() };
 }
