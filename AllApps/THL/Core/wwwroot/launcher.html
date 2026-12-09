@@ -354,8 +354,17 @@ $('#myCommand').onkeydown = e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const t = box.value.trim(); if (t) { sendCommand(t); box.select(); } }
   else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && past.length) { e.preventDefault(); pastAt = Math.max(0, Math.min(past.length - 1, pastAt + (e.key === 'ArrowUp' ? -1 : 1))); box.value = past[pastAt]; }
 };
+// "Thalia, start a meeting" (2026-12-09, the user: one entry, everything by command): the form of the meeting is the one the MMM Conference App had; its answer is said in the Response
+async function startMeetingByCommand() {
+  const where = 'mas', given = await meetingForm(where);
+  if (!given) { $('#answered').textContent = 'Thalia: the meeting was not started.'; return; }
+  const r = await fetch(`/api/run/${where}/TEC`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(given) });
+  if (r.status === 409) { const j = await r.json().catch(() => ({})); $('#answered').textContent = 'Thalia: ' + (j.error || 'a conference is already running.'); return; }
+  $('#answered').textContent = r.ok ? 'Thalia: the meeting is being created (the world takes a few minutes). When it is ready, say: Thalia, take me to the meeting.' : 'Thalia: the meeting could not be started.';
+}
 addEventListener('message', e => {
   if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;
+  if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand();
   if (e.data?.type === 'mmm-answer') $('#answered').textContent = e.data.text;
   if (e.data?.type === 'mmm-heard') { heardIs(e.data.text); $('#answered').textContent = '...'; }
 });
@@ -530,8 +539,8 @@ const FUNCTIONS = [
     [['Apps', () => goView('apps')], ['Running', () => goView('running')], ['Devices', () => goView('devices')]]],
   ['Register an AIM', 'Become an Implementer in the MPAI Store, then offer your AIM (its L3) there, signed with your key, so that Modules and Apps can use it.', 'available',
     [['Open the Store registration page', () => openRegistration()]]],
-  ['CAV - take a taxi', 'Go to the taxi rank of the Metaverse Square in the MMM: your Persona stands beside a taxi. Press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where you want to go, and ride.', 'available',
-    [['To the taxi rank', () => toTaxi()]]],
+  ['My MMM Life', 'Enter the MMM, where you were last. From there, by command: Thalia, take me to my studio - to the taxi rank (press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where to go) - to the meeting.', 'available',
+    [['My MMM Life', () => toLife()]]],
   ['Make your own Module', 'Combine Basic and Composite AIMs into a Composite AIM that does not exist yet, and submit it.', 'coming']
 ];
 function goFind(place) { scope = place; view = 'apps'; storeDrawn = false; devicesDrawn = false; settingsDrawn = false; aboutDrawn = false; save(); $('#q').focus(); }
@@ -544,8 +553,8 @@ async function openRegistration() {          // the Store starts when it is firs
 const REMOTE_FUNCTIONS = [
   ['Use the Apps of MPAI as a Service', 'The Apps run on the machine of MPAI; the microphone, the camera and the screen they use are yours, the ones chosen in Devices. Run an App, stop it when you have finished.', 'available',
     [['Apps', () => goView('apps')], ['Running', () => goView('running')], ['Devices', () => goView('devices')]]],
-  ['CAV - take a taxi', 'Go to the taxi rank of the Metaverse Square in the MMM: your Persona stands beside a taxi. Press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where you want to go, and ride.', 'available',
-    [['To the taxi rank', () => toTaxi()]]],
+  ['My MMM Life', 'Enter the MMM, where you were last. From there, by command: Thalia, take me to my studio - to the taxi rank (press Taxi, pay the fare of 5 MV$ from your Wallet, tell the CAV where to go) - to the meeting.', 'available',
+    [['My MMM Life', () => toLife()]]],
   ['Join the conference', 'Take part in the Avatar-Based Videoconference the organiser has opened: you sit at a round table as an avatar, with the name you registered with Thalia, and see the minutes. At the end you can download them.', 'available',
     [['Join the conference', () => joinConference()]]]
 ];
@@ -1323,14 +1332,6 @@ async function enterNow() {
   const r = await (await fetch('/api/mmm/enter?launch=1', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (!r.ok && /address/i.test(r.text || '') && !isRemote()) askMmmAddress(enterNow);
 }
-// THE CAV ENTRY (2026-11-28, M3329): Thalia enters the MMM for the person, as it does at registration, and the world opens with the Persona taken to the taxi rank (go=taxi).
-// The present CAV App, which drives in a simulation on this machine, is not started from Thalia.
-async function toTaxi() {
-  if (catalogue?.web) return toLife('taxi');
-  const r = await (await fetch('/api/mmm/enter?launch=1&go=taxi', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
-  if (!r.ok && /address/i.test(r.text || '') && !isRemote()) { askMmmAddress(toTaxi); return; }
-  if (!r.ok) alert(r.text || 'The MMM world does not answer.');
-}
 // MY MMM LIFE (2026-12-01): Thalia enters the MMM for the person, and the world opens with the Persona seated at its desk in the studio of its apartment (go=life).
 async function toLife(go = 'life') {
   // IN THALIA, not in a window of its own (2026-12-07): her environment stays around the world. The taxi rank (go=taxi) is the same world, entered elsewhere, and stays in Thalia too
@@ -1498,7 +1499,6 @@ function row(id, where, entry) {
   go.onclick = async () => {
     if (showable) { stage(id, where); return; }      // already running: the stage shows it again
     // THE CAV (2026-11-28, the author: "under MPAI as a Service there is no CAV - take a taxi"): its client is the MMM world of the User's Account, opened at the taxi rank
-    if (id === 'CAO') { toTaxi(); return; }
     // MY MMM LIFE (2026-12-01): its client is the MMM world of the User's Account, opened with the Persona seated at its desk, in the studio of its apartment (go=life)
     if (id === 'LIFE') { toLife(); return; }
     // THE AVATAR VIDEOCONFERENCE APP (VCA, 2026-11-30: one App that includes VCT and VCR): its client is the page of the organiser's Avatar Videoconference Server, opened with the name registered with Thalia

@@ -1402,6 +1402,11 @@ async function deskUnderstand(said) {
       return { ok: true, text: mode === 'voice' ? `Thalia: very well, you talk to ${a.Name} in voice, and ${a.Name} answers aloud.` : `Thalia: very well, you write to ${a.Name}, and ${a.Name} answers in writing.` };
     }
     if (/\b(take|bring|seat|sit) me\b/.test(asked) && /\b(desk|studio|study|office|living|lounge|hall|entrance|square|taxi|rank|proving|meeting)\b/.test(asked)) return takeMe(asked);
+    // "Thalia, start a meeting": the form is Thalia's (who is invited, how long, spoken or written); inside her environment only
+    if (/\b(start|begin|convene|call|open|organi[sz]e|create|set up|new)\b.*\b(meeting|conference)\b/.test(asked)) {
+      if (!inThalia) return { ok: false, text: 'Thalia: a meeting is started from Thalia, where the form is.' };
+      tellThalia({ type: 'mmm-start-meeting' }); return { ok: true, text: 'Thalia: the form of the meeting is opening.' };
+    }
     return thaliaSays(m[2], aUsers);                              // anything else: a dialogue with her
   }
   // THE H-USER BY ITS NAME (2026-12-09, the user): "Pete, go to my studio and sit there" - the person's own User, named at registration, is told where to go; the same as asking Thalia to take it

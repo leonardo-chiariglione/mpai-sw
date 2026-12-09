@@ -2725,3 +2725,6 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 ## 2026-12-09 (later) - commands by name, no per-A-User windows, taxi in Thalia
 - Every command begins with the name of who it is for and a comma; the H-User answers to its own name ("Pete, go to my studio and sit there"). The Anna/Leo windows at the bottom left are gone: one commands window (or Thalia right pane: My Command and The Response) for all.
 - The taxi rank now runs inside Thalia (web), as My MMM Life, so the right pane is present in every App. World page and Thalia page exchange messages by the parent origin (localhost:5110 / 127.0.0.1:7099).
+
+## 2026-12-09 (night) - one entry: My MMM Life; taxi and meeting by command
+- The CAV taxi and MMM Conference (TEC) entries left Thalia's menus; My MMM Life is shown to everybody (non-Managers enter the world as it is, no desk). The world always starts whole (ASR and summaries). "Thalia, start a meeting" opens the meeting form in Thalia (launcher startMeetingByCommand -> /api/run/mas/TEC). Taxi/studio/meeting by "Thalia, take me to ...". Not yet seen running: the meeting creation from the command.
