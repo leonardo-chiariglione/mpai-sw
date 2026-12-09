@@ -8,7 +8,7 @@ namespace Mpai.Aif.Tests;
 // Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch with the interpreter of the User Agent: the workflow starts the A-User Module and binds the agent's devices to its boundary;
 // until then the agent started the Module and read its Ports itself. In process: the door M-Instance (DoorUseCase.Setup) and its MMM-API, an agent for the Host with a
 // language model of the test and the silent voice; the human commands "when the bell rings, open the door", the Visitor rings, and the door opens.
-[Trait("Group", "Fast")]
+[Trait("Group", "Fast"), Collection("AUserHost")]
 public class AUserAgentWorkflowTests
 {
     // The model of the test: the Condition of the command first; when it holds, open the door from the Doorway and say welcome.
@@ -79,6 +79,23 @@ public class AUserAgentWorkflowTests
             // every reply of the A-User can be heard
             foreach (var reply in agent.Since(0).Where(e => e.Who == "A-User").Take(3))
                 Assert.True(agent.SpeechOf(reply.Speech ?? "") is { Length: > 44 }, "no speech for: " + reply.Text);
+
+            // ONE ORDER AT A TIME (2026-12-08): a second order given at once waits for the first, and is then given; "stop" drops what waits.
+            await Task.Delay(8000);
+            var from = agent.Since(0).Count();
+            await agent.CommandAsync("Open the door.");
+            await agent.CommandAsync("Say welcome.");
+            Assert.Contains(agent.Since(0).Skip(from), e => e.Text == "I am still on your last order; this one comes next.");
+            await agent.CommandAsync("Stop.");
+            Assert.Contains(agent.Since(0).Skip(from), e => e.Text == "I have stopped.");
+
+            // AFTER "STOP" nothing of the old order comes, and the next order is carried out by the fresh Module.
+            var stopped = agent.Since(0).Count();
+            await Task.Delay(8000);
+            Assert.DoesNotContain(agent.Since(0).Skip(stopped), e => e.Who == "A-User" && e.Text != "I am ready: tell me what to do.");
+            await agent.CommandAsync("When the bell rings, open the door and say welcome.");
+            for (var i = 0; i < 100 && !agent.Since(0).Skip(stopped).Any(e => e.Text.Contains("bell rings", StringComparison.Ordinal) && e.Who == "A-User"); i++) await Task.Delay(200);
+            Assert.Contains(agent.Since(0).Skip(stopped), e => e.Who == "A-User" && e.Text.Contains("bell rings", StringComparison.Ordinal));
         }
         finally { agent.Stop(); await Task.Delay(500); }
     }

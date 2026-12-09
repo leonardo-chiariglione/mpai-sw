@@ -441,6 +441,16 @@ internal static class Program
         try { mailbox = SmtpMailSender.Load(mailFile); }
         catch (Exception e) { Console.WriteLine($"  Mail:          {mailFile} cannot be used ({e.Message})"); }
         IMailSender sender = mailbox is not null ? mailbox : new OutboxMailSender(Path.Combine(accountsRoot, "outbox"));
+        // THE MMM CONFERENCE (N-72, phase 3 2026-12-09): made by the shared component of this machine when the repository with Run-Meeting.ps1 is here; otherwise asked of the desktop's Thalia over loopback.
+        var repositoryRoot = config.RepositoryRoot is { Length: > 0 } rr ? rr : config.AppDirectory is { Length: > 0 } ad ? Path.GetDirectoryName(Path.GetFullPath(ad).TrimEnd('\\', '/')) : null;
+        var componentHere = repositoryRoot is not null && File.Exists(Path.Combine(repositoryRoot, "AllApps", "MMM", "Run", "Run-Meeting.ps1"));
+        IConferenceDesk conferenceDesk = componentHere
+            ? new ComponentConferenceDesk(new Mpai.Mmm.Conference.ScriptConferenceService(new Mpai.Mmm.Conference.ScriptConferenceOptions
+              {
+                  Root = repositoryRoot!, DataFolder = Path.Combine(accountsRoot, "conference"),
+                  SettingsFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MMM", "MI1-world", "meeting-settings.json")
+              }))
+            : new LoopbackThaliaDesk(LoopbackThaliaDesk.DefaultLinkFile);
         var server = new MasServer(
             runner,
             PortDataCodecs.Default(),
@@ -460,12 +470,12 @@ internal static class Program
             AllowedEmailsFile = config.AllowedEmailsFile,
             Mmm       = new MmmDoor(config.MmmLinkFile is { Length: > 0 } link ? link : MmmDoor.DefaultLinkFile, config.MmmAddress),
             // THE MMM CONFERENCE OF THE DISTRIBUTED THALIA (N-72): handed to the Thalia of this machine over loopback; the invitations sent by the same mailbox, replies to the chair
-            Conference = new ConferenceRelay(new LoopbackThaliaDesk(LoopbackThaliaDesk.DefaultLinkFile), sender, mailbox is not null),
+            Conference = new ConferenceRelay(conferenceDesk, sender, mailbox is not null),
             // WHAT IS DONE IN A PERSON'S NAME (N-74): the session of an App's run recorded; required only where the configuration says so (the participants' package sends none)
             RequireSession = config.RequireSession
         };
         Console.WriteLine(config.RequireSession ? "  Sessions:      an App runs only for a person signed in (RequireSession)" : "  Sessions:      an App's run records the person signed in, if any (RequireSession is false)");
-        Console.WriteLine($"  Conference:    asked of this machine's Thalia ({LoopbackThaliaDesk.DefaultLinkFile})");
+        Console.WriteLine(componentHere ? $"  Conference:    made by the conference component of this machine ({repositoryRoot})" : $"  Conference:    asked of this machine's Thalia ({LoopbackThaliaDesk.DefaultLinkFile})");
         Console.WriteLine($"  Accounts:      {accountsRoot} (over https only)");
         Console.WriteLine(mailbox is not null
             ? $"  Mail:          the codes are sent from {mailbox.From} through {mailbox.Host}:{mailbox.Port}"

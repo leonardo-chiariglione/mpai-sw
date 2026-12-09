@@ -1,9 +1,11 @@
 { "$id":                    "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json",
   "$schema":                "https://json-schema.org/draft/2020-12/schema",
   "title":                  "Spatial Qualifier V1.5",
-  "description":            "Qualifier stating the conventions by which the numbers of a Spatial Attitude, of Spatial Data and of Pointing Data are to be read: the representation, the reference frame, the axes and their handedness, the units and the order of the rotations. It states what the data cannot state, and it does not change them. When the Qualifier is absent, the default conventions of the Data Type apply. For Position, Orientation and Spatial Attitude (OSD) they are those of ISO 8855: a right-handed East-North-Up frame; body axes X forward, Y left, Z up; Euler angles (α, β, γ) = (yaw, pitch, roll), intrinsic rotations about Z, Y′, X″, positive by the right-hand rule; degrees and metres; a quaternion (w, x, y, z). A Data Type with no stated default does not state its conventions. A Qualifier carried by a Data Type that contains another (a Path of Points of View, a Spatial Attitude with its Position and Orientation) applies to what it contains, unless the contained Data Type carries its own.",
+  "description":            "Qualifier stating the conventions by which the numbers of a Spatial Attitude, of Spatial Data and of Pointing Data are to be read: the representation, the reference frame, the axes and their handedness, the units and the order of the rotations. It states what the data cannot state, and it does not change them. When the Qualifier is absent, the default conventions of the Data Type apply. For Position, Orientation and Spatial Attitude (OSD) they are those of ISO 8855: a right-handed East-North-Up frame; body axes X forward, Y left, Z up; Euler angles (α, β, γ) = (yaw, pitch, roll), intrinsic rotations about Z, Y′, X″, positive by the right-hand rule; degrees and metres; there is no default for a quaternion. A Data Type with no stated default does not state its conventions. A Qualifier carried by a Data Type that contains another (a Path of Points of View, a Spatial Attitude with its Position and Orientation) applies to what it contains, unless the contained Data Type carries its own. When the OrientationFormat is Quaternion, Quaternion.Order and Quaternion.Convention shall be stated: there is no default for them. Unless RotationDirection states otherwise, an orientation is the rotation that takes a vector from the body axes to the frame axes.",
   "type":                   "object",
   "required":               [ "Header", "SpatialQualifierID", "SubTypes", "Formats", "Attributes" ],
+  "allOf":                  [ { "if":   { "required": [ "Formats" ], "properties": { "Formats": { "required": [ "OrientationFormat" ], "properties": { "OrientationFormat": { "const": "Quaternion" } } } } },
+                                "then": { "required": [ "Attributes" ], "properties": { "Attributes": { "required": [ "Quaternion" ], "properties": { "Quaternion": { "required": [ "Order", "Convention" ] } } } } } } ],
   "additionalProperties":   false,
   "properties":             {
 
@@ -19,7 +21,7 @@
     "Formats":              { "type": "object", "additionalProperties": false, "properties": {
       "PositionFormat":     { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/types/CoordinateTypes.json",
                               "description": "How a position is expressed." },
-      "OrientationFormat":  { "type": "string", "enum": [ "EulerAngles", "Quaternion" ], "description": "How an orientation is expressed: three Euler angles, or a quaternion (four numbers, which has no gimbal lock)." } } },
+      "OrientationFormat":  { "type": "string", "enum": [ "EulerAngles", "Quaternion" ], "description": "How an orientation is expressed: three Euler angles (three numbers), or a quaternion (four numbers, which has no gimbal lock). The number of the values of the orientation shall agree with it. If Quaternion, Attributes.Quaternion.Order and Attributes.Quaternion.Convention are required." } } },
 
     "Attributes":           { "type": "object", "additionalProperties": false, "properties": {
 
@@ -31,6 +33,7 @@
                             { "type": "number", "exclusiveMinimum": -180, "maximum": 180, "description": "Longitude, degrees." },
                             { "type": "number",                                            "description": "Height, metres, as the HeightReference of Geodetic says (Ellipsoidal when absent). When absent, the height is not stated." } ],
                               "description": "The origin as a geodetic point, in the Datum of Geodetic (WGS84 when absent)." },
+        "NorthAxis":        { "$ref": "#/$defs/Axis", "description": "The axis of this frame that points to geographic north. If absent, it is +Y for an East-North-Up frame (the default of ISO 8855); a frame whose axes are not those of the default and that does not state it does not state where north is." },
         "OriginObjectID":   { "type": "string", "description": "The origin is the Position of the Object with this identifier: a frame attached to that Object, whose axes are the body axes of the Object." },
         "EPSG":             { "type": "string", "pattern": "^EPSG:[0-9]+$", "description": "A registered coordinate reference system, e.g. EPSG:4978 (the Earth-fixed WGS 84 frame): its origin and axes are those of the registry entry." } },
                               "allOf": [ { "not": { "required": [ "OriginGeodetic", "OriginObjectID" ] } }, { "not": { "required": [ "OriginGeodetic", "EPSG" ] } }, { "not": { "required": [ "OriginObjectID", "EPSG" ] } } ],
@@ -42,6 +45,7 @@
       "LengthUnit":         { "type": "string", "enum": [ "m", "cm", "mm", "km", "pixel" ] },
       "AngleUnit":          { "type": "string", "enum": [ "degree", "radian" ] },
       "PositiveRotation":   { "type": "string", "enum": [ "Anticlockwise", "Clockwise" ], "description": "Sense of a positive rotation about an axis, seen looking against the axis." },
+      "RotationDirection":  { "type": "string", "enum": [ "BodyToFrame", "FrameToBody" ], "description": "What the orientation maps. BodyToFrame: the rotation takes a vector expressed in the body axes to the same vector in the axes of the reference frame. FrameToBody: the inverse rotation. If absent, BodyToFrame." },
 
       "Euler":              { "type": "object", "additionalProperties": false, "properties": {
         "Order":            { "type": "string", "enum": [ "XYZ", "XZY", "YXZ", "YZX", "ZXY", "ZYX", "XYX", "XZX", "YXY", "YZY", "ZXZ", "ZYZ" ],

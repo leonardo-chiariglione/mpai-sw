@@ -113,3 +113,9 @@ body.lady-in-pane .npr .paper { flex:1 1 0; width:100%; }
 .rca .pictures th, .rca .pictures td { text-align:left; padding:2px 10px 2px 0; border-bottom:1px solid #ccc; }
 .rca .pictures button { font:14px "Segoe UI", system-ui, sans-serif; margin:0 6px 0 0; padding:2px 12px; border:1px solid #000; border-radius:7px; background:#fff; color:#000; cursor:pointer; }
 .rca .pictures button:hover { background:#0033b3; color:#fff; }
+/* in Thalia the command is typed in her pane (My Command): the Apps' own boxes are not shown */
+/* except while ASM asks the name of a sound: the suggested name is in its box (2026-12-08: with the box hidden a loaded sound could not be named) */
+body.lady-in-pane .asm .bottom:not(.naming) input, body.lady-in-pane .asm .bottom:not(.naming) .go { display:none; }
+body.lady-in-pane .rca .row textarea, body.lady-in-pane .rca .row .enter { display:none; }
+/* and what an App says is The Response there: not written a second time on its page */
+body.lady-in-pane .asm .said { display:none; }

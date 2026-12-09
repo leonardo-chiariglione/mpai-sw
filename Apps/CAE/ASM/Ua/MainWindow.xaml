@@ -38,38 +38,30 @@
         <ToggleButton x:Name="VoiceModeButton" Content="Voice" Margin="0,0,4,0" Click="ModeButton_Click" Style="{StaticResource MicButton}"/>
         <ToggleButton x:Name="TextModeButton" Content="Text" Margin="4,0,0,0" Click="ModeButton_Click" Style="{StaticResource MicButton}"/>
       </UniformGrid>
-      <Border Grid.Row="2" BorderBrush="#CCC" BorderThickness="1" Margin="0,8,0,0" Padding="8">
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
-          <StackPanel>
-            <TextBlock Text="What I heard:" FontWeight="Bold"/>
-            <TextBlock x:Name="HeardText" TextWrapping="Wrap" FontSize="15" Margin="0,2,0,6"/>
-            <TextBlock Text="What she answered:" FontWeight="Bold"/>
-            <TextBlock x:Name="AnswerText" TextWrapping="Wrap" FontSize="15" Margin="0,2,0,6"/>
-            <TextBlock x:Name="StatusText" Foreground="#666" FontSize="13" TextWrapping="Wrap"/>
-          </StackPanel>
-        </ScrollViewer>
-      </Border>
+      <!-- MY COMMAND AND THE RESPONSE, in two equal halves, as in Thalia (2026-12-07). My Command: typed and sent with Enter; what was spoken is shown there as it was understood,
+           and may be changed and sent again. Up and Down bring back the commands typed in this window (the last 20). -->
+      <Grid Grid.Row="2" Margin="0,8,0,0">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <DockPanel Grid.Row="0">
+          <TextBlock DockPanel.Dock="Top" Text="My Command" FontWeight="Bold"/>
+          <TextBox x:Name="InputBox" FontSize="15" Padding="6,2" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" IsEnabled="False"
+                   AutomationProperties.Name="My Command: type what you want and press Enter" AutomationProperties.HelpText="Up and Down bring back the commands typed before"
+                   ToolTip="Type what you want and press Enter. Up: the commands typed before."/>
+        </DockPanel>
+        <DockPanel Grid.Row="1" Margin="0,6,0,0">
+          <TextBlock DockPanel.Dock="Top" Text="The Response" FontWeight="Bold"/>
+          <Border BorderBrush="#CCC" BorderThickness="1" Padding="6,2">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel>
+                <TextBlock x:Name="AnswerText" TextWrapping="Wrap" FontSize="15" Margin="0,2,0,6"/>
+                <TextBlock x:Name="StatusText" Foreground="#666" FontSize="13" TextWrapping="Wrap"/>
+              </StackPanel>
+            </ScrollViewer>
+          </Border>
+        </DockPanel>
+      </Grid>
     </Grid>
 
-    <!-- THE COMMAND BOX (N-68, 2026-12-03): a row of its own, the whole width of the window, below the scene and the answers and above the buttons; Enter alone sends (no Send button);
-         after a command the box is empty and keeps the focus; Up and Down bring back the commands typed in this window (the last 20). -->
-    <Grid Grid.Row="3" Grid.ColumnSpan="2" Margin="0,8,0,0">
-      <TextBox x:Name="InputBox" FontSize="15" MinHeight="34" VerticalContentAlignment="Center" Padding="6,2" IsEnabled="False"
-               AutomationProperties.Name="Command: type what you want and press Enter" AutomationProperties.HelpText="Up and Down bring back the commands typed before"
-               ToolTip="Type what you want and press Enter. Up: the commands typed before."/>
-      <TextBlock Text="Type what you want and press Enter" Foreground="#8A8A8A" FontSize="15" Margin="10,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
-        <TextBlock.Style>
-          <Style TargetType="TextBlock">
-            <Setter Property="Visibility" Value="Collapsed"/>
-            <Style.Triggers>
-              <DataTrigger Binding="{Binding Text, ElementName=InputBox}" Value="">
-                <Setter Property="Visibility" Value="Visible"/>
-              </DataTrigger>
-            </Style.Triggers>
-          </Style>
-        </TextBlock.Style>
-      </TextBlock>
-    </Grid>
 
     <Grid Grid.Row="4" Grid.ColumnSpan="2" Margin="0,8,0,0">
       <Grid.ColumnDefinitions>

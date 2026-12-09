@@ -59,11 +59,7 @@ static class OwnClients
             // that makes the page the chair's; offered on the Tailscale network at port 8444 while it runs; the minutes kept in Downloads\MPAI ABV at the end
             "AVS" => new(null, null, "dotnet", $"run -c Release --project \"{P(@"Apps\ABV\AVS\Server")}\"", false, Page: "http://localhost:{port}/?name={nameq}&chair={key}",
                          Env: new() { ["ABV_PORT"] = "{port}", ["ABV_CHAIR_KEY"] = "{key}", ["ABV_ORGANISER"] = "{name}", ["ABV_MINUTES_DIR"] = @"{downloads}\MPAI ABV" }, Tailnet: 8444),
-            // MMM Conference (MMM, 2026-11-30): the MMM meeting as AllApps\MMM\MMM meeting.bat holds it, with the settings of the last meeting and no emails, offered on the Tailscale
-            // network by its script; the chair's view on this PC; stopped as "Stop the MMM meeting.bat" stops it
-            "TEC" => new(null, null, "powershell", $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{P(@"AllApps\MMM\Run\Run-Meeting.ps1")}\" -Stay {{meeting}}", false,
-                         Page: "http://127.0.0.1:7099/viewer/?world=1&mic=1", PagePort: 7099, Detached: true,
-                         StopFile: "powershell", StopArgs: $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{P(@"AllApps\MMM\Run\_stop-mmm.ps1")}\""),
+            // MMM Conference (TEC): not here - the conference component (Mpai.Mmm.Conference) creates and stops it; Program.cs shows its card
             // A-User opens the door (PGM-AUA): the MMM server of the room with its door, the Host User (the A-User App) and the Visitor, and its page; the language model of Basic Knowledge first
             "AUA" => new(null, null, "dotnet", $"run --project \"{P(@"AllApps\MMM\Server\Mpai.Mmm.Server.csproj")}\" -- http://127.0.0.1:{{port}} --door --llm llama3.2:3b", true, Page: "http://127.0.0.1:{port}/viewer/door.html?from=thalia",
                          MasArgs: "--controller {controller}"),

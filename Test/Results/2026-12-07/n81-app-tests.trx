@@ -1,0 +1,558 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="09c382ba-9e16-47f8-be54-95aaa634fbab" name="Thor@DESKTOP-AOQKGJR 2026-12-07 00:56:28" runUser="DESKTOP-AOQKGJR\Thor" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-07T00:56:28.3620321+01:00" queuing="2026-12-07T00:56:28.3620325+01:00" start="2026-12-07T00:56:27.1266615+01:00" finish="2026-12-07T01:04:20.2205854+01:00" />
+  <TestSettings name="default" id="58981d8d-9cf1-4192-b87b-686d4dfcba3b">
+    <Deployment runDeploymentRoot="Thor_DESKTOP-AOQKGJR_2026-12-07_00_56_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="dbc5dd07-67c6-4f86-af7e-879cf4009b5e" testId="f4ab5341-ce71-d081-faf8-a1c69e0175e7" testName="Mpai.Aif.Tests.AppModulesTests.AmqAnswersAQuestionAboutAPicture" computerName="DESKTOP-AOQKGJR" duration="00:00:03.1826184" startTime="2026-12-07T00:57:44.7268281+01:00" endTime="2026-12-07T00:57:47.9091744+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dbc5dd07-67c6-4f86-af7e-879cf4009b5e" />
+    <UnitTestResult executionId="14f71270-2120-4f15-a5b1-2f794ef5116f" testId="e7d9eae5-6d83-c2fe-cc18-2da649548cbf" testName="Mpai.Aif.Tests.MqaAppTests.TheModuleSaysWhatTheObjectIsAndAnswers" computerName="DESKTOP-AOQKGJR" duration="00:00:04.1693016" startTime="2026-12-07T00:56:30.1482455+01:00" endTime="2026-12-07T00:56:34.3173902+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="14f71270-2120-4f15-a5b1-2f794ef5116f" />
+    <UnitTestResult executionId="00382147-372b-4173-91d3-baba9991ee4a" testId="1658eb9d-2c67-8659-9c5d-086cf0b4789e" testName="Mpai.Aif.Tests.McaWorkflowTests.TheMcaWorkflowTakesTheModelThenEachTurnOffersWordsModelIdAndMemoryAndPresentsThePortableAvatar" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2714619" startTime="2026-12-07T00:56:28.0666204+01:00" endTime="2026-12-07T00:56:28.3107727+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="00382147-372b-4173-91d3-baba9991ee4a" />
+    <UnitTestResult executionId="47f220ec-d9ae-42ab-90cc-021605feed1c" testId="0dcdb77c-379e-8966-fc2e-ae6f01b18728" testName="Mpai.Aif.Tests.AppModulesTests.TheStandaloneAmqProgramAnswersAndTheAnswerSpeaks" computerName="DESKTOP-AOQKGJR" duration="00:00:37.8072361" startTime="2026-12-07T00:56:50.9451121+01:00" endTime="2026-12-07T00:57:28.7520305+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47f220ec-d9ae-42ab-90cc-021605feed1c" />
+    <UnitTestResult executionId="1678f982-79ad-439e-81fd-c4b0cec73173" testId="08d7398a-f5b6-f506-91fd-1e2306337d40" testName="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;Where does it live?&quot;, sat: &quot;location&quot;, lat: &quot;&quot;, domain: &quot;visual object&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:00.9037964" startTime="2026-12-07T00:56:28.3544193+01:00" endTime="2026-12-07T00:56:29.2594262+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1678f982-79ad-439e-81fd-c4b0cec73173" />
+    <UnitTestResult executionId="4f541b25-b73f-4929-8a36-4efecd20a0b7" testId="b348096a-2a41-4082-f477-c3afe88d700b" testName="Mpai.Aif.Tests.HciWorkflowTests.NobodyRecognisedIsNotEligible" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2540130" startTime="2026-12-07T00:56:28.0697633+01:00" endTime="2026-12-07T00:56:28.3032616+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f541b25-b73f-4929-8a36-4efecd20a0b7" />
+    <UnitTestResult executionId="565fca73-39f6-46cd-9481-5ac0e8c6a167" testId="ec7577db-031e-f0d8-e78d-228b16178d20" testName="Mpai.Aif.Tests.MtsWorkflowTests.TheMtsWorkflowTakesModelAndLanguagesOnceThenTranslatesShowingTheTextBeforeThePortableAvatar" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2694805" startTime="2026-12-07T00:56:28.0643076+01:00" endTime="2026-12-07T00:56:28.3078757+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="565fca73-39f6-46cd-9481-5ac0e8c6a167" />
+    <UnitTestResult executionId="9f4b88fd-36c1-45df-a8a8-b145627d5256" testId="675adaef-0dc9-4c10-e7f4-2d197d2a6285" testName="Mpai.Aif.Tests.StandaloneAppsTests.MtsTranslatesATypedAndASpokenSentenceAndSpeaksTheTranslation" computerName="DESKTOP-AOQKGJR" duration="00:00:34.5507804" startTime="2026-12-07T00:56:51.9601410+01:00" endTime="2026-12-07T00:57:26.5109066+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f4b88fd-36c1-45df-a8a8-b145627d5256" />
+    <UnitTestResult executionId="aa928312-5245-4ed8-bd94-c537e01e4934" testId="b2205285-f217-e75d-2128-206417f16a31" testName="Mpai.Aif.Tests.AppModulesTests.TheStandaloneProgramSpeaksItsPromptThroughRsr(app: &quot;MAC&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:02.6996075" startTime="2026-12-07T00:57:38.2182830+01:00" endTime="2026-12-07T00:57:40.9176805+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa928312-5245-4ed8-bd94-c537e01e4934" />
+    <UnitTestResult executionId="5e583c60-78d3-4969-84f1-ac49c07bd0fa" testId="c24a4f16-8eb6-2094-5894-15cb655ae8de" testName="Mpai.Aif.Tests.MqaAppTests.AnswerToQuestionTellsTheModelWhatTheObjectIsAndWhatIsAsked" computerName="DESKTOP-AOQKGJR" duration="00:00:00.3158116" startTime="2026-12-07T00:56:28.0665858+01:00" endTime="2026-12-07T00:56:28.3541983+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e583c60-78d3-4969-84f1-ac49c07bd0fa" />
+    <UnitTestResult executionId="1b8e82d9-2530-44f6-81cc-2e4f8b224ce6" testId="f364a10c-794a-1337-a0e7-be7e47f4548a" testName="Mpai.Aif.Tests.CaeUscV25AppTests.SpeechRestorationSystemInTheVoiceOfTheSpeakerGivesTheWholeRestoredSegment" computerName="DESKTOP-AOQKGJR" duration="00:02:30.2797224" startTime="2026-12-07T00:56:30.3406068+01:00" endTime="2026-12-07T00:59:00.6184896+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1b8e82d9-2530-44f6-81cc-2e4f8b224ce6" />
+    <UnitTestResult executionId="7da1e206-2012-4cde-8eb1-51009ad4df33" testId="6923fcbd-64dc-14e9-ae82-e46d96ec9884" testName="Mpai.Aif.Tests.StandaloneAppsTests.AmcAnswersWhatItHearsAndSeesAndSpeaksTheReply" computerName="DESKTOP-AOQKGJR" duration="00:00:19.3164968" startTime="2026-12-07T00:57:26.5113249+01:00" endTime="2026-12-07T00:57:45.8274913+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7da1e206-2012-4cde-8eb1-51009ad4df33" />
+    <UnitTestResult executionId="e5ee0a90-6315-446c-b2a0-014055433b07" testId="0ce540a6-b4b7-4556-7bb8-b52606a18384" testName="Mpai.Aif.Tests.CaeUscV25AppTests.SpeechRestorationSystemSaysWhatIsWrongWithWhatItWasGiven" computerName="DESKTOP-AOQKGJR" duration="00:00:00.9350929" startTime="2026-12-07T00:56:29.4052794+01:00" endTime="2026-12-07T00:56:30.3387016+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e5ee0a90-6315-446c-b2a0-014055433b07" />
+    <UnitTestResult executionId="cef58f3a-a044-4ba1-b9d1-3cf1894b0ae5" testId="c9174dc6-1f30-92a7-794d-cb04c04c7389" testName="Mpai.Aif.Tests.AmqWorkflowTests.TheAmqWorkflowAsksChoosesTheQuestionPresentsTheAnswerAndEndsWhenThePersonSaysNo" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2733457" startTime="2026-12-07T00:56:28.0668264+01:00" endTime="2026-12-07T00:56:28.3252125+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cef58f3a-a044-4ba1-b9d1-3cf1894b0ae5" />
+    <UnitTestResult executionId="c9b31bf7-6f02-419f-a8a5-a576b5f1cee0" testId="1c0b1bd1-1ea1-9a52-2b2f-5109cba8aeac" testName="Mpai.Aif.Tests.AppModulesTests.AmqAppAnswersThroughItsWorkflow" computerName="DESKTOP-AOQKGJR" duration="00:00:06.1762926" startTime="2026-12-07T00:57:32.0409843+01:00" endTime="2026-12-07T00:57:38.2174927+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9b31bf7-6f02-419f-a8a5-a576b5f1cee0" />
+    <UnitTestResult executionId="b5ca8fcd-a36b-4d18-afd3-c419bd477264" testId="f01df912-23ff-7e1b-2b10-aef3aaa6e7f5" testName="Mpai.Aif.Tests.HciWorkflowTests.YesRecognisedConversationPauseAndContinue" computerName="DESKTOP-AOQKGJR" duration="00:00:00.0048240" startTime="2026-12-07T00:56:28.3057933+01:00" endTime="2026-12-07T00:56:28.3223810+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5ca8fcd-a36b-4d18-afd3-c419bd477264" />
+    <UnitTestResult executionId="6b90b428-8f7d-4b17-9b01-305f797b7aeb" testId="a7e041b2-74fc-f8ec-e506-2e930dce9d01" testName="Mpai.Aif.Tests.AsmVoiceWorkflowTests.ASceneDeletedAtTheStartIsForgottenAndTheNewSpeechIsPlaced" computerName="DESKTOP-AOQKGJR" duration="00:00:13.7528497" startTime="2026-12-07T00:57:28.0788281+01:00" endTime="2026-12-07T00:57:41.8319530+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6b90b428-8f7d-4b17-9b01-305f797b7aeb" />
+    <UnitTestResult executionId="a4e986aa-67fc-410a-aba0-4d83028e3ee6" testId="01087617-2ddd-aee2-a78b-7ff40076abbf" testName="Mpai.Aif.Tests.MacWorkflowTests.TheMacWorkflowWelcomesAsksFaceAndSpeechThenPresentsThePortableAvatarOfTheVerdict" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2717547" startTime="2026-12-07T00:56:28.0668522+01:00" endTime="2026-12-07T00:56:28.3109714+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4e986aa-67fc-410a-aba0-4d83028e3ee6" />
+    <UnitTestResult executionId="d0aa6c16-474b-435e-872c-fdc917593e4d" testId="8307ba84-da03-80fc-056a-6dc3eb64b88f" testName="Mpai.Aif.Tests.AsmVoiceWorkflowTests.ASpeechLoadedIsPutAtTheCentre(name: &quot;speech&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:15.2548707" startTime="2026-12-07T00:57:12.8240430+01:00" endTime="2026-12-07T00:57:28.0787142+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d0aa6c16-474b-435e-872c-fdc917593e4d" />
+    <UnitTestResult executionId="c63f52e1-b6d6-47ff-bf6f-dc8c5f084ea7" testId="0be41abf-c7a0-2677-6b04-72eb745dd518" testName="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;How many legs does it have?&quot;, sat: &quot;quantity&quot;, lat: &quot;&quot;, domain: &quot;visual object&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:00.1476528" startTime="2026-12-07T00:56:29.2598105+01:00" endTime="2026-12-07T00:56:29.4058237+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c63f52e1-b6d6-47ff-bf6f-dc8c5f084ea7" />
+    <UnitTestResult executionId="16f44873-7cc6-4986-b2c7-ece7e7b4c956" testId="3f3cb2a1-ed50-6057-8760-9db2fc5d810a" testName="Mpai.Aif.Tests.CaeUscV25AppTests.SpeechRestorationSystemReplacesTheDamagedSectionsAndTheFileHasTheLengthItShould" computerName="DESKTOP-AOQKGJR" duration="00:00:04.1603784" startTime="2026-12-07T00:59:09.4728176+01:00" endTime="2026-12-07T00:59:13.6331767+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16f44873-7cc6-4986-b2c7-ece7e7b4c956" />
+    <UnitTestResult executionId="4f4f66a6-1dde-440a-a474-07ba6cb5fb10" testId="d1020ac5-d2c6-4a80-cf31-3d366abc5a04" testName="Mpai.Aif.Tests.AppModulesTests.AmcAnswersASpokenTurnWithTheFace" computerName="DESKTOP-AOQKGJR" duration="00:00:11.7849167" startTime="2026-12-07T00:57:52.1148622+01:00" endTime="2026-12-07T00:58:03.8996067+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f4f66a6-1dde-440a-a474-07ba6cb5fb10" />
+    <UnitTestResult executionId="1986bbeb-23ca-4419-863c-226b87aefecf" testId="4d45a5e3-61bf-1eff-2b00-df469d931002" testName="Mpai.Aif.Tests.MasSrsAppTests.TheTextToSpeechTakesOnlyANetworkOfItsFolderByName" computerName="DESKTOP-AOQKGJR" duration="00:00:00.0112517" startTime="2026-12-07T00:56:28.0667901+01:00" endTime="2026-12-07T00:56:28.0706161+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1986bbeb-23ca-4419-863c-226b87aefecf" />
+    <UnitTestResult executionId="828b85a6-b30a-4d56-9e0a-44c588d1c947" testId="5f05f1c5-9eeb-1696-152d-d617ab867353" testName="Mpai.Aif.Tests.AsmVoiceWorkflowTests.ASpeechLoadedIsPutAtTheCentre(name: &quot;hello&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:44.7847999" startTime="2026-12-07T00:56:28.0667270+01:00" endTime="2026-12-07T00:57:12.8234966+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="828b85a6-b30a-4d56-9e0a-44c588d1c947" />
+    <UnitTestResult executionId="334ac957-4974-4423-a918-8aa080a51a3f" testId="dd48d652-a2f8-4e70-ea2e-031ea7c14b7d" testName="Mpai.Aif.Tests.AsmVoiceWorkflowTests.WhatIsSaidEditsTheSceneAndTheMachineAnswers" computerName="DESKTOP-AOQKGJR" duration="00:00:12.8687623" startTime="2026-12-07T00:57:46.7395953+01:00" endTime="2026-12-07T00:57:59.6086341+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="334ac957-4974-4423-a918-8aa080a51a3f" />
+    <UnitTestResult executionId="223b5fd7-550f-49f5-bab8-dea023243863" testId="5ec4e64c-7ac9-85c7-057f-02d4034c16e6" testName="Mpai.Aif.Tests.MasSrsAppTests.TheTableGivesAValidDamagedListAndTheWordsInOrder" computerName="DESKTOP-AOQKGJR" duration="00:00:00.8362782" startTime="2026-12-07T00:56:28.4541186+01:00" endTime="2026-12-07T00:56:29.2904270+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="223b5fd7-550f-49f5-bab8-dea023243863" />
+    <UnitTestResult executionId="c956c49c-c1c7-46b5-848b-f1b61add0264" testId="43f373a6-eeb9-dc9f-f2ca-2dc45d212a92" testName="Mpai.Aif.Tests.AcrWorkflowTests.TheAcrWorkflowWelcomesAsksTheNameTheFaceAndTheSpeechThenConfirmsTheRegistration" computerName="DESKTOP-AOQKGJR" duration="00:00:02.0157562" startTime="2026-12-07T00:56:28.3246708+01:00" endTime="2026-12-07T00:56:30.3313336+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c956c49c-c1c7-46b5-848b-f1b61add0264" />
+    <UnitTestResult executionId="f44a1cb3-272f-4a6a-95d2-1f84f83db63f" testId="29a43f30-cda3-c25c-875d-f220455e0490" testName="Mpai.Aif.Tests.MasSrsAppTests.SpeechModelCreationGivesTheNetworkTrainedOfflineOnTheNamedSegments" computerName="DESKTOP-AOQKGJR" duration="00:00:00.0345417" startTime="2026-12-07T00:56:29.3106480+01:00" endTime="2026-12-07T00:56:29.3450115+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f44a1cb3-272f-4a6a-95d2-1f84f83db63f" />
+    <UnitTestResult executionId="5d4a01c3-f332-47a2-afdb-cbc5aca83776" testId="6e0a09a5-4f0b-76e6-d45e-a22a10489bf7" testName="Mpai.Aif.Tests.XrvLtpWorkflowTests.AnAimThatDegradesIsToldToTheOperatorAndTheShowGoesOn" computerName="DESKTOP-AOQKGJR" duration="00:00:06.6795292" startTime="2026-12-07T00:56:39.9623571+01:00" endTime="2026-12-07T00:56:46.6394548+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d4a01c3-f332-47a2-afdb-cbc5aca83776" />
+    <UnitTestResult executionId="114cacb6-4ffc-421a-8955-09898897829e" testId="4c5d393e-1d0a-1a92-2889-b583d99c743d" testName="Mpai.Aif.Tests.AUserAgentWorkflowTests.TheAUserRunsItsWorkflowAndOpensTheDoorWhenTheBellRings" computerName="DESKTOP-AOQKGJR" duration="00:00:12.1998314" startTime="2026-12-07T00:56:28.3255529+01:00" endTime="2026-12-07T00:56:40.5121847+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="114cacb6-4ffc-421a-8955-09898897829e" />
+    <UnitTestResult executionId="c0fd35c3-55f3-44ba-90d2-97533ed3f587" testId="d0b18e4b-044e-1f6d-092e-6ba710e22393" testName="Mpai.Aif.Tests.StandaloneAppsTests.NprReadsTheClickedColumnAloud" computerName="DESKTOP-AOQKGJR" duration="00:00:15.0499015" startTime="2026-12-07T00:56:28.0699910+01:00" endTime="2026-12-07T00:56:43.1066292+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c0fd35c3-55f3-44ba-90d2-97533ed3f587" />
+    <UnitTestResult executionId="821130c4-7491-4204-a54a-15613d58d381" testId="800078be-6f07-54de-5322-f4c3c27356b0" testName="Mpai.Aif.Tests.CaeUscV25AppTests.EnhancedAudioconferenceExperienceFindsTheTwoSpeakersOfTheDemoRoomWhereAndWhenTheySpeak" computerName="DESKTOP-AOQKGJR" duration="00:00:08.5830466" startTime="2026-12-07T00:59:00.6189452+01:00" endTime="2026-12-07T00:59:09.2016686+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="821130c4-7491-4204-a54a-15613d58d381" />
+    <UnitTestResult executionId="e47de815-3035-43fe-b650-22b67fc0fa52" testId="9c25e1c6-e2c5-a014-aabd-16bbf6efd93d" testName="Mpai.Aif.Tests.AsmVoiceWorkflowTests.TheModuleStartsWithTheRealAimsAsThePersonsUserAgentStartsIt" computerName="DESKTOP-AOQKGJR" duration="00:00:04.9073962" startTime="2026-12-07T00:57:41.8320974+01:00" endTime="2026-12-07T00:57:46.7394782+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e47de815-3035-43fe-b650-22b67fc0fa52" />
+    <UnitTestResult executionId="4f39ec61-2df9-4b4a-8fd7-6d71dd66dd20" testId="7ead4961-c78e-628f-4011-e9f1122212e6" testName="Mpai.Aif.Tests.AppModulesTests.MtsTranslatesATypedTurn" computerName="DESKTOP-AOQKGJR" duration="00:00:04.2051923" startTime="2026-12-07T00:57:47.9093040+01:00" endTime="2026-12-07T00:57:52.1144634+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f39ec61-2df9-4b4a-8fd7-6d71dd66dd20" />
+    <UnitTestResult executionId="07aed618-27b2-43c2-8dae-703100d8f28e" testId="ce4163f8-d0d8-130a-70ae-587f6d1157bc" testName="Mpai.Aif.Tests.AppModulesTests.TheConversationKeepsItsMemoryFromTurnToTurn(app: &quot;AMC&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:13.4852885" startTime="2026-12-07T00:56:37.4594822+01:00" endTime="2026-12-07T00:56:50.9447038+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="07aed618-27b2-43c2-8dae-703100d8f28e" />
+    <UnitTestResult executionId="54963080-1e73-4ba7-bfae-8c2420320e47" testId="58e26e32-7d4d-0421-e847-386c9731ec71" testName="Mpai.Aif.Tests.XrvLtpWorkflowTests.TheLamplighterRunsByItselfThroughTheAppWithTheVirtualVenueOnMmmTec" computerName="DESKTOP-AOQKGJR" duration="00:00:07.8906548" startTime="2026-12-07T00:56:28.0665174+01:00" endTime="2026-12-07T00:56:35.9297898+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54963080-1e73-4ba7-bfae-8c2420320e47" />
+    <UnitTestResult executionId="3c05febb-bcce-4f15-b631-b64c085b3699" testId="803f3f5b-4b99-bf28-f67e-bc552fe99c43" testName="Mpai.Aif.Tests.AppModulesTests.McaAnswersATypedTurn" computerName="DESKTOP-AOQKGJR" duration="00:00:03.3475975" startTime="2026-12-07T00:58:03.8999791+01:00" endTime="2026-12-07T00:58:07.2473781+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c05febb-bcce-4f15-b631-b64c085b3699" />
+    <UnitTestResult executionId="f3d2b28c-bd81-40b2-a245-f9c69e403d21" testId="d9ff67a3-d07d-22bc-904a-93f36a80d701" testName="Mpai.Aif.Tests.XrvLtpWorkflowTests.TheMiniShowRunsThroughTheAppAndTheOutputUnitsActAsTheScriptSays" computerName="DESKTOP-AOQKGJR" duration="00:00:04.0292617" startTime="2026-12-07T00:56:35.9301170+01:00" endTime="2026-12-07T00:56:39.9594513+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3d2b28c-bd81-40b2-a245-f9c69e403d21" />
+    <UnitTestResult executionId="63e97316-e33e-4119-8ebf-076c8bb6f3cd" testId="dd6bfc86-0164-3e7e-412c-26fe6c797f3f" testName="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;Who wrote Hamlet?&quot;, sat: &quot;person&quot;, lat: &quot;&quot;, domain: &quot;general&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2321144" startTime="2026-12-07T00:56:29.4060356+01:00" endTime="2026-12-07T00:56:29.6381069+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="63e97316-e33e-4119-8ebf-076c8bb6f3cd" />
+    <UnitTestResult executionId="624f525d-ee84-4f72-aeb4-600cf60387a1" testId="63d18c7f-59f4-bedd-b14f-31569f1d4a34" testName="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;Is it dangerous?&quot;, sat: &quot;yes/no&quot;, lat: &quot;&quot;, domain: &quot;visual object&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2351122" startTime="2026-12-07T00:56:29.6383541+01:00" endTime="2026-12-07T00:56:29.8732813+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="624f525d-ee84-4f72-aeb4-600cf60387a1" />
+    <UnitTestResult executionId="6e3bff67-c10b-4076-93fd-ec1088cff5f0" testId="dc7226f3-9636-4b8b-b5a8-268d01243311" testName="Mpai.Aif.Tests.TstAppTests.TheModuleTranslatesATypedAndASpokenSentenceIntoTextAndSpeech" computerName="DESKTOP-AOQKGJR" duration="00:00:59.0122112" startTime="2026-12-07T00:56:28.3247605+01:00" endTime="2026-12-07T00:57:27.3236474+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e3bff67-c10b-4076-93fd-ec1088cff5f0" />
+    <UnitTestResult executionId="bd6d00e1-c5de-40d2-9684-f810bbc87980" testId="1209d943-78ff-2b00-976d-23946e8164e6" testName="Mpai.Aif.Tests.AmcWorkflowTests.TheAmcWorkflowOffersWordsAndFaceEachTurnWithTheMemoryOfThePreviousTurn" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2719410" startTime="2026-12-07T00:56:28.0666899+01:00" endTime="2026-12-07T00:56:28.3225618+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bd6d00e1-c5de-40d2-9684-f810bbc87980" />
+    <UnitTestResult executionId="730f8c4f-5ae7-402f-82f4-8fb9659ff2f8" testId="78d30670-e230-79b4-c27f-69e5283675e4" testName="Mpai.Aif.Tests.CaoWorkflowTests.Step4TheDriveThroughTheWorkflow" computerName="DESKTOP-AOQKGJR" duration="00:04:10.7035619" startTime="2026-12-07T01:00:08.6078605+01:00" endTime="2026-12-07T01:04:19.3117977+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="730f8c4f-5ae7-402f-82f4-8fb9659ff2f8" />
+    <UnitTestResult executionId="981aa6fd-aa7b-43b0-a070-4ad57190f480" testId="47fa01bb-f408-904f-415c-9393c247ce33" testName="Mpai.Aif.Tests.CecAppTests.TheCecWorkflowOffersTheFaceTheWordsTheSelectorAndTheMachineEachTurn" computerName="DESKTOP-AOQKGJR" duration="00:00:00.0297176" startTime="2026-12-07T00:56:28.3250706+01:00" endTime="2026-12-07T00:56:28.3413019+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="981aa6fd-aa7b-43b0-a070-4ad57190f480" />
+    <UnitTestResult executionId="8525e323-470d-46f5-8d88-40877454d726" testId="fd1449fe-3e16-c085-bf4b-a44d853aafdc" testName="Mpai.Aif.Tests.AppModulesTests.TheConversationKeepsItsMemoryFromTurnToTurn(app: &quot;MCA&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:09.1477082" startTime="2026-12-07T00:56:28.3248540+01:00" endTime="2026-12-07T00:56:37.4592205+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8525e323-470d-46f5-8d88-40877454d726" />
+    <UnitTestResult executionId="4afcbf7e-6e5f-44c8-bbcb-d4e7ff074efb" testId="37a1b2bb-13a2-de09-3087-3141eda8e889" testName="Mpai.Aif.Tests.AppModulesTests.McaAnswersASpokenTurn" computerName="DESKTOP-AOQKGJR" duration="00:00:03.2885405" startTime="2026-12-07T00:57:28.7521866+01:00" endTime="2026-12-07T00:57:32.0406642+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4afcbf7e-6e5f-44c8-bbcb-d4e7ff074efb" />
+    <UnitTestResult executionId="4167b638-11e3-4bae-9161-2bdd0a1d6b9d" testId="421cbc17-5b03-c850-45bd-e7fa1b077753" testName="Mpai.Aif.Tests.WorkflowTests.Workflows" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2310770" startTime="2026-12-07T00:56:28.3247159+01:00" endTime="2026-12-07T00:56:29.2504519+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4167b638-11e3-4bae-9161-2bdd0a1d6b9d">
+      <Output>
+        <ErrorInfo>
+          <Message>workflows.json: 2 difference(s) from the recorded state. A new failure is a regression; a new success is accepted with MPAI_UPDATE_EXPECTED=1.
+  Apps/CAE/AES/AES.orch
+    expected: Module 1CAE-AES-V2.5-I01: 5 offers, 1 asks; every Port declared
+    now:      Module 1CAE-AES-V2.5-I01: 3 offers, 1 asks; every Port declared
+  Apps/MMC/ACR/OSD-ACR.orch
+    expected: Module 1OSD-ACR-V1.5-I01: 11 offers, 4 asks; every Port declared
+    now:      Module 1OSD-ACR-V1.5-I01: 5 offers, 1 asks; every Port declared</Message>
+          <StackTrace>   at Mpai.Aif.Tests.Expected.Match(String file, IReadOnlyDictionary`2 actual) in D:\AI\Test\Mpai.Aif.Tests\Expected.cs:line 52&#xD;
+   at Mpai.Aif.Tests.WorkflowTests.Workflows() in D:\AI\Test\Mpai.Aif.Tests\SystemTests.cs:line 365&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="373d5dab-7035-4078-9c7c-55b09cfd20af" testId="b4202637-6328-acc7-7321-d5be9d03073b" testName="Mpai.Aif.Tests.MqaAppTests.TheMqaWorkflowOffersThePictureTheQuestionAndTheMachineAndPresentsTheAnswer" computerName="DESKTOP-AOQKGJR" duration="00:00:00.0060983" startTime="2026-12-07T00:56:30.0130892+01:00" endTime="2026-12-07T00:56:30.0186112+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="373d5dab-7035-4078-9c7c-55b09cfd20af" />
+    <UnitTestResult executionId="0052c969-a35d-42f8-9cbb-79c91e8bc821" testId="dba8afac-4db3-527b-8328-f64ab674b445" testName="Mpai.Aif.Tests.NprWorkflowTests.TheNprWorkflowShowsThePageAsksForAColumnAndPresentsThePortableAvatar" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2689957" startTime="2026-12-07T00:56:28.0666656+01:00" endTime="2026-12-07T00:56:28.3074406+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0052c969-a35d-42f8-9cbb-79c91e8bc821" />
+    <UnitTestResult executionId="2117361d-1697-4b42-ae3c-91ab870476f1" testId="bbe72680-ac97-410d-862e-ae0844cfe3c7" testName="Mpai.Aif.Tests.MasSrsAppTests.ADamagedListCrossesTheServiceWhole" computerName="DESKTOP-AOQKGJR" duration="00:00:00.0196889" startTime="2026-12-07T00:56:29.2909236+01:00" endTime="2026-12-07T00:56:29.3103400+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2117361d-1697-4b42-ae3c-91ab870476f1" />
+    <UnitTestResult executionId="a517ba4d-ef28-4c85-bb52-a09d12882a8b" testId="5dbc4c13-480b-ec42-56b4-11685a7f6acc" testName="Mpai.Aif.Tests.TstAppTests.TheTstWorkflowTakesTheLanguagesOnceThenShowsAndPlaysEachTranslation" computerName="DESKTOP-AOQKGJR" duration="00:00:00.1850260" startTime="2026-12-07T00:57:27.3237615+01:00" endTime="2026-12-07T00:57:27.5087585+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a517ba4d-ef28-4c85-bb52-a09d12882a8b" />
+    <UnitTestResult executionId="442847a9-21a1-448c-a323-727e8c142725" testId="3259401b-18b4-941a-0214-4d155f66e023" testName="Mpai.Aif.Tests.MqaAppTests.NaturalLanguageUnderstandingPassesTheInstanceIdentifierOn" computerName="DESKTOP-AOQKGJR" duration="00:00:00.1291457" startTime="2026-12-07T00:56:30.0189533+01:00" endTime="2026-12-07T00:56:30.1479025+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="442847a9-21a1-448c-a323-727e8c142725" />
+    <UnitTestResult executionId="01cea381-1ea3-4787-829b-e20cfb639373" testId="cd5cb8d0-cea2-9fd5-5d93-7ea2cbfd65d8" testName="Mpai.Aif.Tests.StandaloneAppsTests.McaHoldsAConversationAndSpeaksEachReply" computerName="DESKTOP-AOQKGJR" duration="00:00:08.8532387" startTime="2026-12-07T00:56:43.1072552+01:00" endTime="2026-12-07T00:56:51.9600258+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01cea381-1ea3-4787-829b-e20cfb639373" />
+    <UnitTestResult executionId="3d54536c-874e-4645-b941-f2c14e6a3ba1" testId="bb0a0ef2-310d-3442-83fa-6f399d301098" testName="Mpai.Aif.Tests.AppModulesTests.TheStandaloneProgramSpeaksItsPromptThroughRsr(app: &quot;ACR&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:03.8086768" startTime="2026-12-07T00:57:40.9181955+01:00" endTime="2026-12-07T00:57:44.7264691+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d54536c-874e-4645-b941-f2c14e6a3ba1" />
+    <UnitTestResult executionId="84604335-3584-48aa-864f-4ab0c7a55a89" testId="f977c791-ae52-0cf9-da7d-a8239ddeb2c2" testName="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;What colour is this animal?&quot;, sat: &quot;entity&quot;, lat: &quot;colour&quot;, domain: &quot;visual object&quot;)" computerName="DESKTOP-AOQKGJR" duration="00:00:00.1386235" startTime="2026-12-07T00:56:29.8735762+01:00" endTime="2026-12-07T00:56:30.0124384+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="84604335-3584-48aa-864f-4ab0c7a55a89" />
+    <UnitTestResult executionId="11d9aaad-80d1-46f6-9d23-17aa9efaec10" testId="08cd3529-8f57-f98c-c533-3092a318a0d6" testName="Mpai.Aif.Tests.HciWorkflowTests.NoEndsTheRide" computerName="DESKTOP-AOQKGJR" duration="00:00:00.0020599" startTime="2026-12-07T00:56:28.3044756+01:00" endTime="2026-12-07T00:56:28.3053034+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="11d9aaad-80d1-46f6-9d23-17aa9efaec10" />
+    <UnitTestResult executionId="7bd69486-8233-47cb-833e-ebb7a0c42870" testId="a74eb88f-9a13-4935-d5a4-e11b6b2bf727" testName="Mpai.Aif.Tests.CaeUscV25AppTests.AudioRecordingPreservationRefusesWhatItCannotUse" computerName="DESKTOP-AOQKGJR" duration="00:00:01.0903254" startTime="2026-12-07T00:56:28.3277482+01:00" endTime="2026-12-07T00:56:29.4038328+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7bd69486-8233-47cb-833e-ebb7a0c42870" />
+    <UnitTestResult executionId="a5b7845a-db9d-4f45-b3cd-3bba1838339b" testId="255576fa-a862-a6ae-126c-4aaf42533f26" testName="Mpai.Aif.Tests.CaeUscV25AppTests.EnhancedAudioconferenceExperienceSaysWhatIsWrongWithWhatItWasGiven" computerName="DESKTOP-AOQKGJR" duration="00:00:00.2709295" startTime="2026-12-07T00:59:09.2019795+01:00" endTime="2026-12-07T00:59:09.4727098+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5b7845a-db9d-4f45-b3cd-3bba1838339b" />
+    <UnitTestResult executionId="41292d7b-26b2-46b3-b02c-73a20711e352" testId="4eedf9b1-7375-b056-bc1d-769e8ae884da" testName="Mpai.Aif.Tests.MasSrsAppTests.TheWorkflowOffersReadyMadeRecordingsWithTheirSectionsAndTheSixNetworks" computerName="DESKTOP-AOQKGJR" duration="00:00:00.3936482" startTime="2026-12-07T00:56:28.0917990+01:00" endTime="2026-12-07T00:56:28.4539519+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="41292d7b-26b2-46b3-b02c-73a20711e352" />
+    <UnitTestResult executionId="ed25afc3-6201-43fd-a3aa-7c78adb0de39" testId="1f069dfa-173b-c187-48c7-df9ceb342887" testName="Mpai.Aif.Tests.CaeUscV25AppTests.AudioRecordingPreservationKeepsTheTapeAsItIsFindsItsIrregularitiesAndGivesTheAccessCopy" computerName="DESKTOP-AOQKGJR" duration="00:00:54.9221846" startTime="2026-12-07T00:59:13.6334332+01:00" endTime="2026-12-07T01:00:08.5554443+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed25afc3-6201-43fd-a3aa-7c78adb0de39" />
+    <UnitTestResult executionId="0debc382-eb6d-4dfb-9c1a-1d74de69ade2" testId="61b766e7-6cf6-de77-478a-5583ac1f0882" testName="Mpai.Aif.Tests.CaoWorkflowTests.TheWorkflowReadsAndNamesOnlyPortsOfTheBoundary" computerName="DESKTOP-AOQKGJR" duration="00:00:00.0517858" startTime="2026-12-07T01:00:08.5561447+01:00" endTime="2026-12-07T01:00:08.6077530+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0debc382-eb6d-4dfb-9c1a-1d74de69ade2" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Mpai.Aif.Tests.CaoWorkflowTests.Step4TheDriveThroughTheWorkflow" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="78d30670-e230-79b4-c27f-69e5283675e4">
+      <Execution id="730f8c4f-5ae7-402f-82f4-8fb9659ff2f8" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CaoWorkflowTests" name="Step4TheDriveThroughTheWorkflow" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.AmqAnswersAQuestionAboutAPicture" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="f4ab5341-ce71-d081-faf8-a1c69e0175e7">
+      <Execution id="dbc5dd07-67c6-4f86-af7e-879cf4009b5e" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="AmqAnswersAQuestionAboutAPicture" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.HciWorkflowTests.NoEndsTheRide" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="08cd3529-8f57-f98c-c533-3092a318a0d6">
+      <Execution id="11d9aaad-80d1-46f6-9d23-17aa9efaec10" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.HciWorkflowTests" name="NoEndsTheRide" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.XrvLtpWorkflowTests.TheMiniShowRunsThroughTheAppAndTheOutputUnitsActAsTheScriptSays" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="d9ff67a3-d07d-22bc-904a-93f36a80d701">
+      <Execution id="f3d2b28c-bd81-40b2-a245-f9c69e403d21" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.XrvLtpWorkflowTests" name="TheMiniShowRunsThroughTheAppAndTheOutputUnitsActAsTheScriptSays" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AsmVoiceWorkflowTests.ASpeechLoadedIsPutAtTheCentre(name: &quot;hello&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="5f05f1c5-9eeb-1696-152d-d617ab867353">
+      <Execution id="828b85a6-b30a-4d56-9e0a-44c588d1c947" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AsmVoiceWorkflowTests" name="ASpeechLoadedIsPutAtTheCentre" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AsmVoiceWorkflowTests.WhatIsSaidEditsTheSceneAndTheMachineAnswers" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="dd48d652-a2f8-4e70-ea2e-031ea7c14b7d">
+      <Execution id="334ac957-4974-4423-a918-8aa080a51a3f" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AsmVoiceWorkflowTests" name="WhatIsSaidEditsTheSceneAndTheMachineAnswers" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.CaeUscV25AppTests.SpeechRestorationSystemReplacesTheDamagedSectionsAndTheFileHasTheLengthItShould" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="3f3cb2a1-ed50-6057-8760-9db2fc5d810a">
+      <Execution id="16f44873-7cc6-4986-b2c7-ece7e7b4c956" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CaeUscV25AppTests" name="SpeechRestorationSystemReplacesTheDamagedSectionsAndTheFileHasTheLengthItShould" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.StandaloneAppsTests.McaHoldsAConversationAndSpeaksEachReply" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="cd5cb8d0-cea2-9fd5-5d93-7ea2cbfd65d8">
+      <Execution id="01cea381-1ea3-4787-829b-e20cfb639373" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.StandaloneAppsTests" name="McaHoldsAConversationAndSpeaksEachReply" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;Who wrote Hamlet?&quot;, sat: &quot;person&quot;, lat: &quot;&quot;, domain: &quot;general&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="dd6bfc86-0164-3e7e-412c-26fe6c797f3f">
+      <Execution id="63e97316-e33e-4119-8ebf-076c8bb6f3cd" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MqaAppTests" name="QuestionAnalysisGivesTheIntention" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.CaeUscV25AppTests.EnhancedAudioconferenceExperienceFindsTheTwoSpeakersOfTheDemoRoomWhereAndWhenTheySpeak" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="800078be-6f07-54de-5322-f4c3c27356b0">
+      <Execution id="821130c4-7491-4204-a54a-15613d58d381" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CaeUscV25AppTests" name="EnhancedAudioconferenceExperienceFindsTheTwoSpeakersOfTheDemoRoomWhereAndWhenTheySpeak" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.NprWorkflowTests.TheNprWorkflowShowsThePageAsksForAColumnAndPresentsThePortableAvatar" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="dba8afac-4db3-527b-8328-f64ab674b445">
+      <Execution id="0052c969-a35d-42f8-9cbb-79c91e8bc821" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.NprWorkflowTests" name="TheNprWorkflowShowsThePageAsksForAColumnAndPresentsThePortableAvatar" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.StandaloneAppsTests.AmcAnswersWhatItHearsAndSeesAndSpeaksTheReply" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="6923fcbd-64dc-14e9-ae82-e46d96ec9884">
+      <Execution id="7da1e206-2012-4cde-8eb1-51009ad4df33" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.StandaloneAppsTests" name="AmcAnswersWhatItHearsAndSeesAndSpeaksTheReply" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.CaoWorkflowTests.TheWorkflowReadsAndNamesOnlyPortsOfTheBoundary" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="61b766e7-6cf6-de77-478a-5583ac1f0882">
+      <Execution id="0debc382-eb6d-4dfb-9c1a-1d74de69ade2" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CaoWorkflowTests" name="TheWorkflowReadsAndNamesOnlyPortsOfTheBoundary" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MqaAppTests.AnswerToQuestionTellsTheModelWhatTheObjectIsAndWhatIsAsked" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="c24a4f16-8eb6-2094-5894-15cb655ae8de">
+      <Execution id="5e583c60-78d3-4969-84f1-ac49c07bd0fa" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MqaAppTests" name="AnswerToQuestionTellsTheModelWhatTheObjectIsAndWhatIsAsked" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MtsWorkflowTests.TheMtsWorkflowTakesModelAndLanguagesOnceThenTranslatesShowingTheTextBeforeThePortableAvatar" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="ec7577db-031e-f0d8-e78d-228b16178d20">
+      <Execution id="565fca73-39f6-46cd-9481-5ac0e8c6a167" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MtsWorkflowTests" name="TheMtsWorkflowTakesModelAndLanguagesOnceThenTranslatesShowingTheTextBeforeThePortableAvatar" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AsmVoiceWorkflowTests.ASpeechLoadedIsPutAtTheCentre(name: &quot;speech&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="8307ba84-da03-80fc-056a-6dc3eb64b88f">
+      <Execution id="d0aa6c16-474b-435e-872c-fdc917593e4d" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AsmVoiceWorkflowTests" name="ASpeechLoadedIsPutAtTheCentre" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.TheStandaloneProgramSpeaksItsPromptThroughRsr(app: &quot;MAC&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="b2205285-f217-e75d-2128-206417f16a31">
+      <Execution id="aa928312-5245-4ed8-bd94-c537e01e4934" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="TheStandaloneProgramSpeaksItsPromptThroughRsr" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MasSrsAppTests.SpeechModelCreationGivesTheNetworkTrainedOfflineOnTheNamedSegments" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="29a43f30-cda3-c25c-875d-f220455e0490">
+      <Execution id="f44a1cb3-272f-4a6a-95d2-1f84f83db63f" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MasSrsAppTests" name="SpeechModelCreationGivesTheNetworkTrainedOfflineOnTheNamedSegments" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.CaeUscV25AppTests.SpeechRestorationSystemInTheVoiceOfTheSpeakerGivesTheWholeRestoredSegment" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="f364a10c-794a-1337-a0e7-be7e47f4548a">
+      <Execution id="1b8e82d9-2530-44f6-81cc-2e4f8b224ce6" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CaeUscV25AppTests" name="SpeechRestorationSystemInTheVoiceOfTheSpeakerGivesTheWholeRestoredSegment" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AmcWorkflowTests.TheAmcWorkflowOffersWordsAndFaceEachTurnWithTheMemoryOfThePreviousTurn" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="1209d943-78ff-2b00-976d-23946e8164e6">
+      <Execution id="bd6d00e1-c5de-40d2-9684-f810bbc87980" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AmcWorkflowTests" name="TheAmcWorkflowOffersWordsAndFaceEachTurnWithTheMemoryOfThePreviousTurn" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.CaeUscV25AppTests.SpeechRestorationSystemSaysWhatIsWrongWithWhatItWasGiven" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="0ce540a6-b4b7-4556-7bb8-b52606a18384">
+      <Execution id="e5ee0a90-6315-446c-b2a0-014055433b07" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CaeUscV25AppTests" name="SpeechRestorationSystemSaysWhatIsWrongWithWhatItWasGiven" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.McaAnswersATypedTurn" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="803f3f5b-4b99-bf28-f67e-bc552fe99c43">
+      <Execution id="3c05febb-bcce-4f15-b631-b64c085b3699" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="McaAnswersATypedTurn" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.TheStandaloneAmqProgramAnswersAndTheAnswerSpeaks" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="0dcdb77c-379e-8966-fc2e-ae6f01b18728">
+      <Execution id="47f220ec-d9ae-42ab-90cc-021605feed1c" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="TheStandaloneAmqProgramAnswersAndTheAnswerSpeaks" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MacWorkflowTests.TheMacWorkflowWelcomesAsksFaceAndSpeechThenPresentsThePortableAvatarOfTheVerdict" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="01087617-2ddd-aee2-a78b-7ff40076abbf">
+      <Execution id="a4e986aa-67fc-410a-aba0-4d83028e3ee6" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MacWorkflowTests" name="TheMacWorkflowWelcomesAsksFaceAndSpeechThenPresentsThePortableAvatarOfTheVerdict" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.CaeUscV25AppTests.AudioRecordingPreservationRefusesWhatItCannotUse" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="a74eb88f-9a13-4935-d5a4-e11b6b2bf727">
+      <Execution id="7bd69486-8233-47cb-833e-ebb7a0c42870" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CaeUscV25AppTests" name="AudioRecordingPreservationRefusesWhatItCannotUse" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.HciWorkflowTests.YesRecognisedConversationPauseAndContinue" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="f01df912-23ff-7e1b-2b10-aef3aaa6e7f5">
+      <Execution id="b5ca8fcd-a36b-4d18-afd3-c419bd477264" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.HciWorkflowTests" name="YesRecognisedConversationPauseAndContinue" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.McaAnswersASpokenTurn" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="37a1b2bb-13a2-de09-3087-3141eda8e889">
+      <Execution id="4afcbf7e-6e5f-44c8-bbcb-d4e7ff074efb" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="McaAnswersASpokenTurn" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MqaAppTests.NaturalLanguageUnderstandingPassesTheInstanceIdentifierOn" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="3259401b-18b4-941a-0214-4d155f66e023">
+      <Execution id="442847a9-21a1-448c-a323-727e8c142725" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MqaAppTests" name="NaturalLanguageUnderstandingPassesTheInstanceIdentifierOn" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.TheConversationKeepsItsMemoryFromTurnToTurn(app: &quot;MCA&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="fd1449fe-3e16-c085-bf4b-a44d853aafdc">
+      <Execution id="8525e323-470d-46f5-8d88-40877454d726" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="TheConversationKeepsItsMemoryFromTurnToTurn" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MasSrsAppTests.TheWorkflowOffersReadyMadeRecordingsWithTheirSectionsAndTheSixNetworks" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="4eedf9b1-7375-b056-bc1d-769e8ae884da">
+      <Execution id="41292d7b-26b2-46b3-b02c-73a20711e352" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MasSrsAppTests" name="TheWorkflowOffersReadyMadeRecordingsWithTheirSectionsAndTheSixNetworks" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AmqWorkflowTests.TheAmqWorkflowAsksChoosesTheQuestionPresentsTheAnswerAndEndsWhenThePersonSaysNo" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="c9174dc6-1f30-92a7-794d-cb04c04c7389">
+      <Execution id="cef58f3a-a044-4ba1-b9d1-3cf1894b0ae5" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AmqWorkflowTests" name="TheAmqWorkflowAsksChoosesTheQuestionPresentsTheAnswerAndEndsWhenThePersonSaysNo" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AUserAgentWorkflowTests.TheAUserRunsItsWorkflowAndOpensTheDoorWhenTheBellRings" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="4c5d393e-1d0a-1a92-2889-b583d99c743d">
+      <Execution id="114cacb6-4ffc-421a-8955-09898897829e" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AUserAgentWorkflowTests" name="TheAUserRunsItsWorkflowAndOpensTheDoorWhenTheBellRings" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.CaeUscV25AppTests.EnhancedAudioconferenceExperienceSaysWhatIsWrongWithWhatItWasGiven" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="255576fa-a862-a6ae-126c-4aaf42533f26">
+      <Execution id="a5b7845a-db9d-4f45-b3cd-3bba1838339b" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CaeUscV25AppTests" name="EnhancedAudioconferenceExperienceSaysWhatIsWrongWithWhatItWasGiven" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.MtsTranslatesATypedTurn" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="7ead4961-c78e-628f-4011-e9f1122212e6">
+      <Execution id="4f39ec61-2df9-4b4a-8fd7-6d71dd66dd20" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="MtsTranslatesATypedTurn" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.WorkflowTests.Workflows" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="421cbc17-5b03-c850-45bd-e7fa1b077753">
+      <Execution id="4167b638-11e3-4bae-9161-2bdd0a1d6b9d" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.WorkflowTests" name="Workflows" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MasSrsAppTests.TheTextToSpeechTakesOnlyANetworkOfItsFolderByName" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="4d45a5e3-61bf-1eff-2b00-df469d931002">
+      <Execution id="1986bbeb-23ca-4419-863c-226b87aefecf" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MasSrsAppTests" name="TheTextToSpeechTakesOnlyANetworkOfItsFolderByName" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AsmVoiceWorkflowTests.ASceneDeletedAtTheStartIsForgottenAndTheNewSpeechIsPlaced" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="a7e041b2-74fc-f8ec-e506-2e930dce9d01">
+      <Execution id="6b90b428-8f7d-4b17-9b01-305f797b7aeb" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AsmVoiceWorkflowTests" name="ASceneDeletedAtTheStartIsForgottenAndTheNewSpeechIsPlaced" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;What colour is this animal?&quot;, sat: &quot;entity&quot;, lat: &quot;colour&quot;, domain: &quot;visual object&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="f977c791-ae52-0cf9-da7d-a8239ddeb2c2">
+      <Execution id="84604335-3584-48aa-864f-4ab0c7a55a89" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MqaAppTests" name="QuestionAnalysisGivesTheIntention" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.TheConversationKeepsItsMemoryFromTurnToTurn(app: &quot;AMC&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="ce4163f8-d0d8-130a-70ae-587f6d1157bc">
+      <Execution id="07aed618-27b2-43c2-8dae-703100d8f28e" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="TheConversationKeepsItsMemoryFromTurnToTurn" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.AmqAppAnswersThroughItsWorkflow" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="1c0b1bd1-1ea1-9a52-2b2f-5109cba8aeac">
+      <Execution id="c9b31bf7-6f02-419f-a8a5-a576b5f1cee0" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="AmqAppAnswersThroughItsWorkflow" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AcrWorkflowTests.TheAcrWorkflowWelcomesAsksTheNameTheFaceAndTheSpeechThenConfirmsTheRegistration" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="43f373a6-eeb9-dc9f-f2ca-2dc45d212a92">
+      <Execution id="c956c49c-c1c7-46b5-848b-f1b61add0264" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AcrWorkflowTests" name="TheAcrWorkflowWelcomesAsksTheNameTheFaceAndTheSpeechThenConfirmsTheRegistration" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.AmcAnswersASpokenTurnWithTheFace" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="d1020ac5-d2c6-4a80-cf31-3d366abc5a04">
+      <Execution id="4f4f66a6-1dde-440a-a474-07ba6cb5fb10" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="AmcAnswersASpokenTurnWithTheFace" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MqaAppTests.TheMqaWorkflowOffersThePictureTheQuestionAndTheMachineAndPresentsTheAnswer" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="b4202637-6328-acc7-7321-d5be9d03073b">
+      <Execution id="373d5dab-7035-4078-9c7c-55b09cfd20af" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MqaAppTests" name="TheMqaWorkflowOffersThePictureTheQuestionAndTheMachineAndPresentsTheAnswer" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.TstAppTests.TheTstWorkflowTakesTheLanguagesOnceThenShowsAndPlaysEachTranslation" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="5dbc4c13-480b-ec42-56b4-11685a7f6acc">
+      <Execution id="a517ba4d-ef28-4c85-bb52-a09d12882a8b" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.TstAppTests" name="TheTstWorkflowTakesTheLanguagesOnceThenShowsAndPlaysEachTranslation" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.StandaloneAppsTests.MtsTranslatesATypedAndASpokenSentenceAndSpeaksTheTranslation" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="675adaef-0dc9-4c10-e7f4-2d197d2a6285">
+      <Execution id="9f4b88fd-36c1-45df-a8a8-b145627d5256" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.StandaloneAppsTests" name="MtsTranslatesATypedAndASpokenSentenceAndSpeaksTheTranslation" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.CecAppTests.TheCecWorkflowOffersTheFaceTheWordsTheSelectorAndTheMachineEachTurn" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="47fa01bb-f408-904f-415c-9393c247ce33">
+      <Execution id="981aa6fd-aa7b-43b0-a070-4ad57190f480" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CecAppTests" name="TheCecWorkflowOffersTheFaceTheWordsTheSelectorAndTheMachineEachTurn" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;Where does it live?&quot;, sat: &quot;location&quot;, lat: &quot;&quot;, domain: &quot;visual object&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="08d7398a-f5b6-f506-91fd-1e2306337d40">
+      <Execution id="1678f982-79ad-439e-81fd-c4b0cec73173" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MqaAppTests" name="QuestionAnalysisGivesTheIntention" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AppModulesTests.TheStandaloneProgramSpeaksItsPromptThroughRsr(app: &quot;ACR&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="bb0a0ef2-310d-3442-83fa-6f399d301098">
+      <Execution id="3d54536c-874e-4645-b941-f2c14e6a3ba1" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AppModulesTests" name="TheStandaloneProgramSpeaksItsPromptThroughRsr" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.TstAppTests.TheModuleTranslatesATypedAndASpokenSentenceIntoTextAndSpeech" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="dc7226f3-9636-4b8b-b5a8-268d01243311">
+      <Execution id="6e3bff67-c10b-4076-93fd-ec1088cff5f0" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.TstAppTests" name="TheModuleTranslatesATypedAndASpokenSentenceIntoTextAndSpeech" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.XrvLtpWorkflowTests.TheLamplighterRunsByItselfThroughTheAppWithTheVirtualVenueOnMmmTec" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="58e26e32-7d4d-0421-e847-386c9731ec71">
+      <Execution id="54963080-1e73-4ba7-bfae-8c2420320e47" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.XrvLtpWorkflowTests" name="TheLamplighterRunsByItselfThroughTheAppWithTheVirtualVenueOnMmmTec" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MasSrsAppTests.ADamagedListCrossesTheServiceWhole" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="bbe72680-ac97-410d-862e-ae0844cfe3c7">
+      <Execution id="2117361d-1697-4b42-ae3c-91ab870476f1" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MasSrsAppTests" name="ADamagedListCrossesTheServiceWhole" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MqaAppTests.TheModuleSaysWhatTheObjectIsAndAnswers" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="e7d9eae5-6d83-c2fe-cc18-2da649548cbf">
+      <Execution id="14f71270-2120-4f15-a5b1-2f794ef5116f" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MqaAppTests" name="TheModuleSaysWhatTheObjectIsAndAnswers" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.XrvLtpWorkflowTests.AnAimThatDegradesIsToldToTheOperatorAndTheShowGoesOn" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="6e0a09a5-4f0b-76e6-d45e-a22a10489bf7">
+      <Execution id="5d4a01c3-f332-47a2-afdb-cbc5aca83776" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.XrvLtpWorkflowTests" name="AnAimThatDegradesIsToldToTheOperatorAndTheShowGoesOn" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;Is it dangerous?&quot;, sat: &quot;yes/no&quot;, lat: &quot;&quot;, domain: &quot;visual object&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="63d18c7f-59f4-bedd-b14f-31569f1d4a34">
+      <Execution id="624f525d-ee84-4f72-aeb4-600cf60387a1" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MqaAppTests" name="QuestionAnalysisGivesTheIntention" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.StandaloneAppsTests.NprReadsTheClickedColumnAloud" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="d0b18e4b-044e-1f6d-092e-6ba710e22393">
+      <Execution id="c0fd35c3-55f3-44ba-90d2-97533ed3f587" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.StandaloneAppsTests" name="NprReadsTheClickedColumnAloud" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.CaeUscV25AppTests.AudioRecordingPreservationKeepsTheTapeAsItIsFindsItsIrregularitiesAndGivesTheAccessCopy" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="1f069dfa-173b-c187-48c7-df9ceb342887">
+      <Execution id="ed25afc3-6201-43fd-a3aa-7c78adb0de39" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.CaeUscV25AppTests" name="AudioRecordingPreservationKeepsTheTapeAsItIsFindsItsIrregularitiesAndGivesTheAccessCopy" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.AsmVoiceWorkflowTests.TheModuleStartsWithTheRealAimsAsThePersonsUserAgentStartsIt" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="9c25e1c6-e2c5-a014-aabd-16bbf6efd93d">
+      <Execution id="e47de815-3035-43fe-b650-22b67fc0fa52" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.AsmVoiceWorkflowTests" name="TheModuleStartsWithTheRealAimsAsThePersonsUserAgentStartsIt" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MqaAppTests.QuestionAnalysisGivesTheIntention(question: &quot;How many legs does it have?&quot;, sat: &quot;quantity&quot;, lat: &quot;&quot;, domain: &quot;visual object&quot;)" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="0be41abf-c7a0-2677-6b04-72eb745dd518">
+      <Execution id="c63f52e1-b6d6-47ff-bf6f-dc8c5f084ea7" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MqaAppTests" name="QuestionAnalysisGivesTheIntention" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.HciWorkflowTests.NobodyRecognisedIsNotEligible" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="b348096a-2a41-4082-f477-c3afe88d700b">
+      <Execution id="4f541b25-b73f-4929-8a36-4efecd20a0b7" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.HciWorkflowTests" name="NobodyRecognisedIsNotEligible" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.McaWorkflowTests.TheMcaWorkflowTakesTheModelThenEachTurnOffersWordsModelIdAndMemoryAndPresentsThePortableAvatar" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="1658eb9d-2c67-8659-9c5d-086cf0b4789e">
+      <Execution id="00382147-372b-4173-91d3-baba9991ee4a" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.McaWorkflowTests" name="TheMcaWorkflowTakesTheModelThenEachTurnOffersWordsModelIdAndMemoryAndPresentsThePortableAvatar" />
+    </UnitTest>
+    <UnitTest name="Mpai.Aif.Tests.MasSrsAppTests.TheTableGivesAValidDamagedListAndTheWordsInOrder" storage="d:\ai\test\mpai.aif.tests\bin\debug\net10.0\mpai.aif.tests.dll" id="5ec4e64c-7ac9-85c7-057f-02d4034c16e6">
+      <Execution id="223b5fd7-550f-49f5-bab8-dea023243863" />
+      <TestMethod codeBase="D:\AI\Test\Mpai.Aif.Tests\bin\Debug\net10.0\Mpai.Aif.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Mpai.Aif.Tests.MasSrsAppTests" name="TheTableGivesAValidDamagedListAndTheWordsInOrder" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f4ab5341-ce71-d081-faf8-a1c69e0175e7" executionId="dbc5dd07-67c6-4f86-af7e-879cf4009b5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7d9eae5-6d83-c2fe-cc18-2da649548cbf" executionId="14f71270-2120-4f15-a5b1-2f794ef5116f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1658eb9d-2c67-8659-9c5d-086cf0b4789e" executionId="00382147-372b-4173-91d3-baba9991ee4a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0dcdb77c-379e-8966-fc2e-ae6f01b18728" executionId="47f220ec-d9ae-42ab-90cc-021605feed1c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08d7398a-f5b6-f506-91fd-1e2306337d40" executionId="1678f982-79ad-439e-81fd-c4b0cec73173" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b348096a-2a41-4082-f477-c3afe88d700b" executionId="4f541b25-b73f-4929-8a36-4efecd20a0b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec7577db-031e-f0d8-e78d-228b16178d20" executionId="565fca73-39f6-46cd-9481-5ac0e8c6a167" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="675adaef-0dc9-4c10-e7f4-2d197d2a6285" executionId="9f4b88fd-36c1-45df-a8a8-b145627d5256" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2205285-f217-e75d-2128-206417f16a31" executionId="aa928312-5245-4ed8-bd94-c537e01e4934" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c24a4f16-8eb6-2094-5894-15cb655ae8de" executionId="5e583c60-78d3-4969-84f1-ac49c07bd0fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f364a10c-794a-1337-a0e7-be7e47f4548a" executionId="1b8e82d9-2530-44f6-81cc-2e4f8b224ce6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6923fcbd-64dc-14e9-ae82-e46d96ec9884" executionId="7da1e206-2012-4cde-8eb1-51009ad4df33" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ce540a6-b4b7-4556-7bb8-b52606a18384" executionId="e5ee0a90-6315-446c-b2a0-014055433b07" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9174dc6-1f30-92a7-794d-cb04c04c7389" executionId="cef58f3a-a044-4ba1-b9d1-3cf1894b0ae5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c0b1bd1-1ea1-9a52-2b2f-5109cba8aeac" executionId="c9b31bf7-6f02-419f-a8a5-a576b5f1cee0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f01df912-23ff-7e1b-2b10-aef3aaa6e7f5" executionId="b5ca8fcd-a36b-4d18-afd3-c419bd477264" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a7e041b2-74fc-f8ec-e506-2e930dce9d01" executionId="6b90b428-8f7d-4b17-9b01-305f797b7aeb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01087617-2ddd-aee2-a78b-7ff40076abbf" executionId="a4e986aa-67fc-410a-aba0-4d83028e3ee6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8307ba84-da03-80fc-056a-6dc3eb64b88f" executionId="d0aa6c16-474b-435e-872c-fdc917593e4d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0be41abf-c7a0-2677-6b04-72eb745dd518" executionId="c63f52e1-b6d6-47ff-bf6f-dc8c5f084ea7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f3cb2a1-ed50-6057-8760-9db2fc5d810a" executionId="16f44873-7cc6-4986-b2c7-ece7e7b4c956" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1020ac5-d2c6-4a80-cf31-3d366abc5a04" executionId="4f4f66a6-1dde-440a-a474-07ba6cb5fb10" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d45a5e3-61bf-1eff-2b00-df469d931002" executionId="1986bbeb-23ca-4419-863c-226b87aefecf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f05f1c5-9eeb-1696-152d-d617ab867353" executionId="828b85a6-b30a-4d56-9e0a-44c588d1c947" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dd48d652-a2f8-4e70-ea2e-031ea7c14b7d" executionId="334ac957-4974-4423-a918-8aa080a51a3f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ec4e64c-7ac9-85c7-057f-02d4034c16e6" executionId="223b5fd7-550f-49f5-bab8-dea023243863" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="43f373a6-eeb9-dc9f-f2ca-2dc45d212a92" executionId="c956c49c-c1c7-46b5-848b-f1b61add0264" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29a43f30-cda3-c25c-875d-f220455e0490" executionId="f44a1cb3-272f-4a6a-95d2-1f84f83db63f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e0a09a5-4f0b-76e6-d45e-a22a10489bf7" executionId="5d4a01c3-f332-47a2-afdb-cbc5aca83776" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c5d393e-1d0a-1a92-2889-b583d99c743d" executionId="114cacb6-4ffc-421a-8955-09898897829e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0b18e4b-044e-1f6d-092e-6ba710e22393" executionId="c0fd35c3-55f3-44ba-90d2-97533ed3f587" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="800078be-6f07-54de-5322-f4c3c27356b0" executionId="821130c4-7491-4204-a54a-15613d58d381" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9c25e1c6-e2c5-a014-aabd-16bbf6efd93d" executionId="e47de815-3035-43fe-b650-22b67fc0fa52" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7ead4961-c78e-628f-4011-e9f1122212e6" executionId="4f39ec61-2df9-4b4a-8fd7-6d71dd66dd20" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce4163f8-d0d8-130a-70ae-587f6d1157bc" executionId="07aed618-27b2-43c2-8dae-703100d8f28e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58e26e32-7d4d-0421-e847-386c9731ec71" executionId="54963080-1e73-4ba7-bfae-8c2420320e47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="803f3f5b-4b99-bf28-f67e-bc552fe99c43" executionId="3c05febb-bcce-4f15-b631-b64c085b3699" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d9ff67a3-d07d-22bc-904a-93f36a80d701" executionId="f3d2b28c-bd81-40b2-a245-f9c69e403d21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dd6bfc86-0164-3e7e-412c-26fe6c797f3f" executionId="63e97316-e33e-4119-8ebf-076c8bb6f3cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="63d18c7f-59f4-bedd-b14f-31569f1d4a34" executionId="624f525d-ee84-4f72-aeb4-600cf60387a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc7226f3-9636-4b8b-b5a8-268d01243311" executionId="6e3bff67-c10b-4076-93fd-ec1088cff5f0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1209d943-78ff-2b00-976d-23946e8164e6" executionId="bd6d00e1-c5de-40d2-9684-f810bbc87980" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="78d30670-e230-79b4-c27f-69e5283675e4" executionId="730f8c4f-5ae7-402f-82f4-8fb9659ff2f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="47fa01bb-f408-904f-415c-9393c247ce33" executionId="981aa6fd-aa7b-43b0-a070-4ad57190f480" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fd1449fe-3e16-c085-bf4b-a44d853aafdc" executionId="8525e323-470d-46f5-8d88-40877454d726" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="37a1b2bb-13a2-de09-3087-3141eda8e889" executionId="4afcbf7e-6e5f-44c8-bbcb-d4e7ff074efb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="421cbc17-5b03-c850-45bd-e7fa1b077753" executionId="4167b638-11e3-4bae-9161-2bdd0a1d6b9d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b4202637-6328-acc7-7321-d5be9d03073b" executionId="373d5dab-7035-4078-9c7c-55b09cfd20af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dba8afac-4db3-527b-8328-f64ab674b445" executionId="0052c969-a35d-42f8-9cbb-79c91e8bc821" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bbe72680-ac97-410d-862e-ae0844cfe3c7" executionId="2117361d-1697-4b42-ae3c-91ab870476f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5dbc4c13-480b-ec42-56b4-11685a7f6acc" executionId="a517ba4d-ef28-4c85-bb52-a09d12882a8b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3259401b-18b4-941a-0214-4d155f66e023" executionId="442847a9-21a1-448c-a323-727e8c142725" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd5cb8d0-cea2-9fd5-5d93-7ea2cbfd65d8" executionId="01cea381-1ea3-4787-829b-e20cfb639373" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bb0a0ef2-310d-3442-83fa-6f399d301098" executionId="3d54536c-874e-4645-b941-f2c14e6a3ba1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f977c791-ae52-0cf9-da7d-a8239ddeb2c2" executionId="84604335-3584-48aa-864f-4ab0c7a55a89" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08cd3529-8f57-f98c-c533-3092a318a0d6" executionId="11d9aaad-80d1-46f6-9d23-17aa9efaec10" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a74eb88f-9a13-4935-d5a4-e11b6b2bf727" executionId="7bd69486-8233-47cb-833e-ebb7a0c42870" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="255576fa-a862-a6ae-126c-4aaf42533f26" executionId="a5b7845a-db9d-4f45-b3cd-3bba1838339b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4eedf9b1-7375-b056-bc1d-769e8ae884da" executionId="41292d7b-26b2-46b3-b02c-73a20711e352" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f069dfa-173b-c187-48c7-df9ceb342887" executionId="ed25afc3-6201-43fd-a3aa-7c78adb0de39" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="61b766e7-6cf6-de77-478a-5583ac1f0882" executionId="0debc382-eb6d-4dfb-9c1a-1d74de69ade2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="61" executed="61" passed="60" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.18]   Discovering: Mpai.Aif.Tests&#xD;
+[xUnit.net 00:00:00.44]   Discovered:  Mpai.Aif.Tests&#xD;
+[xUnit.net 00:00:00.48]   Starting:    Mpai.Aif.Tests&#xD;
+[xUnit.net 00:00:01.73]       workflows.json: 2 difference(s) from the recorded state. A new failure is a regression; a new success is accepted with MPAI_UPDATE_EXPECTED=1.
+  Apps/CAE/AES/AES.orch
+    expected: Module 1CAE-AES-V2.5-I01: 5 offers, 1 asks; every Port declared
+    now:      Module 1CAE-AES-V2.5-I01: 3 offers, 1 asks; every Port declared
+  Apps/MMC/ACR/OSD-ACR.orch
+    expected: Module 1OSD-ACR-V1.5-I01: 11 offers, 4 asks; every Port declared
+    now:      Module 1OSD-ACR-V1.5-I01: 5 offers, 1 asks; every Port declared&#xD;
+[xUnit.net 00:00:01.73]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.73]         D:\AI\Test\Mpai.Aif.Tests\Expected.cs(52,0): at Mpai.Aif.Tests.Expected.Match(String file, IReadOnlyDictionary`2 actual)&#xD;
+[xUnit.net 00:00:01.73]         D:\AI\Test\Mpai.Aif.Tests\SystemTests.cs(365,0): at Mpai.Aif.Tests.WorkflowTests.Workflows()&#xD;
+[xUnit.net 00:00:01.73]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:01.73]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5:1' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow 'OSD-BTO-V1.5:1' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-TTS-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-GFD-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-PMX-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+A-User Host [workflow] workflow MMM-LIFE-A-User over 1PGM-ATU-V1.0-I01&#xD;
+A-User Host [workflow] [C] started 1PGM-ATU-V1.0-I01&#xD;
+A-User Host [workflow] device "Command": stream Command (PGM-HCM-V1.0), stream Text (OSD-BTO-V1.5)&#xD;
+A-User Host [workflow] device "Hearing": stream Speech (OSD-BSO-V1.5), stream Sound (OSD-BAO-V1.5)&#xD;
+A-User Host [workflow] device "Seeing": stream Sight (OSD-BVO-V1.5)&#xD;
+A-User Host [workflow] device "Room": stream RoomAnswer (MMM-PAC-V2.2), deliver RoomRequest (MMM-PAC-V2.2)&#xD;
+A-User Host [workflow] device "Response": deliver Response (PGM-HCM-V1.0)&#xD;
+A-User Host [workflow] device "Doing": deliver Action (MMM-ACT-V2.2)&#xD;
+A-User Host [workflow] device "Avatar": deliver Avatar (PAF-PAV-V1.6)&#xD;
+A-User Host - A-User: I am ready: tell me what to do.&#xD;
+A-User Host - You: When the bell rings, open the door and say welcome.&#xD;
+[ONNX] encoder_model.onnx: CPU (CUDA unavailable: Unable to find an entry point named 'OrtSessionOptionsAppendExecutionProvider_CUDA' in DLL 'onnxruntime'.)&#xD;
+A-User Host - A-User: All right: when the bell rings, I will open the door and say welcome.&#xD;
+[ONNX] yolox_s.onnx: CPU&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+A-User Host - A-User: walking to the doorway&#xD;
+[AIF] 1MMC-AMC-V2.5-I01: flow 'OSD-BTO-V1.5:1' declares Output 1, but 1MMC-NLU-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-AMC-V2.5-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5:1' declares Output 1, but 1MMC-NLU-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-AMC-V2.5-I01: flow '1MMC-NLU-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+A-User Host - A-User: the door: open&#xD;
+A-User Host - A-User: Welcome!&#xD;
+A-User Host [workflow] device "Command" brought to its safe state: Stop&#xD;
+A-User Host [workflow] device "Hearing" brought to its safe state: Stop&#xD;
+A-User Host [workflow] device "Seeing" brought to its safe state: Stop&#xD;
+A-User Host [workflow] device "Room" brought to its safe state: Stop&#xD;
+A-User Host [workflow] device "Response" brought to its safe state: Stop&#xD;
+A-User Host [workflow] device "Doing" brought to its safe state: Stop&#xD;
+A-User Host [workflow] device "Avatar" brought to its safe state: Stop&#xD;
+[AIF] 1XRV-END-V1.0-I01 reports: not a valid XRV-RDI-V1.0: : Required properties ["REDataInTime","REDataIn","UEnvironmentID"] are not present&#xD;
+[ONNX] model.onnx: CPU&#xD;
+[ONNX] hsemotion_enet_b0_8_va_mtl.onnx: CPU&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5:1' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow 'OSD-BTO-V1.5:1' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-TTS-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-GFD-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-PMX-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[ONNX] decoder_model.onnx: CPU&#xD;
+[MMC-EDP-V2.5] emotion NEUTRAL, attitude friendly&#xD;
+A-User Host [workflow] [C] stopped 1PGM-ATU-V1.0-I01&#xD;
+[MMC-EDP-V2.5] emotion NEUTRAL, attitude friendly&#xD;
+[AIF] 1MMC-MTS-V2.5-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5:1' declares Output 1, but 1MMC-TTT-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MTS-V2.5-I01: flow 'OSD-BTO-V1.5:1' declares Output 1, but 1MMC-TTT-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MTS-V2.5-I01: flow '1MMC-TTT-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-TTS-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MTS-V2.5-I01: flow '1MMC-TTT-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-PMX-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[ONNX] decoder_with_past_model.onnx: CPU&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[ONNX] blip_vision_model.onnx: CPU&#xD;
+[MMC-SOE-V2.5] open hello&#xD;
+[MMC-TTT-V2.5] en -&gt; it&#xD;
+[MMC-TTT-V2.5] en -&gt; it&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[ASR] ports in: OSD-BSO-V1.5#1; looking for reply=OSD-BSO-V1.5#2 image=OSD-BSO-V1.5#1&#xD;
+[ASR] ports in: OSD-BSO-V1.5#1; looking for reply=OSD-BSO-V1.5#2 image=OSD-BSO-V1.5#1&#xD;
+[MMC-ASR-V2.5] whisper-server ready on port 64730: 307D12F9ABEBF672F37F80B3DD2E2B37.data kept loaded&#xD;
+[MMC-ASR-V2.5] heard 7 words&#xD;
+[MMC-ASR-V2.5] heard 7 words&#xD;
+[MMC-SOE-V2.5] open speech&#xD;
+[MMC-TTT-V2.5] en -&gt; it&#xD;
+[ONNX] blip_text_encoder_wrapper.onnx: CPU&#xD;
+[MMC-TTT-V2.5] en -&gt; it&#xD;
+[ONNX] blip_decoder_context_dynamic.onnx: CPU&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[AIF] 1MMC-AMC-V2.5-I01: flow 'OSD-BTO-V1.5:1' declares Output 1, but 1MMC-NLU-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-AMC-V2.5-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5:1' declares Output 1, but 1MMC-NLU-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-AMC-V2.5-I01: flow '1MMC-NLU-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[MMC-SOE-V2.5] open old&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5:1' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow 'OSD-BTO-V1.5:1' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-TTS-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-GFD-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-PMX-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[ASR] ports in: OSD-BSO-V1.5#1; looking for reply=OSD-BSO-V1.5#2 image=OSD-BSO-V1.5#1&#xD;
+[MMC-ASR-V2.5] heard 11 words&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-SOE-V2.5] open speech1&#xD;
+[ASR] ports in: OSD-BSO-V1.5#1; looking for reply=OSD-BSO-V1.5#2 image=OSD-BSO-V1.5#1&#xD;
+[MMC-ASR-V2.5] heard 9 words&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-EDP-V2.5] emotion HAPPINESS, attitude friendly&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[CAE-AOE-V1.0] open violin&#xD;
+[CAE-AOE-V1.0] open drums&#xD;
+[AIF] 1MMC-MTS-V2.5-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5:1' declares Output 1, but 1MMC-TTT-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MTS-V2.5-I01: flow 'OSD-BTO-V1.5:1' declares Output 1, but 1MMC-TTT-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MTS-V2.5-I01: flow '1MMC-TTT-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-TTS-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MTS-V2.5-I01: flow '1MMC-TTT-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-PMX-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[MMC-TTT-V2.5] en -&gt; fr&#xD;
+[AIF] 1MMC-AMC-V2.5-I01: flow 'OSD-BTO-V1.5:1' declares Output 1, but 1MMC-NLU-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-AMC-V2.5-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5:1' declares Output 1, but 1MMC-NLU-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-AMC-V2.5-I01: flow '1MMC-NLU-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[CAE-AOE-V1.0] open violin 2&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[ASR] ports in: OSD-BSO-V1.5#1; looking for reply=OSD-BSO-V1.5#2 image=OSD-BSO-V1.5#1&#xD;
+[MMC-ASR-V2.5] heard 11 words&#xD;
+[MMC-EDP-V2.5] emotion NEUTRAL, attitude confident&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5:1' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow 'OSD-BTO-V1.5:1' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-TTS-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-GFD-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1MMC-MCA-V2.5-I01: flow '1MMC-EDP-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1PAF-PMX-V1.6-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[AIF] 1CAV-HCI-V2.0-I01: flow '1MMC-ASR-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-NLU-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1CAV-HCI-V2.0-I01: flow '1MMC-NLU-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-EDP-V2.5-I01 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[AIF] 1CAV-HCI-V2.0-I01: flow '1MMC-NLU-V2.5-I01.OSD-BTO-V1.5' declares Output 1, but 1MMC-DKR-V2.5-I02 declares no Input group for OSD-BTO-V1.5; not used on this edge.&#xD;
+[ONNX] yamnet.onnx: CPU&#xD;
+[ONNX] ecapa-tdnn.onnx: CPU&#xD;
+[ONNX] scrfd_10g_bnkps.onnx: CPU&#xD;
+[ONNX] glintr100.onnx: CPU&#xD;
+[MMC-TTS-V2.5] voices configured: en, pt, es, de, fr, it, el&#xD;
+[ASR] ports in: OSD-BSO-V1.5#1; looking for reply=OSD-BSO-V1.5#2 image=OSD-BSO-V1.5#1&#xD;
+[MMC-ASR-V2.5] heard 7 words&#xD;
+[ASR] ports in: OSD-BSO-V1.5#1; looking for reply=OSD-BSO-V1.5#2 image=OSD-BSO-V1.5#1&#xD;
+[MMC-ASR-V2.5] heard 3 words&#xD;
+[MMC-EDP-V2.5] emotion NEUTRAL, attitude confident&#xD;
+[xUnit.net 00:07:52.24]   Finished:    Mpai.Aif.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-AOQKGJR" outcome="Error" timestamp="2026-12-07T00:56:29.2538014+01:00">
+        <Text>[xUnit.net 00:00:01.73]     Mpai.Aif.Tests.WorkflowTests.Workflows [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

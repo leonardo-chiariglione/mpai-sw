@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- THE SHARED CONFERENCE COMPONENT (2026-12-09, phase 1 of "Design - shared MMM Conference component"): the only code that knows how a conference is made. Every profile of Thalia
+       (the desktop, Thalia-web, the Remote one) calls it through IConferenceService; none holds conference logic of its own. Plain .NET: no Thalia, no MAS Service, no web host. -->
+
+  <PropertyGroup>
+    <AssemblyName>Mpai.Mmm.Conference</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Mpai.Mmm.Conference</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup><Compile Remove="Tests\**" /></ItemGroup>
+
+</Project>

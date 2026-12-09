@@ -117,6 +117,7 @@ window.rca = (() => {
   window.addEventListener('message', e => {
     if (e.source !== window.parent || window.parent === window || !trusted(e.origin) || !e.data) return;
     if (e.data.Kind === 'thalia-lady-here') { thalia = e.origin; document.body.classList.add('lady-in-pane'); sendWords(); }
+    if (e.data.Kind === 'thalia-command' && paneVoice) paneVoice.invokeMethodAsync('PaneCommand', String(e.data.Text || ''));
     if (e.data.Kind === 'thalia-voice' && paneVoice) paneVoice.invokeMethodAsync('PaneVoice', !!e.data.On);
   });
   if (window.parent !== window) window.parent.postMessage({ Kind: 'thalia-lady-ask' }, '*');      // the question says nothing about the person

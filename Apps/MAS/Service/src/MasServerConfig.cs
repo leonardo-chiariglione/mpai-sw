@@ -156,6 +156,8 @@ public sealed class MasServerConfig
     // browsers reach it (by default that of the conference now, else the one on this machine).
     public string? MmmLinkFile { get; init; }
     public string? MmmAddress { get; init; }
+    // THE REPOSITORY of the MMM Conference component (AllApps\MMM\Run\Run-Meeting.ps1 under it). Empty: the folder above AppDirectory. Where it is not found the Service asks the desktop's Thalia, as before.
+    public string? RepositoryRoot { get; init; }
 
     // Invited people only (THL Web): a file with one email per line; only they register, sign in and are served. None: everybody.
     public string? AllowedEmailsFile { get; init; }

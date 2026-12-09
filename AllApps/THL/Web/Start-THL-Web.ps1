@@ -53,7 +53,12 @@ if ($Accounts) { $cfg['AccountsDirectory'] = $Accounts }
 $cfgFile = Join-Path $dir 'mas-server-web.json'
 [IO.File]::WriteAllText($cfgFile, ($cfg | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding($false)))
 
-$service = Start-Process -FilePath 'dotnet' -ArgumentList "`"$(Join-Path $svc 'MasService.dll')`" `"$cfgFile`"" -PassThru -NoNewWindow
+# What the Service says (among it, each registration or sign-in turned down, with its time and reason) is kept, a file for each start (2026-12-08: it was written nowhere).
+$logs = Join-Path $dir 'logs'
+New-Item -ItemType Directory -Force $logs | Out-Null
+$serviceLog = Join-Path $logs ("service-{0:yyyy-MM-dd-HHmmss}.log" -f (Get-Date))
+Write-Host "The Service writes in $serviceLog."
+$service = Start-Process -FilePath 'dotnet' -ArgumentList "`"$(Join-Path $svc 'MasService.dll')`" `"$cfgFile`"" -PassThru -NoNewWindow -RedirectStandardOutput $serviceLog -RedirectStandardError "$serviceLog.errors"
 try {
     Write-Host "THL Web on this machine: http://localhost:$Port/   (the Apps answer once the Service has loaded its models)"
     dotnet (Join-Path $app 'RcaWeb.Host.dll') --Service "https://localhost:$ServicePort/" --Urls "http://localhost:$Port" --Thl true

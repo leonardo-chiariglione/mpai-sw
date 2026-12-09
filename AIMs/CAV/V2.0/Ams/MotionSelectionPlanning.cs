@@ -127,7 +127,8 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
             point["Position"]!["CartAccel"] = EssJson.Triple((a * Math.Cos(pose.Heading), a * Math.Sin(pose.Heading), 0));
             points.Add(new JsonObject { ["ExpectedSpaceTime"] = EssJson.SpaceTime($"{id}-{k}-ST", ms + (long)Math.Round(t * 1000), point) });
         }
-        return new JsonObject { ["Header"] = AmsTypes.Trajectory, ["TrajectoryID"] = id, ["TrajectoryTime"] = EssJson.SimpleTime(id + "-T", ms), ["Trajectory"] = points };
+        return new JsonObject { ["Header"] = AmsTypes.Trajectory, ["TrajectoryID"] = id, ["TrajectoryTime"] = EssJson.SimpleTime(id + "-T", ms), ["Trajectory"] = points,
+            ["SpatialQualifier"] = EssJson.EnuQualifier("the origin of the Offline Map of the CAV") };
     }
 
     // What is kept of a step of the general planner: what was not as predicted, AMS Data of the Module's Shared Storage; and its work area.
@@ -344,7 +345,8 @@ public sealed class MotionSelectionPlanning(string instanceId, IReadOnlyDictiona
         }
         return new JsonObject
         {
-            ["Header"] = AmsTypes.Trajectory, ["TrajectoryID"] = id, ["TrajectoryTime"] = EssJson.SimpleTime(id + "-T", ms), ["Trajectory"] = points
+            ["Header"] = AmsTypes.Trajectory, ["TrajectoryID"] = id, ["TrajectoryTime"] = EssJson.SimpleTime(id + "-T", ms), ["Trajectory"] = points,
+            ["SpatialQualifier"] = EssJson.EnuQualifier("the origin of the Offline Map of the CAV")
         };
     }
 }

@@ -74,11 +74,11 @@ public sealed class ProcessActionPlayer(JsonObject plan, Func<string, MmmClient>
             case "MM-Add":
                 if (a["Audio"] is JsonObject audio) with.Insert(0, audio.DeepClone());
                 if (a["Model3D"]?.GetValue<bool>() == true)
-                    with.Insert(0, new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = instance, ["3DModelObjectID"] = nil, ["3DModelObjectSpaceTime"] = new JsonObject
+                    with.Insert(0, new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = instance, ["3DModelObjectID"] = nil, ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["Time"] = new JsonObject
                     {
                         ["Header"] = "OSD-STM-V1.5", ["SimpleTimeID"] = nil + "-st",
                         ["SimpleTimeData"] = new JsonArray(new JsonObject { ["FlagsByte"] = 3, ["StartTime"] = 0, ["EndTime"] = 0, ["AccuracyMode"] = "single", ["AccuracyPlusMinus"] = 0, ["TimeType"] = true, ["TimeUnit"] = "01" })
-                    } });
+                    } } });
                 await Check($"MM-Add {nil}", client.PerformAsync("MM-Add", new Complements { Nil = nil, At = a["At"]!.GetValue<string>(), With = with }));
                 break;
             case "MM-Move":

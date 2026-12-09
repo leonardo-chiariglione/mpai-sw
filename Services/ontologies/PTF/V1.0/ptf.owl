@@ -45,6 +45,12 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Credential"/>
     <skos:notation>PTF-PLC</skos:notation>
   </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#Entitlement">
+    <rdfs:label xml:lang="en">Entitlement</rdfs:label>
+    <skos:definition xml:lang="en">An identifier of what the Issuer of an Instance Credential entitles its Subject to do, defined by the standard that uses it (for instance MPAI-CAV-TEC: the right to send an Ambulance or a Police alert).</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/instance-credential/"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/InstanceCredential.json#/properties/Entitlements"/>
+  </owl:Class>
   <owl:Class rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustAnchor">
     <rdfs:label xml:lang="en">Trust Anchor</rdfs:label>
     <skos:definition xml:lang="en">An entity whose public key is trusted to issue or validate Instance Credentials. Trust Anchors form the root of trust in MPAI-PTF.</skos:definition>
@@ -355,6 +361,22 @@
     <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#SecurityTechnology"/>
     <skos:notation>InfrastructureAbstraction</skos:notation>
   </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#hasEntitlement">
+    <rdfs:label xml:lang="en">has Entitlement</rdfs:label>
+    <skos:definition xml:lang="en">An Instance Credential may list the Entitlements the Issuer grants to its Subject. A verifier accepts an Entitlement only if the Signature verifies and the Issuer is a Trust Anchor whose Policies list it.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/instance-credential/"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/InstanceCredential.json#/properties/Entitlements"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#InstanceCredential"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Entitlement"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#allowsEntitlement">
+    <rdfs:label xml:lang="en">allows Entitlement</rdfs:label>
+    <skos:definition xml:lang="en">A Trust Anchor lists in the AllowedEntitlements of its Policies the Entitlements it may grant in the Instance Credentials it issues.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-anchor/"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/PTF/V1.0/data/TrustAnchor.json"/>
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#TrustAnchor"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/PTF/V1.0/ptf#Entitlement"/>
+  </owl:ObjectProperty>
   <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/PTF/V1.0/ptf#hasIdentity">
     <rdfs:label xml:lang="en">has identity</rdfs:label>
     <skos:definition xml:lang="en">A Process Instance has a Cryptographic Instance Identity: its public key and associated metadata.</skos:definition>

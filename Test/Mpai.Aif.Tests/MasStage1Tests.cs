@@ -169,7 +169,7 @@ public class MasStage1Tests
             ["Header"] = MasTypes.Message, ["AMSMASMessageID"] = $"AMM{ms}", ["AMSMASMessageTime"] = EssJson.SimpleTime($"AMM{ms}-T", ms),
             ["AMSMessage"] = new JsonObject
             {
-                ["Trajectory"] = new JsonObject { ["Header"] = "CAV-TRJ-V2.0", ["TrajectoryID"] = $"TRJ{ms}", ["TrajectoryTime"] = EssJson.SimpleTime($"TRJ{ms}-T", ms), ["Trajectory"] = points },
+                ["Trajectory"] = new JsonObject { ["Header"] = "CAV-TRJ-V2.0", ["TrajectoryID"] = $"TRJ{ms}", ["TrajectoryTime"] = EssJson.SimpleTime($"TRJ{ms}-T", ms), ["Trajectory"] = points, ["SpatialQualifier"] = EssJson.EnuQualifier("the origin of the Offline Map of the CAV") },
                 ["Command"] = command
             }
         };

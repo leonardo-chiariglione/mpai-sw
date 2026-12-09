@@ -119,7 +119,7 @@ JsonObject Attitude((double X, double Y, double Yaw) w, string? of = null)
 var model = new JsonObject
 {
     ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = vehicle,
-    ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-STM-V1.5", ["SimpleTimeID"] = $"{vehicle}-T", ["SimpleTimeData"] = new JsonArray(new JsonObject { ["FlagsByte"] = 3, ["StartTime"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), ["EndTime"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), ["AccuracyMode"] = "single", ["AccuracyPlusMinus"] = 1 }) },
+    ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["Time"] = new JsonObject { ["Header"] = "OSD-STM-V1.5", ["SimpleTimeID"] = $"{vehicle}-T", ["SimpleTimeData"] = new JsonArray(new JsonObject { ["FlagsByte"] = 3, ["StartTime"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), ["EndTime"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), ["AccuracyMode"] = "single", ["AccuracyPlusMinus"] = 1 }) } },
     ["Basic3DModelObjects"] = new JsonArray(new JsonObject
     {
         ["B3ObjectIDOrB3Object"] = new JsonArray(new JsonObject

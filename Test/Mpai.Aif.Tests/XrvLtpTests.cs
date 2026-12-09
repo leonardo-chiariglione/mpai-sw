@@ -22,7 +22,7 @@ public class XrvLtpTests
     // ---- the recording: Data In as the venue sends it ---------------------------------------------------------------------------------------------
 
     // A 3D Model Object whose ID is the venue element it comes from (a performer tracked on the real stage).
-    private static JsonObject Model3D(string id) => new() { ["3DModelObjectTime"] = Time(id + "-t"), ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = id, ["3DModelObjectSpaceTime"] = Time(id + "-st") } };
+    private static JsonObject Model3D(string id) => new() { ["3DModelObjectTime"] = Time(id + "-t"), ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = id, ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["Time"] = Time(id + "-st") } } };
     private static JsonObject Control(string controller, string data) => new()
     {
         ["ControlObject"] = new JsonObject

@@ -82,7 +82,7 @@ cls('Latitude', 'Latitude', [], d('Latitude'), DEF)
 cls('Longitude', 'Longitude', [], d('Longitude'), DEF)
 cls('Traffic', 'Traffic', [], d('Traffic'), DEF)
 cls('CAVAware', 'CAV-Aware Entity', [], d('Connected Autonomous Vehicle', 'Aware'), DEF)
-cls('RoadsideUnit', 'Roadside Unit', ['CAVAware'], d('Roadside Unit'), DEF)
+cls('RoadsideUnit', 'Roadside Unit', ['CAV'], d('Roadside Unit'), DEF)
 cls('DataAttribute', 'Data Attribute', [], 'An attribute of a Data instance: Accuracy, Authorisation, Legality, Privacy, Reliability, Representativity or Security.', CHOICE + ': the common class of the attributes of Data instances the Definitions define')
 for name in ['Accuracy', 'Authorisation', 'Legality', 'Privacy', 'Reliability', 'Representativity', 'Security']:
     cls('Attribute' + name, name, ['DataAttribute'], d(name), DEF)
@@ -137,6 +137,10 @@ for schema in IDLISTS:
         vid = re.sub(r'[^A-Za-z0-9]', '', vid + '_' + v.title().replace(' ', ''))
         INDIVIDUALS.append(dict(id=vid, name=v, classes=[DTYPES[schema]], d=f'The value "{v}" of {schema}.', src=DT + [sl for sl, p in PAGES.items() if p['syntax'] and p['syntax'][0].endswith('/' + schema + '.json')][0] + '/',
                                 holder=SCH + schema + '.json', extra={}))
+
+# the Entitlements CAV-TEC defines (page AMS Alert Message IDs; PTF Instance Credential Entitlements)
+for vid, nm_, what in (('EntitlementCAVAlertAmbulance', 'CAV-ALERT-AMBULANCE', 'Ambulance'), ('EntitlementCAVAlertPolice', 'CAV-ALERT-POLICE', 'Police')):
+    INDIVIDUALS.append(dict(id=vid, name=nm_, classes=['ptf:Entitlement'], d=f'The Entitlement to send an AMS Alert with the value {what}, with a Priority Request.', src=DT + 'ams-alert-message-ids/', holder=None, extra={}))
 
 # 3 THE DOMAIN OF M3332: the elements CAV-TEC V2.0 holds, and the classes that group them
 def holders(s): return [str(o) for o in g.objects(s, AUTO.mpaiHolder)]
@@ -240,7 +244,7 @@ FINDINGS = [
     ('Concepts of the domain CAV-TEC V2.0 has no place for', 'From M3332, not defined here, proposals for the next version: ' + '; '.join(f'{x["label"]}' for x in GAPS) + '. M3332 gives each with its source and the reason.'),
     ('Terms of two Standards', 'LiDAR, RADAR, Ultrasound, Offline Map, Scene Descriptors and Data are defined by CAV-TEC V2.0 and by MPAI-OSD V1.5 (CAV-TEC adds the physical ranges of the sensors). One owner: this ontology uses those of MPAI-OSD.'),
     ('Vehicle Response Vocabulary', 'The schema VehicleResponseVocabulary.json has no page.'),
-    ('Attributes', 'CAV-Aware and Remote are defined as attributes; Roadside Units and Traffic Lights, which the Definitions give as CAV-Aware, are entities: here CAV-Aware Entity is a class and Roadside Unit one of them.'),
+    ('Attributes', 'CAV-Aware and Remote are defined as attributes; CAV-Aware Entity is here a class of equipment that has some of the capabilities of a CAV without being one. A Roadside Unit, like an intelligent traffic signal, is a CAV (definition of CAV, 2026-12-09): here a Roadside Unit is a subclass of CAV.'),
 ]
 
 

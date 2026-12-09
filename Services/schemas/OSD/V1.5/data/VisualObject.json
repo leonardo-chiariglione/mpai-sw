@@ -11,6 +11,7 @@
     "MInstanceID":                  { "type": "string", "description": "Identifier of M-Instance." },
     "UEnvironmentID":               { "type": "string", "description": "Identifier of the U-Environment." },
     "VisualObjectID":               { "type": "string", "description": "Identifier of the Visual Object." },
+    "LocationName":                 { "type": "string", "description": "Name, as a person says it, of the Location where this Visual Object is (e.g., living room)." },
     "VisualObjectSpaceTime":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json", "description": "Space-Time of Visual Object." },
 
     "UserPoV":                      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json" },

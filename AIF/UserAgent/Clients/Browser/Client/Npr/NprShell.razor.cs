@@ -53,7 +53,14 @@ public partial class NprShell : ComponentBase, IAsyncDisposable
         running = RunAsync();
     }
 
-    protected override async Task OnAfterRenderAsync(bool first) => await Js.InvokeVoidAsync("rca.paneWords", "", answer, true, false);
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first) await Js.InvokeVoidAsync("rca.paneListen", pane = DotNetObjectReference.Create(this));
+        await Js.InvokeVoidAsync("rca.paneWords", "", answer, true, false);
+    }
+    // MY COMMAND, in Thalia's pane: this App is worked with the mouse, and says so
+    private DotNetObjectReference<NprShell>? pane;
+    [JSInvokable] public void PaneCommand(string words) { answer = "Newspaper Reading takes no commands: choose a page and click on a column."; StateHasChanged(); }
 
     // Every picture below Test\Data\Newspapers, each named by its folder (which holds one page).
     private async Task ListAsync(string folder)

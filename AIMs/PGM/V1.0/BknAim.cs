@@ -82,7 +82,15 @@ public sealed class BknAim : PgmAim
             outputs.Add((_response, rs));
             return Give(message, outputs);
         }
-        if (!_consulting && _pendingPrompt is null && _pendingRequest is { } cont && (string?)cont["Exchange"]?["Phase"] == "continuation" && _lastPrompt is not null)
+        // Somebody else said something to the A-User (OthersSpeech).
+        if (_pendingRequest is { } heardRequest && (heardRequest["Goal"]?["Constraints"] as JsonArray)?.Select(x => (string?)x)
+                .FirstOrDefault(c => c?.StartsWith(OthersSpeech.SaidBy, StringComparison.Ordinal) == true) is { } line)
+        {
+            _pendingRequest = null;
+            outputs.AddRange(await AnswerOther(heardRequest, line));
+            return Give(message, outputs);
+        }
+        if (!_consulting && _pendingPrompt is null && _pendingRequest is { } cont&& (string?)cont["Exchange"]?["Phase"] == "continuation" && _lastPrompt is not null)
         {
             _pendingRequest = null;
             outputs.AddRange(await Conclude(cont, _lastPrompt));
@@ -116,20 +124,128 @@ public sealed class BknAim : PgmAim
     }
 
 
-    // ---- the Communicative Functions (M3308 3.5) -----------------------------------------------------------------------------------------------------
+    private string? _asker;      // somebody whose request was reported to the human, and waits for the answer
+    private int _answered;       // how many times others were answered since the human's last command: two A-Users do not talk for ever
+
+    private async Task<List<(string, JsonNode?)>> AnswerOther(JsonObject request, string line)
+    {
+        var session = Session.Of(request);
+        var order = (string?)request["Goal"]?["Objective"] ?? "";
+        var colon = line.IndexOf(':');
+        var speaker = colon > OthersSpeech.SaidBy.Length ? line[OthersSpeech.SaidBy.Length..colon] : "Somebody";
+        var said = line[(colon + 1)..].Trim();
+        var response = Auc.Make(Auc.Bkn, Auc.Response, session, Auc.IdOf(request));
+        response["Outcome"] = "achieved";
+        response["DeliberationState"] = "concluded";
+        response["ActionsOutcome"] = new JsonObject { ["Outcome"] = "not_requested", ["StepCount"] = 0 };
+        if (said.Length == 0 || OthersSpeech.IsStock(said) || _answered >= 2) return [(_response, response)];
+        _answered++;
+        // THE SPEAKER IS NOT RECOGNISED as a human recognises somebody known (2026-12-07): its human is told what was said, by the visitor (when the command is about one) or by somebody,
+        // never under a name the A-User did not recognise.
+        var whom = System.Text.RegularExpressions.Regex.IsMatch(order, @"\bvisitor\b|\b(?:when|if)\b[^,]*\b(?:bell|rings?|knocks?)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ? "The visitor" : "Somebody";
+
+        string reply, report = "";
+        switch (OthersSpeech.Classify(order, said))
+        {
+            case OthersSpeech.Kind.Against: reply = OthersSpeech.MayNot; break;
+            case OthersSpeech.Kind.Outside: reply = OthersSpeech.WillReport; report = whom + " asks: " + said; _asker = speaker; break;
+            case OthersSpeech.Kind.Covered: reply = OthersSpeech.Will; break;
+            default:
+                var self = _persona.Split('-')[0];
+                if (OthersSpeech.AsksWho(said)) reply = "I am " + self + ".";
+                // only a question is answered (2026-12-07: "Opening the door now." was answered "Can I help you?", and so on)
+                else if (!said.EndsWith('?')) reply = "";
+                else
+                    try
+                    {
+                        var schema = new JsonObject { ["type"] = "object", ["additionalProperties"] = false, ["required"] = new JsonArray("reply"), ["properties"] = new JsonObject { ["reply"] = new JsonObject { ["type"] = "string" } } };
+                        var system = "You are " + self + ", an assistant. Your human told you: '" + order + "'. Somebody who is not your human, and whom you do not recognise, says something to you. " +
+                                     "'reply' is one short polite sentence in answer. Promise nothing, do nothing, and say nothing about your human.";
+                        reply = (string?)(JsonNode.Parse(await _model.AnswerAsync(system, said, schema)) as JsonObject)?["reply"] ?? "";
+                    }
+                    catch (Exception) { reply = ""; }
+                // the human is told when the command asks to be told ("tell me"), not "tell your identity" to whoever asks
+                // WHO IT IS is what the visitor answered ("I am Leo."): the human is told "The Visitor is Leo." - a name given by the speaker itself, as it gave it.
+                if (System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(?:tell me|let me know|inform me|notify me|warn me|call me)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                    report = IdentityGiven(said) is { } named && whom == "The visitor" ? "The Visitor is " + named + "." : whom + " says: " + said;
+                break;
+        }
+
+        var fr = new JsonObject { ["Header"] = "PGM-FRS-V1.0" };
+        session.Stamp(fr);
+        fr["FinalResponseID"] = NewId("frs");
+        fr["FinalResponseTime"] = Time();
+        fr["AUCBKNRequestID"] = Auc.IdOf(request);
+        fr["DialogID"] = _dialog;
+        var allowed = (request["Actions"]?["Allowed"] as JsonArray)?.Select(x => (string?)x).ToArray() ?? [];
+        var humans = DacAim.OfType(_grounding, MmmULocation);
+        _wordsToCome = null;
+        if (report.Length > 0 && allowed.Contains("MU-Actuate") && humans.Length > 0)
+        {
+            // the one Process Action: the human is told; the words to the other come after it
+            // ...as a Message too (MM-Send to the human, when the Rights allow it), besides the words rendered to the human
+            var told = new JsonObject { ["MU-Actuate"] = Tell("pa1", humans[0], report) };
+            if (allowed.Contains("MM-Send")) told["MM-Send"] = Send("pa2", humans[0], report);
+            fr["ProcessActions"] = new JsonObject { ["Header"] = "MMM-PAT-V2.2", ["MEnvironmentTime"] = Time(), ["ProcessActions"] = told };
+            response["ActionsOutcome"] = new JsonObject { ["Outcome"] = "produced", ["StepCount"] = told.Count };
+            if (reply.Length > 0) _wordsToCome = new JsonObject { ["Text"] = Text(reply) };
+            else fr["Text"] = Text("");
+        }
+        else if (reply.Length > 0) fr["Text"] = Text(reply);
+        else return [(_response, response)];
+        response["Conclusion"] = new JsonObject { ["Headline"] = reply, ["FinalResponseID"] = (string)fr["FinalResponseID"]! };
+        return [(_final, fr), (_response, response)];
+    }
+
+    // What a speaker says of itself: "I am Leo." / "I'm Leo" (a name, as it was said).
+    public static string? IdentityGiven(string said) =>
+        System.Text.RegularExpressions.Regex.Match(said, @"\bI(?:'m| am)\s+(?:the\s+|called\s+|a\s+)?([A-Z][\w-]*)") is { Success: true } m ? m.Groups[1].Value : null;
+
+    // MM-Send of a Message to the human (MMM-TEC): RQ1 Nil the Message, RQ2 To the human (its U-Location names it; the User Agent finds the human's Process).
+    private static JsonObject Send(string id, string to, string words) => new()
+    {
+        ["Header"] = "MMM-2SP-V2.2", ["MMSendPAID"] = NewId(id), ["Time"] = Time(),
+        ["MMSendPARQ"] = new JsonObject
+        {
+            ["RQ1"] = new JsonObject
+            {
+                ["Complement"] = "Nil",
+                ["Message"] = new JsonObject { ["Header"] = "MMM-MSG-V3.0", ["MessageID"] = NewId("msg"), ["MessageData"] = new JsonArray(new JsonObject { ["MessageData"] = words }) }
+            },
+            ["RQ2"] = new JsonObject { ["Complement"] = "To", ["To"] = new JsonArray(to) }
+        }
+    };
+
+    private static JsonObject Tell(string id, string to, string words) => new()
+    {
+        ["Header"] = "MMM-3CP-V2.2", ["MUActuatePAID"] = NewId(id), ["Time"] = Time(),
+        ["MUActuatePARQ"] = new JsonObject
+        {
+            ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = NewId("spk") },
+            ["RQ3"] = new JsonObject { ["Complement"] = "At", ["ULocation"] = to },
+            ["RQ8"] = new JsonObject { ["Complement"] = "With", ["Text"] = Text(words) }
+        }
+    };
+
+    // ---- the Communicative Functions (M3308 3.5)-----------------------------------------------------------------------------------------------------
 
     // The highest Level this Basic Knowledge produces (a setting of the implementation, Bkn.Level; 1 by default, as M3308 3.6 proposes for the models of the reference software).
     public const string LevelSetting = "Bkn.Level";
     public int LevelDeclared { get; init; } = 1;
 
     // WHAT THE WORDS OF A COMMAND ASK FOR (English). A negated request ("do not open the door", "don't play") is taken out before the words are read.
+    // WHAT IS WAITED FOR IS NOT ORDERED (2026-12-08: "ring the bell, wait for the door to open" made the A-User go inside and open the door itself).
+    public static string WithoutWaiting(string said) => System.Text.RegularExpressions.Regex.Replace(said,
+        @"\bwait(?:ing)?\s+(?:for|until|till)\b[^,.;]*?\b(?:to\s+(?:be\s+)?(?:open(?:ed)?|close[d]?)|opens?|(?:is|has been)\s+(?:open(?:ed)?|closed))\b", " ",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
     public static (bool Change, bool Walk, bool Play, bool Tell, bool Say) Asked(string said)
     {
-        var t = " " + System.Text.RegularExpressions.Regex.Replace(said.ToLowerInvariant(), @"[^a-z' ]", " ") + " ";
+        var t = " " + System.Text.RegularExpressions.Regex.Replace(WithoutWaiting(said).ToLowerInvariant(),@"[^a-z' ]", " ") + " ";
         t = System.Text.RegularExpressions.Regex.Replace(t, @"\b(?:do not|don't|dont|never|no need to|without)\s+(?:\w+\s+){0,1}?\w+(?:\s+the\s+\w+)?", " ");
         bool Has(string words) => System.Text.RegularExpressions.Regex.IsMatch(t, @"\b(?:" + words + @")\b");
         var change = Has(@"open|close|shut|lock|unlock|switch|turn on|turn off|let (?:\w+ )*in");
-        var walk = change || Has("go|goes|walk|come|move|answer|meet|get up");
+        var walk = change || Has("go|goes|walk|come|move|answer|meet|get up|leave|step out|stand in front|stand outside");
         var play = Has("play|music|song|ring|knock");       // ring the bell, knock at the door: a sound made (2026-12-01); "rings", "knocks" - a condition - are other words
         var tell = Has("tell|let me know|inform|notify|warn|call me");
         var say = Has("say|greet|welcome|hello|hi|ask");
@@ -142,11 +258,15 @@ public sealed class BknAim : PgmAim
         var rest = System.Text.RegularExpressions.Regex.Replace(said.Trim().TrimEnd('.', '!'), @"^(?:please\s+)?(?:if|when|whenever|as soon as|once)\s+[^,]*,\s*", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         if (rest.Length == 0 || rest.Equals(said.Trim().TrimEnd('.', '!'), StringComparison.OrdinalIgnoreCase) && rest.Contains(conditionEvent, StringComparison.OrdinalIgnoreCase)) return null;
         rest = System.Text.RegularExpressions.Regex.Replace(rest, @"^(?:please\s+)", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-        rest = System.Text.RegularExpressions.Regex.Replace(rest, @"\bme\b", "you", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-        rest = System.Text.RegularExpressions.Regex.Replace(rest, @"\bmy\b", "your", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        // Both ways at once (2026-12-07: Leo said back "if you are asked, tell your identity"): the A-User's "you" and "your" are "I" and "my", the human's "me" and "my" are "you" and "your".
+        rest = System.Text.RegularExpressions.Regex.Replace(rest, @"\b(?:you are|you're|are you|(?<object>tell|ask|asks|give|call|let|show|to|for|with) you|you|yourself|your|myself|me|my)\b", w =>
+            w.Groups["object"].Success ? w.Groups["object"].Value + " me" : w.Value.ToLowerInvariant() switch
+            {
+                "you are" or "you're" => "I am", "are you" => "am I", "you" => "I", "yourself" => "myself", "your" => "my", "myself" => "yourself", "me" => "you", _ => "your"
+            }, System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         rest = System.Text.RegularExpressions.Regex.Replace(rest, @"^just\s+", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         rest = System.Text.RegularExpressions.Regex.Replace(rest, @"^(?:do not|don't)\s+([^:;]+)[:;]\s*(?:just\s+)?", "I will not $1; I will ", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-        var will = rest.StartsWith("I will ", StringComparison.Ordinal) ? rest : "I will " + char.ToLowerInvariant(rest[0]) + rest[1..];
+        var will = rest.StartsWith("I will ", StringComparison.Ordinal) ? rest : "I will " + (rest.StartsWith("I ", StringComparison.Ordinal) ? rest[0] : char.ToLowerInvariant(rest[0])) + rest[1..];
         return "All right: when " + conditionEvent + ", " + will + ".";
     }
 
@@ -174,6 +294,18 @@ public sealed class BknAim : PgmAim
         var items = (grounded ? groundedItems : Strings(context?["Items"])).Concat(referents).Distinct().ToArray();
         var places = grounded ? groundedPlaces : Strings(context?["MLocations"]);
         var known = grounded ? (string?)_grounding?["Answer"]?["Text"] : null;
+        // ONLY WHAT IS AROUND, OR NAMED (2026-12-08: with every room and door of the world listed, the instructions overflowed the model's context and it wrote without end).
+        // When where the A-User is has been said (Space), the places and the Items are those it names and those the human names.
+        var surroundings = (string?)prompt["SceneContext"]?["DescrMetadata"] ?? "";
+        bool Around(string id) => System.Text.RegularExpressions.Regex.IsMatch(surroundings, @"(?<![\w-])" + System.Text.RegularExpressions.Regex.Escape(id) + @"(?![\w-])");
+        if (grounded && places.Any(Around))
+        {
+            var named = (_grounding?["Answer"]?["Relations"] as JsonArray ?? []).OfType<JsonObject>().Where(r => (string?)r["Predicate"] == DacAim.NamedAs).Select(r => (string)r["Subject"]!).ToHashSet();
+            var dropped = places.Concat(items).Where(i => !Around(i) && !named.Contains(i)).ToHashSet();
+            places = places.Where(p => !dropped.Contains(p)).ToArray();
+            items = items.Where(i => !dropped.Contains(i)).ToArray();
+            if (known is not null) known = string.Join("\n", known.Split('\n').Where(l => l.IndexOf(':') is var c && (c < 0 || !dropped.Contains(l[..c]))));
+        }
         // THE OTHER PROCESS ACTIONS ALLOWED (N-56): MM-Add of an Audio Object of the domain At an M-Location (music), MU-Actuate of the A-User's words To a human (a U-Location);
         // each offered only when it is allowed and the domain gives its choices.
         var sounds = DacAim.OfType(_grounding, OsdAudioObject); var humans = DacAim.OfType(_grounding, MmmULocation);
@@ -195,7 +327,9 @@ public sealed class BknAim : PgmAim
             // conditional reply but did the action at once, or the reverse. The answer decides what the model is asked next.
             // A command with no word of a condition (if, when, once, ...) is done at once, whatever the model says: asked "ring the bell", llama3.2:3b answered with the
             // condition "the bell rings" (2026-12-01).
-            if (held is null && System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(if|when|whenever|as soon as|once|after|until|in case)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+            // AND ONLY A CONDITION ON SOMETHING THAT CAN BE HEARD - a bell, a knock, somebody coming (2026-12-07: "ring the bell, wait for the door to open, and if you are asked, tell
+            // your identity" became "when the bell rings, I will ring the bell", and the bell was never rung).
+            if (held is null && System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(if|when|whenever|as soon as|once|after|until|in case)\b[^,.;]*\b(bell|doorbell|rings?|rang|knocks?|knocked|knocking|somebody|someone|anybody|anyone|they)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
             {
                 // The model copies the words of the condition ("if somebody knocks"), or nothing: asked so, llama3.2:3b was right on 20 of 20 wordings, against 18 of 20 asked for
                 // a true/false (Night\n37\classify.py). It sometimes copies the words of an example instead of the human's: the event is then said from the sound.
@@ -221,6 +355,8 @@ public sealed class BknAim : PgmAim
                 (others.Contains("MU-Actuate") ? "To tell the human something (for instance 'tell me', 'let me know', 'inform me'), add to processActions: verb 'MU-Actuate', words: what you tell the human, " +
                     "one short sentence; to: where the human is, one of: " + string.Join(", ", humans) + "; what and at empty. This is not 'reply': 'reply' is said in the building. " : "") +
                 (places.Length > 0 ? "The places you can go to are: " + string.Join(", ", places) + "; to act on an item, first go to the place next to it. " : "") +
+                // where the A-User is and what is around it, as Context Description found it (Space)
+                ((string?)prompt["SceneContext"]?["DescrMetadata"] is { Length: > 0 } around ? "Where things are: " + around + " " : "") +
                 (known is { Length: > 0 } ? "What is known of the building (name: what it is): " + known.Replace("\n", "; ") + ". " : "") +
                 (conditionEvent is not null
                     ? "The command is to be done only later, when this happens: " + conditionEvent + ". Do nothing now: worldActions, personaMoves" + (others.Length > 0 ? " and processActions" : "") + " stay empty, and 'reply' tells " +
@@ -286,9 +422,27 @@ public sealed class BknAim : PgmAim
             // forbid ("do not open the door") is not asked.
             var asked = Asked(said);
             if (!asked.Change) worldActions.Clear();
-            if (!asked.Walk) moves.Clear();
             otherActions.RemoveAll(a => a.Verb == "MM-Add" && !asked.Play || a.Verb == "MU-Actuate" && !asked.Tell);
-            if (held is not null && !asked.Say) reply = "";
+            // A WALK TO WHERE AN ASKED SOUND IS MADE IS PART OF MAKING IT (N-83, 2026-12-09: "ring the bell at the front door" - the model went to the place outside the front door to
+            // ring, the walk was dropped as not asked, and the bell was rung from the living room). Any other walk not asked is dropped, as before.
+            if (!asked.Walk) moves.RemoveAll(p => !otherActions.Any(a => a.Verb == "MM-Add" && a.At == p));
+            // NOBODY WHO RINGS A BELL SAYS "I AM RINGING THE BELL" (2026-12-08): going somewhere, ringing, knocking or playing is done without words, unless the command asks to say
+            // something. (A change of an Item keeps its words, said when it is done: "The door is now open".)
+            if (!asked.Say && (held is not null || (asked.Walk || asked.Play) && !asked.Change)) reply = "";
+            // "ask the visitor who it is": the question is what is said (the model said "Opening the door now.")
+            if (held is not null && System.Text.RegularExpressions.Regex.IsMatch(said, @"\bask\b[^,.]*\bwho\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) reply = "Who are you?";
+            // WHO IS THERE IS WHAT WAS SEEN, never the model's guess (2026-12-07: told to say who the visitor is, with nothing seen, llama3.2:3b answered "the President").
+            // ...and when the visitor is ASKED who it is, the human is told after the answer ("The Visitor is Leo."), not at the bell
+            var asksVisitor = held is not null && System.Text.RegularExpressions.Regex.IsMatch(said, @"\bask\b[^,.]*\bwho\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (asksVisitor) otherActions.RemoveAll(a => a.Verb == "MU-Actuate");
+            if (held is not null && !asksVisitor && asked.Tell && others.Contains("MU-Actuate") && System.Text.RegularExpressions.Regex.IsMatch(said, @"\bwho\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                && System.Text.RegularExpressions.Regex.Match(held, @"Seen: ([^;]+)") is { Success: true } sight)       // only an A-User that was given a view
+            {
+                var seen = sight.Groups[1].Value.Trim();
+                otherActions.RemoveAll(a => a.Verb == "MU-Actuate");
+                otherActions.Add(("MU-Actuate", "", "", humans[0], seen == "nobody" ? "I cannot see anybody at the door." : seen.Contains(" and ", StringComparison.Ordinal) ? "Visitors are at the door." : "A visitor is at the door."));
+                // (a name the M-Instance gives is not a recognition: it is not said until the A-User recognises who it sees)
+            }
             // THE PLACE TO ACT ON AN ITEM IS THE DOMAIN'S (2026-12-01: "open the door" walked the Persona to the Hall, where a Visitor stands once let in): when an Item is changed and
             // the Domain Knowledge names the place where the Persona stands to act on it ("Doorway: ... where the Host's Persona stands to open the door"), the walk goes there.
             if (worldActions.Count > 0 && known is { Length: > 0 })
@@ -298,6 +452,18 @@ public sealed class BknAim : PgmAim
                 if (places.FirstOrDefault(p => lines.Any(l => l.StartsWith(p + ":", StringComparison.Ordinal) && l.Contains(target, StringComparison.OrdinalIgnoreCase)
                                                              && System.Text.RegularExpressions.Regex.IsMatch(l, @"\bstands?\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))) is { } spot)
                 { moves.Clear(); moves.Add(spot); }
+            }
+            // THE HUMAN'S ANSWER to what was reported ("yes, switch them off" / "no"): the one who asked is told it.
+            if (held is null)
+            {
+                _answered = 0;
+                if (_asker is not null && System.Text.RegularExpressions.Regex.Match(said, @"^\s*(yes|no)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase) is { Success: true } answer)
+                {
+                    var yes = answer.Groups[1].Value.Equals("yes", StringComparison.OrdinalIgnoreCase);
+                    reply = yes ? "The answer is yes." : "I am sorry, the answer is no.";
+                    if (!yes) { worldActions.Clear(); moves.Clear(); otherActions.Clear(); }
+                }
+                _asker = null;
             }
             if (level >= 1) produced = Functions(json["functions"] as JsonArray, reply, level, functions, items, places);
             // A COMMAND FOR LATER IS ACKNOWLEDGED BY RESTATING IT (2026-12-01: llama3.2:3b answered "Music starts playing, and I say" and "Someone rang the doorbell." before anything
@@ -391,6 +557,9 @@ public sealed class BknAim : PgmAim
                         ["RQ8"] = new JsonObject { ["Complement"] = "With", ["Text"] = Text(words) }
                     }
                 };
+        // What is told to the human is also sent as a Message (MM-Send), when the Rights allow it.
+        if (otherActions.FirstOrDefault(a => a.Verb == "MU-Actuate") is { Verb: not null } tellAction && allowed.Contains("MM-Send") && !pas.ContainsKey("MM-Send"))
+            pas["MM-Send"] = Send("pa" + ++n, tellAction.To, tellAction.Words);
         // The Actions of the Final Response move the Persona in the M-Instance (M3308 Q5): MM-Animate. What the body expresses while speaking is in the Communicative Functions.
         if (moves.Count > 0)
             fr["Actions"] = new JsonArray(new JsonObject { ["Header"] = "MMM-ACT-V2.2", ["Action"] = "MM-Animate" });

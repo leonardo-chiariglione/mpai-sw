@@ -59,7 +59,8 @@ public static class Meeting
     public static (string ID, double X, double Y, double Yaw)[] Plan((string ID, double X, double Y, double Yaw)[] all, int n) => n >= all.Length ? all : all.Take(Math.Max(n, 1)).ToArray();
 
     // What the world (World.Setup) changes - where the building is, the seats, the doors - is put back as it was: the meeting of the demonstrations and of the tests is the one above.
-    public static void Reset() { ParcelX = 12; ParcelY = 0; Seats = DefaultSeats; AllSeats = DefaultSeats; DoorsNeedRights = false; Doors = []; AllPlaces = []; Areas = []; Reception = null; }
+    public static string[] Home { get; set; } = [];      // the Items of the homes: their Rights are their owner's
+    public static void Reset() { ParcelX = 12; ParcelY = 0; Seats = DefaultSeats; AllSeats = DefaultSeats; DoorsNeedRights = false; Doors = []; AllPlaces = []; Areas = []; Home = []; Reception = null; }
 
     // What the M-Instance starts with: the Services, the Room and its Seats. The Parcel, the Room and the Seats are the MPAI Building Service's: not public, so that
     // entering needs a Right, which the MPAI Building Service gives.
@@ -209,7 +210,15 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     // Manager's A-Users' - as it grants a seat of the meeting room. The caller checks who may ask.
     public async Task<bool> GrantSeatAsync(string user, string persona, string seatId)
     {
-        var r = await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights($"Seat-Right-{persona}", "May", "Granted", Meeting.SitID(persona))]));      // not for the meeting: the apartment is not one
+        // a seat of a home is given by its owner, for the request in hand; any other by the Building Service
+        var giver = building; var right = $"Seat-Right-{persona}";
+        if (Meeting.Home.Contains(seatId))
+        {
+            if (m.Owner() is not { } owner || m.HumanOf(owner) != m.HumanOf(user)) return false;
+            m.GiveHome(owner, Meeting.Home);
+            giver = new MmmClient(http, owner, m.TokenOf(owner)); right = $"Req-{user}-Sit";
+        }
+        var r = await giver.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights(right, "May", "Granted", Meeting.SitID(persona))]));
         return r.Http is >= 200 and < 300;
     }
 
@@ -920,6 +929,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (!Meeting.DoorsNeedRights || m.AccountLevelOf(user) is not { } level) return;
         if (levelGiven.TryGetValue(user, out var had) && had == level) return;
         levelGiven[user] = level;
+        if (level == MInstance.Manager && !m.IsAUser(user) && Meeting.Home.Length > 0) m.GiveHome(user, Meeting.Home);
         var with = new List<JsonNode>();
         foreach (var place in PlacesOfLevel(level).Distinct())
         {

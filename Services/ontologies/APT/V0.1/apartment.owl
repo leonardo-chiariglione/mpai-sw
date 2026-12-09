@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:apt="https://ontologies.mpai.community/APT/V0.1/apartment#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#isAt">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Place"/>
+    <rdfs:label xml:lang="en">X is Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Knocking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">knocking</rdfs:label>
+    <apt:doneFrom rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Doorstep"/>
+    <apt:doneBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Visitor"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Doorbell">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:label xml:lang="en">the doorbell</rdfs:label>
+    <apt:isAt rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Doorstep"/>
+    <apt:isNotAt rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+    <apt:heardAt rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+    <apt:usedFor rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Ringing"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Table">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:label xml:lang="en">the table</rdfs:label>
+    <apt:isAt rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#LivingRoom"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#partOf">
+    <rdfs:label xml:lang="en">part of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#waitsAt">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Place"/>
+    <rdfs:label xml:lang="en">X waits Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#followedBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">after X comes Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Kitchen">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+    <rdfs:label xml:lang="en">in the kitchen</rdfs:label>
+    <apt:partOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Sofa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:label xml:lang="en">the sofa</rdfs:label>
+    <apt:isAt rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#LivingRoom"/>
+    <apt:usedFor rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Sitting"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#InnerDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:label xml:lang="en">an inner door</rdfs:label>
+    <apt:isAt rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#doesNotEnter">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Place"/>
+    <rdfs:label xml:lang="en">X does not go Y uninvited</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#usedFor">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">X is used for Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#FrontDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:label xml:lang="en">the front door</rdfs:label>
+    <apt:isAt rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#EntranceHall"/>
+    <apt:isAt rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Doorstep"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#doneBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Role"/>
+    <rdfs:label xml:lang="en">X is done by Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#heardAt">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Place"/>
+    <rdfs:label xml:lang="en">X is heard Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment">
+    <rdfs:label xml:lang="en">A visit to an apartment</rdfs:label>
+    <owl:versionInfo>0.1</owl:versionInfo>
+    <rdfs:comment xml:lang="en">A draft for the trial of M3349, Phase 1: not published, not part of a standard.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Bathroom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+    <rdfs:label xml:lang="en">in the bathroom</rdfs:label>
+    <apt:partOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#isNotAt">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Place"/>
+    <rdfs:label xml:lang="en">X is not to be found Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Chair">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Thing"/>
+    <rdfs:label xml:lang="en">a chair</rdfs:label>
+    <apt:usedFor rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Sitting"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#shouldDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">X should see to Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Arriving">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">arriving</rdfs:label>
+    <apt:followedBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Ringing"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#shouldNotDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">X should refrain from Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Visit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">a visit</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#doneFrom">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Place"/>
+    <rdfs:label xml:lang="en">X is done Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Bedroom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+    <rdfs:label xml:lang="en">in the bedroom</rdfs:label>
+    <apt:partOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Inside">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Place"/>
+    <rdfs:label xml:lang="en">inside the apartment</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Visitor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Role"/>
+    <rdfs:label xml:lang="en">a visitor</rdfs:label>
+    <apt:waitsAt rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Doorstep"/>
+    <apt:doesNotEnter rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+    <apt:shouldDo rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Ringing"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#InvitingIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">inviting in</rdfs:label>
+    <apt:doneBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Resident"/>
+    <apt:followedBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#ComingIn"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#ClosingTheDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">closing the front door</rdfs:label>
+    <apt:doneBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Resident"/>
+    <apt:followedBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#OfferingASeat"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#EntranceHall">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+    <rdfs:label xml:lang="en">in the entrance hall</rdfs:label>
+    <apt:partOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#ComingIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">coming in</rdfs:label>
+    <apt:doneBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Guest"/>
+    <apt:followedBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#ClosingTheDoor"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#TakingLeave">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">taking leave</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#GoingToTheDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">going to the door</rdfs:label>
+    <apt:doneBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Resident"/>
+    <apt:followedBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#OpeningTheDoor"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Guest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Role"/>
+    <rdfs:label xml:lang="en">a guest</rdfs:label>
+    <apt:shouldDo rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#TakingLeave"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Role">
+    <rdfs:label xml:lang="en">Role</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Place">
+    <rdfs:label xml:lang="en">Place</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Resident">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Role"/>
+    <rdfs:label xml:lang="en">the resident</rdfs:label>
+    <apt:shouldDo rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Greeting"/>
+    <apt:shouldDo rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#ClosingTheDoor"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#OpeningTheDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">opening the front door</rdfs:label>
+    <apt:doneBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Resident"/>
+    <apt:doneFrom rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#EntranceHall"/>
+    <apt:followedBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Greeting"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#LivingRoom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+    <rdfs:label xml:lang="en">in the living room</rdfs:label>
+    <apt:partOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Inside"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Ringing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">ringing the bell</rdfs:label>
+    <apt:doneFrom rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Doorstep"/>
+    <apt:doneBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Visitor"/>
+    <apt:followedBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#GoingToTheDoor"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Doorstep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Outside"/>
+    <rdfs:label xml:lang="en">on the doorstep, outside the front door</rdfs:label>
+    <apt:partOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Outside"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Thing">
+    <rdfs:label xml:lang="en">Thing</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Outside">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Place"/>
+    <rdfs:label xml:lang="en">outside the apartment</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Activity">
+    <rdfs:label xml:lang="en">Activity</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Greeting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">greeting</rdfs:label>
+    <apt:followedBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#InvitingIn"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#OfferingASeat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">offering a seat</rdfs:label>
+    <apt:doneBy rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Resident"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/APT/V0.1/apartment#Sitting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/APT/V0.1/apartment#Activity"/>
+    <rdfs:label xml:lang="en">sitting down</rdfs:label>
+  </owl:Class>
+</rdf:RDF>

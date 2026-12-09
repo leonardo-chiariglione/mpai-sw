@@ -53,6 +53,7 @@ on Start:
     branch on FaceRegistered {
         branch on SpeechRegistered {
             prompt "{UserName}, you are registered: your face and your voice are in the database. Access Control will know them. When you close the session, your face and speech descriptors will be deleted."
+            prompt "Goodbye, {UserName}, and thank you."
         } else {
             prompt "Your face is in the database, your voice is not: I could not take it. Press Start to try again, and speak clearly."
         }

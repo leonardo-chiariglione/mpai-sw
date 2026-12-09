@@ -157,7 +157,7 @@ public static class MmmServer
         string? Caller(HttpContext ctx)
         {
             var who = ctx.Request.Headers.Authorization.ToString() is { } a && a.StartsWith("Bearer ", StringComparison.Ordinal) ? m.ProcessOf(a["Bearer ".Length..].Trim()) : null;
-            if (who is not null) lastSeen[who] = DateTimeOffset.UtcNow;
+            if (who is not null) { lastSeen[who] = DateTimeOffset.UtcNow; m.NoteHuman(who); }
             return who;
         }
         if (m.RequireCredentials)

@@ -8,8 +8,8 @@
 <div class="asm" tabindex="-1" style="outline:none" @onkeydown="ArrowsAsync">
   <div class="top">
     <div class="said">
-      <div><b>I heard:</b> @heard</div>
-      <div class="answer">@answer</div>
+      <div><b>My Command:</b> @heard</div>
+      <div class="answer"><b>The Response:</b> @answer</div>
     </div>
   </div>
 
@@ -60,7 +60,7 @@
   {
     <div class="ask">What do I call it? Press Enter to keep the name in the box, or type another and press Enter.</div>
   }
-  <div class="bottom">
+  <div class="bottom @(naming is null ? "" : "naming")">
     @if (!started)
     {
       <button class="start" @onclick="StartAsync">Start</button>

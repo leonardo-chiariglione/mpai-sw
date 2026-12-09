@@ -17,9 +17,12 @@ public sealed class CxtAim : PgmAim
 {
     private readonly string _audio, _visual, _text, _speech, _request, _domainIn, _historyIn, _descriptors, _domainOut, _historyOut, _response;
     private readonly ISpeechRecogniser? _recogniser;
-    private JsonObject? _pendingRequest;
-    private string? _words;
-    private JsonObject? _watch;           // a Request of A-User Control to report an Audio Event (the Condition of a pending goal): answered when the event is heard
+    private JsonObject? _pendingRequest, _lastRequest;
+    private string? _words, _seen;
+    // Where the A-User is (the User Agent says so), and the turn that waits for the geometry asked of Domain Access.
+    private (double X, double Y)? _at;
+    private (string Query, JsonObject Cxd, JsonObject Response)? _located;
+    private JsonObject? _watch;         // a Request of A-User Control to report an Audio Event (the Condition of a pending goal): answered when the event is heard
 
     // What it heard last (for a report): the Audio Event, the Basic Audio Object, why.
     public (string Class, string AudioID, string Why)? LastAudioEvent { get; private set; }
@@ -38,10 +41,30 @@ public sealed class CxtAim : PgmAim
 
     public override async Task<Message> ProcessAsync(Message message)
     {
+        // What somebody other than the human said (a Speech Object that says who and what): reported to A-User Control, never taken for the human's words.
+        if (Read(message, _speech) is { } others && (string?)others["DescrMetadata"] is { } who && who.StartsWith(OthersSpeech.SaidBy, StringComparison.Ordinal))
+        {
+            if (_lastRequest is null) return Give(message, []);
+            var heardResponse = Auc.Make(Auc.Cxt, Auc.Response, Session.Of(_lastRequest), Auc.IdOf(_lastRequest));
+            heardResponse["Outcome"] = "achieved";
+            heardResponse["GoalUnderstood"] = new JsonObject { ["Objective"] = "What was said to the A-User", ["Constraints"] = new JsonArray((JsonNode)who) };
+            return Give(message, [(_response, heardResponse)]);
+        }
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq))
         {
+            _lastRequest = rq;
             // A Request whose Goal names an Audio Event (in its Constraints) asks to be told when it is heard; any other is a turn of the dialogue.
             if (WatchedEvent(rq) is not null) _watch = rq; else _pendingRequest = rq;
+        }
+        // What was seen last: who, as the Visual Object says it ("Seen: Leo"); reported with the Audio Event.
+        if (Read(message, _visual) is { } sight && (string?)sight["DescrMetadata"] is { } description && description.StartsWith("Seen: ", StringComparison.Ordinal)) _seen = description;
+        if (Read(message, _visual) is { } own && Space.Position((string?)own["DescrMetadata"]) is { } position) _at = position;
+        // SPATIAL AWARENESS (2026-12-08): the geometry has come from Domain Access - the Context Descriptors say where the A-User is and what is around it.
+        if (_located is { } waiting && Read(message, _domainIn) is { } domain && (string?)domain["Mode"] == "RS" && (string?)domain["RequestID"] == waiting.Query)
+        {
+            _located = null;
+            if (domain["LocationObject"] is JsonObject geometry && _at is { } at && Space.Describe(geometry, at.X, at.Y) is { Length: > 0 } around) waiting.Cxd["DescrMetadata"] = around;
+            return Give(message, [(_descriptors, waiting.Cxd), (_response, waiting.Response)]);
         }
         if (Read(message, _audio) is { } audio && AudioEvents.PcmOf(audio) is { } pcm)
         {
@@ -67,6 +90,7 @@ public sealed class CxtAim : PgmAim
                     ["Objective"] = (string?)watch["Goal"]?["Objective"] ?? "",
                     ["Constraints"] = new JsonArray((JsonNode)(BknAim.AudioEventPrefix + cls), (JsonNode)("Heard: " + id + " (" + why + ")"))
                 };
+                if (_seen is not null) ((JsonArray)wresponse["GoalUnderstood"]!["Constraints"]!).Add((JsonNode)_seen);
                 wresponse["AudioOutcome"] = new JsonObject { ["Outcome"] = "produced", ["ChannelState"] = "active" };
                 wresponse["ContextDescriptorsID"] = (string)wcxd["ContextDescriptorsID"]!;
                 return Give(message, [(_descriptors, wcxd), (_response, wresponse)]);
@@ -92,7 +116,14 @@ public sealed class CxtAim : PgmAim
 
         var cxd = Descriptors(session, new JsonObject { ["EntityID"] = "human", ["ASDItemID"] = "human-speech" });
         cxd["RecognisedText"] = Text(words);
-        return Give(message, [(_descriptors, cxd), (_response, response)]);
+        if (_at is null) return Give(message, [(_descriptors, cxd), (_response, response)]);
+        // An A-User whose position is known asks Domain Access for the geometry first.
+        var query = new JsonObject { ["Header"] = "PGM-DOM-V1.0", ["Mode"] = "RQ" };
+        session.Stamp(query);
+        query["SourceAIM"] = "PGM-CXT-V1.0"; query["Subject"] = "context";
+        query["QueryID"] = NewId("dom"); query["QueryTime"] = Time();
+        _located = ((string)query["QueryID"]!, cxd, response);
+        return Give(message, [(_domainOut, query)]);
     }
 
     // The Audio Event a Request of A-User Control asks to be told of (the Constraint "Audio Event: Bell" of its Goal), or null.
@@ -235,7 +266,10 @@ public sealed class DacAim : PgmAim
 {
     public const string KnowledgeSetting = "Domain.Knowledge";
     public const string RdfType = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", RdfsLabel = "http://www.w3.org/2000/01/rdf-schema#label", NamedAs = "is named in the request as";
-    public JsonObject? Knowledge { get; init; }
+    // set also while the Module runs: an App's domain may grow (what a human teaches its A-User, N-82)
+    public JsonObject? Knowledge { get; set; }
+    // The geometry of the domain (a Location Object, Space), given to a Request for it; set also while the Module runs (doors open and close).
+    public JsonObject? Geometry { get; set; }
     private readonly string _auc, _domainIn, _query, _historyIn, _domainOut, _answer, _historyOut, _response;
 
     public DacAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
@@ -265,6 +299,7 @@ public sealed class DacAim : PgmAim
             Session.Of(d).Stamp(r);
             r["SourceAIM"] = "PGM-DAC-V1.0"; r["Subject"] = (string?)d["Subject"] ?? "context";
             r["QueryID"] = NewId("dom"); r["QueryTime"] = Time(); r["RequestID"] = (string?)d["QueryID"] ?? "";
+            if (Geometry is not null) r["LocationObject"] = Geometry.DeepClone();
             outputs.Add((_domainOut, r));
         }
         return Done(Give(message, outputs));

@@ -400,7 +400,7 @@ public class MasDeliverTests
                 point["Position"]!["CartAccel"] = Mpai.Cav.Ess.EssJson.Triple((0, 0, 0));
                 points.Add(new JsonObject { ["ExpectedSpaceTime"] = Mpai.Cav.Ess.EssJson.SpaceTime($"P-{k}-ST", t0 + k * 100, point) });
             }
-            var trajectory = new JsonObject { ["Header"] = "CAV-TRJ-V2.0", ["TrajectoryID"] = "PLAN1-TRJ", ["TrajectoryTime"] = Mpai.Cav.Ess.EssJson.SimpleTime("PLAN1-TRJ-T", t0), ["Trajectory"] = points };
+            var trajectory = new JsonObject { ["Header"] = "CAV-TRJ-V2.0", ["TrajectoryID"] = "PLAN1-TRJ", ["TrajectoryTime"] = Mpai.Cav.Ess.EssJson.SimpleTime("PLAN1-TRJ-T", t0), ["Trajectory"] = points, ["SpatialQualifier"] = Mpai.Cav.Ess.EssJson.EnuQualifier("the origin of the Offline Map of the CAV") };
             var clock = System.Diagnostics.Stopwatch.StartNew();
             for (var n = 1; faultAfter is not { } until || clock.Elapsed < until; n++)
             {

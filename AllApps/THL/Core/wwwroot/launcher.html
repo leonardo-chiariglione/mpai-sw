@@ -22,8 +22,8 @@
   .top .sub { color:var(--muted); font-size:13px; }
   .top .space { flex:1; }
   .body { flex:1; display:grid; grid-template-columns:var(--rail) 1fr; grid-template-rows:minmax(0,1fr); min-height:0; }
-  .rail { padding:14px 10px; background:var(--panel); border-right:1px solid var(--line); backdrop-filter:blur(10px); display:flex; flex-direction:column; gap:4px; min-height:0; overflow:auto; }
-  .rail button { all:unset; cursor:pointer; flex:none; padding:8px 12px; border-radius:8px; color:var(--muted); }
+  .rail { padding:6px 10px; background:var(--panel); border-right:1px solid var(--line); backdrop-filter:blur(10px); display:flex; flex-direction:column; gap:4px; min-height:0; overflow:auto; }
+  .rail button { all:unset; cursor:pointer; flex:none; padding:2px 10px; border-radius:6px; color:var(--muted); font-size:13px; line-height:1.35; }
   .rail button.on { background:var(--accent); color:var(--on); font-weight:600; }
   .body.flip { grid-template-columns:1fr var(--rail); } .flip .rail { order:3; border-right:0; border-left:1px solid var(--line); } .flip .content { order:1; margin-left:0; margin-right:auto; }
   /* THE STAGE: an App Thalia runs is shown between the rail and the functions, with a bar to stop it. */
@@ -125,9 +125,11 @@
   .dock { margin-top:auto; display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 4px 4px; border-top:1px solid var(--line); }
   /* THE LADY'S PLACE (2026-11-25, the author): immediately below the menu - her face, Voice and Text below it, what was heard and what she answered below them; the MPAI card at the
      bottom of the pane. An App that has her (ASM) puts its own lady, with its Voice, Text and words, in this place. */
-  .slot { flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:10px; padding:10px 2px 0; border-top:1px solid var(--line); }
-  .slot .talk { align-self:stretch; flex:1; min-height:60px; overflow:auto; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel2); font-size:12.5px; }
-  .slot .talk b { display:block; color:var(--ink); font-weight:600; } .slot .talk div { color:var(--muted); margin:2px 0 6px; min-height:1.2em; }
+  .slot { flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:2px; padding:6px 2px 0; border-top:1px solid var(--line); }
+  /* the same for Thalia and for every App (2026-12-07): the space below Voice and Text in two equal halves, My Command and The Response */
+  .slot .talk { align-self:stretch; flex:1 1 0; min-height:70px; display:flex; flex-direction:column; gap:2px; font-size:13px; }
+  .slot .talk b { color:var(--ink); font-weight:600; }
+  .slot .talk textarea, .slot .talk #answered { flex:1; min-height:0; width:100%; box-sizing:border-box; overflow:auto; margin:0; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); font:inherit; resize:none; white-space:pre-wrap; }
   .rail .dock button.logo { width:100%; padding:6px 10px; background:#fff; border:2px solid transparent; border-radius:10px; cursor:pointer; }
   .rail .dock button.logo img { display:block; height:46px; margin:0 auto; }
   .rail .dock button.logo:hover, .rail .dock button.logo.on { border-color:var(--accent); }
@@ -167,11 +169,8 @@
   <img class="face" src="/thalia.png?v=2" alt="Thalia">
   <div class="name">Thalia</div>
   <div class="sw" id="sw"><button title="Choose to speak to Thalia">Voice</button><button title="Choose to write to Thalia">Text</button></div>
-  <div class="talk"><b>What I heard:</b><div id="heard"></div><b>What she answered:</b><div id="answered"></div></div>
-  <div id="lifeCmd" hidden style="display:flex;flex-direction:column;gap:6px;width:100%;box-sizing:border-box;padding:0 6px">
-    <input id="lifeText" placeholder="Thalia, ... - Leo, ... - Anna, ..." style="width:100%;box-sizing:border-box;padding:6px 8px;border-radius:6px;border:1px solid #888;font:inherit">
-    <button id="lifeTalk" class="act" style="touch-action:none;user-select:none">Hold to speak</button>
-  </div>
+  <div class="talk"><b>My Command</b><textarea id="myCommand" aria-label="My Command" placeholder="Type here and press Enter"></textarea></div>
+  <div class="talk"><b>The Response</b><div id="answered"></div></div>
   <div class="ack">Avatar by Ready Player Me (CC BY-NC-SA 4.0), used for demonstration. Other uses are subject to restrictions.</div>
 </div>
 <aside class="dock" aria-label="MPAI">
@@ -339,25 +338,45 @@ async function load() {
 let lifeRun = null;
 function runOf(id, where) { return id === 'LIFE' ? (lifeRun && lifeRun.where === where ? lifeRun : undefined) : (catalogue.running || []).find(r => r.app === id && r.where === where); }
 const tellLife = message => { const f = $('#stFrame'); if (staged?.id === 'LIFE' && stagedUrl) f.contentWindow.postMessage(message, new URL(stagedUrl).origin); };
-// THE CONVERSATION IS IN HER PANE: what is written or said there goes to the world on the stage, and what is answered is shown there. The arrows bring the commands back.
-const lifePast = []; let lifeAt = 0;
-$('#lifeText').onkeydown = e => {
+// MY COMMAND AND THE RESPONSE (2026-12-07): one place for Thalia and for every App. What is typed there is sent with Enter; what was spoken is shown there as it was understood,
+// and may be changed and sent again. The arrows bring past commands back.
+const past = []; let pastAt = 0, heardLast = '';
+function heardIs(words) { if (words && words !== heardLast) { heardLast = words; $('#myCommand').value = words; if (past[past.length - 1] !== words) past.push(words); pastAt = past.length - 1; } }
+function sendCommand(text) {
+  if (past[past.length - 1] !== text) past.push(text); pastAt = past.length - 1; heardLast = text;
+  const frame = $('#stFrame');
+  if (staged?.id === 'LIFE') { $('#answered').textContent = '...'; tellLife({ type: 'mmm-command', text }); }
+  else if (staged && stagedUrl) { frame.contentWindow.postMessage({ Kind: 'thalia-command', Text: text }, new URL(stagedUrl).origin); }
+  else $('#answered').textContent = 'I do not take commands here yet: open an App.';
+}
+$('#myCommand').onkeydown = e => {
   const box = e.target;
-  if (e.key === 'Enter' && box.value.trim()) { const t = box.value.trim(); lifePast.push(t); lifeAt = lifePast.length; box.value = ''; $('#heard').textContent = t; $('#answered').textContent = '...'; tellLife({ type: 'mmm-command', text: t }); }
-  else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && lifePast.length) { e.preventDefault(); lifeAt = Math.max(0, Math.min(lifePast.length, lifeAt + (e.key === 'ArrowUp' ? -1 : 1))); box.value = lifePast[lifeAt] ?? ''; }
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const t = box.value.trim(); if (t) { sendCommand(t); box.select(); } }
+  else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && past.length) { e.preventDefault(); pastAt = Math.max(0, Math.min(past.length - 1, pastAt + (e.key === 'ArrowUp' ? -1 : 1))); box.value = past[pastAt]; }
 };
-$('#lifeTalk').onpointerdown = e => { e.preventDefault(); e.target.setPointerCapture(e.pointerId); e.target.textContent = 'Listening...'; tellLife({ type: 'mmm-talk', on: true }); };
-for (const ev of ['pointerup', 'pointercancel']) $('#lifeTalk').addEventListener(ev, e => { if (e.target.textContent !== 'Listening...') return; e.target.textContent = 'Hold to speak'; tellLife({ type: 'mmm-talk', on: false }); });
 addEventListener('message', e => {
   if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || e.origin !== location.origin) return;
   if (e.data?.type === 'mmm-answer') $('#answered').textContent = e.data.text;
-  if (e.data?.type === 'mmm-heard') { $('#heard').textContent = e.data.text; $('#answered').textContent = '...'; }
+  if (e.data?.type === 'mmm-heard') { heardIs(e.data.text); $('#answered').textContent = '...'; }
 });
-setInterval(() => { const box = $('#lifeCmd'), on = staged?.id === 'LIFE' && lifeRun?.phase === 'running'; if (box.hidden === on) box.hidden = !on; box.style.display = on ? 'flex' : 'none'; }, 500);
+// VOICE AND TEXT WITH MY MMM LIFE: Voice - the microphone is open, and she and the A-Users answer aloud; Text - the person writes and the answers are written. Red until chosen.
+let lifeMedium = null, lifeOn = false;
+function lifeButtons() {
+  const sw = $('#sw'), [v, t] = sw.children;
+  sw.classList.add('app'); v.disabled = t.disabled = false;
+  v.classList.toggle('on', lifeMedium === 'voice'); t.classList.toggle('on', lifeMedium === 'text');
+  v.onclick = () => { lifeMedium = 'voice'; tellLife({ type: 'mmm-medium', voice: true }); lifeButtons(); };
+  t.onclick = () => { lifeMedium = 'text'; tellLife({ type: 'mmm-medium', voice: false }); lifeButtons(); $('#myCommand').focus(); };
+}
+setInterval(() => {
+  const on = staged?.id === 'LIFE' && lifeRun?.phase === 'running';
+  if (on) { lifeOn = true; lifeButtons(); }
+  else if (lifeOn) { lifeOn = false; lifeMedium = null; const sw = $('#sw'), [v, t] = sw.children; sw.classList.remove('app'); v.className = t.className = ''; v.onclick = t.onclick = null; thaliaMedium(); }
+}, 500);
 
 function render() {
   document.querySelectorAll('.pinfo').forEach(x => x.remove());           // the App panel belongs to the picker being drawn
-  if (!catalogue) { if (view === 'home' && !searching() && location.protocol !== 'https:') welcome(); return; }      // THL Web (https) has no tiles to show          // Home does not wait for the catalogue: what a User can do is shown at once
+  if (!catalogue) return;      // 2026-12-09: no tiles of Home before the catalogue arrives (they flashed for a few seconds): the table of Apps is drawn when it does      // THL Web (https) has no tiles to show          // Home does not wait for the catalogue: what a User can do is shown at once
   const m = catalogue.machine;
   if (needsSignIn() && view !== 'about') { if (staged) unstage(); signInView(); return; }
   signCard = null;
@@ -409,7 +428,7 @@ function render() {
 
 // THE TYPES OF APPS (M3337, "State of MPAI App Implementation", 2026-11-30): in a place (This machine, MPAI Store, MPAI as a Service) the Apps are found by
 // their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
-const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'Connected Autonomous Vehicle', CAO: 'Connected Autonomous Vehicle', TEC: 'Conference', AVS: 'Conference', VCA: 'Conference',
+const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'Connected Autonomous Vehicle', CAO: 'Metaverse', TEC: 'Metaverse', AVS: 'Conference', VCA: 'Conference',
   MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
   CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LIFE: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
 const TYPE_ORDER = ['Access', 'Audio', 'Conference', 'Connected Autonomous Vehicle', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
@@ -553,15 +572,26 @@ function meetingForm(where) {
     const d = document.createElement('dialog'); d.className = 'card'; d.style.cssText = 'max-width:520px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px';
     d.innerHTML = `<h3 style="margin:0 0 8px">MMM Conference</h3>
       <p class="desc" style="margin:0 0 10px">${service ? 'MPAI as a Service has its desktop create the conference. You chair it: the person signed in. One conference at a time.' : 'You chair it, with the name you registered with Thalia.'} A field left empty is as at the last meeting.</p>
-      <label style="display:block;margin:6px 0">The guests: the emails of their MMM Accounts (or their names in the MPAI registry), separated by commas<br><input name="g" style="width:100%" placeholder="anna@example.com, bruno@example.com"></label>
+      <label style="display:block;margin:6px 0">The title of the meeting (in the invitations, with the times in UTC)<br><input name="t" maxlength="100" style="width:100%" placeholder="e.g. MPAI-XRV weekly call"></label>
+      <div style="margin:6px 0">The guests: tick the people to call<div class="people" style="max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:4px"><span class="desc">Reading the list...</span></div></div>
+      <label style="display:block;margin:6px 0">Others, not in the list: the emails of their MMM Accounts, separated by commas<br><input name="g" style="width:100%" placeholder="anna@example.com, bruno@example.com"></label>
       <label style="display:block;margin:6px 0"><input type="checkbox" name="e" checked> ${service ? 'Email the invitation to the guests now (sent by MPAI as a Service; their replies come to you)' : 'Email the invitation to the guests now (from your Outlook)'}</label>
       <label style="display:block;margin:6px 0">How long, in hours <input name="h" type="number" min="0.5" max="24" step="0.5" value="3" style="width:6em"></label>
       <label style="display:block;margin:6px 0">How the guests reach it <select name="v"><option value="direct">Direct: this PC itself, at its public address; the browser warns the first time</option><option value="tailscale">Tailscale: the people with Tailscale and this PC shared with them</option><option value="cloudflare">Cloudflare: a public https address; anybody with the link</option></select></label>
       <label style="display:block;margin:6px 0">The Secretary <select name="m"><option value="spoken">spoken (Whisper, the language model, the voices)</option><option value="written">written (requests typed)</option></select></label>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="act secondary" value="no">Cancel</button><button class="act" value="yes">Start the conference</button></div>`;
     document.body.appendChild(d);
-    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = d.querySelector('[name=g]').value.trim(), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; const e2 = d.querySelector('[name=e]').checked ? 'send' : 'none'; d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v, Mail: e2 }, g ? { Guests: g } : {}) : null); });
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = [...[...d.querySelectorAll('.people input:checked')].map(x => x.value), ...d.querySelector('[name=g]').value.split(',').map(x => x.trim()).filter(Boolean)].join(', '), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; const e2 = d.querySelector('[name=e]').checked ? 'send' : 'none', ti = d.querySelector('[name=t]').value.trim(); d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v, Mail: e2 }, g ? { Guests: g } : {}, ti ? { Title: ti } : {}) : null); });
     d.showModal();
+    fetch('/api/people', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ ok: false })).then(r => {      // the registry's names; the emails stay on the machine
+      const box = d.querySelector('.people'); box.innerHTML = '';
+      if (!r.ok || !(r.people || []).length) { box.innerHTML = '<span class="desc">No list is available: write the emails below.</span>'; return; }
+      for (const p of r.people) {
+        const l = document.createElement('label'); l.style.cssText = 'display:block;margin:2px 0';
+        const c = document.createElement('input'); c.type = 'checkbox'; c.value = p.name;
+        l.append(c, ' ' + p.name + (p.company ? ' (' + p.company + ')' : '')); box.appendChild(l);
+      }
+    });
   });
 }
 // WHAT MPAI AS A SERVICE KEEPS FOR YOU (N-74, 2026-12-04): the person's private storage on the Service, App by App, with Delete (one thing, or all of an App).
@@ -1084,7 +1114,7 @@ function showLady(origin) {
 function hideLady() {
   if (!lady && !ladyUsesWords) return;
   lady?.remove(); lady = null; $('#faceSlot').classList.remove('alive');
-  if (ladyUsesWords) { ladyUsesWords = false; $('#heard').textContent = ''; $('#answered').textContent = ''; $('#sw').classList.remove('app'); const [v, t] = $('#sw').children; v.disabled = t.disabled = false; v.className = t.className = ''; v.onclick = t.onclick = null; thaliaMedium(); }
+  if (ladyUsesWords) { ladyUsesWords = false; heardLast = ''; $('#myCommand').value = ''; $('#answered').textContent = ''; $('#sw').classList.remove('app'); const [v, t] = $('#sw').children; v.disabled = t.disabled = false; v.className = t.className = ''; v.onclick = t.onclick = null; thaliaMedium(); }
 }
 // THALIA'S OWN MEDIUM (2026-12-06, the user: "both voice and text are red; the user selects the medium and the button becomes blue"): with no App running both buttons are red until one is chosen; the chosen one is blue.
 // Thalia does not listen yet: choosing Voice says so, in the pane, and the person writes.
@@ -1105,7 +1135,7 @@ window.addEventListener('message', e => {
   else if (m.Kind === 'thalia-lady' && lady) { if (ladyReady) lady.contentWindow.postMessage(m.Message, ladyOrigin); else ladyWaiting.push(m.Message); }
   else if (m.Kind === 'thalia-words') {            // what was heard, what she answered, and how the person talks to her: Voice or Text
     ladyUsesWords = true;
-    $('#heard').textContent = m.Heard || ''; $('#answered').textContent = m.Answered || '';
+    heardIs(m.Heard); $('#answered').textContent = m.Answered || '';
     const [v, t] = $('#sw').children; $('#sw').classList.add('app');
     v.disabled = !m.CanVoice; t.disabled = false; v.title = 'Speak to her'; t.title = 'Write to her';
     v.classList.toggle('on', m.Chosen !== false && !!m.Voice); t.classList.toggle('on', m.Chosen !== false && !m.Voice);      // none chosen yet: both are red
@@ -1252,7 +1282,7 @@ function signInCard(knownEmail) {
 
 // REGISTER WITH THALIA (2026-11-26): the person registers once, with Thalia (name, organisation, email, password: Thalia represents the person, with its credential). The Apps that need the person's registration - the MMM first - obtain it
 // from Thalia: the person does not register again with each App.
-const fieldHtml = (id, label, type = 'text', hint = '') => `<label style="display:block;margin:4px 0"><span class="desc" style="display:block">${label}</span><input id="${id}" type="${type}" placeholder="${hint}" style="width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink)"></label>`;
+const fieldHtml = (id, label, type = 'text', hint = '') => `<label style="display:block;margin:4px 0"><span class="desc" style="display:block">${label}</span><input id="${id}" type="${type}" placeholder="${hint}" style="width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink)"></label>${type === 'password' ? `<label class="desc" style="display:block;margin:0 0 6px;cursor:pointer"><input type="checkbox" onchange="document.getElementById('${id}').type = this.checked ? 'text' : 'password'"> Show the password</label>` : ''}`;
 async function getProfile() { try { return await (await fetch('/api/profile', { cache: 'no-store' })).json(); } catch { return {}; } }
 function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: the Apps that need to know who you are, such as the MMM, obtain it from Thalia.') {
   const c = document.createElement('section'); c.className = 'card';
@@ -1280,7 +1310,7 @@ function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: th
 async function enterWeb(go) {
   const w = window.open('about:blank', '_blank');
   // the world of My MMM Life is started by this press when it is not up: it takes a while, and the window says so
-  if (w && go === 'life') { w.document.title = 'My MMM Life'; w.document.body.style.cssText = 'background:#14181d;color:#e8e8e8;font:18px system-ui,Arial;text-align:center;padding-top:30vh'; w.document.body.textContent = 'Starting the MMM... (up to a minute)'; }
+  if (w) { w.document.title = go === 'life' ? 'My MMM Life' : go === 'taxi' ? 'CAV - take a taxi' : 'MMM'; w.document.body.style.cssText = 'background:#14181d;color:#e8e8e8;font:18px system-ui,Arial;text-align:center;padding-top:30vh'; w.document.body.textContent = 'Starting the MMM... (up to a minute)'; }
   const r = await (await fetch('/api/mmm/enter' + (go ? '?go=' + go : ''), { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (r.ok && r.url) { if (w) { w.opener = null; w.location = r.url; } else location.href = r.url; return; }
   try { w?.close(); } catch { }

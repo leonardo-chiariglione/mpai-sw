@@ -10,6 +10,7 @@
     "Header":                                   { "type": "string", "const": "OSD-SPO-V1.5", "description": "Speech Object Header – Standard OSD-SPO-Vx.y." },
     "MInstanceID":                              { "type": "string", "description": "Identifier of M-Instance." },
     "SpeechObjectID":                           { "type": "string", "description": "Identifier of the Speech Object." },
+    "LocationName":                             { "type": "string", "description": "Name, as a person says it, of the Location where this Speech Object is (e.g., living room)." },
     "SpeechObjectSpaceTime":                    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json", "description": "Space-Time of Speech Object." },
 
     "UserPoV":                                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json" },

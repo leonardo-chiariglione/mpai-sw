@@ -10,6 +10,7 @@
     "MInstanceID":                { "type": "string" },
     "UEnvironmentID":             { "type": "string" },
     "BasicRADARObjectID":         { "type": "string" },
+    "LocationName":               { "type": "string", "description": "Name, as a person says it, of the Location where this Basic RADAR Object is (e.g., living room)." },
     "BasicRADARObjectTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "ParentObjects":              { "type": "array", "minItems": 0, "items": { "type": "object", "required": ["ParentObjectID"], "additionalProperties": false, "properties": {

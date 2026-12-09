@@ -50,6 +50,9 @@ def wall(mesh, mat, a, b, h, openings, solids, thick=WALL):
     piece(cur, hi, 0, h); stop(cur, hi)
 
 
+import furniture as F
+
+
 def chair(m, cx, cy, yaw_deg, mat='chair'):
     """As make_world.chair: the back behind the Persona seated at (cx, cy) looking the way yaw says (0 north, positive west), the seat and the leg."""
     r = math.radians(yaw_deg)
@@ -91,25 +94,29 @@ def make():
     wall(m, 'brick', (x1, y0), (x1, y1), H, [window(-2.5)], solids)                                 # east
     wall(m, 'wall', (-3.0, y0), (-3.0, y1), H, [door(-2.0)], solids)                                # hall | living room
     wall(m, 'wall', (3.0, y0), (3.0, y1), H, [door(2.0)], solids)                                   # living room | studio
-    # the entrance hall: a coat stand and a small chest
-    m.box('shelf', -6.8, 3.6, 0, -6.4, 4.8, 0.9)
-    m.prism('trim', [(-4.0 + 0.12 * math.cos(2 * math.pi * k / 12), 4.4 + 0.12 * math.sin(2 * math.pi * k / 12)) for k in range(12)], 0, 1.8)
-    # the living room: the sofa (three seats) on the north wall, the armchair facing it, the low table, a carpet
+    # the furniture has rounded forms (furniture.py, 2026-12-09); the seats are where they were, so the Personae sit as before
+    # the entrance hall: a coat stand, a chest of drawers with a picture over it
+    F.chest(m, -6.8, 3.6, -6.4, 4.8, 0.9)
+    F.coat_stand(m, -4.0, 4.4)
+    F.picture(m, -6.4, 4.2, 1.3, 0.8, 0.6, axis='x', facing=1)
+    # the living room: the sofa (three seats) on the north wall, the armchair facing it, the low table, a carpet, a lamp, a plant
     m.box('carpet', -2.2, -3.0, FLOOR * 0.5, 2.2, 3.0, FLOOR * 0.5 + 0.01)
-    m.box('chair', -1.9, 4.3, 0, 1.9, 4.75, 1.0)                  # the back of the sofa
-    m.box('chair', -1.9, 3.35, 0, 1.9, 4.3, 0.45)                 # the seat of the sofa
-    m.box('chair', -2.1, 3.35, 0, -1.9, 4.75, 0.65); m.box('chair', 1.9, 3.35, 0, 2.1, 4.75, 0.65)   # its arms
-    chair(m, 0.0, -2.2, 0)                                        # the armchair, looking north at the sofa
-    m.box('table', -0.8, 0.5, 0, 0.8, 1.4, 0.42)                  # the low table
+    F.sofa(m, -1.9, 1.9, 3.35, 4.75)
+    F.chair(m, 0.0, -2.2, 0, arms=True)                           # the armchair, looking north at the sofa
+    F.table(m, -0.8, 0.5, 0.8, 1.4, 0.42)                         # the low table
+    F.books(m, -0.35, 0.3, 0.7, 0.42, 0.3, 11, 0.06); m.box('book3', 0.4, 0.8, 0.42, 0.7, 1.1, 0.46)
+    F.floor_lamp(m, -2.7, 4.4)
+    F.plant(m, 2.6, -4.3)
+    F.picture(m, 0.0, 4.75, 1.35, 1.4, 0.9, axis='y', facing=-1)
     # the studio (2026-12-01, the user: "I should see what is around me, chairs where I can see Anna seated"): the desk in the room, the Manager's chair behind it looking
     # west into the room, two chairs in front of the desk looking at the Manager; shelves on the north wall
     sx, sy = 5.0, 0.0                                             # the centre of the studio
-    m.box('desk', sx + 0.3, sy - 1.0, 0, sx + 0.9, sy + 1.0, 0.75)
+    F.desk(m, sx + 0.6, sy)
     # no screen on the desk: close to the Manager's eyes it hid the room (2026-12-01)
-    chair(m, sx + 1.4, sy, 90)
-    chair(m, sx - 0.6, sy + 0.7, 270)
-    chair(m, sx - 0.6, sy - 0.7, 270)
-    m.box('shelf', sx - 1.8, sy + 4.4, 0, sx + 1.0, sy + 4.8, 2.0)
+    F.office_chair(m, sx + 1.4, sy, 90)
+    F.chair(m, sx - 0.6, sy + 0.7, 270)
+    F.chair(m, sx - 0.6, sy - 0.7, 270)
+    F.shelves(m, sx - 1.8, sx + 1.0, sy + 4.4, sy + 4.8, 2.0)
     return m, solids
 
 
@@ -130,8 +137,11 @@ def main():
         j = {'id': r['id'], 'name': r['name'], 'x': cx, 'y': cy, 'footprint': [r['x0'] - cx, r['y0'] - cy, r['x1'] - cx, r['y1'] - cy], 'height': H, 'kind': r['kind'], 'acoustics': acoustics,
              'door': {'id': d['id'], 'name': d['name'], 'from': d['a'], 'to': d['b'], 'x': AT[0] + d['x'], 'y': AT[1] + d['y'], 'axis': d['axis'], 'width': DOOR_W, 'outside': d['outside']}}
         if r['seats']: j['seats'] = [{'id': f"{r['id']}-{s}", 'x': sx, 'y': sy, 'yaw': yaw} for (s, sx, sy, yaw) in r['seats']]
+        # the chair behind the desk is the person's own: an A-User never sits on it
+        for q in j.get('seats', []):
+            if q['id'] == 'Apt-Studio-S1': q['own'] = True
         rooms.append(j)
-    building = {'id': 'Apartment', 'name': 'Apartment', 'model': 'world/apartment.glb', 'x': AT[0], 'y': AT[1], 'yaw': 0, 'height': H,
+    building = {'id': 'Apartment', 'name': 'Apartment', 'home': True, 'model': 'world/apartment.glb', 'x': AT[0], 'y': AT[1], 'yaw': 0, 'height': H,
                 'footprint': [-W / 2, -D / 2, W / 2, D / 2], 'solids': [[s[0] + AT[0], s[1] + AT[1], s[2] + AT[0], s[3] + AT[1]] for s in solids],
                 'doors': [], 'rooms': rooms}
     world['buildings'] = [b for b in world['buildings'] if b.get('id') != 'Apartment'] + [building]

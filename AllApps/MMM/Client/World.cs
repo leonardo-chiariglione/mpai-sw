@@ -31,6 +31,13 @@ public static class World
              .Select(r => (Room: (string)r["id"]!, Area: DoorsTo(world, (string)r["id"]!).FirstOrDefault()))
              .Where(x => x.Area is not null).GroupBy(x => x.Area!).ToDictionary(g => g.Key, g => g.Select(x => x.Room).ToArray());
 
+    // The Items of the homes of the world: each building, its rooms, their doors and seats (not the place outside the front door, which is public).
+    public static string[] HomeItems(JsonObject world) =>
+        world["buildings"]!.AsArray().OfType<JsonObject>().Where(b => (bool?)b["home"] == true)
+             .SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()
+                 .SelectMany(r => new[] { (string?)r["id"], (string?)r["door"]?["id"] }.Concat((r["seats"] as JsonArray ?? []).OfType<JsonObject>().Select(s => (string?)s["id"])))
+                 .Prepend((string?)b["id"])).OfType<string>().ToArray();
+
     public static JsonObject Load(string repo) =>
         JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "AllApps", "MMM", "Viewer", "world", "world.json")))!.AsObject();
 
@@ -95,7 +102,8 @@ public static class World
         Meeting.DoorsNeedRights = true;
         Meeting.Doors = DoorsTo(world, Meeting.Room);
         Meeting.Areas = Areas(world);
-        Meeting.AllPlaces = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).Where(r => (bool?)r["public"] != true).Select(r => (string)r["id"]!).ToArray();
+        Meeting.AllPlaces = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).Where(r => (bool?)r["public"] != true).Select(r => (string)r["id"]!).Except(HomeItems(world)).ToArray();      // a home is its owner's: the Building Service gives no Rights there
+        Meeting.Home = HomeItems(world);
         m.AddService(Meeting.BuildingService);
         ProvingGround.Setup(m, world);                                    // the CAV Proving Ground, at the east end of Street y=-66
         Taxis.Setup(m, world);                                            // the taxis at the rank on Rank Street, the Taxi Service's (M3329)

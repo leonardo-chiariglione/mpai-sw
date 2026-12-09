@@ -58,6 +58,7 @@ public partial class AsmShell : ComponentBase, IAsyncDisposable
         if (first) await Js.InvokeVoidAsync("rca.paneListen", self = DotNetObjectReference.Create(this));
         await Js.InvokeVoidAsync("rca.paneWords", heard, answer, voice, ready);
     }
+    [JSInvokable] public void PaneCommand(string words) { if (started) { typed = words; Submit(); StateHasChanged(); } }   // My Command, in Thalia's pane
     [JSInvokable] public async Task PaneVoice(bool on) { if (started) { await SetVoice(on); StateHasChanged(); } }
 
     // What is added to a saved scene, or taken out of it, is kept with it (its sounds and its speech).

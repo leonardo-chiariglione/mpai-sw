@@ -1,0 +1,98 @@
+@prefix apt: <https://ontologies.mpai.community/APT/V0.1/apartment#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontologies.mpai.community/APT/V0.1/apartment> a owl:Ontology ; rdfs:label "A visit to an apartment"@en ; owl:versionInfo "0.1" ;
+    rdfs:comment "A draft for the trial of M3349, Phase 1: not published, not part of a standard."@en .
+
+apt:Place a owl:Class ; rdfs:label "Place"@en .
+apt:Thing a owl:Class ; rdfs:label "Thing"@en .
+apt:Role a owl:Class ; rdfs:label "Role"@en .
+apt:Activity a owl:Class ; rdfs:label "Activity"@en .
+apt:Outside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Place ; rdfs:label "outside the apartment"@en .
+apt:Inside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Place ; rdfs:label "inside the apartment"@en .
+apt:Doorstep a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Outside ; rdfs:label "on the doorstep, outside the front door"@en .
+apt:EntranceHall a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Inside ; rdfs:label "in the entrance hall"@en .
+apt:LivingRoom a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Inside ; rdfs:label "in the living room"@en .
+apt:Kitchen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Inside ; rdfs:label "in the kitchen"@en .
+apt:Bedroom a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Inside ; rdfs:label "in the bedroom"@en .
+apt:Bathroom a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Inside ; rdfs:label "in the bathroom"@en .
+apt:FrontDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Thing ; rdfs:label "the front door"@en .
+apt:InnerDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Thing ; rdfs:label "an inner door"@en .
+apt:Doorbell a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Thing ; rdfs:label "the doorbell"@en .
+apt:Sofa a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Thing ; rdfs:label "the sofa"@en .
+apt:Chair a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Thing ; rdfs:label "a chair"@en .
+apt:Table a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Thing ; rdfs:label "the table"@en .
+apt:Resident a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Role ; rdfs:label "the resident"@en .
+apt:Guest a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Role ; rdfs:label "a guest"@en .
+apt:Visitor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Role ; rdfs:label "a visitor"@en .
+apt:Visit a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "a visit"@en .
+apt:Arriving a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "arriving"@en .
+apt:Ringing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "ringing the bell"@en .
+apt:Knocking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "knocking"@en .
+apt:GoingToTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "going to the door"@en .
+apt:OpeningTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "opening the front door"@en .
+apt:Greeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "greeting"@en .
+apt:InvitingIn a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "inviting in"@en .
+apt:ComingIn a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "coming in"@en .
+apt:ClosingTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "closing the front door"@en .
+apt:OfferingASeat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "offering a seat"@en .
+apt:Sitting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "sitting down"@en .
+apt:TakingLeave a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "taking leave"@en .
+
+apt:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .
+apt:isAt a owl:ObjectProperty ; rdfs:domain apt:Thing ; rdfs:range apt:Place ; rdfs:label "X is Y"@en .
+apt:isNotAt a owl:ObjectProperty ; rdfs:domain apt:Thing ; rdfs:range apt:Place ; rdfs:label "X is not to be found Y"@en .
+apt:heardAt a owl:ObjectProperty ; rdfs:domain apt:Thing ; rdfs:range apt:Place ; rdfs:label "X is heard Y"@en .
+apt:usedFor a owl:ObjectProperty ; rdfs:domain apt:Thing ; rdfs:range apt:Activity ; rdfs:label "X is used for Y"@en .
+apt:doneFrom a owl:ObjectProperty ; rdfs:domain apt:Activity ; rdfs:range apt:Place ; rdfs:label "X is done Y"@en .
+apt:doneBy a owl:ObjectProperty ; rdfs:domain apt:Activity ; rdfs:range apt:Role ; rdfs:label "X is done by Y"@en .
+apt:followedBy a owl:ObjectProperty ; rdfs:domain apt:Activity ; rdfs:range apt:Activity ; rdfs:label "after X comes Y"@en .
+apt:waitsAt a owl:ObjectProperty ; rdfs:domain apt:Role ; rdfs:range apt:Place ; rdfs:label "X waits Y"@en .
+apt:doesNotEnter a owl:ObjectProperty ; rdfs:domain apt:Role ; rdfs:range apt:Place ; rdfs:label "X does not go Y uninvited"@en .
+apt:shouldDo a owl:ObjectProperty ; rdfs:domain apt:Role ; rdfs:range apt:Activity ; rdfs:label "X should see to Y"@en .
+apt:shouldNotDo a owl:ObjectProperty ; rdfs:domain apt:Role ; rdfs:range apt:Activity ; rdfs:label "X should refrain from Y"@en .
+
+apt:Doorstep apt:partOf apt:Outside .
+apt:EntranceHall apt:partOf apt:Inside .
+apt:LivingRoom apt:partOf apt:Inside .
+apt:Kitchen apt:partOf apt:Inside .
+apt:Bedroom apt:partOf apt:Inside .
+apt:Bathroom apt:partOf apt:Inside .
+apt:FrontDoor apt:isAt apt:EntranceHall .
+apt:FrontDoor apt:isAt apt:Doorstep .
+apt:InnerDoor apt:isAt apt:Inside .
+apt:Doorbell apt:isAt apt:Doorstep .
+apt:Doorbell apt:isNotAt apt:Inside .
+apt:Doorbell apt:heardAt apt:Inside .
+apt:Doorbell apt:usedFor apt:Ringing .
+apt:Sofa apt:isAt apt:LivingRoom .
+apt:Sofa apt:usedFor apt:Sitting .
+apt:Chair apt:usedFor apt:Sitting .
+apt:Table apt:isAt apt:LivingRoom .
+apt:Ringing apt:doneFrom apt:Doorstep .
+apt:Knocking apt:doneFrom apt:Doorstep .
+apt:Ringing apt:doneBy apt:Visitor .
+apt:Knocking apt:doneBy apt:Visitor .
+apt:GoingToTheDoor apt:doneBy apt:Resident .
+apt:OpeningTheDoor apt:doneBy apt:Resident .
+apt:OpeningTheDoor apt:doneFrom apt:EntranceHall .
+apt:InvitingIn apt:doneBy apt:Resident .
+apt:ClosingTheDoor apt:doneBy apt:Resident .
+apt:OfferingASeat apt:doneBy apt:Resident .
+apt:ComingIn apt:doneBy apt:Guest .
+apt:Arriving apt:followedBy apt:Ringing .
+apt:Ringing apt:followedBy apt:GoingToTheDoor .
+apt:GoingToTheDoor apt:followedBy apt:OpeningTheDoor .
+apt:OpeningTheDoor apt:followedBy apt:Greeting .
+apt:Greeting apt:followedBy apt:InvitingIn .
+apt:InvitingIn apt:followedBy apt:ComingIn .
+apt:ComingIn apt:followedBy apt:ClosingTheDoor .
+apt:ClosingTheDoor apt:followedBy apt:OfferingASeat .
+apt:Visitor apt:waitsAt apt:Doorstep .
+apt:Visitor apt:doesNotEnter apt:Inside .
+apt:Visitor apt:shouldDo apt:Ringing .
+apt:Resident apt:shouldDo apt:Greeting .
+apt:Resident apt:shouldDo apt:ClosingTheDoor .
+apt:Guest apt:shouldDo apt:TakingLeave .

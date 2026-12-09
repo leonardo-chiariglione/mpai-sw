@@ -473,7 +473,7 @@ static class ThlWeb
             var said = await Given(ctx);
             var p = ProfileOf(ctx);
             var request = new JsonObject { ["Name"] = $"{(string?)p["first"]} {(string?)p["last"]}".Trim() };
-            foreach (var k in new[] { "Guests", "Hours", "Mode", "Via", "Mail" }) if (said[k] is JsonValue v) request[k] = v.ToString();
+            foreach (var k in new[] { "Guests", "Hours", "Mode", "Via", "Mail", "Title" }) if (said[k] is JsonValue v) request[k] = v.ToString();
             var r = await Ask(ctx, HttpMethod.Post, "Conference", request, w.Token);
             w.Person.Conference = default;
             if (r.Status == 200) { w.Person.Runs.TryRemove("TEC", out _); return Results.Json(new { ok = true }); }
@@ -601,16 +601,29 @@ static class ThlWeb
         {
             if (await SignedIn(ctx) is not { } w) return Results.Json(new { ok = false, text = "Sign in with your email and password first." });
             var p = ProfileOf(ctx);
-            if (go == "life")
-            {
-                if (!IsMmmManager(ctx)) return Results.Json(new { ok = false, text = "My MMM Life is for the MMM Manager." });
-                if (await StartMmmWorld(root) is { } why) return Results.Json(new { ok = false, text = why });
-            }
+            if (go == "life" && !IsMmmManager(ctx)) return Results.Json(new { ok = false, text = "My MMM Life is for the MMM Manager." });
+            // every App of the MMM (My MMM Life, CAV - take a taxi, MMM Conference "Enter the MMM"): if the world is not up, the press starts it (2026-12-09, the user)
+            if (await StartMmmWorld(root, go) is { } why) return Results.Json(new { ok = false, text = why });
             var r = await Ask(ctx, HttpMethod.Post, "Mmm", new JsonObject { ["FirstName"] = (string?)p["first"], ["LastName"] = (string?)p["last"], ["Organisation"] = (string?)p["organisation"] }, w.Token);
             if (r.Status != 200 || (string?)(r.Body as JsonObject)?["Url"] is not { } url)
                 return Results.Json(new { ok = false, needsName = (bool?)(r.Body as JsonObject)?["NeedsName"] == true, text = Said(r, "The MMM did not let you in.") });
             if (go is "taxi" or "life") url = url.Replace("&mic=1", "&mic=1&go=" + go);
             return Results.Json(new { ok = true, url });
+        });
+
+        // THE PEOPLE THE CHAIR MAY CALL (2026-12-09): the names of the MPAI registry (AllApps\MMM\Registry\people.json) that have an email; the emails themselves are not sent to the page.
+        app.MapGet("/api/people", async (HttpContext ctx) =>
+        {
+            if (await SignedIn(ctx) is null) return Results.Json(new { ok = false, people = Array.Empty<object>() });
+            var list = new List<(string Name, string Company)>();
+            try
+            {
+                if (JsonNode.Parse(File.ReadAllText(Path.Combine(root, "AllApps", "MMM", "Registry", "people.json"))) is JsonArray all)
+                    foreach (var p in all.OfType<JsonObject>())
+                        if ((string?)p["Name"] is { Length: > 0 } name && (string?)p["Email"] is { Length: > 0 }) list.Add((name, (string?)p["Company"] ?? ""));
+            }
+            catch (Exception) { }
+            return Results.Json(new { ok = true, people = list.OrderBy(x => x.Name, StringComparer.CurrentCultureIgnoreCase).Select(x => new { name = x.Name, company = x.Company }) });
         });
 
         app.MapGet("/api/conference", () => Results.Json(new { open = false, problem = "The Avatar-Based Videoconference is not reached from THL Web: no conference of it is open here." }));
@@ -624,7 +637,7 @@ static class ThlWeb
 
     // THE WORLD, STARTED AT THE PRESS (2026-12-05): when nothing answers on its port, AllApps\MMM\Run\Run-Life.ps1 starts it and returns when it answers. One start at a time.
     private static readonly SemaphoreSlim WorldStart = new(1, 1);
-    private static async Task<string?> StartMmmWorld(string root)
+    private static async Task<string?> StartMmmWorld(string root, string? app = null)      // app: the App that is run ("taxi", "life"; none: the conference) - only what that App uses is loaded (2026-12-09, the user)
     {
         var port = int.TryParse(Environment.GetEnvironmentVariable("THL_MMM_PORT"), out var given) ? given : 7099;
         static bool Listening(int p) => System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(e => e.Port == p);
@@ -635,6 +648,7 @@ static class ThlWeb
             var script = Path.Combine(root, "AllApps", "MMM", "Run", "Run-Life.ps1");
             var start = new System.Diagnostics.ProcessStartInfo("powershell.exe") { UseShellExecute = false, CreateNoWindow = true };
             foreach (var a in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script }) start.ArgumentList.Add(a);
+            start.Environment["THL_MMM_APP"] = app ?? "";
             using var run = System.Diagnostics.Process.Start(start);
             if (run is null) return "The MMM could not be started.";
             using var limit = new CancellationTokenSource(TimeSpan.FromMinutes(3));

@@ -549,6 +549,7 @@ public sealed class DoorUseCase
     public static JsonObject Attitude(string id, double x, double y, double yaw)
     {
         var a = Uc2.SpatialAttitude(id, x, y);
+        yaw %= 360; if (yaw > 180) yaw -= 360; else if (yaw <= -180) yaw += 360;      // the schema: above -180, at most 180
         a["Orientation"]!["Orientation"] = new JsonArray(yaw, 0.0, 0.0);
         return a;
     }

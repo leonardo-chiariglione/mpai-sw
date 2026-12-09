@@ -21,6 +21,8 @@
     <ProjectReference Include="..\..\Accounts\Mpai.Accounts.csproj" />
     <!-- Bouts on the data plane (MPAI-MAS V1.1, API 3.3) and the Instance Credential of the RCA (API 2.1). -->
     <ProjectReference Include="..\..\..\AIF\Communication\Bout\Mpai.Aif.Bout.csproj" />
+    <!-- The MMM Conference, made by the shared component (2026-12-09): the Service no longer asks the desktop's Thalia for it. -->
+    <ProjectReference Include="..\..\..\AllApps\MMM\Conference\Mpai.Mmm.Conference.csproj" />
   </ItemGroup>
 
 </Project>

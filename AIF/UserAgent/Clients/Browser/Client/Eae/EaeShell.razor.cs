@@ -35,6 +35,15 @@ public partial class EaeShell : ComponentBase
     private List<Mix> mixes = [];
     private string said = "Listen to a recording, then press Separate the audio objects.";
     private bool busy;
+
+    // THALIA'S PANE (2026-12-07): what the App says is The Response; My Command is answered, though this App is worked with its buttons
+    private DotNetObjectReference<EaeShell>? pane;
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first) await Js.InvokeVoidAsync("rca.paneListen", pane = DotNetObjectReference.Create(this));
+        await Js.InvokeVoidAsync("rca.paneWords", "", said, false, false, false);
+    }
+    [JSInvokable] public void PaneCommand(string words) { said = "This App takes no commands: listen to a recording and press the buttons."; StateHasChanged(); }
     private string? ownFileName, ownArrayName, ownArray;
     private byte[]? ownFile;
 

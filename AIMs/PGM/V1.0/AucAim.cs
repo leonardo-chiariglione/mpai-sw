@@ -85,6 +85,21 @@ public sealed class AucAim : PgmAim
                         outputs.Add((_cxtOut, rq));
         }
 
+        // Somebody else said something (OthersSpeech): Basic Knowledge is asked for the answer, with the human's command as the Objective it is judged against.
+        if (Read(message, _cxtIn) is { } other && !Auc.IsRequest(other) && (other["GoalUnderstood"]?["Constraints"] as JsonArray)?.Select(c => (string?)c)
+                .FirstOrDefault(c => c?.StartsWith(OthersSpeech.SaidBy, StringComparison.Ordinal) == true) is { } line)
+        {
+            if (_command is not null && _authorised)
+            {
+                var rq = Auc.Make(Auc.Bkn, Auc.Request, Session.Of(other), objective: Command("CommandIntent") ?? "");
+                rq["Exchange"] = new JsonObject { ["Phase"] = "continuation", ["ResponseID"] = _bknResponseId };
+                rq["Goal"] = new JsonObject { ["Objective"] = Command("CommandIntent") ?? "", ["Constraints"] = new JsonArray((JsonNode)line) };
+                rq["Actions"] = ActionsBlock();
+                outputs.Add((_bknOut, rq));
+            }
+            return Done(Give(message, Merge(outputs)));
+        }
+
         // The event of a pending goal is heard: Basic Knowledge is asked again, with the Condition held.
         if (Read(message, _cxtIn) is { } heard && !Auc.IsRequest(heard) && _watchId.Length > 0 && (string?)heard["RequestID"] == _watchId)
         {
@@ -336,6 +351,12 @@ public sealed class AucAim : PgmAim
                      ?? (string?)s["PointOfView2"]?["PointOfViewID"] ?? (string?)s["PointOfView1"]?["PointOfViewID"];
             switch (c)
             {
+                // The Message of an MM-Send (RQ1) goes With the Request, its ID the Nil Item; the Process it goes To (RQ2) is the To Item.
+                case "Nil" when s["Message"] is JsonObject msg:
+                    complements.Add(new JsonObject { ["NilItem"] = (string?)msg["MessageID"] ?? NewId("msg") });
+                    complements.Add(new JsonObject { ["WithItem"] = (string?)msg["MessageID"] ?? "", ["Item"] = msg.DeepClone() });
+                    break;
+                case "To" when s["To"] is JsonArray toList && toList.Count > 0 && (string?)toList[0] is { } firstTo: complements.Add(new JsonObject { ["ToItem"] = firstTo }); break;
                 // The Speech Object to render (MU-Actuate of the A-User's words to a human): formed by A-User Formation, it goes With the Request; its ID is the Nil Item.
                 case "With" when s["SpeechObject"] is JsonObject spo:
                     complements.Add(new JsonObject { ["WithItem"] = (string?)spo["BasicSpeechObjectID"] ?? NewId("spo"), ["Item"] = spo.DeepClone() });

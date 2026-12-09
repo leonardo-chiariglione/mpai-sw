@@ -1,11 +1,11 @@
 {
   "Model": "mpai-014912763a85",
-  "Made": "2026-12-06 01:52",
+  "Made": "2026-12-09 11:41",
   "Runs": [
     {
       "Sentence": "go and open the doors",
       "LevelRequested": 0,
-      "RunSeconds": 45.6,
+      "RunSeconds": 12.5,
       "Invalid": [],
       "Reply": "The doors are now open.",
       "Words": [
@@ -54,7 +54,7 @@
     {
       "Sentence": "go and open the doors",
       "LevelRequested": 1,
-      "RunSeconds": 76.9,
+      "RunSeconds": 27.5,
       "Invalid": [],
       "Reply": "The doors are now open.",
       "Words": [
@@ -156,7 +156,7 @@
     {
       "Sentence": "go and open the doors",
       "LevelRequested": 2,
-      "RunSeconds": 5,
+      "RunSeconds": 38,
       "Invalid": [],
       "Reply": "The doors are now open.",
       "Words": [
@@ -263,7 +263,7 @@
     {
       "Sentence": "hello! who are you?",
       "LevelRequested": 0,
-      "RunSeconds": 2.7,
+      "RunSeconds": 53.8,
       "Invalid": [],
       "Reply": "I am your autonomous assistant in this metaverse building.",
       "Words": [
@@ -332,7 +332,7 @@
     {
       "Sentence": "hello! who are you?",
       "LevelRequested": 1,
-      "RunSeconds": 5.4,
+      "RunSeconds": 45.2,
       "Invalid": [],
       "Reply": "I am your assistant in this metaverse building.",
       "Words": [
@@ -443,7 +443,7 @@
     {
       "Sentence": "hello! who are you?",
       "LevelRequested": 2,
-      "RunSeconds": 3.5,
+      "RunSeconds": 11.8,
       "Invalid": [],
       "Reply": "I am your assistant in this metaverse building.",
       "Words": [
@@ -559,7 +559,7 @@
     {
       "Sentence": "is the lamp on the table?",
       "LevelRequested": 0,
-      "RunSeconds": 1.9,
+      "RunSeconds": 40.1,
       "Invalid": [],
       "Reply": "Yes, the lamp is on the table.",
       "Words": [
@@ -618,7 +618,7 @@
     {
       "Sentence": "is the lamp on the table?",
       "LevelRequested": 1,
-      "RunSeconds": 11.7,
+      "RunSeconds": 53.7,
       "Invalid": [],
       "Reply": "Yes, the lamp is on the table.",
       "Words": [
@@ -826,7 +826,7 @@
     {
       "Sentence": "is the lamp on the table?",
       "LevelRequested": 2,
-      "RunSeconds": 4.8,
+      "RunSeconds": 11.8,
       "Invalid": [],
       "Reply": "Yes, the lamp is on the table.",
       "Words": [
@@ -941,7 +941,7 @@
     {
       "Sentence": "close the window, it is cold",
       "LevelRequested": 0,
-      "RunSeconds": 3.5,
+      "RunSeconds": 7.3,
       "Invalid": [],
       "Reply": "The window is now closed.",
       "Words": [
@@ -990,7 +990,7 @@
     {
       "Sentence": "close the window, it is cold",
       "LevelRequested": 1,
-      "RunSeconds": 5.9,
+      "RunSeconds": 33.2,
       "Invalid": [],
       "Reply": "The window is now closed.",
       "Words": [
@@ -1092,7 +1092,7 @@
     {
       "Sentence": "close the window, it is cold",
       "LevelRequested": 2,
-      "RunSeconds": 5.4,
+      "RunSeconds": 26,
       "Invalid": [],
       "Reply": "The window is now closed.",
       "Words": [
@@ -1199,7 +1199,7 @@
     {
       "Sentence": "no, stop, wait a moment",
       "LevelRequested": 0,
-      "RunSeconds": 2.1,
+      "RunSeconds": 23,
       "Invalid": [],
       "Reply": "Okay, I\u0027ll wait.",
       "Words": [
@@ -1238,37 +1238,47 @@
     {
       "Sentence": "no, stop, wait a moment",
       "LevelRequested": 1,
-      "RunSeconds": 4.3,
+      "RunSeconds": 6.8,
       "Invalid": [],
-      "Reply": "Okay, let\u0027s take a moment.",
+      "Reply": "Okay, let me think for a moment.",
       "Words": [
         {
           "Word": "Okay,",
           "Start": 0,
-          "End": 0.433
+          "End": 0.427
         },
         {
-          "Word": "let\u0027s",
-          "Start": 0.433,
-          "End": 0.743
+          "Word": "let",
+          "Start": 0.427,
+          "End": 0.67
         },
         {
-          "Word": "take",
-          "Start": 0.743,
-          "End": 1.052
+          "Word": "me",
+          "Start": 0.67,
+          "End": 0.853
+        },
+        {
+          "Word": "think",
+          "Start": 0.853,
+          "End": 1.219
+        },
+        {
+          "Word": "for",
+          "Start": 1.219,
+          "End": 1.463
         },
         {
           "Word": "a",
-          "Start": 1.052,
-          "End": 1.176
+          "Start": 1.463,
+          "End": 1.585
         },
         {
           "Word": "moment.",
-          "Start": 1.176,
-          "End": 1.733
+          "Start": 1.585,
+          "End": 2.133
         }
       ],
-      "SpeechSeconds": 1.73,
+      "SpeechSeconds": 2.13,
       "FunctionsOutcome": {
         "LevelRequested": 1,
         "LevelProduced": 1,
@@ -1281,8 +1291,8 @@
           "Function": "Stop",
           "Anchor": {
             "Position": "During",
-            "FirstWord": 3,
-            "LastWord": 4
+            "FirstWord": 5,
+            "LastWord": 6
           },
           "Intensity": 0.8,
           "Requirement": "Required"
@@ -1294,8 +1304,8 @@
           "Function": "Stop",
           "Anchor": {
             "Position": "During",
-            "FirstWord": 3,
-            "LastWord": 4
+            "FirstWord": 5,
+            "LastWord": 6
           },
           "Intensity": 0.8,
           "Requirement": "Required",
@@ -1306,9 +1316,9 @@
             "Amplitude": 0.86
           },
           "Times": {
-            "Start": 0.852,
-            "Peak": 1.114,
-            "End": 1.933
+            "Start": 1.263,
+            "Peak": 1.524,
+            "End": 2.333
           }
         }
       ],
@@ -1325,14 +1335,14 @@
       "FaceAnimation": null,
       "BodyAnimation": [
         {
-          "Data": "StopPalm RightHand 0.85-1.93 peak 1.11 amplitude 0.86 (Stop f1)"
+          "Data": "StopPalm RightHand 1.26-2.33 peak 1.52 amplitude 0.86 (Stop f1)"
         }
       ]
     },
     {
       "Sentence": "no, stop, wait a moment",
       "LevelRequested": 2,
-      "RunSeconds": 4.3,
+      "RunSeconds": 8.7,
       "Invalid": [],
       "Reply": "Wait a moment, please.",
       "Words": [

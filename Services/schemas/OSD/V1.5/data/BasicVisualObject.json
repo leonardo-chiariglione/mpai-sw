@@ -8,6 +8,7 @@
     "MInstanceID":                      { "type": "string" },
     "UEnvironmentID":                   { "type": "string" },
     "BasicVisualObjectID":              { "type": "string" },
+    "LocationName":                     { "type": "string", "description": "Name, as a person says it, of the Location where this Basic Visual Object is (e.g., living room)." },
     "BasicVisualObjectTime":            { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "ParentObjects":                    { "type": "array", "items": { "type": "object", "properties": {

@@ -56,7 +56,7 @@ public partial class RcaShell : ComponentBase
         {
             try { self ??= DotNetObjectReference.Create(this); await Js.InvokeVoidAsync("rca.paneListen", self); } catch { }
         }
-        try { await Js.InvokeVoidAsync("rca.paneWords", "", Instruction, voiceOn, true, modeChosen, needsVoice); } catch { }
+        try { await Js.InvokeVoidAsync("rca.paneWords", paneHeard, Instruction, voiceOn, true, modeChosen, needsVoice); } catch { }
     }
 
     // FINDING AN APP, and its page before it starts.
@@ -96,6 +96,14 @@ public partial class RcaShell : ComponentBase
     private TaskCompletionSource? voiceChanged;
 
     [JSInvokable] public Task PaneVoice(bool on) => SetVoiceAsync(on);
+    // MY COMMAND, in Thalia's pane: given to the step that waits for words; said so when none waits
+    private string paneHeard = "";
+    [JSInvokable] public void PaneCommand(string words)
+    {
+        if (typed is not null) { paneHeard = words; typedText = words; SendTyped(); }
+        else _ = Js.InvokeVoidAsync("rca.paneWords", "", "I am not waiting for a command now.", voiceOn, true, modeChosen, needsVoice);
+        Refresh();
+    }
 
     private async Task SetVoiceAsync(bool on)
     {
@@ -378,6 +386,11 @@ public partial class RcaShell : ComponentBase
     }
 
     // What was said, in words: the speech goes to the launcher's Module, whose recogniser gives the text.
+    // What was said, in words, for My Command: recognised beside the App's own use of the speech, which does not wait for it.
+    private async Task ShowHeardAsync(byte[] pcm)
+    {
+        if (await WordsOfAsync(SpeechPackaging.FromPcm16k(pcm, _sourceLanguage)) is { } words && !string.IsNullOrWhiteSpace(words)) { paneHeard = words.Trim(); Refresh(); }
+    }
     private async Task<string?> WordsOfAsync(BasicSpeechObject speech)
     {
         try
@@ -425,6 +438,7 @@ public partial class RcaShell : ComponentBase
             var pcm = Convert.FromBase64String(b64);
             if (pcm.Length == 0) return null;
             turnMedia = "Speech"; turnSpeech = AvatarUtterance.Wav(pcm, 16000);
+            _ = ShowHeardAsync(pcm);
             return AvatarUtterance.MicrophoneAudio(pcm, 16000);
         });
 
@@ -499,6 +513,7 @@ public partial class RcaShell : ComponentBase
             if (b64 == "!blocked") { Instruct(MicrophoneBlocked); try { await Task.Delay(5000, either.Token); } catch (TaskCanceledException) { } return null; }
             if (either.IsCancellationRequested || string.IsNullOrEmpty(b64)) return null;
             var pcm = Convert.FromBase64String(b64);
+            if (pcm.Length > 0) _ = ShowHeardAsync(pcm);
             return pcm.Length == 0 ? null : MpaiJson.ToJson(SpeechPackaging.FromPcm16k(pcm, _sourceLanguage));
         });
 
@@ -578,6 +593,7 @@ public partial class RcaShell : ComponentBase
                 _ = Js.InvokeVoidAsync("rca.abandonCapture");
                 CancelTyped();
                 var said = await first;
+                if (!string.IsNullOrWhiteSpace(said)) paneHeard = said.Trim();      // shown in My Command as it was understood
                 return string.IsNullOrWhiteSpace(said) ? null : MpaiJson.ToJson(BasicTextObject.FromText(said.Trim()));
             }
             if (!(wanted ?? "").Contains("AppName", StringComparison.OrdinalIgnoreCase))

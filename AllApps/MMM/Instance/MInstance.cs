@@ -76,14 +76,19 @@ public sealed class MInstance
     // All the A-Users of a human.
     public IReadOnlyList<string> AUsersOf(string human) { lock (gate) return processes.Values.Where(p => p.Kind == "User" && p.HumanID == human && p.Autonomous).Select(p => p.ID).ToList(); }
     public bool IsAUser(string user) { lock (gate) return processes.GetValueOrDefault(user) is { Kind: "User", Autonomous: true }; }
+    // WHEN A HUMAN WAS LAST HEARD FROM (2026-12-09): any request its own User (not an A-User) makes with its token. The A-Users of a human that is gone hibernate, and a world with nobody in it ends.
+    public System.Collections.Concurrent.ConcurrentDictionary<string, DateTimeOffset> HumanSeen { get; } = new(StringComparer.Ordinal);
+    public void NoteHuman(string user) { if (!IsAUser(user)) HumanSeen[HumanOf(user) ?? user] = DateTimeOffset.UtcNow; }
     public string? HumanOf(string user) { lock (gate) return processes.GetValueOrDefault(user)?.HumanID; }
+    // The Process of the human behind a User (its own, not an A-User's): where what an A-User tells its human is sent.
+    public string? HumanProcessOf(string user) { lock (gate) { var h = processes.GetValueOrDefault(user)?.HumanID; return h is null ? null : processes.Values.FirstOrDefault(p => p.Kind == "User" && p.HumanID == h && !p.Autonomous)?.ID; } }
     // The Users whose Account has a Level (the Rights of the Level are theirs: MeetingServices.LevelRightsAsync).
     public IReadOnlyList<string> UsersWithLevel() { lock (gate) return processes.Values.Where(p => p.Kind == "User" && accountLevels.ContainsKey(p.ID)).Select(p => p.ID).ToList(); }
     // The A-Users of the M-Instance that have a Persona, each with its Persona (their agents run them: AUserAgents).
     public IReadOnlyList<(string User, string Persona)> AUsers()
     {
         lock (gate) return processes.Values.Where(p => p is { Kind: "User", Autonomous: true })
-            .Select(p => (User: p.ID, Persona: items.Values.FirstOrDefault(i => i.Holder == p.ID && i.DataType == "OSD-3DO-V1.5")?.ID))
+            .Select(p => (User: p.ID, Persona: items.Values.FirstOrDefault(i => i.Holder == p.ID && i.DataType == "OSD-3DO-V1.5" && i.Kind != "Door")?.ID))
             .Where(x => x.Persona is not null).Select(x => (x.User, x.Persona!)).ToList();
     }
 
@@ -303,7 +308,7 @@ public sealed class MInstance
         {
             if (!processes.TryGetValue(user, out var p) || p.Kind != "User") return null;
             p.Token = NewToken();
-            var persona = items.Values.FirstOrDefault(i => i.Holder == user && i.DataType == "OSD-3DO-V1.5");
+            var persona = items.Values.FirstOrDefault(i => i.Holder == user && i.DataType == "OSD-3DO-V1.5" && i.Kind != "Door");
             var info = new JsonObject { ["User"] = user };
             if (persona is not null)
             {
@@ -527,8 +532,9 @@ public sealed class MInstance
             var located = items.Values.Where(i => i.DataType == "MMM-LOC" ||
                                                   (i.Location is not null && items.TryGetValue(i.Location, out var at) && at.DataType == "MMM-LOC"))
                                       .OrderBy(i => i.ID, StringComparer.Ordinal).ToList();
-            // Items at the same Location stand side by side.
-            var side = located.Where(i => i.DataType != "MMM-LOC" && i.DataType != "OSD-BSO-V1.5" && i.DataType != ScreenHeader).GroupBy(i => i.Location!)
+            // Items at the same Location stand side by side: those that take room there, not what sounds there or has a place of its own (2026-12-08: every ring of the bell and every
+            // sentence heard pushed the Persona further aside, through the wall).
+            var side = located.Where(i => i.DataType != "MMM-LOC" && i.DataType != "OSD-BSO-V1.5" && i.DataType != "OSD-AUO-V1.5" && i.DataType != ScreenHeader && i.Kind != "Door").GroupBy(i => i.Location!)
                               .SelectMany(g => g.Select((it, k) => (it.ID, Offset: (k - (g.Count() - 1) / 2.0) * 0.9)))
                               .ToDictionary(x => x.ID, x => x.Offset);
             return new JsonObject
@@ -1089,6 +1095,10 @@ public sealed class MInstance
             if (!MayEnter(source, "MM-Animate", c.Nil!, c.At)) return Fail(403, service, "InsRights", $"{source} may not take {c.Nil} to {c.At}");
             if (ClosedOnTheWay(it.Location, c.At) is { } shut) return Fail(409, service, "Clash", $"{shut.ID} is closed");
             var from = PlaceOf(it); var to = PlaceOf(place);
+            // where in the M-Location, if the Request's Spatial Attitude says (metres from its centre): up to a door
+            var attitude = with.FirstOrDefault(i => Header(i) == "OSD-OSA-V1.5")?["Position"]?["CartPosition"];
+            double offX = (double?)attitude?[0] ?? 0, offY = (double?)attitude?[1] ?? 0;
+            to = [to[0] + offX, to[1] + offY];
             // THE WAY: straight, or round the Items that have a footprint (furniture), turning at their corners; at the speed the Stream gives, if it gives one.
             var obstacles = items.Values.Where(o => o.Footprint is not null && o.ID != it.ID).Select(o => (At: PlaceOf(o), Size: o.Footprint!)).ToList();
             var path = Route(from, to, obstacles);
@@ -1097,10 +1107,12 @@ public sealed class MInstance
             it.WalkFrom = from; it.WalkTo = to; it.WalkPath = path.Count > 2 ? path.ToArray() : null; it.WalkStart = now; it.WalkEnd = now + (long)(seconds * 1000);
             it.Location = c.At;
             var dx = to[0] - path[^2][0]; var dy = to[1] - path[^2][1];
-            var yaw = Math.Abs(dx) + Math.Abs(dy) > 1e-6 ? Math.Atan2(-dx, dy) * 180 / Math.PI : YawOf(it) ?? 0;   // facing the way it walked its last stretch (zero north, positive west)
+            // facing the way the Request says (a Spatial Attitude: who turns to the bell), else the way it walked its last stretch (zero north, positive west)
+            var turned = (double?)with.FirstOrDefault(i => Header(i) == "OSD-OSA-V1.5")?["Orientation"]?["Orientation"]?[0];
+            var yaw = turned ?? (Math.Abs(dx) + Math.Abs(dy) > 1e-6 ? Math.Atan2(-dx, dy) * 180 / Math.PI : YawOf(it) ?? 0);
             it.SpatialAttitude = new JsonObject
             {
-                ["Position"] = new JsonObject { ["CartPosition"] = new JsonArray(0.0, 0.0, 0.0) },
+                ["Position"] = new JsonObject { ["CartPosition"] = new JsonArray(offX, offY, 0.0) },
                 ["Orientation"] = new JsonObject { ["Orientation"] = new JsonArray(yaw, 0.0, 0.0) }
             };
             it.AnimatedUntil = it.WalkEnd;
@@ -1110,6 +1122,8 @@ public sealed class MInstance
             it.AnimatedUntil = Math.Max(it.AnimatedUntil, now + (long)(said * 1000));
         return Ok(200, service, new Complements { With = GrantAll(with.Where(i => i != avatar).ToList(), source) });
     }
+
+    public const double DoorReach = 2.5;      // metres: how near a Persona is to a door it opens
 
     // The speed of a walk an Animation Stream makes, metres a second.
     public const double WalkSpeed = 1.0;
@@ -1210,6 +1224,13 @@ public sealed class MInstance
         // that a Right lets change it (the conditions of the Proving Ground: its M-Location's Properties)
         if (it.Holder != source && !(it.Leads is { } beyond && MayEnter(source, "MM-Move", c.Nil!, beyond)) && !Allowed(source, "Property Change", c.Nil, null))
             return Fail(403, service, "InsRights", it.Leads is null ? $"{c.Nil} is not {source}'s" : $"{source} may not enter {it.Leads}, beyond {c.Nil}");
+        // A DOOR OF A HOME IS OPENED AND CLOSED BY WHOEVER IS AT IT (2026-12-08: "opening the door requires that you are close to the door"): the Persona of the Process within DoorReach.
+        if (it.Kind == "Door" && processes.GetValueOrDefault(it.Holder ?? "")?.Kind == "User"
+            && items.Values.FirstOrDefault(i => i.Holder == source && i.DataType == "OSD-3DO-V1.5" && i.Kind != "Door" && i.Location is not null) is { } persona)
+        {
+            var a = PlaceOf(persona); var b = PlaceOf(it);
+            if (Math.Sqrt(Math.Pow(a[0] - b[0], 2) + Math.Pow(a[1] - b[1], 2)) > DoorReach) return Fail(409, service, "LocOOR", $"{persona.ID} is not at {it.ID}");
+        }
         var light = with.FirstOrDefault(i => Header(i) == "CVE-LTS-V1.0");
         if (light is not null && (string?)light["LightSourceID"] != c.Nil) return Fail(422, service, "FaultyPA", $"the Light Source is {(string?)light["LightSourceID"]}'s, not {c.Nil}'s");
         if (light is not null) it.LightSource = light;
@@ -1382,6 +1403,23 @@ public sealed class MInstance
 
     private static bool Matches(PA t, string action, string? nil, string? target) =>
         t.Action == action && (t.Nil is null || t.Nil == nil) && (t.Target is null || t.Target == target);
+
+    // A HOME IS ITS OWNER'S (2026-12-08: "I have all rights to my apartment, my A-Users have the right to do what I request them to do"): the Manager's H-User holds the Rights to
+    // the home - the building, its rooms, doors and seats - and nobody else has a standing Right there; what the owner gives for a request ("Req-...") stays until it is withdrawn.
+    public string? Owner() { lock (gate) return processes.Values.FirstOrDefault(p => p is { Kind: "User", Autonomous: false } && accountLevels.GetValueOrDefault(p.ID) == Manager)?.ID; }
+
+    public void GiveHome(string owner, IReadOnlyCollection<string> home)
+    {
+        lock (gate)
+        {
+            foreach (var id in home) if (items.TryGetValue(id, out var it)) it.Holder = owner;
+            foreach (var (process, held) in holdings)
+                if (process != owner) held.RemoveAll(h => !h.StartsWith("Req-", StringComparison.Ordinal) && Targets(items[h].Body!).Any(home.Contains));
+        }
+    }
+
+    // The Rights given for requests are withdrawn: the request is done, or its A-User is told to stop.
+    public void WithdrawRequested(string process) { lock (gate) if (holdings.TryGetValue(process, out var held)) held.RemoveAll(h => h.StartsWith("Req-", StringComparison.Ordinal)); }
 
     // Does a Right of the Process allow it? A May Not prevails.
     private bool Allowed(string process, string action, string? nil, string? target)
@@ -1738,7 +1776,7 @@ public sealed class MInstance
         lock (gate)
         {
             if (!processes.TryGetValue(user, out var p) || p.Kind != "User") return null;
-            var persona = items.Values.FirstOrDefault(i => i.Holder == user && i.DataType == "OSD-3DO-V1.5");
+            var persona = items.Values.FirstOrDefault(i => i.Holder == user && i.DataType == "OSD-3DO-V1.5" && i.Kind != "Door");
             var info = new JsonObject { ["User"] = user, ["AccountLevel"] = accountLevels.GetValueOrDefault(user) };
             var levelName = accountLevels.GetValueOrDefault(user);
             if (levelName == "Officer" && items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V3.0" && i.Holder == p.HumanID)?.Body?["PersonalProfile"]?["Data"]?[0]?["Organisation"]?.GetValue<string>() is { } org
@@ -1758,7 +1796,7 @@ public sealed class MInstance
                 info["OfficerRequest"] = new JsonObject { ["Status"] = orq.Status, ["Reason"] = orq.Reason, ["Asked"] = orq.Asked };
             if (processes.Values.FirstOrDefault(q => q.Kind == "User" && q.HumanID == p.HumanID && q.ID != user && q.Autonomous != p.Autonomous) is { } other)
             {
-                var op = items.Values.FirstOrDefault(i => i.Holder == other.ID && i.DataType == "OSD-3DO-V1.5");
+                var op = items.Values.FirstOrDefault(i => i.Holder == other.ID && i.DataType == "OSD-3DO-V1.5" && i.Kind != "Door");
                 var o = new JsonObject { ["User"] = other.ID, ["Persona"] = op?.ID, ["Model"] = op?.Model, ["Location"] = op?.Location };
                 if (op?.SpatialAttitude?["Position"]?["CartPosition"] is JsonArray oa && oa.Count >= 2) { o["X"] = oa[0]?.GetValue<double>(); o["Y"] = oa[1]?.GetValue<double>(); }
                 info[other.Autonomous ? "AUser" : "HUser"] = o;
@@ -1769,7 +1807,7 @@ public sealed class MInstance
                 var all = new JsonArray();
                 foreach (var au in processes.Values.Where(q => q.Kind == "User" && q.HumanID == owner && q.Autonomous))
                 {
-                    var ap = items.Values.FirstOrDefault(i => i.Holder == au.ID && i.DataType == "OSD-3DO-V1.5");
+                    var ap = items.Values.FirstOrDefault(i => i.Holder == au.ID && i.DataType == "OSD-3DO-V1.5" && i.Kind != "Door");
                     var me = user.Length > 0 && au.ID.EndsWith("-" + user, StringComparison.Ordinal) ? au.ID[..^(user.Length + 1)] : au.ID.EndsWith("-A", StringComparison.Ordinal) ? "A-User" : au.ID;
                     var o = new JsonObject { ["User"] = au.ID, ["Name"] = me, ["Persona"] = ap?.ID, ["Model"] = ap?.Model, ["Location"] = ap?.Location };
                     if (ap?.SpatialAttitude?["Position"]?["CartPosition"] is JsonArray aa && aa.Count >= 2) { o["X"] = aa[0]?.GetValue<double>(); o["Y"] = aa[1]?.GetValue<double>(); }
@@ -1835,6 +1873,8 @@ public sealed class MInstance
                 if (Momentary.Contains(it.DataType) || it.Streaming || it.Qualifier is not null) continue;
                 if (items.TryGetValue(it.ID, out var now) && now.DataType is "MMM-LOC" or "MMM-ULC") continue;   // the world's Locations as the world now is
                 it.Animation = null; it.WalkFrom = null; it.WalkTo = null; it.WalkPath = null; it.WalkStart = 0; it.WalkEnd = 0; it.AnimatedUntil = 0;
+                // a door is where the world has it, whatever was kept (2026-12-08: a door taken for a Persona had been walked about)
+                if (items.TryGetValue(it.ID, out var door) && door.Kind == "Door") { it.SpatialAttitude = door.SpatialAttitude; it.Location = door.Location; }
                 items[it.ID] = it; restored++;
             }
             var users = 0;

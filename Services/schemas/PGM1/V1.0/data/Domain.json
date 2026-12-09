@@ -1,7 +1,7 @@
 { "$schema":                           "https://json-schema.org/draft/2020-12/schema",
   "$id":                               "https://services.mpai.community/schemas/PGM1/V1.0/data/Domain.json",
   "title":                             "Domain V1.0",
-  "description":                       "The Data Type exchanged between any AIM of the A-User and Domain Access. It has two modes, told apart by Mode: Request (RQ), that supplies the evidence and the candidate interpretations to be checked together with the operations requested, and Response (RS), that returns the outcome, the validated interpretations with updated confidences and an explanation. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. A Response carries the QueryID of its Request.",
+  "description":                       "The Data Type exchanged between any AIM of the A-User and Domain Access. It has two modes, told apart by Mode: Request (RQ), that supplies the evidence and the candidate interpretations to be checked together with the operations requested, and Response (RS), that returns the outcome, the validated interpretations with updated confidences, an explanation and, where the domain is a space, its places. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. A Response carries the QueryID of its Request.",
   "type":                              "object",
   "additionalProperties":              false,
   "required":                          [ "Header", "Mode", "MInstance", "UEnvironment", "SessionID", "SourceAIM", "Subject", "QueryID", "QueryTime" ],
@@ -72,5 +72,7 @@
 
     "SalientClasses":                  { "type": "array", "items": { "type": "string", "format": "uri" }, "description": "Response only. The classes of Entity that the setting makes salient." },
     "Explanation":                     { "type": "string", "description": "Response only. Human-readable explanation of the outcome." },
-    "DataXMData":                      { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "LocationObject":                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/LocationObject.json",
+                                         "description": "Response only. The places of the domain (e.g., an apartment, its rooms and its doors), each a Basic Location Object whose extent is a Right Parallelepiped." },
+    "DataXMData":                     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                   { "type": "string", "maxLength": 2048 } } }

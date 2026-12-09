@@ -118,7 +118,7 @@ public class XrvLtpWorkflowTests
             Assert.Contains("The show goes on.", prompt);
 
             // the show goes on: C1, Anna on the real stage, brings both lamps up
-            real.Play(XrvLtpTests.REDataIn("rdi-1", new JsonObject { ["3DModelObjects"] = new JsonArray(new JsonObject { ["3DModelObjectTime"] = XrvTime.Simple("a-t", 0), ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = "Anna", ["3DModelObjectSpaceTime"] = XrvTime.Simple("a-st", 0) } }) }));
+            real.Play(XrvLtpTests.REDataIn("rdi-1", new JsonObject { ["3DModelObjects"] = new JsonArray(new JsonObject { ["3DModelObjectTime"] = XrvTime.Simple("a-t", 0), ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = "Anna", ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["Time"] = XrvTime.Simple("a-st", 0) } } }) }));
             Assert.True(await Until(() => real.Level("1/1") == 255 && real.Level("1/2") == 255), "C1: the lamps did not come up after the degradation." + Why());
             await Task.Delay(1_500);
             lock (prompts) Assert.Single(prompts, p => p.Contains("not running as designed"));          // once: END stays DEGRADED, it has not left ALIVE again
@@ -163,7 +163,7 @@ public class XrvLtpWorkflowTests
             await Task.Delay(300);
 
             // C1: Anna on the real stage -> both lamps up
-            real.Play(XrvLtpTests.REDataIn("rdi-1", new JsonObject { ["3DModelObjects"] = new JsonArray(new JsonObject { ["3DModelObjectTime"] = XrvTime.Simple("a-t", 0), ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = "Anna", ["3DModelObjectSpaceTime"] = XrvTime.Simple("a-st", 0) } }) }));
+            real.Play(XrvLtpTests.REDataIn("rdi-1", new JsonObject { ["3DModelObjects"] = new JsonArray(new JsonObject { ["3DModelObjectTime"] = XrvTime.Simple("a-t", 0), ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = "Anna", ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["Time"] = XrvTime.Simple("a-st", 0) } } }) }));
             Assert.True(await Until(() => real.Level("1/1") == 255 && real.Level("1/2") == 255), "C1: the lamps did not come up." + Why());
 
             Assert.True(await Until(() => m.Get("VLamp1")?.Location == "Stage"), "the virtual lamp was not placed on the stage." + Why());
@@ -239,7 +239,7 @@ public class XrvLtpWorkflowTests
             await Task.Delay(300);
 
             // The performance: Anna walks onto the real stage (what the real venue records), Guest1 onto the virtual stage (its User). The rest happens by itself.
-            real.Play(XrvLtpTests.REDataIn("rdi-1", new JsonObject { ["3DModelObjects"] = new JsonArray(new JsonObject { ["3DModelObjectTime"] = XrvTime.Simple("a-t", 0), ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = "Anna", ["3DModelObjectSpaceTime"] = XrvTime.Simple("a-st", 0) } }) }));
+            real.Play(XrvLtpTests.REDataIn("rdi-1", new JsonObject { ["3DModelObjects"] = new JsonArray(new JsonObject { ["3DModelObjectTime"] = XrvTime.Simple("a-t", 0), ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = "MI1", ["3DModelObjectID"] = "Anna", ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["Time"] = XrvTime.Simple("a-st", 0) } } }) }));
             var reg = await new MmmClient(http, "Guest1-human").PerformAsync("Register", new Complements { With = [Profile("Guest1")] });
             Assert.Equal(201, reg.Http);
             Assert.Equal(200, (await new MmmClient(http, "Guest1-user", reg.Tokens["Guest1-user"]).PerformAsync("MM-Add", new Complements { Nil = "Guest1", At = "Stage" })).Http);

@@ -25,6 +25,8 @@ ptf:ProcessLifecycleCredential a owl:Class ; rdfs:label "Process Lifecycle Crede
     rdfs:subClassOf ptf:Credential ;
     skos:notation "PTF-PLC" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/PTF/V1.0/data/ProcessLifecycleCredential.json> .
+ptf:Entitlement a owl:Class ; rdfs:label "Entitlement"@en ; skos:definition "An identifier of what the Issuer of an Instance Credential entitles its Subject to do, defined by the standard that uses it (for instance MPAI-CAV-TEC: the right to send an Ambulance or a Police alert)."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/instance-credential/> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/PTF/V1.0/data/InstanceCredential.json#/properties/Entitlements> .
 ptf:TrustAnchor a owl:Class ; rdfs:label "Trust Anchor"@en ; skos:definition "An entity whose public key is trusted to issue or validate Instance Credentials. Trust Anchors form the root of trust in MPAI-PTF."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
     skos:notation "PTF-TRA" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/PTF/V1.0/data/TrustAnchor.json> ;
@@ -164,6 +166,10 @@ ptf:InfrastructureAbstractionTechnology a owl:Class ; rdfs:label "Infrastructure
     skos:notation "InfrastructureAbstraction" ;
     rdfs:seeAlso <https://services.mpai.community/schemas/PTF/V1.0/data/SecurityTechnologyTaxonomy.json#/properties/InfrastructureAbstraction> .
 
+ptf:hasEntitlement a owl:ObjectProperty ; rdfs:label "has Entitlement"@en ; rdfs:domain ptf:InstanceCredential ; rdfs:range ptf:Entitlement ; skos:definition "An Instance Credential may list the Entitlements the Issuer grants to its Subject. A verifier accepts an Entitlement only if the Signature verifies and the Issuer is a Trust Anchor whose Policies list it."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/instance-credential/> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/PTF/V1.0/data/InstanceCredential.json#/properties/Entitlements> .
+ptf:allowsEntitlement a owl:ObjectProperty ; rdfs:label "allows Entitlement"@en ; rdfs:domain ptf:TrustAnchor ; rdfs:range ptf:Entitlement ; skos:definition "A Trust Anchor lists in the AllowedEntitlements of its Policies the Entitlements it may grant in the Instance Credentials it issues."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-anchor/> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/PTF/V1.0/data/TrustAnchor.json> .
 ptf:hasIdentity a owl:ObjectProperty ; rdfs:label "has identity"@en ; rdfs:domain ptf:ProcessInstance ; rdfs:range ptf:CryptographicInstanceIdentity ; skos:definition "A Process Instance has a Cryptographic Instance Identity: its public key and associated metadata."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;
     rdfs:seeAlso <https://services.mpai.community/schemas/PTF/V1.0/data/CryptographicInstanceIdentity.json> .
 ptf:bindsIdentity a owl:ObjectProperty ; rdfs:label "binds"@en ; rdfs:domain ptf:InstanceCredential ; rdfs:range ptf:CryptographicInstanceIdentity ; skos:definition "An Instance Credential binds a Process Instance's Cryptographic Instance Identity to a Trust Anchor."@en ; dcterms:source <https://mpai.community/standards/mpai-ptf/v1-0/definitions/> ;

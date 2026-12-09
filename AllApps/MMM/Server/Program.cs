@@ -328,9 +328,42 @@ if (m.RequireCredentials)
     aUsers.MaleVoice = new AUserAgents.Voice(summary, male: true);
     aUsers.OrdersFolder = kept is null ? null : Path.Combine(kept.Folder, "waiting-orders");
     if (args.Contains("--fresh") && aUsers.OrdersFolder is { } old && Directory.Exists(old)) Directory.Delete(old, true);
+    // What the humans taught their A-Users (N-82), kept with the world's state; --fresh keeps it aside, as the state
+    var taught = kept is null ? null : Path.Combine(kept.Folder, "taught.json");
+    if (args.Contains("--fresh") && taught is not null && File.Exists(taught)) File.Move(taught, Path.Combine(kept!.Folder, $"taught-{DateTime.Now:yyyy-MM-dd-HHmmss}.json"));
+    aUsers.Lessons = new Lessons(taught);
     thaliaModel = new OllamaModel(llm) { KeepAlive = "30m" }; thaliaVoice = summary;
     aUsers.GrantSeat = async (user, persona, seat) => seatsGiver is not null && await seatsGiver.GrantSeatAsync(user, persona, seat);
     _ = Task.Run(() => aUsers.KeepAsync(app.Lifetime.ApplicationStopping));
+    // WHEN THE PEOPLE LEAVE (2026-12-09, the user): the A-Users of a human not heard from for --hibernate-after minutes (default 10) hibernate; with --idle-exit <minutes> the world ends when
+    // no human has been heard from for that long and no A-User is awake (it is started again by the next press of an App). A meeting's world (Run-Meeting) is given neither: its convener ends it.
+    double Minutes(string name, double otherwise) => Arg(name) is { } t && double.TryParse(t, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : otherwise;
+    var hibernateAfter = TimeSpan.FromMinutes(Minutes("--hibernate-after", 10));
+    TimeSpan? idleExit = Arg("--idle-exit") is null ? null : TimeSpan.FromMinutes(Minutes("--idle-exit", 20));
+    var worldStarted = DateTimeOffset.UtcNow;
+    _ = Task.Run(async () =>
+    {
+        while (!app.Lifetime.ApplicationStopping.IsCancellationRequested)
+        {
+            try { await Task.Delay(TimeSpan.FromSeconds(30), app.Lifetime.ApplicationStopping); } catch (OperationCanceledException) { break; }
+            try
+            {
+                var now = DateTimeOffset.UtcNow;
+                foreach (var user in aUsers.Running.ToList())
+                {
+                    var seen = m.HumanOf(user) is { } human && m.HumanSeen.TryGetValue(human, out var at) ? at : worldStarted;
+                    if (now - seen > hibernateAfter) aUsers.Hibernate([user]);
+                }
+                var last = m.HumanSeen.Values.DefaultIfEmpty(worldStarted).Max();
+                if (idleExit is { } ends && now - (last > worldStarted ? last : worldStarted) > ends && !aUsers.Any)
+                {
+                    Console.WriteLine($"Nobody has been in the MMM for {ends.TotalMinutes:0} minutes: the world ends and frees its memory.");
+                    app.Lifetime.StopApplication();
+                }
+            }
+            catch (Exception e) { Console.Error.WriteLine("idle: " + e.Message); }
+        }
+    });
     Console.WriteLine("A-Users: each deployed A-User runs its A-User Module (PGM-AUA); its human commands it from its page.");
 }
 if (m.RequireCredentials && Arg("--invite-emails") is { Length: > 0 } emails)

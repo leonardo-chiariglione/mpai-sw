@@ -1047,8 +1047,11 @@ public sealed class MasServer
         JsonNode? body = null;
         try { body = await JsonNode.ParseAsync(ctx.Request.Body); } catch (System.Text.Json.JsonException) { }
         string F(string name) => (string?)body?[name] ?? "";
+        // WHAT WAS TURNED DOWN, WHEN AND WHY (2026-12-08: an invited person could not enter and the log said nothing). Never a password or a code.
+        void Refused(string why) => Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} {segs[1]} refused for '{new string(F("Email").Where(c => !char.IsControl(c)).Take(254).ToArray())}': {why}");
         if (segs[1] is "Register" or "Confirm" or "Login" or "Recover" or "Reset" or "AskUnlock" && !Invited(F("Email")))
         {
+            Refused("this email is not on the list of invited people.");
             await Write(ctx, 403, "application/json", Json(new { Ok = false, Message = "This service is for invited people: this email is not on its list." }));
             return;
         }
@@ -1059,7 +1062,7 @@ public sealed class MasServer
             try { return act(); }
             catch (System.Net.Mail.SmtpException e)
             {
-                Console.WriteLine($"[MAS] the code could not be sent: {e.GetBaseException().Message}");
+                Console.WriteLine($"[MAS] {DateTime.Now:yyyy-MM-dd HH:mm:ss} the code could not be sent: {e.GetBaseException().Message}");
                 return say ? (false, "The code could not be sent by email now: try again later.") : (true, "If there is an account for this email, a code was sent to it.");
             }
         }
@@ -1076,10 +1079,12 @@ public sealed class MasServer
                 r = (true, "Goodbye."); break;
             case "Login":
                 var (token, message, wait) = accounts.Login(F("Email"), F("Password"), guesser);
+                if (token is null) Refused(message);
                 await Write(ctx, token is null ? 401 : 200, "application/json", Json(new { Ok = token is not null, Message = message, Token = token, WaitSeconds = wait is { } w ? (int?)Math.Ceiling(w.TotalSeconds) : null }));
                 return;
             default: await Write(ctx, 404, "application/json", Json(new { Ok = false, Message = "Not a route of the accounts." })); return;
         }
+        if (!r.Ok) Refused(r.Message);
         await Write(ctx, r.Ok ? 200 : 400, "application/json", Json(new { r.Ok, r.Message }));
     }
 

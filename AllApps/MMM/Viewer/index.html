@@ -1005,11 +1005,13 @@ function aUserPanel(a = null) {
     $p('.auState').textContent = r.ready ? 'ready' : 'getting ready...';
     speechOn = !!r.speech; setMode(aUserMode(a?.User ?? 'A'));
     for (const e of r.entries) {
-      since = Math.max(since, e.n);
+      // two polls may be under way at once (the timer, and the one after a command): a line already shown is not shown again (2026-12-08)
+      if (e.n <= since) continue;
+      since = e.n;
       // THE WINDOW SHOWS THE RESPONSE TO THE LAST COMMAND (2026-12-07), and nothing before one is given; the commands themselves are brought back with the arrows.
       if (e.who === 'You') { commands.push(e.text); at = commands.length; logEl.textContent = ''; } else if (commands.length) logEl.textContent = e.text;
-      if (client.oneWindow && heardBefore && e.who !== 'You' && deskTo === (a?.User ?? '')) deskShows(a?.Name ?? 'A-User', e.text);
-      if (heardBefore && e.speech && aUserMode(a?.User ?? 'A') !== 'text') fetch('auser/speech/' + encodeURIComponent(e.speech) + qs, { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) new Audio(URL.createObjectURL(b)).play().catch(() => { }); });
+      if (client.oneWindow && heardBefore && e.who !== 'You') deskShows((a?.Name ?? 'A-User') + (e.who === 'Heard' ? ' hears' : ''), e.text, undefined, e.seq);
+      if (heardBefore && e.speech && aUserMode(a?.User ?? 'A') !== 'text') fetch('auser/speech/' + encodeURIComponent(e.speech) + qs, { headers: auth }).then(r => r.ok ? r.blob() : null).then(b => { if (b) playAloud(URL.createObjectURL(b)); });
     }
   };
   poll().then(() => heardBefore = true); setInterval(poll, 1500);
@@ -1054,7 +1056,7 @@ async function aUsersConsole(el, redraw) {
 // sit down in the studio looking at me"); it says back what it understood, and what it did not - nothing is guessed. Anything else said to an A-User by name, once it is in the
 // apartment, is passed to the A-User, which decides how to do it.
 const LIFE = { building: 'Apartment', desk: 'Apt-Studio-S1',
-  rooms: [{ id: 'Apt-Studio', words: ['studio', 'study', 'office'] }, { id: 'Apt-Living', words: ['living room', 'living', 'lounge', 'sitting room'] }, { id: 'Apt-Hall', words: ['entrance hall', 'entrance', 'hall'] }] };
+  rooms: [{ id: 'Apt-Studio', words: ['studio', 'study', 'office', 'desk'] }, { id: 'Apt-Living', words: ['living room', 'living', 'lounge', 'sitting room'] }, { id: 'Apt-Hall', words: ['entrance hall', 'entrance', 'hall'] }] };
 function lifeRoom(id) { const b = W?.buildings.find(x => x.id === LIFE.building); return b && b.rooms.find(r => r.id === id) ? { b, r: b.rooms.find(r => r.id === id) } : null; }
 function lifeSeat(id) {
   const b = W?.buildings.find(x => x.id === LIFE.building); if (!b) return null;
@@ -1134,6 +1136,12 @@ async function seatAUsersAtDesk() {
   }
   return problems;
 }
+async function sitAtMyChair(desk) {
+  client.path = null; marker.visible = false;
+  const mv = await sitAt(client.name, client.persona, client.loc, desk, desk.yaw, client.token);
+  if (mv.http === 200) Object.assign(client, { loc: desk.seat, at: desk.room, ox: desk.x, oy: desk.y, x: desk.x, y: desk.y, yaw: desk.yaw, seated: true, sent: '' });
+  else client.notice = `You could not sit: ${mv.body?.paStatus?.detail ?? mv.http}`;
+}
 async function myMmmLife(info) {
   if (info?.AccountLevel === 'Visitor') { client.notice = 'My MMM Life needs an Account that may have A-Users: a Visitor has none.'; return; }
   if (!lifeSeat(LIFE.desk)) { client.notice = 'My MMM Life: there is no apartment in this world.'; return; }
@@ -1155,13 +1163,26 @@ async function myMmmLife(info) {
 }
 // ONE COMMAND WINDOW (2026-12-07): a sentence that begins with a name is for that A-User, one that begins with "MMM" is for the M-Instance. The window shows the response to the
 // last command, and nothing before one is given; the up and down arrows bring the commands back.
+let thaliaAloud = false, playing = 0;                      // inside Thalia: Voice is chosen; what is being played now
+function playAloud(url) {
+  if (inThalia && !thaliaAloud) return;                      // Text: the answers are written only
+  const a = new Audio(url); playing++;
+  let done = false; const end = () => { if (!done) { done = true; playing--; } };
+  a.onended = a.onerror = end; document.dispatchEvent(new CustomEvent('mmm-playing'));
+  a.play().catch(end);
+}
 let deskTo = null;                                           // the A-User the last command was for: its answer is what the window shows
 // INSIDE THALIA (2026-12-07): the world is shown in her environment, and the conversation is in her pane - the window of the page is not shown; commands and answers pass between them.
 const tellThalia = message => { if (inThalia) window.parent.postMessage(message, location.origin); };
-function deskShows(who, text, colour) {
-  if (text) tellThalia({ type: 'mmm-answer', text: who ? `${who}: ${text}` : text });
+// EVERY REPORT SINCE THE LAST COMMAND, from whichever A-User (2026-12-07: what Anna did when the bell rang was not shown, the last command having been for Leo); a new command empties it.
+let deskLines = [];
+function deskShows(who, text, colour, seq) {
+  // in the order it was said (seq), not the order in which the A-Users were asked (2026-12-08: Anna's report came before the words it reported)
+  if (text) { deskLines.push({ seq: seq ?? deskLines.at(-1)?.seq ?? 0, line: who ? `${who}: ${text}` : text }); deskLines.sort((x, y) => x.seq - y.seq); } else deskLines = [];
+  const all = deskLines.map(l => l.line).join('\n');
+  if (text) tellThalia({ type: 'mmm-answer', text: all });
   const log = document.getElementById('dkLog'); if (!log) return;
-  log.textContent = who ? `${who}: ${text}` : text; log.style.color = colour ?? '';
+  log.textContent = all; log.style.whiteSpace = 'pre-wrap'; log.style.color = colour ?? '';
 }
 function deskPanel() {
   if (document.getElementById('deskPanel')) return;
@@ -1197,15 +1218,30 @@ function deskPanel() {
     handle(heard);
   };
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $p('#dkTalk').addEventListener(ev, release);
-  // FROM THALIA'S PANE: a command written there, or its talk button held and released.
+  // FROM THALIA'S PANE: a command written there; and with Voice, what the person says. While something is played here, nothing is taken as said.
+  let ear = null, listeningNow = false;
+  async function listenInPane() {
+    if (listeningNow) return; listeningNow = true;
+    ear = MpaiUnits.microphone.speechListener({});
+    const hush = () => ear.abandon(); document.addEventListener('mmm-playing', hush);
+    while (thaliaAloud) {
+      if (playing > 0) { await new Promise(r => setTimeout(r, 200)); continue; }
+      const b64 = await ear.captureSpeech();
+      if (b64 === '!blocked') { tellThalia({ type: 'mmm-answer', text: 'I cannot use the microphone.' }); break; }
+      if (!b64 || !thaliaAloud || playing > 0) continue;
+      const pcm = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const heard = await fetch('desk/hear', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: new Blob([pcm]) }).then(r => r.ok ? r.text() : '').catch(() => '');
+      if (!heard) continue;
+      tellThalia({ type: 'mmm-heard', text: heard });
+      await handle(heard);
+    }
+    document.removeEventListener('mmm-playing', hush); ear.close(); listeningNow = false;
+  }
   if (inThalia) {
     addEventListener('message', async e => {
       if (e.origin !== location.origin || e.source !== window.parent) return;
       if (e.data?.type === 'mmm-command') handle(String(e.data.text ?? '').trim());
-      if (e.data?.type === 'mmm-talk') {
-        if (e.data.on) { try { rec = await MpaiUnits.microphone.record(); } catch { rec = null; tellThalia({ type: 'mmm-answer', text: 'I cannot use the microphone.' }); } }
-        else release();
-      }
+      if (e.data?.type === 'mmm-medium') { thaliaAloud = e.data.voice === true; if (thaliaAloud) listenInPane(); else ear?.close(); }
     });
     tellThalia({ type: 'mmm-ready' });
   }
@@ -1279,7 +1315,7 @@ async function thaliaSays(said, aUsers) {
   const r = await fetch('thalia/ask', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ said, before: thaliaBefore.join('\n'), aUsers: aUsers.map(a => a.Name) }) }).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!r) return { ok: false, text: 'Thalia does not answer.' };
   thaliaBefore = [...thaliaBefore, `Person: ${said}`, `Thalia: ${r.reply}`].slice(-6);
-  if (r.wav) new Audio('data:audio/wav;base64,' + r.wav).play().catch(() => { });
+  if (r.wav) playAloud('data:audio/wav;base64,' + r.wav);
   const a = aUsers.find(x => x.Name === r.aUser);
   if (r.action === 'talk_mode' && a && r.mode !== 'none') { try { localStorage.setItem('mmm-talk-' + a.User, r.mode); } catch { } aUserPanel(a).setMode(r.mode); }
   if (r.action === 'take_me' && r.place && r.place !== 'none') { const done = await takeMe(r.place); if (!done.ok) return done; }
@@ -1289,8 +1325,11 @@ async function thaliaSays(said, aUsers) {
 async function deskUnderstand(said) {
   const t = said.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
   const low = t.toLowerCase();
-  const aUsers = await aUsersOfMine();
-  const plain = n => n.toLowerCase().replace(/(.)+/g, '$1');            // speech recognition writes Ana for Anna
+  // A WORLD THAT DOES NOT ANSWER IS SAID TO BE SO (2026-12-08: with the world stopped, the page said that no A-User was registered).
+  const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!me) return { ok: false, text: 'The MMM world is not running, or no longer knows you: your command was not given. Press Stop and open My MMM Life again.' };
+  const aUsers = me.AUsers ?? [];
+  const plain =n => n.toLowerCase().replace(/(.)+/g, '$1');            // speech recognition writes Ana for Anna
   // A NAME HEARD NEARLY RIGHT IS THAT NAME (2026-12-07: "Leo" came as "lear"): the same first letter and at most two letters wrong, and only one A-User so near.
   const apart = (x, y) => { let row = [...Array(y.length + 1).keys()]; for (let i = 1; i <= x.length; i++) { let d = row[0]; row[0] = i; for (let j = 1; j <= y.length; j++) { const up = row[j]; row[j] = Math.min(up + 1, row[j - 1] + 1, d + (x[i - 1] === y[j - 1] ? 0 : 1)); d = up; } } return row[y.length]; };
   const named = n => aUsers.find(a => plain(a.Name) === plain(n)) ?? (near => near.length === 1 ? near[0] : undefined)(aUsers.filter(a => plain(a.Name)[0] === plain(n)[0] && apart(plain(a.Name), plain(n)) <= 2));
@@ -1313,7 +1352,7 @@ async function deskUnderstand(said) {
       aUserPanel(a).setMode(mode);
       return { ok: true, text: mode === 'voice' ? `Thalia: very well, you talk to ${a.Name} in voice, and ${a.Name} answers aloud.` : `Thalia: very well, you write to ${a.Name}, and ${a.Name} answers in writing.` };
     }
-    if (/\btake me\b|\bbring me\b/.test(asked) && /\b(studio|study|office|living|lounge|hall|entrance|square|taxi|rank|proving|meeting)\b/.test(asked)) return takeMe(asked);
+    if (/\b(take|bring|seat|sit) me\b/.test(asked) && /\b(desk|studio|study|office|living|lounge|hall|entrance|square|taxi|rank|proving|meeting)\b/.test(asked)) return takeMe(asked);
     return thaliaSays(m[2], aUsers);                              // anything else: a dialogue with her
   }
   {
@@ -2757,7 +2796,11 @@ function clickPoint(e) {         // where in the world a click on the picture is
     if (!down) return; const d = down; down = null;
     if (d.moved || !client || client.ghost || e.target !== renderer.domElement) return;
     if (wallScreenAt(e)) { openScreenView(); return; }            // a click on the shared screen: full screen, no walking
-    const p = clickPoint(e); if (p) goTo(p.x, p.y);
+    const p = clickPoint(e); if (!p) return;
+    // A CLICK ON YOUR CHAIR SITS YOU ON IT (2026-12-08: "i have clicke my chair but i am not sitting there" - the click only walked towards it), from anywhere in the studio
+    const mine = W && lifeSeat(LIFE.desk);
+    if (mine && !client.seated && client.at === mine.room && Math.hypot(p.x - mine.x, p.y - mine.y) < 0.8) { sitAtMyChair(mine); return; }
+    goTo(p.x, p.y);
   });
 }
 
@@ -2776,9 +2819,15 @@ function driveGhost(dt) {   // the camera of a User out of its body
   camera.position.set(g.x, g.eye, -g.y); camera.rotation.set(g.pitch, rad, 0, 'YXZ');
 }
 
+// The picture is moved down by an angle with the camera level, as a lens is shifted: upright lines stay upright.
+function shiftDown(angle) {
+  if (!angle) { if (camera.view?.enabled) camera.clearViewOffset(); return; }
+  camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * Math.tan(angle) / (2 * Math.tan(camera.fov * Math.PI / 360)), innerWidth, innerHeight);
+}
 function drive(dt) {   // the keys: W/S or up/down walk, A/D or left/right turn; the camera is the Persona's eyes
-  if (client.ghost) { driveGhost(dt); return; }
+  if (client.ghost) { shiftDown(0); driveGhost(dt); return; }
   if (client.aboard) {                                                       // in a taxi: seated, carried; the eyes are where the Persona sits, looking ahead
+    shiftDown(0);
     client.eye = (client.eye ?? 1.6) + ((1.6 - SIT_DROP) - (client.eye ?? 1.6)) * Math.min(1, dt * 6);
     camera.position.set(client.x, client.eye, -client.y); camera.rotation.set(0, client.yaw * Math.PI / 180, 0, 'YXZ'); return;
   }
@@ -2809,8 +2858,10 @@ function drive(dt) {   // the keys: W/S or up/down walk, A/D or left/right turn;
   client.x = W || client.seated ? client.x : Math.max(-HALF, Math.min(HALF, client.x - Math.sin(rad) * fwd * 2 * dt));   // yaw 0 looks north (+y); positive yaw turns to the west (-x)
   client.y = W || client.seated ? client.y : Math.max(-HALF, Math.min(HALF, client.y + Math.cos(rad) * fwd * 2 * dt));
   client.eye = (client.eye ?? 1.6) + ((client.seated ? 1.6 - SIT_DROP : 1.6) - (client.eye ?? 1.6)) * Math.min(1, dt * 6);   // the eyes sit lower when seated, easing down and up
-  // seated at its desk of the apartment (2026-12-05) the Persona looks a little down, so that the top of the desk is seen
-  camera.position.set(client.x, client.eye, -client.y); camera.rotation.set(client.seated && client.loc === LIFE.desk ? -0.22 : 0, rad, 0, 'YXZ');
+  // seated at its desk of the apartment (2026-12-05) the Persona looks a little down, so that the top of the desk is seen. The view is shifted down, not tilted (2026-12-07: tilted, the door
+  // and the chairs leaned): the uprights stay straight.
+  camera.position.set(client.x, client.eye, -client.y); camera.rotation.set(0, rad, 0, 'YXZ');
+  shiftDown(client.seated && client.loc === LIFE.desk ? 0.22 : 0);
   const L = MpaiUnits.loudspeaker.peek()?.listener;   // the ears are where the eyes are
   if (L?.positionX) { L.positionX.value = client.x; L.positionY.value = client.eye; L.positionZ.value = -client.y; L.forwardX.value = -Math.sin(rad); L.forwardY.value = 0; L.forwardZ.value = -Math.cos(rad); L.upX.value = 0; L.upY.value = 1; L.upZ.value = 0; }   // three.js looks along -z (north) at rotation 0
 }

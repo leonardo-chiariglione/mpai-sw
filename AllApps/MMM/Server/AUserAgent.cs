@@ -32,6 +32,7 @@ public sealed class AUserAgent
     public string Persona { get; }
     private readonly MInstance m;
     private readonly MmmClient me;
+    private readonly HttpClient inside;
     private readonly IReadOnlyDictionary<string, string> places;      // the name of a place, as the human says it -> its M-Location
     private readonly IReadOnlyDictionary<string, string> doors;       // the name of a door, as the human says it -> the Item (2026-11-27: the doors are Items)
     private readonly ILanguageModel model;
@@ -39,14 +40,18 @@ public sealed class AUserAgent
     private readonly string repo;
     private ControllerApi api = null!;
     private int commands, acceptedOf;
-    private readonly HostDevice command = new(), hearing = new(), seeing = new(), room = new();
+    private HostDevice command = new(), hearing = new(), seeing = new(), room = new();      // new ones with each Module (StartModule)
+    private CancellationTokenSource? moduleStop;
+    private volatile int generation;                                                       // of the Module: what an earlier one still gives is dropped
     private readonly ConcurrentDictionary<string, JsonObject> avatars = new(StringComparer.Ordinal);
     private readonly HashSet<string> heard = new(StringComparer.Ordinal);
     private readonly CancellationTokenSource stop = new();
     private Provider? provider;
 
     // WHAT THE HUMAN IS TOLD: the A-User's words and how its commands go, numbered, for the page (it asks for those after the last it has).
-    public sealed record Entry(int N, string Time, string Who, string Text, string? Speech);
+    // Seq is the order of what is said among all the A-Users: the page, which asks each A-User separately, shows the lines in that order (2026-12-08).
+    public sealed record Entry(int N, long Seq, string Time, string Who, string Text, string? Speech);
+    private static long spoken_;
     private readonly List<Entry> log = [];
     public IReadOnlyList<Entry> Since(int n) { lock (log) return log.Where(e => e.N > n).ToList(); }
     public volatile bool Ready;
@@ -57,20 +62,48 @@ public sealed class AUserAgent
     private void Say(string who, string text, string? speech = null)
     {
         if (who == "A-User" && speech is null) toSpeak[speech = $"say-{Interlocked.Increment(ref said)}"] = text;
-        lock (log) { log.Add(new Entry(log.Count + 1, DateTime.Now.ToString("HH:mm:ss"), who, text, speech)); if (log.Count > 400) log.RemoveRange(0, 100); }
+        lock (log) { log.Add(new Entry(log.Count + 1, Interlocked.Increment(ref spoken_), DateTime.Now.ToString("HH:mm:ss"), who, text, speech)); if (log.Count > 400) log.RemoveRange(0, 100); }
         Console.WriteLine($"A-User {User} - {who}: {text}");
+        if (who != "Heard") Record(who == "You", text);
+        else
+        {
+            var colon = text.IndexOf(':');
+            if (colon > 0) try { OrderRecord.Add(false, text[..colon], User.Split('-')[0], text[(colon + 1)..].Trim()); } catch (Exception e) { Console.WriteLine(e.Message); }
+        }
+    }
+
+    // who gave which order to whom, who responded and what (OrderRecord)
+    private void Record(bool order, string text)
+    {
+        var human = m.HumanOf(User) is { } h ? h.Replace("-human", "") : "the human";
+        var me = User.Split('-')[0];
+        try { OrderRecord.Add(order, order ? human : me, order ? me : human, text); }
+        catch (Exception e) { Console.WriteLine($"A-User {User}: the record of orders was not written: {e.Message}"); }
     }
 
     public AUserAgent(MInstance m, HttpClient inside, string user, string persona, IReadOnlyDictionary<string, string> places, IReadOnlyDictionary<string, string> doors, ILanguageModel model, ISpeechSynthesiser voice, string repo)
     {
-        this.m = m; User = user; Persona = persona; this.places = places; this.doors = doors; this.model = model; this.voice = voice; this.repo = repo;
+        this.m = m; this.inside = inside; User = user; Persona = persona; this.places = places; this.doors = doors; this.model = model; this.voice = voice; this.repo = repo;
         me = new MmmClient(inside, user, m.Resume(user)?.Token);
     }
 
     // THE A-USER MODULE, on a Controller of its own: the L3s of the repository with the settings of this A-User - its Persona, and the places of the world it may go to.
     public void Start()
     {
-        var folder = Path.Combine(Path.GetTempPath(), "mmm-a-user", $"{User}-{Environment.ProcessId}");
+        StartModule();
+        _ = Task.Run(ListenAsync);
+        if (Lessons is not null) Lessons.Changed += Teach;
+    }
+
+    // A Module of its own, with its own Controller and devices; the one before, if any, is stopped and whatever it still gives is dropped.
+    private void StartModule()
+    {
+        moduleStop?.Cancel();
+        var mine = ++generation;
+        var token = (moduleStop = CancellationTokenSource.CreateLinkedTokenSource(stop.Token)).Token;
+        command = new(); hearing = new(); seeing = new(); room = new();
+        Interlocked.Exchange(ref thinking, 0);
+        var folder = Path.Combine(Path.GetTempPath(), "mmm-a-user", mine == 1 ? $"{User}-{Environment.ProcessId}" : $"{User}-{Environment.ProcessId}-{mine}");
         Directory.CreateDirectory(folder);
         foreach (var aim in ModuleAims) File.Copy(Path.Combine(repo, "AIMs", "AMDs", aim + ".json"), Path.Combine(folder, aim + ".json"), overwrite: true);
         // ITS DOMAIN KNOWLEDGE AND ITS RIGHTS (2026-12-01, "My MMM Life"), written from the world: the places and the doors by their names, and the sounds it may make - the bell and a
@@ -88,35 +121,35 @@ public sealed class AUserAgent
             ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = Persona, [BknAim.PersonaSetting] = Persona }
         };
         File.WriteAllText(Path.Combine(folder, "settings.json"), settings.ToJsonString());
-        api = new ControllerApi(folder, Path.Combine(folder, "settings.json"), store => provider = new Provider(store, model, voice));
+        api = new ControllerApi(folder, Path.Combine(folder, "settings.json"), store => provider = new Provider(store, new Counted(model, this, mine), voice));
 
         // THE WORKFLOW asks the Controller to start the Module, binds the devices and says that the A-User is ready; it runs until the A-User is no more.
         Workflow workflow;
         try { workflow = new WorkflowReader().Read(File.ReadAllText(Path.Combine(repo, "Apps", "MMM", "LIFE", "A-User", "MMM-LIFE-A-User.orch"))); }
         catch (Exception e) { Say("A-User", $"my workflow cannot be read ({e.Message})."); return; }
-        room.OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject());   // a Process Action Request, performed on the M-Instance
+        Task Delivered(string type, string json) => mine == generation ? OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) : Task.CompletedTask;
+        room.OnDeliver = Delivered;   // a Process Action Request, performed on the M-Instance
         var devices = new DeviceRegistry()
             .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room)
-            .RegisterDevice("Response", new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) })
-            .RegisterDevice("Doing",    new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) })
-            .RegisterDevice("Avatar",   new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) })
+            .RegisterDevice("Response", new HostDevice { OnDeliver = Delivered })
+            .RegisterDevice("Doing",    new HostDevice { OnDeliver = Delivered })
+            .RegisterDevice("Avatar",   new HostDevice { OnDeliver = Delivered })
             // the prompts of the workflow: said on the human's panel; the first says the A-User is ready
             .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var words)) { Say("A-User", words); var first = !Ready; Ready = true; if (first) _ = Task.Run(RememberAsync); } return Task.CompletedTask; });
         interpreter = new WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine($"A-User {User} [workflow] {line}"));
         var run = interpreter;
         _ = Task.Run(async () =>
         {
-            try { await run.RunAsync(workflow, stop.Token); }
+            try { await run.RunAsync(workflow, token); }
             catch (OperationCanceledException) { }
             catch (Exception e) { Ready = false; Say("A-User", $"my Module did not start ({e.Message})."); Console.Error.WriteLine($"A-User {User}: {e}"); }
         });
-        _ = Task.Run(ListenAsync);
     }
 
     private WorkflowInterpreter? interpreter;
 
     // The A-User is no more: its workflow ends, and its On Stop asks the Controller to stop the Module.
-    public void Stop() => stop.Cancel();
+    public void Stop() { if (Lessons is not null) Lessons.Changed -= Teach; stop.Cancel(); }
 
     // The Module's provider: the PGM-AUA AIMs, with the language model, the voice, and PAF-PDX.
     private sealed class Provider(AmdStore store, ILanguageModel model, ISpeechSynthesiser voice) : IAimProvider
@@ -132,7 +165,7 @@ public sealed class AUserAgent
     // M-Instance to Room. The interpreter writes them to the Module's Ports in the order each device produced them.
     private Task WriteAsync(string dataType, JsonNode data)
     {
-        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" => room, _ => hearing };
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" => room, "OSD-BVO-V1.5" => seeing, _ => hearing };
         device.Produce(dataType, data.ToJsonString());
         return Task.CompletedTask;
     }
@@ -143,6 +176,23 @@ public sealed class AUserAgent
         if (string.IsNullOrWhiteSpace(text)) return;
         text = text.Trim();
         Say("You", text);
+        // A CORRECTION IS NOT AN ORDER (N-82, Teaching.cs): it is translated, said back and kept only if accepted.
+        try { if (await TaughtAsync(text)) return; }
+        catch (Exception e) { pending = null; Say("A-User", $"I could not take that as a correction ({e.Message}). Nothing is kept."); return; }
+        // ONE ORDER AT A TIME (2026-12-08: an order given while the last was being worked out replaced it, and the actions of both came out mixed). While the A-User is at work the
+        // next order waits; "stop" drops what is in hand and what waits.
+        if (System.Text.RegularExpressions.Regex.IsMatch(text, @"^(?:please )?(?:stop|stop it|cancel|cancel that)[.!]*$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { await StopOrderAsync(); return; }
+        lock (orders)
+        {
+            if (pumping || !Idle) { orders.Enqueue(text); Say("A-User", "I am still on your last order; this one comes next."); Pump(); return; }
+            pumping = true;
+        }
+        try { await ObeyAsync(text); }
+        finally { lock (orders) { pumping = false; if (orders.Count > 0) Pump(); } }
+    }
+
+    private async Task ObeyAsync(string text)
+    {
         // TO SIT IS THE A-USER'S OWN DOING (2026-12-07: "what happens is their doing"; until then the human's page moved the Persona for it). A command for later ("when ...") goes to the Module.
         if (System.Text.RegularExpressions.Regex.IsMatch(text, @"\bsits?\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
             && !System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(when|if|once|as soon)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
@@ -155,23 +205,184 @@ public sealed class AUserAgent
         await GiveAsync(text);
     }
 
+    // At work: the language model is asked, a Process Action is performed, the command is not yet answered, or the Module has just said or done something.
+    private readonly Queue<string> orders = new();
+    private bool pumping;
+    private int thinking, performing;
+    private long active;                                      // Environment.TickCount64 of the last thing done
+    private const int Quiet_ms = 6000, GiveUp_ms = 300_000;
+    private void Active() => Interlocked.Exchange(ref active, Environment.TickCount64);
+    private bool Idle => Volatile.Read(ref thinking) == 0 && Volatile.Read(ref performing) == 0 && acceptedOf == commands && Environment.TickCount64 - Interlocked.Read(ref active) >= Quiet_ms
+                         || commands > 0 && Environment.TickCount64 - Interlocked.Read(ref active) >= GiveUp_ms;       // an order that was never answered does not hold the others for ever
+
+    // Gives the waiting orders, each when the A-User is free. Called with the lock on orders held.
+    private void Pump()
+    {
+        if (pumping) return;
+        pumping = true;
+        _ = Task.Run(async () =>
+        {
+            while (!stop.IsCancellationRequested)
+            {
+                if (!Idle) { await Task.Delay(500); continue; }
+                string next;
+                lock (orders) { if (orders.Count == 0) { pumping = false; return; } next = orders.Dequeue(); }
+                try { await ObeyAsync(next); }
+                catch (Exception e) { Say("A-User", $"I could not take that order: {e.Message}"); }
+            }
+        });
+    }
+
+    private Task StopOrderAsync()
+    {
+        lock (orders) orders.Clear();
+        if (OrderFile is not null && File.Exists(OrderFile)) File.Delete(OrderFile);
+        // NOTHING OF THE OLD ORDER SURVIVES (2026-12-08: told to stop, the Module still opened a door and rang, and then did nothing with the next order): a fresh Module.
+        acceptedOf = commands; Interlocked.Exchange(ref active, 0);
+        lastCommand = ""; m.WithdrawRequested(User);
+        Say("A-User", "I have stopped.");
+        StartModule();
+        return Task.CompletedTask;
+    }
+
+    // The language model of the Module, counted while it is being asked.
+    private sealed class Counted(ILanguageModel model, AUserAgent agent, int mine) : ILanguageModel
+    {
+        public async Task<string> AnswerAsync(string system, string user, JsonObject schema)
+        {
+            if (mine != agent.generation) throw new OperationCanceledException("The order was stopped.");
+            Interlocked.Increment(ref agent.thinking);
+            try { return await model.AnswerAsync(system, user, schema); }
+            finally { if (mine == agent.generation) { agent.Active(); Interlocked.Decrement(ref agent.thinking); } }
+        }
+    }
+
+    // WHAT THE HUMAN TEACHES (N-82): null, no teaching here (the door demo). A correction waits for the human's yes; another wording replaces it; an order sets it aside.
+    public Lessons? Lessons { get; set; }
+    private (string Said, string After, string Did, List<Statement> Statements)? pending;
+    private Vocabulary? vocabulary;
+    private string Human => m.HumanOf(User) ?? User;
+
+    private async Task<bool> TaughtAsync(string text)
+    {
+        if (Lessons is not { } lessons) return false;
+        var said = Vocabulary.Unaddressed(text);
+        if (System.Text.RegularExpressions.Regex.IsMatch(said, @"^what (did|have) I (teach|taught) you", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            vocabulary ??= Vocabulary.Load(repo);
+            var mine = lessons.Of(Human);
+            Say("A-User", mine.Count == 0 ? "You have taught me nothing." : "You taught me: " + string.Join(" ", mine.Select(l => $"Lesson {l.N}: {vocabulary.Say(l.Statements)}.")));
+            return true;
+        }
+        if (System.Text.RegularExpressions.Regex.Match(said, @"^(forget|withdraw) (lesson (?<n>\d+)|the last lesson)[.! ]*$", System.Text.RegularExpressions.RegexOptions.IgnoreCase) is { Success: true } forget)
+        {
+            var n = forget.Groups["n"].Success && int.TryParse(forget.Groups["n"].Value, out var number) ? number : lessons.Of(Human).LastOrDefault()?.N ?? 0;
+            Say("A-User", lessons.Withdraw(Human, n) ? $"Lesson {n} is withdrawn." : "I have no such lesson from you.");
+            return true;
+        }
+        if (pending is { } waiting)
+        {
+            if (Vocabulary.Accepts(text))
+            {
+                pending = null;
+                var kept = lessons.Keep(Human, User, waiting.Said, waiting.After, waiting.Did, waiting.Statements);
+                Say("A-User", $"Kept as lesson {kept.N}.");
+                return true;
+            }
+            if (Vocabulary.Refuses(text)) { pending = null; Say("A-User", "I have not kept it."); return true; }
+        }
+        else if (!Vocabulary.MayBeCorrection(text)) return false;
+
+        vocabulary ??= Vocabulary.Load(repo);
+        var did = string.Join(" | ", Since(0).Where(e => e.Who == "A-User").TakeLast(3).Select(e => e.Text));
+        var (correction, statements) = await vocabulary.TranslateAsync(model, said, lastCommand, did);
+        if (!correction)
+        {
+            if (pending is not null) { pending = null; Say("A-User", "I have not kept what you were correcting."); }
+            return false;
+        }
+        if (statements.Count == 0)
+        {
+            Say("A-User", "I take that as a correction, but I cannot put it in the terms I know. Please say it in other words. Nothing is kept.");
+            Console.WriteLine($"A-User {User}: does not fit the ontology: {said}");
+            return true;
+        }
+        pending = (said, lastCommand, did, statements);
+        Say("A-User", $"I understand: {vocabulary.Say(statements)}. Shall I keep this? Say yes, or say it in other words.");
+        return true;
+    }
+
+    // What its human has taught it, given again when something is accepted or withdrawn: Domain Access has it from then on.
+    private void Teach(string human)
+    {
+        if (human != Human || provider?.Made.GetValueOrDefault("1PGM-DAC-V1.0-I01") is not DacAim dac) return;
+        dac.Knowledge = KnowledgeOf();
+    }
+
     // The order, given to the Module.
-    // "THE FRONT DOOR" IS OUTSIDE (2026-12-07): one who is told to go there goes to the doorstep, to ring; inside only if the order is also to open or close it, or says inside or the hall.
+    // (THE WORD RULE "THE FRONT DOOR IS OUTSIDE" of 2026-12-07, MeansDoorstep, is removed - N-83, 2026-12-09: without it the A-User went to the doorstep for every order it was made for,
+    // from the living room and from the Square, and rang from there; the place outside the front door is now in the geometry and the Domain Knowledge it is given.)
     private string lastCommand = "";
-    public static bool MeansDoorstep(string command) =>
-        System.Text.RegularExpressions.Regex.IsMatch(command, @"\bfront door\b|\bapartment('s)? door\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
-        && !System.Text.RegularExpressions.Regex.IsMatch(command, @"\b(open|close|shut|inside|hall)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     private async Task GiveAsync(string text)
     {
         lastCommand = text;
+        Active();
         var hc = new JsonObject
         {
             ["Header"] = "PGM-HCM-V1.0", ["Mode"] = "RQ", ["MInstance"] = m.ID, ["UEnvironment"] = "ULocHuman", ["SessionID"] = $"{User}-session",
             ["HumanCommandID"] = $"hc-{++commands}", ["HumanCommandTime"] = PgmAim.Time(), ["CommandType"] = "instruct", ["CommandIntent"] = text
         };
+        // WHERE IT IS (2026-12-08): the position of its Persona, given before the command, and the geometry as it is now (doors open or closed) to Domain Access.
+        if (m.InfoOf(User) is { } info && info["X"] is not null)
+        {
+            if (provider?.Made.GetValueOrDefault("1PGM-DAC-V1.0-I01") is DacAim dac) dac.Geometry = GeometryOf();
+            var at = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"At: {(double)info["X"]!} {(double)info["Y"]!}");
+            await WriteAsync("OSD-BVO-V1.5", new JsonObject { ["Header"] = "OSD-BVO-V1.5", ["BasicVisualObjectID"] = $"at-{User}-{++made}", ["DescrMetadata"] = at });
+            await Task.Delay(300);
+        }
         await WriteAsync("PGM-HCM-V1.0", hc);
         await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text));
+    }
+
+    // THE GEOMETRY OF THE WORLD as a Location Object (Space): each building, its rooms, their doors and, outside each front door of a home, the place to stand in front of it.
+    // In world.json a room is placed from its building and its footprint from the room; a door is placed in the world.
+    private JsonObject GeometryOf()
+    {
+        var buildings = new List<JsonObject>();
+        foreach (var b in World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>())
+        {
+            var rooms = (b["rooms"] as JsonArray ?? []).OfType<JsonObject>().ToList();
+            if (rooms.Count == 0) continue;
+            var home = (bool?)b["public"] != true && rooms.All(r => (bool?)r["public"] != true);
+            var places = new List<JsonObject>();
+            foreach (var r in rooms)
+            {
+                double x = (double)b["x"]! + (double)r["x"]!, y = (double)b["y"]! + (double)r["y"]!;
+                var f = r["footprint"]!.AsArray();
+                var height = (double?)r["height"] ?? 3.0;
+                places.Add(Space.Place((string)r["id"]!, (string?)r["name"] ?? (string)r["id"]!, "room", x + (double)f[0]!, y + (double)f[1]!, x + (double)f[2]!, y + (double)f[3]!, height));
+                // a desk, where a room has the human's own chair: the Location of that chair
+                foreach (var own in (r["seats"] as JsonArray ?? []).OfType<JsonObject>().Where(q => (bool?)q["own"] == true))
+                {
+                    double ox = x + (double)own["x"]!, oy = y + (double)own["y"]!;
+                    places.Add(Space.Place((string)r["id"]! + "-Desk", "desk", "desk " + (string)r["id"]!, ox - 0.4, oy - 0.4, ox + 0.4, oy + 0.4, 1.0));
+                }
+                if (r["door"] is not JsonObject d || (string?)d["id"] is not { } door) continue;
+                double dx = (double)d["x"]!, dy = (double)d["y"]!, half = ((double?)d["width"] ?? 1.2) / 2;
+                var alongY = (string?)d["axis"] == "y";      // "y": one goes through it along y
+                var state = m.ClosedBetween((string)d["from"]!, (string)d["to"]!).Contains(door) ? "closed" : "open";
+                places.Add(Space.Place(door, (string?)d["name"] ?? door, $"door {(string)d["from"]!} {(string)d["to"]!} {state}",
+                    dx - (alongY ? half : 0.1), dy - (alongY ? 0.1 : half), dx + (alongY ? half : 0.1), dy + (alongY ? 0.1 : half), 2.2));
+                var step = (string)r["id"]! + "-Doorstep";
+                if (!home || m.Get(step) is null) continue;
+                var out_ = (double?)d["outside"] ?? -1;
+                double sx = alongY ? dx : dx + out_, sy = alongY ? dy + out_ : dy;
+                places.Add(Space.Place(step, "outside the front door", "doorstep " + door, sx - 1.5, sy - 1.5, sx + 1.5, sy + 1.5, height));
+            }
+            buildings.Add(Space.Location((string)b["id"]!, (string?)b["name"] ?? (string)b["id"]!, home ? "home" : "building", places, []));
+        }
+        return Space.Location(m.ID, "the world", "world", [], buildings);
     }
 
     // The Building Service's grant of a seat (user, persona, seat): the host gives it.
@@ -205,7 +416,7 @@ public sealed class AUserAgent
         var order = (await File.ReadAllTextAsync(OrderFile)).Trim();
         if (order.Length == 0) return;
         Say("A-User", $"I still remember what you told me: {order}");
-        await GiveAsync(order);
+        await GiveAsync(order);      // what the human says meanwhile waits for it, as for any order
     }
 
     // The A-User takes a seat of the room named, else of the room it is in: it asks the Building Service for the Right, and moves its Persona there itself (MM-Move, sitting).
@@ -223,23 +434,37 @@ public sealed class AUserAgent
         if (target.Room is null) { Say("A-User", "Where shall I sit? Say for example: sit down in the living room."); return; }
         var name = ((string?)target.Room["name"] ?? "room").ToLowerInvariant();
         var taken = m.View().Split(", ").Select(v => v.TrimEnd('~')).Where(v => !v.StartsWith(Persona + "@", StringComparison.Ordinal)).Select(v => v[(v.IndexOf('@') + 1)..]).ToHashSet();
-        var seat = target.Room["seats"]!.AsArray().OfType<JsonObject>().FirstOrDefault(q => (string?)q["id"] == from) ?? target.Room["seats"]!.AsArray().OfType<JsonObject>().FirstOrDefault(q => !taken.Contains((string)q["id"]!));
+        // THE HUMAN'S OWN CHAIR (the one behind the desk) is taken only when the human asks for it.
+        var mine = System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(on|in|at) my (own )?(chair|seat)\b");
+        var seats = target.Room["seats"]!.AsArray().OfType<JsonObject>().Where(q => ((bool?)q["own"] == true) == mine).ToList();
+        var seat = seats.FirstOrDefault(q => (string?)q["id"] == from) ?? seats.FirstOrDefault(q => !taken.Contains((string)q["id"]!));
         if (seat is null) { Say("A-User", $"There is no free seat in the {name}."); return; }
         var id = (string)seat["id"]!;
         var yaw = (double)seat["yaw"]!;
-        if (said.Contains("looking at me") || said.Contains("facing me"))
+        // "in front of me": of the free seats, the one the human is looking at most directly; and, as with "facing me", turned to the human
+        var inFront = System.Text.RegularExpressions.Regex.IsMatch(said, @"\b(in fron?t? of|opposite( to)?) me\b");
+        if (inFront || said.Contains("looking at me") || said.Contains("facing me"))
         {
             var human = m.HumanOf(User) is { } h && h.EndsWith("-human", StringComparison.Ordinal) ? h[..^6] : null;
             if (human is not null && m.InfoOf(human) is { } info && info["X"] is not null)
             {
-                var x = (double)target.Building["x"]! + (double)target.Room["x"]! + (double)seat["x"]!; var y = (double)target.Building["y"]! + (double)target.Room["y"]! + (double)seat["y"]!;
+                (double X, double Y) At(JsonObject q) => ((double)target.Building["x"]! + (double)target.Room["x"]! + (double)q["x"]!, (double)target.Building["y"]! + (double)target.Room["y"]! + (double)q["y"]!);
+                if (inFront && info["Yaw"] is { } looking)
+                {
+                    var a = (double)looking * Math.PI / 180;
+                    double Ahead(JsonObject q) { var (qx, qy) = At(q); var dx = qx - (double)info["X"]!; var dy = qy - (double)info["Y"]!; return (-Math.Sin(a) * dx + Math.Cos(a) * dy) / Math.Max(0.01, Math.Sqrt(dx * dx + dy * dy)); }
+                    seat = seats.Where(q => (string)q["id"]! == id || !taken.Contains((string)q["id"]!)).OrderByDescending(Ahead).First();
+                    id = (string)seat["id"]!;
+                    yaw = (double)seat["yaw"]!;
+                }
+                var (x, y) = At(seat);
                 yaw = (Math.Atan2(-((double)info["X"]! - x), (double)info["Y"]! - y) * 180 / Math.PI + 360) % 360;
             }
         }
         if (GrantSeat is null || !await GrantSeat(User, Persona, id)) { Say("A-User", $"I was not given a seat in the {name}."); return; }
         var pa = $"PA-Sit-{Persona}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
         var sit = Uc2.PA("MMM-2MP-V3.0", "MMMove", pa, ("RQ1", "Nil", "ItemID", Persona), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(id)));
-        var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, from: from, to: id, with: [DoorUseCase.Attitude($"SA-{User}-Seat", 0, 0, yaw), sit, Uc2.Rights($"Seat-Move-{Persona}", "May", "Acquired", pa)]));
+        var r = await me.PerformAsync("MM-Move", Uc2.C(Persona, from: from, to: id, with: [DoorUseCase.Attitude($"SA-{User}-Seat", 0, 0, yaw > 180 ? yaw - 360 : yaw), sit, Uc2.Rights($"Seat-Move-{Persona}", "May", "Acquired", pa)]));
         Say("A-User", r.Http is >= 200 and < 300 ? $"I am sitting in the {name}." : $"I could not sit in the {name}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
@@ -257,24 +482,114 @@ public sealed class AUserAgent
     // WHAT THE PERSONA HEARS: each new sound where it stands (an Audio Object of its M-Location, as MM-Capture gives it) goes to the Module - a bell, a knock - for a command that
     // waits for one ("when the bell rings, ...").
     private bool listening;
+    private string? listeningAt;
+    private bool meeting;       // somebody else has been heard: what the A-User says is said aloud, for them to hear
+
+    // WHAT THE A-USER SAYS ALOUD, in the M-Instance: an MM-Add of an Audio Object that says who said what - in a home or on its doorstep, where the doorbell sounds.
+    private async Task AloudAsync(string words, JsonObject avatar)
+    {
+        if (!meeting || Where() is not { } where || words.StartsWith("All right: when ", StringComparison.Ordinal)) return;
+        var place = RoomOf(where);      // a voice is heard where the speaker is
+        var spoken = DoorUseCase.AudioObject($"Speech-{User}-{DateTime.UtcNow:yyyyMMddHHmmss}-{++made}", DoorUseCase.PcmOf(avatar) ?? new byte[3200], OthersSpeech.SaidBy + User.Split('-')[0] + ": " + words);
+        var id = (string)spoken["AudioObjectID"]!;
+        await MayAddAsync(place);
+        var r = await me.PerformAsync("MM-Add", Uc2.C(id, at: place, with: [spoken, DoorUseCase.Attitude($"SA-{id}", 0, 0, 0)]));
+        if (r.Http is < 200 or >= 300) Console.WriteLine($"A-User {User}: not heard by others: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+    }
+    // The room one is in: of a seat, the room it is in.
+    private string RoomOf(string at) => System.Text.RegularExpressions.Regex.IsMatch(at, @"-S\d+$") ? m.Get(at)?.Location ?? at : at;
+
+    // A VOICE IS HEARD IN THE ROOM WHERE IT SPEAKS (2026-12-08: "if you are in a room you hear what is said there, if you outside that room you dont hear it"); and across an
+    // open front door, between the room behind it and its doorstep. A bell is heard all over the home.
+    private bool Audible(string? spokenAt)
+    {
+        if (Where() is not { } at || spokenAt is null) return false;
+        var mine = RoomOf(at); var theirs = RoomOf(spokenAt);
+        if (mine == theirs) return true;
+        var room = mine + "-Doorstep" == theirs ? mine : theirs + "-Doorstep" == mine ? theirs : null;
+        return room is not null && FrontDoorOf(room) is { } door && m.ClosedBetween(room + "-Doorstep", room).All(d => d != (string?)door["id"]);
+    }
+
+    private JsonObject? FrontDoorOf(string room) =>
+        World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>())
+             .FirstOrDefault(r => (string?)r["id"] == room)?["door"] as JsonObject;
+
+    // UP TO THE DOOR (2026-12-08): before a door is opened, closed or answered, the Persona walks to within reach of it, on its own side of it.
+    private async Task ApproachAsync(string doorId)
+    {
+        var world = World.Load(repo);
+        var rooms = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>().Select(r => (B: b, R: r))).ToList();
+        var found = rooms.FirstOrDefault(x => (string?)x.R["door"]?["id"] == doorId);
+        if (found.R is null || Where() is not { } at || m.InfoOf(User) is not { } info || info["X"] is null) return;
+        var door = (JsonObject)found.R["door"]!;
+        double dx = (double)door["x"]!, dy = (double)door["y"]!;
+        if (Math.Sqrt(Math.Pow((double)info["X"]! - dx, 2) + Math.Pow((double)info["Y"]! - dy, 2)) <= 1.8) return;
+        var from = (string)door["from"]!; var to = (string)door["to"]!; var mine = RoomOf(at);
+        // the side it is on: outside a front door, the doorstep; else the room of the two it is in, else the one behind the door
+        var side = from == "MVS" ? (mine.EndsWith("-Doorstep", StringComparison.Ordinal) || mine == "MVS" ? to + "-Doorstep" : to) : mine == from ? from : to;
+        if (side.EndsWith("-Doorstep", StringComparison.Ordinal)) { if (mine != side) await WalkAsync(side, 0, 0, 0); return; }
+        var r = rooms.FirstOrDefault(x => (string?)x.R["id"] == side);
+        if (r.R is null) return;
+        double cx = (double)r.B["x"]! + (double)r.R["x"]!, cy = (double)r.B["y"]! + (double)r.R["y"]!;
+        var length = Math.Max(0.01, Math.Sqrt(Math.Pow(cx - dx, 2) + Math.Pow(cy - dy, 2)));
+        double px = dx + (cx - dx) / length * 1.2, py = dy + (cy - dy) / length * 1.2;
+        await WalkAsync(side, px - cx, py - cy, Math.Atan2(-(dx - px), dy - py) * 180 / Math.PI);
+    }
+
+    private async Task WalkAsync(string place, double x, double y, double yaw)
+    {
+        foreach (var shut in m.ClosedBetween(Where(), place))
+        {
+            await ApproachAsync(shut);
+            await MayChangeAsync(shut);
+            await me.PerformAsync("Property Change", Uc2.C(shut, with: [OpenState(shut, "Open")]));
+        }
+        await MayWalkAsync(place);
+        var stream = new JsonObject { ["Header"] = "PAF-PAV-V1.6", ["MInstanceID"] = m.ID, ["PortableAvatarID"] = $"pav-walk-{User}-{++made}" };
+        var r = await me.PerformAsync("MM-Animate", Uc2.C(Persona, at: place, with: [stream, DoorUseCase.Attitude($"SA-walk-{User}-{made}", x, y, yaw)]));
+        if (r.Http is >= 200 and < 300) { Say("A-User", "going to the door"); await AnimatedAsync(Persona); }
+        else Say("A-User", $"I could not go to the door: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+    }
+
     private async Task ListenAsync()
     {
         while (!stop.IsCancellationRequested)
         {
             try
             {
+                // the request is done (nothing in hand, nothing waiting): the Rights given for it are withdrawn
+                if (Idle && orders.Count == 0) m.WithdrawRequested(User);
                 if (Where() is { } at)
                 {
                     // IN A HOME, A DOORBELL IS HEARD FROM EVERY ROOM (2026-12-01): in a building that is not public, the A-User hears what sounds anywhere in it - it captures the building
-                    at = HomeOf(at) ?? at;
+                    // on the doorstep, it hears what sounds in the home behind the door (the answer to who rang)
+                    at = at.EndsWith("-Doorstep", StringComparison.Ordinal) && BehindNearestFrontDoor() is { } inside && HomeOf(inside) is { } home ? home : HomeOf(at) ?? at;
+                    if (at != listeningAt) { listening = false; listeningAt = at; }
                     var r = await me.PerformAsync("MM-Capture", Uc2.C(at: at, with: Uc2.PointOfView("PoV-" + User)));
-                    var things = r.Response.Complements?.With?.OfType<JsonObject>().FirstOrDefault()?["ItemValueOrRef"]?[0]?["Things"]?.AsArray().OfType<JsonObject>() ?? [];
+                    var things = (r.Response.Complements?.With?.OfType<JsonObject>().FirstOrDefault()?["ItemValueOrRef"]?[0]?["Things"]?.AsArray().OfType<JsonObject>() ?? []).ToList();
+                    // behind a front door, what is said on its doorstep comes in too
+                    if (Where() is { } here && m.Get(RoomOf(here) + "-Doorstep") is not null)
+                    {
+                        var outside = await me.PerformAsync("MM-Capture", Uc2.C(at: RoomOf(here) + "-Doorstep", with: Uc2.PointOfView("PoV-" + User)));
+                        things.AddRange(outside.Response.Complements?.With?.OfType<JsonObject>().FirstOrDefault()?["ItemValueOrRef"]?[0]?["Things"]?.AsArray().OfType<JsonObject>() ?? []);
+                    }
                     // the sounds already there when the A-User starts are past: heard, not passed on (2026-12-01: after a restart of the world, an old bell was taken for a new one)
                     if (!listening) { if (r.Http is >= 200 and < 300) { foreach (var t in things.Where(t => (string?)t["Kind"] == "Audio")) heard.Add((string)t["ID"]!); listening = true; } await Task.Delay(500); continue; }
                     foreach (var t in things.Where(t => (string?)t["Kind"] == "Audio" && heard.Add((string)t["ID"]!)))
                     {
+                        if (((string)t["ID"]!).Contains("-" + User + "-", StringComparison.Ordinal)) continue;      // its own bell, its own words
                         var (_, item) = await me.ReadAsync((string)t["ID"]!);
-                        if ((item?["ItemValueOrRef"]?[0]?["BasicAudioObjects"]?[0]?["BAObjectIDOrBAObject"]?[0] as JsonObject)?.DeepClone() is { } bao) { heardSinceOrder = true; await WriteAsync("OSD-BAO-V1.5", bao); }
+                        // what somebody said: given to the Module as speech, with who said what
+                        if ((string?)item?["ItemValueOrRef"]?[0]?["DescrMetadata"] is { } words && words.StartsWith(OthersSpeech.SaidBy, StringComparison.Ordinal))
+                        {
+                            meeting = true;
+                            if (!Audible((string?)t["At"])) continue;      // said where it cannot be heard
+                            Say("Heard",words[OthersSpeech.SaidBy.Length..]);
+                            await WriteAsync("OSD-BSO-V1.5", new JsonObject { ["Header"] = "OSD-BSO-V1.5", ["BasicSpeechObjectID"] = $"heard-{User}-{++made}", ["DescrMetadata"] = words });
+                            continue;
+                        }
+                        meeting = true;
+                        if ((item?["ItemValueOrRef"]?[0]?["BasicAudioObjects"]?[0]?["BAObjectIDOrBAObject"]?[0] as JsonObject)?.DeepClone() is { } bao) { heardSinceOrder = true; await AnswerTheDoorAsync(); await LookAtDoorAsync(); await WriteAsync("OSD-BAO-V1.5", bao); }
                     }
                 }
             }
@@ -283,11 +598,35 @@ public sealed class AUserAgent
         }
     }
 
+    // Told to open or answer the door when it hears something, it goes to the front door first, open or closed.
+    private async Task AnswerTheDoorAsync()
+    {
+        if (!System.Text.RegularExpressions.Regex.IsMatch(BknAim.WithoutWaiting(lastCommand), @"\b(open|answer|see who)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return;
+        if (Where() is { } at && HomeOf(RoomOf(at)) is not null && BehindNearestFrontDoor() is { } room && (string?)FrontDoorOf(room)?["id"] is { } door) await ApproachAsync(door);
+    }
+
+    // WHAT THE PERSONA SEES AT THE DOOR when a sound is heard (2026-12-07): the Personae on the doorstep of the nearest front door, as MM-Capture gives them, by name - a Visual Object
+    // for the Module, given before the sound.
+    private async Task LookAtDoorAsync()
+    {
+        if (BehindNearestFrontDoor() is not { } room || m.Get(room + "-Doorstep") is null) return;
+        var r = await me.PerformAsync("MM-Capture", Uc2.C(at: room + "-Doorstep", with: Uc2.PointOfView("PoV-" + User)));
+        if (r.Http is < 200 or >= 300) { Console.WriteLine($"A-User {User}: cannot look at the door: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}"); return; }
+        var things = r.Response.Complements?.With?.OfType<JsonObject>().FirstOrDefault()?["ItemValueOrRef"]?[0]?["Things"]?.AsArray().OfType<JsonObject>() ?? [];
+        var names = things.Where(t => (string?)t["Kind"] == "Persona").Select(t => ((string)t["ID"]!).Split('-')[0]).ToArray();
+        var seen = "Seen: " + (names.Length == 0 ? "nobody" : string.Join(" and ", names));
+        Console.WriteLine($"A-User {User}: at the door, {seen}");
+        await WriteAsync("OSD-BVO-V1.5", new JsonObject { ["Header"] = "OSD-BVO-V1.5", ["BasicVisualObjectID"] = $"seen-{User}-{++made}", ["DescrMetadata"] = seen });
+        await Task.Delay(500);
+    }
+
     // What the Module gives, delivered by the workflow to a device of this User Agent.
     private async Task OnOutputAsync(string type, JsonObject data)
     {
+        Interlocked.Increment(ref performing);
         try { await OnOutputCoreAsync(type, data); }
         catch (Exception e) { Console.WriteLine($"A-User {User}: {type}: {e.Message}"); }
+        finally { Active(); Interlocked.Decrement(ref performing); }
     }
 
     private async Task OnOutputCoreAsync(string type, JsonObject data)
@@ -309,7 +648,10 @@ public sealed class AUserAgent
                 // what it says: the words A-User Formation formed (its report), with the speech of the Portable Avatar for the human's page
                 if (data["SPOOrSPOID"] is not null && (provider?.Made.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault() is { } formed
                     && formed.IndexOf("speech \"", StringComparison.Ordinal) is var q and >= 0 && formed.IndexOf('"', q + 8) is var e and > 0)
+                {
                     Say("A-User", formed[(q + 8)..e], (string?)data["PortableAvatarID"]);
+                    await AloudAsync(formed[(q + 8)..e], data);
+                }
                 break;
         }
     }
@@ -342,19 +684,16 @@ public sealed class AUserAgent
                 if (avatar is null) { await AnswerAsync(pac, rq, false, "FaultyReq"); return; }
                 // the place as the Module names it (the name the human says) is the M-Location of that name
                 var at = Of("AtItem") is { } place ? places.GetValueOrDefault(place, place) : null;
-                if (at is not null && MeansDoorstep(lastCommand))
-                {
-                    // the room behind the door, or the door itself, as the Module names it: its doorstep
-                    var room = doors.Values.Contains(at) || doors.ContainsKey(at) ? BehindNearestFrontDoor() : at;
-                    if (room is not null && m.Get(room + "-Doorstep") is not null) at = room + "-Doorstep";
-                }
                 // A CLOSED DOOR ON THE WAY is opened first, as the A-User may (2026-11-27: the doors are Items; closed, a door stops a Persona)
                 if (at is not null)
                     foreach (var door in m.ClosedBetween(Where(), at))
                     {
+                        await ApproachAsync(door);
+                        await MayChangeAsync(door);
                         var opened = await me.PerformAsync("Property Change", Uc2.C(door, with: [OpenState(door, "Open")]));
                         Say("A-User", opened.Http is >= 200 and < 300 ? $"opening {NameOfDoor(door)}" : $"{NameOfDoor(door)} is closed and I may not open it");
                     }
+                if (at is not null) await MayWalkAsync(at);
                 r = await me.PerformAsync("MM-Animate", Uc2.C(Of("NilItem") ?? Persona, at: at, with: [avatar.DeepClone()]));
                 if (r.Http is >= 200 and < 300) { if (at is not null) Say("A-User", $"walking to {NameOfPlace(at)}"); await AnimatedAsync(Of("NilItem") ?? Persona); }
                 else Say("A-User", $"I could not {(at is null ? "do it" : "go to " + NameOfPlace(at))}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
@@ -363,6 +702,7 @@ public sealed class AUserAgent
                 // the Item as the Module names it (a door, by the name the human says) is the Item of that name
                 var item = Of("NilItem") is { } named ? doors.GetValueOrDefault(named, named) : null;
                 foreach (var w in with.OfType<JsonObject>().Where(w => (string?)w["Header"] == "MMM-IPR-V3.0")) w["ItemID"] = item;
+                if (item is not null) { await ApproachAsync(item); await MayChangeAsync(item); }
                 r = await me.PerformAsync("Property Change", Uc2.C(item, with: with));
                 Say("A-User", r.Http is >= 200 and < 300 ? $"{NameOfDoor(item ?? "")}: {StateIn(with)}" : $"I could not change {NameOfDoor(item ?? "")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
@@ -375,7 +715,9 @@ public sealed class AUserAgent
                 var hall = BehindNearestFrontDoor() ?? (Of("AtItem") is { } p2 ? places.GetValueOrDefault(p2, p2) : Where());
                 var sound = DoorUseCase.AudioObject($"{what}-{User}-{DateTime.UtcNow:yyyyMMddHHmmss}-{++made}", pcm, what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "a doorbell" : "a knock at the door");
                 var placed = (string)sound["AudioObjectID"]!;
-                r = await me.PerformAsync("MM-Add", Uc2.C(placed, at: hall, with: [sound, DoorUseCase.Attitude($"SA-{placed}", 0, 0, 0)]));
+                await TurnToDoorAsync();
+                if (hall is not null) await MayAddAsync(hall);
+                r =await me.PerformAsync("MM-Add", Uc2.C(placed, at: hall, with: [sound, DoorUseCase.Attitude($"SA-{placed}", 0, 0, 0)]));
                 Say("A-User", r.Http is >= 200 and < 300 ? (what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ringing the bell" : "knocking") : $"I could not {(what.Equals("Bell", StringComparison.OrdinalIgnoreCase) ? "ring the bell" : "knock")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             // THE A-USER TELLS ITS HUMAN SOMETHING (2026-12-01, as the door App, N-56): MU-Actuate of its Speech Object At the human's U-Location; the words go to the human's panel
@@ -387,6 +729,15 @@ public sealed class AUserAgent
                            && tr.IndexOf('"') is var t1 and >= 0 && tr.IndexOf('"', t1 + 1) is var t2 and > 0 ? tr[(t1 + 1)..t2] : null;
                 if (r.Http is >= 200 and < 300) { if (told is not null) Say("A-User", told); }
                 else Say("A-User", $"I could not tell you{(told is null ? "" : $" \"{told}\"")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                break;
+            // THE A-USER SENDS ITS HUMAN A MESSAGE (2026-12-09, "tell me its identity" = "The Visitor is Leo."): MM-Send To the Process of the human behind it
+            case "MM-Send":
+                var message = with.OfType<JsonObject>().FirstOrDefault(w => (string?)w["Header"] == "MMM-MSG-V3.0");
+                var toName = Of("ToItem") ?? "";
+                var recipient = m.HumanProcessOf(User) ?? (toName.StartsWith("ULoc-", StringComparison.Ordinal) ? toName["ULoc-".Length..] : toName);
+                r = await me.PerformAsync("MM-Send", Uc2.C(Of("NilItem"), to: recipient, with: message is null ? [] : [message.DeepClone()]));
+                var sentWords = Taxis.TextOf(message);
+                Say("A-User", r.Http is >= 200 and < 300 ? $"Message to {recipient}: {sentWords}" : $"I could not send {recipient} the message \"{sentWords}\": {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             default:
                 await AnswerAsync(pac, rq, false, "FaultyReq");      // not performed by this agent: the Module is told so
@@ -402,6 +753,20 @@ public sealed class AUserAgent
     }
 
     private int made;
+
+    // THE HUMAN'S REQUEST GIVES THE RIGHT (2026-12-08): what the Module does is what its human asked; in the human's home, the A-User is given the Right for that one thing, by
+    // the human, just before doing it. Elsewhere, and for anybody else's A-User, nothing is given here.
+    private async Task AskedAsync(string what, string target, JsonObject pa, string paId)
+    {
+        if (lastCommand.Length == 0 || !Meeting.Home.Contains(target) || m.Owner() is not { } owner || m.HumanOf(owner) != m.HumanOf(User)) return;
+        m.GiveHome(owner, Meeting.Home);
+        var r = await new MmmClient(inside, owner, m.TokenOf(owner)).PerformAsync("Rights Change", Uc2.C(User, with: [pa, Uc2.Rights($"Req-{User}-{what}-{target}", "May", "Granted", paId)]));
+        if (r.Http is < 200 or >= 300) Console.WriteLine($"A-User {User}: no Right for {what} {target}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+    }
+    private Task MayWalkAsync(string place) => AskedAsync("Walk", place, World.WalkPA(User, place), World.WalkID(User, place));
+    private Task MayAddAsync(string place) => AskedAsync("Add", place, World.AddPA(User, place), World.AddID(User, place));
+    private Task MayChangeAsync(string door) => AskedAsync("Change", door, Uc2.PA("MMM-PCP-V3.0", "PropertyChange", $"PA-Change-{User}-{door}", ("RQ1", "Nil", "ItemID", door)), $"PA-Change-{User}-{door}");
+
     private Task AnswerAsync(JsonObject pac, JsonArray rq, bool ok, string error) => WriteAsync("MMM-PAC-V2.2", new JsonObject
     {
         ["Header"] = "MMM-PAC-V2.2", ["MInstanceID"] = m.ID, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),
@@ -426,6 +791,13 @@ public sealed class AUserAgent
             var synonyms = (string?)door?["from"] == "MVS" && (bool?)room?["public"] != true ? new JsonArray("the front door", "front door", "the apartment front door", "the apartment") : new JsonArray();
             items.Add(new JsonObject { ["ItemID"] = id, ["Name"] = name, ["Synonyms"] = synonyms, ["Reference"] = id, ["Type"] = Mmm + "MLocation", ["Text"] = text });
         }
+        // outside the front door of a home is a place too, one the A-User can choose to go to (2026-12-08)
+        foreach (var room in rooms.Where(r => (string?)r["door"]?["from"] == "MVS" && (bool?)r["public"] != true && m.Get((string)r["id"]! + "-Doorstep") is not null))
+        {
+            var step = (string)room["id"]! + "-Doorstep";
+            items.Add(new JsonObject { ["ItemID"] = step, ["Name"] = "outside the front door", ["Synonyms"] = new JsonArray("in front of the entrance door", "leave the apartment", "outside the apartment"),
+                                       ["Reference"] = step, ["Type"] = Mmm + "MLocation", ["Text"] = "The place outside the home, in front of its entrance door." });
+        }
         foreach (var (name, id) in doors)
             items.Add(new JsonObject { ["ItemID"] = id, ["Name"] = name, ["Synonyms"] = new JsonArray(), ["Reference"] = id, ["Type"] = Mmm + "Item",
                                        ["Text"] = $"The {name}, a door: its Item Properties are OpenState (Open or Closed) and LockState (Locked or Unlocked). Opening it is a Property Change of OpenState." });
@@ -437,6 +809,13 @@ public sealed class AUserAgent
                                    ["Type"] = "https://ontologies.mpai.community/MMM4/V3.0/mmm#ULocation", ["Text"] = "The U-Location of this A-User's human, in the Universe: what the A-User tells the human is rendered there by an MU-Actuate of a Speech Object." });
         items.Add(new JsonObject { ["ItemID"] = "knock", ["Name"] = "knock", ["Synonyms"] = new JsonArray("knocking", "knock at the door"), ["Reference"] = "Knock", ["Type"] = Osd + "AudioObject",
                                    ["Text"] = "A knock at the door: made by an MM-Add of its sound, at the front door." });
+        // WHAT ITS HUMAN TAUGHT IT (N-82), in the words it was said back in
+        if (Lessons?.Of(Human) is { Count: > 0 } taught)
+        {
+            vocabulary ??= Vocabulary.Load(repo);
+            items.Add(new JsonObject { ["ItemID"] = "taught", ["Name"] = "what the human taught", ["Synonyms"] = new JsonArray(), ["Reference"] = "Taught", ["Type"] = "https://ontologies.mpai.community/APT/V0.1/apartment#Lesson",
+                                       ["Text"] = "Your human taught you: " + string.Join(". ", taught.Select(l => vocabulary.Say(l.Statements))) + "." });
+        }
         return new JsonObject { ["Header"] = "MMC-DKN-V2.5", ["DomainKnowledgeID"] = $"MMM-World-{User}", ["Domain"] = "The world of the MMM as this A-User knows it: its places, its doors and the sounds it can make.", ["Items"] = items };
     }
 
@@ -447,12 +826,27 @@ public sealed class AUserAgent
         string Id(string what) => $"PA-{User}-{what}";
         return new JsonArray(
             new JsonObject { ["Header"] = "MMM-RGT-V3.0", ["MInstanceID"] = "MI1", ["RightsID"] = $"Rights-{User}",
-                             ["RightsData"] = new JsonArray(new JsonObject { ["DeonticVerb"] = "May", ["Level"] = "Internal", ["PAIDOrPA"] = new JsonArray(new JsonObject { ["ProcessActionID"] = Id("Walk") }, new JsonObject { ["ProcessActionID"] = Id("Door") }, new JsonObject { ["ProcessActionID"] = Id("Sound") }, new JsonObject { ["ProcessActionID"] = Id("Tell") }) }) },
+                             ["RightsData"] = new JsonArray(new JsonObject { ["DeonticVerb"] = "May", ["Level"] = "Internal", ["PAIDOrPA"] = new JsonArray(new JsonObject { ["ProcessActionID"] = Id("Walk") }, new JsonObject { ["ProcessActionID"] = Id("Door") }, new JsonObject { ["ProcessActionID"] = Id("Sound") }, new JsonObject { ["ProcessActionID"] = Id("Tell") }, new JsonObject { ["ProcessActionID"] = Id("Send") }) }) },
             new JsonObject { ["Header"] = "MMM-2AP-V3.0", ["MInstanceID"] = "MI1", ["MMAnimatePAID"] = Id("Walk"), ["Time"] = Time(Id("Walk")), ["MMAnimatePARQ"] = new JsonObject { ["RQ1"] = new JsonObject { ["Complement"] = "Nil", ["ItemID"] = Persona } } },
             new JsonObject { ["Header"] = "MMM-PCP-V3.0", ["MInstanceID"] = "MI1", ["PropertyChangePAID"] = Id("Door"), ["Time"] = Time(Id("Door")), ["PropertyChangePARQ"] = new JsonObject() },
             new JsonObject { ["Header"] = "MMM-2DP-V3.0", ["MInstanceID"] = "MI1", ["MMAddPAID"] = Id("Sound"), ["Time"] = Time(Id("Sound")), ["MMAddPARQ"] = new JsonObject() },
             // to tell its human something (2026-12-01: "when the bell rings, tell me" - the words were dropped): MU-Actuate of its speech At the human's U-Location
-            new JsonObject { ["Header"] = "MMM-3CP-V3.0", ["MInstanceID"] = "MI1", ["MUActuatePAID"] = Id("Tell"), ["Time"] = Time(Id("Tell")), ["MUActuatePARQ"] = new JsonObject() });
+            new JsonObject { ["Header"] = "MMM-3CP-V3.0", ["MInstanceID"] = "MI1", ["MUActuatePAID"] = Id("Tell"), ["Time"] = Time(Id("Tell")), ["MUActuatePARQ"] = new JsonObject() },
+            // ...and to send it a Message: MM-Send To the Process of its human
+            new JsonObject { ["Header"] = "MMM-2SP-V3.0", ["MInstanceID"] = "MI1", ["MMSendPAID"] = Id("Send"), ["Time"] = Time(Id("Send")), ["MMSendPARQ"] = new JsonObject() });
+    }
+
+    // WHO RINGS OR KNOCKS TURNS TO THE DOOR (2026-12-08): on a doorstep, its Persona is animated where it stands, facing the front door (the bell is beside it).
+    private async Task TurnToDoorAsync()
+    {
+        if (Where() is not { } at || !at.EndsWith("-Doorstep", StringComparison.Ordinal) || m.InfoOf(User) is not { } info || info["X"] is null) return;
+        var room = at[..^"-Doorstep".Length];
+        var door = World.Load(repo)["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).FirstOrDefault(r => (string?)r["id"] == room)?["door"];
+        if (door is null) return;
+        var yaw = Math.Atan2(-((double)door["x"]! - (double)info["X"]!), (double)door["y"]! - (double)info["Y"]!) * 180 / Math.PI;
+        var stream = new JsonObject { ["Header"] = "PAF-PAV-V1.6", ["MInstanceID"] = m.ID, ["PortableAvatarID"] = $"pav-turn-{User}-{++made}" };
+        var r = await me.PerformAsync("MM-Animate", Uc2.C(Persona, at: at, with: [stream, DoorUseCase.Attitude($"SA-turn-{User}-{made}", 0, 0, yaw)]));
+        if (r.Http is < 200 or >= 300) Console.WriteLine($"A-User {User}: cannot turn to the door: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
     // The room behind the front door (a door from the Square) nearest to the A-User's Persona: where a doorbell sounds.
@@ -496,12 +890,43 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
 {
     public ISpeechSynthesiser? MaleVoice { get; set; }
     public string? OrdersFolder { get; set; }      // where the A-Users' waiting orders are kept, with the world's state
+    public Lessons? Lessons { get; set; }          // what the humans taught their A-Users, kept with the world's state (N-82)
     // The Building Service's grant of a seat, given by the host to each A-User's agent.
     public Func<string, string, string, Task<bool>>? GrantSeat { get; set; }
 
     private readonly ConcurrentDictionary<string, AUserAgent> agents = new(StringComparer.Ordinal);
-    public AUserAgent? Of(string aUser) => agents.GetValueOrDefault(aUser);
+    // AN A-USER THAT IS NOT USED STAYS IDLE (2026-12-09, the user: "they stay idle at the same place where they were when the previous existence of the MMM placed them"): its Persona is
+    // in the world, where it was left, but its agent - its A-User Module, its workflow, the language model, the voices - is made when a human first uses it, not when the world starts.
+    private readonly object making = new();
+    public AUserAgent? Of(string aUser)
+    {
+        if (agents.GetValueOrDefault(aUser) is { } running) return running;
+        lock (making)
+        {
+            if (agents.GetValueOrDefault(aUser) is { } made) return made;
+            var persona = m.AUsers().Where(x => x.User == aUser).Select(x => x.Persona).FirstOrDefault();
+            if (persona is null || m.InfoOf(aUser)?["Location"] is null) return null;
+            // the voice follows the Persona: a male one speaks with the male voice
+            var speaks = m.Get(persona)?.Model?.Contains("_Male_", StringComparison.Ordinal) == true && MaleVoice is not null ? MaleVoice : voice;
+            var a = new AUserAgent(m, inside, aUser, persona, places, doors, model, speaks, repo) { GrantSeat = GrantSeat, Lessons = Lessons, OrderFile = OrdersFolder is null ? null : Path.Combine(OrdersFolder, aUser + ".txt") };
+            agents[aUser] = a;
+            a.Start();
+            return a;
+        }
+    }
 
+    // HIBERNATION (2026-12-09, the user: "when the responsible person leaves, their Users should hibernate"): the agent of each A-User of a human who has left is stopped - its Module, its
+    // workflow, its voices go - and the Persona stays where it is. The agent is made again at the human's next use (Of); the waiting order is kept in OrderFile.
+    public int Hibernate(IEnumerable<string> aUsers)
+    {
+        var n = 0;
+        foreach (var user in aUsers) if (agents.TryRemove(user, out var a)) { a.Stop(); n++; Console.WriteLine($"A-User {user} hibernates: its human has left; its Persona stays where it is."); }
+        return n;
+    }
+    public bool Any => !agents.IsEmpty;
+    public IEnumerable<string> Running => agents.Keys;
+
+    // Only the end of an A-User is kept watch on here: an A-User that is no more has its agent stopped.
     public async Task KeepAsync(CancellationToken stopping)
     {
         while (!stopping.IsCancellationRequested)
@@ -509,15 +934,6 @@ public sealed class AUserAgents(MInstance m, HttpClient inside, IReadOnlyDiction
             try
             {
                 var now = m.AUsers();
-                foreach (var (user, persona) in now)
-                    if (!agents.ContainsKey(user) && m.InfoOf(user)?["Location"] is not null)
-                    {
-                        // the voice follows the Persona: a male one speaks with the male voice
-                        var speaks = m.Get(persona)?.Model?.Contains("_Male_", StringComparison.Ordinal) == true && MaleVoice is not null ? MaleVoice : voice;
-                        var a = new AUserAgent(m, inside, user, persona, places, doors, model, speaks, repo) { GrantSeat = GrantSeat, OrderFile = OrdersFolder is null ? null : Path.Combine(OrdersFolder, user + ".txt") };
-                        agents[user] = a;
-                        _ = Task.Run(a.Start);
-                    }
                 foreach (var gone in agents.Keys.Except(now.Select(x => x.User)).ToList())
                     if (agents.TryRemove(gone, out var a)) a.Stop();
             }

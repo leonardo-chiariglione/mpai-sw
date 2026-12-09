@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>My MMM Life: a richer look (demonstration)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #14181d; overflow: hidden; font: 14px system-ui, Arial; color: #e8e8e8; }
+  #bar { position: fixed; top: 10px; left: 10px; z-index: 5; display: flex; gap: 14px; flex-wrap: wrap; background: rgba(20,24,29,.82); border: 1px solid #39424e; border-radius: 12px; padding: 8px 12px; }
+  .grp { display: flex; gap: 4px; align-items: center; } .grp b { color: #aab3bf; font-weight: 500; margin-right: 4px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #4a5462; background: #252b34; color: #e8e8e8; cursor: pointer; }
+  button.on { background: #2f7a5b; border-color: #5a8; color: #fff; }
+  #note { position: fixed; bottom: 10px; left: 10px; z-index: 5; background: rgba(20,24,29,.8); border-radius: 8px; padding: 6px 10px; color: #aab3bf; }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three/three.module.js", "three/addons/": "./lib/three/addons/" } }</script>
+</head><body>
+<div id="bar">
+  <div class="grp"><b>Place</b><button data-p="apartment">Apartment</button><button data-p="meeting">Meeting room</button><button data-p="outdoor">Outdoor</button><button data-p="cars">Cars</button><button id="brk">Brake</button></div>
+  <div class="grp"><b>View</b><button data-v="overview">From above</button><button data-v="eye">Eye level</button></div>
+  <div class="grp"><b>Look</b><button data-l="current">Current</button><button data-l="rich">Richer</button></div>
+</div>
+<div id="note">Drag to turn, wheel to zoom. Nothing here is downloaded: the textures are drawn in the page.</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const { enrich } = await import('./rich.js?v=' + Date.now());
+
+const q = new URLSearchParams(location.search);
+const state = { p: q.get('p') ?? 'apartment', v: q.get('v') ?? 'eye', l: q.get('l') ?? 'rich' };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+const camera = new THREE.PerspectiveCamera(q.get('fov') ? +q.get('fov') : 50, innerWidth / innerHeight, 0.1, 900);
+const controls = new OrbitControls(camera, renderer.domElement);
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const loader = new GLTFLoader();
+const load = url => new Promise((ok, no) => loader.load(url + '?t=' + Date.now(), g => ok(g.scene), undefined, no));
+const world = await (await fetch('world/world.json')).json();
+
+// the places: what is loaded, where the camera stands, where the lamps are
+const PLACES = {
+  apartment: {
+    models: [['world/apartment.glb', 0, 0]], indoor: true,
+    lamps: [[-5, 2.35, 0], [0, 2.35, 0.8], [5, 2.35, 0]],
+    eye: { from: [-2.4, 1.55, 3.9], to: [2.4, 1.0, -1.8] }, overview: { from: [0, 11, 9], to: [0, 0, 0] }, sun: [8, 14, 10]
+  },
+  meeting: {
+    models: [['world/mpai.glb', 0, 0]], indoor: true,
+    lamps: [[-5.5, 2.85, 8.3], [-5.5, 2.85, 10.7], [0, 4.6, 0], [0, 4.6, 3]],
+    eye: { from: [-2.0, 1.55, 12.4], to: [-6.6, 0.9, 8.6] }, overview: { from: [-5.5, 12, 17], to: [-5.5, 0, 9.5] }, sun: [8, 14, 10]
+  },
+  cars: {
+    models: [['world/proving-ground.glb', 0, 0]], indoor: false, cars: true,
+    lamps: [], fog: [140, 700],
+    eye: { from: [-9, 1.4, 5], to: [3, 0.8, 0] }, overview: { from: [0, 16, 13], to: [0, 0, 0] }, sun: [30, 50, 40]
+  },
+  outdoor: {
+    models: [['world/city.glb', 0, 0], ['world/mpai.glb', 28, 0], ['world/cafe.glb', -30, 0], ['world/library.glb', 0, 30], ['world/apartment.glb', -30, 30]], indoor: false,
+    lamps: [], fog: [90, 520],
+    eye: { from: [-6, 1.7, -9], to: [24, 4.5, -2] }, overview: { from: [0, 70, 85], to: [0, 0, 5] }, sun: [60, 90, 70]
+  }
+};
+
+function shadowTex() { if (shadowTex.t) return shadowTex.t; const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(128, 64, 8, 128, 64, 120);
+  gr.addColorStop(0, 'rgba(0,0,0,0.75)'); gr.addColorStop(0.55, 'rgba(0,0,0,0.4)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 128); return shadowTex.t = new THREE.CanvasTexture(c); }
+let scene, rich = null, hidden = [], built = null;
+async function build() {
+  const P = PLACES[state.p];
+  rich?.restore(); rich = null;
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x2a3038); scene.environment = env;
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xc4c4c4, 1.0); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(...P.sun); sun.castShadow = true;
+  const ext = state.p === 'outdoor' ? 90 : 22; Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 400 }); sun.shadow.mapSize.set(2048, 2048);
+  if (state.p === 'outdoor') sun.target.position.set(0, 0, 10); else sun.target.position.set(...P.overview.to);
+  if (state.p !== 'outdoor') sun.position.add(sun.target.position);
+  scene.add(sun, sun.target);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: state.p === 'outdoor' ? 0x55704a : 0x3b4450, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.receiveShadow = true; ground.name = 'ground'; scene.add(ground);
+  for (const [url, x, y] of P.models) {
+    const m = (await load(url)); m.position.set(x, 0, -y); m.traverse(o => { if (o.isMesh) o.receiveShadow = true; }); scene.add(m);
+  }
+  if (P.cars) for (const [url, x, z, rot, tint] of [['world/taxi.glb', -2, -1.3, Math.PI / 2], ['world/taxi.glb', 4, 1.3, -Math.PI / 2], ['world/vehicle.glb', 16, 1.3, -Math.PI / 2], ['world/vehicle.glb', 9, -1.3, Math.PI / 2]]) {
+    const c = await load(url); c.position.set(x, 0, z); c.rotation.y = rot; c.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    if (url.includes('vehicle')) c.traverse(o => { if (o.isMesh && o.material.name === 'carbody') { o.material = o.material.clone(); o.material.color.set(tint ?? (x > 12 ? 0xb01820 : 0x1c4f9c)); } });
+    const blob = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.8), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+    blob.rotation.x = -Math.PI / 2; blob.position.y = 0.06; blob.renderOrder = 2; blob.name = 'contact'; c.add(blob); scene.add(c);
+  }
+  built = state.p;
+  apply();
+}
+
+function apply() {
+  const P = PLACES[state.p];
+  rich?.restore(); rich = null;
+  scene.getObjectByName('ground').material.color.set(state.p === 'outdoor' ? 0x55704a : 0x3b4450);
+  // from above, the roof and the ceilings are taken off
+  scene.traverse(o => { if (o.isMesh && o.material && /^(roof|ceiling)$/i.test(o.material.name ?? '') || o.isMesh && o.userData.__was && /^(roof|ceiling)$/i.test(o.userData.__was)) { o.userData.__was = o.userData.__was ?? o.material.name; o.visible = state.v !== 'overview' || state.p === 'outdoor'; } });
+  if (state.l === 'rich') {
+    const lamps = P.indoor ? P.lamps.map(l => [...l, 9]) : [];
+    rich = enrich(THREE, scene, renderer, { indoor: P.indoor, lamps, fog: P.fog, sun: P.indoor ? 2.4 : 3.0, exposure: P.indoor ? 1.05 : 1.0, lampShadows: false, lawn: state.p === 'outdoor' });
+  }
+  rich?.brake(!!state.brake);
+  scene.traverse(o => { if (o.name === 'contact') o.visible = state.l === 'rich'; });
+  const c = P[state.v]; camera.position.set(...c.from); controls.target.set(...c.to); controls.update();
+  for (const b of document.querySelectorAll('button[data-p],button[data-v],button[data-l]')) b.classList.toggle('on', b.dataset.p === state.p || b.dataset.v === state.v || b.dataset.l === state.l);
+}
+document.getElementById('brk').onclick = () => { state.brake = !state.brake; rich?.brake(state.brake); document.getElementById('brk').classList.toggle('on', state.brake); };
+for (const b of document.querySelectorAll('button[data-p],button[data-v],button[data-l]')) b.onclick = async () => {
+  if (b.dataset.p) { state.p = b.dataset.p; await build(); } else { if (b.dataset.v) state.v = b.dataset.v; if (b.dataset.l) state.l = b.dataset.l; apply(); }
+};
+await build();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+window.demo = { state, build, apply, get built() { return built; }, THREE, get scene() { return scene; }, camera, controls };
+</script></body></html>

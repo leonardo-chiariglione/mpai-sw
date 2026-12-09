@@ -57,26 +57,17 @@ def building(name, x0, y0, x1, y1, h, outer_openings, inner=None, furnish=None, 
     return m, solids
 
 
+import furniture as F
+
+
 def chair(m, cx, cy, yaw_deg):
-    """The back of a chair behind the Persona, away from the table: the seat of the Persona is at (cx, cy) and it looks the way yaw says (0 looks north, positive turns west).
-    The back is 0.5 m wide and turned to match, so a chair stands at any place round a table."""
-    r = math.radians(yaw_deg)
-    dx, dy = -math.sin(r), math.cos(r)                                              # the way the Persona looks
-    px, py = cx - dx * 0.42, cy - dy * 0.42
-    ux, uy = -dy, dx                                                                # along the back, to the Persona's left
-    pts = [(px + ux * a + dx * b, py + uy * a + dy * b) for a, b in ((-0.25, -0.04), (0.25, -0.04), (0.25, 0.04), (-0.25, 0.04))]
-    m.prism('chair', pts, 0.0, 1.0)
-    sx, sy = cx - dx * 0.08, cy - dy * 0.08                                         # the seat: under the Persona, from the back forward
-    m.prism('chair', [(sx + ux * a + dx * b, sy + uy * a + dy * b) for a, b in ((-0.25, -0.25), (0.25, -0.25), (0.25, 0.25), (-0.25, 0.25))], 0.40, 0.45)
-    m.prism('chair', [(cx - dx * 0.1 + ux * a + dx * b, cy - dy * 0.1 + uy * a + dy * b) for a, b in ((-0.04, -0.04), (0.04, -0.04), (0.04, 0.04), (-0.04, 0.04))], 0.0, 0.40)   # the leg
+    """The chair of a Persona seated at (cx, cy) looking the way yaw says (0 looks north, positive turns west): since 2026-12-09 an office chair (furniture.py) - a five-star base,
+    a gas column, an upholstered seat and a back behind the Persona - with the seat top at 0.45 m and the back 0.42 m behind, where the avatars expect them."""
+    F.office_chair(m, cx, cy, yaw_deg, arms=False)
 
 
 def round_table(m, cx, cy, radius, sides=24):
-    """A round table: a top 0.06 m thick at 0.72 m, on a pedestal."""
-    ring = lambda r: [(cx + r * math.cos(2 * math.pi * k / sides), cy + r * math.sin(2 * math.pi * k / sides)) for k in range(sides)]
-    m.prism('table', ring(radius), 0.72, 0.78)
-    m.prism('table', ring(0.28), 0.0, 0.72)
-    m.prism('table', ring(0.6), 0.0, 0.04)
+    F.round_table(m, cx, cy, radius)
 
 
 # ------------------------------------------------------------------ the MPAI building: an atrium (public) and three wings
@@ -167,17 +158,19 @@ def furnish_room(m, id, c):
             x0, x1 = cx + MMM_SIGN['dx'] - MMM_SIGN['w'] / 2 - 0.06, cx + MMM_SIGN['dx'] + MMM_SIGN['w'] / 2 + 0.06
             m.box('trim', x0, c['y1'] - 0.145, MMM_SIGN['z'] - 0.06, x1, c['y1'] - 0.1, MMM_SIGN['z'] + MMM_SIGN['h'] + 0.06)
     elif c['kind'] == 'member':
-        m.box('table', cx - 1.5, cy - 0.7, 0.72, cx + 1.5, cy + 0.7, 0.78)
+        F.table(m, cx - 1.5, cy - 0.7, cx + 1.5, cy + 0.7, 0.78, top=0.05)
         for sx, sy, yaw in [(-1.0, 1.0, 180), (1.0, 1.0, 180), (-1.0, -1.0, 0), (1.0, -1.0, 0)]: chair(m, cx + sx, cy + sy, yaw)
     elif c['kind'] == 'office':
-        m.box('desk', cx - 1.2, cy - 0.5, 0, cx + 1.2, cy + 0.5, 0.76)
-        chair(m, cx, cy - 1.3, 0)
-        m.box('shelf', c['x0'] + 0.3, c['y1'] - 0.7, 0, c['x1'] - 0.3, c['y1'] - 0.3, 1.8)
+        F.table(m, cx - 1.2, cy - 0.5, cx + 1.2, cy + 0.5, 0.76, mat='desk', top=0.05)
+        F.office_chair(m, cx, cy - 1.3, 0)
+        F.shelves(m, c['x0'] + 0.3, c['x1'] - 0.3, c['y1'] - 0.7, c['y1'] - 0.3, 1.8)
     elif c['kind'] == 'atrium':
         m.box('carpet', c['x0'] + 0.6, c['y0'] + 0.6, FLOOR * 0.5, c['x1'] - 0.6, c['y1'] - 0.6, FLOOR * 0.5 + 0.02)
         m.box('counter', RECEPTION['cx'] - 0.9, -2.5, 0, RECEPTION['cx'] + 0.4, 2.5, 1.05)       # the counter of the reception, long across the way in
         m.box('screen', -9.9, 2.0, 1.2, -9.8, 5.0, 3.0)                                       # the board of the building, on the west wall
-        m.box('chair', -7.5, 3.8, 0, -5.9, 5.4, 0.45); m.box('chair', -7.5, -5.4, 0, -5.9, -3.8, 0.45)   # two sofas
+        F.sofa(m, -7.5, -5.9, 3.8, 5.4)                                                       # a sofa against the north wall
+        F.chair(m, -7.1, -4.6, 0, arms=True); F.chair(m, -6.3, -4.6, 0, arms=True)            # two armchairs facing it across the atrium
+        F.plant(m, -9.3, -5.3); F.plant(m, 9.3, 5.3)
 
 
 def make_building():

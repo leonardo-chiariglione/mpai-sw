@@ -67,7 +67,7 @@ public sealed class OllamaModel : ILanguageModel
             ["model"] = _model,
             ["stream"] = false,
             ["format"] = schema.DeepClone(),
-            ["options"] = new JsonObject { ["temperature"] = 0 },
+            ["options"] = new JsonObject { ["temperature"] = 0, ["num_predict"] = 700 },   // an answer that does not end is cut (2026-12-08: one ran for five minutes)
             ["messages"] = new JsonArray(
                 new JsonObject { ["role"] = "system", ["content"] = system },
                 new JsonObject { ["role"] = "user", ["content"] = user })

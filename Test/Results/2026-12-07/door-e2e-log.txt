@@ -1,0 +1,45 @@
+﻿00:18:36 M-Instance: MU-Actuate of the Room to the human of the Host: 201 Ack
+00:18:37 Controller: the A-User Module 1PGM-ATU-V1.0-I01 runs on the Controller of this program (Basic Knowledge with llama3.2:3b)
+00:18:37 A-User App: The A-User is ready. Tell it what to do when the bell rings, then let the Visitor ring.
+00:18:38 User Agent: the voice is loaded (0.9 s)
+00:18:44 User Agent: the language model llama3.2:3b is loaded (7.4 s)
+00:18:49 User Agent: the speech recognition is loaded (12.2 s)
+00:18:49 User Agent: the A-User is ready: give the command
+00:18:49 Human: When someone rings the bell, open the door and say welcome.
+00:18:59 A-User Control: Human Command Response: accepted
+00:19:00 A-User Control: Action: MM-Animate
+00:19:00 A-User Formation: Portable Avatar pav-89f7102d29de (speech)
+00:19:00 A-User: says "All right: when someone rings, I will open the door and say welcome."
+00:19:00 User Agent: MM-Animate of HostPersona With the Portable Avatar pav-89f7102d29de: the M-Instance answers 200 Ack
+00:19:04 M-Instance: the animation of HostPersona is over (at Room)
+00:19:04 User Agent: the Response of MM-Animate (Ack) goes to the A-User Module
+00:19:06 M-Instance: the animation of VisitorPersona is over (at Porch)
+00:19:06 Visitor: MM-Animate of VisitorPersona At the Porch: 200
+00:19:07 Visitor: rings the bell: MM-Add of the Audio Object Sound-2 at the door: 200 Ack
+00:19:07 User Agent: the Persona hears Sound-2: its Basic Audio Object goes to the A-User Module
+00:19:12 A-User Control: Human Command Response: accepted
+00:19:12 A-User Control: Action: MM-Animate
+00:19:12 A-User Formation: Portable Avatar pav-3724f9db1c68 (motion)
+00:19:12 User Agent: MM-Animate of HostPersona At Doorway With the Portable Avatar pav-3724f9db1c68: the M-Instance answers 200 Ack
+00:19:17 M-Instance: the animation of HostPersona is over (at Doorway)
+00:19:17 User Agent: the Response of MM-Animate (Ack) goes to the A-User Module
+00:19:17 A-User Control: Action: Property Change
+00:19:17 User Agent: Property Change {"NilItem":"Door"} {"WithItem":"ipr-a212b7a3c959","Item":{"Header":"MMM-IPR-V3.0","MInstanceID":"MI1","ItemID":"Door","Properties":[{"Name":"OpenState","Value":"Open"}]}}: the M-Instance answers 200 Ack
+00:19:17 User Agent: the Response of Property Change (Ack) goes to the A-User Module
+00:19:17 A-User Control: Human Command Response: accepted
+00:19:17 A-User Control: Action: MM-Animate
+00:19:17 A-User Formation: Portable Avatar pav-40eca4e154e4 (speech)
+00:19:17 A-User: says "Welcome!"
+00:19:18 User Agent: MM-Animate of HostPersona With the Portable Avatar pav-40eca4e154e4: the M-Instance answers 200 Ack
+00:19:19 M-Instance: the animation of HostPersona is over (at Doorway)
+00:19:19 User Agent: the Response of MM-Animate (Ack) goes to the A-User Module
+00:19:19 A-User App: The A-User is ready. Tell it what to do when the bell rings, then let the Visitor ring.
+00:19:19 M-Instance: New scene: the door closed, the Personae at their places; the A-User Module started again: OK
+00:19:19 Human: When someone rings the bell, open the door and say welcome.
+00:19:26 A-User Control: Human Command Response: accepted
+00:19:33 M-Instance: the animation of VisitorPersona is over (at Porch)
+00:19:33 Visitor: MM-Animate of VisitorPersona At the Porch: 200
+00:19:33 Visitor: rings the bell: MM-Add of the Audio Object Sound-4 at the door: 200 Ack
+00:19:33 User Agent: the Persona hears Sound-4: its Basic Audio Object goes to the A-User Module
+00:19:38 A-User Control: Human Command Response: accepted
+00:20:20 Visitor: nobody opened the door: the Visitor waits outside

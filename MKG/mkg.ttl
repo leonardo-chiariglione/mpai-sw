@@ -54,6 +54,14 @@
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-description-packaging/> .
 
+<https://mpai.community/kg/aim/CAE-USC/emotion-enhanced-speech> a mkg:AIM ;
+    mkg:acronym "CAE-USC/emotion-enhanced-speech" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:CAE ;
+    mkg:title "Emotion Enhanced Speech" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/> .
+
 <https://mpai.community/kg/aim/CAV-TEC/audio-sensors> a mkg:AIM ;
     mkg:acronym "CAV-TEC/audio-sensors" ;
     mkg:noAcronym true ;
@@ -387,7 +395,9 @@
     mkg:path "Apps/CAE/ARP/ARP.orch" ;
     mkg:runsModule l3:1CAE-ARP-V2.5-I01 ;
     mkg:title "Apps/CAE/ARP" ;
-    mkg:usesSoftware <https://mpai.community/kg/software/Apps~CAE~ARP~App~ArpApp> .
+    mkg:usesSoftware <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Client~RcaWeb.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Host~RcaWeb.Host>,
+        <https://mpai.community/kg/software/Apps~CAE~ARP~App~ArpApp> .
 
 <https://mpai.community/kg/app/Apps~CAE~ASM~ASM> a mkg:App ;
     mkg:acronym "ASM" ;
@@ -410,6 +420,8 @@
     mkg:runsModule l3:1CAE-ASM-V1.0-I01 ;
     mkg:title "Apps/CAE/ASM" ;
     mkg:usesSoftware <https://mpai.community/kg/software/AIF~PortData~Mpai.Aif.PortData>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Client~RcaWeb.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Host~RcaWeb.Host>,
         <https://mpai.community/kg/software/Apps~CAE~ASM~Ua~AsmUa>,
         <https://mpai.community/kg/software/Apps~CAE~ASM~Voice~AsmVoice> .
 
@@ -420,7 +432,9 @@
     mkg:path "Apps/CAE/EAE/EAE.orch" ;
     mkg:runsModule l3:1CAE-EAE-V2.5-I01 ;
     mkg:title "Apps/CAE/EAE" ;
-    mkg:usesSoftware <https://mpai.community/kg/software/Apps~CAE~EAE~App~EaeApp> .
+    mkg:usesSoftware <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Client~RcaWeb.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Host~RcaWeb.Host>,
+        <https://mpai.community/kg/software/Apps~CAE~EAE~App~EaeApp> .
 
 <https://mpai.community/kg/app/Apps~CAE~EAE~EAE-Conference> a mkg:App ;
     mkg:acronym "EAE-Conference" ;
@@ -430,15 +444,6 @@
     mkg:runsModule l3:1CAE-EAE-V2.5-I01 ;
     mkg:title "Apps/CAE/EAE" ;
     mkg:usesSoftware <https://mpai.community/kg/software/Apps~CAE~EAE~Server~EaeServer> .
-
-<https://mpai.community/kg/app/Apps~CAE~EES~EES> a mkg:App ;
-    mkg:acronym "EES" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/CAE/EES/EES.orch> ;
-    mkg:codePath "Apps/CAE/EES/EES.orch" ;
-    mkg:path "Apps/CAE/EES/EES.orch" ;
-    mkg:runsModule l3:1CAE-EES-V2.5-I01 ;
-    mkg:title "Apps/CAE/EES" ;
-    mkg:usesSoftware <https://mpai.community/kg/software/Apps~CAE~EES~App~EesApp> .
 
 <https://mpai.community/kg/app/Apps~CAE~SME~SME> a mkg:App ;
     mkg:acronym "SME" ;
@@ -474,7 +479,8 @@
     mkg:codePath "Apps/CAV/HCI/CAV-HCI.orch" ;
     mkg:path "Apps/CAV/HCI/CAV-HCI.orch" ;
     mkg:runsModule l3:1CAV-HCI-V2.0-I01 ;
-    mkg:title "Apps/CAV/HCI" .
+    mkg:title "Apps/CAV/HCI" ;
+    mkg:usesSoftware <https://mpai.community/kg/software/Apps~CAV~HCIApps~HciApp~src~HciApp> .
 
 <https://mpai.community/kg/app/Apps~CUI~CPP~CUI-CPP> a mkg:App ;
     mkg:acronym "CUI-CPP" ;
@@ -540,7 +546,8 @@
     mkg:runsModule l3:1MMC-AMQ-V2.5-I01 ;
     mkg:title "Apps/MMC/AMQ" ;
     mkg:usesSoftware <https://mpai.community/kg/software/Apps~MAS~Server~Mpai.Mas.Server>,
-        <https://mpai.community/kg/software/Apps~MMC~AMQ~Standalone~App~src~AmqApp> .
+        <https://mpai.community/kg/software/Apps~MMC~AMQ~Standalone~App~src~AmqApp>,
+        <https://mpai.community/kg/software/Apps~MMC~AMQ~Standalone~Client~src~AmqClient> .
 
 <https://mpai.community/kg/app/Apps~MMC~CAS~MMC-CAS> a mkg:App ;
     mkg:acronym "MMC-CAS" ;
@@ -603,7 +610,9 @@
     mkg:path "Apps/MMC/NPR/MMC-NPR.orch" ;
     mkg:runsModule l3:1MMC-NPR-V2.5-I01 ;
     mkg:title "Apps/MMC/NPR" ;
-    mkg:usesSoftware <https://mpai.community/kg/software/Apps~MMC~NPR~Standalone~App~src~NprApp> .
+    mkg:usesSoftware <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Client~RcaWeb.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Host~RcaWeb.Host>,
+        <https://mpai.community/kg/software/Apps~MMC~NPR~Standalone~App~src~NprApp> .
 
 <https://mpai.community/kg/app/Apps~MMC~TST~MMC-TST> a mkg:App ;
     mkg:acronym "MMC-TST" ;
@@ -613,6 +622,15 @@
     mkg:runsModule l3:1MMC-TST-V2.5-I01 ;
     mkg:title "Apps/MMC/TST" ;
     mkg:usesSoftware <https://mpai.community/kg/software/Apps~MMC~TST~Standalone~App~src~TstApp> .
+
+<https://mpai.community/kg/app/Apps~MMM~LIFE~A-User~MMM-LIFE-A-User> a mkg:App ;
+    mkg:acronym "MMM-LIFE-A-User" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch> ;
+    mkg:codePath "Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch" ;
+    mkg:path "Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch" ;
+    mkg:runsModule l3:1PGM-ATU-V1.0-I01 ;
+    mkg:title "Apps/MMM/LIFE/A-User" ;
+    mkg:usesSoftware <https://mpai.community/kg/software/AllApps~MMM~Server~Mpai.Mmm.Server> .
 
 <https://mpai.community/kg/app/Apps~OSD~TMA~OSD-TMA> a mkg:App ;
     mkg:acronym "OSD-TMA" ;
@@ -629,7 +647,8 @@
     mkg:codePath "Apps/PGM/AUA/PGM-AUA.orch" ;
     mkg:path "Apps/PGM/AUA/PGM-AUA.orch" ;
     mkg:runsModule l3:1PGM-ATU-V1.0-I01 ;
-    mkg:title "Apps/PGM/AUA" .
+    mkg:title "Apps/PGM/AUA" ;
+    mkg:usesSoftware <https://mpai.community/kg/software/AllApps~MMM~Server~Mpai.Mmm.Server> .
 
 <https://mpai.community/kg/app/Apps~XRV~LTP~XRV-LTP> a mkg:App ;
     mkg:acronym "XRV-LTP" ;
@@ -1263,7 +1282,6 @@ implementer:1 a mkg:Implementer ;
         l3:1CAE-AST-V2.5-I01,
         l3:1CAE-AUS-V1.0-I01,
         l3:1CAE-EAE-V2.5-I01,
-        l3:1CAE-EES-V2.5-I01,
         l3:1CAE-EFP-V2.5-I01,
         l3:1CAE-NCM-V2.5-I01,
         l3:1CAE-NEI-V2.5-I01,
@@ -1550,7 +1568,6 @@ part:CAE1 a mkg:Part ;
         aim:CAE-AST-V2.5,
         aim:CAE-BAS-V2.5,
         aim:CAE-EAE-V2.5,
-        aim:CAE-EES-V2.5,
         aim:CAE-EFP-V2.5,
         aim:CAE-NCM-V2.5,
         aim:CAE-NEI-V2.5,
@@ -2194,20 +2211,6 @@ performanceassessor:Performance_Assessors a mkg:PerformanceAssessor ;
     mkg:softwareKind "program" ;
     mkg:title "Apps/CAV/HCIApps/Controller" .
 
-<https://mpai.community/kg/software/Apps~CAV~HCIApps~HciApp~src~HciApp> a mkg:Software ;
-    mkg:acronym "HciApp" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/CAV/HCIApps/HciApp/src/HciApp.csproj> ;
-    mkg:codePath "Apps/CAV/HCIApps/HciApp/src/HciApp.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
-        <https://mpai.community/kg/software/AIF~UserAgent~PhysicalLayer~Mpai.PhysicalLayer>,
-        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
-        <https://mpai.community/kg/software/AIF~UserAgent~UaKit~Mpai.UaKit>,
-        <https://mpai.community/kg/software/AIMs~Core~Mpai.Core> ;
-    mkg:path "Apps/CAV/HCIApps/HciApp/src/HciApp.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "program" ;
-    mkg:title "Apps/CAV/HCIApps/HciApp/src" .
-
 <https://mpai.community/kg/software/Apps~CAV~HCIApps~HciSceneTest~HciSceneTest> a mkg:Software ;
     mkg:acronym "HciSceneTest" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/CAV/HCIApps/HciSceneTest/HciSceneTest.csproj> ;
@@ -2278,21 +2281,6 @@ performanceassessor:Performance_Assessors a mkg:PerformanceAssessor ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "program" ;
     mkg:title "Apps/MAS/Service/src" .
-
-<https://mpai.community/kg/software/Apps~MMC~AMQ~Standalone~Client~src~AmqClient> a mkg:Software ;
-    mkg:acronym "AmqClient" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/MMC/AMQ/Standalone/Client/src/AmqClient.csproj> ;
-    mkg:codePath "Apps/MMC/AMQ/Standalone/Client/src/AmqClient.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
-        <https://mpai.community/kg/software/AIF~Controller~AIF.Controller>,
-        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
-        <https://mpai.community/kg/software/AIF~UserAgent~UaKit~Mpai.UaKit>,
-        <https://mpai.community/kg/software/AIMs~Core~Mpai.Core>,
-        <https://mpai.community/kg/software/Store~AIF.Store> ;
-    mkg:path "Apps/MMC/AMQ/Standalone/Client/src/AmqClient.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "program" ;
-    mkg:title "Apps/MMC/AMQ/Standalone/Client/src" .
 
 <https://mpai.community/kg/software/Apps~MMC~CAS~Controller~CasController> a mkg:Software ;
     mkg:acronym "CasController" ;
@@ -2494,7 +2482,6 @@ performanceassessor:Performance_Assessors a mkg:PerformanceAssessor ;
         <https://mpai.community/kg/software/Apps~CAE~ARP~App~ArpApp>,
         <https://mpai.community/kg/software/Apps~CAE~ASM~Voice~AsmVoice>,
         <https://mpai.community/kg/software/Apps~CAE~EAE~App~EaeApp>,
-        <https://mpai.community/kg/software/Apps~CAE~EES~App~EesApp>,
         <https://mpai.community/kg/software/Apps~CAE~SME~App~SmeApp>,
         <https://mpai.community/kg/software/Apps~CAE~SRS~App~SrsApp>,
         <https://mpai.community/kg/software/Apps~CAV~CAO~Ua~Mpai.Cav.Ua>,
@@ -2505,6 +2492,7 @@ performanceassessor:Performance_Assessors a mkg:PerformanceAssessor ;
         <https://mpai.community/kg/software/Test~CavDriving~Mpai.Cav.DrivingSim>,
         <https://mpai.community/kg/software/Test~CavPaper~Mpai.Cav.Paper>,
         <https://mpai.community/kg/software/Test~FlFall~Mpai.Aih.FlFall> ;
+    mkg:implements datatype:MMC-INT-V2.5 ;
     mkg:path "Test/Mpai.Aif.Tests/Mpai.Aif.Tests.csproj" ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
@@ -4261,14 +4249,6 @@ aim:CAE-AEA-V1.0 a mkg:AIM ;
     mkg:optional false .
 
 <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/1> a mkg:Flow ;
-    mkg:dataType datatype:OSD-SEL-V1.5 ;
-    mkg:fromAIM aim:CAE-AES-V2.5 ;
-    mkg:fromPortNumber 1 ;
-    mkg:fromType datatype:OSD-SEL-V1.5 ;
-    mkg:toAIM aim:CAE-SFB-V2.5 ;
-    mkg:toType datatype:OSD-SEL-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/2> a mkg:Flow ;
     mkg:dataType datatype:OSD-BSO-V1.5 ;
     mkg:fromAIM aim:CAE-AES-V2.5 ;
     mkg:fromPortNumber 1 ;
@@ -4276,14 +4256,14 @@ aim:CAE-AEA-V1.0 a mkg:AIM ;
     mkg:toAIM aim:CAE-SFB-V2.5 ;
     mkg:toType datatype:OSD-BSO-V1.5 .
 
-<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/3> a mkg:Flow ;
+<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/2> a mkg:Flow ;
     mkg:dataType datatype:MMC-SDO-V2.5 ;
     mkg:fromAIM aim:CAE-SFB-V2.5 ;
     mkg:fromType datatype:MMC-SDO-V2.5 ;
     mkg:toAIM aim:CAE-EFP-V2.5 ;
     mkg:toType datatype:MMC-SDO-V2.5 .
 
-<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/4> a mkg:Flow ;
+<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/3> a mkg:Flow ;
     mkg:dataType datatype:MMC-EEM-V2.5 ;
     mkg:fromAIM aim:CAE-AES-V2.5 ;
     mkg:fromPortNumber 1 ;
@@ -4291,30 +4271,30 @@ aim:CAE-AEA-V1.0 a mkg:AIM ;
     mkg:toAIM aim:CAE-EFP-V2.5 ;
     mkg:toType datatype:MMC-EEM-V2.5 .
 
-<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/5> a mkg:Flow ;
+<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/4> a mkg:Flow ;
     mkg:dataType datatype:OSD-SEL-V1.5 ;
     mkg:fromAIM aim:CAE-AES-V2.5 ;
-    mkg:fromPortNumber 2 ;
+    mkg:fromPortNumber 1 ;
     mkg:fromType datatype:OSD-SEL-V1.5 ;
     mkg:toAIM aim:CAE-EFP-V2.5 ;
     mkg:toType datatype:OSD-SEL-V1.5 .
 
-<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/6> a mkg:Flow ;
+<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/5> a mkg:Flow ;
     mkg:dataType datatype:OSD-BSO-V1.5 ;
     mkg:fromAIM aim:CAE-AES-V2.5 ;
-    mkg:fromPortNumber 2 ;
+    mkg:fromPortNumber 1 ;
     mkg:fromType datatype:OSD-BSO-V1.5 ;
     mkg:toAIM aim:CAE-NEI-V2.5 ;
     mkg:toType datatype:OSD-BSO-V1.5 .
 
-<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/7> a mkg:Flow ;
+<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/6> a mkg:Flow ;
     mkg:dataType datatype:MMC-SDO-V2.5 ;
     mkg:fromAIM aim:CAE-EFP-V2.5 ;
     mkg:fromType datatype:MMC-SDO-V2.5 ;
     mkg:toAIM aim:CAE-NEI-V2.5 ;
     mkg:toType datatype:MMC-SDO-V2.5 .
 
-<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/8> a mkg:Flow ;
+<https://mpai.community/kg/aim/CAE-AES-V2.5/flow/7> a mkg:Flow ;
     mkg:dataType datatype:OSD-BSO-V1.5 ;
     mkg:fromAIM aim:CAE-NEI-V2.5 ;
     mkg:fromType datatype:OSD-BSO-V1.5 ;
@@ -4332,30 +4312,16 @@ aim:CAE-AEA-V1.0 a mkg:AIM ;
 <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-BSO-V1.5/1> a mkg:Port ;
     mkg:dataType datatype:OSD-BSO-V1.5 ;
     mkg:direction "Input" ;
-    mkg:label "EmotionlessSpeechForFeatures" ;
-    mkg:optional false ;
-    mkg:portNumber 1 .
-
-<https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-BSO-V1.5/2> a mkg:Port ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:direction "Input" ;
     mkg:label "EmotionlessSpeech" ;
     mkg:optional false ;
-    mkg:portNumber 2 .
+    mkg:portNumber 1 .
 
 <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-SEL-V1.5/1> a mkg:Port ;
     mkg:dataType datatype:OSD-SEL-V1.5 ;
     mkg:direction "Input" ;
-    mkg:label "ModeSelector" ;
-    mkg:optional false ;
-    mkg:portNumber 1 .
-
-<https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-SEL-V1.5/2> a mkg:Port ;
-    mkg:dataType datatype:OSD-SEL-V1.5 ;
-    mkg:direction "Input" ;
     mkg:label "LanguageSelector" ;
     mkg:optional false ;
-    mkg:portNumber 2 .
+    mkg:portNumber 1 .
 
 <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Output/OSD-BSO-V1.5/1> a mkg:Port ;
     mkg:dataType datatype:OSD-BSO-V1.5 ;
@@ -5587,192 +5553,6 @@ aim:CAE-DDX-V1.0 a mkg:AIM ;
     mkg:direction "Output" ;
     mkg:label "AudioSceneDescriptors" ;
     mkg:optional false .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/1> a mkg:Flow ;
-    mkg:dataType datatype:OSD-SEL-V1.5 ;
-    mkg:fromAIM aim:CAE-EES-V2.5 ;
-    mkg:fromPortNumber 1 ;
-    mkg:fromType datatype:OSD-SEL-V1.5 ;
-    mkg:toAIM aim:CAE-SFA-V2.5 ;
-    mkg:toType datatype:OSD-SEL-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/10> a mkg:Flow ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:fromAIM aim:CAE-EES-V2.5 ;
-    mkg:fromPortNumber 3 ;
-    mkg:fromType datatype:OSD-BSO-V1.5 ;
-    mkg:toAIM aim:CAE-PEI-V2.5 ;
-    mkg:toType datatype:OSD-BSO-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/11> a mkg:Flow ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:fromAIM aim:CAE-EES-V2.5 ;
-    mkg:fromPortNumber 4 ;
-    mkg:fromType datatype:OSD-BSO-V1.5 ;
-    mkg:toAIM aim:CAE-NEI-V2.5 ;
-    mkg:toType datatype:OSD-BSO-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/12> a mkg:Flow ;
-    mkg:dataType datatype:MMC-SDO-V2.5 ;
-    mkg:fromAIM aim:CAE-EFP-V2.5 ;
-    mkg:fromType datatype:MMC-SDO-V2.5 ;
-    mkg:toAIM aim:CAE-NEI-V2.5 ;
-    mkg:toType datatype:MMC-SDO-V2.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/13> a mkg:Flow ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:fromAIM aim:CAE-PEI-V2.5 ;
-    mkg:fromType datatype:OSD-BSO-V1.5 ;
-    mkg:toAIM aim:CAE-EES-V2.5 ;
-    mkg:toPortNumber 1 ;
-    mkg:toType datatype:OSD-BSO-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/14> a mkg:Flow ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:fromAIM aim:CAE-NEI-V2.5 ;
-    mkg:fromType datatype:OSD-BSO-V1.5 ;
-    mkg:toAIM aim:CAE-EES-V2.5 ;
-    mkg:toPortNumber 2 ;
-    mkg:toType datatype:OSD-BSO-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/2> a mkg:Flow ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:fromAIM aim:CAE-EES-V2.5 ;
-    mkg:fromPortNumber 1 ;
-    mkg:fromType datatype:OSD-BSO-V1.5 ;
-    mkg:toAIM aim:CAE-SFA-V2.5 ;
-    mkg:toType datatype:OSD-BSO-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/3> a mkg:Flow ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:fromAIM aim:CAE-EES-V2.5 ;
-    mkg:fromPortNumber 2 ;
-    mkg:fromType datatype:OSD-BSO-V1.5 ;
-    mkg:toAIM aim:CAE-SFB-V2.5 ;
-    mkg:toType datatype:OSD-BSO-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/4> a mkg:Flow ;
-    mkg:dataType datatype:OSD-SEL-V1.5 ;
-    mkg:fromAIM aim:CAE-EES-V2.5 ;
-    mkg:fromPortNumber 2 ;
-    mkg:fromType datatype:OSD-SEL-V1.5 ;
-    mkg:toAIM aim:CAE-SFB-V2.5 ;
-    mkg:toType datatype:OSD-SEL-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/5> a mkg:Flow ;
-    mkg:dataType datatype:MMC-SDO-V2.5 ;
-    mkg:fromAIM aim:CAE-SFB-V2.5 ;
-    mkg:fromType datatype:MMC-SDO-V2.5 ;
-    mkg:toAIM aim:CAE-EFP-V2.5 ;
-    mkg:toType datatype:MMC-SDO-V2.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/6> a mkg:Flow ;
-    mkg:dataType datatype:MMC-EEM-V2.5 ;
-    mkg:fromAIM aim:CAE-EES-V2.5 ;
-    mkg:fromPortNumber 1 ;
-    mkg:fromType datatype:MMC-EEM-V2.5 ;
-    mkg:toAIM aim:CAE-EFP-V2.5 ;
-    mkg:toType datatype:MMC-EEM-V2.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/7> a mkg:Flow ;
-    mkg:dataType datatype:OSD-SEL-V1.5 ;
-    mkg:fromAIM aim:CAE-EES-V2.5 ;
-    mkg:fromPortNumber 3 ;
-    mkg:fromType datatype:OSD-SEL-V1.5 ;
-    mkg:toAIM aim:CAE-EFP-V2.5 ;
-    mkg:toType datatype:OSD-SEL-V1.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/8> a mkg:Flow ;
-    mkg:dataType datatype:MMC-SDO-V2.5 ;
-    mkg:fromAIM aim:CAE-SFA-V2.5 ;
-    mkg:fromType datatype:MMC-SDO-V2.5 ;
-    mkg:toAIM aim:CAE-PEI-V2.5 ;
-    mkg:toType datatype:MMC-SDO-V2.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/flow/9> a mkg:Flow ;
-    mkg:dataType datatype:MMC-EEM-V2.5 ;
-    mkg:fromAIM aim:CAE-EES-V2.5 ;
-    mkg:fromPortNumber 2 ;
-    mkg:fromType datatype:MMC-EEM-V2.5 ;
-    mkg:toAIM aim:CAE-PEI-V2.5 ;
-    mkg:toType datatype:MMC-EEM-V2.5 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/MMC-EEM-V2.5/1> a mkg:Port ;
-    mkg:dataType datatype:MMC-EEM-V2.5 ;
-    mkg:direction "Input" ;
-    mkg:label "EmotionListNeural" ;
-    mkg:optional false ;
-    mkg:portNumber 1 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/MMC-EEM-V2.5/2> a mkg:Port ;
-    mkg:dataType datatype:MMC-EEM-V2.5 ;
-    mkg:direction "Input" ;
-    mkg:label "EmotionListProsodic" ;
-    mkg:optional false ;
-    mkg:portNumber 2 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-BSO-V1.5/1> a mkg:Port ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:direction "Input" ;
-    mkg:label "ModelUtterance" ;
-    mkg:optional false ;
-    mkg:portNumber 1 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-BSO-V1.5/2> a mkg:Port ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:direction "Input" ;
-    mkg:label "EmotionlessSpeechForFeatures" ;
-    mkg:optional false ;
-    mkg:portNumber 2 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-BSO-V1.5/3> a mkg:Port ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:direction "Input" ;
-    mkg:label "EmotionlessSpeechProsodic" ;
-    mkg:optional false ;
-    mkg:portNumber 3 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-BSO-V1.5/4> a mkg:Port ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:direction "Input" ;
-    mkg:label "EmotionlessSpeechNeural" ;
-    mkg:optional false ;
-    mkg:portNumber 4 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-SEL-V1.5/1> a mkg:Port ;
-    mkg:dataType datatype:OSD-SEL-V1.5 ;
-    mkg:direction "Input" ;
-    mkg:label "ModeSelectorProsodic" ;
-    mkg:optional false ;
-    mkg:portNumber 1 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-SEL-V1.5/2> a mkg:Port ;
-    mkg:dataType datatype:OSD-SEL-V1.5 ;
-    mkg:direction "Input" ;
-    mkg:label "ModeSelectorNeural" ;
-    mkg:optional false ;
-    mkg:portNumber 2 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-SEL-V1.5/3> a mkg:Port ;
-    mkg:dataType datatype:OSD-SEL-V1.5 ;
-    mkg:direction "Input" ;
-    mkg:label "LanguageSelector" ;
-    mkg:optional false ;
-    mkg:portNumber 3 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Output/OSD-BSO-V1.5/1> a mkg:Port ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:direction "Output" ;
-    mkg:label "SpeechWithEmotionProsodic" ;
-    mkg:optional true ;
-    mkg:portNumber 1 .
-
-<https://mpai.community/kg/aim/CAE-EES-V2.5/port/Output/OSD-BSO-V1.5/2> a mkg:Port ;
-    mkg:dataType datatype:OSD-BSO-V1.5 ;
-    mkg:direction "Output" ;
-    mkg:label "SpeechWithEmotionNeural" ;
-    mkg:optional true ;
-    mkg:portNumber 2 .
 
 <https://mpai.community/kg/aim/CAE-EFP-V2.5/port/Input/MMC-EEM-V2.5/0> a mkg:Port ;
     mkg:dataType datatype:MMC-EEM-V2.5 ;
@@ -10361,7 +10141,7 @@ aim:CAE-TPS-V1.0 a mkg:AIM ;
     mkg:dataType datatype:OSD-BLO-V1.5 ;
     mkg:direction "Input" ;
     mkg:label "InputLiDAR" ;
-    mkg:optional false .
+    mkg:optional true .
 
 <https://mpai.community/kg/aim/HMC-CEC-V2.2/port/Input/OSD-BTO-V1.5/0> a mkg:Port ;
     mkg:dataType datatype:OSD-BTO-V1.5 ;
@@ -12179,6 +11959,12 @@ aim:CAE-TPS-V1.0 a mkg:AIM ;
     mkg:direction "Output" ;
     mkg:label "SpeechDescriptorsObject" ;
     mkg:optional false .
+
+<https://mpai.community/kg/aim/MMC-ESD-V2.5/port/Output/boolean/0> a mkg:Port ;
+    mkg:dataType datatype:boolean ;
+    mkg:direction "Output" ;
+    mkg:label "Registered" ;
+    mkg:optional true .
 
 <https://mpai.community/kg/aim/MMC-ETD-V2.5/port/Input/OSD-BTO-V1.5/1> a mkg:Port ;
     mkg:dataType datatype:OSD-BTO-V1.5 ;
@@ -14863,6 +14649,14 @@ aim:OSD-3SD-V1.5 a mkg:AIM ;
     mkg:toAIM aim:PAF-EFD-V1.6 ;
     mkg:toType datatype:OSD-BVO-V1.5 .
 
+<https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/10> a mkg:Flow ;
+    mkg:dataType datatype:boolean ;
+    mkg:fromAIM aim:MMC-ESD-V2.5 ;
+    mkg:fromType datatype:boolean ;
+    mkg:toAIM aim:OSD-ACR-V1.5 ;
+    mkg:toPortNumber 2 ;
+    mkg:toType datatype:boolean .
+
 <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/2> a mkg:Flow ;
     mkg:dataType datatype:OSD-BSO-V1.5 ;
     mkg:fromAIM aim:OSD-ACR-V1.5 ;
@@ -14916,6 +14710,14 @@ aim:OSD-3SD-V1.5 a mkg:AIM ;
     mkg:toAIM aim:PAF-RSR-V1.6 ;
     mkg:toType datatype:string .
 
+<https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/9> a mkg:Flow ;
+    mkg:dataType datatype:boolean ;
+    mkg:fromAIM aim:PAF-EFD-V1.6 ;
+    mkg:fromType datatype:boolean ;
+    mkg:toAIM aim:OSD-ACR-V1.5 ;
+    mkg:toPortNumber 1 ;
+    mkg:toType datatype:boolean .
+
 <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-B3O-V1.5/0> a mkg:Port ;
     mkg:dataType datatype:OSD-B3O-V1.5 ;
     mkg:direction "Input" ;
@@ -14959,6 +14761,20 @@ aim:OSD-3SD-V1.5 a mkg:AIM ;
     mkg:direction "Output" ;
     mkg:label "PortableAvatar" ;
     mkg:optional false .
+
+<https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Output/boolean/1> a mkg:Port ;
+    mkg:dataType datatype:boolean ;
+    mkg:direction "Output" ;
+    mkg:label "FaceRegistered" ;
+    mkg:optional false ;
+    mkg:portNumber 1 .
+
+<https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Output/boolean/2> a mkg:Port ;
+    mkg:dataType datatype:boolean ;
+    mkg:direction "Output" ;
+    mkg:label "SpeechRegistered" ;
+    mkg:optional false ;
+    mkg:portNumber 2 .
 
 aim:OSD-AED-V1.5 a mkg:AIM ;
     mkg:acronym "OSD-AED-V1.5" ;
@@ -18076,6 +17892,12 @@ aim:PAF-BPE-V1.6 a mkg:AIM ;
     mkg:direction "Output" ;
     mkg:label "FaceDescriptorsObject" ;
     mkg:optional false .
+
+<https://mpai.community/kg/aim/PAF-EFD-V1.6/port/Output/boolean/0> a mkg:Port ;
+    mkg:dataType datatype:boolean ;
+    mkg:direction "Output" ;
+    mkg:label "Registered" ;
+    mkg:optional true .
 
 <https://mpai.community/kg/aim/PAF-FIR-V1.6/port/Input/OSD-BVO-V1.5/0> a mkg:Port ;
     mkg:dataType datatype:OSD-BVO-V1.5 ;
@@ -26804,14 +26626,6 @@ datatype:MMM-TRP-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-TRP-V3.0" ;
     mkg:ofStandard standard:MMM .
 
-datatype:MMM-UCM-V2.2 a mkg:DataType ;
-    mkg:acronym "MMM-UCM-V2.2" ;
-    mkg:description "DRAFT, not published. What a participant asks the Secretary of a meeting (a request, UserCommandRQ) and what the Secretary answers (a response, UserCommandRS) under the same UserCommandID. Exactly one of the two is present, as in the User Command (CAE-UCM). The Secretary is a User (a Process) that speaks with the User of a participant; its Voice Command Interface turns what the participant says into the request." ;
-    mkg:ofStandard standard:MMM ;
-    mkg:schema <https://services.mpai.community/schemas/MMM4/V2.2/data/UserCommand.json> ;
-    mkg:sourceAI true ;
-    mkg:title "User Command V2.2" .
-
 datatype:MMM-UEN-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-UEN-V3.0" ;
     mkg:description "" ;
@@ -27290,6 +27104,15 @@ datatype:XRV-EVT-V1.0 a mkg:DataType ;
         datatype:XRV-VBH-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/event/> .
 
+datatype:XRV-GSA-V1.0 a mkg:DataType ;
+    mkg:acronym "XRV-GSA-V1.0" ;
+    mkg:description "" ;
+    mkg:ofStandard standard:XRV ;
+    mkg:schema <https://services.mpai.community/schemas/XRV1/V1.0/data/GestureAttributes.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Gesture Attributes V1.0" ;
+    mkg:webPage <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/> .
+
 library:Steam_Audio a mkg:Library ;
     mkg:acronym "Steam Audio" ;
     mkg:alsoCode "AIF/UserAgent/UaKit/SpatialAudio/SteamAudio.cs",
@@ -27332,7 +27155,6 @@ mpaistore:MPAI_Store a mkg:MPAIStore ;
         l3:1CAE-AST-V2.5-I01,
         l3:1CAE-AUS-V1.0-I01,
         l3:1CAE-EAE-V2.5-I01,
-        l3:1CAE-EES-V2.5-I01,
         l3:1CAE-EFP-V2.5-I01,
         l3:1CAE-NCM-V2.5-I01,
         l3:1CAE-NEI-V2.5-I01,
@@ -27546,16 +27368,6 @@ mpaistore:MPAI_Store a mkg:MPAIStore ;
         l3:1XRV-PTI-V1.0-I01,
         l3:1XRV-REG-V1.0-I01,
         l3:1XRV-VEG-V1.0-I01 .
-
-<https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Host~RcaWeb.Host> a mkg:Software ;
-    mkg:acronym "RcaWeb.Host" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/Clients/Browser/Host/RcaWeb.Host.csproj> ;
-    mkg:codePath "AIF/UserAgent/Clients/Browser/Host/RcaWeb.Host.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Client~RcaWeb.Client> ;
-    mkg:path "AIF/UserAgent/Clients/Browser/Host/RcaWeb.Host.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "web service/program" ;
-    mkg:title "AIF/UserAgent/Clients/Browser/Host" .
 
 <https://mpai.community/kg/software/AIF~UserAgent~Clients~Desktop~src~RcaApp> a mkg:Software ;
     mkg:acronym "RcaApp" ;
@@ -27919,6 +27731,22 @@ mpaistore:MPAI_Store a mkg:MPAIStore ;
     mkg:softwareKind "program" ;
     mkg:title "Apps/CAV/CAO/Mmm" .
 
+<https://mpai.community/kg/software/Apps~CAV~HCIApps~HciApp~src~HciApp> a mkg:Software ;
+    mkg:acronym "HciApp" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/CAV/HCIApps/HciApp/src/HciApp.csproj> ;
+    mkg:codePath "Apps/CAV/HCIApps/HciApp/src/HciApp.csproj" ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
+        <https://mpai.community/kg/software/AIF~UserAgent~PhysicalLayer~Mpai.PhysicalLayer>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~UaKit~Mpai.UaKit>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Ua~Mpai.Ua>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Wdl~Mpai.Wdl>,
+        <https://mpai.community/kg/software/AIMs~Core~Mpai.Core> ;
+    mkg:path "Apps/CAV/HCIApps/HciApp/src/HciApp.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "program" ;
+    mkg:title "Apps/CAV/HCIApps/HciApp/src" .
+
 <https://mpai.community/kg/software/Apps~CUI~CPP~Controller~CuiController> a mkg:Software ;
     mkg:acronym "CuiController" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/CUI/CPP/Controller/CuiController.csproj> ;
@@ -28016,6 +27844,23 @@ mpaistore:MPAI_Store a mkg:MPAIStore ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "program" ;
     mkg:title "Apps/MMC/AMQ/Standalone/App/src" .
+
+<https://mpai.community/kg/software/Apps~MMC~AMQ~Standalone~Client~src~AmqClient> a mkg:Software ;
+    mkg:acronym "AmqClient" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/MMC/AMQ/Standalone/Client/src/AmqClient.csproj> ;
+    mkg:codePath "Apps/MMC/AMQ/Standalone/Client/src/AmqClient.csproj" ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
+        <https://mpai.community/kg/software/AIF~Controller~AIF.Controller>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~UaKit~Mpai.UaKit>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Ua~Mpai.Ua>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Wdl~Mpai.Wdl>,
+        <https://mpai.community/kg/software/AIMs~Core~Mpai.Core>,
+        <https://mpai.community/kg/software/Store~AIF.Store> ;
+    mkg:path "Apps/MMC/AMQ/Standalone/Client/src/AmqClient.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "program" ;
+    mkg:title "Apps/MMC/AMQ/Standalone/Client/src" .
 
 <https://mpai.community/kg/software/Apps~MMC~CAS~App~CasApp> a mkg:Software ;
     mkg:acronym "CasApp" ;
@@ -29305,6 +29150,16 @@ datatype:MMM-RES-V3.0 a mkg:DataType ;
         datatype:OSD-STM-V1.5,
         datatype:PTF-DEM-V1.0 .
 
+datatype:MMM-UCM-V2.2 a mkg:DataType ;
+    mkg:acronym "MMM-UCM-V2.2" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AllApps/MMM/Server/SecretaryInterpreter.cs> ;
+    mkg:codePath "AllApps/MMM/Server/SecretaryInterpreter.cs" ;
+    mkg:description "DRAFT, not published. What a participant asks the Secretary of a meeting (a request, UserCommandRQ) and what the Secretary answers (a response, UserCommandRS) under the same UserCommandID. Exactly one of the two is present, as in the User Command (CAE-UCM). The Secretary is a User (a Process) that speaks with the User of a participant; its Voice Command Interface turns what the participant says into the request." ;
+    mkg:ofStandard standard:MMM ;
+    mkg:schema <https://services.mpai.community/schemas/MMM4/V2.2/data/UserCommand.json> ;
+    mkg:sourceAI true ;
+    mkg:title "User Command V2.2" .
+
 datatype:MMM-WAL-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-WAL-V3.0" ;
     mkg:description "" ;
@@ -29997,15 +29852,6 @@ datatype:XRV-DCO-V1.0 a mkg:DataType ;
         datatype:TFA-DNQ-V1.5 ;
     mkg:webPage <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/dance-object/> .
 
-datatype:XRV-GSA-V1.0 a mkg:DataType ;
-    mkg:acronym "XRV-GSA-V1.0" ;
-    mkg:description "" ;
-    mkg:ofStandard standard:XRV ;
-    mkg:schema <https://services.mpai.community/schemas/XRV1/V1.0/data/GestureAttributes.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Gesture Attributes V1.0" ;
-    mkg:webPage <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/gesture-attributes/> .
-
 l3:1CVE-VOB-V1.0-I01 a mkg:L3 ;
     mkg:acronym "1CVE-VOB-V1.0-I01" ;
     mkg:composite true ;
@@ -30272,20 +30118,6 @@ l3:1PGM-VSE-V1.0-I01 a mkg:L3 ;
     mkg:softwareKind "library" ;
     mkg:title "AIF/SecureProfile" .
 
-<https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Client~RcaWeb.Client> a mkg:Software ;
-    mkg:acronym "RcaWeb.Client" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/Clients/Browser/Client/RcaWeb.Client.csproj> ;
-    mkg:codePath "AIF/UserAgent/Clients/Browser/Client/RcaWeb.Client.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIF~PortData~Mpai.Aif.PortData>,
-        <https://mpai.community/kg/software/AIF~UserAgent~Rca~Mpai.Rca>,
-        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
-        <https://mpai.community/kg/software/AIF~UserAgent~Wdl~Mpai.Wdl>,
-        <https://mpai.community/kg/software/AIMs~Core~Mpai.Core> ;
-    mkg:path "AIF/UserAgent/Clients/Browser/Client/RcaWeb.Client.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "library" ;
-    mkg:title "AIF/UserAgent/Clients/Browser/Client" .
-
 <https://mpai.community/kg/software/AIF~UserAgent~PhysicalLayer~Devices~Mpai.PhysicalLayer.Devices> a mkg:Software ;
     mkg:acronym "Mpai.PhysicalLayer.Devices" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/PhysicalLayer/Devices/Mpai.PhysicalLayer.Devices.csproj> ;
@@ -30368,8 +30200,7 @@ l3:1PGM-VSE-V1.0-I01 a mkg:L3 ;
     mkg:codePath "AIMs/CAE1/V2.5/EES/Mpai.Cae.Usc.Ees.csproj" ;
     mkg:dependsOn <https://mpai.community/kg/software/AIF~Controller~AIF.Controller>,
         <https://mpai.community/kg/software/AIMs~CAE1~V2.5~Common~Mpai.Cae.Usc.Common> ;
-    mkg:implements aim:CAE-EES-V2.5,
-        aim:CAE-EFP-V2.5,
+    mkg:implements aim:CAE-EFP-V2.5,
         aim:CAE-NEI-V2.5,
         aim:CAE-PEI-V2.5,
         aim:CAE-SFA-V2.5,
@@ -30669,25 +30500,6 @@ l3:1PGM-VSE-V1.0-I01 a mkg:L3 ;
     mkg:softwareKind "library" ;
     mkg:title "AIMs/XRV1/V1.0/VEG" .
 
-<https://mpai.community/kg/software/AllApps~MMM~Server~Mpai.Mmm.Server> a mkg:Software ;
-    mkg:acronym "Mpai.Mmm.Server" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AllApps/MMM/Server/Mpai.Mmm.Server.csproj> ;
-    mkg:codePath "AllApps/MMM/Server/Mpai.Mmm.Server.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
-        <https://mpai.community/kg/software/AIF~Controller~AIF.Controller>,
-        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
-        <https://mpai.community/kg/software/AIMs~MMC~V2.5~EDP~Mpai.Mmc.Edp>,
-        <https://mpai.community/kg/software/AIMs~MMC~V2.5~JSI~Mpai.Mmc.Jsi>,
-        <https://mpai.community/kg/software/AIMs~MMC~V2.5~TTS~Mpai.Mmc.Tts>,
-        <https://mpai.community/kg/software/AIMs~PAF~V1.6~PDX~Mpai.Paf.Pdx>,
-        <https://mpai.community/kg/software/AIMs~PGM~V1.0~Mpai.Pgm>,
-        <https://mpai.community/kg/software/AllApps~MMM~Client~Mpai.Mmm.Client>,
-        <https://mpai.community/kg/software/AllApps~MMM~Instance~Mpai.Mmm> ;
-    mkg:path "AllApps/MMM/Server/Mpai.Mmm.Server.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "program" ;
-    mkg:title "AllApps/MMM/Server" .
-
 <https://mpai.community/kg/software/Apps~AIH~HSP~Demo~AihDemo> a mkg:Software ;
     mkg:acronym "AihDemo" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/AIH/HSP/Demo/AihDemo.csproj> ;
@@ -30704,6 +30516,15 @@ l3:1PGM-VSE-V1.0-I01 a mkg:L3 ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "program" ;
     mkg:title "Apps/AIH/HSP/Demo" .
+
+<https://mpai.community/kg/software/Apps~Accounts~Mpai.Accounts> a mkg:Software ;
+    mkg:acronym "Mpai.Accounts" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/Accounts/Mpai.Accounts.csproj> ;
+    mkg:codePath "Apps/Accounts/Mpai.Accounts.csproj" ;
+    mkg:path "Apps/Accounts/Mpai.Accounts.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "library" ;
+    mkg:title "Apps/Accounts" .
 
 <https://mpai.community/kg/software/Apps~CAE~AES~App~AesApp> a mkg:Software ;
     mkg:acronym "AesApp" ;
@@ -30751,16 +30572,6 @@ l3:1PGM-VSE-V1.0-I01 a mkg:L3 ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "program" ;
     mkg:title "Apps/CAE/EAE/App" .
-
-<https://mpai.community/kg/software/Apps~CAE~EES~App~EesApp> a mkg:Software ;
-    mkg:acronym "EesApp" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/CAE/EES/App/EesApp.csproj> ;
-    mkg:codePath "Apps/CAE/EES/App/EesApp.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/Apps~CAE~Support~Mpai.Cae.Apps> ;
-    mkg:path "Apps/CAE/EES/App/EesApp.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "program" ;
-    mkg:title "Apps/CAE/EES/App" .
 
 <https://mpai.community/kg/software/Apps~CAE~SME~App~SmeApp> a mkg:Software ;
     mkg:acronym "SmeApp" ;
@@ -31842,23 +31653,6 @@ l3:1PGM-ASR-V1.0-I01 a mkg:L3 ;
     mkg:noSoftware true ;
     mkg:softwareLink "no software yet (BinaryName Mpai.Pgm.Asr: no such project)" .
 
-l3:1PGM-ATU-V1.0-I01 a mkg:L3 ;
-    mkg:acronym "1PGM-ATU-V1.0-I01" ;
-    mkg:binaryName "Mpai.Pgm.Atu" ;
-    mkg:composite true ;
-    mkg:containsAIM l3:1PGM-AUC-V1.0-I01,
-        l3:1PGM-AUF-V1.0-I01,
-        l3:1PGM-BKN-V1.0-I01,
-        l3:1PGM-CXT-V1.0-I01,
-        l3:1PGM-DAC-V1.0-I01,
-        l3:1PGM-PAL-V1.0-I01,
-        l3:1PGM-PRC-V1.0-I01,
-        l3:1PGM-USR-V1.0-I01 ;
-    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PGM-ATU-V1.0-I01.json> ;
-    mkg:instanceOf aim:PGM-ATU-V1.0 ;
-    mkg:isModule true ;
-    mkg:softwareLink "composite: the Controller executes it from its Topology; each AIM it contains has its own software" .
-
 l3:1PGM-AVM-V1.0-I01 a mkg:L3 ;
     mkg:acronym "1PGM-AVM-V1.0-I01" ;
     mkg:binaryName "Mpai.Pgm.Avm" ;
@@ -32060,18 +31854,6 @@ l3:1PGM-VSM-V1.0-I01 a mkg:L3 ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
     mkg:title "AIF/Communication/Channels" .
-
-<https://mpai.community/kg/software/AIF~UserAgent~UaKit~SpatialAudio~Mpai.SpatialAudio> a mkg:Software ;
-    mkg:acronym "Mpai.SpatialAudio" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/UaKit/SpatialAudio/Mpai.SpatialAudio.csproj> ;
-    mkg:codePath "AIF/UserAgent/UaKit/SpatialAudio/Mpai.SpatialAudio.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIMs~Core~Mpai.Core> ;
-    mkg:implements unit:UNT-AOD ;
-    mkg:path "AIF/UserAgent/UaKit/SpatialAudio/Mpai.SpatialAudio.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "library" ;
-    mkg:title "AIF/UserAgent/UaKit/SpatialAudio" ;
-    mkg:usesLibrary library:Steam_Audio .
 
 <https://mpai.community/kg/software/AIMs~AIH~V1.1~HFL~Mpai.Aih.Hfl> a mkg:Software ;
     mkg:acronym "Mpai.Aih.Hfl" ;
@@ -32515,7 +32297,8 @@ l3:1PGM-VSM-V1.0-I01 a mkg:L3 ;
     mkg:acronym "Mpai.Mmm" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AllApps/MMM/Instance/Mpai.Mmm.csproj> ;
     mkg:codePath "AllApps/MMM/Instance/Mpai.Mmm.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIF~Metadata~AIF.Metadata> ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIF~Metadata~AIF.Metadata>,
+        <https://mpai.community/kg/software/Apps~Accounts~Mpai.Accounts> ;
     mkg:path "AllApps/MMM/Instance/Mpai.Mmm.csproj" ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
@@ -33215,17 +32998,11 @@ l3:1CAE-AST-V2.5-I01 a mkg:L3 ;
     mkg:instanceOf aim:CAE-AST-V2.5 ;
     mkg:softwareLink "its BinaryName is the assembly of the project" .
 
-l3:1CAE-EES-V2.5-I01 a mkg:L3 ;
-    mkg:acronym "1CAE-EES-V2.5-I01" ;
-    mkg:binaryName "Mpai.Cae.Usc" ;
-    mkg:containsAIM l3:1CAE-EFP-V2.5-I01,
-        l3:1CAE-NEI-V2.5-I01,
-        l3:1CAE-PEI-V2.5-I01,
-        l3:1CAE-SFA-V2.5-I01,
-        l3:1CAE-SFB-V2.5-I01 ;
-    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/Provider> ;
-    mkg:instanceOf aim:CAE-EES-V2.5 ;
-    mkg:isModule true ;
+l3:1CAE-EFP-V2.5-I01 a mkg:L3 ;
+    mkg:acronym "1CAE-EFP-V2.5-I01" ;
+    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
+    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
+    mkg:instanceOf aim:CAE-EFP-V2.5 ;
     mkg:softwareLink "its BinaryName is the assembly of the project" .
 
 l3:1CAE-NCM-V2.5-I01 a mkg:L3 ;
@@ -33235,11 +33012,25 @@ l3:1CAE-NCM-V2.5-I01 a mkg:L3 ;
     mkg:instanceOf aim:CAE-NCM-V2.5 ;
     mkg:softwareLink "its BinaryName is the assembly of the project" .
 
+l3:1CAE-NEI-V2.5-I01 a mkg:L3 ;
+    mkg:acronym "1CAE-NEI-V2.5-I01" ;
+    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
+    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
+    mkg:instanceOf aim:CAE-NEI-V2.5 ;
+    mkg:softwareLink "its BinaryName is the assembly of the project" .
+
 l3:1CAE-PAP-V2.5-I01 a mkg:L3 ;
     mkg:acronym "1CAE-PAP-V2.5-I01" ;
     mkg:binaryName "Mpai.Cae.Usc.Arp" ;
     mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/ARP> ;
     mkg:instanceOf aim:CAE-PAP-V2.5 ;
+    mkg:softwareLink "its BinaryName is the assembly of the project" .
+
+l3:1CAE-PEI-V2.5-I01 a mkg:L3 ;
+    mkg:acronym "1CAE-PEI-V2.5-I01" ;
+    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
+    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
+    mkg:instanceOf aim:CAE-PEI-V2.5 ;
     mkg:softwareLink "its BinaryName is the assembly of the project" .
 
 l3:1CAE-QCV-V1.0-I01 a mkg:L3 ;
@@ -33256,6 +33047,20 @@ l3:1CAE-SDS-V2.5-I01 a mkg:L3 ;
     mkg:binaryName "Mpai.Cae.Usc.Eae" ;
     mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EAE> ;
     mkg:instanceOf aim:CAE-SDS-V2.5 ;
+    mkg:softwareLink "its BinaryName is the assembly of the project" .
+
+l3:1CAE-SFA-V2.5-I01 a mkg:L3 ;
+    mkg:acronym "1CAE-SFA-V2.5-I01" ;
+    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
+    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
+    mkg:instanceOf aim:CAE-SFA-V2.5 ;
+    mkg:softwareLink "its BinaryName is the assembly of the project" .
+
+l3:1CAE-SFB-V2.5-I01 a mkg:L3 ;
+    mkg:acronym "1CAE-SFB-V2.5-I01" ;
+    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
+    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
+    mkg:instanceOf aim:CAE-SFB-V2.5 ;
     mkg:softwareLink "its BinaryName is the assembly of the project" .
 
 l3:1CAE-SFD-V2.5-I01 a mkg:L3 ;
@@ -33924,6 +33729,23 @@ l3:1PGM-ASD-V1.0-I01 a mkg:L3 ;
     mkg:instanceOf aim:PGM-ASD-V1.0 ;
     mkg:softwareLink "the project registers the L3 by name (AIMs/PGM/V1.0/PgmProvider.cs)" .
 
+l3:1PGM-ATU-V1.0-I01 a mkg:L3 ;
+    mkg:acronym "1PGM-ATU-V1.0-I01" ;
+    mkg:binaryName "Mpai.Pgm.Atu" ;
+    mkg:composite true ;
+    mkg:containsAIM l3:1PGM-AUC-V1.0-I01,
+        l3:1PGM-AUF-V1.0-I01,
+        l3:1PGM-BKN-V1.0-I01,
+        l3:1PGM-CXT-V1.0-I01,
+        l3:1PGM-DAC-V1.0-I01,
+        l3:1PGM-PAL-V1.0-I01,
+        l3:1PGM-PRC-V1.0-I01,
+        l3:1PGM-USR-V1.0-I01 ;
+    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PGM-ATU-V1.0-I01.json> ;
+    mkg:instanceOf aim:PGM-ATU-V1.0 ;
+    mkg:isModule true ;
+    mkg:softwareLink "composite: the Controller executes it from its Topology; each AIM it contains has its own software" .
+
 l3:1PGM-AUC-V1.0-I01 a mkg:L3 ;
     mkg:acronym "1PGM-AUC-V1.0-I01" ;
     mkg:binaryName "Mpai.Pgm.Auc" ;
@@ -34079,6 +33901,18 @@ l3:1XRV-VEG-V1.0-I01 a mkg:L3 ;
     mkg:softwareKind "library" ;
     mkg:title "AIF/RootOfTrust" .
 
+<https://mpai.community/kg/software/AIF~UserAgent~UaKit~SpatialAudio~Mpai.SpatialAudio> a mkg:Software ;
+    mkg:acronym "Mpai.SpatialAudio" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/UaKit/SpatialAudio/Mpai.SpatialAudio.csproj> ;
+    mkg:codePath "AIF/UserAgent/UaKit/SpatialAudio/Mpai.SpatialAudio.csproj" ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIMs~Core~Mpai.Core> ;
+    mkg:implements unit:UNT-AOD ;
+    mkg:path "AIF/UserAgent/UaKit/SpatialAudio/Mpai.SpatialAudio.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "library" ;
+    mkg:title "AIF/UserAgent/UaKit/SpatialAudio" ;
+    mkg:usesLibrary library:Steam_Audio .
+
 <https://mpai.community/kg/software/AIMs~AIH~V1.1~Chain~Mpai.Aih.Chain> a mkg:Software ;
     mkg:acronym "Mpai.Aih.Chain" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AIH/V1.1/Chain/Mpai.Aih.Chain.csproj> ;
@@ -34107,13 +33941,11 @@ l3:1XRV-VEG-V1.0-I01 a mkg:L3 ;
     mkg:implements aim:CAE-AES-V2.5,
         aim:CAE-ARP-V2.5,
         aim:CAE-EAE-V2.5,
-        aim:CAE-EES-V2.5,
         aim:CAE-SME-V2.5,
         aim:CAE-SRS-V2.5,
         l3:1CAE-AES-V2.5-I01,
         l3:1CAE-ARP-V2.5-I01,
         l3:1CAE-EAE-V2.5-I01,
-        l3:1CAE-EES-V2.5-I01,
         l3:1CAE-SME-V2.5-I01,
         l3:1CAE-SRS-V2.5-I01 ;
     mkg:path "AIMs/CAE1/V2.5/Provider/Mpai.Cae.Usc.csproj" ;
@@ -34223,6 +34055,28 @@ l3:1XRV-VEG-V1.0-I01 a mkg:L3 ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
     mkg:title "AIMs/OSD/V1.5/VII" .
+
+<https://mpai.community/kg/software/AllApps~MMM~Server~Mpai.Mmm.Server> a mkg:Software ;
+    mkg:acronym "Mpai.Mmm.Server" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AllApps/MMM/Server/Mpai.Mmm.Server.csproj> ;
+    mkg:codePath "AllApps/MMM/Server/Mpai.Mmm.Server.csproj" ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
+        <https://mpai.community/kg/software/AIF~Controller~AIF.Controller>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Ua~Mpai.Ua>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Wdl~Mpai.Wdl>,
+        <https://mpai.community/kg/software/AIMs~MMC~V2.5~EDP~Mpai.Mmc.Edp>,
+        <https://mpai.community/kg/software/AIMs~MMC~V2.5~JSI~Mpai.Mmc.Jsi>,
+        <https://mpai.community/kg/software/AIMs~MMC~V2.5~TTS~Mpai.Mmc.Tts>,
+        <https://mpai.community/kg/software/AIMs~PAF~V1.6~PDX~Mpai.Paf.Pdx>,
+        <https://mpai.community/kg/software/AIMs~PGM~V1.0~Mpai.Pgm>,
+        <https://mpai.community/kg/software/AllApps~MMM~Client~Mpai.Mmm.Client>,
+        <https://mpai.community/kg/software/AllApps~MMM~Instance~Mpai.Mmm> ;
+    mkg:implements datatype:MMM-UCM-V2.2 ;
+    mkg:path "AllApps/MMM/Server/Mpai.Mmm.Server.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "program" ;
+    mkg:title "AllApps/MMM/Server" .
 
 standard:HMC a mkg:Standard ;
     mkg:acronym "HMC" ;
@@ -34552,21 +34406,6 @@ datatype:CAE-IFD-V1.0 a mkg:DataType ;
 datatype:CAE-ISW-V1.0 a mkg:DataType ;
     mkg:acronym "CAE-ISW-V1.0" ;
     mkg:ofStandard standard:CAE .
-
-datatype:CAE-MAG-V2.5 a mkg:DataType ;
-    mkg:acronym "CAE-MAG-V2.5" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/PhysicalLayer/Devices/MicrophoneArrayGeometry.cs> ;
-    mkg:codePath "AIF/UserAgent/PhysicalLayer/Devices/MicrophoneArrayGeometry.cs" ;
-    mkg:description "Geometry, spatial descriptors, & attributes of a microphone array." ;
-    mkg:ofStandard standard:CAE ;
-    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/data/MicrophoneArrayGeometry.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Microphone Array Geometry V2.5" ;
-    mkg:uses datatype:OSD-OPV-V1.5,
-        datatype:OSD-SPT-V1.5,
-        datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 ;
-    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/microphone-array-geometry/> .
 
 datatype:CAE-QUA-V1.0 a mkg:DataType ;
     mkg:acronym "CAE-QUA-V1.0" ;
@@ -35120,41 +34959,6 @@ l3:1CAE-EAE-V2.5-I01 a mkg:L3 ;
     mkg:isModule true ;
     mkg:softwareLink "its BinaryName is the assembly of the project" .
 
-l3:1CAE-EFP-V2.5-I01 a mkg:L3 ;
-    mkg:acronym "1CAE-EFP-V2.5-I01" ;
-    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
-    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
-    mkg:instanceOf aim:CAE-EFP-V2.5 ;
-    mkg:softwareLink "its BinaryName is the assembly of the project" .
-
-l3:1CAE-NEI-V2.5-I01 a mkg:L3 ;
-    mkg:acronym "1CAE-NEI-V2.5-I01" ;
-    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
-    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
-    mkg:instanceOf aim:CAE-NEI-V2.5 ;
-    mkg:softwareLink "its BinaryName is the assembly of the project" .
-
-l3:1CAE-PEI-V2.5-I01 a mkg:L3 ;
-    mkg:acronym "1CAE-PEI-V2.5-I01" ;
-    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
-    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
-    mkg:instanceOf aim:CAE-PEI-V2.5 ;
-    mkg:softwareLink "its BinaryName is the assembly of the project" .
-
-l3:1CAE-SFA-V2.5-I01 a mkg:L3 ;
-    mkg:acronym "1CAE-SFA-V2.5-I01" ;
-    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
-    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
-    mkg:instanceOf aim:CAE-SFA-V2.5 ;
-    mkg:softwareLink "its BinaryName is the assembly of the project" .
-
-l3:1CAE-SFB-V2.5-I01 a mkg:L3 ;
-    mkg:acronym "1CAE-SFB-V2.5-I01" ;
-    mkg:binaryName "Mpai.Cae.Usc.Ees" ;
-    mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/CAE1/V2.5/EES> ;
-    mkg:instanceOf aim:CAE-SFB-V2.5 ;
-    mkg:softwareLink "its BinaryName is the assembly of the project" .
-
 l3:1CAV-HCI-V2.0-I01 a mkg:L3 ;
     mkg:acronym "1CAV-HCI-V2.0-I01" ;
     mkg:binaryName "Mpai.Mmc.Hci" ;
@@ -35339,6 +35143,18 @@ l3:1PAF-PMX-V1.6-I02 a mkg:L3 ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
     mkg:title "AIF/Security" .
+
+<https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Host~RcaWeb.Host> a mkg:Software ;
+    mkg:acronym "RcaWeb.Host" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/Clients/Browser/Host/RcaWeb.Host.csproj> ;
+    mkg:codePath "AIF/UserAgent/Clients/Browser/Host/RcaWeb.Host.csproj" ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Client~RcaWeb.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~UaKit~SpatialAudio~Mpai.SpatialAudio>,
+        <https://mpai.community/kg/software/AIMs~CAE1~V2.5~Common~Mpai.Cae.Usc.Common> ;
+    mkg:path "AIF/UserAgent/Clients/Browser/Host/RcaWeb.Host.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "web service/program" ;
+    mkg:title "AIF/UserAgent/Clients/Browser/Host" .
 
 <https://mpai.community/kg/software/AIF~UserAgent~Rca~Mpai.Rca> a mkg:Software ;
     mkg:acronym "Mpai.Rca" ;
@@ -35558,6 +35374,20 @@ aim:CAE-QCV-V1.0 a mkg:AIM ;
     mkg:sourceAI true ;
     mkg:title "" ;
     mkg:webSpec <https://mpai.community/standards/mpai-cae/> .
+
+aim:CAE-SFB-V2.5 a mkg:AIM ;
+    mkg:acronym "CAE-SFB-V2.5" ;
+    mkg:apiProfile "Basic" ;
+    mkg:description "Speech Feature Analysis 2 (CAE-SFB) of CAE-USC V2.5: receives ModeSelector, EmotionlessSpeech and produces EmotionlessSpeechFeatures." ;
+    mkg:ofStandard standard:CAE ;
+    mkg:port <https://mpai.community/kg/aim/CAE-SFB-V2.5/port/Input/OSD-BSO-V1.5/0>,
+        <https://mpai.community/kg/aim/CAE-SFB-V2.5/port/Input/OSD-SEL-V1.5/0>,
+        <https://mpai.community/kg/aim/CAE-SFB-V2.5/port/Output/MMC-SDO-V2.5/0> ;
+    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Speech Feature Analysis 2 V2.5" ;
+    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-2/> ;
+    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-2/> .
 
 aim:CAE-SMC-V2.5 a mkg:AIM ;
     mkg:acronym "CAE-SMC-V2.5" ;
@@ -35888,6 +35718,21 @@ datatype:CAE-ELS-V2.5 a mkg:DataType ;
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/editing-list/> .
 
+datatype:CAE-MAG-V2.5 a mkg:DataType ;
+    mkg:acronym "CAE-MAG-V2.5" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/PhysicalLayer/Devices/MicrophoneArrayGeometry.cs> ;
+    mkg:codePath "AIF/UserAgent/PhysicalLayer/Devices/MicrophoneArrayGeometry.cs" ;
+    mkg:description "Geometry, spatial descriptors, & attributes of a microphone array." ;
+    mkg:ofStandard standard:CAE ;
+    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/data/MicrophoneArrayGeometry.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Microphone Array Geometry V2.5" ;
+    mkg:uses datatype:OSD-OPV-V1.5,
+        datatype:OSD-SPT-V1.5,
+        datatype:OSD-STM-V1.5,
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/data-types/microphone-array-geometry/> .
+
 datatype:CAE-SPP-V1.0 a mkg:DataType ;
     mkg:acronym "CAE-SPP-V1.0" ;
     mkg:ofStandard standard:CAE .
@@ -35944,17 +35789,6 @@ datatype:CUI-SRS-V2.1 a mkg:DataType ;
     mkg:title "SecondaryRiskStatements V2.1" ;
     mkg:uses datatype:AIF-TRC-V3.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-cui/cpp/v2-1/data-types/secondary-risk-statements/> .
-
-datatype:MMC-INT-V2.5 a mkg:DataType ;
-    mkg:acronym "MMC-INT-V2.5" ;
-    mkg:description "" ;
-    mkg:ofStandard standard:MMC ;
-    mkg:schema <https://services.mpai.community/schemas/MMC/V2.5/data/Intention.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Intention V2.5" ;
-    mkg:uses datatype:OSD-TIM-V1.5,
-        datatype:PTF-DEM-V1.0 ;
-    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/intention/> .
 
 datatype:MMM-CPB-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-CPB-V3.0" ;
@@ -36241,6 +36075,20 @@ l3:1PAF-RSR-V1.6-I01 a mkg:L3 ;
     mkg:instanceOf aim:PAF-RSR-V1.6 ;
     mkg:softwareLink "composite: the Controller executes it from its Topology; each AIM it contains has its own software" .
 
+<https://mpai.community/kg/software/AIF~UserAgent~Clients~Browser~Client~RcaWeb.Client> a mkg:Software ;
+    mkg:acronym "RcaWeb.Client" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/Clients/Browser/Client/RcaWeb.Client.csproj> ;
+    mkg:codePath "AIF/UserAgent/Clients/Browser/Client/RcaWeb.Client.csproj" ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIF~PortData~Mpai.Aif.PortData>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Rca~Mpai.Rca>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Wdl~Mpai.Wdl>,
+        <https://mpai.community/kg/software/AIMs~Core~Mpai.Core> ;
+    mkg:path "AIF/UserAgent/Clients/Browser/Client/RcaWeb.Client.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "library" ;
+    mkg:title "AIF/UserAgent/Clients/Browser/Client" .
+
 <https://mpai.community/kg/software/AIMs~OSD~V1.5~IDR~Mpai.Osd.Idr> a mkg:Software ;
     mkg:acronym "Mpai.Osd.Idr" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/OSD/V1.5/IDR/Mpai.Osd.Idr.csproj> ;
@@ -36289,6 +36137,21 @@ l3:1PAF-RSR-V1.6-I01 a mkg:L3 ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
     mkg:title "Apps/AIH/HSP" .
+
+<https://mpai.community/kg/software/Apps~CAE~Support~Mpai.Cae.Apps> a mkg:Software ;
+    mkg:acronym "Mpai.Cae.Apps" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/CAE/Support/Mpai.Cae.Apps.csproj> ;
+    mkg:codePath "Apps/CAE/Support/Mpai.Cae.Apps.csproj" ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIF~AimHost~AIF.AimHost>,
+        <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
+        <https://mpai.community/kg/software/AIF~Controller~AIF.Controller>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Ua~Mpai.Ua>,
+        <https://mpai.community/kg/software/AIMs~CAE1~V2.5~Provider~Mpai.Cae.Usc> ;
+    mkg:path "Apps/CAE/Support/Mpai.Cae.Apps.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "library" ;
+    mkg:title "Apps/CAE/Support" .
 
 aim:CAE-6DI-V1.0 a mkg:AIM ;
     mkg:acronym "CAE-6DI-V1.0" ;
@@ -36370,6 +36233,34 @@ aim:CAE-HLT-V1.0 a mkg:AIM ;
     mkg:sourceAI true ;
     mkg:title "Headphone/Loudspeaker Transcoding V1.0" ;
     mkg:webSpec <https://mpai.community/standards/mpai-cae/> .
+
+aim:CAE-NEI-V2.5 a mkg:AIM ;
+    mkg:acronym "CAE-NEI-V2.5" ;
+    mkg:apiProfile "Basic" ;
+    mkg:description "Neural Emotion Insertion (CAE-NEI) of CAE-USC V2.5: receives EmotionlessSpeech, NeuralSpeechFeatures and produces SpeechWithEmotion." ;
+    mkg:ofStandard standard:CAE ;
+    mkg:port <https://mpai.community/kg/aim/CAE-NEI-V2.5/port/Input/MMC-SDO-V2.5/0>,
+        <https://mpai.community/kg/aim/CAE-NEI-V2.5/port/Input/OSD-BSO-V1.5/0>,
+        <https://mpai.community/kg/aim/CAE-NEI-V2.5/port/Output/OSD-BSO-V1.5/0> ;
+    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Neural Emotion Insertion V2.5" ;
+    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/neural-emotion-insertion/> ;
+    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/neural-emotion-insertion/> .
+
+aim:CAE-SFA-V2.5 a mkg:AIM ;
+    mkg:acronym "CAE-SFA-V2.5" ;
+    mkg:apiProfile "Basic" ;
+    mkg:description "Speech Feature Analysis 1 (CAE-SFA) of CAE-USC V2.5: receives ModeSelector, ModelUtterance and produces ProsodicSpeechFeatures." ;
+    mkg:ofStandard standard:CAE ;
+    mkg:port <https://mpai.community/kg/aim/CAE-SFA-V2.5/port/Input/OSD-BSO-V1.5/0>,
+        <https://mpai.community/kg/aim/CAE-SFA-V2.5/port/Input/OSD-SEL-V1.5/0>,
+        <https://mpai.community/kg/aim/CAE-SFA-V2.5/port/Output/MMC-SDO-V2.5/0> ;
+    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechFeatureAnalysis1.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Speech Feature Analysis 1 V2.5" ;
+    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-1/> ;
+    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-1/> .
 
 aim:CAE-SFD-V2.5 a mkg:AIM ;
     mkg:acronym "CAE-SFD-V2.5" ;
@@ -36546,6 +36437,19 @@ datatype:MMC-GOA-V2.5 a mkg:DataType ;
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/goal/> .
 
+datatype:MMC-INT-V2.5 a mkg:DataType ;
+    mkg:acronym "MMC-INT-V2.5" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Test/Mpai.Aif.Tests/MqaAppTests.cs> ;
+    mkg:codePath "Test/Mpai.Aif.Tests/MqaAppTests.cs" ;
+    mkg:description "" ;
+    mkg:ofStandard standard:MMC ;
+    mkg:schema <https://services.mpai.community/schemas/MMC/V2.5/data/Intention.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Intention V2.5" ;
+    mkg:uses datatype:OSD-TIM-V1.5,
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/intention/> .
+
 datatype:MMM-EVT-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-EVT-V3.0" ;
     mkg:description "" ;
@@ -36700,8 +36604,7 @@ datatype:XRV-VBH-V1.0 a mkg:DataType ;
         datatype:OSD-OSA-V1.5,
         datatype:OSD-STM-V1.5,
         datatype:PTF-DEM-V1.0,
-        datatype:XRV-DCO-V1.0,
-        datatype:XRV-GSA-V1.0 ;
+        datatype:XRV-DCO-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/visual-behaviour/> .
 
 l3:1CVE-VII-V1.0-I01 a mkg:L3 ;
@@ -36730,21 +36633,6 @@ l3:1PAF-GFD-V1.6-I01 a mkg:L3 ;
     mkg:implementationURI <https://github.com/leonardo-chiariglione/mpai-sw/tree/main/AIMs/PAF/V1.6/GFD> ;
     mkg:instanceOf aim:PAF-GFD-V1.6 ;
     mkg:softwareLink "its BinaryName is the assembly of the project" .
-
-<https://mpai.community/kg/software/Apps~CAE~Support~Mpai.Cae.Apps> a mkg:Software ;
-    mkg:acronym "Mpai.Cae.Apps" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/CAE/Support/Mpai.Cae.Apps.csproj> ;
-    mkg:codePath "Apps/CAE/Support/Mpai.Cae.Apps.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIF~AimHost~AIF.AimHost>,
-        <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
-        <https://mpai.community/kg/software/AIF~Controller~AIF.Controller>,
-        <https://mpai.community/kg/software/AIF~UserAgent~Remote~Mpai.Mas.Client>,
-        <https://mpai.community/kg/software/AIF~UserAgent~Ua~Mpai.Ua>,
-        <https://mpai.community/kg/software/AIMs~CAE1~V2.5~Provider~Mpai.Cae.Usc> ;
-    mkg:path "Apps/CAE/Support/Mpai.Cae.Apps.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "library" ;
-    mkg:title "Apps/CAE/Support" .
 
 standard:AIF a mkg:Standard ;
     mkg:acronym "AIF" ;
@@ -36775,6 +36663,45 @@ aim:AIH-MDL-V1.1 a mkg:AIM ;
     mkg:webPage <https://mpai.community/standards/mpai-aih/hsp/v1-1/ai-modules/model-licensing/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-aih/hsp/v1-0/> .
 
+aim:CAE-AES-V2.5 a mkg:AIM ;
+    mkg:acronym "CAE-AES-V2.5" ;
+    mkg:apiProfile "Basic" ;
+    mkg:description "Add Emotion to Speech (CAE-AES) of CAE-USC V2.5: gives emotionless speech an emotion that is named. Speech Feature Analysis 2 (CAE-SFB) extracts the features of the emotionless speech; Emotion Feature Production (CAE-EFP) produces from them, from the Emotion List and in the language selected, the neural speech features of the emotion; Neural Emotion Insertion (CAE-NEI) gives them to the emotionless speech, and gives the Speech with Emotion." ;
+    mkg:flow <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/1>,
+        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/2>,
+        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/3>,
+        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/4>,
+        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/5>,
+        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/6>,
+        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/7> ;
+    mkg:ofStandard standard:CAE ;
+    mkg:port <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/MMC-EEM-V2.5/1>,
+        <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-BSO-V1.5/1>,
+        <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-SEL-V1.5/1>,
+        <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Output/OSD-BSO-V1.5/1> ;
+    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AddEmotionToSpeech.json> ;
+    mkg:sourceAI true ;
+    mkg:subAIM aim:CAE-EFP-V2.5,
+        aim:CAE-NEI-V2.5,
+        aim:CAE-SFB-V2.5 ;
+    mkg:title "Add Emotion to Speech V2.5" ;
+    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/> .
+
+aim:CAE-EFP-V2.5 a mkg:AIM ;
+    mkg:acronym "CAE-EFP-V2.5" ;
+    mkg:apiProfile "Basic" ;
+    mkg:description "Emotion Feature Production (CAE-EFP) of CAE-USC V2.5: receives EmotionlessSpeechFeatures, LanguageSelector, EmotionList and produces NeuralSpeechFeatures." ;
+    mkg:ofStandard standard:CAE ;
+    mkg:port <https://mpai.community/kg/aim/CAE-EFP-V2.5/port/Input/MMC-EEM-V2.5/0>,
+        <https://mpai.community/kg/aim/CAE-EFP-V2.5/port/Input/MMC-SDO-V2.5/0>,
+        <https://mpai.community/kg/aim/CAE-EFP-V2.5/port/Input/OSD-SEL-V1.5/0>,
+        <https://mpai.community/kg/aim/CAE-EFP-V2.5/port/Output/MMC-SDO-V2.5/0> ;
+    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/EmotionFeatureProduction.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Emotion Feature Production V2.5" ;
+    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-feature-production/> ;
+    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-feature-production/> .
+
 aim:CAE-NCM-V2.5 a mkg:AIM ;
     mkg:acronym "CAE-NCM-V2.5" ;
     mkg:apiProfile "Basic" ;
@@ -36789,6 +36716,21 @@ aim:CAE-NCM-V2.5 a mkg:AIM ;
     mkg:title "Noise Cancellation Module V2.5" ;
     mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/noise-cancellation-module/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/noise-cancellation-module/> .
+
+aim:CAE-PEI-V2.5 a mkg:AIM ;
+    mkg:acronym "CAE-PEI-V2.5" ;
+    mkg:apiProfile "Basic" ;
+    mkg:description "Prosodic Emotion Insertion (CAE-PEI) of CAE-USC V2.5: receives EmotionlessSpeech, ProsodicSpeechFeatures, EmotionList and produces SpeechWithEmotion." ;
+    mkg:ofStandard standard:CAE ;
+    mkg:port <https://mpai.community/kg/aim/CAE-PEI-V2.5/port/Input/MMC-EEM-V2.5/0>,
+        <https://mpai.community/kg/aim/CAE-PEI-V2.5/port/Input/MMC-SDO-V2.5/0>,
+        <https://mpai.community/kg/aim/CAE-PEI-V2.5/port/Input/OSD-BSO-V1.5/0>,
+        <https://mpai.community/kg/aim/CAE-PEI-V2.5/port/Output/OSD-BSO-V1.5/0> ;
+    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Prosodic Emotion Insertion V2.5" ;
+    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/prosodic-emotion-insertion/> ;
+    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/prosodic-emotion-insertion/> .
 
 aim:CAE-SDS-V2.5 a mkg:AIM ;
     mkg:acronym "CAE-SDS-V2.5" ;
@@ -37535,33 +37477,6 @@ aim:AIH-HFL-V1.1 a mkg:AIM ;
     mkg:webPage <https://mpai.community/standards/mpai-aih/hsp/v1-1/ai-modules/health-federated-learning/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-aih/hsp/v1-0/> .
 
-aim:CAE-AES-V2.5 a mkg:AIM ;
-    mkg:acronym "CAE-AES-V2.5" ;
-    mkg:apiProfile "Basic" ;
-    mkg:description "Add Emotion to Speech (CAE-AES) of CAE-USC V2.5: gives emotionless speech an emotion that is named. Speech Feature Analysis 2 (CAE-SFB) extracts the features of the emotionless speech, selected by the Mode Selector; Emotion Feature Production (CAE-EFP) produces from them, from the Emotion List and in the language selected, the neural speech features of the emotion; Neural Emotion Insertion (CAE-NEI) gives them to the emotionless speech, and gives the Speech with Emotion." ;
-    mkg:flow <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/1>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/2>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/3>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/4>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/5>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/6>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/7>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/flow/8> ;
-    mkg:ofStandard standard:CAE ;
-    mkg:port <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/MMC-EEM-V2.5/1>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-BSO-V1.5/1>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-BSO-V1.5/2>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-SEL-V1.5/1>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Input/OSD-SEL-V1.5/2>,
-        <https://mpai.community/kg/aim/CAE-AES-V2.5/port/Output/OSD-BSO-V1.5/1> ;
-    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/AddEmotionToSpeech.json> ;
-    mkg:sourceAI true ;
-    mkg:subAIM aim:CAE-EFP-V2.5,
-        aim:CAE-NEI-V2.5,
-        aim:CAE-SFB-V2.5 ;
-    mkg:title "Add Emotion to Speech V2.5" ;
-    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/> .
-
 aim:CAE-VAP-V2.5 a mkg:AIM ;
     mkg:acronym "CAE-VAP-V2.5" ;
     mkg:apiProfile "Basic" ;
@@ -38083,9 +37998,6 @@ datatype:XRV-SVA-V1.0 a mkg:DataType ;
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-xrv/ltp/v1-0/data-types/script-venue-associations/> .
 
-datatype:boolean a mkg:DataType ;
-    mkg:acronym "boolean" .
-
 <https://mpai.community/kg/software/AIF~Trust~AIF.Trust> a mkg:Software ;
     mkg:acronym "AIF.Trust" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/Trust/AIF.Trust.csproj> ;
@@ -38112,16 +38024,6 @@ datatype:boolean a mkg:DataType ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
     mkg:title "AIF/UserAgent/PhysicalLayer" .
-
-<https://mpai.community/kg/software/AIMs~CAE1~V2.5~Common~Mpai.Cae.Usc.Common> a mkg:Software ;
-    mkg:acronym "Mpai.Cae.Usc.Common" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/CAE1/V2.5/Common/Mpai.Cae.Usc.Common.csproj> ;
-    mkg:codePath "AIMs/CAE1/V2.5/Common/Mpai.Cae.Usc.Common.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIMs~OSD~V1.5~Speech~Mpai.Osd.Speech> ;
-    mkg:path "AIMs/CAE1/V2.5/Common/Mpai.Cae.Usc.Common.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "library" ;
-    mkg:title "AIMs/CAE1/V2.5/Common" .
 
 <https://mpai.community/kg/software/AIMs~PAF~V1.6~GFD~Mpai.Paf.Gfd> a mkg:Software ;
     mkg:acronym "Mpai.Paf.Gfd" ;
@@ -38398,35 +38300,6 @@ aim:MMC-TIQ-V2.5 a mkg:AIM ;
     mkg:title "Text and Image Query V2.5" ;
     mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/text-and-image-query/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-mmc/v2-5/> .
-
-aim:OSD-ACR-V1.5 a mkg:AIM ;
-    mkg:acronym "OSD-ACR-V1.5" ;
-    mkg:apiProfile "Basic" ;
-    mkg:description "Access Control Registration: Enrols a User: from the captured Face Object and Speech Object it produces the Face Descriptors (Entity Face Description) and Speech Descriptors (Entity Speech Description), which the descriptor AIMs write to the Shared Storage gallery under the User Name - the same gallery OSD-MAC reads to recognise. Response and Scene Rendering speaks the confirmation. The User Name is the User Agent's own datum (typed). Acquisition and delivery are the User Agent, not sub-AIMs. Where a data type occurs more than once at the boundary it carries a Port Number (OSD-STM: FaceTime 1 / SpeechTime 2; OSD-BTO: Response 1 / UserName 2)." ;
-    mkg:flow <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/1>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/2>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/3>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/4>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/5>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/6>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/7>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/8> ;
-    mkg:ofStandard standard:OSD ;
-    mkg:port <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-B3O-V1.5/0>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-BSO-V1.5/0>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-BTO-V1.5/1>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-BTO-V1.5/2>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-BVO-V1.5/0>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/string/0>,
-        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Output/PAF-PAV-V1.6/0> ;
-    mkg:schema <https://services.mpai.community/schemas/OSD/V1.5/AIMs/AccessControlRegistration.json> ;
-    mkg:sourceAI true ;
-    mkg:subAIM aim:MMC-ESD-V2.5,
-        aim:PAF-EFD-V1.6,
-        aim:PAF-RSR-V1.6 ;
-    mkg:title "" ;
-    mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/access-control-registration/> ;
-    mkg:webSpec <https://mpai.community/standards/mpai-osd/v1-5/> .
 
 aim:OSD-BSS-V1.5 a mkg:AIM ;
     mkg:acronym "OSD-BSS-V1.5" ;
@@ -38789,6 +38662,16 @@ l3:1MMC-NLU-V2.5-I01 a mkg:L3 ;
     mkg:instanceOf aim:MMC-NLU-V2.5 ;
     mkg:softwareLink "its BinaryName is the assembly of the project" .
 
+<https://mpai.community/kg/software/AIMs~CAE1~V2.5~Common~Mpai.Cae.Usc.Common> a mkg:Software ;
+    mkg:acronym "Mpai.Cae.Usc.Common" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/CAE1/V2.5/Common/Mpai.Cae.Usc.Common.csproj> ;
+    mkg:codePath "AIMs/CAE1/V2.5/Common/Mpai.Cae.Usc.Common.csproj" ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIMs~OSD~V1.5~Speech~Mpai.Osd.Speech> ;
+    mkg:path "AIMs/CAE1/V2.5/Common/Mpai.Cae.Usc.Common.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "library" ;
+    mkg:title "AIMs/CAE1/V2.5/Common" .
+
 <https://mpai.community/kg/software/AIMs~PAF~V1.6~FIR~Mpai.Paf.Fir> a mkg:Software ;
     mkg:acronym "Mpai.Paf.Fir" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/PAF/V1.6/FIR/Mpai.Paf.Fir.csproj> ;
@@ -38836,48 +38719,6 @@ aim:CAE-ASE-V2.5 a mkg:AIM ;
     mkg:title "Audio Separation and Enhancement V2.5" ;
     mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-separation-and-enhancement/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-separation-and-enhancement/> .
-
-aim:CAE-NEI-V2.5 a mkg:AIM ;
-    mkg:acronym "CAE-NEI-V2.5" ;
-    mkg:apiProfile "Basic" ;
-    mkg:description "Neural Emotion Insertion (CAE-NEI) of CAE-USC V2.5: receives EmotionlessSpeech, NeuralSpeechFeatures and produces SpeechWithEmotion." ;
-    mkg:ofStandard standard:CAE ;
-    mkg:port <https://mpai.community/kg/aim/CAE-NEI-V2.5/port/Input/MMC-SDO-V2.5/0>,
-        <https://mpai.community/kg/aim/CAE-NEI-V2.5/port/Input/OSD-BSO-V1.5/0>,
-        <https://mpai.community/kg/aim/CAE-NEI-V2.5/port/Output/OSD-BSO-V1.5/0> ;
-    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/NeuralEmotionInsertion.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Neural Emotion Insertion V2.5" ;
-    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/neural-emotion-insertion/> ;
-    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/neural-emotion-insertion/> .
-
-aim:CAE-SFA-V2.5 a mkg:AIM ;
-    mkg:acronym "CAE-SFA-V2.5" ;
-    mkg:apiProfile "Basic" ;
-    mkg:description "Speech Feature Analysis 1 (CAE-SFA) of CAE-USC V2.5: receives ModeSelector, ModelUtterance and produces ProsodicSpeechFeatures." ;
-    mkg:ofStandard standard:CAE ;
-    mkg:port <https://mpai.community/kg/aim/CAE-SFA-V2.5/port/Input/OSD-BSO-V1.5/0>,
-        <https://mpai.community/kg/aim/CAE-SFA-V2.5/port/Input/OSD-SEL-V1.5/0>,
-        <https://mpai.community/kg/aim/CAE-SFA-V2.5/port/Output/MMC-SDO-V2.5/0> ;
-    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechFeatureAnalysis1.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Speech Feature Analysis 1 V2.5" ;
-    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-1/> ;
-    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-1/> .
-
-aim:CAE-SFB-V2.5 a mkg:AIM ;
-    mkg:acronym "CAE-SFB-V2.5" ;
-    mkg:apiProfile "Basic" ;
-    mkg:description "Speech Feature Analysis 2 (CAE-SFB) of CAE-USC V2.5: receives ModeSelector, EmotionlessSpeech and produces EmotionlessSpeechFeatures." ;
-    mkg:ofStandard standard:CAE ;
-    mkg:port <https://mpai.community/kg/aim/CAE-SFB-V2.5/port/Input/OSD-BSO-V1.5/0>,
-        <https://mpai.community/kg/aim/CAE-SFB-V2.5/port/Input/OSD-SEL-V1.5/0>,
-        <https://mpai.community/kg/aim/CAE-SFB-V2.5/port/Output/MMC-SDO-V2.5/0> ;
-    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/SpeechFeatureAnalysis2.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Speech Feature Analysis 2 V2.5" ;
-    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-2/> ;
-    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speech-feature-analysis-2/> .
 
 aim:CAE-TIC-V2.5 a mkg:AIM ;
     mkg:acronym "CAE-TIC-V2.5" ;
@@ -39512,6 +39353,39 @@ aim:MMC-SSE-V2.5 a mkg:AIM ;
     mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-scene-editing/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speech-scene-editing/> .
 
+aim:OSD-ACR-V1.5 a mkg:AIM ;
+    mkg:acronym "OSD-ACR-V1.5" ;
+    mkg:apiProfile "Basic" ;
+    mkg:description "Access Control Registration: Enrols a User: from the captured Face Object and Speech Object it produces the Face Descriptors (Entity Face Description) and Speech Descriptors (Entity Speech Description), which the descriptor AIMs write to the Shared Storage gallery under the User Name - the same gallery OSD-MAC reads to recognise. Response and Scene Rendering speaks the confirmation. The User Name is the User Agent's own datum (typed). Acquisition and delivery are the User Agent, not sub-AIMs. Where a data type occurs more than once at the boundary it carries a Port Number (OSD-STM: FaceTime 1 / SpeechTime 2; OSD-BTO: Response 1 / UserName 2)." ;
+    mkg:flow <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/1>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/10>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/2>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/3>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/4>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/5>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/6>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/7>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/8>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/flow/9> ;
+    mkg:ofStandard standard:OSD ;
+    mkg:port <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-B3O-V1.5/0>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-BSO-V1.5/0>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-BTO-V1.5/1>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-BTO-V1.5/2>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/OSD-BVO-V1.5/0>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Input/string/0>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Output/PAF-PAV-V1.6/0>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Output/boolean/1>,
+        <https://mpai.community/kg/aim/OSD-ACR-V1.5/port/Output/boolean/2> ;
+    mkg:schema <https://services.mpai.community/schemas/OSD/V1.5/AIMs/AccessControlRegistration.json> ;
+    mkg:sourceAI true ;
+    mkg:subAIM aim:MMC-ESD-V2.5,
+        aim:PAF-EFD-V1.6,
+        aim:PAF-RSR-V1.6 ;
+    mkg:title "" ;
+    mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/access-control-registration/> ;
+    mkg:webSpec <https://mpai.community/standards/mpai-osd/v1-5/> .
+
 aim:PAF-AVS-V1.6 a mkg:AIM ;
     mkg:acronym "PAF-AVS-V1.6" ;
     mkg:apiProfile "Secure" ;
@@ -39747,36 +39621,6 @@ l3:1PAF-PMX-V1.6-I01 a mkg:L3 ;
     mkg:softwareKind "library" ;
     mkg:title "AIMs/MMC/V2.5/SIR" .
 
-aim:CAE-EFP-V2.5 a mkg:AIM ;
-    mkg:acronym "CAE-EFP-V2.5" ;
-    mkg:apiProfile "Basic" ;
-    mkg:description "Emotion Feature Production (CAE-EFP) of CAE-USC V2.5: receives EmotionlessSpeechFeatures, LanguageSelector, EmotionList and produces NeuralSpeechFeatures." ;
-    mkg:ofStandard standard:CAE ;
-    mkg:port <https://mpai.community/kg/aim/CAE-EFP-V2.5/port/Input/MMC-EEM-V2.5/0>,
-        <https://mpai.community/kg/aim/CAE-EFP-V2.5/port/Input/MMC-SDO-V2.5/0>,
-        <https://mpai.community/kg/aim/CAE-EFP-V2.5/port/Input/OSD-SEL-V1.5/0>,
-        <https://mpai.community/kg/aim/CAE-EFP-V2.5/port/Output/MMC-SDO-V2.5/0> ;
-    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/EmotionFeatureProduction.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Emotion Feature Production V2.5" ;
-    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-feature-production/> ;
-    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-feature-production/> .
-
-aim:CAE-PEI-V2.5 a mkg:AIM ;
-    mkg:acronym "CAE-PEI-V2.5" ;
-    mkg:apiProfile "Basic" ;
-    mkg:description "Prosodic Emotion Insertion (CAE-PEI) of CAE-USC V2.5: receives EmotionlessSpeech, ProsodicSpeechFeatures, EmotionList and produces SpeechWithEmotion." ;
-    mkg:ofStandard standard:CAE ;
-    mkg:port <https://mpai.community/kg/aim/CAE-PEI-V2.5/port/Input/MMC-EEM-V2.5/0>,
-        <https://mpai.community/kg/aim/CAE-PEI-V2.5/port/Input/MMC-SDO-V2.5/0>,
-        <https://mpai.community/kg/aim/CAE-PEI-V2.5/port/Input/OSD-BSO-V1.5/0>,
-        <https://mpai.community/kg/aim/CAE-PEI-V2.5/port/Output/OSD-BSO-V1.5/0> ;
-    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/ProsodicEmotionInsertion.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Prosodic Emotion Insertion V2.5" ;
-    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/prosodic-emotion-insertion/> ;
-    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/prosodic-emotion-insertion/> .
-
 aim:CAV-ICA-V2.0 a mkg:AIM ;
     mkg:acronym "CAV-ICA-V2.0" ;
     mkg:apiProfile "Basic" ;
@@ -39992,18 +39836,6 @@ datatype:OSD-LIO-V1.5 a mkg:DataType ;
         datatype:OSD-STM-V1.5,
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/lidar-object/> .
-
-datatype:OSD-LOC-V1.5 a mkg:DataType ;
-    mkg:acronym "OSD-LOC-V1.5" ;
-    mkg:description "" ;
-    mkg:ofStandard standard:OSD ;
-    mkg:schema <https://services.mpai.community/schemas/OSD/V1.5/data/LocationObject.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Location Object V1.5" ;
-    mkg:uses datatype:OSD-BLC-V1.5,
-        datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 ;
-    mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/location-object/> .
 
 datatype:OSD-LSD-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-LSD-V1.5" ;
@@ -40338,6 +40170,19 @@ datatype:OSD-AFT-V1.5 a mkg:DataType ;
     mkg:uses datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/affordance-tags/> .
 
+datatype:OSD-LOC-V1.5 a mkg:DataType ;
+    mkg:acronym "OSD-LOC-V1.5" ;
+    mkg:description "" ;
+    mkg:ofStandard standard:OSD ;
+    mkg:schema <https://services.mpai.community/schemas/OSD/V1.5/data/LocationObject.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Location Object V1.5" ;
+    mkg:uses datatype:OSD-BLC-V1.5,
+        datatype:OSD-SPT-V1.5,
+        datatype:OSD-STM-V1.5,
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/location-object/> .
+
 datatype:PGM-LPE-V1.0 a mkg:DataType ;
     mkg:acronym "PGM-LPE-V1.0" ;
     mkg:description "The evidence borne by the content of the utterances of an Entity and by the manner of their delivery, with the agreement between the two, produced by Linguistic-Paralinguistic Analysis. Evidence that cannot be attributed to an Entity is reported but not asserted of any Entity." ;
@@ -40401,54 +40246,12 @@ datatype:XRV-CTO-V1.0 a mkg:DataType ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/Apps/MAS/Server/Mpai.Mas.Server.csproj> ;
     mkg:codePath "Apps/MAS/Server/Mpai.Mas.Server.csproj" ;
     mkg:dependsOn <https://mpai.community/kg/software/AIF~Communication~Bout~Mpai.Aif.Bout>,
-        <https://mpai.community/kg/software/AIF~PortData~Mpai.Aif.PortData> ;
+        <https://mpai.community/kg/software/AIF~PortData~Mpai.Aif.PortData>,
+        <https://mpai.community/kg/software/Apps~Accounts~Mpai.Accounts> ;
     mkg:path "Apps/MAS/Server/Mpai.Mas.Server.csproj" ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
     mkg:title "Apps/MAS/Server" .
-
-aim:CAE-EES-V2.5 a mkg:AIM ;
-    mkg:acronym "CAE-EES-V2.5" ;
-    mkg:apiProfile "Basic" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/CAE1/V2.5/EES/EesAims.cs> ;
-    mkg:codePath "AIMs/CAE1/V2.5/EES/EesAims.cs" ;
-    mkg:description "Adds emotion to a speech segment either by modifying its prosodic features (Speech Feature Analysis 1, Prosodic Emotion Insertion) or by a neural network that produces the speech features of the emotion (Speech Feature Analysis 2, Emotion Feature Production, Neural Emotion Insertion)." ;
-    mkg:flow <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/1>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/10>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/11>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/12>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/13>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/14>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/2>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/3>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/4>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/5>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/6>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/7>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/8>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/flow/9> ;
-    mkg:ofStandard standard:CAE ;
-    mkg:port <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/MMC-EEM-V2.5/1>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/MMC-EEM-V2.5/2>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-BSO-V1.5/1>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-BSO-V1.5/2>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-BSO-V1.5/3>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-BSO-V1.5/4>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-SEL-V1.5/1>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-SEL-V1.5/2>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Input/OSD-SEL-V1.5/3>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Output/OSD-BSO-V1.5/1>,
-        <https://mpai.community/kg/aim/CAE-EES-V2.5/port/Output/OSD-BSO-V1.5/2> ;
-    mkg:schema <https://services.mpai.community/schemas/CAE1/V2.5/AIMs/EmotionEnhancedSpeech.json> ;
-    mkg:sourceAI true ;
-    mkg:subAIM aim:CAE-EFP-V2.5,
-        aim:CAE-NEI-V2.5,
-        aim:CAE-PEI-V2.5,
-        aim:CAE-SFA-V2.5,
-        aim:CAE-SFB-V2.5 ;
-    mkg:title "Emotion Enhanced Speech V2.5" ;
-    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/> ;
-    mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/> .
 
 aim:CVE-VDI-V1.0 a mkg:AIM ;
     mkg:acronym "CVE-VDI-V1.0" ;
@@ -41100,6 +40903,19 @@ datatype:AIH-ARD-V1.1 a mkg:DataType ;
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-aih/hsp/v1-1/data-types/ara-data/> .
 
+datatype:MMC-EEM-V2.5 a mkg:DataType ;
+    mkg:acronym "MMC-EEM-V2.5" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/Core/OSD/PersonalStatus.cs> ;
+    mkg:codePath "AIMs/Core/OSD/PersonalStatus.cs" ;
+    mkg:description "Emotion labels per MPAI-MMC: categories with general and specific adjectival labels, plus an optional Degree in [0,1]." ;
+    mkg:ofStandard standard:MMC ;
+    mkg:schema <https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Emotion V2.5" ;
+    mkg:uses datatype:OSD-SPT-V1.5,
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/emotion/> .
+
 datatype:OSD-BMO-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-BMO-V1.5" ;
     mkg:description "" ;
@@ -41446,6 +41262,9 @@ datatype:PGM-KUS-V1.0 a mkg:DataType ;
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-usr/> .
 
+datatype:boolean a mkg:DataType ;
+    mkg:acronym "boolean" .
+
 aim:MMC-SIR-V2.5 a mkg:AIM ;
     mkg:acronym "MMC-SIR-V2.5" ;
     mkg:apiProfile "Basic" ;
@@ -41465,22 +41284,6 @@ aim:MMC-SIR-V2.5 a mkg:AIM ;
     mkg:title "" ;
     mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/speaker-identity-recognition/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-mmc/v2-5/> .
-
-aim:PAF-EFD-V1.6 a mkg:AIM ;
-    mkg:acronym "PAF-EFD-V1.6" ;
-    mkg:apiProfile "Basic" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/PAF/V1.6/EFD/EfdAimProcessor.cs> ;
-    mkg:codePath "AIMs/PAF/V1.6/EFD/EfdAimProcessor.cs" ;
-    mkg:description "This AIM computes the Face Descriptors of an Entity from its Face Object." ;
-    mkg:ofStandard standard:PAF ;
-    mkg:port <https://mpai.community/kg/aim/PAF-EFD-V1.6/port/Input/OSD-BTO-V1.5/0>,
-        <https://mpai.community/kg/aim/PAF-EFD-V1.6/port/Input/OSD-BVO-V1.5/0>,
-        <https://mpai.community/kg/aim/PAF-EFD-V1.6/port/Output/PAF-FDO-V1.6/0> ;
-    mkg:schema <https://services.mpai.community/schemas/PAF/V1.6/AIMs/EntityFaceDescription.json> ;
-    mkg:sourceAI true ;
-    mkg:title "" ;
-    mkg:webPage <https://mpai.community/standards/mpai-paf/v1-6/ai-modules/entity-face-description/> ;
-    mkg:webSpec <https://mpai.community/standards/mpai-paf/v1-6/> .
 
 datatype:OSD-BSS-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-BSS-V1.5" ;
@@ -41527,6 +41330,23 @@ aim:OSD-MSM-V1.5 a mkg:AIM ;
     mkg:title "" ;
     mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-multiplexing/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-multiplexing/> .
+
+aim:PAF-EFD-V1.6 a mkg:AIM ;
+    mkg:acronym "PAF-EFD-V1.6" ;
+    mkg:apiProfile "Basic" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/PAF/V1.6/EFD/EfdAimProcessor.cs> ;
+    mkg:codePath "AIMs/PAF/V1.6/EFD/EfdAimProcessor.cs" ;
+    mkg:description "This AIM computes the Face Descriptors of an Entity from its Face Object." ;
+    mkg:ofStandard standard:PAF ;
+    mkg:port <https://mpai.community/kg/aim/PAF-EFD-V1.6/port/Input/OSD-BTO-V1.5/0>,
+        <https://mpai.community/kg/aim/PAF-EFD-V1.6/port/Input/OSD-BVO-V1.5/0>,
+        <https://mpai.community/kg/aim/PAF-EFD-V1.6/port/Output/PAF-FDO-V1.6/0>,
+        <https://mpai.community/kg/aim/PAF-EFD-V1.6/port/Output/boolean/0> ;
+    mkg:schema <https://services.mpai.community/schemas/PAF/V1.6/AIMs/EntityFaceDescription.json> ;
+    mkg:sourceAI true ;
+    mkg:title "" ;
+    mkg:webPage <https://mpai.community/standards/mpai-paf/v1-6/ai-modules/entity-face-description/> ;
+    mkg:webSpec <https://mpai.community/standards/mpai-paf/v1-6/> .
 
 aim:PGM-PPF-V1.0 a mkg:AIM ;
     mkg:acronym "PGM-PPF-V1.0" ;
@@ -41603,26 +41423,6 @@ datatype:OSD-BLS-V1.5 a mkg:DataType ;
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-lidar-scene-descriptors/> .
 
-<https://mpai.community/kg/software/AIF~UserAgent~Ua~Mpai.Ua> a mkg:Software ;
-    mkg:acronym "Mpai.Ua" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/Ua/Mpai.Ua.csproj> ;
-    mkg:codePath "AIF/UserAgent/Ua/Mpai.Ua.csproj" ;
-    mkg:dependsOn <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
-        <https://mpai.community/kg/software/AIF~UserAgent~Wdl~Mpai.Wdl> ;
-    mkg:path "AIF/UserAgent/Ua/Mpai.Ua.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "library" ;
-    mkg:title "AIF/UserAgent/Ua" .
-
-<https://mpai.community/kg/software/AIF~UserAgent~Wdl~Mpai.Wdl> a mkg:Software ;
-    mkg:acronym "Mpai.Wdl" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/Wdl/Mpai.Wdl.csproj> ;
-    mkg:codePath "AIF/UserAgent/Wdl/Mpai.Wdl.csproj" ;
-    mkg:path "AIF/UserAgent/Wdl/Mpai.Wdl.csproj" ;
-    mkg:repository "D:\\AI" ;
-    mkg:softwareKind "library" ;
-    mkg:title "AIF/UserAgent/Wdl" .
-
 aim:AIH-HBE-V1.1 a mkg:AIM ;
     mkg:acronym "AIH-HBE-V1.1" ;
     mkg:apiProfile "Basic" ;
@@ -41685,22 +41485,6 @@ aim:AIH-HBE-V1.1 a mkg:AIM ;
     mkg:title "Health Back End V1.1" ;
     mkg:webPage <https://mpai.community/standards/mpai-aih/hsp/v1-1/ai-modules/health-back-end/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-aih/hsp/v1-0/> .
-
-aim:MMC-ESD-V2.5 a mkg:AIM ;
-    mkg:acronym "MMC-ESD-V2.5" ;
-    mkg:apiProfile "Basic" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/MMC/V2.5/ESD/EsdAimProcessor.cs> ;
-    mkg:codePath "AIMs/MMC/V2.5/ESD/EsdAimProcessor.cs" ;
-    mkg:description "This AIM computes the Speech Descriptors of an Entity from its Speech Object." ;
-    mkg:ofStandard standard:MMC ;
-    mkg:port <https://mpai.community/kg/aim/MMC-ESD-V2.5/port/Input/OSD-BSO-V1.5/0>,
-        <https://mpai.community/kg/aim/MMC-ESD-V2.5/port/Input/OSD-BTO-V1.5/0>,
-        <https://mpai.community/kg/aim/MMC-ESD-V2.5/port/Output/MMC-SDO-V2.5/0> ;
-    mkg:schema <https://services.mpai.community/schemas/MMC/V2.5/AIMs/EntitySpeechDescription.json> ;
-    mkg:sourceAI true ;
-    mkg:title "" ;
-    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-speech-description/> ;
-    mkg:webSpec <https://mpai.community/standards/mpai-mmc/v2-5/> .
 
 aim:PGM-MIH-V1.0 a mkg:AIM ;
     mkg:acronym "PGM-MIH-V1.0" ;
@@ -41788,6 +41572,23 @@ aim:CVE-VOI-V1.0 a mkg:AIM ;
     mkg:title "" ;
     mkg:webPage <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-identification/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-identification/> .
+
+aim:MMC-ESD-V2.5 a mkg:AIM ;
+    mkg:acronym "MMC-ESD-V2.5" ;
+    mkg:apiProfile "Basic" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/MMC/V2.5/ESD/EsdAimProcessor.cs> ;
+    mkg:codePath "AIMs/MMC/V2.5/ESD/EsdAimProcessor.cs" ;
+    mkg:description "This AIM computes the Speech Descriptors of an Entity from its Speech Object." ;
+    mkg:ofStandard standard:MMC ;
+    mkg:port <https://mpai.community/kg/aim/MMC-ESD-V2.5/port/Input/OSD-BSO-V1.5/0>,
+        <https://mpai.community/kg/aim/MMC-ESD-V2.5/port/Input/OSD-BTO-V1.5/0>,
+        <https://mpai.community/kg/aim/MMC-ESD-V2.5/port/Output/MMC-SDO-V2.5/0>,
+        <https://mpai.community/kg/aim/MMC-ESD-V2.5/port/Output/boolean/0> ;
+    mkg:schema <https://services.mpai.community/schemas/MMC/V2.5/AIMs/EntitySpeechDescription.json> ;
+    mkg:sourceAI true ;
+    mkg:title "" ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/entity-speech-description/> ;
+    mkg:webSpec <https://mpai.community/standards/mpai-mmc/v2-5/> .
 
 aim:OSD-BVS-V1.5 a mkg:AIM ;
     mkg:acronym "OSD-BVS-V1.5" ;
@@ -41960,6 +41761,26 @@ datatype:PGM-KPR-V1.0 a mkg:DataType ;
         datatype:OSD-STM-V1.5,
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-prc/> .
+
+<https://mpai.community/kg/software/AIF~UserAgent~Ua~Mpai.Ua> a mkg:Software ;
+    mkg:acronym "Mpai.Ua" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/Ua/Mpai.Ua.csproj> ;
+    mkg:codePath "AIF/UserAgent/Ua/Mpai.Ua.csproj" ;
+    mkg:dependsOn <https://mpai.community/kg/software/AIF~ControllerApi~Mpai.Aif.Api>,
+        <https://mpai.community/kg/software/AIF~UserAgent~Wdl~Mpai.Wdl> ;
+    mkg:path "AIF/UserAgent/Ua/Mpai.Ua.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "library" ;
+    mkg:title "AIF/UserAgent/Ua" .
+
+<https://mpai.community/kg/software/AIF~UserAgent~Wdl~Mpai.Wdl> a mkg:Software ;
+    mkg:acronym "Mpai.Wdl" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIF/UserAgent/Wdl/Mpai.Wdl.csproj> ;
+    mkg:codePath "AIF/UserAgent/Wdl/Mpai.Wdl.csproj" ;
+    mkg:path "AIF/UserAgent/Wdl/Mpai.Wdl.csproj" ;
+    mkg:repository "D:\\AI" ;
+    mkg:softwareKind "library" ;
+    mkg:title "AIF/UserAgent/Wdl" .
 
 aim:AIH-HFE-V1.1 a mkg:AIM ;
     mkg:acronym "AIH-HFE-V1.1" ;
@@ -42428,19 +42249,6 @@ datatype:MMC-BPS-V2.5 a mkg:DataType ;
         datatype:OSD-STM-V1.5,
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/body-personal-status/> .
-
-datatype:MMC-EEM-V2.5 a mkg:DataType ;
-    mkg:acronym "MMC-EEM-V2.5" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/Core/OSD/PersonalStatus.cs> ;
-    mkg:codePath "AIMs/Core/OSD/PersonalStatus.cs" ;
-    mkg:description "Emotion labels per MPAI-MMC: categories with general and specific adjectival labels, plus an optional Degree in [0,1]." ;
-    mkg:ofStandard standard:MMC ;
-    mkg:schema <https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Emotion V2.5" ;
-    mkg:uses datatype:OSD-SPT-V1.5,
-        datatype:PTF-DEM-V1.0 ;
-    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/emotion/> .
 
 datatype:number a mkg:DataType ;
     mkg:acronym "number" .
@@ -44145,6 +43953,20 @@ aim:AIH-HDP-V1.1 a mkg:AIM ;
     mkg:webPage <https://mpai.community/standards/mpai-aih/hsp/v1-1/ai-modules/aih-data-processing/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-aih/hsp/v1-0/> .
 
+datatype:MMC-SDO-V2.5 a mkg:DataType ;
+    mkg:acronym "MMC-SDO-V2.5" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/Core/OSD/SpeechDescriptorsObject.cs> ;
+    mkg:codePath "AIMs/Core/OSD/SpeechDescriptorsObject.cs" ;
+    mkg:description "" ;
+    mkg:ofStandard standard:MMC ;
+    mkg:schema <https://services.mpai.community/schemas/MMC/V2.5/data/SpeechDescriptorsObject.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Speech Descriptors Object V2.5" ;
+    mkg:uses datatype:OSD-STM-V1.5,
+        datatype:PTF-DEM-V1.0,
+        datatype:TFA-SDQ-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-descriptors-object/> .
+
 datatype:OSD-AUO-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-AUO-V1.5" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/Core/OSD/AudioSchema.cs> ;
@@ -44396,20 +44218,6 @@ aim:MMC-ASR-V2.5 a mkg:AIM ;
     mkg:title "" ;
     mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/automatic-speech-recognition/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-mmc/v2-5/> .
-
-datatype:MMC-SDO-V2.5 a mkg:DataType ;
-    mkg:acronym "MMC-SDO-V2.5" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/Core/OSD/SpeechDescriptorsObject.cs> ;
-    mkg:codePath "AIMs/Core/OSD/SpeechDescriptorsObject.cs" ;
-    mkg:description "" ;
-    mkg:ofStandard standard:MMC ;
-    mkg:schema <https://services.mpai.community/schemas/MMC/V2.5/data/SpeechDescriptorsObject.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Speech Descriptors Object V2.5" ;
-    mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0,
-        datatype:TFA-SDQ-V1.5 ;
-    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/speech-descriptors-object/> .
 
 datatype:MMC-EST-V2.5 a mkg:DataType ;
     mkg:acronym "MMC-EST-V2.5" ;
@@ -44734,6 +44542,19 @@ standard:CAE a mkg:Standard ;
         "V2.5" ;
     mkg:webSpec <https://mpai.community/standards/mpai-cae/> .
 
+datatype:OSD-SEL-V1.5 a mkg:DataType ;
+    mkg:acronym "OSD-SEL-V1.5" ;
+    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/Core/SelectorObject.cs> ;
+    mkg:codePath "AIMs/Core/SelectorObject.cs" ;
+    mkg:description "Selector for languages, media type, and  switches." ;
+    mkg:ofStandard standard:OSD ;
+    mkg:schema <https://services.mpai.community/schemas/OSD/V1.5/data/Selector.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Selector V1.5" ;
+    mkg:uses datatype:OSD-SPT-V1.5,
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/selector/> .
+
 datatype:MMC-EPS-V2.5 a mkg:DataType ;
     mkg:acronym "MMC-EPS-V2.5" ;
     mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/Core/OSD/PersonalStatus.cs> ;
@@ -44928,19 +44749,6 @@ datatype:OSD-BVS-V1.5 a mkg:DataType ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
     mkg:title "AIF/Controller" .
-
-datatype:OSD-SEL-V1.5 a mkg:DataType ;
-    mkg:acronym "OSD-SEL-V1.5" ;
-    mkg:code <https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/Core/SelectorObject.cs> ;
-    mkg:codePath "AIMs/Core/SelectorObject.cs" ;
-    mkg:description "Selector for languages, media type, and  switches." ;
-    mkg:ofStandard standard:OSD ;
-    mkg:schema <https://services.mpai.community/schemas/OSD/V1.5/data/Selector.json> ;
-    mkg:sourceAI true ;
-    mkg:title "Selector V1.5" ;
-    mkg:uses datatype:OSD-SPT-V1.5,
-        datatype:PTF-DEM-V1.0 ;
-    mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/selector/> .
 
 datatype:OSD-BAS-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-BAS-V1.5" ;
@@ -45193,7 +45001,7 @@ standard:OSD a mkg:Standard ;
 
 datatype:PGM-DOM-V1.0 a mkg:DataType ;
     mkg:acronym "PGM-DOM-V1.0" ;
-    mkg:description "The Data Type exchanged between any AIM of the A-User and Domain Access. It has two modes, told apart by Mode: Request (RQ), that supplies the evidence and the candidate interpretations to be checked together with the operations requested, and Response (RS), that returns the outcome, the validated interpretations with updated confidences and an explanation. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. A Response carries the QueryID of its Request." ;
+    mkg:description "The Data Type exchanged between any AIM of the A-User and Domain Access. It has two modes, told apart by Mode: Request (RQ), that supplies the evidence and the candidate interpretations to be checked together with the operations requested, and Response (RS), that returns the outcome, the validated interpretations with updated confidences, an explanation and, where the domain is a space, its places. SourceAIM states which AIM or Sub-AIM sends the Request or receives the Response, and Subject which medium or User it relates to. A Response carries the QueryID of its Request." ;
     mkg:ofStandard standard:PGM ;
     mkg:schema <https://services.mpai.community/schemas/PGM1/V1.0/data/Domain.json> ;
     mkg:sourceAI true ;
@@ -45204,6 +45012,7 @@ datatype:PGM-DOM-V1.0 a mkg:DataType ;
         datatype:OSD-BVS-V1.5,
         datatype:OSD-EAD-V1.5,
         datatype:OSD-EVD-V1.5,
+        datatype:OSD-LOC-V1.5,
         datatype:OSD-OSA-V1.5,
         datatype:OSD-SLC-V1.5,
         datatype:OSD-STM-V1.5,
@@ -45219,7 +45028,8 @@ datatype:OSD-BAO-V1.5 a mkg:DataType ;
     mkg:schema <https://services.mpai.community/schemas/OSD/V1.5/data/BasicAudioObject.json> ;
     mkg:sourceAI true ;
     mkg:title "Basic Audio Object V1.5" ;
-    mkg:uses <https://mpai.community/kg/datatype/CAE3/AcousticProfile>,
+    mkg:uses datatype:CAE-MAG-V2.5,
+        <https://mpai.community/kg/datatype/CAE3/AcousticProfile>,
         datatype:OSD-IID-V1.5,
         datatype:OSD-OPV-V1.5,
         datatype:OSD-SPT-V1.5,

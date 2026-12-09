@@ -23,7 +23,7 @@
 # -Outcome <file> (N-72/N-73, 2026-12-04): when the world is up, the script writes there what Thalia shows and passes on - the address, the end, who is invited and, with -Mail file, the
 # emails composed (to, subject, text) and NOT sent: MPAI as a Service sends them from its mailbox (a conference asked from the distributed Thalia).
 param([string]$Chair = '', [string]$Guests = '', [string]$Until = '', [double]$Hours = 3, [int]$Port = 7099, [ValidateSet('tailscale', 'funnel', 'cloudflare', 'direct')][string]$Via = 'tailscale', [string]$Address = '', [int]$HttpsPort = 8088, [switch]$Visitors,
-      [string]$Group = '', [string]$When = '', [string]$Officers = '', [string]$HostName = '', [ValidateSet('ask', 'draft', 'send', 'none', 'file')][string]$Mail = 'ask', [string]$Outcome = '', [switch]$Preview, [switch]$Stay, [switch]$Written, [ValidateSet('funnel', 'none')][string]$Join = 'none', [string]$Llm = 'llama3.2:3b', [switch]$Spoken, [switch]$Fresh, [string]$Manager = '', [string]$ChairEmail = '', [string]$ChairName = '')
+      [string]$Group = '', [string]$When = '', [string]$Officers = '', [string]$HostName = '', [ValidateSet('ask', 'draft', 'send', 'none', 'file')][string]$Mail = 'ask', [string]$Outcome = '', [switch]$Preview, [switch]$Stay, [switch]$Written, [ValidateSet('funnel', 'none')][string]$Join = 'none', [string]$Llm = 'llama3.2:3b', [switch]$Spoken, [switch]$Fresh, [string]$Manager = '', [string]$ChairEmail = '', [string]$ChairName = '', [string]$Title = '')
 
 $here = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 
@@ -123,8 +123,10 @@ $officerEmails = @(($Officers -split ',') | ForEach-Object { $_.Trim() } | Where
 function Get-GuestMails($base, $joinAt = $null) {
     $own = @((Email-Of $Chair), (Email-Of $HostName), $Manager) | Where-Object { $_ }
     $link = if ($joinAt) { "$joinAt/join.html" } else { "$base/viewer/?world=1&mic=1" }
-    $ends = if ($Until) { $Until } else { (Get-Date).AddHours($Hours).ToString('HH:mm') }
-    $zone = [TimeZoneInfo]::Local.GetUtcOffset((Get-Date)); $utc = 'UTC' + $(if ($zone.Ticks -ge 0) { '+' } else { '-' }) + $zone.ToString('hh\:mm')
+    # THE TIMES ARE GIVEN IN UTC (2026-12-09, the user: the template should include the meeting title and the UTC time): from now until the end, whoever the guest is and wherever they are
+    $endAt = if ($Until) { $t = [datetime]::Today.Add([TimeSpan]::Parse($Until)); if ($t -lt (Get-Date)) { $t = $t.AddDays(1) }; $t } else { (Get-Date).AddHours($Hours) }
+    $ends = $endAt.ToUniversalTime().ToString('HH:mm') + ' UTC'; $startUtc = (Get-Date).ToUniversalTime().ToString('d MMMM yyyy, HH:mm') + ' UTC'
+    $utc = 'UTC'
     $warning = if ($Via -eq 'direct') { 'Your browser will warn that the connection is not private, because the server uses its own certificate: choose "Advanced", then continue to the site.' + [Environment]::NewLine + [Environment]::NewLine }
                elseif ($Via -eq 'tailscale') { "The MMM world is reached through Tailscale, a private network: install Tailscale (https://tailscale.com/download), sign in, and accept the invitation to MPAI's machine." + [Environment]::NewLine + [Environment]::NewLine } else { '' }
     @(foreach ($to in @($emails | Where-Object { $own -notcontains $_ })) {
@@ -133,7 +135,7 @@ function Get-GuestMails($base, $joinAt = $null) {
         $body = @"
 $(if ($first) { "Dear $first," } else { 'Hello,' })
 
-you are invited to a meeting in the MMM virtual world, open now until about $ends ($utc).
+you are invited to $(if ($Title) { "the meeting `"$Title`"" } else { 'a meeting' }) in the MMM virtual world, open from $startUtc until about $ends.
 
 The address:
 
@@ -146,7 +148,7 @@ To move, click the point you want to reach: through the MPAI doors, the meeting 
 
 $(if ($ChairName) { $ChairName } else { $HostName })
 "@
-        [pscustomobject]@{ To = $to; Name = $(if ($first) { $first } else { $to }); Subject = "MMM meeting now, until $ends"; Body = $body }
+        [pscustomobject]@{ To = $to; Name = $(if ($first) { $first } else { $to }); Subject = $(if ($Title) { "MMM meeting: $Title - $startUtc, until $ends" } else { "MMM meeting now, until $ends" }); Body = $body }
     })
 }
 
@@ -200,7 +202,11 @@ if (-not $Written) {
 Write-Host 'Compiling the server (the first time about a minute)...'
 & $dotnet build "$here\Server\Mpai.Mmm.Server.csproj" -c Release -v q -nologo -clp:ErrorsOnly
 if ($LASTEXITCODE -ne 0) { Write-Host 'The server did not compile: the errors are above.'; exit 1 }
-Start-Process -FilePath 'cmd.exe' -ArgumentList "/k `"`"$dotnet`" $($arguments -replace '^run ', 'run --no-build ')`"" -WindowStyle Normal
+if ($Stay) {      # started by Thalia (the MMM Conference): no console window for the person, and no file of the server's messages: what the world tells is for its own information sources, with their own access rights
+    Start-Process -FilePath 'cmd.exe' -ArgumentList "/c `"`"$dotnet`" $($arguments -replace '^run ', 'run --no-build ') > NUL 2>&1`"" -WindowStyle Hidden
+} else {
+    Start-Process -FilePath 'cmd.exe' -ArgumentList "/k `"`"$dotnet`" $($arguments -replace '^run ', 'run --no-build ')`"" -WindowStyle Normal
+}
 Write-Host 'The server starts...'
 $up = $false
 for ($i = 0; $i -lt 180 -and -not $up; $i++) {
@@ -330,8 +336,8 @@ elseif ($Mail -ne 'none') {
 }
 # WHAT THALIA SHOWS AND PASSES ON (-Outcome, N-72/N-73): the address, the end, the chair, the invited, and with -Mail file the emails composed.
 if ($Outcome) {
-    $ends = if ($Until) { $Until } else { (Get-Date).AddHours($Hours).ToString('HH:mm') }
-    $zone = [TimeZoneInfo]::Local.GetUtcOffset((Get-Date)); $utcText = 'UTC' + $(if ($zone.Ticks -ge 0) { '+' } else { '-' }) + $zone.ToString('hh\:mm')
+    $endAtUtc = if ($Until) { $t2 = [datetime]::Today.Add([TimeSpan]::Parse($Until)); if ($t2 -lt (Get-Date)) { $t2 = $t2.AddDays(1) }; $t2 } else { (Get-Date).AddHours($Hours) }
+    $ends = $endAtUtc.ToUniversalTime().ToString('HH:mm'); $utcText = 'UTC'      # in UTC (2026-12-09)
     $said = [ordered]@{ Address = "$base/viewer/?world=1&mic=1"; Join = $joinUrl; Until = "$ends ($utcText)"; Chair = $(if ($ChairName) { $ChairName } else { $Chair }); ChairEmail = (Email-Of $Chair)
                         Invited = @($emails); Mails = @(if ($Mail -eq 'file') { $mails | ForEach-Object { [ordered]@{ To = $_.To; Subject = $_.Subject; Body = $_.Body } } }) }
     try { [IO.File]::WriteAllText($Outcome, ($said | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding($false))) } catch { Write-Host "  The outcome could not be written ($Outcome): $($_.Exception.Message)" }

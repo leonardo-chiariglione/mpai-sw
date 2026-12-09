@@ -20,6 +20,10 @@ if (Test-Path $kept) { try { $s = Get-Content $kept -Raw -Encoding UTF8 | Conver
 if (-not $hostName) { $hostName = $chair }
 
 $arguments = @("`"$server`"", "http://127.0.0.1:$port", '--world', '--identity', '--chair', $chair, '--host', $hostName, '--manager', $manager, '--invite-emails', $manager, '--llm', 'llama3.2:3b')
+# ONLY WHAT THE APP THAT IS RUN USES (2026-12-09): THL_MMM_APP = taxi: no speech recognition (Whisper) and no summary services - the taxi rank needs neither. life or none (the conference): as before.
+# The A-Users' agents are made when a human first uses an A-User, not here (AUserAgent.cs). A world that is already up is not changed by a later App.
+$arguments += @('--hibernate-after', '10', '--idle-exit', '20')      # the A-Users of a human gone for 10 minutes hibernate; a world with nobody in it for 20 minutes ends
+if ($env:THL_MMM_APP -eq 'taxi') { $arguments += @('--no-asr', '--no-summary') }
 if ($env:THL_MMM_ALLOWED) { $arguments += @('--register-only', "`"$($env:THL_MMM_ALLOWED)`"") }
 if ($env:THL_MMM_STATE) { $arguments += @('--state', "`"$($env:THL_MMM_STATE)`"") }
 $log = if ($env:THL_MMM_STATE) { Join-Path $env:THL_MMM_STATE 'mmm-world.log' } else { Join-Path $dir 'mmm-world.log' }

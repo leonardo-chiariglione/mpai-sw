@@ -2666,3 +2666,54 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - Workflows changed (not standard): CAV-HCI.orch rewritten (the window runs it), PGM-AUA.orch (the command's words from the Command device), new Apps\MMM\LIFE\A-User\MMM-LIFE-A-User.orch, AES.orch and SRS.orch (a yes/no for a new turn), MMC-AMQ.orch and MMC-MQA.orch (the question prompt), ADT.orch (a valid Audit Request), ASM-VCI.orch (a comment).
 - Apps\ABV\VMS\app.json: "ComponentOf": "AVS" (VMS is never an App of Thalia). Still listing it: the Store shelf copy in %LOCALAPPDATA%\Thalia\Store\apps\VMS, OwnClients.cs:55-57, Store.cs:68, Test-ThaliaApps.ps1:9/20.
 - Note: the 2026-12-06 entry above says Test\App\SME has two folders; on 2026-12-07 at 01:30 the folder did not exist. It was made by the night job (copies of Apps\CAE\SME\Files, flat, with a README).
+## 2026-12-08 OSD V1.5, 3D Model Object
+
+- Schema OSD/V1.5/data/3DModelObject.json: 3DModelObjectSpaceTime now refers to SpaceTime.json (was SimpleTime.json). To upload to schemas.mpai.community.
+- Web page "MPAI-OSD V1.5 Data Types - 3D Model Object" (page 38012): row 3DModelObjectSpaceTime now says "Space-Time of this 3D Model Object." (edited 2026-12-08).
+- Rebuild the MKG for OSD V1.5.
+
+## 2026-12-08 OSD V1.5, Location Object
+
+- Schema OSD/V1.5/data/LocationObject.json: LocationObjectSpaceTime, BasicLocationSpaceTime and SubLocationSpaceTime now refer to SpaceTime.json (were SimpleTime.json); "Space/Time" written "Space-Time". To upload to schemas.mpai.community.
+- Web page "MPAI-OSD V1.5 Data Types - Location Object" (page 38080): "Space/Time" written "Space-Time" (edited 2026-12-08).
+- Rebuild the MKG for OSD V1.5.
+- Same page: header code "OSD-LCO" corrected to "OSD-LOC", as in the schema (edited 2026-12-08).
+- Web page "MPAI-OSD V1.5 Data Types - Basic Location Object": header code "OSD-BLO" corrected to "OSD-BLC", as in the schema (edited 2026-12-08).
+- Web page "MPAI-OSD V1.5 Data Types - Basic Ultrasound Object": header code "OSD-BLO" corrected to "OSD-BUO", as in the schema (edited 2026-12-08).
+
+## 2026-12-08 OSD V1.5, LocationName
+
+- 22 schemas of OSD/V1.5/data (Basic and full 3D Model, Audio, LiDAR, Location, Multimodal, Offline Map, RADAR, Speech, Text, Ultrasound, Visual Object): new optional property LocationName (string). To upload to schemas.mpai.community.
+- Web pages of the same 22 Data Types: row LocationName ADDED 2026-12-09 (N-84), after the row of the Object's identifier; checked on the 22 public pages. Identifier rows spelled unlike their schema, not changed: BasicLIDARObjectID, "BasicOffline MapObjectID", BasicObjectID (Basic Text), AudioObjectID (Basic Audio), AVObjectID (Multimodal).
+- Rebuild the MKG for OSD V1.5.
+
+- 2026-12-08: PGM-AUA V1.0 Domain (PGM1/V1.0/data/Domain.json): new Response-only element LocationObject (OSD Location Object: the places of the domain); schema to be uploaded, web page of the Data Type to correspond. Code: Space.cs; Context Description asks Domain Access for the geometry and says in the DescrMetadata of the Context Descriptors where the A-User is (no element of Context Descriptors carries this: to be decided).
+
+- 2026-12-08: after the 3DModelObject SpaceTime correction (OSD V1.5): CAV CAO, XRV Virtual Venue and XRV test data updated to Space-Time. The XRV packages in MPAIStore/Packages (release xrv-v1.0) still carry the old schema: test TheMiniShowRunsFromThePackagesTheStoreApproved fails until they are rebuilt (AIMs/Build-Packages.ps1) and released. Not done.
+
+## 2026-12-09 CAV-TEC V2.0: red text accepted at the meeting turned black (M3342 green sections 2.1 to 2.5)
+- Pages 44006 (Ego-Remote AMS Message), 47978 (Trajectory), 44004 (CAV State), 47988 (AMS Alert Message IDs), 47993 (Vehicle Types): every red span (color #ff0000) unwrapped, text unchanged (checked before and after, live pages re-read). Left red: ONE sentence on 44006, the Bout sentence (M3342 section 3, not marked green). The PTF pages 40353 and 40378 (Entitlements, section 2.4, green) were not touched: the order was "the CAV spec". The ontology (2.5) is not a page.
+- The new CAV definition (the author's wording of 2026-12-09) is already live on the Definitions page 43965 (modified 2026-12-09 15:14, black, not by me). Two terms there still say a Roadside Unit or a traffic light is NOT a CAV: "CAV-Aware" ("... without being a CAV, e.g., Roadside Units and Traffic Lights") and "Roadside Unit" ("a wireless communicating device ... providing information to CAVs"); for the author to decide. The schemas upload is the author's.
+
+## 2026-12-09 CAV-TEC V2.0 / PTF V1.0: Roadside Unit is a CAV; PTF pages black; ontologies
+- CAV-TEC V2.0 Definitions (43965): CAV-Aware loses "e.g., Roadside Units and Traffic Lights"; Roadside Unit = "A CAV located on the roadside that exchanges information with the CAVs in range." Both in RED until accepted. The CAV definition (author's wording) stays as it is (still "eg.,"). Terms still using "CAV-Aware entity" (Environment Descriptors, Remote, AMS, HCI, Traffic) unchanged: for the author to decide whether the term stays.
+- PTF pages 40353 (Instance Credential) and 40378 (Trust Anchor): Entitlements/AllowedEntitlements red turned black (M3342 2.4 green).
+- Ontologies: CAV-TEC V2.0 regenerated (CAV definition; Roadside Unit subclass of CAV; the two Entitlements as individuals of ptf:Entitlement) and chapter page 48316 updated by cell; PTF V1.0 (class Entitlement; hasEntitlement, allowsEntitlement) chapter page 48301 updated. Source sources/cav-pages.json definitions updated for the three terms. Upload set Downloads\Upload-2026-12-09 (4 ontology files); all CAV2 and PTF schemas already live and equal.
+
+## 2026-12-09 Spatial Qualifier: response to David's proposals (M3342 section 5, copy in Downloads with tracked changes)
+- Schemas changed in Services\schemas (not uploaded; set Downloads\Upload-2026-12-09b): TFA V1.5 SpatialQualifier.json (if OrientationFormat Quaternion then Quaternion.Order and Convention required; ReferenceFrame.NorthAxis; Attributes.RotationDirection BodyToFrame|FrameToBody; no default quaternion); OSD V1.5 Orientation.json (number of values follows OrientationFormat; middle angle [-90,90] for Tait-Bryan, [0,180] for XYX XZX YXY YZY ZXZ ZYZ; when the Qualifier is in the Orientation) and SpatialAttitude.json (same when the Qualifier is in the Spatial Attitude; four numbers require a Qualifier with Quaternion, Order, Convention); CAV2 Trajectory.json (SpatialQualifier required, with ReferenceFrame).
+- Pages, changes in RED: TFA Spatial Qualifier 47481, OSD Orientation 38085, OSD Spatial Attitude 36837, CAV-TEC Trajectory 47978. The default "a quaternion (w, x, y, z)" was REMOVED (not marked) from the Orientation page.
+- Tests: 19 instances (David's nine cases and variants) behave as intended; 12 AIF V3.0 Bout test-vector instances still validate. Reference software (AMS Motion Selection Planning) builds Trajectories without a Qualifier: fails the new schema, not changed. Ontologies of TFA, OSD, CAV not regenerated. M3342 in input2000 was locked by Word: the response is in a copy in Downloads.
+
+## 2026-12-09 Ontologies after the Spatial Qualifier changes
+- TFA V1.5 regenerated (Spatial Qualifier definition from the changed schema description); chapter page 48425 updated in its Spatial Qualifier cell. OSD V1.5 and CAV-TEC V2.0 regenerated: nothing changed in content (the live files are equal; cav.owl differs only in serialization order). Upload set Downloads\Upload-2026-12-09c (tfa.owl, tfa.ttl). The page sources (sources\*-pages.json) were not re-read from the web.
+
+## 2026-12-09 - shared MMM Conference component, phase 1
+- New AllApps\MMM\Conference (Mpai.Mmm.Conference): IConferenceService (Start/List/Status/Stop, conference ids, kind mmm|abv), ScriptConferenceService (runs Run-Meeting.ps1 -Stay; one MMM conference at a time, graphics card limit). Tests in Conference\Tests (fake script, 12 checks pass). Not yet used by the desktop Thalia or Thalia-web (phases 2-3). Design: Downloads\Design - shared MMM Conference component (9 December).md
+
+## 2026-12-09 - shared MMM Conference component, phases 2 and 3; related changes
+- Phase 2: the desktop Thalia (AllApps\THL\Core) creates, lists and stops the conference through the component (card = status of the conference id; /api/service/conference uses it); its old conference code removed (MeetingArgs, the TEC entry in OwnClients.cs, the outcome file). Tests grew to 18 checks (desk tests included).
+- Phase 3: MPAI as a Service (Apps\MAS\Server\ComponentConferenceDesk.cs, Service Program.cs, MasServerConfig RepositoryRoot) creates the conference through the same component when Run-Meeting.ps1 is under the repository root, else the old loopback to the desktop Thalia. Tested live on Thalia-web with the desktop Thalia stopped: created (about 30 s), running with the guest address, ended from the page, port 7099 closed. Written/spoken Secretary and the mailed invitation were not tried in this test.
+- The conference world now starts hidden with its output discarded (Run-Meeting.ps1 -Stay); the component judges it ended after four missed probes.
+- Launcher (AllApps\THL\Core\wwwroot\launcher.html): every password field has a "Show the password" tick.
+- Open for the standard side: M3356 (input2000) records the discussion on MMM information sources and rights (Shared Storage rules, public/private spaces, MM-Capture, Activity Data, Events as components of Activity Data). Nothing built for it; no ad hoc server log.

@@ -94,6 +94,7 @@ public sealed class ConferenceRelay(IConferenceDesk desk, IMailSender mail, bool
                 ["ChairEmail"] = session.Email,                                  // the session's, never the request's
                 ["ChairName"] = new string(Text("Name", 80).Where(c => char.IsLetter(c) || c is ' ' or '-' or '\'' or '.').ToArray()).Trim(),
                 ["Guests"] = Text("Guests", 2000),
+                ["Title"] = Text("Title", 100),
                 ["Hours"] = Text("Hours", 5),
                 ["Mode"] = Text("Mode", 10),
                 ["Via"] = Text("Via", 12),

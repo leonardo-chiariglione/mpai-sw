@@ -1,0 +1,9 @@
+﻿{
+    "ready s":  14.1,
+    "workflow started":  true,
+    "round 1 accepted s":  10.4,
+    "round 1 door open s":  17.8,
+    "new scene":  "00:19:19 M-Instance: New scene: the door closed, the Personae at their places; the A-User Module started again: OK",
+    "round 2 accepted s":  7.3,
+    "outcome":  "FAIL: timed out waiting for: round 2 door opens"
+}

@@ -4,6 +4,17 @@
   "type":                      "object",
   "additionalProperties":      false,
   "required":                  [ "Header", "ObjectSpatialAttitudeID", "Position", "Orientation" ],
+  "allOf":                   [ { "if":   { "required": [ "SpatialQualifier" ], "properties": { "Orientation": { "not": { "required": [ "SpatialQualifier" ] } }, "SpatialQualifier": { "required": [ "Formats" ], "properties": { "Formats": { "required": [ "OrientationFormat" ], "properties": { "OrientationFormat": { "const": "Quaternion" } } } } } } },
+                                 "then": { "properties": { "Orientation": { "properties": { "Orientation": { "minItems": 4, "maxItems": 4 } } } } } },
+                               { "if":   { "required": [ "SpatialQualifier" ], "properties": { "Orientation": { "not": { "required": [ "SpatialQualifier" ] } }, "SpatialQualifier": { "required": [ "Formats" ], "properties": { "Formats": { "required": [ "OrientationFormat" ], "properties": { "OrientationFormat": { "const": "EulerAngles" } } } } } } },
+                                 "then": { "properties": { "Orientation": { "properties": { "Orientation": { "minItems": 3, "maxItems": 3 } } } } } },
+                               { "if":   { "required": [ "SpatialQualifier" ], "properties": { "Orientation": { "not": { "required": [ "SpatialQualifier" ] } }, "SpatialQualifier": { "required": [ "Attributes" ], "properties": { "Attributes": { "required": [ "Euler" ], "properties": { "Euler": { "required": [ "Order" ], "properties": { "Order": { "enum": [ "XYX", "XZX", "YXY", "YZY", "ZXZ", "ZYZ" ] } } } } } } } } },
+                                 "then": { "properties": { "Orientation": { "properties": { "Orientation": { "if": { "minItems": 3, "maxItems": 3 }, "then": { "prefixItems": [ true, { "minimum": 0, "maximum": 180 }, true ] } } } } } } },
+                               { "if":   { "properties": { "Orientation": { "not": { "required": [ "SpatialQualifier" ] } } }, "not": { "required": [ "SpatialQualifier" ], "properties": { "SpatialQualifier": { "required": [ "Attributes" ], "properties": { "Attributes": { "required": [ "Euler" ], "properties": { "Euler": { "required": [ "Order" ], "properties": { "Order": { "enum": [ "XYX", "XZX", "YXY", "YZY", "ZXZ", "ZYZ" ] } } } } } } } } } },
+                                 "then": { "properties": { "Orientation": { "properties": { "Orientation": { "if": { "minItems": 3, "maxItems": 3 }, "then": { "prefixItems": [ true, { "minimum": -90, "maximum": 90 }, true ] } } } } } } },
+                               { "if":   { "properties": { "Orientation": { "properties": { "Orientation": { "minItems": 4, "maxItems": 4 } } } } },
+                                 "then": { "anyOf": [ { "required": [ "SpatialQualifier" ], "properties": { "SpatialQualifier": { "required": [ "Formats", "Attributes" ], "properties": { "Formats": { "required": [ "OrientationFormat" ], "properties": { "OrientationFormat": { "const": "Quaternion" } } } } } } },
+                                                      { "properties": { "Orientation": { "required": [ "SpatialQualifier" ], "properties": { "SpatialQualifier": { "required": [ "Formats", "Attributes" ], "properties": { "Formats": { "required": [ "OrientationFormat" ], "properties": { "OrientationFormat": { "const": "Quaternion" } } } } } } } } } ] } } ],
   "properties":                {
 
     "Header":                  { "type": "string", "const": "OSD-OSA-V1.5", "description": "Spatial Attitude Header – Standard OSD-OSA-Vx.y" },
@@ -24,7 +35,7 @@
 
     "Orientation":             { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Orientation.json", "description": "Orientation of the Object as specified by the Orientation Data Type." },
 
-    "SpatialQualifier":        { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the conventions by which the Position and the Orientation of this Spatial Attitude are to be read." },
+    "SpatialQualifier":        { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the conventions by which the Position and the Orientation of this Spatial Attitude are to be read. An Orientation of four numbers requires one (here or in the Orientation) with the OrientationFormat Quaternion and the Order and the Convention of the Quaternion. A Qualifier of the Orientation overrides this one." },
 
     "DataXMData":              { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                  "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Spatial Attitude instance in a trusted data exchange context." },

@@ -8,6 +8,7 @@
     "MInstanceID":                  { "type": "string" },
     "UEnvironmentID":               { "type": "string" },
     "BasicAudioObjectID":           { "type": "string" },
+    "LocationName":                 { "type": "string", "description": "Name, as a person says it, of the Location where this Basic Audio Object is (e.g., living room)." },
     "BasicAudioObjectTime":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "ParentObjects":                { "type": "array", "items": { "type": "object", "properties": {

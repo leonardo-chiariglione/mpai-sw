@@ -442,7 +442,8 @@ registerProcessor('mpai-p16',P);`;
         };
       });
     }
-    return { unlock, captureSpeech, abandon: () => { if (capture) capture.abandon(); }, ignoreUntil: t => { deaf = t; } };
+    return { unlock, captureSpeech, abandon: () => { if (capture) capture.abandon(); }, ignoreUntil: t => { deaf = t; },
+      close: () => { if (capture) capture.abandon(); if (mic?.getTracks) mic.getTracks().forEach(t => t.stop()); mic = null; ring.length = 0; } };
   }
 
   // THE CAMERA: a face, from one frame, as JPEG, base64; null when there is none. The browser asks the person for the camera the first time; a request nobody answers must not hold the

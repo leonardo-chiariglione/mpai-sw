@@ -78,7 +78,7 @@ public sealed class MmmVenue : IDevice
             if (placed) return;
             foreach (var (id, intensity) in items)
             {
-                var model = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = instance, ["3DModelObjectID"] = id, ["3DModelObjectSpaceTime"] = Simple(id + "-st", 0) };
+                var model = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = instance, ["3DModelObjectID"] = id, ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["Time"] = Simple(id + "-st", 0) } };
                 var rs = await venue.PerformAsync("MM-Add", new Complements { Nil = id, At = stage, With = [model] });
                 if (rs.Http != 200) { Say($"MM-Add {id} at {stage}: {rs.Http} {rs.Response.PaStatus.Code} {rs.Response.PaStatus.Detail}"); continue; }
                 await LightAsync(id, intensity, "FFFFFF");
@@ -268,7 +268,7 @@ public sealed class MmmVenue : IDevice
             content["3DModelObjects"] = new JsonArray(persons.Select(p => (JsonNode)new JsonObject
             {
                 ["3DModelObjectTime"] = Simple(p.Id + "-t", now),
-                ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = instance, ["3DModelObjectID"] = p.Id, ["3DModelObjectSpaceTime"] = Simple(p.Id + "-st", now) }
+                ["3DModelObject"] = new JsonObject { ["Header"] = "OSD-3DO-V1.5", ["MInstanceID"] = instance, ["3DModelObjectID"] = p.Id, ["3DModelObjectSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["Time"] = Simple(p.Id + "-st", now) } }
             }).ToArray());
             content["MoCapObjects"] = new JsonArray(persons.Select(p =>
             {

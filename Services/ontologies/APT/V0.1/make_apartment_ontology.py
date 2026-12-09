@@ -1,0 +1,100 @@
+r"""A small ontology of a visit to an apartment (night request N-82, 2026-12-08; M3349 "Teaching A-Users through dialogue", Phase 1). A draft for the trial: not published, not part of a standard.
+
+One list gives the three files, so that they say the same thing: apartment.ttl (Turtle), apartment.owl (RDF/XML) and apartment.vocabulary.json, which the software of My MMM Life reads to
+translate a correction into statements, to check them (known terms, known relations, the right kind of term at each end) and to say them back. It describes an apartment in general; the
+particular apartment comes from the world.
+
+A statement is (term, relation, term). The terms are classes that are also used as individuals (OWL 2 punning).
+
+    python Services/ontologies/APT/V0.1/make_apartment_ontology.py
+"""
+import json, os
+import rdflib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = 'https://ontologies.mpai.community/APT/V0.1/apartment#'
+
+# ---- the kinds of terms and the terms: (id, parent, the words for it)
+KINDS = ['Place', 'Thing', 'Role', 'Activity']
+TERMS = [
+    ('Outside', 'Place', 'outside the apartment'), ('Inside', 'Place', 'inside the apartment'),
+    ('Doorstep', 'Outside', 'on the doorstep, outside the front door'), ('EntranceHall', 'Inside', 'in the entrance hall'),
+    ('LivingRoom', 'Inside', 'in the living room'), ('Kitchen', 'Inside', 'in the kitchen'), ('Bedroom', 'Inside', 'in the bedroom'), ('Bathroom', 'Inside', 'in the bathroom'),
+    ('FrontDoor', 'Thing', 'the front door'), ('InnerDoor', 'Thing', 'an inner door'), ('Doorbell', 'Thing', 'the doorbell'), ('Sofa', 'Thing', 'the sofa'),
+    ('Chair', 'Thing', 'a chair'), ('Table', 'Thing', 'the table'),
+    ('Resident', 'Role', 'the resident'), ('Guest', 'Role', 'a guest'), ('Visitor', 'Role', 'a visitor'),
+    ('Visit', 'Activity', 'a visit'), ('Arriving', 'Activity', 'arriving'), ('Ringing', 'Activity', 'ringing the bell'), ('Knocking', 'Activity', 'knocking'),
+    ('GoingToTheDoor', 'Activity', 'going to the door'), ('OpeningTheDoor', 'Activity', 'opening the front door'), ('Greeting', 'Activity', 'greeting'),
+    ('InvitingIn', 'Activity', 'inviting in'), ('ComingIn', 'Activity', 'coming in'), ('ClosingTheDoor', 'Activity', 'closing the front door'),
+    ('OfferingASeat', 'Activity', 'offering a seat'), ('Sitting', 'Activity', 'sitting down'), ('TakingLeave', 'Activity', 'taking leave'),
+]
+
+# ---- the relations: (id, kind of the subject, kind of the object, how a statement is said)
+RELATIONS = [
+    ('isAt', 'Thing', 'Place', '{s} is {o}'),
+    ('isNotAt', 'Thing', 'Place', '{s} is not to be found {o}'),
+    ('heardAt', 'Thing', 'Place', '{s} is heard {o}'),
+    ('usedFor', 'Thing', 'Activity', '{s} is used for {o}'),
+    ('doneFrom', 'Activity', 'Place', '{s} is done {o}'),
+    ('doneBy', 'Activity', 'Role', '{s} is done by {o}'),
+    ('followedBy', 'Activity', 'Activity', 'after {s} comes {o}'),
+    ('waitsAt', 'Role', 'Place', '{s} waits {o}'),
+    ('doesNotEnter', 'Role', 'Place', '{s} does not go {o} uninvited'),
+    ('shouldDo', 'Role', 'Activity', '{s} should see to {o}'),
+    ('shouldNotDo', 'Role', 'Activity', '{s} should refrain from {o}'),
+]
+
+# ---- what is known of an apartment in general
+STATEMENTS = [
+    ('Doorstep', 'partOf', 'Outside'), ('EntranceHall', 'partOf', 'Inside'), ('LivingRoom', 'partOf', 'Inside'), ('Kitchen', 'partOf', 'Inside'),
+    ('Bedroom', 'partOf', 'Inside'), ('Bathroom', 'partOf', 'Inside'),
+    ('FrontDoor', 'isAt', 'EntranceHall'), ('FrontDoor', 'isAt', 'Doorstep'), ('InnerDoor', 'isAt', 'Inside'),
+    ('Doorbell', 'isAt', 'Doorstep'), ('Doorbell', 'isNotAt', 'Inside'), ('Doorbell', 'heardAt', 'Inside'), ('Doorbell', 'usedFor', 'Ringing'),
+    ('Sofa', 'isAt', 'LivingRoom'), ('Sofa', 'usedFor', 'Sitting'), ('Chair', 'usedFor', 'Sitting'), ('Table', 'isAt', 'LivingRoom'),
+    ('Ringing', 'doneFrom', 'Doorstep'), ('Knocking', 'doneFrom', 'Doorstep'), ('Ringing', 'doneBy', 'Visitor'), ('Knocking', 'doneBy', 'Visitor'),
+    ('GoingToTheDoor', 'doneBy', 'Resident'), ('OpeningTheDoor', 'doneBy', 'Resident'), ('OpeningTheDoor', 'doneFrom', 'EntranceHall'),
+    ('InvitingIn', 'doneBy', 'Resident'), ('ClosingTheDoor', 'doneBy', 'Resident'), ('OfferingASeat', 'doneBy', 'Resident'), ('ComingIn', 'doneBy', 'Guest'),
+    ('Arriving', 'followedBy', 'Ringing'), ('Ringing', 'followedBy', 'GoingToTheDoor'), ('GoingToTheDoor', 'followedBy', 'OpeningTheDoor'),
+    ('OpeningTheDoor', 'followedBy', 'Greeting'), ('Greeting', 'followedBy', 'InvitingIn'), ('InvitingIn', 'followedBy', 'ComingIn'),
+    ('ComingIn', 'followedBy', 'ClosingTheDoor'), ('ClosingTheDoor', 'followedBy', 'OfferingASeat'),
+    ('Visitor', 'waitsAt', 'Doorstep'), ('Visitor', 'doesNotEnter', 'Inside'), ('Visitor', 'shouldDo', 'Ringing'),
+    ('Resident', 'shouldDo', 'Greeting'), ('Resident', 'shouldDo', 'ClosingTheDoor'), ('Guest', 'shouldDo', 'TakingLeave'),
+]
+
+
+def write():
+    q = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"@en'
+    words = {i: w for i, _, w in TERMS}
+    out = ['@prefix apt: <%s> .' % BASE, '@prefix owl: <http://www.w3.org/2002/07/owl#> .', '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .',
+           '@prefix dcterms: <http://purl.org/dc/terms/> .', '',
+           '<%s> a owl:Ontology ; rdfs:label "A visit to an apartment"@en ; owl:versionInfo "0.1" ;' % BASE[:-1],
+           '    rdfs:comment "A draft for the trial of M3349, Phase 1: not published, not part of a standard."@en .', '']
+    out += ['apt:%s a owl:Class ; rdfs:label "%s"@en .' % (k, k) for k in KINDS]
+    out += ['apt:%s a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:%s ; rdfs:label %s .' % (i, p, q(w)) for i, p, w in TERMS]
+    out += ['', 'apt:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .']
+    out += ['apt:%s a owl:ObjectProperty ; rdfs:domain apt:%s ; rdfs:range apt:%s ; rdfs:label %s .' % (r, d, g, q(t.format(s='X', o='Y'))) for r, d, g, t in RELATIONS]
+    out += [''] + ['apt:%s apt:%s apt:%s .' % s for s in STATEMENTS]
+    text = '\n'.join(out) + '\n'
+
+    parents = {i: p for i, p, _ in TERMS}
+    def kind(i):
+        while i not in KINDS: i = parents[i]
+        return i
+    known = {r: (d, g) for r, d, g, _ in RELATIONS}
+    for s, r, o in STATEMENTS:
+        assert s in parents and o in parents, (s, r, o)
+        if r != 'partOf': assert (kind(s), kind(o)) == known[r], (s, r, o)
+
+    graph = rdflib.Graph().parse(data=text, format='turtle')
+    put = lambda name, what: open(os.path.join(HERE, name), 'w', encoding='utf-8', newline='\n').write(what)
+    put('apartment.ttl', text)
+    put('apartment.owl', graph.serialize(format='pretty-xml'))
+    put('apartment.vocabulary.json', json.dumps({
+        'Ontology': BASE,
+        'Terms': [{'Id': i, 'Kind': kind(i), 'Words': w} for i, _, w in TERMS],
+        'Relations': [{'Id': r, 'Subject': d, 'Object': g, 'Said': t} for r, d, g, t in RELATIONS],
+        'Statements': [list(s) for s in STATEMENTS]}, indent=1) + '\n')
+    print(len(TERMS), 'terms,', len(RELATIONS), 'relations,', len(STATEMENTS), 'statements,', len(graph), 'triples')
+
+
+write()

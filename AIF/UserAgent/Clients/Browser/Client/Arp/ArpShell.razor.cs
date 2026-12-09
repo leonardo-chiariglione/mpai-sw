@@ -41,6 +41,15 @@ public partial class ArpShell : ComponentBase
     private string said = "Listen to a tape, then press Preserve the tape. It takes about half a minute.";
     private bool busy;
 
+    // THALIA'S PANE (2026-12-07): what the App says is The Response; My Command is answered, though this App is worked with its buttons
+    private DotNetObjectReference<ArpShell>? pane;
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first) await Js.InvokeVoidAsync("rca.paneListen", pane = DotNetObjectReference.Create(this));
+        await Js.InvokeVoidAsync("rca.paneWords", "", said, false, false, false);
+    }
+    [JSInvokable] public void PaneCommand(string words) { said = "This App takes no commands: listen to a tape and press the buttons."; StateHasChanged(); }
+
     protected override async Task OnInitializedAsync()
     {
         try

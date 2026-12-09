@@ -11,6 +11,7 @@
     "MInstanceID":                            { "type": "string", "description": "Identifier of the M-Instance (Virtual Space) where this LiDAR Object is or is intended to be located." },
     "UEnvironmentID":                         { "type": "string", "description": "Identifier of the U-Environment (Real Space) where this LiDAR Object is or is intended to be located." },
     "LiDARObjectID":                          { "type": "string", "description": "Unique identifier of this LiDAR Object." },
+    "LocationName":                           { "type": "string", "description": "Name, as a person says it, of the Location where this LiDAR Object is (e.g., living room)." },
     "LiDARObjectTime":                        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Time this LiDAR Object was produced." },
 
     "LiDARObjectSpaceTime":                   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "Space/Time where/when this LiDAR Object is located." },

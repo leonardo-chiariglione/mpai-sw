@@ -23,7 +23,7 @@
       "Header": "OSD-3DO-V1.5",
       "MInstanceID": "MI1",
       "3DModelObjectID": "VLamp1",
-      "3DModelObjectSpaceTime": {
+      "3DModelObjectSpaceTime": { "Header": "OSD-SPT-V1.5", "Time": {
         "Header": "OSD-STM-V1.5",
         "SimpleTimeID": "vlamp1-st",
         "SimpleTimeData": [
@@ -37,7 +37,7 @@
             "TimeUnit": "01"
           }
         ]
-      }
+      } }
     }
   ]
 }

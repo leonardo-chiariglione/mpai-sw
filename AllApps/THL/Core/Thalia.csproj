@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Apps\MAS\Server\Mpai.Mas.Server.csproj" />
+    <ProjectReference Include="..\..\MMM\Conference\Mpai.Mmm.Conference.csproj" />
   </ItemGroup>
 
   <ItemGroup>

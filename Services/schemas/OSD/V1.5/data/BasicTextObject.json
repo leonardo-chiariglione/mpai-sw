@@ -10,6 +10,7 @@
     "MInstanceID":              { "type": "string" },
     "UEnvironmentID":           { "type": "string" },
     "BasicTextObjectID":        { "type": "string" },
+    "LocationName":             { "type": "string", "description": "Name, as a person says it, of the Location where this Basic Text Object is (e.g., living room)." },
     "BasicTextObjectSpaceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "BasicTextData":            { "type": "array", "minItems": 0, "items": { "oneOf": [

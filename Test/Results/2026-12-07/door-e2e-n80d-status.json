@@ -1,0 +1,136 @@
+﻿{
+    "error":  "OK",
+    "aims":  [
+                 {
+                     "aim":  "1PGM-AUC-V1.0-I01",
+                     "status":  "Alive",
+                     "reason":  "",
+                     "reports":  [
+
+                                 ]
+                 },
+                 {
+                     "aim":  "1PGM-AUF-V1.0-I01",
+                     "status":  "Alive",
+                     "reason":  "",
+                     "reports":  [
+
+                                 ]
+                 },
+                 {
+                     "aim":  "1PGM-BKN-V1.0-I01",
+                     "status":  "Alive",
+                     "reason":  "",
+                     "reports":  [
+
+                                 ]
+                 },
+                 {
+                     "aim":  "1PGM-CXT-V1.0-I01",
+                     "status":  "Alive",
+                     "reason":  "",
+                     "reports":  [
+
+                                 ]
+                 },
+                 {
+                     "aim":  "1PGM-DAC-V1.0-I01",
+                     "status":  "Alive",
+                     "reason":  "",
+                     "reports":  [
+
+                                 ]
+                 },
+                 {
+                     "aim":  "1PGM-PAL-V1.0-I01",
+                     "status":  "Alive",
+                     "reason":  "",
+                     "reports":  [
+
+                                 ]
+                 },
+                 {
+                     "aim":  "1PGM-PRC-V1.0-I01",
+                     "status":  "Alive",
+                     "reason":  "",
+                     "reports":  [
+
+                                 ]
+                 },
+                 {
+                     "aim":  "1PGM-USR-V1.0-I01",
+                     "status":  "Alive",
+                     "reason":  "",
+                     "reports":  [
+
+                                 ]
+                 }
+             ],
+    "auc":  {
+                "requested":  [
+                                  "MM-Animate",
+                                  "MM-Animate",
+                                  "Property Change",
+                                  "MM-Animate"
+                              ],
+                "pending":  null,
+                "outcome":  "done",
+                "speech":  true,
+                "trace":  [
+                              "concluded: actions True, words after them True",
+                              "Process Actions done: Basic Knowledge asked for what comes after them",
+                              "concluded: actions False, words after them False",
+                              "concluded: actions True, words after them True"
+                          ]
+            },
+    "auf":  {
+                "trace":  [
+                              "formed frs-047b47063685: speech \"All right: when someone rings, I will open the door and say welcome.\", actions formed",
+                              "formed frs-46115dcb99f5: speech \"\", actions formed",
+                              "formed frs-412cb52e3541: speech \"Welcome!\", actions formed",
+                              "formed frs-7eee7d8ac224: speech \"All right: when someone rings, I will open the door and say welcome.\", actions formed",
+                              "formed frs-8f8b34b7ad77: speech \"\", actions formed"
+                          ]
+            },
+    "made":  [
+                 "1PGM-AUC-V1.0-I01",
+                 "1PGM-AUF-V1.0-I01",
+                 "1PGM-BKN-V1.0-I01",
+                 "1PGM-CXT-V1.0-I01",
+                 "1PGM-DAC-V1.0-I01",
+                 "1PGM-PAL-V1.0-I01",
+                 "1PGM-PRC-V1.0-I01",
+                 "1PGM-USR-V1.0-I01"
+             ],
+    "channels":  [
+                     "1PGM-AUC-V1.0-I01.PGM-HCM-V1.0#1 (Controller) wrote 2; (boundary).PGM-HCM-V1.0#1: taken 2, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.MMM-ACT-V2.2#1 (Controller) wrote 0; (boundary).MMM-ACT-V2.2#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.MMM-PAC-V2.2#1 (Controller) wrote 0; (boundary).MMM-PAC-V2.2#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "(boundary).PGM-HCM-V1.0#1 (Controller) wrote 1; 1PGM-AUC-V1.0-I01.PGM-HCM-V1.0#1: taken 1, dropped 0, discarded 0, pending 0",
+                     "(boundary).MMM-PAC-V2.2#1 (Controller) wrote 0; 1PGM-AUC-V1.0-I01.MMM-PAC-V2.2#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "1PGM-CXT-V1.0-I01.PGM-UCC-V1.0#1 (Controller) wrote 2; 1PGM-AUC-V1.0-I01.PGM-UCC-V1.0#1: taken 2, dropped 0, discarded 0, pending 0",
+                     "1PGM-PRC-V1.0-I01.PGM-UCR-V1.0#1 (Controller) wrote 1; 1PGM-AUC-V1.0-I01.PGM-UCR-V1.0#1: taken 1, dropped 0, discarded 0, pending 0",
+                     "1PGM-BKN-V1.0-I01.PGM-UCK-V1.0#1 (Controller) wrote 2; 1PGM-AUC-V1.0-I01.PGM-UCK-V1.0#1: taken 2, dropped 0, discarded 0, pending 0",
+                     "1PGM-DAC-V1.0-I01.PGM-UCD-V1.0#1 (Controller) wrote 0; 1PGM-AUC-V1.0-I01.PGM-UCD-V1.0#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "1PGM-USR-V1.0-I01.PGM-UCU-V1.0#1 (Controller) wrote 0; 1PGM-AUC-V1.0-I01.PGM-UCU-V1.0#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "1PGM-PAL-V1.0-I01.PGM-UCP-V1.0#1 (Controller) wrote 0; 1PGM-AUC-V1.0-I01.PGM-UCP-V1.0#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUF-V1.0-I01.PGM-UCF-V1.0#1 (Controller) wrote 2; 1PGM-AUC-V1.0-I01.PGM-UCF-V1.0#1: taken 2, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.PGM-UCC-V1.0#1 (Controller) wrote 2; 1PGM-CXT-V1.0-I01.PGM-UCC-V1.0#1: taken 2, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.PGM-UCR-V1.0#1 (Controller) wrote 1; 1PGM-PRC-V1.0-I01.PGM-UCR-V1.0#1: taken 1, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.PGM-UCK-V1.0#1 (Controller) wrote 2; 1PGM-BKN-V1.0-I01.PGM-UCK-V1.0#1: taken 2, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.PGM-UCD-V1.0#1 (Controller) wrote 0; 1PGM-DAC-V1.0-I01.PGM-UCD-V1.0#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.PGM-UCU-V1.0#1 (Controller) wrote 0; 1PGM-USR-V1.0-I01.PGM-UCU-V1.0#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.PGM-UCP-V1.0#1 (Controller) wrote 0; 1PGM-PAL-V1.0-I01.PGM-UCP-V1.0#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.PGM-UCF-V1.0#1 (Controller) wrote 2; 1PGM-AUF-V1.0-I01.PGM-UCF-V1.0#1: taken 2, dropped 0, discarded 0, pending 0",
+                     "1PGM-BKN-V1.0-I01.PGM-FRS-V1.0#1 (Controller) wrote 2; 1PGM-AUF-V1.0-I01.PGM-FRS-V1.0#1: taken 2, dropped 0, discarded 0, pending 0",
+                     "1PGM-PAL-V1.0-I01.MMC-EST-V2.5#1 (Controller) wrote 1; 1PGM-AUF-V1.0-I01.MMC-EST-V2.5#1: taken 1, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUF-V1.0-I01.PAF-PAV-V1.6#1 (Controller) wrote 2; 1PGM-AUC-V1.0-I01.PAF-PAV-V1.6#1: taken 2, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUF-V1.0-I01.MMM-PAT-V2.2#1 (Controller) wrote 1; 1PGM-AUC-V1.0-I01.MMM-PAT-V2.2#1: taken 1, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.PGM-UCS-V1.0#1 (Controller) wrote 0; (boundary).PGM-UCS-V1.0#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "(boundary).PGM-UCS-V1.0#1 (Controller) wrote 0; 1PGM-AUC-V1.0-I01.PGM-UCS-V1.0#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "(boundary).OSD-B3O-V1.5#1 (Controller) wrote 0; 1PGM-AUF-V1.0-I01.OSD-B3O-V1.5#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "(boundary).AIP-MLO-V1.0#1 (Controller) wrote 0; 1PGM-AUF-V1.0-I01.AIP-MLO-V1.0#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "1PGM-AUC-V1.0-I01.PAF-PAV-V1.6#1 (Controller) wrote 0; (boundary).PAF-PAV-V1.6#1: taken 0, dropped 0, discarded 0, pending 0",
+                     "(boundary).OSD-IID-V1.5#1 (Controller) wrote 0; 1PGM-AUF-V1.0-I01.OSD-IID-V1.5#1: taken 0, dropped 0, discarded 0, pending 0"
+                 ]
+}

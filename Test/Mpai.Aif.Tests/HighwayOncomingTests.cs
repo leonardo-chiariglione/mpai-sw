@@ -46,7 +46,7 @@ public sealed class RemoteCav
             points.Add(new JsonObject { ["ExpectedSpaceTime"] = EssJson.SpaceTime($"{id}-{k}-ST", ms + k * 100, point) });
             s += speed * 0.1;
         }
-        return new JsonObject { ["Header"] = "CAV-TRJ-V2.0", ["TrajectoryID"] = id, ["TrajectoryTime"] = EssJson.SimpleTime(id + "-T", ms), ["Trajectory"] = points };
+        return new JsonObject { ["Header"] = "CAV-TRJ-V2.0", ["TrajectoryID"] = id, ["TrajectoryTime"] = EssJson.SimpleTime(id + "-T", ms), ["Trajectory"] = points, ["SpatialQualifier"] = EssJson.EnuQualifier("the origin of the Offline Map of the CAV") };
     }
 }
 

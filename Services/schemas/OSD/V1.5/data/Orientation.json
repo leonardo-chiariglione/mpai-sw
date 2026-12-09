@@ -4,6 +4,14 @@
   "type":                     "object",
   "additionalProperties":     false,
   "required":                 [ "Header", "OrientationID", "Orientation" ],
+  "allOf":                    [ { "if":   { "required": [ "SpatialQualifier" ], "properties": { "SpatialQualifier": { "required": [ "Formats" ], "properties": { "Formats": { "required": [ "OrientationFormat" ], "properties": { "OrientationFormat": { "const": "Quaternion" } } } } } } },
+                                  "then": { "properties": { "Orientation": { "minItems": 4, "maxItems": 4 } } } },
+                                { "if":   { "required": [ "SpatialQualifier" ], "properties": { "SpatialQualifier": { "required": [ "Formats" ], "properties": { "Formats": { "required": [ "OrientationFormat" ], "properties": { "OrientationFormat": { "const": "EulerAngles" } } } } } } },
+                                  "then": { "properties": { "Orientation": { "minItems": 3, "maxItems": 3 } } } },
+                                { "if":   { "required": [ "SpatialQualifier" ], "properties": { "SpatialQualifier": { "required": [ "Attributes" ], "properties": { "Attributes": { "required": [ "Euler" ], "properties": { "Euler": { "required": [ "Order" ], "properties": { "Order": { "enum": [ "XYX", "XZX", "YXY", "YZY", "ZXZ", "ZYZ" ] } } } } } } } } },
+                                  "then": { "properties": { "Orientation": { "if": { "minItems": 3, "maxItems": 3 }, "then": { "prefixItems": [ true, { "minimum": 0, "maximum": 180 }, true ] } } } } },
+                                { "if":   { "required": [ "SpatialQualifier" ], "properties": { "SpatialQualifier": { "not": { "required": [ "Attributes" ], "properties": { "Attributes": { "required": [ "Euler" ], "properties": { "Euler": { "required": [ "Order" ], "properties": { "Order": { "enum": [ "XYX", "XZX", "YXY", "YZY", "ZXZ", "ZYZ" ] } } } } } } } } } },
+                                  "then": { "properties": { "Orientation": { "if": { "minItems": 3, "maxItems": 3 }, "then": { "prefixItems": [ true, { "minimum": -90, "maximum": 90 }, true ] } } } } } ],
   "properties":               {
 
     "Header":                 { "type": "string", "const": "OSD-OOR-V1.5", "description": "Orientation Header – Standard OSD-OOR-Vx.y" },
@@ -21,10 +29,10 @@
     "Orientation":            { "type": "array", "oneOf": [
                                 { "minItems": 3, "maxItems": 3, "prefixItems": [
                                   { "type": "number", "exclusiveMinimum": -180, "maximum": 180, "description": "α: by default (ISO 8855) the yaw, about Z, in degrees." },
-                                  { "type": "number", "minimum":          -90,  "maximum":  90, "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees." },
+                                  { "type": "number", "minimum":          -90,  "maximum": 180, "description": "β: by default (ISO 8855) the pitch, about Y′, in degrees, in [−90, 90]. For an order with the same axis first and last (XYX, XZX, YXY, YZY, ZXZ, ZYZ) the Qualifier states, the middle angle is in [0, 180]." },
                                   { "type": "number", "exclusiveMinimum": -180, "maximum": 180, "description": "γ: by default (ISO 8855) the roll, about X″, in degrees." } ] },
                                 { "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": -1, "maximum": 1 } } ],
-                                "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, α and γ in (−180, 180], β in [−90, 90]; a quaternion is (w, x, y, z) with w ≥ 0. The Spatial Qualifier of the data that carry it states another representation, order or convention." },
+                                "description": "The Object's orientation: three Euler angles (α, β, γ) or a unit quaternion of four numbers. By default (ISO 8855) the angles are degrees, intrinsic rotations first α about Z (yaw), then β about Y′ (pitch), then γ about X″ (roll), positive by the right-hand rule, α and γ in (−180, 180], β in [−90, 90]; a quaternion has unit length and w ≥ 0, and an Orientation of four numbers requires a Spatial Qualifier that states the Order and the Convention of the quaternion: there is no default for them. The Spatial Qualifier of the data that carry it states another representation, order or convention. The number of the values agrees with the OrientationFormat of a Qualifier carried by this Orientation (three: EulerAngles; four: Quaternion). The range of β is checked here when the Qualifier is in this Orientation; when it is in the Spatial Attitude that carries it, it is checked there." },
     "OrientAccuracy":         { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" },
                                 "description": "Estimated accuracy of each Euler angle (α, β, γ) in Orientation (degrees)." },
     "OrientVelocity":         { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" },

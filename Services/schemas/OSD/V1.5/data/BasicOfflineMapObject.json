@@ -10,6 +10,7 @@
     "MInstanceID":                    { "type": "string" },
     "UEnvironmentID":                 { "type": "string" },
     "BasicOfflineMapObjectID":        { "type": "string" },
+    "LocationName":                   { "type": "string", "description": "Name, as a person says it, of the Location where this Basic Offline Map Object is (e.g., living room)." },
     "BasicOfflineMapObjectTime":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "ParentObjects":                  { "type": "array", "minItems": 0, "items": { "type": "object", "required": ["ParentObjectID"], "additionalProperties": false, "properties": {

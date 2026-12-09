@@ -226,7 +226,7 @@ public partial class MainWindow : Window
             var quiet = TakeQuiet(heard);
             lock (_owed) _owed.Enqueue(quiet);
             if (quiet) return Task.CompletedTask;
-            Dispatcher.Invoke(() => { HeardText.Text = heard; AnswerText.Text = ""; });
+            Dispatcher.Invoke(() => { InputBox.Text = heard; AnswerText.Text = ""; });
             SetStatus("Thinking...");
             return Task.CompletedTask;
         }));
@@ -593,9 +593,8 @@ public partial class MainWindow : Window
         if (words.Length == 0) return;
         if (_naming is null) { if (_typed.Count == 0 || _typed[^1] != words) _typed.Add(words); if (_typed.Count > 20) _typed.RemoveAt(0); _recalled = _typed.Count; }
         // N-68 (2026-12-03): after a command the box is empty and keeps the focus, so that the next one is typed at once; Up brings a command back to correct it (the last 20).
-        InputBox.Clear(); InputBox.Focus();
+        InputBox.Focus(); InputBox.SelectAll();      // it stays shown, selected: typing replaces it
         if (_naming is { } naming) { naming.TrySetResult(words); return; }       // the name of a sound, not a command
-        HeardText.Text = words;
         if (System.Text.RegularExpressions.Regex.IsMatch(words.ToLowerInvariant().TrimEnd('.', '!'), @"^(?:please )?(?:close|hide|remove)(?: the)? (?:acoustic )?(?:profile|properties|panel|room acoustics)(?: panel| window)?$"))
         { _panel?.Hide(); AnswerText.Text = "Done: the acoustic properties are closed."; Interlocked.Increment(ref _answers); return; }
         if (TryOutputWords(words)) { Interlocked.Increment(ref _answers); return; }                                        // the sound output is the User Agent's: it does not go to the Module
@@ -1037,7 +1036,7 @@ public partial class MainWindow : Window
         VoiceModeButton.Content = voice ? "Voice on" : "Voice off"; TextModeButton.Content = text ? "Text on" : "Text off";
         _textOnly = text;
         if (text) Silence();
-        InputBox.IsEnabled = text || _naming is not null;          // Text: typing works from the start, before the Module is ready (what is typed waits and is answered when it is); a name asked for is always typed
+        InputBox.IsEnabled = true;          // with Voice too: what was understood can be changed and sent again; before the Module is ready what is typed waits
         MicButton.IsChecked = voice; SetMicrophone(voice);
         if (text && InputBox.IsEnabled) InputBox.Focus();
         WarmUpIfVoice();
@@ -1451,7 +1450,7 @@ public partial class MainWindow : Window
                 var timeout = _answers == before;
                 await Task.Delay(1500);
                 { var quiet = System.Diagnostics.Stopwatch.StartNew(); while (DateTime.UtcNow - _lastSceneAt < TimeSpan.FromSeconds(1.5) && quiet.Elapsed < TimeSpan.FromSeconds(10)) await Task.Delay(100); }   // the scene settles: a command brings several scenes
-                var heard = Shown(() => HeardText.Text); var answer = Shown(() => AnswerText.Text); var status = Shown(() => StatusText.Text);
+                var heard = Shown(() => InputBox.Text); var answer = Shown(() => AnswerText.Text); var status = Shown(() => StatusText.Text);
                 dump.AppendLine("  HEARD:  " + heard.Replace("\n", " ")).AppendLine("  ANSWER: " + answer.Replace("\n", " ")).AppendLine("  STATUS: " + status).AppendLine("  SCENE:  " + _sceneDescription).AppendLine($"  ({waited.Elapsed.TotalSeconds:0.0} s)");
                 if (spokenWanted == "spoken") { var s = System.Diagnostics.Stopwatch.StartNew(); while (_spoken == spokenBefore && s.Elapsed < TimeSpan.FromSeconds(45)) await Task.Delay(100); }
                 else if (spokenWanted == "silent") await Task.Delay(3000);

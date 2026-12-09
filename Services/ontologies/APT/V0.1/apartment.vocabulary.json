@@ -1,0 +1,435 @@
+{
+ "Ontology": "https://ontologies.mpai.community/APT/V0.1/apartment#",
+ "Terms": [
+  {
+   "Id": "Outside",
+   "Kind": "Place",
+   "Words": "outside the apartment"
+  },
+  {
+   "Id": "Inside",
+   "Kind": "Place",
+   "Words": "inside the apartment"
+  },
+  {
+   "Id": "Doorstep",
+   "Kind": "Place",
+   "Words": "on the doorstep, outside the front door"
+  },
+  {
+   "Id": "EntranceHall",
+   "Kind": "Place",
+   "Words": "in the entrance hall"
+  },
+  {
+   "Id": "LivingRoom",
+   "Kind": "Place",
+   "Words": "in the living room"
+  },
+  {
+   "Id": "Kitchen",
+   "Kind": "Place",
+   "Words": "in the kitchen"
+  },
+  {
+   "Id": "Bedroom",
+   "Kind": "Place",
+   "Words": "in the bedroom"
+  },
+  {
+   "Id": "Bathroom",
+   "Kind": "Place",
+   "Words": "in the bathroom"
+  },
+  {
+   "Id": "FrontDoor",
+   "Kind": "Thing",
+   "Words": "the front door"
+  },
+  {
+   "Id": "InnerDoor",
+   "Kind": "Thing",
+   "Words": "an inner door"
+  },
+  {
+   "Id": "Doorbell",
+   "Kind": "Thing",
+   "Words": "the doorbell"
+  },
+  {
+   "Id": "Sofa",
+   "Kind": "Thing",
+   "Words": "the sofa"
+  },
+  {
+   "Id": "Chair",
+   "Kind": "Thing",
+   "Words": "a chair"
+  },
+  {
+   "Id": "Table",
+   "Kind": "Thing",
+   "Words": "the table"
+  },
+  {
+   "Id": "Resident",
+   "Kind": "Role",
+   "Words": "the resident"
+  },
+  {
+   "Id": "Guest",
+   "Kind": "Role",
+   "Words": "a guest"
+  },
+  {
+   "Id": "Visitor",
+   "Kind": "Role",
+   "Words": "a visitor"
+  },
+  {
+   "Id": "Visit",
+   "Kind": "Activity",
+   "Words": "a visit"
+  },
+  {
+   "Id": "Arriving",
+   "Kind": "Activity",
+   "Words": "arriving"
+  },
+  {
+   "Id": "Ringing",
+   "Kind": "Activity",
+   "Words": "ringing the bell"
+  },
+  {
+   "Id": "Knocking",
+   "Kind": "Activity",
+   "Words": "knocking"
+  },
+  {
+   "Id": "GoingToTheDoor",
+   "Kind": "Activity",
+   "Words": "going to the door"
+  },
+  {
+   "Id": "OpeningTheDoor",
+   "Kind": "Activity",
+   "Words": "opening the front door"
+  },
+  {
+   "Id": "Greeting",
+   "Kind": "Activity",
+   "Words": "greeting"
+  },
+  {
+   "Id": "InvitingIn",
+   "Kind": "Activity",
+   "Words": "inviting in"
+  },
+  {
+   "Id": "ComingIn",
+   "Kind": "Activity",
+   "Words": "coming in"
+  },
+  {
+   "Id": "ClosingTheDoor",
+   "Kind": "Activity",
+   "Words": "closing the front door"
+  },
+  {
+   "Id": "OfferingASeat",
+   "Kind": "Activity",
+   "Words": "offering a seat"
+  },
+  {
+   "Id": "Sitting",
+   "Kind": "Activity",
+   "Words": "sitting down"
+  },
+  {
+   "Id": "TakingLeave",
+   "Kind": "Activity",
+   "Words": "taking leave"
+  }
+ ],
+ "Relations": [
+  {
+   "Id": "isAt",
+   "Subject": "Thing",
+   "Object": "Place",
+   "Said": "{s} is {o}"
+  },
+  {
+   "Id": "isNotAt",
+   "Subject": "Thing",
+   "Object": "Place",
+   "Said": "{s} is not to be found {o}"
+  },
+  {
+   "Id": "heardAt",
+   "Subject": "Thing",
+   "Object": "Place",
+   "Said": "{s} is heard {o}"
+  },
+  {
+   "Id": "usedFor",
+   "Subject": "Thing",
+   "Object": "Activity",
+   "Said": "{s} is used for {o}"
+  },
+  {
+   "Id": "doneFrom",
+   "Subject": "Activity",
+   "Object": "Place",
+   "Said": "{s} is done {o}"
+  },
+  {
+   "Id": "doneBy",
+   "Subject": "Activity",
+   "Object": "Role",
+   "Said": "{s} is done by {o}"
+  },
+  {
+   "Id": "followedBy",
+   "Subject": "Activity",
+   "Object": "Activity",
+   "Said": "after {s} comes {o}"
+  },
+  {
+   "Id": "waitsAt",
+   "Subject": "Role",
+   "Object": "Place",
+   "Said": "{s} waits {o}"
+  },
+  {
+   "Id": "doesNotEnter",
+   "Subject": "Role",
+   "Object": "Place",
+   "Said": "{s} does not go {o} uninvited"
+  },
+  {
+   "Id": "shouldDo",
+   "Subject": "Role",
+   "Object": "Activity",
+   "Said": "{s} should see to {o}"
+  },
+  {
+   "Id": "shouldNotDo",
+   "Subject": "Role",
+   "Object": "Activity",
+   "Said": "{s} should refrain from {o}"
+  }
+ ],
+ "Statements": [
+  [
+   "Doorstep",
+   "partOf",
+   "Outside"
+  ],
+  [
+   "EntranceHall",
+   "partOf",
+   "Inside"
+  ],
+  [
+   "LivingRoom",
+   "partOf",
+   "Inside"
+  ],
+  [
+   "Kitchen",
+   "partOf",
+   "Inside"
+  ],
+  [
+   "Bedroom",
+   "partOf",
+   "Inside"
+  ],
+  [
+   "Bathroom",
+   "partOf",
+   "Inside"
+  ],
+  [
+   "FrontDoor",
+   "isAt",
+   "EntranceHall"
+  ],
+  [
+   "FrontDoor",
+   "isAt",
+   "Doorstep"
+  ],
+  [
+   "InnerDoor",
+   "isAt",
+   "Inside"
+  ],
+  [
+   "Doorbell",
+   "isAt",
+   "Doorstep"
+  ],
+  [
+   "Doorbell",
+   "isNotAt",
+   "Inside"
+  ],
+  [
+   "Doorbell",
+   "heardAt",
+   "Inside"
+  ],
+  [
+   "Doorbell",
+   "usedFor",
+   "Ringing"
+  ],
+  [
+   "Sofa",
+   "isAt",
+   "LivingRoom"
+  ],
+  [
+   "Sofa",
+   "usedFor",
+   "Sitting"
+  ],
+  [
+   "Chair",
+   "usedFor",
+   "Sitting"
+  ],
+  [
+   "Table",
+   "isAt",
+   "LivingRoom"
+  ],
+  [
+   "Ringing",
+   "doneFrom",
+   "Doorstep"
+  ],
+  [
+   "Knocking",
+   "doneFrom",
+   "Doorstep"
+  ],
+  [
+   "Ringing",
+   "doneBy",
+   "Visitor"
+  ],
+  [
+   "Knocking",
+   "doneBy",
+   "Visitor"
+  ],
+  [
+   "GoingToTheDoor",
+   "doneBy",
+   "Resident"
+  ],
+  [
+   "OpeningTheDoor",
+   "doneBy",
+   "Resident"
+  ],
+  [
+   "OpeningTheDoor",
+   "doneFrom",
+   "EntranceHall"
+  ],
+  [
+   "InvitingIn",
+   "doneBy",
+   "Resident"
+  ],
+  [
+   "ClosingTheDoor",
+   "doneBy",
+   "Resident"
+  ],
+  [
+   "OfferingASeat",
+   "doneBy",
+   "Resident"
+  ],
+  [
+   "ComingIn",
+   "doneBy",
+   "Guest"
+  ],
+  [
+   "Arriving",
+   "followedBy",
+   "Ringing"
+  ],
+  [
+   "Ringing",
+   "followedBy",
+   "GoingToTheDoor"
+  ],
+  [
+   "GoingToTheDoor",
+   "followedBy",
+   "OpeningTheDoor"
+  ],
+  [
+   "OpeningTheDoor",
+   "followedBy",
+   "Greeting"
+  ],
+  [
+   "Greeting",
+   "followedBy",
+   "InvitingIn"
+  ],
+  [
+   "InvitingIn",
+   "followedBy",
+   "ComingIn"
+  ],
+  [
+   "ComingIn",
+   "followedBy",
+   "ClosingTheDoor"
+  ],
+  [
+   "ClosingTheDoor",
+   "followedBy",
+   "OfferingASeat"
+  ],
+  [
+   "Visitor",
+   "waitsAt",
+   "Doorstep"
+  ],
+  [
+   "Visitor",
+   "doesNotEnter",
+   "Inside"
+  ],
+  [
+   "Visitor",
+   "shouldDo",
+   "Ringing"
+  ],
+  [
+   "Resident",
+   "shouldDo",
+   "Greeting"
+  ],
+  [
+   "Resident",
+   "shouldDo",
+   "ClosingTheDoor"
+  ],
+  [
+   "Guest",
+   "shouldDo",
+   "TakingLeave"
+  ]
+ ]
+}

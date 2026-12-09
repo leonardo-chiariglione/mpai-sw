@@ -23,7 +23,7 @@
       "Header": "OSD-3DO-V1.5",
       "MInstanceID": "Square",
       "3DModelObjectID": "Sky",
-      "3DModelObjectSpaceTime": {
+      "3DModelObjectSpaceTime": { "Header": "OSD-SPT-V1.5", "Time": {
         "Header": "OSD-STM-V1.5",
         "SimpleTimeID": "Sky-st",
         "SimpleTimeData": [
@@ -37,13 +37,13 @@
             "TimeUnit": "01"
           }
         ]
-      }
+      } }
     },
     {
       "Header": "OSD-3DO-V1.5",
       "MInstanceID": "Square",
       "3DModelObjectID": "VLamp1",
-      "3DModelObjectSpaceTime": {
+      "3DModelObjectSpaceTime": { "Header": "OSD-SPT-V1.5", "Time": {
         "Header": "OSD-STM-V1.5",
         "SimpleTimeID": "VLamp1-st",
         "SimpleTimeData": [
@@ -57,13 +57,13 @@
             "TimeUnit": "01"
           }
         ]
-      }
+      } }
     },
     {
       "Header": "OSD-3DO-V1.5",
       "MInstanceID": "Square",
       "3DModelObjectID": "Portal",
-      "3DModelObjectSpaceTime": {
+      "3DModelObjectSpaceTime": { "Header": "OSD-SPT-V1.5", "Time": {
         "Header": "OSD-STM-V1.5",
         "SimpleTimeID": "Portal-st",
         "SimpleTimeData": [
@@ -77,13 +77,13 @@
             "TimeUnit": "01"
           }
         ]
-      }
+      } }
     },
     {
       "Header": "OSD-3DO-V1.5",
       "MInstanceID": "Square",
       "3DModelObjectID": "Fireflies",
-      "3DModelObjectSpaceTime": {
+      "3DModelObjectSpaceTime": { "Header": "OSD-SPT-V1.5", "Time": {
         "Header": "OSD-STM-V1.5",
         "SimpleTimeID": "Fireflies-st",
         "SimpleTimeData": [
@@ -97,13 +97,13 @@
             "TimeUnit": "01"
           }
         ]
-      }
+      } }
     },
     {
       "Header": "OSD-3DO-V1.5",
       "MInstanceID": "Square",
       "3DModelObjectID": "Fireworks",
-      "3DModelObjectSpaceTime": {
+      "3DModelObjectSpaceTime": { "Header": "OSD-SPT-V1.5", "Time": {
         "Header": "OSD-STM-V1.5",
         "SimpleTimeID": "Fireworks-st",
         "SimpleTimeData": [
@@ -117,13 +117,13 @@
             "TimeUnit": "01"
           }
         ]
-      }
+      } }
     },
     {
       "Header": "OSD-3DO-V1.5",
       "MInstanceID": "Square",
       "3DModelObjectID": "ApplauseSpeaker",
-      "3DModelObjectSpaceTime": {
+      "3DModelObjectSpaceTime": { "Header": "OSD-SPT-V1.5", "Time": {
         "Header": "OSD-STM-V1.5",
         "SimpleTimeID": "ApplauseSpeaker-st",
         "SimpleTimeData": [
@@ -137,7 +137,7 @@
             "TimeUnit": "01"
           }
         ]
-      }
+      } }
     }
   ]
 }
