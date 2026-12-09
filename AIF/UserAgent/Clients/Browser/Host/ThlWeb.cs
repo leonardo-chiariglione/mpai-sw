@@ -608,6 +608,13 @@ static class ThlWeb
             if (r.Status != 200 || (string?)(r.Body as JsonObject)?["Url"] is not { } url)
                 return Results.Json(new { ok = false, needsName = (bool?)(r.Body as JsonObject)?["NeedsName"] == true, text = Said(r, "The MMM did not let you in.") });
             if (go is "taxi" or "life") url = url.Replace("&mic=1", "&mic=1&go=" + go);
+            // A PERSON AT THIS MACHINE (the page opened from localhost) enters the world on this machine, not by the public name the Service gives to people outside (2026-12-09, the user)
+            if (ctx.Connection.RemoteIpAddress is { } from && System.Net.IPAddress.IsLoopback(from) && ctx.Request.Host.Host is "localhost" or "127.0.0.1" or "[::1]"
+                && Uri.TryCreate(url, UriKind.Absolute, out var given2))
+            {
+                var worldPort = int.TryParse(Environment.GetEnvironmentVariable("THL_MMM_PORT"), out var wp) ? wp : 7099;
+                url = $"http://127.0.0.1:{worldPort}{given2.PathAndQuery}{given2.Fragment}";
+            }
             return Results.Json(new { ok = true, url });
         });
 

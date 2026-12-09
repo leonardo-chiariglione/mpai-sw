@@ -752,6 +752,8 @@ public sealed class MInstance
                 if (!Catalogue.Contains(pick)) return Fail(422, service, "FaultyPA", $"{pick} is not in the catalogue of Personae: a Persona is chosen from it, not brought");
                 if (PersonaTaken(pick)) return Fail(409, service, "Clash", $"{pick} was chosen by another human");
             }
+        foreach (var p in profile["PersonalProfile"]?["Processes"]?.AsArray() ?? [])
+            if (p?["Name"]?.GetValue<string>() is { } nm && NameProblem(nm) is { } bad) return Fail(422, service, "FaultyPA", bad);
         // the level the Users will have: the Manager's, whatever was ticked, for the Account with the Manager's email
         var asked = IsManagerEmail(profile["PersonalProfile"]?["Data"]?[0]?["Email"]?.GetValue<string>()) ? Manager
                   : profile["PersonalProfile"]?["AccountLevel"]?.GetValue<string>();
@@ -783,6 +785,7 @@ public sealed class MInstance
                 if (processes.ContainsKey(u)) return Fail(409, service, "Clash", $"Process {u} exists already");
                 var proc = new Process { ID = u, Kind = "User", HumanID = human, Token = NewToken(), Autonomous = chosen.Values.Any(m => ForAUsers(NameOfModel(m))) };
                 processes[u] = proc; tokens[u] = proc.Token!; users.Add(u);
+                if (!proc.Autonomous && p?["Name"]?.GetValue<string>()?.Trim() is { Length: > 0 } hname) hNames[human] = hname;
                 if (level is not null) accountLevels[u] = level;
                 foreach (var pid in personae)
                 {
@@ -1680,7 +1683,7 @@ public sealed class MInstance
             foreach (var id in items.Values.Where(i => i.Holder is { } o && owners.Contains(o)).Select(i => i.ID).ToList()) items.Remove(id);
             foreach (var o in owners) { processes.Remove(o); accountLevels.Remove(o); holdings.Remove(o); inboxes.Remove(o); }
             if (visitorEmail is not null) Shared?.ForgetUnverified(visitorEmail);
-            credentials.Remove(human); devices.Remove(human); officerRequests.Remove(human); aUserNever.Remove(human);
+            credentials.Remove(human); devices.Remove(human); officerRequests.Remove(human); aUserNever.Remove(human); hNames.Remove(human);
             return true;
         }
     }
@@ -1701,6 +1704,8 @@ public sealed class MInstance
         public bool Told { get; set; }                        // the person has been shown the outcome
     }
     private readonly Dictionary<string, OfficerRequest> officerRequests = new(StringComparer.Ordinal);
+    // THE NAME OF A PERSON'S H-USER (2026-12-09, the user): chosen at registration with its Persona, as the A-Users are named; kept by human, private to the person
+    private readonly Dictionary<string, string> hNames = new(StringComparer.Ordinal);
     private readonly HashSet<string> aUserNever = new(StringComparer.Ordinal);       // the humans who said Never to an A-User: never is never (2026-11-27)
 
     public void RequestOfficer(string human)
@@ -1733,6 +1738,21 @@ public sealed class MInstance
         }
     }
     public void OfficerAnswerSeen(string user) { lock (gate) if (processes.GetValueOrDefault(user)?.HumanID is { } h && officerRequests.TryGetValue(h, out var r) && r.Status != "Pending") r.Told = true; }
+    // A name of a User of a person: one word of letters, with a capital first (Anna, Leo, Leonardo)
+    public static string? NameProblem(string name) => System.Text.RegularExpressions.Regex.IsMatch(name.Trim(), @"^[A-Z][a-zA-Z]{1,19}$") ? null : "a name is one word of letters, with a capital first: Anna, Leo";
+    // The H-User's name of the person: for an Account that was registered before names were asked, and to change it; refused if one of its A-Users has it
+    public string? NameHUser(string user, string name)
+    {
+        name = name.Trim();
+        if (NameProblem(name) is { } bad) return bad;
+        lock (gate)
+        {
+            if (processes.GetValueOrDefault(user) is not { Autonomous: false, HumanID: { } human }) return "only the H-User of a person has this name";
+            if (processes.Values.Any(q => q.Kind == "User" && q.HumanID == human && q.Autonomous && q.ID.StartsWith(name + "-", StringComparison.OrdinalIgnoreCase)))
+                return $"{name} is the name of one of your A-Users: choose another";
+            hNames[human] = name; return null;
+        }
+    }
     public void NeverAUser(string user) { lock (gate) if (processes.GetValueOrDefault(user)?.HumanID is { } h) aUserNever.Add(h); }
     public bool IsManager(string user) { lock (gate) return accountLevels.GetValueOrDefault(user) == Manager; }
     // WHO ACTS ON THE MPAI BUILDING SERVICE (2026-11-27): the Manager's H-User - the User the Manager drives - not its A-User (the Manager Console).
@@ -1791,6 +1811,7 @@ public sealed class MInstance
             }
             // THE OTHER USER OF THE SAME HUMAN (2026-11-27): the client of the H-User is told of the A-User (and the other way round), with its Persona and where it stands.
             if (p.Autonomous) info["Autonomous"] = true;
+            if (!p.Autonomous && p.HumanID is { } nh && hNames.TryGetValue(nh, out var hn)) info["HUserName"] = hn;
             if (p.HumanID is { } hid && aUserNever.Contains(hid)) info["AUserNever"] = true;
             if (p.HumanID is { } rid && officerRequests.TryGetValue(rid, out var orq) && (orq.Status == "Pending" || !orq.Told))
                 info["OfficerRequest"] = new JsonObject { ["Status"] = orq.Status, ["Reason"] = orq.Reason, ["Asked"] = orq.Asked };
@@ -1854,6 +1875,7 @@ public sealed class MInstance
                 ["Devices"] = System.Text.Json.JsonSerializer.SerializeToNode(devices),
                 ["OfficerRequests"] = System.Text.Json.JsonSerializer.SerializeToNode(officerRequests.Values.ToList()),
                 ["AUserNever"] = new JsonArray(aUserNever.Select(h => (JsonNode)JsonValue.Create(h)!).ToArray()),
+                ["HNames"] = System.Text.Json.JsonSerializer.SerializeToNode(hNames),
                 ["Activity"] = System.Text.Json.JsonSerializer.SerializeToNode(activity.Skip(Math.Max(0, activity.Count - KeptActivity)).ToList())
             };
         }
@@ -1891,6 +1913,7 @@ public sealed class MInstance
             foreach (var (k, v) in state["Devices"]?.Deserialize<Dictionary<string, List<LinkedDevice>>>() ?? []) devices[k] = v;
             foreach (var r in state["OfficerRequests"]?.Deserialize<List<OfficerRequest>>() ?? []) officerRequests[r.Human] = r;
             foreach (var h in state["AUserNever"] as JsonArray ?? []) if ((string?)h is { } hn) aUserNever.Add(hn);
+            foreach (var (k, v) in state["HNames"]?.Deserialize<Dictionary<string, string>>() ?? []) hNames[k] = v;
             activity.InsertRange(0, state["Activity"]?.Deserialize<List<Activity>>() ?? []);
             return $"{users} Users, {restored} Items and {holdings.Count} holdings of Rights of the run that closed at {(string?)state["Saved"]}";
         }

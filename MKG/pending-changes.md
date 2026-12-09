@@ -2717,3 +2717,7 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - The conference world now starts hidden with its output discarded (Run-Meeting.ps1 -Stay); the component judges it ended after four missed probes.
 - Launcher (AllApps\THL\Core\wwwroot\launcher.html): every password field has a "Show the password" tick.
 - Open for the standard side: M3356 (input2000) records the discussion on MMM information sources and rights (Shared Storage rules, public/private spaces, MM-Capture, Activity Data, Events as components of Activity Data). Nothing built for it; no ad hoc server log.
+
+## 2026-12-09 - the H-User is named at registration (MMM)
+- Registration (the Persona choice of the H-User, or of a Visitor) now asks the name of the H-User beside its Persona, as the A-Users are named: one word of letters, capital first. The name goes in the Personal Profile process entry (Name), is kept with the Account (saved state HNames), shown in the user info (HUserName) and in the commands panel. An Account registered before is asked once at the next entry (POST /viewer/huser/name). Refused if it is the name of one of its A-Users. Test: MmmAccountsTests.TheHUserIsNamedAtRegistrationAndTheNameIsKept.
+- The taxi entry no longer moves the Persona out of a building (the world keeps where it was); the taxi door is outlined (rear and front, kerb side) in the viewer. A localhost page enters the world at 127.0.0.1:7099, not by the public name (ThlWeb.cs). The standard side (MMM-TEC) says nothing yet on naming the H-User.

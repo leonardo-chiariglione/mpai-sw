@@ -281,6 +281,14 @@ public static class MmmServer
         app.MapGet("/api/v3.0/register/options", (HttpContext ctx) => Results.Json(m.AccountLevels.Where(l => l.Id != "Officer" || MayBeOfficer(ctx) || m.RequireCredentials).Select(l => new { id = l.Id, name = l.Name, description = l.Description, price = 0 })));
         app.MapGet("/api/v3.0/register/personae", () => Results.Json(m.AvailableCatalogueEntries()));      // the Personae nobody has chosen
         // THE PERSON'S ANSWERS (2026-11-27): Never to an A-User; the outcome of its Officer request seen.
+        // the name of the person's H-User (2026-12-09): {"Name": "Leonardo"}; refused with the reason
+        app.MapPost("/viewer/huser/name", async (HttpContext ctx) =>
+        {
+            if (Caller(ctx) is not { } u) return Results.Unauthorized();
+            var given = await System.Text.Json.Nodes.JsonNode.ParseAsync(ctx.Request.Body) as System.Text.Json.Nodes.JsonObject;
+            var why = m.NameHUser(u, (string?)given?["Name"] ?? "");
+            return why is null ? Results.Ok() : Results.Json(new { error = why }, statusCode: 422);
+        });
         app.MapPost("/viewer/auser/never", (HttpContext ctx) => { if (Caller(ctx) is not { } u) return Results.Unauthorized(); m.NeverAUser(u); return Results.Ok(); });
         app.MapPost("/viewer/officer/seen", (HttpContext ctx) => { if (Caller(ctx) is not { } u) return Results.Unauthorized(); m.OfficerAnswerSeen(u); return Results.Ok(); });
         // THE MANAGER CONSOLE (2026-11-27): the Officer requests, for the MMM Manager only; Approve, or Refuse with a reason.

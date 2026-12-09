@@ -275,16 +275,26 @@ async function objectOf(t) {
 
 // THE DOOR OF A TAXI (2026-11-28): the rear door on the right, the kerb side - the taxi's Item Property OpenState. Open, the leaf swings out on its front hinge and the opening shows;
 // closed, the body of the model is the door. In the frame of the model (it faces +z; its right side is -x; the rear door from z = -0.34 to -1.30).
-const doorParts = { leaf: new THREE.MeshStandardMaterial({ color: 0xf2c230, roughness: 0.5 }), glass: new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.2 }), hole: new THREE.MeshBasicMaterial({ color: 0x0b0b0d }) };
+const doorParts = { leaf: new THREE.MeshStandardMaterial({ color: 0xf2c230, roughness: 0.5 }), glass: new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.2 }), hole: new THREE.MeshBasicMaterial({ color: 0x0b0b0d }), seam: new THREE.MeshBasicMaterial({ color: 0x2b2b2e }) };
 function taxiDoor(g, open) {
   let d = g.userData.door;
   if (!d) {
     d = new THREE.Group(); const hinge = new THREE.Group(); hinge.position.set(-0.9, 0, -0.34); d.add(hinge);
-    const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.65, 0.96), doorParts.leaf); leaf.position.set(-0.025, 0.675, -0.48); hinge.add(leaf);
-    const glass = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.46, 0.86), doorParts.glass); glass.position.set(-0.025, 1.23, -0.45); hinge.add(glass);
-    const hole = new THREE.Mesh(new THREE.BoxGeometry(0.02, 1.1, 0.92), doorParts.hole); hole.position.set(-0.905, 0.92, -0.82); d.add(hole);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.66, 0.77), doorParts.leaf); leaf.position.set(-0.025, 0.73, -0.385); hinge.add(leaf);
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.40, 0.69), doorParts.glass); glass.position.set(-0.025, 1.29, -0.385); hinge.add(glass);
+    const hole = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.66, 0.74), doorParts.hole); hole.position.set(-0.905, 0.73, -0.725); d.add(hole);
     d.userData.hinge = hinge; g.add(d); g.userData.door = d;
+    // THE OUTLINE OF THE DOOR (2026-12-09, the user: a line on the taxi to show its door): closed, a thin dark line round the rear door on the kerb side, and its handle
+    const seam = new THREE.Group(), line = (w, h, d2, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d2), doorParts.seam); m.position.set(x, y, z); seam.add(m); };
+    // measured on the model: the body's side is at x = -0.9 from y 0.30 to 1.00 (under the cabin): the door is outlined on it, up to the top of the body
+    // the user drew the two doors of this side on a picture of the taxi (2026-12-09, measured on it): from y 0.40 up to the capote (1.06); the rear door from z -1.11 to -0.34 (the one that opens),
+    // the front door from z -0.34 to 0.52; the handle of the rear door at z -0.485, y 0.87
+    line(0.02, 0.02, 1.63, -0.91, 0.40, -0.295); line(0.02, 0.02, 1.63, -0.91, 1.06, -0.295);        // under and over both doors
+    for (const z of [-1.11, -0.34, 0.52]) line(0.02, 0.66, 0.02, -0.91, 0.73, z);                    // their edges
+    line(0.04, 0.03, 0.2, -0.92, 0.87, -0.485);                                                       // the handle of the rear door
+    g.add(seam); g.userData.seam = seam;
   }
+  if (g.userData.seam) g.userData.seam.visible = !open;
   d.visible = open; d.userData.hinge.rotation.y = open ? 70 * Math.PI / 180 : 0;
 }
 
@@ -607,6 +617,10 @@ async function registrationOptions() {
 // kind 'H': the Persona of the H-User, which the human drives (any Persona but the A-Users'); kind 'A': the Persona of the A-User, which the human commands with words and which
 // acts with autonomy - one of the military Personae, so that everybody sees it is an A-User (2026-11-27). The A-User may be deployed later: 'Not now' gives no choice.
 // kind 'V': the H-User of a Visitor, its only User, with one of the Visitors' (sports) Personae, so that everybody sees it is a Visitor (2026-11-27).
+// THE NAME OF THE H-USER (2026-12-09, the user): chosen with its Persona at registration - as the A-Users are named - and kept with the Account; naming is the person's own business.
+// What was chosen with the Persona goes with the registration (profileOf); an Account that has no name yet is asked for it once (askHName).
+let pendingHName = '';
+const hNameOk = (v, taken = []) => /^[A-Z][a-zA-Z]{1,19}$/.test(v) && !taken.some(n => n.toLowerCase() === v.toLowerCase());
 async function choosePersona(kind = 'H', title = null) {
   if (new URLSearchParams(location.search).has('persona') || new URLSearchParams(location.search).has('nochoice')) return null;
   const list = (await fetch('/api/v3.0/register/personae', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []))
@@ -639,10 +653,14 @@ async function choosePersona(kind = 'H', title = null) {
       <div id="pcView" style="position:relative;flex:0 0 280px;height:min(420px,48vh);background:#262d36;border-radius:10px;overflow:hidden"><div id="pcHint" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);font-size:14px">Click a name to see the Persona</div></div>
     </div>
     <div id="pcName" style="min-height:1.3em;color:var(--muted);text-align:center;font-size:14px"></div>
+    ${kind === 'A' ? '' : '<div style="display:flex;gap:8px;align-items:center;justify-content:center"><label for="pcHName" style="font-size:14px">Name of your ' + (kind === 'V' ? 'User' : 'H-User') + '</label><input id="pcHName" placeholder="e.g. Leonardo" maxlength="20" style="font-size:16px;padding:6px 10px;border-radius:7px;border:1px solid #556;background:#1d2128;color:inherit;width:11em"></div><div id="pcHWhy" style="min-height:1.2em;color:#f8b;text-align:center;font-size:13px;visibility:hidden">A name is one word of letters, with a capital first.</div>'}
     <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">${kind === 'A' ? '<button id="pcNever" class="pcBtn">Never</button><button id="pcLater" class="pcBtn">Later</button>' : ''}<button id="pcGo" class="pcBtn primary" disabled>${kind === 'A' ? 'Deploy my A-User' : 'Next'}</button></div>
   </div>`;
   document.body.appendChild(box);
   const view = box.querySelector('#pcView'), listEl = box.querySelector('#pcList'), go = box.querySelector('#pcGo');
+  const nameIn = box.querySelector('#pcHName');
+  const ready = () => { if (!nameIn) return; const v = nameIn.value.trim(); box.querySelector('#pcHWhy').style.visibility = v === '' || hNameOk(v) ? 'hidden' : 'visible'; go.disabled = !(current && hNameOk(v)); };
+  if (nameIn) { nameIn.oninput = ready; for (const ev of ['keydown', 'keyup', 'keypress']) nameIn.addEventListener(ev, e => e.stopPropagation()); }
   const pr = new THREE.WebGLRenderer({ antialias: true, alpha: true }); pr.setSize(280, 420); view.appendChild(pr.domElement); pr.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain';
   pr.outputColorSpace = THREE.SRGBColorSpace;
   const ps = new THREE.Scene(); ps.add(new THREE.HemisphereLight(0xffffff, 0x666666, 2.4)); const pl = new THREE.DirectionalLight(0xffffff, 1.5); pl.position.set(2, 4, 5); ps.add(pl);
@@ -650,7 +668,7 @@ async function choosePersona(kind = 'H', title = null) {
   const gl = new GLTFLoader(), cache = new Map();
   const show = async name => {
     box.querySelector('#pcHint')?.remove();
-    current = name; go.disabled = false; box.querySelector('#pcName').textContent = (kind === 'A' ? 'Your A-User: ' : 'Your Persona: ') + name.replaceAll('_', ' ');
+    current = name; go.disabled = false; if (nameIn) ready(); box.querySelector('#pcName').textContent = (kind === 'A' ? 'Your A-User: ' : 'Your Persona: ') + name.replaceAll('_', ' ');
     for (const el of listEl.children) el.style.background = el.dataset.name === name ? '#3d6a99' : 'transparent';
     if (shown) { ps.remove(shown); shown = null; }
     if (!cache.has(name)) cache.set(name, gl.loadAsync('personae/catalogue/' + name + '.glb'));
@@ -686,7 +704,7 @@ async function choosePersona(kind = 'H', title = null) {
     if (current && !free.has(current)) { current = null; go.disabled = true; box.querySelector('#pcName').textContent = 'That Persona has just been chosen by someone else: choose another.'; }
   }, 2000);
   return await new Promise(res => {
-    go.onclick = () => { box.remove(); pr.dispose(); res(current); };
+    go.onclick = () => { if (nameIn) pendingHName = nameIn.value.trim(); box.remove(); pr.dispose(); res(current); };
     const later = box.querySelector('#pcLater'); if (later) later.onclick = () => { box.remove(); pr.dispose(); res(null); };          // asked again at the next entry
     const never = box.querySelector('#pcNever'); if (never) never.onclick = () => { box.remove(); pr.dispose(); res('!never'); };      // never asked again
   });
@@ -797,7 +815,7 @@ async function accountForm(note = '') {
 }
 // The Personal Profile of a Register Request: the human, its User and its Persona; with the data, the level and the credentials when it registers; with the password when it enters.
 const profileOf = (user, extra, choice) => ({ Header: 'MMM-PPR-V3.0', MInstanceID: 'MI1', humanID: user + '-human', PersonalProfileID: 'Profile-' + user + '-human',
-  PersonalProfile: { ...extra, Processes: [{ ProcessIDOrProcess: [{ ProcessID: user }], PersonaIDOrPersona: [{ PersonaID: user + '-Persona', ...(choice ? { PersonaChoice: choice } : {}) }] }] } });
+  PersonalProfile: { ...extra, Processes: [{ ProcessIDOrProcess: [{ ProcessID: user }], PersonaIDOrPersona: [{ PersonaID: user + '-Persona', ...(choice ? { PersonaChoice: choice } : {}) }], ...(choice && pendingHName ? { Name: pendingHName } : {}) }] } });
 const tokenOf = (reg, user) => (reg.tokens ?? '').split(',').map(p => p.split('=')).find(p => decodeURIComponent(p[0]) === user)?.[1];
 // THE PERSON THE M-INSTANCE TOOK (N-71): the email decides, not the name - its Account is in the answer ("Account-<humanID>"), and its User is the human's identifier.
 const tookUser = reg => { const a = reg.body?.complements?.With?.[0]; return typeof a === 'string' && a.startsWith('Account-') && a.endsWith('-human') ? a.slice('Account-'.length, -'-human'.length) : null; };
@@ -862,6 +880,8 @@ async function enterWithAccount() {
   }
   await resumeWith(client.token, info);
   if (info.AccountLevelName) client.status += ` (${info.AccountLevelName})`;
+  if (!info.Autonomous && info.Persona && !info.HUserName) info.HUserName = await askHName(info);
+  client.hName = info.HUserName ?? '';
   // THE A-USER IS OFFERED at every entry until the person says Yes or Never (Later: next time); never to a Visitor, which has an H-User only.
   let hasAUser = !!info.AUser;
   // THE MANAGER REGISTERS ITS A-USERS (any number of them: Anna, Leo, ...) in the Manager Console; the others are offered one, as before (2026-12-01)
@@ -876,6 +896,30 @@ async function enterWithAccount() {
   const q = new URLSearchParams(location.search);
   if (q.get('go') === 'life') await myMmmLife(info);      // MY MMM LIFE (2026-12-01): seated at the desk of the studio, with the desk and the A-Users' panels
   if (q.get('link') || q.has('devices')) linkPanel(q.get('link'));
+}
+// AN ACCOUNT REGISTERED BEFORE NAMES WERE ASKED (2026-12-09): the H-User is named once, at the next entry, as it would have been at registration; the name is kept with the Account.
+async function askHName(info) {
+  const taken = (info.AUsers ?? []).map(a => a.Name);
+  return await new Promise(res => {
+    const box = document.createElement('div');
+    Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: 40, background: 'rgba(10,13,18,.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' });
+    box.innerHTML = `<div style="background:#1b2027;border:1px solid #39424e;border-radius:14px;padding:22px 26px;max-width:480px;width:100%;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0">Your H-User</h2>
+      <p style="margin:0;color:var(--muted);line-height:1.45">The User you drive yourself has no name yet. Give it one, as you gave names to your A-Users.</p>
+      <input id="hnIn" placeholder="e.g. Leonardo" maxlength="20" aria-label="Name of your H-User" style="font-size:17px;padding:7px 10px;border-radius:7px;border:1px solid #556;background:#1d2128;color:inherit">
+      <div id="hnWhy" style="min-height:1.3em;color:#f8b;font-size:14px"></div>
+      <button id="hnGo" style="align-self:flex-end;font-size:16px;padding:8px 22px;border-radius:8px;cursor:pointer;background:#2f7a5b;border:1px solid #5a8;color:#fff">Name my H-User</button></div>`;
+    for (const ev of ['keydown', 'keyup', 'keypress']) box.addEventListener(ev, e => e.stopPropagation());
+    document.body.appendChild(box);
+    const go = async () => {
+      const v = box.querySelector('#hnIn').value.trim(), why = box.querySelector('#hnWhy');
+      if (!hNameOk(v, taken)) { why.textContent = taken.some(n => n.toLowerCase() === v.toLowerCase()) ? 'That is the name of one of your A-Users: choose another.' : 'A name is one word of letters, with a capital first: Leonardo.'; return; }
+      const r = await fetch('huser/name', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ Name: v }) });
+      if (!r.ok) { why.textContent = (await r.json().catch(() => null))?.error ?? 'The name was not accepted.'; return; }
+      box.remove(); res(v);
+    };
+    box.querySelector('#hnGo').onclick = go; box.querySelector('#hnIn').onkeydown = e => { if (e.key === 'Enter') go(); };
+    box.querySelector('#hnIn').focus();
+  });
 }
 // THE ROLE AT THE FIRST ENTRY (2026-11-27): the Account Levels from the bottom - Visitor, Participant, Officer (the Manager's is never offered).
 async function chooseRole() {
@@ -1189,7 +1233,7 @@ function deskPanel() {
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const p = document.createElement('div'); p.id = 'deskPanel';
   Object.assign(p.style, { position: 'fixed', left: '10px', top: '10px', zIndex: 26, width: 'min(420px, calc(100vw - 20px))', background: 'rgba(30,26,18,.92)', border: '1px solid #8a7a50', borderRadius: '10px', padding: '8px 10px', fontSize: '14px', boxSizing: 'border-box' });
-  p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>Your commands</b><button id="dkHide" style="cursor:pointer;padding:0 8px;border-radius:6px">-</button></div>
+  p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>Your commands${client.hName ? ', ' + esc(client.hName) : ''}</b><button id="dkHide" style="cursor:pointer;padding:0 8px;border-radius:6px">-</button></div>
     <div id="dkBody"><div id="dkLog" style="max-height:160px;overflow:auto;margin:6px 0"></div>
     <div style="display:flex;gap:6px"><input id="dkText" placeholder="Thalia, ... - Leo, ... - Anna, ..." style="flex:1;min-width:0;padding:5px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit">
     <button id="dkSend" style="cursor:pointer;padding:0 10px;border-radius:6px">Send</button><button id="dkTalk" style="cursor:pointer;padding:0 10px;border-radius:6px;touch-action:none;user-select:none">Hold to speak</button></div></div>`;
@@ -2229,7 +2273,9 @@ function startTaxi() {
     const others = [...drawn.entries()].filter(([id, d]) => d.shape === 'persona' && id !== client.persona).map(([, d]) => d.target).filter(Boolean);
     const free = y => others.every(t => Math.hypot(t.x - (bay.x - 3), -t.z - y) > 1.0);
     const y = [0, 1.2, -1.2, 2.4, -2.4, 3.6, -3.6, 4.8].map(k => bay.y + k).find(free) ?? bay.y;
-    client.x = bay.x - 3; client.y = y; client.yaw = 270;                                  // the pavement west of the lay-by; yaw 270 looks east, to the taxi
+    const rx = bay.x - 3;                                                                   // the pavement west of the lay-by; yaw 270 looks east, to the taxi
+    // The Persona is where it was left (the world keeps it): in a building it stays there - the taxi entry does not take it out (2026-12-09, the user)
+    client.x = rx; client.y = y; client.yaw = 270;
     sendPose().then(() => { client.notice = 'You are at the taxi rank. Press Taxi to speak to the taxi beside you.'; });
   }
   // NO DRIVER: the taxi operator is asked for one (its Service starts a CAV Process); the page waits for it, three minutes at most.

@@ -286,6 +286,31 @@ public class MmmAccountsTests
         Meeting.Reset();
     }
 
+    // THE NAME OF THE H-USER (2026-12-09, the user): chosen with its Persona at registration, as the A-Users are named; kept with the Account, between runs; one word with a capital first
+    [Fact]
+    public async Task TheHUserIsNamedAtRegistrationAndTheNameIsKept()
+    {
+        var (m, app, http) = await WorldAsync();
+        try
+        {
+            var profile = Profile("EvaRossi", new JsonObject { ["AccountLevel"] = "Participant", ["Credential"] = "secret3", ["Data"] = new JsonArray(Data("Eva", "Rossi", "MPAI", "eva@example.com")) }, "Female_Adult_01");
+            ((JsonObject)profile["PersonalProfile"]!["Processes"]![0]!)["Name"] = "evaa";                       // not a name: refused
+            Assert.Equal(422, (await new MmmClient(http, "EvaRossi-human").PerformAsync("Register", new Complements { With = [profile] })).Http);
+            ((JsonObject)profile["PersonalProfile"]!["Processes"]![0]!)["Name"] = "Evita";
+            var made = await new MmmClient(http, "EvaRossi-human").PerformAsync("Register", new Complements { With = [profile] });
+            Assert.Equal(201, made.Http);
+            Assert.Equal("Evita", (string?)m.InfoOf("EvaRossi")!["HUserName"]);
+            var saved = m.SaveState();
+            Assert.Contains("Evita", saved.ToJsonString());
+            // an Account without a name is named later; a name that is one of its A-Users' is refused, and so is one that is not a name
+            Assert.Equal("a name is one word of letters, with a capital first: Anna, Leo", MInstance.NameProblem("eva rossi"));
+            Assert.Null(m.NameHUser("EvaRossi", "Evaristo"));
+            Assert.Equal("Evaristo", (string?)m.InfoOf("EvaRossi")!["HUserName"]);
+            Assert.NotNull(m.NameHUser("EvaRossi", "12"));
+        }
+        finally { http.Dispose(); await app.DisposeAsync(); Meeting.Reset(); }
+    }
+
     [Fact]
     public async Task AnAccountIsOpenedWithItsCredentialsAndEnteredWithThem()
     {
