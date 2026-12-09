@@ -355,7 +355,7 @@ $('#myCommand').onkeydown = e => {
   else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && past.length) { e.preventDefault(); pastAt = Math.max(0, Math.min(past.length - 1, pastAt + (e.key === 'ArrowUp' ? -1 : 1))); box.value = past[pastAt]; }
 };
 addEventListener('message', e => {
-  if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || e.origin !== location.origin) return;
+  if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;
   if (e.data?.type === 'mmm-answer') $('#answered').textContent = e.data.text;
   if (e.data?.type === 'mmm-heard') { heardIs(e.data.text); $('#answered').textContent = '...'; }
 });
@@ -1148,7 +1148,8 @@ function liveRun(r) { return !!r && !r.phase.startsWith('failed') && !r.phase.st
 function drawStage() {
   if (!staged || !catalogue) return;
   const { id, where } = staged, run = runOf(id, where), a = appOf(id, where);
-  $('#stIcon').src = a ? a.icon : ''; $('#stName').textContent = a ? a.name : id;
+  const stageApp = id === 'LIFE' && lifeRun?.go === 'taxi' ? (appOf('CAO', where) || a) : a;
+  $('#stIcon').src = stageApp ? stageApp.icon : ''; $('#stName').textContent = stageApp ? stageApp.name : id;
   $('#stWhere').textContent = where === 'local' ? 'on this machine' : 'on MPAI as a Service';
   const msg = $('#stMsg'), frame = $('#stFrame');
   const say = (title, text, bad, lines, buttons) => {
@@ -1325,20 +1326,22 @@ async function enterNow() {
 // THE CAV ENTRY (2026-11-28, M3329): Thalia enters the MMM for the person, as it does at registration, and the world opens with the Persona taken to the taxi rank (go=taxi).
 // The present CAV App, which drives in a simulation on this machine, is not started from Thalia.
 async function toTaxi() {
-  if (catalogue?.web) return enterWeb('taxi');
+  if (catalogue?.web) return toLife('taxi');
   const r = await (await fetch('/api/mmm/enter?launch=1&go=taxi', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
   if (!r.ok && /address/i.test(r.text || '') && !isRemote()) { askMmmAddress(toTaxi); return; }
   if (!r.ok) alert(r.text || 'The MMM world does not answer.');
 }
 // MY MMM LIFE (2026-12-01): Thalia enters the MMM for the person, and the world opens with the Persona seated at its desk in the studio of its apartment (go=life).
-async function toLife() {
-  // IN THALIA, not in a window of its own (2026-12-07): her environment stays around the world.
+async function toLife(go = 'life') {
+  // IN THALIA, not in a window of its own (2026-12-07): her environment stays around the world. The taxi rank (go=taxi) is the same world, entered elsewhere, and stays in Thalia too
+  // (2026-12-09, the user: the right pane - My command and the Response - must be present in all Apps).
   if (catalogue?.web) {
-    if (lifeRun?.phase === 'running') { stage('LIFE', lifeRun.where); return; }
-    lifeRun = { app: 'LIFE', where: 'mas', phase: 'starting the MMM (up to a minute)', url: null };
+    if (lifeRun?.phase === 'running' && lifeRun.go === go) { stage('LIFE', lifeRun.where); return; }
+    if (lifeRun) { unstage(); lifeRun = null; }
+    lifeRun = { app: 'LIFE', go, where: 'mas', phase: 'starting the MMM (up to a minute)', url: null };
     stage('LIFE', 'mas');
-    const r = await (await fetch('/api/mmm/enter?go=life', { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
-    if (r.ok && r.url) lifeRun = { app: 'LIFE', where: 'mas', phase: 'running', url: r.url };
+    const r = await (await fetch('/api/mmm/enter?go=' + go, { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
+    if (r.ok && r.url) lifeRun = { app: 'LIFE', go, where: 'mas', phase: 'running', url: r.url };
     else { lifeRun = null; unstage(); alert(r.text || 'The MMM world does not answer.'); return; }
     drawStage();
     return;

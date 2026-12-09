@@ -889,6 +889,9 @@ async function enterWithAccount() {
   const life = new URLSearchParams(location.search).get('go') === 'life';      // My MMM Life sets its own two A-Users up (myMmmLife)
   if (!life && !manager && !info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
   if ((info.AUsers ?? []).length) for (const a of info.AUsers) aUserPanel(a); else if (hasAUser) aUserPanel();
+  // NO WINDOW PER A-USER (2026-12-09, the user: "we stopped using that"): every command begins with the name of who it is for and a comma, written in the one commands window (or Thalia's);
+  // what an A-User answers comes there too. The panels are kept hidden, for the code that still fills them.
+  client.oneWindow = true; deskPanel();
   // the token the User has now (a Register while choosing the Persona or deploying the A-User gives a new one) is the one a reload enters with
   if (fromThalia) try { sessionStorage.setItem('mmm-thalia', JSON.stringify({ token: client.token, user: client.name })); } catch { }
   officerOutcome(info); setInterval(async () => officerOutcome(await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)), 30000);
@@ -995,7 +998,7 @@ async function deployAUser() {
 const aUserPanels = {};
 function aUserPanelsColumn() {
   let c = document.getElementById('aUserPanels');
-  if (!c) { c = document.createElement('div'); c.id = 'aUserPanels'; Object.assign(c.style, { position: 'fixed', left: '10px', bottom: '54px', zIndex: 25, display: 'flex', flexDirection: 'column-reverse', gap: '8px', width: 'min(360px, calc(100vw - 20px))', maxHeight: 'calc(100vh - 120px)', overflow: 'auto' }); document.body.appendChild(c); }
+  if (!c) { c = document.createElement('div'); c.id = 'aUserPanels'; Object.assign(c.style, { position: 'fixed', left: '10px', bottom: '54px', zIndex: 25, display: 'none', flexDirection: 'column-reverse', gap: '8px', width: 'min(360px, calc(100vw - 20px))', maxHeight: 'calc(100vh - 120px)', overflow: 'auto' }); document.body.appendChild(c); }
   return c;
 }
 function aUserMode(user) { try { return localStorage.getItem('mmm-talk-' + user) || 'both'; } catch { return 'both'; } }
@@ -1217,7 +1220,9 @@ function playAloud(url) {
 }
 let deskTo = null;                                           // the A-User the last command was for: its answer is what the window shows
 // INSIDE THALIA (2026-12-07): the world is shown in her environment, and the conversation is in her pane - the window of the page is not shown; commands and answers pass between them.
-const tellThalia = message => { if (inThalia) window.parent.postMessage(message, location.origin); };
+// Thalia's page may be at localhost:5110 while the world is at 127.0.0.1:7099 (a person who starts from localhost enters the world by its loopback address): the parent's own origin is the one used
+const thaliaOrigin = () => location.ancestorOrigins?.[0] ?? location.origin;
+const tellThalia = message => { if (inThalia) window.parent.postMessage(message, thaliaOrigin()); };
 // EVERY REPORT SINCE THE LAST COMMAND, from whichever A-User (2026-12-07: what Anna did when the bell rang was not shown, the last command having been for Leo); a new command empties it.
 let deskLines = [];
 function deskShows(who, text, colour, seq) {
@@ -1244,7 +1249,7 @@ function deskPanel() {
   $p('#dkHide').onclick = () => { const b = $p('#dkBody'); b.hidden = !b.hidden; $p('#dkHide').textContent = b.hidden ? '+' : '-'; };
   const say = (who, text, colour) => deskShows(who === 'Desk' ? '' : who, text, colour);
   const past = []; let at = 0;
-  const handle = async text => { if (!text) return; past.push(text); at = past.length; deskTo = null; deskShows('', ''); const r = await deskUnderstand(text); if (r.text) deskShows('', r.text, r.ok ? '#9fd28c' : '#f8b'); };
+  const handle = async text => { if (!text) return; past.push(text); at = past.length; deskTo = null; deskShows('', ''); let r; try { r = await deskUnderstand(text); } catch (err) { r = { ok: false, text: 'That could not be done: ' + (err?.message ?? err) }; } if (!r?.text) r = { ok: r?.ok ?? true, text: r?.ok === false ? 'That was not done.' : 'Done.' }; deskShows('', r.text, r.ok ? '#9fd28c' : '#f8b'); };
   const send = () => { const t = $p('#dkText').value.trim(); $p('#dkText').value = ''; handle(t); };
   $p('#dkSend').onclick = send; $p('#dkText').onkeydown = e => {
     if (e.key === 'Enter') send();
@@ -1283,7 +1288,7 @@ function deskPanel() {
   }
   if (inThalia) {
     addEventListener('message', async e => {
-      if (e.origin !== location.origin || e.source !== window.parent) return;
+      if (e.origin !== thaliaOrigin() || e.source !== window.parent) return;
       if (e.data?.type === 'mmm-command') handle(String(e.data.text ?? '').trim());
       if (e.data?.type === 'mmm-medium') { thaliaAloud = e.data.voice === true; if (thaliaAloud) listenInPane(); else ear?.close(); }
     });
@@ -1373,7 +1378,7 @@ async function deskUnderstand(said) {
   const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!me) return { ok: false, text: 'The MMM world is not running, or no longer knows you: your command was not given. Press Stop and open My MMM Life again.' };
   const aUsers = me.AUsers ?? [];
-  const plain =n => n.toLowerCase().replace(/(.)+/g, '$1');            // speech recognition writes Ana for Anna
+  const plain =n => n.toLowerCase().replace(/(.)\1+/g, '$1');            // speech recognition writes Ana for Anna
   // A NAME HEARD NEARLY RIGHT IS THAT NAME (2026-12-07: "Leo" came as "lear"): the same first letter and at most two letters wrong, and only one A-User so near.
   const apart = (x, y) => { let row = [...Array(y.length + 1).keys()]; for (let i = 1; i <= x.length; i++) { let d = row[0]; row[0] = i; for (let j = 1; j <= y.length; j++) { const up = row[j]; row[j] = Math.min(up + 1, row[j - 1] + 1, d + (x[i - 1] === y[j - 1] ? 0 : 1)); d = up; } } return row[y.length]; };
   const named = n => aUsers.find(a => plain(a.Name) === plain(n)) ?? (near => near.length === 1 ? near[0] : undefined)(aUsers.filter(a => plain(a.Name)[0] === plain(n)[0] && apart(plain(a.Name), plain(n)) <= 2));
@@ -1381,7 +1386,7 @@ async function deskUnderstand(said) {
   // EVERY COMMAND HAS A DESTINATION AND AN INSTRUCTION (2026-12-07): "Thalia, ..." for what is asked of the application, "<A-User>, ..." for an A-User; the comma may be left out
   // (speech has none).
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
-  const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia and ${names}.`;
+  const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m) return { ok: false, text: heard };
   const talk = m[2].toLowerCase().match(/^(?:talk|speak|answer|write|chat)(?: to me)? (?:in|by|with) (text|writing|voice|speech)$/);
@@ -1398,6 +1403,16 @@ async function deskUnderstand(said) {
     }
     if (/\b(take|bring|seat|sit) me\b/.test(asked) && /\b(desk|studio|study|office|living|lounge|hall|entrance|square|taxi|rank|proving|meeting)\b/.test(asked)) return takeMe(asked);
     return thaliaSays(m[2], aUsers);                              // anything else: a dialogue with her
+  }
+  // THE H-USER BY ITS NAME (2026-12-09, the user): "Pete, go to my studio and sit there" - the person's own User, named at registration, is told where to go; the same as asking Thalia to take it
+  if (client.hName && plain(m[1]) === plain(client.hName)) {
+    const asked = m[2].toLowerCase();
+    if (/\b(go|walk|come|move|take|bring|seat|sit)\b/.test(asked) && /\b(desk|studio|study|office|living|lounge|hall|entrance|square|taxi|rank|proving|meeting|out)\b/.test(asked)) {
+      deskShows('', `${client.hName}: on my way...`, '#9fd28c');
+      const slow = new Promise(res => setTimeout(() => res({ ok: false, text: `${client.hName} has not arrived: the world did not finish the move (20 seconds).` }), 20000));
+      return Promise.race([takeMe(asked), slow]);
+    }
+    return { ok: false, text: `${client.hName} goes where you tell it: for example "${client.hName}, go to my studio and sit there" - the living room - the entrance hall - the Square - the taxi rank.` };
   }
   {
     const a = named(m[1]); if (!a) return { ok: false, text: heard };
