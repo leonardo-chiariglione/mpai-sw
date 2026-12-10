@@ -19,7 +19,7 @@ namespace Mpai.Mmm.Server;
 // its human's page (the words and the speech). It is the door demo's Host (DoorUseCase), for any A-User of the world: the places it knows are the world's.
 // THE WORKFLOW OF THE A-USER APP (N-80, 2026-12-07): it runs Apps/MMM/LIFE/A-User/MMM-LIFE-A-User.orch with the interpreter of the User Agent, which starts and stops the
 // Module and binds this class's devices (HostDevice) to its boundary; it no longer starts the Module or reads its Ports itself.
-public sealed class AUserAgent
+public sealed partial class AUserAgent
 {
     public const string Module = "1PGM-ATU-V1.0-I01";
     private static readonly string[] ModuleAims =
@@ -202,6 +202,7 @@ public sealed class AUserAgent
             return;
         }
         if (ForLater(text)) Keep(text);
+        if (await RunOrderAsync(text)) return;          // an order made of the known steps is run as its workflow (OrderWorkflow.cs)
         await GiveAsync(text);
     }
 
@@ -236,6 +237,7 @@ public sealed class AUserAgent
     private Task StopOrderAsync()
     {
         lock (orders) orders.Clear();
+        StopWorkflows();
         if (OrderFile is not null && File.Exists(OrderFile)) File.Delete(OrderFile);
         // NOTHING OF THE OLD ORDER SURVIVES (2026-12-08: told to stop, the Module still opened a door and rang, and then did nothing with the next order): a fresh Module.
         acceptedOf = commands; Interlocked.Exchange(ref active, 0);
@@ -419,7 +421,7 @@ public sealed class AUserAgent
         // - "ring the bell, and if you are asked, tell your identity" - is not done again at a later entry; it is forgotten.
         if (!System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(when|whenever|every time|as soon as)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { File.Delete(OrderFile); return; }
         Say("A-User", $"I still remember what you told me: {order}");
-        await GiveAsync(order);      // what the human says meanwhile waits for it, as for any order
+        await ObeyAsync(order);      // what the human says meanwhile waits for it, as for any order
     }
 
     // The A-User takes a seat of the room named, else of the room it is in: it asks the Building Service for the Right, and moves its Persona there itself (MM-Move, sitting).
@@ -550,7 +552,7 @@ public sealed class AUserAgent
         await MayWalkAsync(place);
         var stream = new JsonObject { ["Header"] = "PAF-PAV-V1.6", ["MInstanceID"] = m.ID, ["PortableAvatarID"] = $"pav-walk-{User}-{++made}" };
         var r = await me.PerformAsync("MM-Animate", Uc2.C(Persona, at: place, with: [stream, DoorUseCase.Attitude($"SA-walk-{User}-{made}", x, y, yaw)]));
-        if (r.Http is >= 200 and < 300) { Say("A-User", "going to the door"); await AnimatedAsync(Persona); }
+        if (r.Http is >= 200 and < 300) { if (Since(0).LastOrDefault()?.Text != "going to the door") Say("A-User", "going to the door"); await AnimatedAsync(Persona); }
         else Say("A-User", $"I could not go to the door: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }
 
@@ -588,10 +590,12 @@ public sealed class AUserAgent
                             meeting = true;
                             if (!Audible((string?)t["At"])) continue;      // said where it cannot be heard
                             Say("Heard",words[OthersSpeech.SaidBy.Length..]);
+                            if (Publish("voice", words[OthersSpeech.SaidBy.Length..])) continue;      // a workflow is waiting: it has it, not the Module
                             await WriteAsync("OSD-BSO-V1.5", new JsonObject { ["Header"] = "OSD-BSO-V1.5", ["BasicSpeechObjectID"] = $"heard-{User}-{++made}", ["DescrMetadata"] = words });
                             continue;
                         }
                         meeting = true;
+                        if (Publish(((string)t["ID"]!).StartsWith("Knock", StringComparison.Ordinal) ? "knock" : "bell", "")) continue;
                         if ((item?["ItemValueOrRef"]?[0]?["BasicAudioObjects"]?[0]?["BAObjectIDOrBAObject"]?[0] as JsonObject)?.DeepClone() is { } bao) { heardSinceOrder = true; await AnswerTheDoorAsync(); await LookAtDoorAsync(); await WriteAsync("OSD-BAO-V1.5", bao); }
                     }
                 }
@@ -740,6 +744,7 @@ public sealed class AUserAgent
                 var recipient = m.HumanProcessOf(User) ?? (toName.StartsWith("ULoc-", StringComparison.Ordinal) ? toName["ULoc-".Length..] : toName);
                 r = await me.PerformAsync("MM-Send", Uc2.C(Of("NilItem"), to: recipient, with: message is null ? [] : [message.DeepClone()]));
                 var sentWords = Taxis.TextOf(message);
+                recipient = HUserName();
                 Say("A-User", r.Http is >= 200 and < 300 ? $"Message to {recipient}: {sentWords}" : $"I could not send {recipient} the message \"{sentWords}\": {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
             default:
