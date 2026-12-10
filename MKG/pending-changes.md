@@ -2737,3 +2737,9 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 ## 2026-12-10 - Register for access and Qualify for access listen by themselves
 - At the speech step ACR and MAC open the microphone for that step only (before, both waited silently for the Voice button; MAC said nothing about it). ACR no longer says "choose Voice".
 - 2026-12-10: Register/Qualify for access no longer transcribe the sentence (speech recognition was loaded only to show the words); ACR closes with one short message.
+
+- 2026-12-10: Human-CAV Interaction runs in Thalia-web (browser page): in the Service Apps list, empty cabin LiDAR from the page, microphone opened at each turn. Not yet tried with camera and microphone.
+
+- 2026-12-10: in Thalia-web, Human-CAV Interaction starts in Voice when no medium was chosen in it, and one press of Start is enough (the page counts it as the "Start" the workflow waits for).
+
+- 2026-12-10: Thalia-web keeps a registration (Register for access) for 24 hours (it was deleted when that App closed, so no other App could recognise the person); ACR says so; ACR and MAC, as HCI, start in Voice when no medium was chosen. M3245 3.3 (deleted when the session closes) and the Linux README row follow.

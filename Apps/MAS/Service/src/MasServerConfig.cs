@@ -139,8 +139,9 @@ public sealed class MasServerConfig
     // the two Modules. Absent means the repository's SharedStorage folder.
     public string? Gallery { get; init; }
 
-    // FORGOTTEN WHEN THE SESSION CLOSES (M3245 3.3; the author): what a session
-    // registered is deleted when it closes - on the server. Absent or false: the
+    // FORGOTTEN AFTER 24 HOURS (2026-12-10; M3245 3.3 had: when the session closes,
+    // which deleted a registration before another App could use it): what is
+    // registered on the server is deleted after 24 hours. Absent or false: the
     // gallery is kept, as a local Service's.
     public bool ForgetOnClose { get; init; }
 

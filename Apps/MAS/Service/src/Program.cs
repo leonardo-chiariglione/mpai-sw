@@ -382,19 +382,24 @@ internal static class Program
         // THE GALLERY (M3245 3.2): the Shared Storage of Access Control Registration,
         // which registers into it, and of Access Control, which recognises from it.
         var gallery = config.Gallery ?? Mpai.Core.MpaiPaths.SharedStorage;
+        // HOW LONG A REGISTRATION IS KEPT with ForgetOnClose (2026-12-10): 24 hours. Until then it was deleted with the Controller Instance that made it - that is, when the App
+        // Register for access closed - so that no other App could recognise the person.
+        var Registrations = new AIF.SharedStorage.StorageTime(AIF.SharedStorage.StorageLifetime.Scope, TimeSpan.FromHours(24));
         foreach (var module in new[] { AcrModule, MacModule }.Where(m => modules.Contains(m)))
             north.SharedStorageInit(runner.IdOf(module), gallery);
-        // On the server, what a session registers is kept as long as the session.
+        // On the server, what a person registers is kept for 24 hours, then deleted.
         if (config.ForgetOnClose)
-            north.SharedStorageKeep(gallery, AIF.SharedStorage.RuledStore.Default, new AIF.SharedStorage.StorageTime(AIF.SharedStorage.StorageLifetime.Session));
-        Console.WriteLine($"  Gallery:       {gallery}{(config.ForgetOnClose ? ", what a session registers deleted when it closes" : "")}");
+            north.SharedStorageKeep(gallery, AIF.SharedStorage.RuledStore.Default, Registrations);
+        // DELETED WHEN ITS TIME HAS PASSED, whether or not anyone reads it: at the start, and every ten minutes
+        using var sweeping = config.ForgetOnClose ? new System.Threading.Timer(_ => AIF.SharedStorage.RuledStore.SweepAll(), null, TimeSpan.Zero, TimeSpan.FromMinutes(10)) : null;
+        Console.WriteLine($"  Gallery:       {gallery}{(config.ForgetOnClose ? ", what is registered deleted after 24 hours" : "")}");
         // A Module Instance's Controller holds the same storage as this one: the gallery of ACR and MAC, the scenes of ASM.
         runner.Prepare = (api, id, module, person) =>
         {
             if (module is AcrModule or MacModule)
             {
                 api.SharedStorageInit(id, gallery);
-                if (config.ForgetOnClose) api.SharedStorageKeep(gallery, AIF.SharedStorage.RuledStore.Default, new AIF.SharedStorage.StorageTime(AIF.SharedStorage.StorageLifetime.Session));
+                if (config.ForgetOnClose) api.SharedStorageKeep(gallery, AIF.SharedStorage.RuledStore.Default, Registrations);
             }
             // WITH SESSIONS REQUIRED (THL Web) the sounds and scenes of a person are in an area of that person's alone, named by a hash of their email: nobody hears or lists another's.
             if (module == AsmModule)

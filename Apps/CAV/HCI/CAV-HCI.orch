@@ -40,7 +40,7 @@ on Start:
     prompt "Do you want a ride on the M P A I Connected Autonomous Vehicle? Look at the camera and answer yes or no."
 
     acquire CabinAudio (OSD-BAO-V1.5) via VAD
-    acquire Face (OSD-BVO-V1.5)
+    acquire Face (OSD-BVO-V1.5) = { "VisualQualifier": { "Attributes": { "VisualObjectType": "Face" } } }
     acquire CabinLiDAR (OSD-BLO-V1.5)
     offer CabinAudio (OSD-BAO-V1.5:1)
     offer Face (OSD-BVO-V1.5:1)
@@ -55,7 +55,7 @@ on Start:
         prompt "Look at the camera and speak your passphrase."
 
         acquire CabinAudio (OSD-BAO-V1.5) via VAD
-        acquire Face (OSD-BVO-V1.5)
+        acquire Face (OSD-BVO-V1.5) = { "VisualQualifier": { "Attributes": { "VisualObjectType": "Face" } } }
         acquire CabinLiDAR (OSD-BLO-V1.5)
         offer CabinAudio (OSD-BAO-V1.5:1)
         offer Face (OSD-BVO-V1.5:1)
@@ -83,7 +83,7 @@ on Start:
             loop until Stop:
 
                 acquire CabinAudio (OSD-BAO-V1.5) via VAD
-                acquire Face (OSD-BVO-V1.5)
+                acquire Face (OSD-BVO-V1.5) = { "VisualQualifier": { "Attributes": { "VisualObjectType": "Face" } } }
                 acquire CabinLiDAR (OSD-BLO-V1.5)
                 offer CabinAudio (OSD-BAO-V1.5:1)
                 offer Face (OSD-BVO-V1.5:1)

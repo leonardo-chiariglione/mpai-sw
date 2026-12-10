@@ -11,11 +11,11 @@ namespace Mpai.Aif.Tests;
 
 // PHASE 16, STEP 3 (M3245 3.3, 3.6): MAC AND ACR OFFERED BY THE SERVICE, as the
 // server runs them. The MAS Service of this repository, from its build output, on
-// port 5109, offering MAC and ACR over a gallery of its own, what a session
-// registers forgotten when it closes (ForgetOnClose). A client: ACR registers the
+// port 5109, offering MAC and ACR over a gallery of its own, what is
+// registered forgotten when it closes (ForgetOnClose). A client: ACR registers the
 // author, MAC grants him; the client leaves the Service. Judged: both Apps offered;
-// registered and granted; when the client left, his descriptors deleted from the
-// gallery, and MAC refuses him to a new client. The Service is started from its
+// registered and granted; when the client left, his descriptors still in the
+// gallery for 24 hours, and MAC grants him to a new client. The Service is started from its
 // build (MPAI_SERVICE_EXE where another build is to be tried).
 [Trait("Group", "Service")]
 [Trait("Blocks", "No")]
@@ -88,10 +88,12 @@ public class AccessServiceTests
                 leave.Headers.Add("MPAI-Client", MasClientIdentity.Id);
                 await http.SendAsync(leave);
             }
-            result["the client left"] = !Kept() ? "his descriptors deleted" : "his descriptors still in the gallery";
+            result["the client left"] = Kept() ? "his descriptors still in the gallery" : "his descriptors deleted";
             var another = new RemoteControllerApi(Url);
             another.StartFlow("1OSD-MAC-V1.5-I01", out var anotherMac);
-            result["then"] = Check(another, anotherMac) == false ? "access refused" : "access not refused";
+            result["then"] = Check(another, anotherMac) == true ? "access granted to him again" : "access refused";
+            var info = File.ReadAllText(Path.Combine(gallery, key + ".info"));
+            result["kept for"] = (double?)JsonNode.Parse(info)!["WithinMs"] is { } ms ? $"{TimeSpan.FromMilliseconds(ms).TotalHours:0} hours" : "no limit";
         }
         finally
         {

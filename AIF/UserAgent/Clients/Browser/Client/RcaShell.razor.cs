@@ -88,6 +88,7 @@ public partial class RcaShell : ComponentBase
     // VOICE OR TEXT: the person talks to the App by voice only after pressing Voice (here, or in Thalia's pane, which sends the same); until then nothing listens and the microphone is not open.
     // AN `await` STEP: a button with the word the workflow gives; the App goes on when the person presses it (2026-12-06: the first client to implement it).
     private string? awaitWord;
+    private bool startPressed;
     private TaskCompletionSource? awaiting;
     private void Awaited() => awaiting?.TrySetResult();
 
@@ -243,7 +244,13 @@ public partial class RcaShell : ComponentBase
     private async Task StartAsync()
     {
         started = true;
+        // HUMAN-CAV INTERACTION IS SPOKEN (2026-12-10: its welcome was not said): with no medium chosen in it, it starts in Voice, on this press, so that what the CAV says is heard from the first sentence
+        // So are the two access Apps (2026-12-10: in Text their welcome was not said, and Start had to be pressed again)
+        if (!modeChosen && directApp is "HCI" or "ACR" or "MAC")
+            try { await Js.InvokeVoidAsync("rca.unlock"); voiceOn = true; modeChosen = true; }
+            catch (Exception ex) { Instruct(ex.Message.Contains("NotAllowed", StringComparison.Ordinal) ? MicrophoneBlocked : "The microphone could not be opened: " + ex.Message); }
         if (!modeChosen) { modeChosen = true; voiceOn = false; }        // none chosen: Text
+        startPressed = true;                                            // an App whose workflow waits for "Start" has it: one press, not two
         // THE MICROPHONE IS NEVER OPENED BY STARTING AN APP (2026-12-06): the person opens it by pressing Voice, and closes the way to it by pressing Text
 
         // PRESENT WHILE OPEN, GONE WHEN CLOSED: see rca.presence.
@@ -432,15 +439,25 @@ public partial class RcaShell : ComponentBase
             _typingClaims = claims;
             using var either = CancellationTokenSource.CreateLinkedTokenSource(stop, abandon, claims.Token);
             using var onEnd  = either.Token.Register(() => _ = Js.InvokeVoidAsync("rca.abandonCapture"));
+            // THE PASSENGER IS ASKED AND ANSWERS ALOUD (2026-12-10, as in the access Apps): Human-CAV Interaction opens the microphone at each turn by itself, for that turn only
+            var forThisTurn = !voiceOn && runningApp == "HCI";
+            if (forThisTurn)
+                try { await Js.InvokeVoidAsync("rca.unlock"); voiceOn = true; Refresh(); }
+                catch (Exception ex) { forThisTurn = false; Instruct(ex.Message.Contains("NotAllowed", StringComparison.Ordinal) ? MicrophoneBlocked : "The microphone could not be opened: " + ex.Message); }
             var b64 = await ListenAsync(either.Token);
+            if (forThisTurn) { voiceOn = false; Refresh(); }
             if (b64 == "!blocked") { Instruct(MicrophoneBlocked); try { await Task.Delay(5000, either.Token); } catch (TaskCanceledException) { } return null; }
             if (either.IsCancellationRequested || string.IsNullOrEmpty(b64)) return null;
             var pcm = Convert.FromBase64String(b64);
             if (pcm.Length == 0) return null;
             turnMedia = "Speech"; turnSpeech = AvatarUtterance.Wav(pcm, 16000);
-            _ = ShowHeardAsync(pcm);
+            if (runningApp != "HCI") _ = ShowHeardAsync(pcm);      // the CAV's own Module says what it heard
             return AvatarUtterance.MicrophoneAudio(pcm, 16000);
         });
+
+        // THE CABIN LIDAR (HCI): there is none in a browser or on this PC, so the Object is empty - as the Windows window of the App gives it
+        devices.RegisterAcquire("OSD-BLO-V1.5", (_, _) => Task.FromResult<string?>(MpaiJson.ToJson(new BasicLiDARObject
+            { BasicLiDARObjectID = Guid.NewGuid().ToString("N"), BasicLiDARData = new List<object>() })));
 
         // THE PERSON'S PORTABLE AVATAR (CEC).
         devices.RegisterAcquire("PAF-PAV-V1.6", (_, _) =>
@@ -727,6 +744,7 @@ public partial class RcaShell : ComponentBase
         devices.Run = async app => await RunAppAsync(app);
         devices.Await = async word =>
         {
+            if (word == "Start" && startPressed) { startPressed = false; return; }
             awaitWord = word; awaiting = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously); Refresh();
             var stopWait = (_appStopping ?? _stopping)?.Token ?? CancellationToken.None;
             using var r = stopWait.Register(() => awaiting.TrySetResult());

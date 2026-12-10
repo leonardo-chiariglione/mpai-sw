@@ -265,7 +265,7 @@ the microphone; AMQ also asks for a picture or the camera.
 | `ListenUrl` | `http://127.0.0.1:5005/` - loopback. A Service reachable beyond loopback does not start without a `BearerToken`. |
 | `AppDirectory`, `Apps` | the six Apps |
 | `Gallery` | `/opt/mpai/gallery` - where Access Registration (ACR) registers persons and Access Control (MAC) recognises them; empty at installation |
-| `ForgetOnClose` | `true` - what a session registers (the descriptors of a face and a voice, and a name) is deleted when the session closes: the page is closed, or silent for 90 s. ACR's avatar tells the person so |
+| `ForgetOnClose` | `true` - what is registered (the descriptors of a face and a voice, and a name) is deleted after 24 hours. ACR's avatar tells the person so |
 | `AmdDirectory` | the L3s |
 | `SettingsPath` | `aim-settings.json` |
 | `SchemaDirectory` | the schemas: without it, a Service installed outside the repository validates nothing |

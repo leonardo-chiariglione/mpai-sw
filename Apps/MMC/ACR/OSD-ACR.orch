@@ -25,7 +25,7 @@ on Start:
 
     # WHAT THE AVATAR SAYS IS SAID BY `prompt`: written in Text, spoken in Voice (the person chooses which, under the face of the lady). The Module is asked once, to register.
 
-    prompt "Welcome to Access Control Registration. You will register your face and voice as descriptors. After this Thalia-web session, the descriptors will be deleted. Please type your name."
+    prompt "Welcome to Access Control Registration. You will register your face and voice as descriptors. The descriptors will be deleted after 24 hours. Please type your name."
 
     acquire UserName (OSD-BTO-V1.5)
 
