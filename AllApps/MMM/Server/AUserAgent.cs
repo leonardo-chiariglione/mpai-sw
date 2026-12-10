@@ -415,6 +415,9 @@ public sealed class AUserAgent
         if (OrderFile is null || !File.Exists(OrderFile)) return;
         var order = (await File.ReadAllTextAsync(OrderFile)).Trim();
         if (order.Length == 0) return;
+        // ONLY AN ORDER FOR ANOTHER TIME IS TAKEN UP AGAIN (2026-12-10, the user: "Leo has nothing to do"): "when ...", "whenever ...", "every time ...". What was to be done at once
+        // - "ring the bell, and if you are asked, tell your identity" - is not done again at a later entry; it is forgotten.
+        if (!System.Text.RegularExpressions.Regex.IsMatch(order, @"\b(when|whenever|every time|as soon as)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { File.Delete(OrderFile); return; }
         Say("A-User", $"I still remember what you told me: {order}");
         await GiveAsync(order);      // what the human says meanwhile waits for it, as for any order
     }

@@ -2728,3 +2728,8 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 
 ## 2026-12-09 (night) - one entry: My MMM Life; taxi and meeting by command
 - The CAV taxi and MMM Conference (TEC) entries left Thalia's menus; My MMM Life is shown to everybody (non-Managers enter the world as it is, no desk). The world always starts whole (ASR and summaries). "Thalia, start a meeting" opens the meeting form in Thalia (launcher startMeetingByCommand -> /api/run/mas/TEC). Taxi/studio/meeting by "Thalia, take me to ...". Not yet seen running: the meeting creation from the command.
+
+## 2026-12-10 - taxi doors as on a photograph; Pete answers for itself; no replay of one-time orders
+- Viewer: the taxi has a roof of the body colour, framed windows, two doors a side with shut lines and handles (the kerb rear door opens).
+- A command to the H-User is answered by the H-User, not by Thalia.
+- A-User: only an order for another time (when, whenever, every time, as soon as) is taken up again at a later entry.
