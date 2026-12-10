@@ -1,14 +1,15 @@
 {
     "Name": "Human-CAV Interaction",
     "Description": "Talk with the Connected Autonomous Vehicle as its passenger: it sees your face, hears you, recognises you and answers with its avatar.",
-    "WhatItDoes": "Human-CAV Interaction lets you talk with a Connected Autonomous Vehicle as its passenger, in a window of its own that uses the camera and the microphone of this PC. The CAV asks whether you want a ride, recognises you from your face and your voice, and then converses with you through its avatar. Only a person in the gallery the Module knows is recognised.",
+    "WhatItDoes": "Human-CAV Interaction lets you talk with a Connected Autonomous Vehicle as its passenger, in a window of its own that uses the camera and the microphone of this PC. The CAV asks whether you want a ride, recognises you from your face and your voice, and then converses with you through its avatar. It accepts a passenger it knows: register first, on this PC, with the App Register for access. The CAV then checks your face and your voice, as Qualify for access does.",
     "Manual": [
+        "Register first, on this PC, with the App Register for access: the CAV knows you from that.",
         "Press Run: Thalia starts the App's Controller and opens the Human-CAV Interaction window.",
         "When the window says Ready, press Start: the avatar welcomes you.",
         "The avatar asks whether you want a ride: look at the camera and answer yes or no aloud.",
         "If you say no, or nothing is understood, the avatar says Maybe on another occasion and stops.",
         "If you say yes, look at the camera, then speak your passphrase when asked.",
-        "If you are recognised, your name appears and the avatar welcomes you; if not, the avatar says you are not eligible and the ride ends.",
+        "If the CAV knows your face and voice, it greets you by name; if not, the avatar says you are not eligible and the ride ends.",
         "Then talk: the avatar answers each thing you say.",
         "Say stop to pause the conversation, and press Continue to go on.",
         "Close the window, or press Stop in Thalia, to end the App."

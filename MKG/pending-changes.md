@@ -2733,3 +2733,7 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - Viewer: the taxi has a roof of the body colour, framed windows, two doors a side with shut lines and handles (the kerb rear door opens).
 - A command to the H-User is answered by the H-User, not by Thalia.
 - A-User: only an order for another time (when, whenever, every time, as soon as) is taken up again at a later entry.
+
+## 2026-12-10 - Register for access and Qualify for access listen by themselves
+- At the speech step ACR and MAC open the microphone for that step only (before, both waited silently for the Voice button; MAC said nothing about it). ACR no longer says "choose Voice".
+- 2026-12-10: Register/Qualify for access no longer transcribe the sentence (speech recognition was loaded only to show the words); ACR closes with one short message.

@@ -36,7 +36,7 @@ on Start:
     present UserFace
     prompt "This is what the camera captured."
 
-    prompt "Now please say a short sentence, so that I can learn your voice. This step needs Voice: choose it under the face of the lady."
+    prompt "Now please say a short sentence, so that I can learn your voice."
 
     acquire UserSpeech (OSD-BSO-V1.5) via VAD
 
@@ -52,8 +52,7 @@ on Start:
     # THE MODULE SEARCHES ITS DATABASE AFTER STORING and answers for the face and for the speech; nothing means no.
     branch on FaceRegistered {
         branch on SpeechRegistered {
-            prompt "{UserName}, you are registered: your face and your voice are in the database. Access Control will know them. When you close the session, your face and speech descriptors will be deleted."
-            prompt "Goodbye, {UserName}, and thank you."
+            prompt "{UserName}, you are registered. Goodbye."
         } else {
             prompt "Your face is in the database, your voice is not: I could not take it. Press Start to try again, and speak clearly."
         }

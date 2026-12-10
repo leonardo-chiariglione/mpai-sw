@@ -508,12 +508,20 @@ public partial class RcaShell : ComponentBase
             _typingClaims = claims;
             using var either = CancellationTokenSource.CreateLinkedTokenSource(stop, abandon, claims.Token);
             using var onEnd  = either.Token.Register(() => _ = Js.InvokeVoidAsync("rca.abandonCapture"));
+            // ACCESS ASKS FOR A SENTENCE AND LISTENS (2026-12-10, the user: "she asks for speech, I say sentence"): Register for access and Qualify for access open the microphone at
+            // this step by themselves, for this step only; no Voice button is waited for. A microphone that cannot be opened is said so.
+            var forThisStep = !voiceOn && runningApp is "ACR" or "MAC";
+            if (forThisStep)
+                try { await Js.InvokeVoidAsync("rca.unlock"); voiceOn = true; Refresh(); }
+                catch (Exception ex) { forThisStep = false; Instruct(ex.Message.Contains("NotAllowed", StringComparison.Ordinal) ? MicrophoneBlocked : "The microphone could not be opened: " + ex.Message); }
             var b64 = await ListenAsync(either.Token);
+            if (forThisStep) { voiceOn = false; Refresh(); }
             // a refused microphone answers at once: wait before the workflow asks to listen again, or it floods the page
             if (b64 == "!blocked") { Instruct(MicrophoneBlocked); try { await Task.Delay(5000, either.Token); } catch (TaskCanceledException) { } return null; }
             if (either.IsCancellationRequested || string.IsNullOrEmpty(b64)) return null;
             var pcm = Convert.FromBase64String(b64);
-            if (pcm.Length > 0) _ = ShowHeardAsync(pcm);
+            // Access takes the voice, not the words: showing what was said would load speech recognition for nothing (2026-12-10, the user: 40 s to the goodbye)
+            if (pcm.Length > 0 && runningApp is not ("ACR" or "MAC")) _ = ShowHeardAsync(pcm);
             return pcm.Length == 0 ? null : MpaiJson.ToJson(SpeechPackaging.FromPcm16k(pcm, _sourceLanguage));
         });
 
