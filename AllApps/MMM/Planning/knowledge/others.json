@@ -1,0 +1,62 @@
+{
+  "Draft": true,
+  "Note": "Expectations, not effects: Planning puts a wait, and what to do if they do not happen.",
+  "Expectations": [
+    {
+      "Name": "someone-opens",
+      "After": [
+        [
+          "happened",
+          "bell",
+          "?a"
+        ]
+      ],
+      "May": [
+        [
+          "open",
+          "Apt-FrontDoor"
+        ]
+      ],
+      "Within": 90,
+      "Otherwise": "report that nobody opened"
+    },
+    {
+      "Name": "answers-who",
+      "After": [
+        [
+          "asked",
+          "?o",
+          "?a"
+        ]
+      ],
+      "May": [
+        [
+          "hasAnswerOf",
+          "?a",
+          "?o"
+        ]
+      ],
+      "Within": 30,
+      "Otherwise": "report that nobody answered"
+    },
+    {
+      "Name": "may-be-asked",
+      "After": [
+        [
+          "happened",
+          "bell",
+          "?a"
+        ]
+      ],
+      "May": [
+        [
+          "asked",
+          "?a",
+          "?o"
+        ]
+      ],
+      "Within": 90,
+      "Otherwise": "nothing"
+    }
+  ]
+}

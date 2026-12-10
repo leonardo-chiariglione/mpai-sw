@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Goal - DRAFT extension of MMC-GOA V2.5, not published",
+  "description": "An Objective says what is wanted, not how to obtain it. When and If reuse the Basic Event of MPAI-MMM V3.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "Header",
+    "MInstance",
+    "UEnvironment",
+    "GoalID",
+    "GoalTime",
+    "SessionID",
+    "Provenance",
+    "Objectives"
+  ],
+  "properties": {
+    "Header": {
+      "const": "MMC-GOA-DRAFT"
+    },
+    "MInstance": {
+      "type": "string"
+    },
+    "UEnvironment": {
+      "type": "string"
+    },
+    "GoalID": {
+      "type": "string"
+    },
+    "GoalTime": {
+      "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json"
+    },
+    "SessionID": {
+      "type": "string"
+    },
+    "Provenance": {
+      "type": "object",
+      "required": [
+        "Source"
+      ],
+      "properties": {
+        "Source": {
+          "enum": [
+            "human_command",
+            "specification"
+          ]
+        },
+        "CommandID": {
+          "type": "string"
+        }
+      }
+    },
+    "Objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Objective"
+      }
+    }
+  },
+  "$defs": {
+    "Objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ObjectiveID",
+        "Of"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "States"
+          ]
+        },
+        {
+          "required": [
+            "Happens"
+          ]
+        },
+        {
+          "required": [
+            "Await"
+          ]
+        },
+        {
+          "required": [
+            "Knows"
+          ]
+        }
+      ],
+      "properties": {
+        "ObjectiveID": {
+          "type": "string"
+        },
+        "Of": {
+          "type": "string",
+          "description": "The Process that is to reach the Objective."
+        },
+        "Description": {
+          "type": "string"
+        },
+        "States": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/State"
+          },
+          "description": "All of these are to be the case."
+        },
+        "Happens": {
+          "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json#/$defs/APA",
+          "description": "This Action is to be done."
+        },
+        "Await": {
+          "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json",
+          "description": "This Event is to be waited for."
+        },
+        "Knows": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Who",
+            "About",
+            "What"
+          ],
+          "properties": {
+            "Who": {
+              "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json#/$defs/Field"
+            },
+            "About": {
+              "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json#/$defs/Field"
+            },
+            "What": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "By": {
+          "type": "string",
+          "enum": [
+            "Asking",
+            "Telling"
+          ],
+          "description": "The way, only when the order names it."
+        },
+        "After": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Objectives to be reached before this one."
+        },
+        "When": {
+          "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json",
+          "description": "The Objective is pursued from when this Event happens."
+        },
+        "Persistence": {
+          "enum": [
+            "Once",
+            "Every time"
+          ]
+        },
+        "If": {
+          "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json",
+          "description": "The Objective exists only if this Event happens."
+        },
+        "Within": {
+          "type": "number",
+          "description": "Seconds to wait for the Event of When, Await or If."
+        },
+        "Maintain": {
+          "type": "boolean",
+          "description": "The States are to stay so after being reached."
+        }
+      }
+    },
+    "State": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Subject",
+        "Relation",
+        "Object"
+      ],
+      "properties": {
+        "Subject": {
+          "type": "string"
+        },
+        "Relation": {
+          "type": "string",
+          "format": "uri"
+        },
+        "Object": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

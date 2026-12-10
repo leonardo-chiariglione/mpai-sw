@@ -1,0 +1,327 @@
+{
+  "Draft": true,
+  "Actions": [
+    {
+      "Name": "walk",
+      "Action": "MM-Animate",
+      "Performer": "?a",
+      "Parameters": [
+        "?from",
+        "?to"
+      ],
+      "Needs": [
+        [
+          "at",
+          "?a",
+          "?from"
+        ],
+        [
+          "connects",
+          "?d",
+          "?from",
+          "?to"
+        ],
+        [
+          "open",
+          "?d"
+        ],
+        [
+          "mayBeAt",
+          "?a",
+          "?to"
+        ]
+      ],
+      "Adds": [
+        [
+          "at",
+          "?a",
+          "?to"
+        ]
+      ],
+      "Removes": [
+        [
+          "at",
+          "?a",
+          "?from"
+        ]
+      ],
+      "Fails": [
+        "InsRights: no Right to be at the destination",
+        "a closed door is on the way"
+      ],
+      "Basis": "MMM V3.0 definition; Rights and doors as the reference software enforces them"
+    },
+    {
+      "Name": "open",
+      "Action": "Property Change",
+      "Performer": "?a",
+      "Parameters": [
+        "?d",
+        "?l"
+      ],
+      "Needs": [
+        [
+          "at",
+          "?a",
+          "?l"
+        ],
+        [
+          "reaches",
+          "?l",
+          "?d"
+        ],
+        [
+          "mayChange",
+          "?a",
+          "?d"
+        ],
+        [
+          "not",
+          [
+            "open",
+            "?d"
+          ]
+        ]
+      ],
+      "Adds": [
+        [
+          "open",
+          "?d"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "LocOOR: farther than 2.5 m from the door",
+        "InsRights"
+      ],
+      "Basis": "Item Property OpenState; reference software"
+    },
+    {
+      "Name": "close",
+      "Action": "Property Change",
+      "Performer": "?a",
+      "Parameters": [
+        "?d",
+        "?l"
+      ],
+      "Needs": [
+        [
+          "at",
+          "?a",
+          "?l"
+        ],
+        [
+          "reaches",
+          "?l",
+          "?d"
+        ],
+        [
+          "mayChange",
+          "?a",
+          "?d"
+        ],
+        [
+          "open",
+          "?d"
+        ]
+      ],
+      "Adds": [],
+      "Removes": [
+        [
+          "open",
+          "?d"
+        ]
+      ],
+      "Fails": [
+        "LocOOR",
+        "InsRights"
+      ],
+      "Basis": "as open"
+    },
+    {
+      "Name": "ring",
+      "Action": "MM-Add",
+      "Performer": "?a",
+      "Parameters": [
+        "?l",
+        "?home"
+      ],
+      "Needs": [
+        [
+          "at",
+          "?a",
+          "?l"
+        ],
+        [
+          "bellAt",
+          "?l",
+          "?home"
+        ],
+        [
+          "mayAdd",
+          "?a",
+          "?home"
+        ]
+      ],
+      "Adds": [
+        [
+          "happened",
+          "bell",
+          "?a"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "InsRights"
+      ],
+      "Basis": "reference software: MM-Add of an Audio Object. To check: perceptibility without MM-Enable"
+    },
+    {
+      "Name": "ask-identity",
+      "Action": "MM-Add",
+      "Performer": "?a",
+      "Parameters": [
+        "?l",
+        "?o"
+      ],
+      "Needs": [
+        [
+          "at",
+          "?a",
+          "?l"
+        ],
+        [
+          "mayAdd",
+          "?a",
+          "?l"
+        ],
+        [
+          "hears",
+          "?o",
+          "?a"
+        ]
+      ],
+      "Adds": [
+        [
+          "asked",
+          "?o",
+          "?a"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "InsRights",
+        "nobody hears"
+      ],
+      "Basis": "speech as the reference software does it: MM-Add of an Audio Object. To check: perceptibility without MM-Enable"
+    },
+    {
+      "Name": "say-identity",
+      "Action": "MM-Add",
+      "Performer": "?a",
+      "Parameters": [
+        "?l",
+        "?o"
+      ],
+      "Needs": [
+        [
+          "at",
+          "?a",
+          "?l"
+        ],
+        [
+          "mayAdd",
+          "?a",
+          "?l"
+        ],
+        [
+          "hears",
+          "?o",
+          "?a"
+        ]
+      ],
+      "Adds": [
+        [
+          "said",
+          "?a",
+          "?o"
+        ],
+        [
+          "knows",
+          "?o",
+          "identity",
+          "?a"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "InsRights",
+        "nobody hears"
+      ],
+      "Basis": "as ask-identity"
+    },
+    {
+      "Name": "interpret",
+      "Action": "Interpret",
+      "Performer": "?a",
+      "Parameters": [
+        "?o"
+      ],
+      "Needs": [
+        [
+          "hasAnswerOf",
+          "?a",
+          "?o"
+        ]
+      ],
+      "Adds": [
+        [
+          "knows",
+          "?a",
+          "identity",
+          "?o"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "the element asked for is not found"
+      ],
+      "Basis": "InterpretPA V3.0; the reference software does not carry it out"
+    },
+    {
+      "Name": "tell",
+      "Action": "MM-Send",
+      "Performer": "?a",
+      "Parameters": [
+        "?h",
+        "?o"
+      ],
+      "Needs": [
+        [
+          "knows",
+          "?a",
+          "identity",
+          "?o"
+        ],
+        [
+          "serves",
+          "?a",
+          "?h"
+        ]
+      ],
+      "Adds": [
+        [
+          "knows",
+          "?h",
+          "identity",
+          "?o"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "the receiving Process does not exist"
+      ],
+      "Basis": "MMM V3.0 definition"
+    }
+  ]
+}

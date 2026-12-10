@@ -1,0 +1,84 @@
+{
+  "Header": "MMC-GOA-DRAFT",
+  "MInstance": "MMM",
+  "UEnvironment": "MMM-Test",
+  "GoalID": "GOA-order2",
+  "GoalTime": {
+    "Header": "OSD-STM-V1.5",
+    "SimpleTimeID": "STM-draft",
+    "SimpleTimeData": [
+      {
+        "FlagsByte": 1,
+        "StartTime": 1796947200,
+        "EndTime": 1796947200,
+        "AccuracyPlusMinus": 1
+      }
+    ]
+  },
+  "SessionID": "draft",
+  "Provenance": {
+    "Source": "human_command",
+    "CommandID": "order2"
+  },
+  "Objectives": [
+    {
+      "ObjectiveID": "O1",
+      "Of": "Anna",
+      "Description": "The door is open.",
+      "When": {
+        "Header": "MMM-BEV-V3.0",
+        "BasicEventID": "bell",
+        "APA1": {
+          "Action": "MM-Add",
+          "Item": {
+            "Type": "https://ontologies.mpai.community/MMM4/V3.0/draft#DoorbellSound"
+          }
+        }
+      },
+      "Persistence": "Once",
+      "States": [
+        {
+          "Subject": "Apt-FrontDoor",
+          "Relation": "https://ontologies.mpai.community/MMM4/V3.0/draft#openState",
+          "Object": "Open"
+        }
+      ]
+    },
+    {
+      "ObjectiveID": "O2",
+      "Of": "Anna",
+      "Description": "Anna knows who the visitor is, by asking.",
+      "After": [
+        "O1"
+      ],
+      "By": "Asking",
+      "Knows": {
+        "Who": {
+          "ID": "Anna"
+        },
+        "About": {
+          "Label": "Visitor"
+        },
+        "What": "https://ontologies.mpai.community/MMM4/V3.0/draft#identity"
+      }
+    },
+    {
+      "ObjectiveID": "O3",
+      "Of": "Anna",
+      "Description": "Pete knows who the visitor is.",
+      "After": [
+        "O2"
+      ],
+      "By": "Telling",
+      "Knows": {
+        "Who": {
+          "ID": "Pete"
+        },
+        "About": {
+          "Label": "Visitor"
+        },
+        "What": "https://ontologies.mpai.community/MMM4/V3.0/draft#identity"
+      }
+    }
+  ]
+}

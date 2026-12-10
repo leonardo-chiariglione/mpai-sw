@@ -1,0 +1,14 @@
+{
+  "Draft": true,
+  "Rules": [
+    {
+      "Deontic": "Must",
+      "Text": "A door of a home that a User opened in order to go out or in is closed after passing."
+    },
+    {
+      "Deontic": "May Not",
+      "Text": "An A-User performs no Action that its Workflow does not need."
+    }
+  ],
+  "Rights": "Brought by the accepted order (M3357): mayBeAt, mayChange and mayAdd for the M-Locations and doors of the order, within the Rights of the H-User."
+}

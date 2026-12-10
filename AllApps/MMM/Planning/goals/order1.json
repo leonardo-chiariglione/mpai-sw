@@ -1,0 +1,43 @@
+{
+  "Header": "MMC-GOA-DRAFT",
+  "MInstance": "MMM",
+  "UEnvironment": "MMM-Test",
+  "GoalID": "GOA-order1",
+  "GoalTime": {
+    "Header": "OSD-STM-V1.5",
+    "SimpleTimeID": "STM-draft",
+    "SimpleTimeData": [
+      {
+        "FlagsByte": 1,
+        "StartTime": 1796947200,
+        "EndTime": 1796947200,
+        "AccuracyPlusMinus": 1
+      }
+    ]
+  },
+  "SessionID": "draft",
+  "Provenance": {
+    "Source": "human_command",
+    "CommandID": "order1"
+  },
+  "Objectives": [
+    {
+      "ObjectiveID": "O1",
+      "Of": "Leo",
+      "Description": "Leo is outside the apartment, in front of its entrance door, and stays there.",
+      "States": [
+        {
+          "Subject": "Leo",
+          "Relation": "https://ontologies.mpai.community/MMM4/V3.0/draft#outsideOf",
+          "Object": "Apartment"
+        },
+        {
+          "Subject": "Leo",
+          "Relation": "https://ontologies.mpai.community/MMM4/V3.0/draft#inFrontOf",
+          "Object": "Apt-FrontDoor"
+        }
+      ],
+      "Maintain": true
+    }
+  ]
+}

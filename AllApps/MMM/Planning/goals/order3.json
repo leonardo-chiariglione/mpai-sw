@@ -1,0 +1,94 @@
+{
+  "Header": "MMC-GOA-DRAFT",
+  "MInstance": "MMM",
+  "UEnvironment": "MMM-Test",
+  "GoalID": "GOA-order3",
+  "GoalTime": {
+    "Header": "OSD-STM-V1.5",
+    "SimpleTimeID": "STM-draft",
+    "SimpleTimeData": [
+      {
+        "FlagsByte": 1,
+        "StartTime": 1796947200,
+        "EndTime": 1796947200,
+        "AccuracyPlusMinus": 1
+      }
+    ]
+  },
+  "SessionID": "draft",
+  "Provenance": {
+    "Source": "human_command",
+    "CommandID": "order3"
+  },
+  "Objectives": [
+    {
+      "ObjectiveID": "O1",
+      "Of": "Leo",
+      "Description": "The bell is rung.",
+      "Happens": {
+        "Action": "MM-Add",
+        "Actor": {
+          "ID": "Leo"
+        },
+        "Item": {
+          "Type": "https://ontologies.mpai.community/MMM4/V3.0/draft#DoorbellSound"
+        }
+      }
+    },
+    {
+      "ObjectiveID": "O2",
+      "Of": "Leo",
+      "Description": "The door opens.",
+      "After": [
+        "O1"
+      ],
+      "Await": {
+        "Header": "MMM-BEV-V3.0",
+        "BasicEventID": "door-opened",
+        "APA1": {
+          "Action": "Property Change",
+          "Item": {
+            "ID": "Apt-FrontDoor"
+          },
+          "ItemAttribute": {
+            "Name": "OpenState",
+            "Value": "Open"
+          }
+        }
+      },
+      "Within": 90
+    },
+    {
+      "ObjectiveID": "O3",
+      "Of": "Leo",
+      "Description": "Who asks knows who Leo is.",
+      "After": [
+        "O1"
+      ],
+      "If": {
+        "Header": "MMM-BEV-V3.0",
+        "BasicEventID": "asked",
+        "APA1": {
+          "Action": "MM-Add",
+          "Actor": {
+            "Label": "Asker"
+          },
+          "Item": {
+            "Type": "https://ontologies.mpai.community/MMM4/V3.0/draft#IdentityQuestion"
+          }
+        }
+      },
+      "Within": 90,
+      "By": "Telling",
+      "Knows": {
+        "Who": {
+          "Label": "Asker"
+        },
+        "About": {
+          "ID": "Leo"
+        },
+        "What": "https://ontologies.mpai.community/MMM4/V3.0/draft#identity"
+      }
+    }
+  ]
+}
