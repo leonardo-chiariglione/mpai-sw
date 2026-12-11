@@ -20,8 +20,8 @@
     "SourceAIM":                       { "type": "string", "pattern": "^PGM-[A-Z]{3}-V1\\.0$",
                                          "description": "Header of the AIM or Sub-AIM that sends the Request or the Response (e.g., PGM-ASD-V1.0), or of the AIM to which a Response is sent." },
 
-    "Subject":                         { "type": "string", "enum": [ "audio", "visual", "user", "ava", "context", "prompt", "personality", "deliberation" ],
-                                         "description": "The medium or the entity the exchange relates to: the audio scene, the visual scene, the User, the alignment of audio and visual Entities, or the context, prompt, personality or deliberation of the A-User." },
+    "Subject":                         { "type": "string", "enum": [ "audio", "visual", "user", "ava", "context", "prompt", "personality", "deliberation", "planning" ],
+                                         "description": "The medium or the entity the exchange relates to: the audio scene, the visual scene, the User, the alignment of audio and visual Entities, or the context, prompt, personality, deliberation or planning of the A-User." },
 
     "UserIDs":                         { "type": "array", "items": { "type": "string" }, "description": "Identifiers of the Users the exchange relates to, where the Subject is user." },
     "DomainID":                        { "type": "string", "description": "Request only. Identifier of the domain the Request concerns." },

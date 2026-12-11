@@ -25,8 +25,24 @@
 
   "$defs":                  {
 
-    "Objective":            { "type": "object", "additionalProperties": false, "required": [ "ObjectiveID", "ActionType" ], "properties": {
+    "Objective":            { "type": "object", "additionalProperties": false, "required": [ "ObjectiveID" ], "anyOf": [ { "required": [ "ActionType" ] }, { "required": [ "States" ] }, { "required": [ "Happens" ] }, { "required": [ "Await" ] }, { "required": [ "Knows" ] } ], "properties": {
       "ObjectiveID":        { "type": "string" },
+      "Of":                 { "type": "string", "description": "The Process that is to reach the Objective." },
+      "States":             { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/State" }, "description": "All of these are to be the case." },
+      "Happens":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json#/$defs/APA", "description": "This Action is to be done." },
+      "Await":              { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json", "description": "This Event is to be waited for." },
+      "Knows":              { "type": "object", "additionalProperties": false, "required": [ "Who", "About", "What" ], "description": "A Process is to know something about another.", "properties": {
+        "Who":              { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json#/$defs/Field" },
+        "About":            { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json#/$defs/Field" },
+        "What":             { "type": "string", "format": "uri" } } },
+
+      "By":                 { "type": "string", "enum": [ "Asking", "Telling" ], "description": "The way, only when the order names it." },
+      "After":              { "type": "array", "items": { "type": "string" }, "description": "Objectives to be reached before this one." },
+      "When":               { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json", "description": "The Objective is pursued from when this Event happens." },
+      "If":                 { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/BasicEvent.json", "description": "The Objective exists only if this Event happens." },
+      "Within":             { "type": "number", "minimum": 0, "description": "Seconds to wait for the Event of When, Await or If." },
+      "Persistence":        { "type": "string", "enum": [ "Once", "Every time" ] },
+      "Maintain":           { "type": "boolean", "description": "The States are to stay so after being reached." },
       "ActionType":         { "type": "string", "enum": [ "inform", "watch", "fetch", "greet", "act", "query" ] },
       "Description":        { "type": "string", "maxLength": 2048 },
       "Priority":           { "type": "integer", "minimum": 1, "maximum": 10 },
@@ -38,4 +54,9 @@
       "Constraints":        { "type": "object", "additionalProperties": false, "properties": {
         "PriorityLevel":    { "type": "string", "enum": [ "low", "normal", "high" ] },
         "Deadline":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" } } },
-      "IntentPayload":      { "type": "string" } } } } }
+      "IntentPayload":      { "type": "string" } } },
+
+    "State":                { "type": "object", "additionalProperties": false, "required": [ "Subject", "Relation", "Object" ], "properties": {
+      "Subject":            { "type": "string" },
+      "Relation":           { "type": "string", "format": "uri" },
+      "Object":             { "type": "string" } } } } }

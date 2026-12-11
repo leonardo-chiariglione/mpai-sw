@@ -1,0 +1,24 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://services.mpai.community/schemas/PGM1/V1.0/data/State.json",
+  "title":                "State V1.0",
+  "description":          "What is the case, at a time, in the part of an M-Instance or of the Universe that matters to a Goal: relations between Items, and what Processes know. It says how things are, not how a User is: that is the Entity State of MPAI-MMC.",
+  "type":                 "object",
+  "additionalProperties": false,
+  "required":             [ "Header", "MInstance", "UEnvironment", "SessionID", "StateID", "StateTime", "Relations" ],
+
+  "properties":           {
+
+    "Header":             { "type": "string", "const": "PGM-STT-V1.0" },
+    "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
+    "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
+    "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },
+    "StateID":            { "type": "string" },
+    "StateTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+
+    "Relations":          { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "Relation" ], "properties": {
+      "Relation":         { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Goal.json#/$defs/State" },
+      "Time":             { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json", "description": "When the relation was last observed or reported." },
+      "Source":           { "type": "string", "enum": [ "captured", "response", "event", "told" ], "description": "How the A-User came to know it." } } } },
+
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

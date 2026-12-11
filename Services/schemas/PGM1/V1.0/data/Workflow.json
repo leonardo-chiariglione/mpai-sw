@@ -1,0 +1,23 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://services.mpai.community/schemas/PGM1/V1.0/data/Workflow.json",
+  "title":                "Workflow V1.0",
+  "description":          "The steps that reach a Goal, written in the Workflow Description Language, with the Process that is to run them and the Rights they require. Planning composes it, A-User Control releases it when the H-User has accepted it, and a User Agent runs it.",
+  "type":                 "object",
+  "additionalProperties": false,
+  "required":             [ "Header", "MInstance", "UEnvironment", "SessionID", "WorkflowID", "WorkflowTime", "GoalID", "ProcessID", "WDL" ],
+
+  "properties":           {
+
+    "Header":             { "type": "string", "const": "PGM-WKF-V1.0" },
+    "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
+    "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
+    "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },
+    "WorkflowID":         { "type": "string" },
+    "WorkflowTime":       { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "GoalID":             { "type": "string", "description": "Identifier of the Goal the Workflow reaches." },
+    "ProcessID":          { "type": "string", "description": "Identifier of the Process that is to run the Workflow." },
+    "Rights":             { "type": "array", "items": { "type": "string" }, "description": "The Rights the steps of the Workflow require." },
+    "WDL":                { "type": "string", "description": "The Workflow, in the Workflow Description Language." },
+
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

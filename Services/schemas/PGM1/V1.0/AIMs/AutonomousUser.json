@@ -9,6 +9,7 @@
 
   "ExternalPorts":   [{"Name": "HumanCommand",               "Direction": "Input",  "DataType": "PGM-HCM-V1.0",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "ProcessActionResponse",      "Direction": "Input",  "DataType": "MMM-PAC-V2.2",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Event",                      "Direction": "Input",  "DataType": "MMM-EVT-V3.0",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "TextObject",                 "Direction": "Input",  "DataType": "OSD-BTO-V1.5",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AudioObject",                "Direction": "Input",  "DataType": "OSD-BAO-V1.5",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "VisualObject",               "Direction": "Input",  "DataType": "OSD-BVO-V1.5",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
@@ -23,6 +24,7 @@
                       {"Name": "ProcessActionRequest",       "Direction": "Output", "DataType": "MMM-PAC-V2.2",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AUCAUSRequest",              "Direction": "Output", "DataType": "PGM-UCS-V1.0",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "InteractionHistoryRequest",  "Direction": "Output", "DataType": "PGM-IHI-V1.0",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Workflow",                   "Direction": "Output", "DataType": "PGM-WKF-V1.0",                     "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "PortableAvatar",             "Direction": "Output", "DataType": "PAF-PAV-V1.6",                     "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [{"AIMType": "PGM-AUC-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
@@ -30,6 +32,7 @@
                       {"AIMType": "PGM-PRC-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
                       {"AIMType": "PGM-BKN-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
                       {"AIMType": "PGM-DAC-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
+                      {"AIMType": "PGM-PLN-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
                       {"AIMType": "PGM-USR-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
                       {"AIMType": "PGM-PAL-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
                       {"AIMType": "PGM-AUF-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}}],
@@ -89,7 +92,15 @@
                       {"Output": {"AIMCode": "", "DataType": "OSD-B3O-V1.5"}, "Input": {"AIMCode": "PGM-AUF-V1.0", "DataType": "OSD-B3O-V1.5"}},
                       {"Output": {"AIMCode": "", "DataType": "AIP-MLO-V1.0"}, "Input": {"AIMCode": "PGM-AUF-V1.0", "DataType": "AIP-MLO-V1.0"}},
                       {"Output": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMCode": "", "DataType": "PAF-PAV-V1.6"}},
-                      {"Output": {"AIMCode": "", "DataType": "OSD-IID-V1.5"}, "Input": {"AIMCode": "PGM-AUF-V1.0", "DataType": "OSD-IID-V1.5"}}],
+                      {"Output": {"AIMCode": "", "DataType": "OSD-IID-V1.5"}, "Input": {"AIMCode": "PGM-AUF-V1.0", "DataType": "OSD-IID-V1.5"}},
+                      {"Output": {"AIMCode": "", "DataType": "MMM-EVT-V3.0"}, "Input": {"AIMCode": "PGM-AUC-V1.0", "DataType": "MMM-EVT-V3.0"}},
+                      {"Output": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-WKF-V1.0"}, "Input": {"AIMCode": "", "DataType": "PGM-WKF-V1.0"}},
+                      {"Output": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-UCN-V1.0"}, "Input": {"AIMCode": "PGM-PLN-V1.0", "DataType": "PGM-UCN-V1.0"}},
+                      {"Output": {"AIMCode": "PGM-PLN-V1.0", "DataType": "PGM-UCN-V1.0"}, "Input": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-UCN-V1.0"}},
+                      {"Output": {"AIMCode": "PGM-BKN-V1.0", "DataType": "PGM-KPL-V1.0"}, "Input": {"AIMCode": "PGM-PLN-V1.0", "DataType": "PGM-KPL-V1.0"}},
+                      {"Output": {"AIMCode": "PGM-PLN-V1.0", "DataType": "PGM-KPL-V1.0"}, "Input": {"AIMCode": "PGM-BKN-V1.0", "DataType": "PGM-KPL-V1.0"}},
+                      {"Output": {"AIMCode": "PGM-PLN-V1.0", "DataType": "PGM-DOM-V1.0"}, "Input": {"AIMCode": "PGM-DAC-V1.0", "DataType": "PGM-DOM-V1.0"}},
+                      {"Output": {"AIMCode": "PGM-DAC-V1.0", "DataType": "PGM-DOM-V1.0"}, "Input": {"AIMCode": "PGM-PLN-V1.0", "DataType": "PGM-DOM-V1.0"}}],
 
   "AIMLicence":       "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",
 

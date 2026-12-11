@@ -1,0 +1,35 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://services.mpai.community/schemas/PGM1/V1.0/data/BKNPLN.json",
+  "title":                "BKN-PLN V1.0",
+  "description":          "The Data Type exchanged between Basic Knowledge and Planning, implemented with the Model Context Protocol. It has two modes, told apart by Mode: Request (RQ), sent by Basic Knowledge, that gives Planning a Goal or asks whether one can be reached; and Response (RS), sent by Planning, that says whether a Workflow was composed, what is missing or why the Goal cannot be reached. The exchanges of one dialogue are told apart by TurnIndex within the DialogID.",
+  "type":                 "object",
+  "additionalProperties": false,
+  "required":             [ "Header", "Mode", "MInstance", "UEnvironment", "SessionID", "DialogID", "TurnIndex", "QueryID", "QueryTime" ],
+
+  "properties":           {
+
+    "Header":             { "type": "string", "const": "PGM-KPL-V1.0" },
+    "Mode":               { "type": "string", "enum": [ "RQ", "RS" ], "description": "RQ: Request. RS: Response." },
+    "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
+    "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
+    "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },
+    "DialogID":           { "type": "string", "description": "Identifier of the dialogue (the Model Context Protocol session) to which the exchange belongs." },
+    "TurnIndex":          { "type": "integer", "minimum": 0, "description": "Ordinal position of the exchange in the dialogue, starting from 0. A Response has the TurnIndex of its Request." },
+    "QueryID":            { "type": "string", "description": "Identifier of this Request or Response." },
+    "QueryTime":          { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "RequestID":          { "type": "string", "description": "Response only. ID of the Request this Response answers." },
+
+    "Kind":               { "type": "string", "enum": [ "plan", "feasibility" ], "description": "Request only. plan: compose a Workflow. feasibility: say whether the Goal can be reached." },
+    "Goal":               { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Goal.json", "description": "Request only. The Goal." },
+
+    "Outcome":            { "type": "string", "enum": [ "planned", "feasible", "missing", "not_possible" ], "description": "Response only. The outcome." },
+    "Missing":            { "type": "array", "description": "Response only. What Planning needs to know, when the Outcome is missing.", "items": { "type": "object", "additionalProperties": false, "required": [ "Statement" ], "properties": {
+      "ObjectiveID":      { "type": "string" },
+      "Statement":        { "type": "string", "description": "What is missing, in natural language." } } } },
+
+    "Reason":             { "type": "string", "description": "Response only. Why the Goal cannot be reached, in natural language." },
+
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":      { "type": "string", "maxLength": 2048 } },
+  "allOf":                [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Kind", "Goal" ], "properties": { "RequestID": false, "Outcome": false, "Missing": false, "Reason": false } } },
+  { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome" ], "properties": { "Kind": false, "Goal": false } } } ] }
