@@ -190,11 +190,11 @@ public sealed class MasServer
         var app = builder.Build();
         app.Run(HandleAsync);
 
-        Console.WriteLine($"[MAS] Listening on {listenUrl}");
+        Console.WriteLine($"{Stamp} [MAS] Listening on {listenUrl}");
         Console.WriteLine(certificate is null
             ? "[MAS] No certificate supplied - Kestrel default."
             : $"[MAS] Certificate: {certificate.Subject} (expires {certificate.NotAfter:u})");
-        Console.WriteLine($"[MAS] Data Types: {string.Join(", ", codecs.KnownDataTypes)}");
+        Console.WriteLine($"{Stamp} [MAS] Data Types: {string.Join(", ", codecs.KnownDataTypes)}");
         Console.WriteLine(bearerToken is null
             ? "[MAS] No bearer token configured - every caller is accepted."
             : "[MAS] Bearer token required.");
@@ -395,7 +395,7 @@ public sealed class MasServer
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[MAS] EXCEPTION: {ex}");
+            Console.WriteLine($"{Stamp} [MAS] EXCEPTION: {ex}");
             await Write(ctx, 500, "text/plain", ex.Message);
         }
     }
@@ -542,14 +542,14 @@ public sealed class MasServer
                 {
                     var old = mine.Where(i => i.Modules.IsEmpty && DateTime.UtcNow - i.Made > TimeSpan.FromSeconds(10)).OrderBy(i => i.Made).FirstOrDefault() ?? mine.OrderBy(i => i.Made).First();
                     mine.Remove(old);
-                    Console.WriteLine($"[MAS] a person has {MaxRunsPerPerson} runs: {(old.Modules.IsEmpty ? "the oldest without a Module" : "the oldest")}, {old.Id}, is closed");
+                    Console.WriteLine($"{Stamp} [MAS] a person has {MaxRunsPerPerson} runs: {(old.Modules.IsEmpty ? "the oldest without a Module" : "the oldest")}, {old.Id}, is closed");
                     Close(old.Id);
                 }
             }
             instances[id] = sci;
         }
 
-        Console.WriteLine($"[MAS] Controller Instance {id}");
+        Console.WriteLine($"{Stamp} [MAS] Controller Instance {id}");
 
         // The optional "prefix" field is not returned: this server serves the
         // standard /MPAI/AIFU prefix, and an RCA must cope with either.
@@ -579,7 +579,7 @@ public sealed class MasServer
             sci.Credentials?.RevokeAll();
         }
         runner.SessionEnded(cid);
-        Console.WriteLine($"[MAS] Controller Instance {cid} closed");
+        Console.WriteLine($"{Stamp} [MAS] Controller Instance {cid} closed");
     }
 
     // The sessions of a client that left, or is heard from no more.
@@ -619,7 +619,7 @@ public sealed class MasServer
         var module = new ModuleInstance { Id = id, Name = name!, Key = own ? id : name! };
         sci.Modules[module.Id] = module;
 
-        Console.WriteLine($"[MAS] Module {name} started as {module.Id}");
+        Console.WriteLine($"{Stamp} [MAS] Module {name} started as {module.Id}");
 
         await WriteState(ctx, sci, module);
     }
@@ -688,7 +688,7 @@ public sealed class MasServer
             await Write(ctx, 500, "text/plain", refusedWrite);
             return;
         }
-        Console.WriteLine($"[MAS] input {port.Key} ({wire.Length:N0} bytes)");
+        Console.WriteLine($"{Stamp} [MAS] input {port.Key} ({wire.Length:N0} bytes)");
         await Write(ctx, 200, "text/plain", "OK");
     }
 
@@ -730,6 +730,9 @@ public sealed class MasServer
         return null;
     }
 
+    // The time of a line of the log (2026-12-12): where the time of an App goes is read from the stamps of its steps.
+    private static string Stamp => DateTime.Now.ToString("HH:mm:ss.fff");
+
     private async Task SendOutput(HttpContext ctx, Sci sci, ModuleInstance module, string typeSegment, string numberSegment)
     {
         if (!PortSegment.TryParse(typeSegment, numberSegment, out var dataType, out var portNumber))
@@ -759,15 +762,17 @@ public sealed class MasServer
         if (runner is IContinuousModuleRunner continuous && continuous.IsContinuous(module.Key))
         {
             var limit = int.TryParse(ctx.Request.Query["timeout"], out var ms) && ms > 0 ? ms : 60_000;
+            var waited = System.Diagnostics.Stopwatch.StartNew();
             var (json, outcome) = await Task.Run(() => continuous.Read(module.Key, port.Key, limit));
             if (json is null)
             {
                 await Write(ctx, outcome == "NotProduced" ? 404 : 500, "text/plain", $"No output for Port {port.Key} ({outcome}).");
                 return;
             }
-            if (Environment.GetEnvironmentVariable("MPAI_DIAG") == "1") Console.WriteLine($"[MAS] output {dataType}#{portNumber} read {json.Length} bytes at {DateTime.Now:HH:mm:ss.fff} (client port {ctx.Connection.RemotePort}, request {ctx.TraceIdentifier})");
+            Console.WriteLine($"{Stamp} [MAS] output {dataType}#{portNumber}: {json.Length:N0} bytes, waited {waited.Elapsed.TotalSeconds:0.0} s");
+            if (Environment.GetEnvironmentVariable("MPAI_DIAG") == "1") Console.WriteLine($"{Stamp} [MAS] output {dataType}#{portNumber} read {json.Length} bytes at {DateTime.Now:HH:mm:ss.fff} (client port {ctx.Connection.RemotePort}, request {ctx.TraceIdentifier})");
             try { await WriteOutput(ctx, module, port, codecs.ToWire(dataType, json)); }
-            catch (Exception lost) { Console.WriteLine($"[MAS] output {dataType}#{portNumber} read {json.Length} bytes and NOT sent: {lost.GetType().Name}: {lost.Message}"); throw; }
+            catch (Exception lost) { Console.WriteLine($"{Stamp} [MAS] output {dataType}#{portNumber} read {json.Length} bytes and NOT sent: {lost.GetType().Name}: {lost.Message}"); throw; }
             return;
         }
 
@@ -779,7 +784,9 @@ public sealed class MasServer
         {
             if (module.Outputs is null)
             {
+                var running = System.Diagnostics.Stopwatch.StartNew();
                 var result = runner.Run(module.Key, module.Inputs, sci.Id);
+                Console.WriteLine($"{Stamp} [MAS] run of {module.Name}: {running.Elapsed.TotalSeconds:0.0} s");
 
                 if (result.Error is not null)
                 {
