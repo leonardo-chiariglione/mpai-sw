@@ -58,6 +58,34 @@ public class PlanningTests(ITestOutputHelper output)
     [InlineData("greet the visitor", "Hello.")]
     public void TheWordsOfAGreeting(string part, string said) => Assert.Equal(said, OrderGoal.Greeting(part));
 
+    // An order in French is an order: its parts are split at "et", and "la porte d'entrée" is the door (it was answered as a chat, with no plan and no door closed behind).
+    [Fact]
+    public async Task AnOrderInFrenchIsAnOrder()
+    {
+        var order = await OrderGoal.Of(new OnePerPart("stand_outside"), "quitte l'appartement et place-toi devant la porte d'entrée de l'appartement", default);
+        Assert.NotNull(order);
+        Assert.Equal(["stand_outside"], order.Asked);
+        Assert.Null(await OrderGoal.Of(new OnePerPart("stand_outside"), "prépare-moi un café", default));
+    }
+
+    [Theory]
+    [InlineData("oui", true)]
+    [InlineData("d'accord", true)]
+    [InlineData("ja", true)]
+    [InlineData("non merci", false)]
+    [InlineData("nein", false)]
+    public void YesAndNoInOtherLanguages(string said, bool yes) => Assert.Equal(yes, OrderGoal.Answer(said));
+
+    private sealed class OnePerPart(string label) : ILanguageModel
+    {
+        public Task<string> AnswerAsync(string system, string user, JsonObject schema)
+        {
+            var answer = new JsonObject();
+            foreach (var p in schema["properties"]!.AsObject()) answer[p.Key] = label;
+            return Task.FromResult(answer.ToJsonString());
+        }
+    }
+
     [Theory]
     [InlineData("open the door")]
     [InlineData("ask who it is")]

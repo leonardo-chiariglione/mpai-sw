@@ -294,7 +294,7 @@ applySide();
 
 // ---- the window: the whole screen, and the way back to Windows --------------------------------------------------------------------------------------
 const fullscreen = () => document.fullscreenElement || document.documentElement.requestFullscreen?.().catch(() => { });
-$('#full').onclick = fullscreen;
+$('#full').onclick = () => document.fullscreenElement ? document.exitFullscreen().catch(() => { }) : fullscreen();   // a toggle: out of the full screen the other tabs and windows of the browser are reachable
 $('#ret').onclick = async () => { if (document.fullscreenElement) await document.exitFullscreen().catch(() => { }); fetch('/api/windows', { method: 'POST' }); };
 // CLOSE ends Thalia: the window closes, the Apps it started stop. Where Apps run, the User is asked first.
 $('#quit').onclick = async () => {
@@ -316,7 +316,7 @@ document.addEventListener('click', async function fill() {   // kept until it ha
   if (document.fullscreenElement) { document.removeEventListener('click', fill); return; }
   try { await document.documentElement.requestFullscreen(); document.removeEventListener('click', fill); } catch { }
 }, true);
-document.addEventListener('fullscreenchange', () => { $('#full').hidden = !!document.fullscreenElement; });
+document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; $('#full').textContent = on ? 'Exit full screen' : 'Full screen'; $('#full').title = on ? 'Leave the full screen: the other tabs of the browser come back' : 'Fill the screen'; });
 
 // ---- the catalogue -----------------------------------------------------------------------------------------------------------------------------------
 // Drawn again only when something changed, so that an open "What its Module needs" stays open.
