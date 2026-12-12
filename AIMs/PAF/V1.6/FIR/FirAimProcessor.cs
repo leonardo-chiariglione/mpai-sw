@@ -116,7 +116,9 @@ public sealed class FirAimProcessor : IAimProcessor
 
         // Detect faces (SCRFD separates them); take the user's face = the most
         // prominent (largest area) when several are present.
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         var faces = _detector.Detect(picture.Data);
+        var detectedIn = clock.ElapsedMilliseconds;
         Mpai.Core.MpaiDiag.Append("mac-diag.log", "[FIR] type=" + (picture.VisualQualifier?.Attributes?.VisualObjectType ?? "nil") + " bytes=" + (picture.Data == null ? 0 : picture.Data.Length) + " faces=" + faces.Count + System.Environment.NewLine);
         if (faces.Count == 0)
         {
@@ -138,9 +140,11 @@ public sealed class FirAimProcessor : IAimProcessor
 
         // Crop the face and identify it.
         using Image<Rgb24> crop = FaceCrop.Crop(picture.Data, face.X1, face.Y1, face.X2, face.Y2);
+        clock.Restart();
         InstanceIdentifier identity = _recogniser is not null
             ? IdentifyCrop(crop)
             : CoarseFaceIdentity();
+        System.Console.WriteLine($"{Mpai.Core.AimLog.Stamp} [PAF-FIR-V1.6] {faces.Count} face(s) found in {detectedIn} ms, identified in {clock.ElapsedMilliseconds} ms");
 
         // Build the BBX: the face's location, carrying its JPEG crop as Visual Data.
         byte[] cropJpeg = EncodeJpeg(crop);
@@ -173,9 +177,12 @@ public sealed class FirAimProcessor : IAimProcessor
     // Embed the crop and match the gallery -> layered person IID (or coarse "face").
     private InstanceIdentifier IdentifyCrop(Image<Rgb24> crop)
     {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         if (_galleryStore is not null) _gallery.Refresh(_galleryStore);
+        var refreshed = clock.ElapsedMilliseconds;
         var fir = new FaceIdentityRecognitionAim(_recogniser, _gallery);
         var iid = fir.Identify(crop);
+        System.Console.WriteLine($"{Mpai.Core.AimLog.Stamp} [PAF-FIR-V1.6] gallery refreshed in {refreshed} ms, face embedded and matched in {clock.ElapsedMilliseconds - refreshed} ms");
         if (iid is not null && _text is { Length: > 0 }) iid = AuxiliaryText.RaiseNamed(iid, _text, TextBonus);
         try { var __c = iid?.InstanceIdentifierData; var __top = (__c != null && __c.Count > 0) ? __c[0] : null; Mpai.Core.MpaiDiag.Append("mac-diag.log", "[FIR] IID label=" + (__top == null ? "nil" : __top.InstanceLabel) + " conf=" + (__top == null ? "nil" : __top.LabelConfidenceLevel.ToString("F3")) + " candidates=" + (__c == null ? 0 : __c.Count) + System.Environment.NewLine); } catch { }
         return iid;

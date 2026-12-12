@@ -51,9 +51,11 @@ internal sealed class WhisperServer
                 if (!string.IsNullOrWhiteSpace(language)) form.Add(new StringContent(language), "language");
                 if (!string.IsNullOrWhiteSpace(prompt)) form.Add(new StringContent(prompt), "prompt");
 
+                var heard = System.Diagnostics.Stopwatch.StartNew();
                 using var response = await http.PostAsync("/inference", form).ConfigureAwait(false);
                 response.EnsureSuccessStatusCode();
                 using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync().ConfigureAwait(false));
+                Console.WriteLine($"{Mpai.Core.AimLog.Stamp} [MMC-ASR-V2.5] recognised {wav.Length:N0} bytes of audio in {heard.ElapsedMilliseconds} ms");
                 return json.RootElement.TryGetProperty("text", out var text) ? text.GetString() ?? "" : "";
             }
             catch (HttpRequestException) when (attempt == 0 && _process is { HasExited: true })
@@ -72,6 +74,7 @@ internal sealed class WhisperServer
             if (_process is { HasExited: false } && _http is not null) return _http;
             _http?.Dispose();
 
+            var starting = System.Diagnostics.Stopwatch.StartNew();
             int port = FreePort();
             var arguments = $"-m \"{_model}\" --host 127.0.0.1 --port {port}";
             if (_threads is > 0) arguments += $" -t {_threads}";
@@ -110,7 +113,7 @@ internal sealed class WhisperServer
                 await Task.Delay(100).ConfigureAwait(false);
             }
 
-            Console.WriteLine($"[MMC-ASR-V2.5] whisper-server ready on port {port}: {System.IO.Path.GetFileName(_model)} kept loaded");
+            Console.WriteLine($"{Mpai.Core.AimLog.Stamp} [MMC-ASR-V2.5] whisper-server ready on port {port} after {starting.ElapsedMilliseconds} ms: {System.IO.Path.GetFileName(_model)} kept loaded");
             (_process, _http) = (process, http);
             return http;
         }

@@ -33,6 +33,14 @@ public static class OnnxSessions
 
     public static InferenceSession Create(string modelPath)
     {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var session = CreateOn(modelPath);
+        Console.WriteLine($"{DateTime.Now:HH:mm:ss.fff} [ONNX] {Path.GetFileName(modelPath)}: loaded in {clock.ElapsedMilliseconds} ms");
+        return session;
+    }
+
+    private static InferenceSession CreateOn(string modelPath)
+    {
         if (Device != "cpu" && !cudaAbsent)
         {
             SessionOptions? options = null;

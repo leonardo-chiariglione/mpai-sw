@@ -62,8 +62,16 @@ public sealed class CaeAsiAimProcessor : IAimProcessor
         if (bytes is { Length: > 0 })
         {
             var samples = PcmToFloat(bytes);
-            var top = _classifier.Classify(samples).FirstOrDefault();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var ranked = _classifier.Classify(samples, 10);
+            var top = ranked.FirstOrDefault();
             isSpeech = top is not null && top.IsSpeech;
+            // WHAT THE SCANNER DECIDED AND WHY (2026-12-12): the classes that led the chunk (the names of sounds, not what anybody said) and how far Speech was from leading.
+            // With diagnostics on, a chunk judged not to be speech is kept as a WAV file in the diagnostic folder, to be listened to.
+            var speech = ranked.FirstOrDefault(c => c.IsSpeech);
+            Console.WriteLine($"{AimLog.Stamp} [CAE-ASI-V2.5] {bytes.Length / 32000.0:0.0} s of audio, judged {(isSpeech ? "speech" : "not speech")} in {clock.ElapsedMilliseconds} ms: "
+                + string.Join(", ", ranked.Take(3).Select(c => $"{c.Label} {c.Score:0.00}")) + (isSpeech ? "" : speech is null ? "; no speech class among the first 10" : $"; {speech.Label} {speech.Score:0.00}"));
+            if (!isSpeech && MpaiDiag.Enabled) MpaiDiag.WriteBytes($"asi-notspeech-{DateTime.Now:HHmmss-fff}.wav", Wav16kMono(bytes));
         }
 
         var ports = new Dictionary<string, string>();
@@ -100,6 +108,17 @@ public sealed class CaeAsiAimProcessor : IAimProcessor
         var inline = obj.BasicAudioObjectData.OfType<InlineAudioData>().FirstOrDefault();
         if (inline is null || string.IsNullOrWhiteSpace(inline.Data)) return null;
         try { return Convert.FromBase64String(inline.Data); } catch { return null; }
+    }
+
+    // The samples as the WAV file the scanner was given them as (mono, 16 kHz, 16 bits: the audio arrives so).
+    private static byte[] Wav16kMono(byte[] pcm)
+    {
+        using var ms = new System.IO.MemoryStream();
+        using var w = new System.IO.BinaryWriter(ms);
+        w.Write("RIFF"u8); w.Write(36 + pcm.Length); w.Write("WAVE"u8);
+        w.Write("fmt "u8); w.Write(16); w.Write((short)1); w.Write((short)1); w.Write(16000); w.Write(32000); w.Write((short)2); w.Write((short)16);
+        w.Write("data"u8); w.Write(pcm.Length); w.Write(pcm);
+        return ms.ToArray();
     }
 
     private static float[] PcmToFloat(byte[] bytes)

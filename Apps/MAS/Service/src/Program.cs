@@ -206,7 +206,9 @@ internal static class Program
         // only: a Module stopped because a schema was revised would be worse than
         // one that says so.
         PortDataSchema.Sink = (dataType, direction, complaint) =>
-            Console.WriteLine($"[SCHEMA] {dataType} {direction} {complaint}");
+            Console.WriteLine($"{Mpai.Core.AimLog.Stamp} [SCHEMA] {dataType} {direction} {complaint}");
+        // WHAT THE AIMs REPORT (the time of their language model, their steps) is in the log, with its time (2026-12-12).
+        Mpai.Core.AimLog.Sink = (aim, message) => Console.WriteLine($"{Mpai.Core.AimLog.Stamp} [{aim}] {message}");
 
         // What is heard and said in other scripts - Japanese, Chinese - written as
         // it is, not as question marks.
@@ -371,12 +373,14 @@ internal static class Program
         // is built with it; starting it separately would put a second Module under
         // this Controller, which cannot be.
         var modules = ModulesOf(config);
+        var loading = System.Diagnostics.Stopwatch.StartNew();
         foreach (var module in modules)
         {
             var failure = runner.Start(module);
             Console.WriteLine(failure is null
-                ? $"  {module}: ready"
-                : $"  {module}: FAILED - {failure}");
+                ? $"{Mpai.Core.AimLog.Stamp}   {module}: ready after {loading.Elapsed.TotalSeconds:0.0} s"
+                : $"{Mpai.Core.AimLog.Stamp}   {module}: FAILED - {failure}");
+            loading.Restart();
         }
 
         // THE GALLERY (M3245 3.2): the Shared Storage of Access Control Registration,

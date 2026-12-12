@@ -170,7 +170,9 @@ public sealed class PiperTtsAim : ITtsAim
     private async Task<BasicSpeechObject> SynthesiseAsync(BasicTextObject text, PiperVoice voice, string prosodyArgs)
     {
         // Synthesise: Piper produces WAV bytes from the inline text.
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         var wav = await voice.Engine.GenerateAsync(text.GetText(), prosodyArgs);
+        Console.WriteLine($"{Mpai.Core.AimLog.Stamp} [MMC-TTS-V2.5] spoke {text.GetText().Length} characters ({voice.Profile.LanguageCode ?? "default voice"}) in {clock.ElapsedMilliseconds} ms");
 
         // Build the output Speech Qualifier and attach it to the Basic Speech Object.
         var qualifier = BuildSpeechQualifier(text, voice.Profile);

@@ -49,11 +49,23 @@ public sealed class SubjectGallery
 
     // ---- Enrolment (embedding-level; media-taking helper is in IDR) --------
 
+    // THE NAME OF A SUBJECT (2026-12-12): what was typed or recognised, without the spaces and the punctuation around it. "Leonardo." and "Leonardo" were two subjects:
+    // the face matched one and the voice the other, they disagreed, and the person was refused. Punctuation inside a name stays (Anne-Marie, O'Neil).
+    public static string NameOf(string? raw)
+    {
+        var name = string.Join(' ', (raw ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        int start = 0, end = name.Length;
+        while (start < end && !char.IsLetterOrDigit(name[start])) start++;
+        while (end > start && !char.IsLetterOrDigit(name[end - 1])) end--;
+        return name[start..end];
+    }
+
     // Enrol / update a subject from already-computed embeddings. Either may be
     // null (partial enrolment: face-only or voice-only).
     public void EnrolEmbeddings(string subjectId, float[]? face = null, float[]? voice = null,
                                 string? faceTime = null, string? speechTime = null)
     {
+        subjectId = NameOf(subjectId);
         if (string.IsNullOrWhiteSpace(subjectId))
             throw new ArgumentException("subjectId required", nameof(subjectId));
         if (!_subjects.TryGetValue(subjectId, out var s))
@@ -67,10 +79,10 @@ public sealed class SubjectGallery
         if (speechTime is not null) s.SpeechTime = speechTime;
     }
 
-    public bool Remove(string subjectId) => _subjects.Remove(subjectId);
-    public bool Contains(string subjectId) => _subjects.ContainsKey(subjectId);
-    public bool HasFace(string subjectId) => _subjects.TryGetValue(subjectId, out var s) && s.FaceEmbedding is { Length: > 0 };
-    public bool HasVoice(string subjectId) => _subjects.TryGetValue(subjectId, out var s) && s.VoiceEmbedding is { Length: > 0 };
+    public bool Remove(string subjectId) => _subjects.Remove(NameOf(subjectId));
+    public bool Contains(string subjectId) => _subjects.ContainsKey(NameOf(subjectId));
+    public bool HasFace(string subjectId) => _subjects.TryGetValue(NameOf(subjectId), out var s) && s.FaceEmbedding is { Length: > 0 };
+    public bool HasVoice(string subjectId) => _subjects.TryGetValue(NameOf(subjectId), out var s) && s.VoiceEmbedding is { Length: > 0 };
 
     // What is matched against: the subjects as they are, a Refresh on another thread
     // notwithstanding.
@@ -210,6 +222,7 @@ public sealed class SubjectGallery
     // gallery rewrite.
     public void SaveSubject(AIF.SharedStorage.ISharedStorage store, string subjectId)
     {
+        subjectId = NameOf(subjectId);
         if (!_subjects.TryGetValue(subjectId, out var s)) return;
         var key = SubjectKeyPrefix + subjectId;
 
