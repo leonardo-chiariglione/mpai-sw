@@ -77,8 +77,8 @@ if (worldMode)
 // ACCOUNTS (2026-11-26): in the world, nobody enters without registering and opening an Account with its credentials, then entering with them; --no-accounts: as before (a name is enough).
 if (worldMode && !args.Contains("--no-accounts")) m.RequireCredentials = true;
 if (identity is not null) identity.Accounts = m.RequireCredentials;
-// --manager <email>: the email of the Account of the MMM Manager (2026-11-26); the level is not offered to anybody, the Account with this email is the Manager's.
-if (Arg("--manager") is { Length: > 0 } managerEmail) { m.ManagerEmail = managerEmail; Console.WriteLine("The MMM Manager: the Account with the email given by --manager."); }
+// --manager <email>: the email of the Account of the MMM Chair (2026-11-26); the level is not offered to anybody, the Account with this email is the Manager's.
+if (Arg("--manager") is { Length: > 0 } managerEmail) { m.ManagerEmail = managerEmail; Console.WriteLine("The MMM Chair: the Account with the email given by --manager."); }
 KeptState? kept = null;
 if (worldMode)
 {
@@ -96,7 +96,7 @@ else
 {
     Uc2.Setup(m);
     m.DefaultModels = ["Persona1.glb", "Persona2.glb"];   // the Personae of the Users that join from a client are drawn with these in turn
-    Meeting.Setup(m);                                      // the meeting room, its seats, the MPAI Building Service and the Secretary
+    Meeting.Setup(m);                                      // the meeting room, its seats, MPAI and the Secretary
 }
 
 // What a step means, said under its caption - for the steps whose point is not seen on the stage.
@@ -154,7 +154,7 @@ void Next()
     try { next.Release(); } catch (SemaphoreFullException) { }
 }
 
-var internalKey = Guid.NewGuid().ToString("N");        // how the services of the M-Instance (the MPAI Building Service, the Secretary, the ASR Service) get past the meeting code: they are not guests
+var internalKey = Guid.NewGuid().ToString("N");        // how the services of the M-Instance (MPAI, the Secretary, the ASR Service) get past the meeting code: they are not guests
 var avatarFolder = Path.Combine(repo, "Apps", "ABV", "AVS", "Server", "avatars");
 // --https-port <port> --public-address <address>[,<address>]: the world also answers https on that port, with a certificate of its own for those addresses (DirectHttps.cs).
 var https = int.TryParse(Arg("--https-port"), out var httpsPort)
@@ -201,9 +201,9 @@ app.MapGet("/viewer/auser/token", (HttpContext ctx, string a) =>
           && !m.IsAUser(caller) && m.HumanOf(caller) is { } human && m.AUsersOf(human).Contains(a) && m.TokenOf(a) is { } token)) return Results.NotFound();
     return Results.Json(new { user = a, token });
 });
-// A SEAT OF THE APARTMENT FOR THE MANAGER'S PERSONA OR ONE OF ITS A-USERS' (2026-12-01, "My MMM Life"): the Building Service grants the Right to sit there, as it grants a seat of
+// A SEAT OF THE APARTMENT FOR THE MANAGER'S PERSONA OR ONE OF ITS A-USERS' (2026-12-01, "My MMM Life"): MPAI grants the Right to sit there, as it grants a seat of
 // the meeting room; the page then moves the Persona there. Only the Manager's H-User asks; only for the seats of the apartment.
-MeetingServices? seatsGiver = null;      // the meeting services, made below: their Building Service grants the seats
+MeetingServices? seatsGiver = null;      // the meeting services, made below: their MPAI grants the seats
 app.MapPost("/viewer/life/seat", async (HttpContext ctx, string persona, string seat) =>
 {
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller
@@ -230,7 +230,7 @@ app.MapPost("/viewer/thalia/ask", async (HttpContext ctx) =>
     // INVITATIONS (2026-12-07): the Manager's, whose members' list it is; understood and said back - nothing is sent yet
     if (System.Text.RegularExpressions.Regex.IsMatch(said, @"\binvite\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
     {
-        var words = m.AccountLevelOf(caller) != MInstance.Manager ? "Only the MMM Manager invites the members."
+        var words = m.AccountLevelOf(caller) != MInstance.Manager ? "Only the MMM Chair invites the members."
             : Mpai.Mmm.Server.ThaliaInvites.Words(Mpai.Mmm.Server.ThaliaInvites.Read(said, Mpai.Mmm.Server.ThaliaInvites.Members(Path.Combine(repo, "AllApps", "MMM", "Registry", "people.json")), DateTimeOffset.UtcNow));
         return Results.Json(new { action = "none", reply = words });
     }
@@ -246,6 +246,22 @@ app.MapPost("/viewer/thalia/ask", async (HttpContext ctx) =>
         return Results.Content(answer.ToJsonString(), "application/json");
     }
     catch (Exception e) { Console.WriteLine("Thalia: " + e.Message); return Results.Json(new { action = "none", reply = "I could not answer: " + e.Message }); }
+});
+// PETE UNDERSTANDS (2026-12-10): what the human says to its H-User becomes the steps the H-User takes; the page performs them.
+app.MapPost("/viewer/pete/understand", async (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller)) return Results.Unauthorized();
+    var asked = await System.Text.Json.Nodes.JsonNode.ParseAsync(ctx.Request.Body) as System.Text.Json.Nodes.JsonObject;
+    var said = (string?)asked?["said"] ?? "";
+    if (said.Length == 0 || thaliaModel is null) return Results.StatusCode(503);
+    List<string> Of(string key) => (asked?[key] as System.Text.Json.Nodes.JsonArray)?.Select(n => (string?)n ?? "").Where(n => n.Length > 0).ToList() ?? [];
+    try
+    {
+        var steps = await Mpai.Mmm.Server.Pete.UnderstandAsync(thaliaModel, said, Of("places"), Of("others"));
+        Console.WriteLine($"Pete - {caller}: {said} - {steps.ToJsonString()}");
+        return Results.Content(steps.ToJsonString(), "application/json");
+    }
+    catch (Exception e) { Console.WriteLine("Pete: " + e.Message); return Results.StatusCode(503); }
 });
 app.MapPost("/viewer/auser/command", async (HttpContext ctx) =>
 {
@@ -273,6 +289,11 @@ GroundCavs? groundCavs = null;
 app.MapPost("/viewer/ground/cavs", (HttpContext ctx) =>
     !(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null) ? Results.Unauthorized()
     : groundCavs is null ? Results.Json(new { state = "none", text = "This M-Instance has no Proving Ground." }) : Results.Json(groundCavs.Call()));
+// MY CAV, CALLED BY ITS OWNER through Pete (2026-12-12): its Service starts the owner's own CAV Process, whose vehicle waits in front of the Apartment (PersonalCavs).
+PersonalCavs? personalCavs = null;
+app.MapPost("/viewer/cav/call", (HttpContext ctx) =>
+    !(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } owner) ? Results.Unauthorized()
+    : personalCavs is null ? Results.Json(new { state = "none", text = "This M-Instance has no CAV to call." }) : Results.Json(personalCavs.Call(owner)));
 app.MapPost("/viewer/taxi/call", (HttpContext ctx) =>
     !(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is not null) ? Results.Unauthorized()
     : drivers is null ? Results.Json(new { state = "none", text = "This M-Instance has no taxis." }) : Results.Json(drivers.Call()));
@@ -283,7 +304,7 @@ if (kept is not null)
     _ = Task.Run(() => kept.KeepAsync(app.Lifetime.ApplicationStopping));
     app.Lifetime.ApplicationStopping.Register(() => { try { kept.Save(); Console.WriteLine($"The state of the M-Instance is kept in {kept.Folder}."); } catch (Exception e) { Console.Error.WriteLine("keeping the state: " + e.Message); } });
 }
-// The meeting's Processes: the MPAI Building Service and the Secretary, acting through the MMM-API like any Process.
+// The meeting's Processes: MPAI and the Secretary, acting through the MMM-API like any Process.
 // The ASR Service recognises with Whisper (from Access: the L3 of ASR declares the program and the model), if they can be had.
 // --no-asr: no speech recognition (no Whisper): no minutes, and the participants write to the Secretary.
 var noAsr = args.Contains("--no-asr");
@@ -320,6 +341,15 @@ if (!args.Contains("--no-summary")) { meeting.Summarise = summary.SummariseAsync
 using var secretaryUnderstands = new SecretaryInterpreter(repo, llm);
 if (!args.Contains("--no-summary")) meeting.Interpret = secretaryUnderstands.InterpretAsync;
 await meeting.StartAsync();
+// CreateMeeting (2026-12-10): the Process an Officer or the MMM Chair calls to create a meeting in this world.
+// the invitations go from the mailbox of MPAI as a Service (mail.json, Set-Mail.ps1), when this machine has one
+Mpai.Mas.Server.SmtpMailSender? invitations = null;
+try { invitations = Mpai.Mas.Server.SmtpMailSender.Load(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MAS", "mail.json")); }
+catch (Exception e) { Console.Error.WriteLine("mailbox: " + e.Message); }
+var createMeeting = new CreateMeetingProcess(inside, m, meeting, Path.Combine(repo, "AllApps", "MMM", "Registry", "people.json"),
+    invitations is null ? null : invitations.Send, Environment.GetEnvironmentVariable("THL_MMM_ADDRESS") is { Length: > 0 } publicAt ? publicAt : "https://thalia.mpai.community:4443");
+createMeeting.Start();
+_ = Task.Run(async () => { while (true) { try { await createMeeting.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("create meeting: " + e.Message); } await Task.Delay(300); } });
 // The A-Users of the world (with Accounts): each with its agent and its A-User Module; the language model of the Secretary (Ollama keeps one copy), the voices of the summary.
 if (m.RequireCredentials)
 {
@@ -381,16 +411,23 @@ if (meeting.EndsAt is { } ends) Console.WriteLine($"The meeting ends at {ends.To
 _ = Task.Run(async () => { while (true) { try { await meeting.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("meeting: " + e.Message); } await Task.Delay(200); } });
 if (m.Get(ProvingGround.ID) is not null)        // the CAV Proving Ground: its Service gives the Rights to change its conditions and runs its traffic lights
 {
-    var provingGround = new ProvingGroundService(inside, m);
+    var provingGround = new ProvingGroundService(inside, m) { RandomRed = args.Contains("--random-red") };      // --random-red: now and then every light is held red (a CAV stopped by the world)
     _ = Task.Run(async () => { while (true) { try { await provingGround.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("proving ground: " + e.Message); } await Task.Delay(500); } });
     Console.WriteLine("CAV Proving Ground: at the east end of Street y=-66 of the city.");
     groundCavs = new GroundCavs(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
+}
+if (m.TokenOf(Geometry.Service) is not null)    // the Geometry Service answers the places of the world to a Process that asks (the CAV: where the Proving Ground is)
+{
+    var geometry = new GeometryService(inside, m, World.Load(repo));
+    _ = Task.Run(async () => { while (true) { try { await geometry.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("geometry: " + e.Message); } await Task.Delay(300); } });
+    Console.WriteLine("Geometry Service: answers the places of the world.");
 }
 if (m.Get("Taxi-1") is not null)                // the taxis of the Square: their Service hires them to the CAV Processes that ask, and takes them back (M3329)
 {
     var taxis = new TaxiService(inside, m);
     _ = Task.Run(async () => { while (true) { try { await taxis.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("taxis: " + e.Message); } await Task.Delay(300); } });
     Console.WriteLine($"Taxis: {Taxis.Bays.Count} at the rank on Rank Street.");
+    personalCavs = new PersonalCavs(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
     drivers = new TaxiDrivers(m, repo, url, kept?.Folder ?? Path.Combine(Path.GetTempPath(), "MMM"));
 }
 var minutesShown = 0;

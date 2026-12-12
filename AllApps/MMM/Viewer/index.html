@@ -534,7 +534,7 @@ const BOARD_TOP = 0.78 - (0.05 - SIT_DROP);          // the table's top, in the 
 const boards = new Map(), ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
 // EXIT (2026-11-28, the author: "it is not possible to exit this page. you should add an exit button"): the window of the world closes - Thalia opened it; the Persona stays where it
 // is, as when the window is closed. A window the page may not close (opened by hand in a tab) is told how to close it.
-document.getElementById('exitBtn').onclick = () => { window.close(); setTimeout(() => { if (!window.closed) client.notice = 'This window cannot close itself: close it with Alt+F4 (or close its tab).'; }, 400); };
+document.getElementById('exitBtn').onclick = () => { window.close(); setTimeout(() => { if (!window.closed) client.say['Browser'] = 'This window cannot close itself: close it with Alt+F4 (or close its tab).'; }, 400); };
 const barCells = () => [...document.getElementById('bar').children].map((e, i) => ({ e, i })).sort((a, b) => (+a.e.style.order || 0) - (+b.e.style.order || 0) || a.i - b.i).map(x => x.e);
 function boardFor(id, owner) {
   let b = boards.get(id); if (b) return b;
@@ -598,6 +598,12 @@ document.getElementById('caption').addEventListener('click', nextStep);
 const me = await fetch('whoami?user=' + encodeURIComponent(new URLSearchParams(location.search).get('user') ?? ''), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
 const userName = me?.name ?? new URLSearchParams(location.search).get('user');
 const client = userName ? { name: userName, human: userName + '-human', persona: new URLSearchParams(location.search).get('persona') ?? userName + '-Persona', personae: [userName + '-Persona'], at: 'MVS', loc: 'MVS', ox: 0, oy: 0, seated: false, token: null, x: 0, y: 0, yaw: 0, sent: '', things: [], heard: [], status: 'joining...', keys: new Set() } : null;
+// WHAT THE PAGE TELLS THE USER goes to The Response, with the one who said it - never over the scene (2026-12-12, the user: "text messages displayed in the screen: this should not be
+// done", and "a user must know who was the originator of the message"). client.say['<who>'] = text: who is the Process, Service or part of the page that the words come from -
+// MMM (the M-Instance) for what it answered or refused, the Taxi Service, a taxi, the Secretary, the Meeting, the Convener, the Browser, or the User (its own name) for what its own action
+// did or what its own client tells it - pressing Q or E to sit or stand is the User's, not MMM's. The same words
+// from the same one within 8 s are said once.
+if (client) { let said = '', at = 0; client.say = new Proxy({}, { set: (_, who, v) => { if (!v) return true; const now = Date.now(), key = who + '|' + v; if (key === said && now - at < 8000) return true; said = key; at = now; deskShows(who === 'User' ? (client.hName || client.name) : String(who), String(v)); return true; } }); }
 const inThalia = window.parent !== window;      // My MMM Life, inside Thalia
 if (!client && new URLSearchParams(location.search).has('world')) {      // a meeting page without a person: it says so, it does not pretend to run
   const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#101820;color:#fff;font:20px sans-serif;text-align:center;padding:24px;z-index:99';
@@ -895,14 +901,14 @@ async function enterWithAccount() {
   // DEPLOYING THE USERS (2026-11-27): an Account that Thalia opened has no Persona yet; at the first entry the person deploys its H-User with a Persona, then its A-User.
   if (!info.Persona) firstEntry = true;
   // THE ROLE (2026-11-27): an Account that Thalia opened has no Account Level yet; at the first entry the person chooses it - Visitor, Participant or Officer (an Officer by
-  // request to the MMM Manager: meanwhile a Participant).
+  // request to the MMM Chair: meanwhile a Participant).
   while (!info.AccountLevel) {
     const role = await chooseRole();
     const reg = await act('identity/register', client.human, { With: [profileOf(client.name, { AccountLevel: role })] });
     if (reg.http === 200) client.token = tokenOf(reg, client.name) ?? client.token;
     else { client.status = `cannot take the role: ${reg.body?.paStatus?.detail ?? reg.http}`; return; }
     info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) ?? info;
-    if (role === 'Officer' && info.OfficerRequest?.Status === 'Pending') client.notice = 'Your request for Officer status has been sent to the MMM Manager. You will be told the outcome. Meanwhile you are a Participant.';
+    if (role === 'Officer' && info.OfficerRequest?.Status === 'Pending') client.say['User'] = 'Your request for Officer status has been sent to the MMM Chair. You will be told the outcome. Meanwhile you are a Participant.';
   }
   while (!info.Persona) {
     const choice = await choosePersona(info.AccountLevel === 'Visitor' ? 'V' : 'H');
@@ -917,8 +923,8 @@ async function enterWithAccount() {
   client.hName = info.HUserName ?? '';
   // THE A-USER IS OFFERED at every entry until the person says Yes or Never (Later: next time); never to a Visitor, which has an H-User only.
   let hasAUser = !!info.AUser;
-  // THE MANAGER REGISTERS ITS A-USERS (any number of them: Anna, Leo, ...) in the Manager Console; the others are offered one, as before (2026-12-01)
-  const manager = info.AccountLevelName === 'MMM Manager';
+  // THE MANAGER REGISTERS ITS A-USERS (any number of them: Anna, Leo, ...) in the Chair Console; the others are offered one, as before (2026-12-01)
+  const manager = info.AccountLevelName === 'MMM Chair';
   const life = new URLSearchParams(location.search).get('go') === 'life';      // My MMM Life sets its own two A-Users up (myMmmLife)
   if (!life && !manager && !info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
   if ((info.AUsers ?? []).length) for (const a of info.AUsers) aUserPanel(a); else if (hasAUser) aUserPanel();
@@ -928,7 +934,7 @@ async function enterWithAccount() {
   // the token the User has now (a Register while choosing the Persona or deploying the A-User gives a new one) is the one a reload enters with
   if (fromThalia) try { sessionStorage.setItem('mmm-thalia', JSON.stringify({ token: client.token, user: client.name })); } catch { }
   officerOutcome(info); setInterval(async () => officerOutcome(await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)), 30000);
-  if (info.AccountLevelName === 'MMM Manager') managerButton();
+  if (info.AccountLevelName === 'MMM Chair') managerButton();
   const q = new URLSearchParams(location.search);
   if (q.get('go') === 'life') await myMmmLife(info);      // MY MMM LIFE (2026-12-01): seated at the desk of the studio, with the desk and the A-Users' panels
   if (q.get('link') || q.has('devices')) linkPanel(q.get('link'));
@@ -972,12 +978,12 @@ async function chooseRole() {
 function officerOutcome(info) {
   const r = info?.OfficerRequest;
   if (!r || r.Status === 'Pending') return;
-  client.notice = r.Status === 'Approved' ? 'The MMM Manager has approved your request: you are now an Officer.' : `The MMM Manager has not approved your request for Officer status${r.Reason ? ': ' + r.Reason : '.'}`;
+  client.say['MMM Chair'] = r.Status === 'Approved' ? 'The MMM Chair has approved your request: you are now an Officer.' : `The MMM Chair has not approved your request for Officer status${r.Reason ? ': ' + r.Reason : '.'}`;
   fetch('officer/seen', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } });
 }
-// THE MANAGER CONSOLE (2026-11-27): for the MMM Manager only - the Officer requests, each with Approve, or Refuse with a reason.
+// THE MANAGER CONSOLE (2026-11-27): for the MMM Chair only - the Officer requests, each with Approve, or Refuse with a reason.
 function managerButton() {
-  const b = document.createElement('button'); b.textContent = 'Manager Console';
+  const b = document.createElement('button'); b.textContent = 'Chair Console';
   Object.assign(b.style, { position: 'fixed', top: '10px', right: '10px', zIndex: 30, fontSize: '15px', padding: '6px 14px', borderRadius: '8px', cursor: 'pointer' });
   b.onclick = managerConsole; document.body.appendChild(b);
 }
@@ -991,7 +997,7 @@ async function managerConsole() {
     const row = r => `<div style="background:#252b34;border-radius:8px;padding:10px 12px;margin:8px 0;text-align:left">
       <div><b>${esc(r.first)} ${esc(r.last)}</b> - ${esc(r.organisation)} - ${esc(r.email)}</div><div style="font-size:13px;color:var(--muted)">asked ${esc(r.asked)}${r.status !== 'Pending' ? ' - ' + esc(r.status) + (r.reason ? ': ' + esc(r.reason) : '') : ''}</div>
       ${r.status === 'Pending' ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button data-h="${esc(r.human)}" data-a="1" style="cursor:pointer;padding:4px 14px;border-radius:6px">Approve</button><input data-r="${esc(r.human)}" placeholder="reason (optional)" style="flex:1;min-width:160px;padding:4px 8px;border-radius:6px;border:1px solid #556;background:#1d2128;color:inherit"><button data-h="${esc(r.human)}" data-a="0" style="cursor:pointer;padding:4px 14px;border-radius:6px">Refuse</button></div>` : ''}</div>`;
-    box.innerHTML = `<h2 style="margin:0">Manager Console</h2><div style="color:#9fd28c;min-height:1.2em">${esc(note)}</div>
+    box.innerHTML = `<h2 style="margin:0">Chair Console</h2><div style="color:#9fd28c;min-height:1.2em">${esc(note)}</div>
       <div style="width:min(640px,100%)"><div style="font-weight:600">Requests for Officer status</div>${list.length ? list.map(row).join('') : '<div style="color:var(--muted);margin:8px 0">None.</div>'}</div>
       <div id="mcAUsers" style="width:min(640px,100%)"></div>
       <button id="mcClose" style="font-size:18px;padding:8px 22px;border-radius:8px;cursor:pointer">Back to the world</button>`;
@@ -1016,12 +1022,12 @@ async function deployAUser() {
     const reg = await act('identity/register', client.human, { With: [{ Header: 'MMM-PPR-V3.0', MInstanceID: 'MI1', humanID: client.human, PersonalProfileID: 'Profile-' + client.human,
       PersonalProfile: { Processes: [{ ProcessIDOrProcess: [{ ProcessID: aUser }], PersonaIDOrPersona: [{ PersonaID: aPersona, PersonaChoice: choice }] }] } }] });
     if (reg.http === 409 && /was chosen by/.test(reg.body?.paStatus?.detail ?? '')) continue;
-    if (reg.http !== 200) { client.notice = `Your A-User was not deployed: ${reg.body?.paStatus?.detail ?? reg.http}`; return false; }
+    if (reg.http !== 200) { client.say['MMM'] = `Your A-User was not deployed: ${reg.body?.paStatus?.detail ?? reg.http}`; return false; }
     client.token = tokenOf(reg, client.name) ?? client.token;
     const aToken = tokenOf(reg, aUser);
     const r = client.yaw * Math.PI / 180, side = [1.2 * Math.cos(r), 1.2 * Math.sin(r)];   // 1.2 m to the H-User's right (yaw 0 looks north, positive turns west), not in its view
     const add = await act('locate/mm-add', aUser, { Nil: aPersona, At: client.at, With: [spatial('SA-' + aUser, client.x - (client.ox ?? 0) + side[0], client.y - (client.oy ?? 0) + side[1], client.yaw)] }, aToken);
-    client.notice = add.http === 200 ? `Your A-User ${choice.replaceAll('_', ' ')} is beside you.` : `Your A-User is deployed, but its Persona could not be placed: ${add.body?.paStatus?.detail ?? add.http}`;
+    client.say['MMM'] = add.http === 200 ? `Your A-User ${choice.replaceAll('_', ' ')} is beside you.` : `Your A-User is deployed, but its Persona could not be placed: ${add.body?.paStatus?.detail ?? add.http}`;
     return true;
   }
 }
@@ -1113,7 +1119,7 @@ async function aUsersOfMine() {
   const info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
   return info?.AUsers ?? [];
 }
-// The Manager Console's part for the A-Users: those registered, and Register an A-User (a name, then its Persona).
+// The Chair Console's part for the A-Users: those registered, and Register an A-User (a name, then its Persona).
 async function aUsersConsole(el, redraw) {
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const list = await aUsersOfMine();
@@ -1149,9 +1155,9 @@ async function sitAt(user, persona, from, seat, yaw, token) {
   const sitPA = { Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: pa, Time: simpleTime(pa + '-T'),
     MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: persona }, RQ3: { Complement: 'To', PointOfView2: { Header: 'OSD-OPV-V1.5', PointOfViewID: seat.seat, CartPosition: [0, 0, 0], Orientation: [0, 0, 0] } } } };
   const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: 'Seat-Move-' + persona, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
-  // the Building Service grants the Right to sit there (the Manager asks, for its Persona or one of its A-Users')
+  // MPAI grants the Right to sit there (the Manager asks, for its Persona or one of its A-Users')
   const g = await fetch(`life/seat?persona=${encodeURIComponent(persona)}&seat=${encodeURIComponent(seat.seat)}`, { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } });
-  if (!g.ok) return { http: g.status, body: { paStatus: { detail: g.status === 403 ? 'only the MMM Manager seats its Personae in the apartment' : 'the seat was not granted' } } };
+  if (!g.ok) return { http: g.status, body: { paStatus: { detail: g.status === 403 ? 'only the MMM Chair seats its Personae in the apartment' : 'the seat was not granted' } } };
   // a Persona not placed yet (an A-User just registered) is first put on the Square - a public place, where anybody may place its Persona - in front of the apartment's front
   // door, then seated (the rooms of the apartment are not places where Items are placed: refused 2026-12-01, "may not place Items at Apt-Living")
   if (!from) {
@@ -1197,7 +1203,7 @@ async function lifeAUsers(info) {
       if (!choice || choice === '!never') break;                                 // Later: asked again at the next entry
       const problem = await registerAUser(name, choice);
       if (!problem) break;
-      if (!/was chosen by/.test(problem)) { client.notice = `${name} was not registered: ${problem}`; break; }
+      if (!/was chosen by/.test(problem)) { client.say['MMM'] = `${name} was not registered: ${problem}`; break; }
     }
 }
 // THE TWO IN FRONT OF THE DESK: on the two chairs that look at it. One that the person has put in another room of the apartment stays where it is.
@@ -1220,11 +1226,11 @@ async function sitAtMyChair(desk) {
   client.path = null; marker.visible = false;
   const mv = await sitAt(client.name, client.persona, client.loc, desk, desk.yaw, client.token);
   if (mv.http === 200) Object.assign(client, { loc: desk.seat, at: desk.room, ox: desk.x, oy: desk.y, x: desk.x, y: desk.y, yaw: desk.yaw, seated: true, sent: '' });
-  else client.notice = `You could not sit: ${mv.body?.paStatus?.detail ?? mv.http}`;
+  else client.say['MMM'] = `You could not sit: ${mv.body?.paStatus?.detail ?? mv.http}`;
 }
 async function myMmmLife(info) {
-  if (info?.AccountLevel === 'Visitor') { client.notice = 'My MMM Life needs an Account that may have A-Users: a Visitor has none.'; return; }
-  if (!lifeSeat(LIFE.desk)) { client.notice = 'My MMM Life: there is no apartment in this world.'; return; }
+  if (info?.AccountLevel === 'Visitor') { client.say['My MMM Life'] = 'My MMM Life needs an Account that may have A-Users: a Visitor has none.'; return; }
+  if (!lifeSeat(LIFE.desk)) { client.say['My MMM Life'] = 'My MMM Life: there is no apartment in this world.'; return; }
   await lifeAUsers(info);
   // THE WORLD COMES BACK AS IT WAS CLOSED (2026-12-07: "MMM is an intermittently persistent world"): nobody is moved by an entry. Only a Persona that is nowhere yet - the first
   // time - is given its seat at the desk.
@@ -1232,10 +1238,10 @@ async function myMmmLife(info) {
   if (client.neverPlaced) {
     const mv = await sitAt(client.name, client.persona, client.loc, desk, desk.yaw, client.token);
     if (mv.http === 200) Object.assign(client, { loc: desk.seat, at: desk.room, ox: desk.x, oy: desk.y, x: desk.x, y: desk.y, yaw: desk.yaw, seated: true, sent: '' });
-    else client.notice = `You could not be seated at your desk: ${mv.body?.paStatus?.detail ?? mv.http}`;
+    else client.say['MMM'] = `You could not be seated at your desk: ${mv.body?.paStatus?.detail ?? mv.http}`;
   }
   const problems = await seatAUsersAtDesk();                    // only the A-Users that are nowhere yet
-  if (problems.length) client.notice = problems.join(' ');
+  if (problems.length) client.say['My MMM Life'] = problems.join(' ');
   client.oneWindow = true;
   aUserPanelsColumn().style.display = 'none';              // also those made at the entry
   deskPanel();
@@ -1322,48 +1328,105 @@ function deskPanel() {
   if (inThalia) {
     addEventListener('message', async e => {
       if (e.origin !== thaliaOrigin() || e.source !== window.parent) return;
+      if (e.data?.type === 'mmm-meeting-form') {
+        const text = e.data.given ? await askCreateMeeting(JSON.stringify({ ...e.data.given, User: client.hName || client.name })) : 'The meeting was not created.';
+        tellThalia({ type: 'mmm-answer', text: 'CreateMeeting: ' + text }); deskShows('CreateMeeting', text);
+      }
       if (e.data?.type === 'mmm-command') handle(String(e.data.text ?? '').trim());
       if (e.data?.type === 'mmm-medium') { thaliaAloud = e.data.voice === true; if (thaliaAloud) listenInPane(); else ear?.close(); }
     });
     tellThalia({ type: 'mmm-ready' });
   }
 }
-// "Thalia, take me to my studio / the living room / the entrance hall / the Square".
+// CREATE A MEETING (2026-12-10): the User calls the CreateMeeting Process with a Message and reads its answer. With the Right, it asks for the form, which Thalia shows.
+async function askCreateMeeting(what) {
+  const id = `CreateMeeting-ask-${client.name}-${Date.now()}`;
+  if ((await sendTo('CreateMeeting', id, 'create;' + what)).http !== 200) return 'It could not be asked: enter the MMM again.';
+  for (let i = 0; i < 400; i++) { await pause(250); const answer = await readMessage('CreateMeeting-reply-' + id); if (answer) return answer; }
+  return 'It did not answer.';
+}
+async function createMeeting(who) {
+  if (!inThalia) return { ok: false, text: `${who}: the form of the meeting is in Thalia: ask it from there.` };
+  const answer = await askCreateMeeting('ask');
+  if (answer !== 'form') return { ok: false, text: `${who}: ${answer}` };
+  tellThalia({ type: 'mmm-start-meeting' });
+  return { ok: true, text: `${who}: CreateMeeting asks for the title, the guests and the duration.` };
+}
+// WHERE IS IT? (2026-12-10, the user: "you should not teach them what is Atrium, you should teach them to consult spatial information"). No place is named in this program: what was said is
+// compared with the names the spatial information of the world gives to its buildings, rooms, square, taxi rank and environments. The best match is the place; equal matches are asked about.
+function placeIn(world, said) {
+  const NOISE = new Set(['the', 'of', 'to', 'my', 'a', 'an', 'in', 'at', 'on', 'go', 'walk', 'come', 'move', 'take', 'bring', 'seat', 'sit', 'me', 'and', 'there', 'down', 'building', 'please']);
+  const words = t => String(t ?? '').toLowerCase().replace(/[\u2019']s\b/g, '').split(/[^a-z0-9]+/).map(w => w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w).filter(w => w && !NOISE.has(w));
+  const wanted = new Set(words(said)), found = [];
+  const consider = (kind, id, name, more) => {
+    const own = words(name), hits = own.filter(w => wanted.has(w)).length + 0, by = wanted.has(String(id).toLowerCase()) ? 1 : 0;
+    const of = words(more?.building?.name).filter(w => wanted.has(w)).length;
+    if (hits || by) found.push({ kind, id, name, ...more, score: (hits === own.length || by ? 1000 : 0) + hits * 10 + of });
+    return of;
+  };
+  consider('square', world.square.id, world.square.name);
+  if (world.city?.taxiRank) consider('rank', world.city.taxiRank.id, world.city.taxiRank.name);
+  for (const e of world.environments ?? []) consider('environment', e.id, e.name);
+  for (const b of world.buildings ?? []) {
+    for (const r of b.rooms ?? []) consider('room', r.id, r.name, { building: b, room: r });
+    if (words(b.name).every(w => wanted.has(w))) found.push({ kind: 'building', id: b.id, name: b.name, building: b, room: b.rooms?.[0], score: 500 });   // the building named, no room of it: its first room
+  }
+  const best = Math.max(0, ...found.map(f => f.score)), at = found.filter(f => f.score === best);
+  return !at.length ? { none: true } : at.length === 1 ? at[0] : { which: at.map(f => f.name) };
+}
 async function takeMe(wanted) {
-  if (/\bmeeting\b/.test(wanted)) return toMeeting();
-  if (/\bproving\b/.test(wanted)) return toProvingGround();
-  if (/\btaxi\b|\brank\b/.test(wanted)) return toTaxiRank();
-  if (/\bsquare\b|\bout\b/.test(wanted)) { await document.getElementById('outBtn').onclick(); return { ok: client.loc === 'MVS', text: client.notice }; }
-  const room = LIFE.rooms.find(r => r.words.some(w => new RegExp('\\b' + w + '\\b').test(wanted)));
-  if (!room || !lifeRoom(room.id)) return { ok: false, text: 'Where? Say for example: Thalia, take me to my studio - the living room - the entrance hall - the Square.' };
-  for (const d of doors.filter(d => d.id.startsWith('Apt-'))) await setDoor(d, true);
-  if (client.seated) await standUp();
-  client.path = null; marker.visible = false;
-  const lr = lifeRoom(room.id), desk = lifeSeat(LIFE.desk);
-  if (desk.room === room.id) {                                  // the studio: at the desk
+  if (!W) return { ok: false, text: 'there is no spatial information of this world.' };
+  const desk = lifeSeat(LIFE.desk);                             // the person's own seat: its desk
+  let p = /\bdesk\b/.test(wanted) && desk ? { kind: 'desk' } : placeIn(W, wanted);
+  if (/\b(meeting|conference)\b/.test(wanted) && (p.none || p.which || p.id === 'MeetingRoom')) return toMeeting();       // the meeting: the seat in it is the Service's to give
+  if (p.none && /\bout\b/.test(wanted)) p = { kind: 'square' };
+  if (p.none) return { ok: false, text: 'I find no place of that name in this world.' };
+  if (p.which) return { ok: false, text: `which one do you mean: ${p.which.join(', ')}?` };
+  if (p.kind === 'square') { await document.getElementById('outBtn').onclick(); return { ok: client.loc === 'MVS', text: client.loc === 'MVS' ? 'Metaverse Square.' : 'You could not go out: see what the M-Instance said.' }; }
+  if (p.kind === 'rank') return toTaxiRank();
+  // AN ENVIRONMENT OUTSIDE THE CITY IS REACHED BY TAXI, AND THE TAXI IS TOLD BY THE PERSON: no further than the rank
+  if (p.kind === 'environment') { const r = await toTaxiRank(); return r.ok ? { ok: true, text: `you are at the taxi rank. Say: Taxi, take me to the ${p.name}.` } : r; }
+  if (client.aboard) return { ok: false, text: 'you are in a taxi.' };
+  if (p.kind !== 'desk' && !p.room) return { ok: false, text: `I find the ${p.name}, but no way into it.` };
+  if (p.kind === 'desk' || (desk && p.room.id === desk.room)) {
+    for (const d of doors.filter(d => d.id.startsWith('Apt-'))) await setDoor(d, true);
+    if (client.seated) await standUp();
+    client.path = null; marker.visible = false;
     const mv = await sitAt(client.name, client.persona, client.loc, desk, desk.yaw, client.token);
     if (mv.http === 200) Object.assign(client, { loc: desk.seat, at: desk.room, ox: desk.x, oy: desk.y, x: desk.x, y: desk.y, yaw: desk.yaw, seated: true, sent: '' });
     return mv.http === 200 ? { ok: true, text: 'You are at your desk, in the studio.' } : { ok: false, text: `You could not be taken there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
   }
-  const x = lr.b.x + lr.r.x, y = lr.b.y + lr.r.y;
-  const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: room.id, With: [spatial('SA-' + client.name + '-' + room.id, 0, 0, client.yaw)] });
-  if (mv.http === 200) Object.assign(client, { loc: room.id, at: room.id, ox: x, oy: y, x, y, seated: false, sent: '' });
-  return mv.http === 200 ? { ok: true, text: `You are in the ${lr.r.name.toLowerCase()}.` } : { ok: false, text: `You could not be taken there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  // the doors from the square to the room, as the spatial information says which door leads where
+  const rooms = p.building.rooms, through = [];
+  for (let r = p.room; r?.door && through.length < 8; r = rooms.find(x => x.id === r.door.from)) through.unshift(r.door);
+  for (const door of through) { const d = doors.find(q => q.id === door.id); if (d) await setDoor(d, true); }
+  if (client.seated) await standUp();
+  client.path = null; marker.visible = false;
+  const [ox, oy] = origin[p.room.id] ?? [p.building.x + p.room.x, p.building.y + p.room.y], door = p.room.door;
+  // just inside its door; in the apartment, whose rooms are small, in the middle of the room
+  const inside = door && p.building.id !== LIFE.building;
+  const x = inside && door.axis === 'x' ? door.x - door.outside * 2 : inside ? door.x : ox;
+  const y = inside && door.axis === 'y' ? door.y - door.outside * 2 : inside ? door.y : oy;
+  const yaw = !inside ? client.yaw : door.axis === 'x' ? (door.outside < 0 ? 270 : 90) : (door.outside < 0 ? 0 : 180);
+  const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: p.room.id, With: [spatial('SA-' + client.name + '-' + p.room.id, x - ox, y - oy, yaw)] });
+  if (mv.http !== 200) return { ok: false, text: `I could not take you there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  Object.assign(client, { loc: p.room.id, at: p.room.id, ox, oy, x, y, yaw, seated: false, sent: '' });
+  return { ok: true, text: `you are in the ${p.room.name}.` };
 }
 // "Thalia, take me to the meeting": the seat is asked for, and taken.
 async function toMeeting() {
-  if (client.aboard) return { ok: false, text: 'Thalia: you are in a taxi.' };
-  if (!client.seatInfo) { deskShows('Thalia', 'I am asking for your seat.'); prepareSeat(true); for (let i = 0; i < 40 && !client.seatInfo; i++) await pause(500); }
-  if (!client.seatInfo) return { ok: false, text: `Thalia: you have no seat in a meeting yet. ${client.notice ?? ''}` };
+  if (client.aboard) return { ok: false, text: 'you are in a taxi.' };
+  if (!client.seatInfo) { deskShows(client.hName || '', 'I am asking MPAI for my seat.'); prepareSeat(true); for (let i = 0; i < 40 && !client.seatInfo; i++) await pause(500); }
+  if (!client.seatInfo) return { ok: false, text: `you have no seat in a meeting yet. ` };
   if (client.seated && client.loc !== client.seatInfo.seat) await standUp();
   client.path = null; marker.visible = false;
   if (client.loc !== client.seatInfo.seat) await takeSeat(client.seatInfo);
-  return client.loc === client.seatInfo.seat ? { ok: true, text: 'Thalia: you are in your seat in the meeting room.' } : { ok: false, text: `Thalia: I could not take you there. ${client.status}` };
+  return client.loc === client.seatInfo.seat ? { ok: true, text: 'you are in your seat in the meeting room.' } : { ok: false, text: `I could not take you there. ${client.status}` };
 }
 // "Thalia, take me to the taxi rank": on the pavement beside the first taxi (the southernmost that waits at its bay), facing it.
 async function toTaxiRank() {
-  const bays = W?.city?.taxiRank?.bays; if (!bays?.length) return { ok: false, text: 'Thalia: there is no taxi rank in this world.' };
-  if (client.aboard) return { ok: false, text: 'Thalia: you are in a taxi.' };
+  const bays = W?.city?.taxiRank?.bays; if (!bays?.length) return { ok: false, text: 'there is no taxi rank in this world.' };
+  if (client.aboard) return { ok: false, text: 'you are in a taxi.' };
   for (const d of doors.filter(d => d.id.startsWith('Apt-'))) await setDoor(d, true);
   if (client.seated) await standUp();
   client.path = null; marker.visible = false;
@@ -1371,29 +1434,24 @@ async function toTaxiRank() {
   const bay = bays.map((b, i) => [b, i]).reverse().find(([b, i]) => there(b, i))?.[0] ?? bays[bays.length - 1];
   const [tx, ty] = origin['MVS'] ?? [0, 0], x = bay.x - 3, y = bay.y;
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: 'MVS', With: [spatial('SA-' + client.name + '-Rank', x - tx, y - ty, 270)] });
-  if (mv.http !== 200) return { ok: false, text: `Thalia: I could not take you there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  if (mv.http !== 200) return { ok: false, text: `I could not take you there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
   Object.assign(client, { loc: 'MVS', at: 'MVS', ox: tx, oy: ty, x, y, yaw: 270, seated: false, sent: '' });
-  return { ok: true, text: 'Thalia: you are at the taxi rank, beside the first taxi.' };
+  return { ok: true, text: 'you are at the taxi rank, beside the first taxi.' };
 }
-// "Thalia, take me to the Proving Ground": a ride. The taxi is taken as the Taxi button takes it (the person pays the fare), and once on board its CAV is told where to go.
-async function toProvingGround() {
-  if (!client.aboard) {
-    if (!client.takeTaxi) return { ok: false, text: 'Thalia: the taxis are not ready yet.' };
-    const near = () => (client.things ?? []).some(t => /^Taxi-\d+$/.test(t.ID) && Math.hypot(t.X - client.x, t.Y - client.y) <= 10);
-    if (!near()) { const r = await toTaxiRank(); if (!r.ok) return r; for (let i = 0; i < 20 && !near(); i++) await pause(300); }
-    deskShows('Thalia', 'I am asking the taxi: confirm the fare, then get in.');
-    await client.takeTaxi();
-    for (let i = 0; i < 300 && !client.aboard; i++) await pause(500);
-    if (!client.aboard) return { ok: false, text: `Thalia: you are not in a taxi yet. ${client.notice ?? ''} Ask me again when you are.` };
-    await pause(4000);                                          // the CAV welcomes its passenger
+// "Taxi, ...": SPOKEN TO THE CAV ITSELF (2026-12-10, the user: "CAVs can perform Actions, they dont need to ask Thalia to perform a PA"; "make the taxi take my command directly"). The words go to the
+// Process that drives the taxi, which answers and moves it. Beside a taxi the person first pays the fare and gets in (as with the Taxi button), then the words are given to it.
+async function toTaxiCav(words) {
+  if (!client.aboard) {                                          // beside a taxi: the CAV asks the fare, then to get on (the person touches its door), and then does what was said
+    if (!client.hail) return { ok: false, text: 'The taxis are not ready yet.' };
+    return client.hail(words);
   }
-  const sent = await sendTo(client.aboard.driver, `Taxi-Go-${client.name}-${Date.now()}`, 'go the Proving Ground');
-  return sent.http === 200 ? { ok: true, text: 'Thalia: I have told the taxi to take you to the Proving Ground.' } : { ok: false, text: 'Thalia: the taxi did not take the message.' };
+  const sent = await sendTo(client.aboard.driver, `Taxi-Say-${client.name}-${Date.now()}`, words);
+  return sent.http === 200 ? { ok: true, text: 'Taxi: ...' } : { ok: false, text: 'The taxi did not hear you.' };      // until the CAV's answer, which then takes its place
 }
 // A DIALOGUE WITH THALIA (2026-12-07): what is said goes to her; she answers, in writing and aloud, and what she is to do is done here.
 let thaliaBefore = [];
 async function thaliaSays(said, aUsers) {
-  deskShows('Thalia', '...');
+  deskShows(client.hName || '', '...');
   const r = await fetch('thalia/ask', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ said, before: thaliaBefore.join('\n'), aUsers: aUsers.map(a => a.Name) }) }).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!r) return { ok: false, text: 'Thalia does not answer.' };
   thaliaBefore = [...thaliaBefore, `Person: ${said}`, `Thalia: ${r.reply}`].slice(-6);
@@ -1402,6 +1460,82 @@ async function thaliaSays(said, aUsers) {
   if (r.action === 'talk_mode' && a && r.mode !== 'none') { try { localStorage.setItem('mmm-talk-' + a.User, r.mode); } catch { } aUserPanel(a).setMode(r.mode); }
   if (r.action === 'take_me' && r.place && r.place !== 'none') { const done = await takeMe(r.place); if (!done.ok) return done; }
   return { ok: true, text: 'Thalia: ' + r.reply };
+}
+// PETE UNDERSTANDS (2026-12-10, the user: "what follows should not be pre-cooked phrases but be decently understood"): the language model turns what is said into steps, done here in order.
+async function peteUnderstands(said, aUsers) {
+  const places = W ? [W.square.name, W.city?.taxiRank?.name, ...(W.environments ?? []).map(e => e.name), ...(W.buildings ?? []).flatMap(b => [b.name, ...(b.rooms ?? []).map(r => r.name)])].filter(Boolean) : [];
+  const r = await fetch('pete/understand', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ said, places, others: aUsers.map(a => a.Name) }) }).catch(() => null);
+  return r?.ok ? (await r.json()).steps : null;
+}
+const roomOf = id => { for (const b of W?.buildings ?? []) for (const r of b.rooms ?? []) if (r.id === id || (r.seats ?? []).some(s => s.id === id)) return { b, r }; return null; };
+async function openWayTo(building, room) {                      // the doors from the square to the room, as the spatial information says which door leads where
+  const through = [];
+  for (let r = room; r?.door && through.length < 8; r = building.rooms.find(x => x.id === r.door.from)) through.unshift(r.door);
+  for (const door of through) { const d = doors.find(q => q.id === door.id); if (d) await setDoor(d, true); }
+  return through;
+}
+async function moveTo(place, ox, oy, x, y, yaw) {
+  if (client.seated) await standUp();
+  client.path = null; marker.visible = false;
+  const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: place, With: [spatial('SA-' + client.name + '-' + place, x - ox, y - oy, yaw)] });
+  if (mv.http === 200) Object.assign(client, { loc: place, at: place, ox, oy, x, y, yaw, seated: false, sent: '' });
+  return mv;
+}
+async function goOutside() {
+  if (client.aboard) return { ok: false, text: 'I am in a taxi.' };
+  const here = roomOf(client.at);
+  if (!here) return { ok: true, text: 'I am already outside.' };
+  const through = await openWayTo(here.b, here.r), front = through[0];
+  if (!front) return { ok: false, text: `I find no way out of the ${here.b.name}.` };
+  const [ox, oy] = origin['MVS'] ?? [0, 0];
+  const x = front.axis === 'x' ? front.x + front.outside * 1.5 : front.x, y = front.axis === 'y' ? front.y + front.outside * 1.5 : front.y;
+  const mv = await moveTo('MVS', ox, oy, x, y, client.yaw);
+  return mv.http === 200 ? { ok: true, text: 'I have left the building.' } : { ok: false, text: `I could not go out: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+}
+// WHERE SOMEBODY IS is asked of the M-Instance: the Location of its Persona.
+async function goToSomeone(name) {
+  if (client.aboard) return { ok: false, text: 'I am in a taxi.' };
+  const me = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const a = (me?.AUsers ?? []).find(a => a.Name.toLowerCase() === String(name).trim().toLowerCase());
+  if (!a) return { ok: false, text: `I do not know where ${name || 'that person'} is.` };
+  if (!a.Location) return { ok: false, text: `${a.Name} is nowhere in the world now.` };
+  const there = roomOf(a.Location);
+  if (there) {
+    await openWayTo(there.b, there.r);
+    const [ox, oy] = origin[there.r.id] ?? [there.b.x + there.r.x, there.b.y + there.r.y], seat = (there.r.seats ?? []).find(s => s.id === a.Location);
+    const x = seat ? there.b.x + there.r.x + seat.x : ox + (a.X ?? 0), y = seat ? there.b.y + there.r.y + seat.y : oy + (a.Y ?? 0);
+    const mv = await moveTo(there.r.id, ox, oy, x - 1, y, client.yaw);
+    return mv.http === 200 ? { ok: true, text: `I am with ${a.Name}, in the ${there.r.name}.` } : { ok: false, text: `I could not go to ${a.Name}: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  }
+  if (roomOf(client.at)) { const out = await goOutside(); if (!out.ok) return out; }
+  const [ox, oy] = origin[a.Location] ?? [0, 0];
+  const mv = await moveTo(a.Location, ox, oy, ox + (a.X ?? 0) - 1, oy + (a.Y ?? 0), client.yaw);
+  return mv.http === 200 ? { ok: true, text: `I am with ${a.Name}.` } : { ok: false, text: `I could not go to ${a.Name}: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+}
+// "Pete, call my CAV" (2026-12-12): the Apartment's CAV Process of this person is started; its vehicle waits in front of the Apartment, and the person walks out to it and speaks to it ("CAV, take me out for a ride").
+async function callMyCav() {
+  const mine = () => (client.things ?? []).find(t => t.ID === `CAV-My${client.name.replace(/[^\p{L}\p{N}]/gu, '')}-Vehicle`);
+  if (mine()) return { ok: true, text: 'Your CAV is in front of the Apartment.' };
+  const r = await fetch('/viewer/cav/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
+  if (!r || r.state === 'none') return { ok: false, text: r?.text ?? 'Nobody answers for the CAVs.' };
+  for (let i = 0; i < 60 && !mine(); i++) await pause(3000);
+  return mine() ? { ok: true, text: 'Your CAV is in front of the Apartment: go out and say "CAV, take me out for a ride".' } : { ok: false, text: 'Your CAV did not come.' };
+}
+async function peteStep(step) {
+  const target = String(step.target ?? '');
+  switch (step.do) {
+    case 'go_to_place': return takeMe(target.toLowerCase());
+    case 'go_outside': return goOutside();
+    case 'go_to_someone': return goToSomeone(target);
+    case 'create_meeting': return createMeeting(client.hName);
+    case 'call_cav': return callMyCav();
+    case 'stand_up': if (client.seated) await standUp(); return { ok: !client.seated, text: client.seated ? 'I could not stand up.' : 'I am standing.' };
+    case 'sit': if (client.seated) return { ok: true, text: 'I am sitting.' };
+      if (client.at === lifeSeat(LIFE.desk)?.room) return takeMe('desk');
+      if (client.at === 'MeetingRoom') return toMeeting();
+      return sitNearby();
+    default: return { ok: false, text: `I cannot do that yet${target ? ': ' + target : ''}.` };
+  }
 }
 // WHAT THE DESK UNDERSTANDS: { ok, text } - text is what it says back.
 async function deskUnderstand(said) {
@@ -1415,13 +1549,14 @@ async function deskUnderstand(said) {
   // A NAME HEARD NEARLY RIGHT IS THAT NAME (2026-12-07: "Leo" came as "lear"): the same first letter and at most two letters wrong, and only one A-User so near.
   const apart = (x, y) => { let row = [...Array(y.length + 1).keys()]; for (let i = 1; i <= x.length; i++) { let d = row[0]; row[0] = i; for (let j = 1; j <= y.length; j++) { const up = row[j]; row[j] = Math.min(up + 1, row[j - 1] + 1, d + (x[i - 1] === y[j - 1] ? 0 : 1)); d = up; } } return row[y.length]; };
   const named = n => aUsers.find(a => plain(a.Name) === plain(n)) ?? (near => near.length === 1 ? near[0] : undefined)(aUsers.filter(a => plain(a.Name)[0] === plain(n)[0] && apart(plain(a.Name), plain(n)) <= 2));
-  const names = aUsers.map(a => a.Name).join(', ') || 'none yet - register them in the Manager Console';
+  const names = aUsers.map(a => a.Name).join(', ') || 'none yet - register them in the Chair Console';
   // EVERY COMMAND HAS A DESTINATION AND AN INSTRUCTION (2026-12-07): "Thalia, ..." for what is asked of the application, "<A-User>, ..." for an A-User; the comma may be left out
   // (speech has none).
   const m = t.match(/^(\w+)\s*[,:]?\s+(.+)$/);
   const how = `Begin with who it is for, then what to do - for example: Thalia, take me to my studio - Leo, sit down in the living room. You can address Thalia${client.hName ? ', ' + client.hName : ''} and ${names}.`;
   const heard = `I heard "${said.trim()}". ${how}`;
   if (!m) return { ok: false, text: heard };
+  if (/^(taxi|taxy|cab|cav)$/i.test(m[1])) return toTaxiCav(m[2]);             // the CAV is addressed by itself, as an A-User is
   const talk = m[2].toLowerCase().match(/^(?:talk|speak|answer|write|chat)(?: to me)? (?:in|by|with) (text|writing|voice|speech)$/);
   if (/^((th?|d)a+h?l+[iy]+a+h?|italia)$/i.test(m[1])) {
     const asked = m[2].toLowerCase();
@@ -1434,28 +1569,28 @@ async function deskUnderstand(said) {
       aUserPanel(a).setMode(mode);
       return { ok: true, text: mode === 'voice' ? `Thalia: very well, you talk to ${a.Name} in voice, and ${a.Name} answers aloud.` : `Thalia: very well, you write to ${a.Name}, and ${a.Name} answers in writing.` };
     }
-    if (/\b(take|bring|seat|sit) me\b/.test(asked) && /\b(desk|studio|study|office|living|lounge|hall|entrance|square|taxi|rank|proving|meeting)\b/.test(asked)) return takeMe(asked);
-    // "Thalia, start a meeting": the form is Thalia's (who is invited, how long, spoken or written); inside her environment only
-    if (/\b(start|begin|convene|call|open|organi[sz]e|create|set up|new)\b.*\b(meeting|conference)\b/.test(asked)) {
-      if (!inThalia) return { ok: false, text: 'Thalia: a meeting is started from Thalia, where the form is.' };
-      tellThalia({ type: 'mmm-start-meeting' }); return { ok: true, text: 'Thalia: the form of the meeting is opening.' };
-    }
+    if (/\b(take|bring|seat|sit) me\b/.test(asked)) return takeMe(asked);
+    if (/\b(start|begin|convene|call|open|organi[sz]e|create|set up|new)\b.*\b(meeting|conference)\b/.test(asked)) return createMeeting('Thalia');
     return thaliaSays(m[2], aUsers);                              // anything else: a dialogue with her
   }
   // THE H-USER BY ITS NAME (2026-12-09, the user): "Pete, go to my studio and sit there" - the person's own User, named at registration, is told where to go; the same as asking Thalia to take it
   if (client.hName && plain(m[1]) === plain(client.hName)) {
-    const asked = m[2].toLowerCase();
-    if (/\b(go|walk|come|move|take|bring|seat|sit)\b/.test(asked) && /\b(desk|studio|study|office|living|lounge|hall|entrance|square|taxi|rank|proving|meeting|out)\b/.test(asked)) {
-      deskShows('', `${client.hName}: on my way...`, '#9fd28c');
-      const slow = new Promise(res => setTimeout(() => res({ ok: false, text: `${client.hName} has not arrived: the world did not finish the move (20 seconds).` }), 20000));
-      // PETE ANSWERS FOR ITSELF (2026-12-10, the user: "if I command Pete, Thalia has no role to play"): what was done is said by Pete, of itself
-      const r = await Promise.race([takeMe(asked), slow]);
-      const own = String(r?.text ?? '').replace(/^Thalia: /, '')
+    deskShows('', `${client.hName}: ...`, '#9fd28c');
+    const steps = await peteUnderstands(m[2], aUsers);
+    if (!steps) return { ok: false, text: `${client.hName}: I cannot understand now: the language model does not answer.` };
+    const wanted = steps.filter(s => s.do !== 'cannot' || steps.length === 1);
+    if (!wanted.length) return { ok: false, text: `${client.hName}: I did not understand: please say it another way.` };
+    const done = [];
+    for (const step of wanted) {                       // in the order asked; the first that cannot be done ends it
+      const r = await Promise.race([peteStep(step), new Promise(res => setTimeout(() => res({ ok: false, text: 'the world did not finish the move (20 seconds).' }), 20000))]);
+      // PETE ANSWERS FOR ITSELF (2026-12-10, the user: "if I command Pete, Thalia has no role to play")
+      const own = String(r?.text ?? '').replace(/^(Thalia|${client.hName}): /, '')
         .replace(/I could not take you there/i, 'I could not go there').replace(/You could not be taken there/i, 'I could not go there')
         .replace(/\byou are\b/gi, 'I am').replace(/\byour\b/gi, 'my').replace(/\byou have\b/gi, 'I have').replace(/\byou\b/gi, 'I');
-      return { ok: r?.ok ?? false, text: own.startsWith(client.hName) ? own : `${client.hName}: ${own}` };
+      done.push(own.charAt(0).toUpperCase() + own.slice(1));
+      if (!r?.ok) return { ok: false, text: `${client.hName}: ${done.join(' ')}` };
     }
-    return { ok: false, text: `${client.hName} goes where you tell it: for example "${client.hName}, go to my studio and sit there" - the living room - the entrance hall - the Square - the taxi rank.` };
+    return { ok: true, text: `${client.hName}: ${done.join(' ')}` };
   }
   {
     const a = named(m[1]); if (!a) return { ok: false, text: heard };
@@ -1523,14 +1658,14 @@ async function join() {
   if (add.http === 200 && W) prepareSeat(); else if (add.http === 200 && new URLSearchParams(location.search).has('meet')) await sit();
   if (add.http === 200) { capture(); setInterval(capture, 200); setInterval(sendPose, 150); }
 }
-// The meeting (&meet): the User asks the MPAI Building Service for a seat (MM-Send), reads which it was given, and moves its Persona there (MM-Move) with the right
-// the MPAI Building Service gave it. The MPAI Building Service and the Secretary are Processes of the M-Instance; the client is only this User.
+// The meeting (&meet): the User asks MPAI for a seat (MM-Send), reads which it was given, and moves its Persona there (MM-Move) with the right
+// MPAI gave it. MPAI and the Secretary are Processes of the M-Instance; the client is only this User.
 const simpleTime = id => ({ Header: 'OSD-STM-V1.5', SimpleTimeID: id, SimpleTimeData: [{ FlagsByte: 3, StartTime: 1767254400000, EndTime: 1767254400000, AccuracyMode: 'single', AccuracyPlusMinus: 1 }] });
 const message = (id, text) => ({ Header: 'MMM-MSG-V3.0', MInstanceID: 'MI1', MessageID: id, MessageData: [{ MessageData: text }] });
 async function askSeat() {
   // Who is in the meeting is the convener's decision (&convene; &invite=Name,Name): the room is open only to the invited. Not invited, the User waits for the
-  // invitation - a Message of the MPAI Building Service - and asks again.
-  const q = new URLSearchParams(location.search), tell = (id, text) => act('communicate/mm-send', client.name, { Nil: id, To: 'MPAIBuildingService', With: [message(id, text)] });
+  // invitation - a Message of MPAI - and asks again.
+  const q = new URLSearchParams(location.search), tell = (id, text) => act('communicate/mm-send', client.name, { Nil: id, To: 'MPAI', With: [message(id, text)] });
   const read = async id => { const rs = await fetch(`/api/v3.0/items/${id}`, { headers: { Authorization: 'Bearer ' + client.token } }); return rs.ok ? (await rs.json()).ItemValueOrRef?.[0]?.MessageData?.[0]?.MessageData : null; };
   const pause = ms => new Promise(r => setTimeout(r, ms));
   if (q.has('convene')) { await tell(`Convene-${client.name}-${Date.now()}`, 'convene'); for (const u of (q.get('invite') ?? '').split(',').filter(Boolean)) await tell(`Invite-${u}-${Date.now()}`, 'invite;user=' + u); }
@@ -1539,16 +1674,16 @@ async function askSeat() {
     const join = `Join-${client.name}-${Date.now()}`;   // each request has its own identifier, and so its own answer
     await tell(join, 'join;persona=' + client.persona);   // the Persona it brings to this meeting: one of its own
     told = null;
-    for (let i = 0; i < 50 && !told; i++) { await pause(200); told = await read(`Seat-${join}`); }   // the MPAI Building Service answers within a moment
+    for (let i = 0; i < 50 && !told; i++) { await pause(200); told = await read(`Seat-${join}`); }   // MPAI answers within a moment
     invitationNote(told === 'not invited');
     if (told === 'not invited') attempt--;      // it waits as long as it takes: the convener may admit it at any time
     if (told === 'the meeting is over') break;
-    if (told === 'officer') { client.status = `${client.name}: MPAI Officer`; client.notice = 'MPAI Officer: the Rights to every place of the building are yours.'; return null; }
-    if (told === 'visitor account') { client.status = `${client.name}: a Visitor Account`; client.notice = 'Your Account is a Visitor Account: you can visit the atrium. For the meeting, register again as a Participant.'; return null; }
+    if (told === 'officer') { client.status = `${client.name}: MPAI Officer`; client.say['MMM'] = 'MPAI Officer: the Rights to every place of the building are yours.'; return null; }
+    if (told === 'visitor account') { client.status = `${client.name}: a Visitor Account`; client.say['MMM'] = 'Your Account is a Visitor Account: you can visit the atrium. For the meeting, register again as a Participant.'; return null; }
     if (told === 'not invited') { client.status = `${client.name}: waiting for an invitation`; for (let i = 0; i < 20 && !(await read(`Invitation-${client.name}`)); i++) await pause(500); }
   }
   const seat = Object.fromEntries((told ?? '').split(';').map(p => p.split('=')));
-  if (!seat.seat) { client.status = `${client.name}: no seat (${told ?? 'no answer'})`; if (told === 'the meeting is over') client.notice = 'The meeting is over.'; return null; }
+  if (!seat.seat) { client.status = `${client.name}: no seat (${told ?? 'no answer'})`; if (told === 'the meeting is over') client.say['Meeting'] = 'The meeting is over.'; return null; }
   return seat;
 }
 async function sit() { const seat = await askSeat(); if (seat) await takeSeat(seat); }
@@ -1562,7 +1697,7 @@ function invitationNote(show) {
   p.innerHTML = '<b>You are not invited to this meeting with the email address of your Account.</b><br>The chair has been told that you are waiting. Ask the chair to admit you. The meeting rooms stay closed until then.';
   document.body.appendChild(p);
 }
-// THE CHAIR IS TOLD WHO WAITS (the MPAI Building Service's Message Waiting-for-<chair>), with the address each registered with, and admits them or not.
+// THE CHAIR IS TOLD WHO WAITS (MPAI's Message Waiting-for-<chair>), with the address each registered with, and admits them or not.
 let waitingWatched = false;
 function watchWaiting() {
   if (waitingWatched) return; waitingWatched = true;
@@ -1581,7 +1716,7 @@ function watchWaiting() {
       const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:10px;align-items:center;margin-top:8px';
       const text = document.createElement('span'); text.textContent = `${name}  ${email ?? ''}`; text.style.flex = '1';
       const b = document.createElement('button'); b.textContent = 'Admit'; b.style.cssText = 'padding:4px 14px;cursor:pointer';
-      b.onclick = () => { b.disabled = true; sendTo('MPAIBuildingService', `Invite-${name}-${Date.now()}`, 'invite;user=' + name); };
+      b.onclick = () => { b.disabled = true; sendTo('MPAI', `Invite-${name}-${Date.now()}`, 'invite;user=' + name); };
       row.append(text, b); box.appendChild(row);
     }
     document.body.appendChild(box);
@@ -1601,7 +1736,7 @@ function watchRun() {
     const seat = seatInfoOfWorld(info.Location);
     if (seat) Object.assign(client, { loc: seat.s.id, at: seat.r.id, ox: seat.x, oy: seat.y, x: seat.x, y: seat.y, yaw: seat.s.yaw, seated: true, sent: '' });
     else if (info.Location) { const o = origin[info.Location] ?? [0, 0]; Object.assign(client, { loc: info.Location, at: info.Location, ox: o[0], oy: o[1], x: o[0] + (info.X ?? 0), y: o[1] + (info.Y ?? 0), seated: false, sent: '' }); }
-    client.seatInfo = null; client.notice = 'The M-Instance was started again.';
+    client.seatInfo = null; client.say['MMM'] = 'I have started the world again.';
     prepareSeat();
   }, 5000);
 }
@@ -1625,7 +1760,24 @@ function watchLockedDoors() {
   };
   ask(); setInterval(ask, 3000);
 }
-async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from where it is (the Square, or the meeting room) with the right the MPAI Building Service gave
+// A SEAT OF A PUBLIC ROOM (2026-12-12, the armchairs of the Atrium): no Right is asked - the seat is public as the room is. The nearest free seat of the room the Persona is in, within 4 m; E and
+// "Pete, sit" take it, Q stands up.
+async function sitNearby() {
+  if (client.seated) return { ok: true, text: 'I am sitting.' };
+  const at = roomOf(client.at); if (!at || client.loc !== client.at) return { ok: false, text: 'I find no seat of mine here.' };
+  const [ox, oy] = origin[at.r.id] ?? [at.b.x + at.r.x, at.b.y + at.r.y];
+  const taken = new Set((client.things ?? []).filter(t => t.Kind === 'Persona' && t.At).map(t => t.At));
+  const near = (at.r.seats ?? []).filter(s => !taken.has(s.id)).map(s => ({ s, d: Math.hypot(ox + s.x - client.x, oy + s.y - client.y) })).filter(x => x.d <= 4).sort((a, b) => a.d - b.d)[0];
+  if (!near) return { ok: false, text: 'I find no free seat near me.' };
+  const s = near.s, yaw = Number(s.yaw ?? 0);
+  const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: s.id, With: [spatial('SA-' + client.name + '-Seat', 0, 0, yaw)] });
+  if (mv.http !== 200) return { ok: false, text: `I could not sit: ${mv.body?.paStatus?.detail ?? mv.http}.` };
+  client.path = null; marker.visible = false;
+  Object.assign(client, { loc: s.id, at: at.r.id, ox: ox + s.x, oy: oy + s.y, x: ox + s.x, y: oy + s.y, yaw, seated: true, sent: '' });
+  client.say['User'] = 'Seated. Q stands up.';
+  return { ok: true, text: 'I am sitting.' };
+}
+async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from where it is (the Square, or the meeting room) with the right MPAI gave
   if (client.taking) return; client.taking = true;
   const pa = `PA-Sit-${client.persona}`;
   const sitPA = { Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: pa, Time: simpleTime(pa + '-T'),
@@ -1636,12 +1788,12 @@ async function takeSeat(seat) {   // MM-Move of the Persona to its seat, from wh
   client.taking = false;
   if (mv.http !== 200) { client.status = `${client.name}: cannot sit: ${mv.http}`; return; }
   Object.assign(client, { loc: seat.seat, at: seat.room, ox: Number(seat.x), oy: Number(seat.y), x: Number(seat.x), y: Number(seat.y), yaw, seated: true, sent: '' });
-  client.status = `${client.name}: seated at ${seat.seat}`; client.notice = 'Seated. Q stands up.'; handAndSummary();
+  client.status = `${client.name}: seated at ${seat.seat}`; client.say['User'] = 'Seated. Q stands up.'; handAndSummary();
   offerMic();
 }
 
-// THE WORLD, THE CLIENT'S PART. The User asks the MPAI Building Service for its seat: invited, it is given the right to the seat and to the doors of the Town
-// Hall (the MPAI Building Service's Rights Change); not invited, it waits, and the doors stay shut to it (403). Walking to a door asks the M-Instance to move the Persona through it (MM-Move);
+// THE WORLD, THE CLIENT'S PART. The User asks MPAI for its seat: invited, it is given the right to the seat and to the doors of the Town
+// Hall (MPAI's Rights Change); not invited, it waits, and the doors stay shut to it (403). Walking to a door asks the M-Instance to move the Persona through it (MM-Move);
 // in the meeting room the Persona takes its seat. Q stands up, E sits again.
 // In My MMM Life nobody has come for a meeting (2026-12-07): the seat is asked only when wanted (the MPAI doors, "take me to the meeting") or when already in the meeting room.
 // A meeting link, opened by itself, asks at once as before.
@@ -1652,14 +1804,14 @@ function prepareSeat(wanted) {
   if (asking) return; asking = true;
   askSeat().finally(() => asking = false).then(seat => {
     if (!seat) return;
-    client.seatInfo = seat; client.status = `${client.name}: invited`; client.notice = 'You are invited: walk to the MPAI doors.';
+    client.seatInfo = seat; client.status = `${client.name}: invited`; client.say['Meeting'] = 'You are invited: walk to the MPAI doors.';
     if (!buttonsGiven) { buttonsGiven = true; if (seat.convener === '1') { endButton(); shareButton(); watchWaiting(); } else watchSharing(); }      // the others are given the screen buttons by the convener, one by one
     if (client.at === seat.room && client.loc !== seat.seat) takeSeat(seat);      // in the room, or on a chair that is not the one given
-    else if (client.loc === seat.seat) client.notice = 'You are in your seat.';
+    else if (client.loc === seat.seat) client.say['Meeting'] = 'You are in your seat.';
   });
 }
 let buttonsGiven = false, runWatched = false;
-// THE END OF THE MEETING. The rights of a meeting - the doors, the seat, the speech - are valid for the meeting, and the MPAI Building Service withdraws them when it ends: at its time, or when its
+// THE END OF THE MEETING. The rights of a meeting - the doors, the seat, the speech - are valid for the meeting, and MPAI withdraws them when it ends: at its time, or when its
 // convener ends it (the button). A User whose rights are gone is refused by the M-Instance (403): its client sees that, and the Persona leaves to the Square.
 function endButton() {
   const b = document.createElement('button'); b.textContent = 'Close meeting'; b.classList.add('roomOnly');
@@ -1668,25 +1820,25 @@ function endButton() {
   b.onclick = async () => {
     if (!armed) { armed = true; b.textContent = 'Click again to close it for all'; setTimeout(() => { armed = false; b.textContent = 'Close meeting'; }, 4000); return; }
     const id = `End-${client.name}-${Date.now()}`;
-    await act('communicate/mm-send', client.name, { Nil: id, To: 'MPAIBuildingService', With: [message(id, 'end')] });
-    b.remove(); client.notice = 'The meeting is ending.';
+    await act('communicate/mm-send', client.name, { Nil: id, To: 'MPAI', With: [message(id, 'end')] });
+    b.remove(); client.say['Meeting'] = 'The meeting is ending.';
   };
   document.getElementById('bar').appendChild(b);
 }
-// THE SHARED SCREEN. The convener has the Right to share one in the room (the MPAI Building Service gave it with the seat); the others only see it. The sharer's browser captures its screen
+// THE SHARED SCREEN. The convener has the Right to share one in the room (MPAI gave it with the seat); the others only see it. The sharer's browser captures its screen
 // (the Screen Unit, mpai-units.js), declares a Visual Object that is a stream at the room (MM-Add) and sends it, compressed as video (and its sound, as Opus, if shared), over a WebSocket; a slide
 // costs almost nothing while it stays (a frame a second). Whoever is in the room finds the Visual Object in what MM-Capture returns and opens the same kind of WebSocket to watch: the screen fills the window and the
 // room is reduced to a stamp at the bottom right; a click on the stamp changes them over.
 let sharing = null, watching = null;
-// THE CONVENER LETS A PARTICIPANT SHOW A SCREEN, one at a time (a box in the list at the top left, 'may share'): the MPAI Building Service tells that participant, who then has the buttons; taken back, they go.
+// THE CONVENER LETS A PARTICIPANT SHOW A SCREEN, one at a time (a box in the list at the top left, 'may share'): MPAI tells that participant, who then has the buttons; taken back, they go.
 function watchSharing() {
   let on = false;
   setInterval(async () => {
     const told = await readMessage('Sharing-for-' + client.name);
     if (told !== 'granted' && told !== 'revoked') return;
     const now = told === 'granted'; if (now === on) return; on = now;
-    if (on) { if (!document.getElementById('shareBtn')) shareButton(); client.notice = 'The convener lets you show a screen.'; }
-    else { if (sharing) stopShare(); document.getElementById('shareBtn')?.remove(); document.getElementById('editBtn')?.remove(); client.notice = 'The convener has taken the screen sharing back.'; }
+    if (on) { if (!document.getElementById('shareBtn')) shareButton(); client.say['Convener'] = 'The convener lets you show a screen.'; }
+    else { if (sharing) stopShare(); document.getElementById('shareBtn')?.remove(); document.getElementById('editBtn')?.remove(); client.say['Convener'] = 'The convener has taken the screen sharing back.'; }
   }, 1500);
 }
 function shareButton() {
@@ -1718,30 +1870,30 @@ async function helperCall(path, body) {
 }
 async function startShareWithHelper(editing) {
   const b = document.getElementById('shareBtn'), eb = document.getElementById('editBtn');
-  client.notice = 'Choose what to share in the window of the screen helper.';
+  client.say['Screen sharing'] = 'Choose what to share in the window of the screen helper.';
   const picked = await helperCall('/pick', { server: location.origin, edit: editing });
-  if (!picked?.ok) { client.notice = picked ? 'Nothing was chosen to share.' : 'The screen helper did not answer.'; return; }
+  if (!picked?.ok) { client.say['Screen sharing'] = picked ? 'Nothing was chosen to share.' : 'The screen helper did not answer.'; return; }
   const id = `Screen-${client.name}-${Date.now()}`, proto = location.protocol === 'https:' ? 'wss' : 'ws';
   const r = await act('locate/mm-add', client.name, { Nil: id, At: client.at, With: [screenObject(id, proto)] });
-  if (r.http !== 200) { await helperCall('/stop', {}); client.notice = r.http === 403 ? 'You have no Right to share a screen here.' : r.http === 409 ? 'Somebody is sharing a screen already.' : `Cannot share a screen: ${r.http}`; return; }
+  if (r.http !== 200) { await helperCall('/stop', {}); client.say['MMM'] = r.http === 403 ? 'You have no Right to share a screen here.' : r.http === 409 ? 'Somebody is sharing a screen already.' : `Cannot share a screen: ${r.http}`; return; }
   const go = await helperCall('/share', { server: location.origin, token: client.token, id });
-  if (!go?.ok) { client.notice = 'The screen helper could not start: ' + (go?.error ?? 'no answer'); return; }
+  if (!go?.ok) { client.say['Screen sharing'] = 'The screen helper could not start: ' + (go?.error ?? 'no answer'); return; }
   const timer = setInterval(async () => { const st = await helperCall('/status'); if (!st || !st.sharing) stopShare(); }, 1000);       // the sharer can stop it from the helper too
   sharing = { id, helper: true, timer, own: picked.kind === 'window' };
   b.textContent = 'Close screen'; b.style.borderColor = '#e55'; if (eb && picked.kind !== 'window') { eb.disabled = true; eb.style.opacity = '0.5'; }      // a window shared: Edit slides takes you to it
-  client.notice = 'You are sharing: ' + (picked.title ?? '');
+  client.say['Screen sharing'] = 'You are sharing: ' + (picked.title ?? '');
 }
 async function startShare(editing = false) {
   if ((await helperCall('/status'))?.helper) return startShareWithHelper(editing);
-  client.notice = 'The screen helper is not running: the browser shares, and shows its own "Stop sharing" bar. Start Run-ScreenHelper.cmd to share without it.';
+  client.say['Screen sharing'] = 'The screen helper is not running: the browser shares, and shows its own "Stop sharing" bar. Start Run-ScreenHelper.cmd to share without it.';
   const b = document.getElementById('shareBtn'), eb = document.getElementById('editBtn');
   let share;
   // the picker opens on the Windows (to edit slides) or on the whole screens (to share). The Screen Unit captures and compresses (video, and sound if it is shared).
   try { share = await MpaiUnits.screen.share({ surface: editing ? 'window' : 'monitor', audio: true, maxWidth: 1280, fps: 10 }); }
-  catch (e) { client.notice = e?.name === 'NotAllowedError' ? 'Screen sharing was not allowed by the browser.' : 'Screen sharing is not possible: ' + (e?.message ?? e); return; }
+  catch (e) { client.say['Browser'] = e?.name === 'NotAllowedError' ? 'Screen sharing was not allowed by the browser.' : 'Screen sharing is not possible: ' + (e?.message ?? e); return; }
   const id = `Screen-${client.name}-${Date.now()}`, proto = location.protocol === 'https:' ? 'wss' : 'ws';
   const r = await act('locate/mm-add', client.name, { Nil: id, At: client.at, With: [screenObject(id, proto)] });
-  if (r.http !== 200) { share.close(); client.notice = r.http === 403 ? 'You have no Right to share a screen here.' : r.http === 409 ? 'Somebody is sharing a screen already.' : `Cannot share the screen (${r.http}${r.body?.paStatus?.detail ? ': ' + r.body.paStatus.detail : ''}).`; return; }
+  if (r.http !== 200) { share.close(); client.say['MMM'] = r.http === 403 ? 'You have no Right to share a screen here.' : r.http === 409 ? 'Somebody is sharing a screen already.' : `Cannot share the screen (${r.http}${r.body?.paStatus?.detail ? ': ' + r.body.paStatus.detail : ''}).`; return; }
   const ws = new WebSocket(`${proto}://${location.host}/ws/v3.0/screen/${id}?token=${encodeURIComponent(client.token)}`); ws.binaryType = 'arraybuffer';
   const queue = [];                                                         // what the Unit gives before the WebSocket is open waits for it
   share.onMessage(m => {
@@ -1755,7 +1907,7 @@ async function startShare(editing = false) {
   // A window that is shared is seen by its sharer on the walls too, like by everybody; a whole screen, or the tab of the meeting, would show the room in itself.
   sharing = { id, ws, share, own: share.surface === 'window' };
   b.textContent = 'Close screen'; b.style.borderColor = '#e55'; if (eb) { eb.disabled = true; eb.style.opacity = '0.5'; }      // all the buttons stay; the one that cannot be used now is dimmed
-  client.notice = share.hasAudio ? 'You are sharing your screen, with its sound.' : 'You are sharing your screen, without sound (to share the sound, tick "share tab audio" / "share system audio" when the browser asks).';
+  client.say['Screen sharing'] = share.hasAudio ? 'You are sharing your screen, with its sound.' : 'You are sharing your screen, without sound (to share the sound, tick "share tab audio" / "share system audio" when the browser asks).';
   share.onEnded(() => stopShare());
   ws.onclose = () => { if (sharing?.id === id) stopShare(); };
 }
@@ -1767,7 +1919,7 @@ function stopShare() {
   sharing = null;
   const b = document.getElementById('shareBtn'); if (b) { b.textContent = 'Share screen'; b.style.borderColor = '#5a8'; }
   const eb = document.getElementById('editBtn'); if (eb) { eb.disabled = false; eb.style.opacity = ''; }
-  client.notice = 'You stopped sharing your screen.';
+  client.say['Screen sharing'] = 'You stopped sharing your screen.';
 }
 // THE SHARED SCREEN IS IN THE ROOM. All four walls of the meeting room show it (the east one, which has the door, a smaller one beside the door): a participant looks at the wall it likes - it turns
 // with A/D, the arrows or the wheel - and makes what it sees as big or as small as it wants with Ctrl and the wheel (zoom). Nobody leaves the room to see it: the board, the Secretary and the
@@ -1871,7 +2023,7 @@ async function meetingOver() {
   document.getElementById('handsList').replaceChildren();
   document.querySelectorAll('#bar .roomOnly').forEach(e => e.remove());
   client.status = `${client.name}: in MVS`;
-  client.notice = 'The meeting is over: your rights to the MPAI building are withdrawn.';
+  client.say['Meeting'] = 'The meeting is over: your rights to the MPAI building are withdrawn.';
 }
 // OUT OF THE APARTMENT WITHOUT WALKING (2026-12-03, the author could not find the way through its doors): a button, only while the Persona is in the apartment, stands it up, opens
 // the apartment's doors (the M-Instance allows it to who may) and moves the Persona to the Square, in front of the front door.
@@ -1887,15 +2039,15 @@ outBtn.onclick = async () => {
     const fd = W.buildings.find(b => b.id === 'Apartment').rooms.find(r => r.door?.from === 'MVS').door;
     const [tx, ty] = origin['MVS'] ?? [0, 0], x = fd.x, y = fd.y - 1.5;
     const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: 'MVS', With: [spatial('SA-' + client.name + '-Square', x - tx, y - ty, 180)] });
-    if (mv.http === 200) { Object.assign(client, { loc: 'MVS', at: 'MVS', ox: tx, oy: ty, x, y, yaw: 180, seated: false, path: null, sent: '' }); client.notice = 'Metaverse Square.'; document.getElementById('outBtn').blur(); }
-    else client.notice = `Could not go out: ${mv.body?.paStatus?.detail ?? mv.http}`;
-  } catch (e) { client.notice = 'Could not go out: ' + e.message; }
+    if (mv.http === 200) { Object.assign(client, { loc: 'MVS', at: 'MVS', ox: tx, oy: ty, x, y, yaw: 180, seated: false, path: null, sent: '' }); client.say['User'] = 'Metaverse Square.'; document.getElementById('outBtn').blur(); }
+    else client.say['MMM'] = `Could not go out: ${mv.body?.paStatus?.detail ?? mv.http}`;
+  } catch (e) { client.say['MMM'] = 'Could not go out: ' + e.message; }
   outBtn.disabled = false;
 };
 async function standUp() {
   const room = origin[client.at], at = client.at;
   const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: at, With: [spatial('SA-' + client.name + '-Up', client.x - room[0], client.y - room[1], client.yaw)] });
-  if (mv.http === 200) { Object.assign(client, { loc: at, ox: room[0], oy: room[1], seated: false, sent: '' }); client.notice = 'E sits again; walk to the door to leave.'; }
+  if (mv.http === 200) { Object.assign(client, { loc: at, ox: room[0], oy: room[1], seated: false, sent: '' }); client.say['User'] = 'E sits again; walk to the door to leave.'; }
 }
 // THE DOORS ARE ITEMS (2026-11-27): their state (OpenState) is the M-Instance's, as MM-Capture gives it; a closed door stops a Persona. Walking at a closed door opens it -
 // a Property Change, which the M-Instance allows to whoever may enter the place beyond - and then goes through. C, near a door, closes it (or opens it).
@@ -1918,18 +2070,18 @@ async function pass(d, target) {
     const shut = doors.find(x => mv.body.paStatus.detail.startsWith(x.id + ' ')) ?? d;
     const opened = await setDoor(shut, true);
     if (opened.http === 200) mv = await move();
-    else { client.moving = false; client.notice = `${shut.name}: closed - you may not open it.`; askAtMpaiDoor(shut); return; }
+    else { client.moving = false; client.say['MMM'] = `${shut.name}: closed - you may not open it.`; askAtMpaiDoor(shut); return; }
   }
   client.moving = false;
   if (mv.http === 200) {
     Object.assign(client, { loc: target, at: target, ox: tx, oy: ty, sent: '' }); d.open = true; d.leaf.visible = false;
-    client.notice = target === 'MVS' ? 'Metaverse Square.' : `${d.name}: you are in ${target}.`;
-    if (target === 'MeetingRoom') { if (client.seatInfo) takeSeat(client.seatInfo); else client.notice = 'Meeting room: waiting for your seat...'; }
-  } else if (mv.http === 403) { client.notice = `${d.name}: locked (403) - you have no Right to enter.`; client.path = null; marker.visible = false; askAtMpaiDoor(d); }
-  else client.notice = `${d.name}: ${mv.http}`;
+    client.say['User'] = target === 'MVS' ? 'Metaverse Square.' : `${d.name}: you are in ${target}.`;
+    if (target === 'MeetingRoom') { if (client.seatInfo) takeSeat(client.seatInfo); else client.say['Meeting'] = 'Meeting room: waiting for your seat...'; }
+  } else if (mv.http === 403) { client.say['MMM'] = `${d.name}: locked (403) - you have no Right to enter.`; client.path = null; marker.visible = false; askAtMpaiDoor(d); }
+  else client.say['MMM'] = `${d.name}: ${mv.http}`;
 }
 // Walking to a door of the MPAI building that is closed to you is asking to attend: the seat is asked for, and the doors open to the invited.
-function askAtMpaiDoor(d) { if (inThalia && !client.seatInfo && /MPAI|meeting/i.test(d.name)) { client.notice = `${d.name}: asking for your seat...`; prepareSeat(true); } }
+function askAtMpaiDoor(d) { if (inThalia && !client.seatInfo && /MPAI|meeting/i.test(d.name)) { client.say['Meeting'] = `${d.name}: asking for your seat...`; prepareSeat(true); } }
 function doorCheck(fwd, rad) {   // a door is gone through by walking at it: forward, facing it - standing near it is not asking
   if (client.moving || client.seated || fwd <= 0) return;
   for (const d of doors) {
@@ -1971,9 +2123,9 @@ async function cross(from, to, backX) {
   client.moving = false;
   if (mv.http === 200) {
     Object.assign(client, { loc: to, at: to, ox: tx, oy: ty, sent: '', path: null }); marker.visible = false;
-    client.notice = to === 'MVS' ? 'Back in the city.' : `You are in the ${envOf(to)?.name ?? to}. Shift: run.`;
+    client.say['User'] = to === 'MVS' ? 'Back in the city.' : `You are in the ${envOf(to)?.name ?? to}. Shift: run.`;
   } else {
-    client.x = backX; client.notice = `${envOf(to === 'MVS' ? from : to)?.name ?? to}: ${mv.http === 403 ? 'you have no Right to go there (403)' : mv.http}.`;
+    client.x = backX; client.say['MMM'] = `${envOf(to === 'MVS' ? from : to)?.name ?? to}: ${mv.http === 403 ? 'you have no Right to go there (403)' : mv.http}.`;
   }
 }
 async function goThrough(g) {
@@ -1984,9 +2136,9 @@ async function goThrough(g) {
   client.moving = false;
   if (mv.http === 200) {
     Object.assign(client, { loc: a.at, at: a.at, ox: tx, oy: ty, x: a.x, y: a.y, yaw: a.yaw, sent: '', path: null }); marker.visible = false;
-    client.notice = a.at === 'MVS' ? 'Metaverse Square.' : `You are in the ${envOf(a.at)?.name ?? a.at}.` + (envOf(a.at) ? ' Shift: run.' : '');
-  } else if (mv.http === 403) client.notice = `${g.name}: you have no Right to go there (403).`;
-  else client.notice = `${g.name}: ${mv.http}`;
+    client.say['User'] = a.at === 'MVS' ? 'Metaverse Square.' : `You are in the ${envOf(a.at)?.name ?? a.at}.` + (envOf(a.at) ? ' Shift: run.' : '');
+  } else if (mv.http === 403) client.say['MMM'] = `${g.name}: you have no Right to go there (403).`;
+  else client.say['MMM'] = `${g.name}: ${mv.http}`;
 }
 
 // THE CONDITIONS OF AN ENVIRONMENT, AS THE M-INSTANCE HAS THEM: the time of day (the sun, the sky), the weather (cloud, rain, fog, snow), the grip of the road; and the traffic lights.
@@ -2054,7 +2206,7 @@ function conditionsPanel(e) {                   // what a User changes in the En
     document.body.appendChild(box);
     const change = async (name, value) => {
       const r = await act('locate/property-change', client.name, { Nil: inEnv.id, With: [ipr(inEnv.id, name, value)] });
-      client.notice = r.http === 200 ? `${inEnv.name}: ${name} ${value}.` : r.http === 403 ? `You have no Right to change the ${name} of the ${inEnv.name}.` : `${name}: ${r.http}`;
+      client.say['Proving Ground Service'] = r.http === 200 ? `${inEnv.name}: ${name} ${value}.` : r.http === 403 ? `You have no Right to change the ${name} of the ${inEnv.name}.` : `${name}: ${r.http}`;
       if (r.http === 200) { inEnv.now = { ...inEnv.now, [name]: value }; applyConditions(inEnv.now); }
       conditionsPanel(inEnv);
     };
@@ -2112,7 +2264,7 @@ function offerMic() {
 async function microphone() {
   const tone = new URLSearchParams(location.search).get('mic') === 'tone';   // &mic=tone: a test tone in bursts instead of a microphone (for trying the room without people)
   let mic;
-  try { mic = await MpaiUnits.microphone.stream({ blockSize: 1024, sampleRate: 16000, tone, onNotice: t => { client.notice = t; } }); }   // the Microphone Unit: it stays open, can be muted, opens again by itself
+  try { mic = await MpaiUnits.microphone.stream({ blockSize: 1024, sampleRate: 16000, tone, onNotice: t => { client.say['Microphone Unit'] = t; } }); }   // the Microphone Unit: it stays open, can be muted, opens again by itself
   catch (e) { client.status += ' (no microphone)'; return; }
   const micBtn = document.createElement('button'); micBtn.id = 'micBtn'; micBtn.textContent = 'Mic: on';   // the User can switch its microphone off and on: muted, nothing is captured or sent
   Object.assign(micBtn.style, { order: 4, background: 'var(--panel)', color: 'inherit', border: '1px solid #5a8', borderRadius: '8px', padding: '0 14px', fontSize: '14px', lineHeight: '1.15', cursor: 'pointer' });
@@ -2226,13 +2378,13 @@ function handAndSummary() {
   if (handAndSummaryStarted || client.name === 'Secretary') return;
   handAndSummaryStarted = true; startHand(); startSummary(); startSecretary();
 }
-// THE HAND (MC-3): the button asks the MPAI Building Service to raise or lower it; the MPAI Building Service tells everyone who has one up (a Message of its own to each, replaced at each change). The name over the Persona
+// THE HAND (MC-3): the button asks MPAI to raise or lower it; MPAI tells everyone who has one up (a Message of its own to each, replaced at each change). The name over the Persona
 // is marked, and the list at the top right shows who asks for the floor; the convener lowers a hand by clicking its name. A hand comes down by itself after 5 s of its owner's speech.
 function startHand() {
   client.hands = new Set();
   const b = barAdd(document.createElement('button'), 5), list = document.getElementById('handsList');
   b.classList.add('roomOnly'); b.textContent = 'Raise hand'; b.title = 'Ask for the floor. The hand comes down by itself once you have spoken for 5 seconds.';
-  b.onclick = () => sendTo('MPAIBuildingService', `Hand-${client.name}-${Date.now()}`, client.hands.has(client.name) ? 'hand;down' : 'hand;up');
+  b.onclick = () => sendTo('MPAI', `Hand-${client.name}-${Date.now()}`, client.hands.has(client.name) ? 'hand;down' : 'hand;up');
   setInterval(async () => {
     const told = await readMessage(`Hands-for-${client.name}`);
     if (!told?.startsWith('hands:')) return;
@@ -2241,7 +2393,7 @@ function startHand() {
     client.hands = new Set(names);
     const mine = client.hands.has(client.name);
     b.textContent = mine ? 'Lower hand' : 'Raise hand'; b.style.borderColor = mine ? '#f2c94c' : '#5a8';
-    list.replaceChildren(...names.map(n => { const s = document.createElement('span'); s.textContent = '\u270B ' + n; if (client.seatInfo?.convener === '1') { s.style.cursor = 'pointer'; s.title = 'Lower this hand'; s.onclick = () => sendTo('MPAIBuildingService', `Hand-${n}-${Date.now()}`, 'hand;down;user=' + n); } return s; }));
+    list.replaceChildren(...names.map(n => { const s = document.createElement('span'); s.textContent = '\u270B ' + n; if (client.seatInfo?.convener === '1') { s.style.cursor = 'pointer'; s.title = 'Lower this hand'; s.onclick = () => sendTo('MPAI', `Hand-${n}-${Date.now()}`, 'hand;down;user=' + n); } return s; }));
   }, 700);
 }
 // THE SUMMARY (MC-4, MC-5): nothing exists until somebody asks. The button asks the Secretary, for this User only, in a form (written or spoken) and a language; the answer is a Message of its own for
@@ -2293,7 +2445,7 @@ function startSummary() {
     if (!m?.Version || m.Version === lastVersion || !m.Summary) return;
     lastVersion = m.Version;
     Object.assign(sum, { text: (m.TranslatedSummary ?? m.Summary).SummaryData[0].Data, audio: null, mode: 'written', key: '', stamp: m.Stamp ?? '' });
-    if (m.Note !== '') client.notice = m.Note ?? `${m.AskedBy} asked for a summary.`;      // a running summary of one's own is updated without a notice
+    if (m.Note !== '') client.say['Meeting'] = m.Note ?? `${m.AskedBy} asked for a summary.`;      // a running summary of one's own is updated without a notice
     show();
   }, 2000);
   // What the Secretary does for this participant: a summary in the language and the form asked, hidden, or its reading stopped.
@@ -2334,65 +2486,80 @@ function startTaxi() {
     const rx = bay.x - 3;                                                                   // the pavement west of the lay-by; yaw 270 looks east, to the taxi
     // The Persona is where it was left (the world keeps it): in a building it stays there - the taxi entry does not take it out (2026-12-09, the user)
     client.x = rx; client.y = y; client.yaw = 270;
-    sendPose().then(() => { client.notice = 'You are at the taxi rank. Press Taxi to speak to the taxi beside you.'; });
+    sendPose().then(() => { client.say['User'] = 'You are at the taxi rank. Say "Taxi, take me to ..." to speak to the taxi beside you.'; });
   }
   // NO DRIVER: the taxi operator is asked for one (its Service starts a CAV Process); the page waits for it, three minutes at most.
   let calling = false;
   async function callDriver() {
-    if (calling) { client.notice = 'A driver is on the way: it takes about a minute.'; return; }
+    if (calling) return { ok: true, text: 'Taxi: A driver is on the way: it takes about a minute.' };
     const r = await fetch('/viewer/taxi/call', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
-    if (!r) { client.notice = 'The taxi operator does not answer.'; return; }
-    client.notice = r.text;
-    if (r.state !== 'coming') return;
+    if (!r) return { ok: false, text: 'Taxi: The taxi operator does not answer.' };
+    if (r.state !== 'coming') return { ok: r.state === 'ready', text: 'Taxi: ' + r.text };
+    waitForDriver();
+    return { ok: true, text: 'Taxi: ' + r.text };
+  }
+  async function waitForDriver() {
     calling = true;
     for (let i = 0; i < 60; i++) {
       await new Promise(ok => setTimeout(ok, 3000));
       let ready = null;
-      for (const t of (client.things ?? []).filter(t => /^Taxi-\d+$/.test(t.ID))) if (await driverOf(t.ID)) { ready = t; break; }
-      if (ready) { calling = false; client.notice = `${ready.ID} has its driver now${Math.hypot(ready.X - client.x, ready.Y - client.y) > 10 ? ': walk to it and' : ':'} press Taxi.`; return; }
+      for (const t of (client.things ?? []).filter(t => isRide(t.ID))) if (await driverOf(t.ID)) { ready = t; break; }
+      if (ready) { calling = false; client.say['Taxi'] = `${ready.ID} has its driver now${Math.hypot(ready.X - client.x, ready.Y - client.y) > 10 ? ': walk to it and' : ':'} say "Taxi, take me to ...".`; return; }
     }
-    calling = false; client.notice = 'No driver came: press Taxi to ask again.';
+    calling = false; client.say['Taxi'] = 'No driver came: say "Taxi, take me to ..." to ask again.';
   }
-  const b = barAdd(document.createElement('button'), 7);
-  b.textContent = 'Taxi'; b.title = 'Near a taxi: speak to the CAV that drives it. Press again to stop.';
-  client.takeTaxi = () => client.dialogueTo ? null : b.onclick();                       // for Thalia: the same as pressing Taxi
+  // NO TAXI BUTTON (2026-12-12, the user: "we do not need that button"): "Taxi, take me to ..." in My Command is addressed to the taxi, and starts its Driver when none is at the rank.
   let timer = null;
-  const nearest = () => (client.things ?? []).filter(t => /^Taxi-\d+$/.test(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).sort((a, b) => a.d - b.d)[0];
+  const nearest = () => (client.things ?? []).filter(t => isRide(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).sort((a, b) => a.d - b.d)[0];
   async function driverOf(taxi) {
+    if (/^CAV-My.+-Vehicle$/.test(taxi)) return taxi.replace(/-Vehicle$/, '');
     const rs = await fetch(`/api/v3.0/items/${encodeURIComponent(taxi)}/rights`, { headers: { Authorization: 'Bearer ' + client.token } });
     if (!rs.ok) return null;
     const holders = await rs.json();
     return holders.find(h => h.processID !== 'TaxiService' && JSON.stringify(h.rights).includes(`Taxi-Hire-${taxi}-`))?.processID ?? null;
   }
-  const stop = note => { client.dialogue = false; client.dialogueTo = null; clearInterval(timer); timer = null; b.style.background = 'var(--panel)'; b.style.borderColor = '#5a8'; b.textContent = 'Taxi'; if (note) client.notice = note; };
-  b.onclick = async () => {
-    if (client.dialogueTo) { stop('You stopped speaking to the taxi.'); return; }
+  const stop = note => { client.dialogue = false; client.dialogueTo = null; clearInterval(timer); timer = null; if (note) client.say['User'] = note; };
+  // SPEAKING TO A TAXI (2026-12-10, the user's steps): the person speaks; its CAV asks the fare; the person's User pays it (Transact); the CAV says to get on; the person touches the door and is
+  // hauled in; at the arrival it touches the door again and is hauled out.
+  async function hail(words) {
     // the taxis within reach, nearest first: the first that has a driver is the one taken (2026-11-28)
-    const near = (client.things ?? []).filter(t => /^Taxi-\d+$/.test(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).filter(x => x.d <= 10).sort((a, b) => a.d - b.d);
-    if (!near.length) { client.notice = 'Walk to a taxi first (within 10 m).'; return; }
-    let n = null, driver = null;
-    for (const x of near) { const d = await driverOf(x.t.ID); if (d) { n = x; driver = d; break; } }
-    if (!driver) { callDriver(); return; }
-    // THE FARE (2026-11-28): 5 MV$, paid from the User's Wallet to the Taxi Service (Transact) before the ride - asked first, with what the Wallet has
-    const wallet = async () => { const r = await fetch(`/api/v3.0/items/Wallet-${encodeURIComponent(client.name)}`, { headers: { Authorization: 'Bearer ' + client.token } }); return r.ok ? (await r.json()).ItemValueOrRef?.[0]?.Value?.[0]?.Amount : null; };
-    const has = await wallet();
-    if (has == null) { client.notice = 'You have no Wallet in this M-Instance: enter again to be given one.'; return; }
-    if (!await payCard(n.t.ID, has)) { client.notice = 'You did not pay: the taxi does not take you.'; return; }
-    const txId = `Fare-${client.name}-${n.t.ID}-${Date.now()}`;
-    const val = { Header: 'MMM-VAL-V3.0', MInstanceID: 'MI1', ValueID: txId + '-Value', Amount: TAXI_FARE, Currency: { Header: 'MMM-CUO-V3.0', MInstanceID: 'MI1', CurrencyObjectID: 'MV', CurrencyData: 'MV$' } };
-    const paid = await act('economy/transact', client.name, { With: [{ Header: 'MMM-TRA-V3.0', MInstanceID: 'MI1', MEnvironmentID: 'ME1', TransactionID: txId, TransactionStatus: 'Model', DescrMetadata: 'The fare of a taxi ride',
-      SenderData: { SenderID: client.name, SenderWalletID: 'Wallet-' + client.name, SToSPValues: [{ ServiceID: 'TaxiService', WalletID: 'Wallet-TaxiService', Value: val }] },
-      ReceiverData: { ReceiverID: 'TaxiService', ReceiverWalletID: 'Wallet-TaxiService' } }] });
-    if (paid.http !== 200) { client.notice = `The fare was not paid: ${paid.body?.paStatus?.detail ?? paid.http}`; return; }
-    client.notice = `You paid ${TAXI_FARE} MV$. ${n.t.ID} (${driver}) is waiting for you.`;
-    await listenTo(n.t.ID, driver);
-    board(n.t.ID, driver);
-  };
+    let taxi = client.dialogueTo ? client.hailed : null, driver = client.dialogueTo;
+    if (!taxi) {
+      const near = (client.things ?? []).filter(t => isRide(t.ID)).map(t => ({ t, d: Math.hypot(t.X - client.x, t.Y - client.y) })).filter(x => x.d <= 10).sort((a, b) => a.d - b.d);
+      if (!near.length) return { ok: false, text: 'Taxi: Walk to a taxi.' };
+      for (const x of near) { const d = await driverOf(x.t.ID); if (d) { taxi = x.t.ID; driver = d; break; } }
+      if (!driver) return await callDriver();
+      client.hailed = taxi;
+      await listenTo(taxi, driver);
+    }
+    const sent = await sendTo(driver, `Taxi-Say-${client.name}-${Date.now()}`, words);
+    return sent.http === 200 ? { ok: true, text: 'Taxi: ...' } : { ok: false, text: 'The taxi did not hear you.' };
+  }
+  client.hail = hail;
+  client.endTaxi = () => stop();
+  // THE FARE: 5 MV$, paid from the User's Wallet to the Taxi Service (Transact) when the CAV asks for it, with what the Wallet has.
+  let paying = false;
+  async function payFare(taxiId, driver) {
+    if (paying) return; paying = true;
+    try {
+      const r = await fetch(`/api/v3.0/items/Wallet-${encodeURIComponent(client.name)}`, { headers: { Authorization: 'Bearer ' + client.token } });
+      const has = r.ok ? (v => Array.isArray(v) ? v[0]?.Amount : v?.Amount)((await r.json()).ItemValueOrRef?.[0]?.Value) : null;      // the Wallet's Value is a list of Values (2026-12-12: read as one, no Wallet was found)
+      if (has == null) { client.say['MMM'] = 'You have no Wallet in this M-Instance: enter again to be given one.'; return; }
+      if (!await payCard(taxiId, has)) { client.say['Taxi'] = 'You did not pay: the taxi does not take you.'; stop(); return; }
+      const txId = `Fare-${client.name}-${taxiId}-${Date.now()}`;
+      const val = { Header: 'MMM-VAL-V3.0', MInstanceID: 'MI1', ValueID: txId + '-Value', Amount: TAXI_FARE, Currency: { Header: 'MMM-CUO-V3.0', MInstanceID: 'MI1', CurrencyObjectID: 'MV', CurrencyData: 'MV$' } };
+      const paid = await act('economy/transact', client.name, { With: [{ Header: 'MMM-TRA-V3.0', MInstanceID: 'MI1', MEnvironmentID: 'ME1', TransactionID: txId, TransactionStatus: 'Model', DescrMetadata: 'The fare of a taxi ride',
+        SenderData: { SenderID: client.name, SenderWalletID: 'Wallet-' + client.name, SToSPValues: [{ ServiceID: 'TaxiService', WalletID: 'Wallet-TaxiService', Value: val }] },
+        ReceiverData: { ReceiverID: 'TaxiService', ReceiverWalletID: 'Wallet-TaxiService' } }] });
+      if (paid.http !== 200) { client.say['Taxi'] = `The fare was not paid: ${paid.body?.paStatus?.detail ?? paid.http}`; return; }
+      deskShows('Taxi', `Your ${TAXI_FARE} MV$ are received.`);
+      await sendTo(driver, `Taxi-Say-${client.name}-${Date.now()}`, 'paid');
+    } finally { paying = false; }
+  }
   // THE DIALOGUE WITH THE TAXI: what the human says goes to its CAV Process; what the taxi says is shown and played. Also when the page is loaded again during a ride (2026-11-28):
   // the Persona sits in a taxi - the page goes on with that ride.
   async function listenTo(taxiId, driver) {
     client.dialogue = true; client.dialogueTo = driver;
-    b.style.background = '#4a4020'; b.style.borderColor = '#f2c94c'; b.textContent = 'Taxi: speaking';
     offerMic();
     const n = { t: { ID: taxiId } };
     // WHAT THE TAXI SAYS: the Messages its CAV Process sends this User, as they arrive in the User's inbox (2026-11-29: they were read by number, and a new driver numbered
@@ -2408,8 +2575,10 @@ function startTaxi() {
           const told = await readMessage(m.itemID);
           let reply = null; try { reply = JSON.parse(told); } catch { }
           if (!reply) continue;
-          if (reply.Arrived) getOut();
-          document.getElementById('summaryTitle').textContent = n.t.ID; document.getElementById('summaryText').textContent = reply.Say ?? ''; document.getElementById('summary').hidden = false;
+          if (reply.Fare && !client.aboard) payFare(taxiId, driver);
+          if (reply.GetIn && !client.aboard) letTaxiCarry(taxiId, driver);
+          if (reply.Arrived) { takeBackRight(driver); client.mayAlight = taxiId; client.say[taxiId] = `Touch the door of ${taxiId} to get out.`; setTimeout(() => { if (client.mayAlight) alight(); }, 110000); }      // the CAV sets down who stays two minutes
+          if (reply.Say) deskShows(n.t.ID, reply.Say);                  // in The Response, with its source: no card over the scene (2026-12-12)
           if (reply.Speech) pcmSource(reply.Speech).start();
         }
       } finally { busy = false; }
@@ -2418,11 +2587,12 @@ function startTaxi() {
   (async () => {                                                              // loaded again while riding: the Persona is in a taxi that has a driver
     for (let i = 0; i < 20 && !(client.things ?? []).some(t => t.ID === client.persona); i++) await pause(500);   // until the own Persona is seen
     const me = (client.things ?? []).find(t => t.ID === client.persona);
-    const taxi = me && (client.things ?? []).find(t => /^Taxi-\d+$/.test(t.ID) && Math.hypot(t.X - me.X, t.Y - me.Y) < 1.3);
+    // riding means being AT THE SEAT (2026-12-12: Philip, who stood within 1.3 m of Taxi-3, was taken for a passenger and never paid): within 35 cm of the seat, where the CAV puts a Persona it carries
+    const taxi = me && (client.things ?? []).find(t => isRide(t.ID) && (([sx, sy]) => Math.hypot(sx - me.X, sy - me.Y) < 0.35)(besideTaxi(t, TAXI_SEAT)));
     const driver = taxi && await driverOf(taxi.ID);
     if (!driver || client.aboard) return;
     client.aboard = { taxi: taxi.ID, driver };
-    client.notice = `You are in ${taxi.ID}.`;
+    client.say['User'] = `You are in ${taxi.ID}.`;
     await listenTo(taxi.ID, driver);
   })();
 }
@@ -2445,11 +2615,11 @@ function startGround() {
   let listening = false;
   const vehicles = () => (client.things ?? []).filter(t => /^CAV-(Alpha|Beta|Gamma)-Vehicle$/.test(t.ID));
   b.onclick = async () => {
-    if (client.loc !== 'ProvingGround') { client.notice = 'The CAVs are at the Proving Ground: go there first (a taxi from the rank takes you).'; return; }
+    if (client.loc !== 'ProvingGround') { client.say['User'] = 'The CAVs are at the Proving Ground: go there first (a taxi from the rank takes you).'; return; }
     const there = vehicles();
     if (there.length < GROUND_CAVS.length) {
       const r = await fetch('/viewer/ground/cavs', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).then(x => x.json()).catch(() => null);
-      client.notice = r?.text ?? 'The Proving Ground does not answer.';
+      client.say['Proving Ground Service'] = r?.text ?? 'The Proving Ground does not answer.';
       return;
     }
     // what each one is: the description of its Vehicle Item ("<name>: <features>")
@@ -2460,7 +2630,7 @@ function startGround() {
     if (!chosen) return;
     if (!listening) { listening = true; listen(); }
     const sent = await sendTo(`CAV-${chosen.cav}`, `Ground-Test-${client.name}-${Date.now()}`, `test ${chosen.test}`);
-    client.notice = sent.http === 200 ? `You asked ${chosen.cav} for the test "${GROUND_TESTS.find(t => t.id === chosen.test).title}".` : `${chosen.cav} could not be asked (${sent.http}).`;
+    client.say['Proving Ground Service'] = sent.http === 200 ? `You asked ${chosen.cav} for the test "${GROUND_TESTS.find(t => t.id === chosen.test).title}".` : `${chosen.cav} could not be asked (${sent.http}).`;
   };
   // WHAT THE CAVS SAY: their Messages to this User, as they arrive (those already in the inbox are not shown again)
   async function listen() {
@@ -2474,8 +2644,7 @@ function startGround() {
           heard.add(m.itemID);
           let reply = null; try { reply = JSON.parse(await readMessage(m.itemID)); } catch { }
           if (!reply) continue;
-          document.getElementById('summaryTitle').textContent = `${reply.CAV ?? m.from}${reply.Done ? ': the result' : ''}`;
-          document.getElementById('summaryText').textContent = reply.Say ?? ''; document.getElementById('summary').hidden = false;
+          if (reply.Say) deskShows(`${reply.CAV ?? m.from}${reply.Done ? ' (the result)' : ''}`, reply.Say);      // in The Response, with its source (2026-12-12)
           if (reply.Speech) pcmSource(reply.Speech).start();
         }
       } finally { busy = false; }
@@ -2519,7 +2688,7 @@ function payCard(taxi, has) {
     box.style.cssText = 'position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)';
     box.innerHTML = `<div style="background:#1b2027;border:1px solid #39424e;border-radius:14px;padding:22px 26px;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:420px;width:calc(100% - 32px);font:15px system-ui,Arial;color:#e8e8e8">
       <h2 style="margin:0 0 10px;font-size:21px">${taxi}: ${TAXI_FARE} MV$</h2>
-      <p style="margin:0 0 18px;color:#aab3bf;line-height:1.45">The ride costs ${TAXI_FARE} MV$, paid to the Taxi Service from your Wallet, which has ${has} MV$. Then your Persona walks to the taxi's door and gets in.</p>
+      <p style="margin:0 0 18px;color:#aab3bf;line-height:1.45">The ride costs ${TAXI_FARE} MV$, paid to the Taxi Service from your Wallet, which has ${has} MV$.</p>
       <div style="display:flex;gap:10px;justify-content:flex-end"><button data-a="no" style="font:15px system-ui,Arial;padding:8px 20px;border-radius:8px;cursor:pointer;background:#252b34;color:#e8e8e8;border:1px solid #4a5462">Not now</button>
       <button data-a="pay" style="font:15px system-ui,Arial;padding:8px 20px;border-radius:8px;cursor:pointer;background:#2f7a5b;color:#fff;border:1px solid #5a8">Pay ${TAXI_FARE} MV$</button></div></div>`;
     box.addEventListener('click', e => { const a = e.target?.dataset?.a; if (!a) return; box.remove(); done(a === 'pay'); });
@@ -2533,40 +2702,57 @@ function payCard(taxi, has) {
 // closes the door and, as it drives, moves the Persona with the taxi. At the arrival it opens the door and says so: the User takes the Right back, moves its Persona out onto the
 // pavement and says "out". The seat and the door are where Client/Taxis.cs says (Taxis.Seat, Taxis.Door), on the frame of a taxi of yaw 0 (it faces north, its right side is east).
 const TAXI_SEAT = [0.42, -0.75], TAXI_DOOR = [1.5, -0.8];
+// A RIDE (2026-12-12): a taxi of the rank, or the CAV of a person (Apps\CAV\CAO\Mmm --personal: its vehicle CAV-My<name>-Vehicle, driven by the Process CAV-My<name>) - the same door, seat and dialogue.
+const isRide = id => /^Taxi-\d+$/.test(id) || /^CAV-My.+-Vehicle$/.test(id);
 const taxiSeen = new Map();      // taxi -> { now: [x, y], was: [x, y] }, as the refreshes of the viewer found it
 const besideTaxi = (t, [ox, oy]) => { const a = (t.Yaw ?? 0) * Math.PI / 180; return [t.X + ox * Math.cos(a) - oy * Math.sin(a), t.Y + ox * Math.sin(a) + oy * Math.cos(a)]; };
 const pause = ms => new Promise(ok => setTimeout(ok, ms));
 const ridePA = () => ({ Header: 'MMM-2MP-V3.0', MInstanceID: 'MI1', MMMovePAID: 'PA-Ride-' + client.persona, Time: simpleTime('PA-Ride-' + client.persona + '-T'), MMMovePARQ: { RQ1: { Complement: 'Nil', ItemID: client.persona } } });
 const rideRight = (driver, verb) => ({ Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: `Ride-${verb === 'May' ? 'Give' : 'Take'}-${client.persona}-${driver}-${Date.now()}`, RightsData: [{ DeonticVerb: verb, Level: 'Granted', PAIDOrPA: [{ ProcessActionID: 'PA-Ride-' + client.persona }] }] });
+// THE ORDER OF THE RIDE (2026-12-10, the user's): the CAV says "please get on"; the User gives it the Right to MM-Move its Persona (Rights Change); then it touches the door. On arrival the User
+// takes the Right back, then touches the door and walks out by its own MM-Move.
+async function letTaxiCarry(taxiId, driver) {
+  const given = await act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May')] });
+  if (given.http !== 200) { client.say['MMM'] = `The taxi could not be given the Right to carry you (${given.http}).`; return; }
+  client.mayBoard = { taxi: taxiId, driver }; client.say[taxiId] = `Touch the door of ${taxiId} to get in.`;
+}
+const takeBackRight = driver => act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May Not')] });
 async function board(taxiId, driver) {
   const taxi = () => (client.things ?? []).find(t => t.ID === taxiId);
   if (!taxi()) return;
-  const [dx, dy] = besideTaxi(taxi(), TAXI_DOOR), far = () => Math.hypot(client.x - dx, client.y - dy);
-  if (far() > 0.6) { client.notice = `Walking to the door of ${taxiId}...`; goTo(dx, dy); }
-  for (let i = 0; i < 160 && far() > 0.6; i++) await pause(250);
-  if (far() > 0.6) { client.notice = `You did not reach the door of ${taxiId}: walk to it and press Taxi again.`; return; }
+  const [dx, dy] = besideTaxi(taxi(), TAXI_DOOR);                             // the person touched the door: it is brought to it, without walking
   client.path = null; marker.visible = false;
-  const [tx, ty] = [taxi().X, taxi().Y]; client.yaw = (Math.atan2(-(tx - client.x), ty - client.y) * 180 / Math.PI + 360) % 360;      // facing the taxi
+  const [tx, ty] = [taxi().X, taxi().Y];
+  Object.assign(client, { x: dx, y: dy, yaw: (Math.atan2(-(tx - dx), ty - dy) * 180 / Math.PI + 360) % 360, sent: '' });
+  await sendPose();
   await sendTo(driver, `Taxi-Door-${client.name}-${Date.now()}`, 'open the door');
   for (let i = 0; i < 40 && taxi()?.Properties?.OpenState !== 'Open'; i++) await pause(250);
-  if (taxi()?.Properties?.OpenState !== 'Open') { client.notice = `${taxiId} did not open its door.`; return; }
-  const given = await act('rights/rights-change', client.name, { Nil: driver, With: [ridePA(), rideRight(driver, 'May')] });
-  if (given.http !== 200) { client.notice = `The taxi could not be given the Right to carry you (${given.http}).`; return; }
+  if (taxi()?.Properties?.OpenState !== 'Open') { client.say[taxiId] = `${taxiId} did not open its door.`; return; }
   const t = taxi(), [sx, sy] = besideTaxi(t, TAXI_SEAT);
   Object.assign(client, { x: sx, y: sy, yaw: ((t.Yaw ?? 0) + 360) % 360, sent: '' });
-  await sendPose();                                                          // onto the seat: the last move of its own until it gets out
-  client.aboard = { taxi: taxiId, driver };
+  client.aboard = { taxi: taxiId, driver };                                  // onto the seat: the CAV moves the Persona there, under the Right given it
   await sendTo(driver, `Taxi-Aboard-${client.name}-${Date.now()}`, `aboard ${client.persona} ${client.loc}`);
-  client.notice = `You are in ${taxiId}. Say where you want to go.`;
+  client.say[taxiId] = `You are in ${taxiId}. Say where you want to go.`;
+}
+// A TOUCH ON THE DOOR (2026-12-10): in, when the CAV has said to get on; out, when it has arrived. True when the click was on that taxi.
+async function alight() { client.mayAlight = null; await getOut(); client.endTaxi?.(); }
+function touchTaxi(e) {
+  const wanted = client.aboard ? client.mayAlight : client.mayBoard?.taxi;
+  const object = wanted && drawn.get(wanted)?.object; if (!object) return false;
+  const rect = renderer.domElement.getBoundingClientRect(), ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+  const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera);
+  if (!ray.intersectObject(object, true).length) return false;
+  if (client.aboard) alight();
+  else { const m = client.mayBoard; client.mayBoard = null; board(m.taxi, m.driver); }
+  return true;
 }
 async function getOut() {
   const a = client.aboard; if (!a) return;
   const taxi = (client.things ?? []).find(t => t.ID === a.taxi);
-  await act('rights/rights-change', client.name, { Nil: a.driver, With: [ridePA(), rideRight(a.driver, 'May Not')] });
   client.aboard = null;
   if (taxi) { const [dx, dy] = besideTaxi(taxi, TAXI_DOOR); Object.assign(client, { x: dx, y: dy, sent: '' }); await sendPose(); }
   await sendTo(a.driver, `Taxi-Out-${client.name}-${Date.now()}`, 'out');
-  client.notice = 'You got out of the taxi.';
+  client.say['User'] = 'You got out of the taxi.';
 }
 
 function startSecretary() {
@@ -2579,8 +2765,8 @@ function startSecretary() {
   const swSet = on => {
     secretaryOn = on; sw.textContent = 'Secretary: ' + (on ? 'on' : 'off'); sw.style.borderColor = on ? '#5a8' : '#a55';
     sw.title = 'Off: nothing of the Secretary is heard or done on this page - no voice, no answers, no spoken summary.';
-    if (!on) { if (speaking) { try { speaking.onended = null; speaking.stop(); } catch { } speaking = null; } client.summary?.stop(); if (open) set(false); if (MpaiUnits.loudspeaker.peek()) roomOut(MpaiUnits.loudspeaker.peek()).gain.value = 1; client.notice = 'The Secretary is off.'; }
-    else client.notice = 'The Secretary is on.';
+    if (!on) { if (speaking) { try { speaking.onended = null; speaking.stop(); } catch { } speaking = null; } client.summary?.stop(); if (open) set(false); if (MpaiUnits.loudspeaker.peek()) roomOut(MpaiUnits.loudspeaker.peek()).gain.value = 1; client.say['Secretary'] = 'The Secretary is off.'; }
+    else client.say['Secretary'] = 'The Secretary is on.';
   };
   sw.onclick = () => swSet(!secretaryOn);
   // WRITTEN REQUESTS (2026-11-18): the box of the panel sends what is written to the Secretary (ask:...). A meeting with no speech recognition (seat ;speech=0) has only those:
@@ -2589,12 +2775,12 @@ function startSecretary() {
   const written = () => client.seatInfo?.speech === '0';
   const box = document.getElementById('secText');
   ['keydown', 'keyup', 'keypress'].forEach(k => box.addEventListener(k, e => e.stopPropagation()));      // typing does not walk the Persona
-  box.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const t = box.value.trim(); if (!t) return; box.value = ''; if (!secretaryOn) { client.notice = 'The Secretary is off.'; return; } sendTo('Secretary', `Ask-${client.name}-${Date.now()}`, 'ask:' + t); client.notice = 'Sent to the Secretary: ' + t; });
-  const set = on => { open = on; client.dialogue = on && !written(); document.getElementById('secHelp').hidden = !on; document.getElementById('secHead').textContent = written() ? 'Write to the Secretary' : 'Say (or write) to the Secretary'; if (on) setTimeout(() => box.focus(), 0); b.style.borderColor = on ? '#f2c94c' : '#5a8'; b.style.background = on ? '#4a4020' : 'var(--panel)'; if (!on) client.notice = 'Back to the meeting.'; else client.notice = written() ? 'Write your request in the box: the room still hears you.' : 'The Secretary listens: what you say is not heard by the room.'; };
-  swSet(true); client.notice = '';
-  b.onclick = () => { if (!secretaryOn) { client.notice = 'The Secretary is off: press Secretary: off to switch her on.'; return; } set(!open); };
+  box.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const t = box.value.trim(); if (!t) return; box.value = ''; if (!secretaryOn) { client.say['Secretary'] = 'The Secretary is off.'; return; } sendTo('Secretary', `Ask-${client.name}-${Date.now()}`, 'ask:' + t); client.say['Secretary'] = 'Sent to the Secretary: ' + t; });
+  const set = on => { open = on; client.dialogue = on && !written(); document.getElementById('secHelp').hidden = !on; document.getElementById('secHead').textContent = written() ? 'Write to the Secretary' : 'Say (or write) to the Secretary'; if (on) setTimeout(() => box.focus(), 0); b.style.borderColor = on ? '#f2c94c' : '#5a8'; b.style.background = on ? '#4a4020' : 'var(--panel)'; if (!on) client.say['Secretary'] = 'Back to the meeting.'; else client.say['Secretary'] = written() ? 'Write your request in the box: the room still hears you.' : 'The Secretary listens: what you say is not heard by the room.'; };
+  swSet(true); client.say['Secretary'] = '';
+  b.onclick = () => { if (!secretaryOn) { client.say['Secretary'] = 'The Secretary is off: press Secretary: off to switch her on.'; return; } set(!open); };
   const say = reply => {
-    if (reply.Written) { document.getElementById('summaryTitle').textContent = 'Secretary'; document.getElementById('summaryText').textContent = reply.Say; document.getElementById('summary').hidden = false; }
+    if (reply.Written && reply.Say) deskShows('Secretary', reply.Say);      // in The Response, with its source (2026-12-12)
     if (reply.Speech) {
       if (speaking) { try { speaking.onended = null; speaking.stop(); } catch { } }
       const src = pcmSource(reply.Speech); speaking = src;
@@ -2747,7 +2933,7 @@ function renderEars() {
   let box = document.getElementById('ears');
   if (!box) { box = document.createElement('div'); box.id = 'ears'; box.style.marginTop = '6px'; document.getElementById('panel').appendChild(box); }
   box.replaceChildren(...owners.map(o => { const l = document.createElement('label'), c = document.createElement('input'); l.style.display = 'block'; c.type = 'checkbox'; c.checked = wantsFrom(o); c.onchange = () => wants.set(o, c.checked); l.append(c, ' hear ' + o);
-    if (client.seatInfo?.convener === '1' && !['Secretary', 'Reception'].includes(o)) { const g = document.createElement('input'); g.type = 'checkbox'; g.checked = sharers.has(o); g.onchange = () => { g.checked ? sharers.add(o) : sharers.delete(o); sendTo('MPAIBuildingService', `Share-${o}-${Date.now()}`, `share;${g.checked ? 'grant' : 'revoke'};user=${o}`); }; l.append('  ', g, ' may share'); }
+    if (client.seatInfo?.convener === '1' && !['Secretary', 'Reception'].includes(o)) { const g = document.createElement('input'); g.type = 'checkbox'; g.checked = sharers.has(o); g.onchange = () => { g.checked ? sharers.add(o) : sharers.delete(o); sendTo('MPAI', `Share-${o}-${Date.now()}`, `share;${g.checked ? 'grant' : 'revoke'};user=${o}`); }; l.append('  ', g, ' may share'); }
     return l; }));
 }
 function hear(t) {
@@ -2786,7 +2972,7 @@ if (client) {
     else { client.yaw = (client.yaw + Math.max(-30, Math.min(30, -e.deltaY * 0.1)) + 360) % 360; if (client.path) { client.path = null; marker.visible = false; } }
   }, { passive: false });
   addEventListener('keydown', e => { if (e.key === '0' && !e.repeat && !/input|textarea/i.test(e.target.tagName)) { camera.fov = 70; camera.updateProjectionMatrix(); } });
-  addEventListener('keydown', e => { client.keys.add(e.key.toLowerCase()); if (W && !e.repeat && !client.ghost) { const k = e.key.toLowerCase(); if (k === 'q' && client.seated) standUp(); else if (k === 'e' && !client.seated && client.loc === client.at && client.seatInfo && client.at === client.seatInfo.room) takeSeat(client.seatInfo); } });
+  addEventListener('keydown', e => { client.keys.add(e.key.toLowerCase()); if (W && !e.repeat && !client.ghost) { const k = e.key.toLowerCase(); if (k === 'q' && client.seated) standUp(); else if (k === 'e' && !client.seated && client.loc === client.at && client.seatInfo && client.at === client.seatInfo.room) takeSeat(client.seatInfo); else if (k === 'e' && !client.seated) { if (client.loc === client.at && roomOf(client.at)?.r.public) sitNearby().then(r => { if (!r.ok) client.say['User'] = r.text; }); else if (client.loc === client.at) client.say['User'] = `There is no seat to take in ${client.at}.`; } } });
   addEventListener('keyup', e => client.keys.delete(e.key.toLowerCase()));
   // C: the nearest door within 2 m is closed (or opened, if it is closed) - a Property Change of the door, an Item of the M-Instance (2026-11-27).
   addEventListener('keydown', async e => {
@@ -2794,16 +2980,16 @@ if (client) {
     const near = doors.map(d => ({ d, far: Math.hypot(client.x - d.x, client.y - d.y) })).filter(x => x.far < 2).sort((a, b) => a.far - b.far)[0]?.d;
     if (!near) return;
     const r = await setDoor(near, !near.open);
-    client.notice = r.http === 200 ? `${near.name}: ${near.open ? 'open' : 'closed'}.` : `${near.name}: ${r.http === 403 ? 'you may not ' + (near.open ? 'close' : 'open') + ' it' : r.body?.paStatus?.detail ?? r.http}.`;
+    client.say['MMM'] = r.http === 200 ? `${near.name}: ${near.open ? 'open' : 'closed'}.` : `${near.name}: ${r.http === 403 ? 'you may not ' + (near.open ? 'close' : 'open') + ' it' : r.body?.paStatus?.detail ?? r.http}.`;
   });
   // OUT OF THE BODY (a participant's wish, 2026/10/29): the Persona stays where it is - seated, if it is - and the User's point of view leaves it: a camera that moves round the room, W/S forward and
   // back, A/D or the wheel turn, R/F up and down, Q/E look up and down, and sees the Persona from outside. G or the button brings it back. What the User hears and says stays with the body.
   const ghostBtn = document.getElementById('ghostBtn');
   function toggleGhost() {
-    if (client.ghost) { client.ghost = null; ghostBtn.textContent = 'Leave my body'; client.notice = 'Back in your body.'; return; }
+    if (client.ghost) { client.ghost = null; ghostBtn.textContent = 'Leave my body'; client.say['User'] = 'Back in your body.'; return; }
     const rad = client.yaw * Math.PI / 180;
     client.ghost = { x: client.x - Math.sin(rad) * 2.2, y: client.y + Math.cos(rad) * 2.2, eye: 2.0, yaw: (client.yaw + 180) % 360, pitch: -0.25 };
-    ghostBtn.textContent = 'Back in my body'; client.notice = 'Out of your body: W/S move, A/D or the wheel turn, R/F up and down, Q/E look up and down. G brings you back.';
+    ghostBtn.textContent = 'Back in my body'; client.say['User'] = 'Out of your body: W/S move, A/D or the wheel turn, R/F up and down, Q/E look up and down. G brings you back.';
   }
   ghostBtn.addEventListener('click', e => { toggleGhost(); ghostBtn.blur(); });
   addEventListener('keydown', e => { if (e.key.toLowerCase() === 'g' && !e.repeat && !/input|textarea/i.test(e.target.tagName)) toggleGhost(); });
@@ -2870,7 +3056,7 @@ async function goTo(x, y) {
   // A CLICK WHILE SEATED stands the Persona up first, then it walks there (2026-12-01: at the desk of "My MMM Life" a click on the door did nothing, silently)
   if (client.seated) { await standUp(); if (client.seated) return; }
   const path = planPath(client.x, client.y, x, y);
-  if (!path) { client.notice = 'There is no way there.'; return; }
+  if (!path) { client.say['User'] = 'There is no way there.'; return; }
   client.path = path; client.stuck = { t: 0, d: Infinity }; marker.position.set(path[path.length - 1][0], 0.06, -path[path.length - 1][1]); marker.visible = true;
 }
 function clickPoint(e) {         // where in the world a click on the picture is: the first thing the ray meets
@@ -2900,6 +3086,7 @@ function clickPoint(e) {         // where in the world a click on the picture is
     if (!down) return; const d = down; down = null;
     if (d.moved || !client || client.ghost || e.target !== renderer.domElement) return;
     if (wallScreenAt(e)) { openScreenView(); return; }            // a click on the shared screen: full screen, no walking
+    if (touchTaxi(e) || client.aboard) return;                    // a touch on the taxi's door; and who sits in a taxi does not walk
     const p = clickPoint(e); if (!p) return;
     // A CLICK ON YOUR CHAIR SITS YOU ON IT (2026-12-08: "i have clicke my chair but i am not sitting there" - the click only walked towards it), from anywhere in the studio
     const mine = W && lifeSeat(LIFE.desk);
@@ -2948,7 +3135,7 @@ function drive(dt) {   // the keys: W/S or up/down walk, A/D or left/right turn;
       client.yaw = (client.yaw + Math.max(-step, Math.min(step, diff)) + 360) % 360;
       if (Math.abs(diff) < 30) fwd = 1;
       const st = client.stuck; st.t += dt; const dist = Math.hypot(dx, dy);
-      if (dist < st.d - 0.15) { st.d = dist; st.t = 0; } else if (st.t > 2.5 && !client.moving) { client.path = null; marker.visible = false; client.notice = 'Something is in the way.'; }
+      if (dist < st.d - 0.15) { st.d = dist; st.t = 0; } else if (st.t > 2.5 && !client.moving) { client.path = null; marker.visible = false; client.say['User'] = 'Something is in the way.'; }
     }
   }
   if (client.seated) fwd = 0;   // seated: it turns its head, it does not walk
@@ -2977,8 +3164,7 @@ async function refresh() {
     state = { MInstanceID: 'MI1', Performed: 0, Recent: [], Things: client.things, Hidden: [] };
     document.getElementById('title').textContent = client.status;
     renderEars();
-    document.getElementById('notice').textContent = W ? (client.notice ?? '') : '';
-    document.title = client.heard.length ? 'heard: ' + client.heard.slice(-3).join(', ') : 'M-Instance viewer';   // what the tab says: what this User has heard
+        document.title = client.heard.length ? 'heard: ' + client.heard.slice(-3).join(', ') : 'M-Instance viewer';   // what the tab says: what this User has heard
     document.getElementById('recent').textContent = (W ? 'W/S walk, A/D turn, Q stand up, E sit. ' : 'W/S walk, A/D turn. ') + 'You see what MM-Capture returns: ' + client.things.filter(t => t.Kind === 'Persona').map(t => t.ID).join(', ') + (client.heard.length ? ' - heard: ' + client.heard.slice(-3).join(', ') : '');   // the last three only: the list grows with every sound heard, and would fill the screen
   } else {
     try { state = await (await fetch('state', { cache: 'no-store' })).json(); } catch { return; }
@@ -2999,7 +3185,7 @@ async function refresh() {
   const seen = new Set();
   screenShownNow = window.mmmForceScreen ?? state.Things.some(x => x.Kind === 'Screen' && x.Streaming);      // (mmmForceScreen: for trying the room without a screen)
   // where each taxi is now and was at the refresh before: the CAV moves the taxi, then the Persona in it - a refresh between the two finds the Persona at the seat of where the taxi was
-  for (const x of state.Things) if (/^Taxi-\d+$/.test(x.ID)) { const k = taxiSeen.get(x.ID); taxiSeen.set(x.ID, { now: [x.X, x.Y], was: k && (k.now[0] !== x.X || k.now[1] !== x.Y) ? k.now : (k?.was ?? [x.X, x.Y]) }); }
+  for (const x of state.Things) if (isRide(x.ID)) { const k = taxiSeen.get(x.ID); taxiSeen.set(x.ID, { now: [x.X, x.Y], was: k && (k.now[0] !== x.X || k.now[1] !== x.Y) ? k.now : (k?.was ?? [x.X, x.Y]) }); }
   for (const t of state.Things) {
     seen.add(t.ID);
     const isRoom = t.Kind === 'Location' && t.At;
@@ -3018,7 +3204,7 @@ async function refresh() {
     }
     d.target.set(t.X, (t.Z ?? 0) + (isRoom ? 0.06 : 0), -t.Y);
     d.yaw = t.Yaw ?? null;
-    if (W && d.shape === 'object' && /^Taxi-\d+$/.test(t.ID)) taxiDoor(d.object, t.Properties?.OpenState === 'Open');
+    if (W && d.shape === 'object' && isRide(t.ID)) taxiDoor(d.object, t.Properties?.OpenState === 'Open');
     if (t.Kind === 'Persona' && W) { d.real = { x: d.target.x, y: d.target.y, z: d.target.z, yaw: d.yaw }; d.seat = /-S\d+$/.test(t.At ?? '') ? seatInfoOf(t.At) : null; } else { d.seat = null; }      // where it is, and where it is drawn while you look at the screen
     if (t.Kind === 'Persona' && t.At) {
       const at = state.Things.find(x => x.ID === t.At);

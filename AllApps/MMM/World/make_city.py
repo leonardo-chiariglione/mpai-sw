@@ -62,6 +62,15 @@ for y in YS:
     road(f'Street-{int(y)}', f'Street y={int(y)}', [(X0, y), (X1, y)])
 m.box('asphalt', RANK_X - HALF, YS[1] + HALF, -0.05, RANK_X + HALF, SQUARE_EDGE, Z_ROAD)
 road('Rank-Street', 'Rank Street', [(RANK_X, SQUARE_EDGE), (RANK_X, YS[1])])
+# The Apartment Street (2026-12-12, the personal CAV): from Avenue x=-66 along the north side of the Square to the front of the Apartment, whose front door is at (-35, 25); the CAV waits at its end.
+APT_FRONT = (-35.0, 20.0)
+m.box('asphalt', XS[1], APT_FRONT[1] - HALF, -0.05, APT_FRONT[0] + HALF, APT_FRONT[1] + HALF, Z_ROAD)
+road('Apartment-Street', 'Apartment Street', [(XS[1], APT_FRONT[1]), APT_FRONT])
+# The Stadium (2026-12-12): for now only the space, a block of the grid with no buildings (a pitch and a sidewalk round it); its street leaves Street y=-66 to the middle of the block.
+STADIUM = (XS[2], YS[0], XS[3], YS[1])
+STADIUM_GATE = ((XS[2] + XS[3]) / 2, (YS[0] + YS[1]) / 2)
+m.box('asphalt', STADIUM_GATE[0] - HALF, STADIUM_GATE[1], -0.05, STADIUM_GATE[0] + HALF, YS[1] - HALF, Z_ROAD)
+road('Stadium-Street', 'Stadium Street', [(STADIUM_GATE[0], YS[1]), STADIUM_GATE])
 
 # The Proving Ground is part of the grid (M3329): Street y=-66 goes on, past the last avenue, to the west edge of the Proving Ground, where its own street begins.
 world_path = os.path.join(OUT, 'world.json')
@@ -116,6 +125,11 @@ for i in range(len(XS) - 1):
     for j in range(len(YS) - 1):
         x0, y0, x1, y1 = XS[i] + HALF, YS[j] + HALF, XS[i + 1] - HALF, YS[j + 1] - HALF
         if (XS[i], YS[j], XS[i + 1], YS[j + 1]) == CAMPUS: continue
+        if (XS[i], YS[j], XS[i + 1], YS[j + 1]) == STADIUM:
+            _m, _n = m, len(solids); m = Mesh(); block(x0, y0, x1, y1); m = _m; del solids[_n:]     # its buildings are drawn and dropped: the random numbers stay those of the city as it was
+            m.box('sidewalk', x0, y0, 0, x1, y1, Z_WALK)                                  # the Stadium: a sidewalk round a pitch, nothing built
+            m.box('grass', x0 + WALK, y0 + WALK, Z_WALK, x1 - WALK, y1 - WALK, Z_WALK + 0.02)
+            continue
         block(x0, y0, x1, y1)
 # the campus: only a sidewalk round it, open where Rank Street leaves it
 cx0, cy0, cx1, cy1 = CAMPUS[0] + HALF, CAMPUS[1] + HALF, CAMPUS[2] - HALF, CAMPUS[3] - HALF
@@ -154,6 +168,8 @@ raw = open(path, 'rb').read(); crlf = b'\r\n' in raw
 world = json.loads(raw.decode('utf-8'))
 extent = [X0 - HALF - WALK, Y0 - HALF - WALK, X1 + HALF + WALK, Y1 + HALF + WALK]
 world['city'] = dict(model='world/city.glb', extent=extent, solids=solids, roads=roads,
+                     places=[dict(id='Apartment', name='Apartment', location='Apartment', x=APT_FRONT[0], y=APT_FRONT[1]),
+                             dict(id='Stadium', name='Stadium', location='Stadium', x=STADIUM_GATE[0], y=STADIUM_GATE[1], bounds=[STADIUM[0] + HALF, STADIUM[1] + HALF, STADIUM[2] - HALF, STADIUM[3] - HALF])],
                      taxiRank=dict(id='Taxi-Rank', name='Taxi rank', at='MVS', x=round(LAYBY[0] - 1.2, 2), y=SQUARE_EDGE - 1.5, layby=list(LAYBY), bays=bays, taxiModel='world/taxi.glb'))
 world['bounds'] = extent
 world['ground']['size'] = 2 * max(abs(v) for v in extent) + 40

@@ -1,0 +1,48 @@
+using System.Text.Json.Nodes;
+
+using Mpai.Pgm;
+
+namespace Mpai.Mmm.Server;
+
+// WHAT IS SAID TO PETE IS UNDERSTOOD, NOT MATCHED (2026-12-10, the user: "a flexible world, where a response is obtained by saying Somebody, ... where ... should not be pre-cooked phrases
+// but are decently understood"; "Pete leave the building and go where Leo is" was taken as the name of a place). The language model turns the sentence into the steps Pete takes, in order;
+// the person's page performs them. The names of the places and of the others come from the world as it is now.
+public static class Pete
+{
+    public static async Task<JsonObject> UnderstandAsync(ILanguageModel model, string said, IReadOnlyList<string> places, IReadOnlyList<string> others)
+    {
+        var schema = new JsonObject
+        {
+            ["type"] = "object",
+            ["properties"] = new JsonObject
+            {
+                ["steps"] = new JsonObject
+                {
+                    ["type"] = "array",
+                    ["maxItems"] = 5,
+                    ["items"] = new JsonObject
+                    {
+                        ["type"] = "object",
+                        ["properties"] = new JsonObject
+                        {
+                            ["do"] = new JsonObject { ["type"] = "string", ["enum"] = new JsonArray("go_to_place", "go_outside", "go_to_someone", "sit", "stand_up", "create_meeting", "call_cav", "cannot") },
+                            ["target"] = new JsonObject { ["type"] = "string" }
+                        },
+                        ["required"] = new JsonArray("do", "target")
+                    }
+                }
+            },
+            ["required"] = new JsonArray("steps")
+        };
+        var system = "A human tells Pete, who moves in a virtual world on the human's behalf, what to do. Turn the sentence into the steps Pete takes, in the order asked. The steps are: "
+            + "go_to_place (target: the place, in the human's words); go_outside (leave the building Pete is in, with no other place named; target empty); "
+            + "go_to_someone (go to, reach, join or find a person, or go where a person is; target: the person's name); sit (target empty); stand_up (target empty); create_meeting (target empty); call_cav (call the human's own CAV, the car that takes the human for a ride, to the front of the Apartment; target empty); "
+            + "cannot (anything else; target: what was asked). One step for each thing asked: never add a step that was not asked. "
+            + "Examples. 'head outside and then see Maria' is go_outside, go_to_someone Maria. 'get up and walk over to the kitchen' is stand_up, go_to_place kitchen. "
+            + "'would you take yourself to the library' is go_to_place library. 'arrange a conference' is create_meeting. 'call my CAV' or 'bring my car round' is call_cav. 'out you go' is go_outside. 'buy me a coffee' is cannot. 'go to the bus station' is go_to_place bus station: a named place is always go_to_place. "
+            + (places.Count > 0 ? $"Places of this world: {string.Join(", ", places)}. " : "")
+            + (others.Count > 0 ? $"Persons: {string.Join(", ", others)}." : "");
+        var answer = JsonNode.Parse(await model.AnswerAsync(system, said, schema)) as JsonObject;
+        return answer?["steps"] is JsonArray ? answer : new JsonObject { ["steps"] = new JsonArray() };
+    }
+}

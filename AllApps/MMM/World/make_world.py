@@ -268,6 +268,7 @@ ACOUSTICS = {      # CAE3 Acoustic Profile, Scene (CAE-ACP-V1.0): a meeting room
     'Reverberation': [{'RT60': {'Header': 'OSD-PLT-V1.5', 'PlotID': 'RT60-MeetingRoom', 'Plot': {'2D': [[125, 0.70], [250, 0.62], [500, 0.55], [1000, 0.50], [2000, 0.45], [4000, 0.36]]}}, 'EDT': 0.35}],
     'Diffusion': 0.5, 'Absorption': 0.32}
 BUILDING_AT = (28.0, 0.0)
+ATRIUM_SEATS = [('S1', -7.1, -4.6), ('S2', -6.3, -4.6)]       # where F.chair puts the armchairs in cell 'atrium' (building frame = room frame: the atrium is centred on the origin)
 
 
 def cell_json(id, c, with_seats=False):
@@ -276,6 +277,7 @@ def cell_json(id, c, with_seats=False):
     d = next(d for d in doors if d['b'] == id)           # the door by which it is entered, in the world's frame
     j['door'] = {'id': d['id'], 'name': d['name'], 'from': d['a'], 'to': d['b'], 'x': BUILDING_AT[0] + d['x'], 'y': BUILDING_AT[1] + d['y'], 'axis': d['axis'], 'width': DOOR_W, 'outside': d['outside']}
     if c['kind'] == 'atrium': j['public'] = True          # the atrium is a public space: anybody may enter, look, talk, ask
+    if id == 'Atrium': j['seats'] = [{'id': 'Atrium-' + n, 'x': x, 'y': y, 'yaw': 0} for n, x, y in ATRIUM_SEATS]      # the two armchairs of the atrium (2026-12-12): anybody in the public atrium may sit on them
     if id == 'MeetingRoom': j['seats'] = [{'id': 'MeetingRoom-' + s, 'x': sx, 'y': sy, 'yaw': yaw} for (s, sx, sy, yaw) in SEATS]
     return j
 

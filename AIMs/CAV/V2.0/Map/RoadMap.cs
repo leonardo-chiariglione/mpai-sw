@@ -8,7 +8,7 @@ namespace Mpai.Cav.Map;
 // speed limit; on a local frame of east and north metres from an origin, whose
 // geodetic coordinates the map states. Made from a seed, as the drives are.
 // A way point; some are places with a name, which the passenger may ask for (M3243).
-public sealed record WayPoint(string Id, double East, double North, string? Name = null);
+public sealed record WayPoint(string Id, double East, double North, string? Name = null, IReadOnlyList<string>? Aliases = null);      // Aliases: other names the passenger may say for the place (the Geometry Service gives them)
 public sealed record RoadSegment(string Id, string From, string To, double SpeedLimit, int Lanes);
 
 public sealed class RoadMap

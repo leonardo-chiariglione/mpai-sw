@@ -1360,7 +1360,21 @@
       "width": 1.8,
       "outside": -1
      },
-     "public": true
+     "public": true,
+     "seats": [
+      {
+       "id": "Atrium-S1",
+       "x": -7.1,
+       "y": -4.6,
+       "yaw": 0
+      },
+      {
+       "id": "Atrium-S2",
+       "x": -6.3,
+       "y": -4.6,
+       "yaw": 0
+      }
+     ]
     },
     {
      "id": "MembersWing",
@@ -5718,78 +5732,6 @@
    ],
    [
     72.5,
-    -139.5,
-    84.5,
-    -121.5
-   ],
-   [
-    86.5,
-    -139.5,
-    100.5,
-    -121.5
-   ],
-   [
-    103.5,
-    -139.5,
-    119.5,
-    -121.5
-   ],
-   [
-    122.5,
-    -139.5,
-    139.5,
-    -121.5
-   ],
-   [
-    72.5,
-    -90.5,
-    88.5,
-    -72.5
-   ],
-   [
-    90.5,
-    -90.5,
-    114.5,
-    -72.5
-   ],
-   [
-    116.5,
-    -90.5,
-    132.5,
-    -72.5
-   ],
-   [
-    132.5,
-    -90.5,
-    139.5,
-    -72.5
-   ],
-   [
-    72.5,
-    -119.5,
-    90.5,
-    -103.5
-   ],
-   [
-    72.5,
-    -103.5,
-    90.5,
-    -92.5
-   ],
-   [
-    121.5,
-    -119.5,
-    139.5,
-    -107.5
-   ],
-   [
-    121.5,
-    -107.5,
-    139.5,
-    -92.5
-   ],
-   [
-    72.5,
     -59.5,
     92.5,
     -41.5
@@ -6379,6 +6321,42 @@
     "twoWay": true
    },
    {
+    "id": "Apartment-Street",
+    "name": "Apartment Street",
+    "kind": "urban",
+    "centreline": [
+     [
+      -66.0,
+      20.0
+     ],
+     [
+      -35.0,
+      20.0
+     ]
+    ],
+    "lanes": 2,
+    "laneWidth": 3.5,
+    "twoWay": true
+   },
+   {
+    "id": "Stadium-Street",
+    "name": "Stadium Street",
+    "kind": "urban",
+    "centreline": [
+     [
+      106.0,
+      -66.0
+     ],
+     [
+      106.0,
+      -106.0
+     ]
+    ],
+    "lanes": 2,
+    "laneWidth": 3.5,
+    "twoWay": true
+   },
+   {
     "id": "Proving-Ground-Street",
     "name": "Street to the CAV Proving Ground",
     "kind": "urban",
@@ -6396,6 +6374,28 @@
     "laneWidth": 3.5,
     "twoWay": true,
     "leads": "ProvingGround"
+   }
+  ],
+  "places": [
+   {
+    "id": "Apartment",
+    "name": "Apartment",
+    "location": "Apartment",
+    "x": -35.0,
+    "y": 20.0
+   },
+   {
+    "id": "Stadium",
+    "name": "Stadium",
+    "location": "Stadium",
+    "x": 106.0,
+    "y": -106.0,
+    "bounds": [
+     69.5,
+     -142.5,
+     142.5,
+     -69.5
+    ]
    }
   ],
   "taxiRank": {

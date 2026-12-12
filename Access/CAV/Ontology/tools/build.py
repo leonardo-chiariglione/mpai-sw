@@ -11,6 +11,7 @@ import csv, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); AI = os.path.abspath(os.path.join(ROOT, "..", "..", ".."))
 sys.path.insert(0, HERE)
 import ontology_src as O
+import ontology_review as RV                    # the review of the lay words (2026-12-12): the passenger's phrases, element by element, with the context of each
 import wn_lookup
 
 NS = "https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#"
@@ -58,6 +59,16 @@ def check_map(m):
     except Exception as e:
         return False
 
+# ------------------------------------------------------------------ the review of the lay words: each element's phrases added, whole phrases, none twice
+for e in O.E:
+    if e["id"] in RV.REVIEW:
+        have = {x.lower() for x in e["lay"] + e["alt"] + [e["label"]]}
+        e["review"] = (RV.REVIEW[e["id"]][0], [p for p in dict.fromkeys(RV.REVIEW[e["id"]][1]) if p.lower() not in have])
+        e["lay"] = e["lay"] + e["review"][1]
+for k in list(RV.REVIEW) + list(RV.NONE):
+    if k not in {e["id"] for e in O.E}: problems.append(f"review: unknown element {k}")
+for e in O.E:
+    if e["id"] not in RV.REVIEW and e["id"] not in RV.NONE: problems.append(f"review: {e['id']} is neither reviewed nor given a reason for having no passenger phrase")
 # ------------------------------------------------------------------ elements: definitions and synonyms from their sources
 def words(s): return re.findall(r"[a-z0-9]+", s.lower())
 def phrase_ok(p): return not (len(words(p)) == 1 and words(p)[0] in DKR_STOP)   # a lone pronoun would name every request (DKR matches whole phrases)
@@ -243,6 +254,20 @@ item_of = {e["id"]: (e["join"] or "auto-" + e["id"]) for e in O.E if e["dkn"]}
 json.dump({"ItemOfElement": item_of, "Assertions": O.A, "Parents": {e["id"]: e["parent"] for e in O.E}},
           open(os.path.join(ROOT, "out", "relations.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
+# ------------------------------------------------------------------ the review table (SYNONYM-REVIEW.md)
+who = {}
+for e in O.E:
+    for ph in e["lay"] + e["synonyms"]: who.setdefault(ph.lower(), []).append(e["id"])
+L = ["# The review of the lay words (2026-12-12)", "",
+     "Made by tools\\ontology_review.py (the method is in its header); this table is written by build.py. A context is what the passenger says to the CAV when it names the element: O an order, Q a question, S a statement.",
+     "A phrase that names more than one element (the last column) names all of them: the CAV acts on the references to the HCI Message that the items carry.", "",
+     "| Element | Context | Phrases added | Phrases shared with another element |", "|---|---|---|---|"]
+for e in O.E:
+    if "review" in e:
+        sh = [f"{p} ({', '.join(x for x in who[p.lower()] if x != e['id'])})" for p in e["review"][1] if len(set(who[p.lower()])) > 1]
+        L.append(f"| {e['id']} | {e['review'][0]} | {'; '.join(e['review'][1])} | {'; '.join(sh)} |")
+L += ["", "## Not named by the passenger", "", "| Element | Why |", "|---|---|"] + [f"| {k} | {v} |" for k, v in RV.NONE.items()]
+open(os.path.join(ROOT, "SYNONYM-REVIEW.md"), "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
 # ------------------------------------------------------------------ report
 print(f"elements {len(O.E)} (classes {sum(e['kind']=='C' for e in O.E)}, individuals {sum(e['kind']=='I' for e in O.E)}), relations {len(O.R)}, assertions {len(O.A)}; "
       f"signs {len(signs['Signs'])}, rules {len(rules['Rules'])}, behaviours {len(behaviours)}")

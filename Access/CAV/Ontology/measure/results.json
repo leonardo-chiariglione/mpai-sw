@@ -4,13 +4,13 @@
   "Recall": 0.17582417582417584,
   "Found": 16,
   "Expected": 91,
-  "QuestionsFull": 10,
+  "QuestionsFull": 9,
   "QuestionsHit": 16,
   "FoundAsNamed": 14,
   "MeanReturned": 3.0833333333333335,
   "PrecisionOfReturned": 0.07207207207207207,
-  "RecallNotNamed": 0.08333333333333333,
-  "NotNamedExpected": 24,
+  "RecallNotNamed": 0.13043478260869565,
+  "NotNamedExpected": 23,
   "RecallOnItemsOldHas": 0.8,
   "ItemsOldHas": 20
  },
@@ -20,35 +20,35 @@
   "Found": 81,
   "Expected": 91,
   "QuestionsFull": 62,
-  "QuestionsHit": 70,
-  "FoundAsNamed": 67,
-  "MeanReturned": 5.041666666666667,
-  "PrecisionOfReturned": 0.2231404958677686,
-  "RecallNotNamed": 0.5833333333333334,
-  "NotNamedExpected": 24,
+  "QuestionsHit": 69,
+  "FoundAsNamed": 69,
+  "MeanReturned": 5.555555555555555,
+  "PrecisionOfReturned": 0.2025,
+  "RecallNotNamed": 0.5652173913043478,
+  "NotNamedExpected": 23,
   "RecallOnItemsOldHas": 0.75,
   "ItemsOldHas": 20
  },
  "new+signs+rules": {
   "Items": 377,
-  "Recall": 0.8681318681318682,
-  "Found": 79,
+  "Recall": 0.8791208791208791,
+  "Found": 80,
   "Expected": 91,
-  "QuestionsFull": 60,
+  "QuestionsFull": 61,
   "QuestionsHit": 69,
-  "FoundAsNamed": 67,
-  "MeanReturned": 5.347222222222222,
-  "PrecisionOfReturned": 0.2051948051948052,
-  "RecallNotNamed": 0.5,
-  "NotNamedExpected": 24,
+  "FoundAsNamed": 69,
+  "MeanReturned": 5.680555555555555,
+  "PrecisionOfReturned": 0.19559902200489,
+  "RecallNotNamed": 0.5217391304347826,
+  "NotNamedExpected": 23,
   "RecallOnItemsOldHas": 0.75,
   "ItemsOldHas": 20
  },
  "new + 1-hop relations (simulated)": {
-  "Recall": 0.945054945054945,
-  "Found": 86,
+  "Recall": 0.9230769230769231,
+  "Found": 84,
   "Expected": 91,
-  "MeanAdded": 5.583333333333333,
+  "MeanAdded": 6.680555555555555,
   "Gained": [
    [
     17,
@@ -61,19 +61,9 @@
     "auto-Grip"
    ],
    [
-    32,
-    "What happens if you break down?",
-    "failure"
-   ],
-   [
     39,
     "Is that a dog on the road?",
     "auto-Hazard"
-   ],
-   [
-    71,
-    "Is it a long ride?",
-    "auto-Distance"
    ]
   ]
  }

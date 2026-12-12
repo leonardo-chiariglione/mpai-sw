@@ -8,7 +8,7 @@ using Mpai.Mmm.Server;
 namespace Mpai.Aif.Tests;
 
 // THE WORLD OF THE MMM (AllApps/MMM/World/world.json, the glTF buildings): the Metaverse Square, the MPAI building (a public atrium, and wings of rooms: the members', the offices of MPAI, the meeting rooms of the groups), a library and a cafe. A building is a Location,
-// its rooms are Locations in it, a door is a Right: the MPAI Building Service gives it to the Users it invites, for the meeting - the rights carry the period of the meeting and are
+// its rooms are Locations in it, a door is a Right: MPAI gives it to the Users it invites, for the meeting - the rights carry the period of the meeting and are
 // withdrawn when it ends - and the others are refused (403). All through the MMM-API, as the browser client does it.
 [Trait("Group", "Fast")]
 [Trait("Blocks", "Yes")]
@@ -38,7 +38,7 @@ public class MmmWorldTests
         return user;
     }
 
-    private const string Building = "Atrium", Wing = "MeetingsWing";     // the atrium is public; the wing and the room are the MPAI Building Service's
+    private const string Building = "Atrium", Wing = "MeetingsWing";     // the atrium is public; the wing and the room are MPAI's
 
     private static Task<MmmClient.Result> Go(MmmClient u, string from, string to, double x = 0, double y = 0) =>
         u.PerformAsync("MM-Move", Uc2.C($"{u.ProcessID}-Persona", from: from, to: to, with: Uc2.SpatialAttitude($"SA-{u.ProcessID}-{to}", x, y)));
@@ -131,6 +131,35 @@ public class MmmWorldTests
         Assert.Equal("Taxi-3", await Ask("CavA", "hire"));                             // hired again by the same Process: it may again
         Assert.Equal(200, (await Drive("CavA", "Taxi-3", -9, -50)).Http);
         Assert.Equal(new Dictionary<string, string> { ["Taxi-3"] = "CavA", ["Taxi-2"] = "CavB", ["Taxi-1"] = "CavC" }, service.Hired);
+    }
+
+    // THE GEOMETRY SERVICE (2026-12-12, the user: "the CAV should check with the MMM Geometry Service to know where the Proving Ground is"): a Process asks it with a Message. "places"
+    // gives every place of the world - the Apartment, the Stadium, the Taxi Rank, the Proving Ground's - and "where the proving ground" the one the words name: the Entrance Plaza, where
+    // the road from the city enters, with "Proving Ground" among its aliases; words that name nothing are "unknown".
+    [Fact]
+    public async Task TheGeometryServiceAnswersTheCavWhereThePlacesAre()
+    {
+        await using var w = new Running();
+        await w.StartAsync(DateTimeOffset.UtcNow.AddHours(2));
+        var service = new GeometryService(w.Http, w.M, World.Load(Repository.Root));
+        var cav = await Arrive(w.Http, "CavG");
+        var n = 0;
+        async Task<string> Ask(string text)
+        {
+            Assert.Equal(200, (await cav.PerformAsync("MM-Send", Uc2.C($"Msg-CavG-{++n}", to: Geometry.Service, with: [Taxis.Message($"Msg-CavG-{n}", text)]))).Http);
+            await service.PumpAsync();
+            return Taxis.TextOf(w.M.Get(w.M.Inbox("CavG")[^1])!.Body);
+        }
+        var all = System.Text.Json.Nodes.JsonNode.Parse(await Ask("places"))!.AsArray().Select(Geometry.Place.From).OfType<Geometry.Place>().ToList();
+        Assert.Contains(all, p => p.Name == "Apartment" && p.LocationObject == "Apartment");
+        Assert.Contains(all, p => p.Name == "Stadium" && p.LocationObject is null);
+        Assert.Contains(all, p => p.Name == "Taxi Rank");
+        var plaza = Assert.Single(all, p => p.Name == "Entrance Plaza");
+        Assert.Contains("Proving Ground", plaza.Aliases);
+        var told = Geometry.Place.From(System.Text.Json.Nodes.JsonNode.Parse(await Ask("where take me to the proving ground please")));
+        Assert.Equal("Entrance Plaza", told!.Name); Assert.Equal(plaza.X, told.X); Assert.Equal(plaza.Y, told.Y);
+        Assert.Equal("Stadium", Geometry.Place.From(System.Text.Json.Nodes.JsonNode.Parse(await Ask("where the stadium")))!.Name);
+        Assert.Equal("unknown", await Ask("where Atlantis"));
     }
 
     // THE FARE (2026-11-28, the author: 10,000 MV$ at registration, a taxi ride is 5 MV$): a User registers with a Wallet of 10,000 MV$; it pays the fare to the Taxi Service with
@@ -267,7 +296,7 @@ public class MmmWorldTests
         await w.StartAsync(DateTimeOffset.UtcNow.AddHours(2));
         var anna = await Arrive(w.Http, "Anna"); var bruno = await Arrive(w.Http, "Bruno"); var zed = await Arrive(w.Http, "Zed");
 
-        // The atrium is public: anybody goes in. The wing of the meeting rooms is the MPAI Building Service's: before anybody has been given anything, its door is shut to all.
+        // The atrium is public: anybody goes in. The wing of the meeting rooms is MPAI's: before anybody has been given anything, its door is shut to all.
         Assert.Equal(200, (await Go(zed, "MVS", Building, 0, 0)).Http);
         Assert.Equal(200, (await Go(anna, "MVS", Building, 0, 0)).Http);
         Assert.Equal(200, (await Go(bruno, "MVS", Building, 0, 0)).Http);
@@ -328,10 +357,10 @@ public class MmmWorldTests
         Assert.Equal(200, (await Go(bruno, Building, Wing)).Http);
         Assert.Equal(200, (await Go(bruno, Wing, "MVS", 13.5, 0)).Http);
 
-        now = now.AddMinutes(61);                                           // the period is over: the M-Instance no longer holds the rights, even before the MPAI Building Service withdraws them
+        now = now.AddMinutes(61);                                           // the period is over: the M-Instance no longer holds the rights, even before MPAI withdraws them
         Assert.Equal(200, (await Go(anna, "MVS", Building)).Http);
         Assert.Equal(403, (await Go(anna, Building, Wing)).Http);
-        await w.Services.PumpAsync();                                       // and the MPAI Building Service ends the meeting at its time
+        await w.Services.PumpAsync();                                       // and MPAI ends the meeting at its time
         Assert.True(w.Services.Ended);
     }
 
@@ -645,5 +674,56 @@ public class MmmWorldTests
         var self = Uc2.PA("MMM-PCP-V3.0", "PropertyChange", "PA-Anna-Signal", ("RQ1", "Nil", "ItemID", JsonValue.Create("Signal-J1-NS")!));
         Assert.Equal(403, (await anna.PerformAsync("Rights Change", Uc2.C("Anna", with: [self, Uc2.Rights("Anna-Signal-Right", "May", "Granted", "PA-Anna-Signal")]))).Http);
         Assert.Equal(200, (await Go(anna, ProvingGround.ID, "MVS", 229, -66)).Http);                     // and back into the city
+
+        // RANDOM RED (2026-12-12): held red 10 to 25 s after 30 to 90 s of the cycle, whatever the phase; then the cycle goes on
+        var now = DateTimeOffset.FromUnixTimeSeconds(1_000_000_000);
+        var red = new ProvingGroundService(w.Http, w.M) { RandomRed = true, Rng = new Random(5), Clock = () => now };
+        await red.PumpAsync();
+        Assert.Equal("Green", (string?)w.M.Get("Signal-J1-NS")!.Properties["Signal"]);                    // not yet: the first red is 30 s or more away
+        now = now.AddSeconds(91); await red.PumpAsync();                                                   // 91 s on: the red has begun
+        Assert.Equal("Red", (string?)w.M.Get("Signal-J1-NS")!.Properties["Signal"]);
+        Assert.Equal("Red", (string?)w.M.Get("Signal-J1-EW")!.Properties["Signal"]);
+        now = now.AddSeconds(26); await red.PumpAsync();                                                   // 26 s later it is over: the cycle's own lights again
+        var cycle = ProvingGround.Phase(now.ToUnixTimeMilliseconds() / 1000.0);
+        Assert.Equal(cycle.NS, (string?)w.M.Get("Signal-J1-NS")!.Properties["Signal"]);
+    }
+
+    // THE ARMCHAIRS OF THE ATRIUM (2026-12-12): the atrium is public, so are its seats: a Visitor in it sits down and stands up again, with no Right given.
+    [Fact]
+    public async Task AnybodyInTheAtriumSitsOnItsArmchairs()
+    {
+        await using var w = new Running();
+        await w.StartAsync(DateTimeOffset.UtcNow.AddHours(2));
+        var reg = await new MmmClient(w.Http, "Zoe-human").PerformAsync("Register", new Complements { With = [Profile("Zoe")] });
+        var zoe = new MmmClient(w.Http, "Zoe", reg.Tokens["Zoe"]);
+        Assert.Equal(200, (await zoe.PerformAsync("MM-Add", Uc2.C("Zoe-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-Zoe", 3, 0)))).Http);
+        Assert.Equal(200, (await Go(zoe, "MVS", "Atrium", -9, 0)).Http);
+        Assert.Equal(200, (await Go(zoe, "Atrium", "Atrium-S1", 0, 0)).Http);                              // sits
+        Assert.Equal("Atrium-S1", w.M.Get("Zoe-Persona")!.Location);
+        Assert.Equal(200, (await Go(zoe, "Atrium-S1", "Atrium", -7, -3)).Http);                           // stands up
+    }
+
+    [Fact]
+    public void TheApartmentAndTheStadiumAreOnTheRoads()
+    {
+        var world = World.Load(Repository.Root);
+        var city = world["city"]!.AsObject();
+        var roads = city["roads"]!.AsArray().OfType<JsonObject>().ToList();
+        var places = city["places"]!.AsArray().OfType<JsonObject>().ToDictionary(p => (string)p["name"]!);
+        double[] End(JsonObject r, int i) => [(double)r["centreline"]![i]![0]!, (double)r["centreline"]![i]![1]!];
+        foreach (var name in new[] { "Apartment", "Stadium" })
+        {
+            var at = new[] { (double)places[name]["x"]!, (double)places[name]["y"]! };
+            Assert.Contains(roads, r => End(r, 1).SequenceEqual(at));                                      // a road ends where the place is
+        }
+        // the Apartment's front door is on the north side of that road: 5 m from its centre line
+        Assert.InRange(25.0 - (double)places["Apartment"]["y"]!, 4.0, 6.0);
+        // the city joins the Proving Ground (its Town's own street starts where the city's ends)
+        var env = ProvingGround.Environment(world)!;
+        var cityEnd = roads.First(r => (string?)r["leads"] == "ProvingGround");
+        Assert.Contains(env["roads"]!.AsArray().OfType<JsonObject>(), r => End(r, 0).SequenceEqual(End(cityEnd, 1)));
+        // the Stadium is a block with no buildings in it
+        var b = places["Stadium"]["bounds"]!.AsArray().Select(v => (double)v!).ToArray();
+        Assert.DoesNotContain(city["solids"]!.AsArray().OfType<JsonArray>(), s => (double)s[0]! >= b[0] && (double)s[2]! <= b[2] && (double)s[1]! >= b[1] && (double)s[3]! <= b[3]);
     }
 }

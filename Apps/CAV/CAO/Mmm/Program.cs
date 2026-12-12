@@ -41,10 +41,15 @@ var root = Root();
 var mmm = new Uri(Arg(args, "--mmm", "http://127.0.0.1:7198"));
 var who = Arg(args, "--who");
 var asTaxi = args.Contains("--taxi");
+// THE PERSONAL CAV (2026-12-12, PERSONAL-CAV.md): --personal --owner <name> - a CAV of its own, called by its owner (Pete: "call my CAV"); its vehicle waits in front of the Apartment, no fare, no taxi hired;
+// it opens its door to its owner when its outside camera sees the owner's Persona near it and the owner speaks to it.
+var personal = args.Contains("--personal");
+var owner = Arg(args, "--owner", "");
 var listen = args.Contains("--listen");
+var ridden = (asTaxi || personal) && listen;            // a passenger rides: the vehicle waits for it, and moves only once it is on board
 // A taxi goes to the Proving Ground: its arrival is the Entrance Plaza, where the street from the city comes in (2026-11-29, the author: "make the Entrance Plaza the
 // arrival"; the use case: Thalia rides from the taxi rank to the Proving Ground to see CAVs tested there - the Roundabout was a default of this program, not the use case).
-var (from, to) = (Arg(args, "--from", asTaxi ? "Taxi Rank" : "Entrance Plaza"), Arg(args, "--to", asTaxi ? "Entrance Plaza" : "Roundabout"));
+var (from, to) = (Arg(args, "--from", asTaxi ? "Taxi Rank" : personal ? "Apartment" : "Entrance Plaza"), Arg(args, "--to", asTaxi || personal ? "Entrance Plaza" : "Roundabout"));
 // THE CAVS OF THE PROVING GROUND (2026-11-29, Ground.cs): --wait - the CAV waits at its bay on the Entrance Plaza for a User's "test <name>"; for each, a drive of this program
 // with --token (the same Process, not registered again), --parked (its Vehicle Item is at its bay), --profile (its Motion Selection Planning), --test and --report (the User told).
 var waiting = args.Contains("--wait");
@@ -98,6 +103,29 @@ else
 }
 var process = new MmmClient(http, cav, token);
 var vehicle = $"{cav}-Vehicle";
+// THE PLACES ARE THE GEOMETRY SERVICE'S (2026-12-12, the user: "the CAV should check with the MMM Geometry Service to know where the Proving Ground is"): asked of it with a Message, as the
+// Taxi Service is asked for a taxi. The map the CAV drives on is named from its answer; with no Service to answer (an M-Instance without one) the map keeps the names of world.json.
+if (await AskPlaces() is { } geometryPlaces)
+{
+    map = CityMap.Of(world, env, geometryPlaces);
+    Console.WriteLine($"The Geometry Service named {geometryPlaces.Count} places: {string.Join(", ", geometryPlaces.Select(p => p.Name))}.");
+}
+else Console.WriteLine("No Geometry Service answered: the places are those of world.json.");
+async Task<IReadOnlyList<Geometry.Place>?> AskPlaces()
+{
+    var known = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
+    var asked = await process.PerformAsync("MM-Send", Uc2.C($"Msg-{cav}-places-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}", to: Geometry.Service, with: [Taxis.Message($"Msg-{cav}-places", "places")]));
+    if (asked.Http != 200) return null;
+    for (var i = 0; i < 25; i++)
+    {
+        await Task.Delay(200);
+        foreach (var (id, sender) in await process.InboxAsync())
+            if (sender == Geometry.Service && known.Add(id) && (await process.ReadAsync(id)).Item is { } item
+                && JsonNode.Parse(MessageText(item)) is JsonArray list)
+                return list.Select(Geometry.Place.From).OfType<Geometry.Place>().ToList();
+    }
+    return null;
+}
 // The Spatial Attitude of the vehicle in the M-Location it is in: on that M-Location's frame.
 JsonObject Attitude((double X, double Y, double Yaw) w, string? of = null)
 {
@@ -131,6 +159,31 @@ var model = new JsonObject
     ["DescrMetadata"] = $"The vehicle the CAV of {who} drives"
 };
 var loc = LocOf(Pose(sim));
+// THE OUTSIDE CAMERA (2026-12-12): one of the eyes of the HCI A-User - what the vehicle sees round it (MM-Capture from the vehicle) shows whether the Persona of a User is within 15 m of it.
+(double X, double Y, double Yaw)? latest = null;
+async Task<(double X, double Y, double Yaw)?> VehicleNow()
+{
+    var o = origins[loc];
+    var r = await process.PerformAsync("MM-Capture", Uc2.C(at: loc, with: new JsonObject
+    {
+        ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-where", ["CartPosition"] = new JsonArray(0.0, 0.0, 1.2), ["Orientation"] = new JsonArray(0.0, 0.0, 0.0)
+    }));
+    var me = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(t => (string?)t["ID"] == vehicle);
+    return me?["X"] is { } x && me["Y"] is { } y ? ((double)x + o.X, (double)y + o.Y, (double?)me["Yaw"] ?? 0) : null;
+}
+async Task<bool> OutsideCameraSees(string user)
+{
+    var here = latest ?? Pose(sim); var o = origins[LocOf(here)];
+    var r = await process.PerformAsync("MM-Capture", Uc2.C(at: LocOf(here), with: new JsonObject
+    {
+        ["Header"] = "OSD-OPV-V1.5", ["PointOfViewID"] = $"POV-{cav}-outside", ["CartPosition"] = new JsonArray(here.X - o.X, here.Y - o.Y, 1.2), ["Orientation"] = new JsonArray(here.Yaw, 0.0, 0.0)
+    }));
+    if (!string.Equals(user, owner, StringComparison.OrdinalIgnoreCase)) return false;           // it is the CAV of its owner only
+    var things = (r.Response.Complements?.With?[0]?["ItemValueOrRef"]?[0]?["Things"] as JsonArray)?.OfType<JsonObject>() ?? [];
+    foreach (var t in things.Where(t => (string?)t["Kind"] == "Persona" && ((string?)t["ID"])?.StartsWith(user, StringComparison.OrdinalIgnoreCase) == true))
+        if (t["X"] is { } x && t["Y"] is { } y && Math.Sqrt(Math.Pow((double)x - (here.X - o.X), 2) + Math.Pow((double)y - (here.Y - o.Y), 2)) <= 15) return true;
+    return false;
+}
 if (asTaxi)
 {
     // a taxi from the Taxi Service: asked for, and named in its answer
@@ -169,11 +222,10 @@ else
 {
     var added = await process.PerformAsync("MM-Add", Uc2.C(vehicle, at: loc, with: [model, Attitude(Pose(sim))]));
     if (added.Http != 200) { Console.WriteLine($"MM-Add of the Vehicle Item: {added.Http} {added.Response.PaStatus?.Detail}"); return 1; }
-    Console.WriteLine($"{cav} placed {vehicle} at the {(string)env["name"]!}.");
+    Console.WriteLine(personal ? $"{cav} placed {vehicle} in front of the {from}." : $"{cav} placed {vehicle} at the {(string)env["name"]!}.");
 }
 
 // ---- the vehicle moves the Vehicle Item: after each step of the vehicle, the latest pose goes to the M-Instance
-(double X, double Y, double Yaw)? latest = null;
 // THE PASSENGER ON BOARD (2026-11-28, the author: "make my persona get in"): its Persona sits in the taxi, and this Process - with the Right its User gave it for the ride - moves the
 // Persona with the taxi, at the seat, each time it moves the taxi.
 var ride = new Ride();
@@ -196,8 +248,8 @@ var mover = Task.Run(async () =>
         var p = latest;
         // a taxi with a human passenger moves once the passenger is on board and the vehicle sets off (2026-11-29, N-52: at "aboard" it jumped from its bay to where the
         // drive starts while the passenger was still saying where to go)
-        if (!departed && asTaxi && listen && ride.Persona is not null) { lock (sim) departed = sim.EgoSpeed > 0.3; }
-        if (p is { } pose && pose != sent && !(asTaxi && listen && (ride.Persona is null || !departed)))
+        if (!departed && ridden && ride.Persona is not null) { lock (sim) departed = sim.EgoSpeed > 0.3; }
+        if (p is { } pose && pose != sent && !(ridden && (ride.Persona is null || !departed)))
         {
             var there = LocOf(pose);
             var r = await process.PerformAsync("MM-Move", Uc2.C(vehicle, from: loc, to: there, with: Attitude(pose)));
@@ -362,7 +414,13 @@ try
         .RegisterDevice("Map", cabin.Map).RegisterDevice("PointOfView", cabin.PointOfView).RegisterDevice("Journal", cabin.Journal)
         .RegisterAcquire("OSD-BTO-V1.5", (bool _, string? _) => Task.FromResult<string?>(MpaiJson.ToJson(BasicTextObject.FromText(storage))));
     var interpreter = new WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine("  " + line));
-    var talking = listen ? Task.Run(() => Dialogue(process, http, mmm, token, cabin, vehicle, ride, moving.Token)) : Task.CompletedTask;
+    var talking = listen ? Task.Run(() => Dialogue(process, http, mmm, token, cabin, vehicle, ride, personal ? (async user => await OutsideCameraSees(user)) : null, async persona =>
+    {   // the passenger on board is moved onto the seat by the CAV, under the Right its User gave it (2026-12-10)
+        // where the vehicle IS (2026-12-12: from the start of the route it put Philip at the north end of Rank Street, behind the taxis): its Item, as the M-Instance has it
+        var here = await VehicleNow() ?? latest ?? Pose(sim); var s = Taxis.Beside(here.X, here.Y, here.Yaw, Taxis.Seat); var spot = (s.X, s.Y, here.Yaw);
+        var r = await process.PerformAsync("MM-Move", Uc2.C(persona, from: ride.Loc, to: LocOf(spot), with: Attitude(spot, persona + "-seat")));
+        Console.WriteLine($"  {persona} moved onto the seat ({r.Http})");
+    }, moving.Token)) : Task.CompletedTask;
     using var stop = new CancellationTokenSource();
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     var run = Task.Run(() => interpreter.RunAsync(new WorkflowReader().Read(File.ReadAllText(Path.Combine(root, "Apps", "CAV", "CAO", "CAV.orch"))), stop.Token));
@@ -412,6 +470,13 @@ try
             if (left <= ArrivedWithin && speed < 0.2 && sim.EgoS > 1) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(3)) { Console.WriteLine($"Standing {left:0} m from the end of the Route: arrived."); break; } }
             else standing = null;
         }
+        // "TAXI, LET ME GET OUT" (2026-12-12): the passenger's words reached the HCI, which gave the AMS the Route Command Stop; Route Selection Planning halted the vehicle and told it
+        // Stopped. Where it stands, the door opens as at an arrival: the passenger is told and gets out.
+        if (listen && cabin.Decisions.Any(d => d.What.EndsWith(": Stopped", StringComparison.Ordinal)))
+        {
+            double speedNow; lock (sim) speedNow = sim.EgoSpeed;
+            if (speedNow < 0.2) { standing ??= DateTime.UtcNow; if (DateTime.UtcNow - standing > TimeSpan.FromSeconds(2)) { Console.WriteLine("The CAV stopped the Route at the passenger's word: the door opens."); break; } }
+        }
     }
     if (cabin.Failure is not null)       // which AIM did not do its part
         foreach (var x in api.Status(interpreter.ModuleId).Aims.Where(x => x.Status.ToString() is not ("Alive" or "Running") || x.Reports.Count > 0))
@@ -426,7 +491,7 @@ finally
     await Task.Delay(300); moving.Cancel();
     try { await Task.WhenAll(mover, reading); } catch { }
     if (listen) Console.WriteLine("The dialogue with the passenger is over.");
-    if (asTaxi && ride.Persona is { } aboard && ride.Passenger is { } passengerUser)
+    if ((asTaxi || personal) && ride.Persona is { } aboard && ride.Passenger is { } passengerUser)
     {
         // ARRIVED: the door opens and the passenger is told; its User takes its Persona out and says "out". If it says nothing in two minutes, this Process - which still has
         // the Right for the ride - sets the Persona down on the pavement beside the door.
@@ -585,7 +650,8 @@ IReadOnlyList<RoadSegment>? RouteAlong(JsonArray points)
 string? SaidPlace(string words) => words.Contains("Proving Ground", StringComparison.OrdinalIgnoreCase) && !words.Contains("Entrance Plaza", StringComparison.OrdinalIgnoreCase)
                                    && new[] { "Roundabout", "Park", "North-West Corner", "South-East Corner" }.All(n => !words.Contains(n, StringComparison.OrdinalIgnoreCase)) && !string.Equals(from, "Entrance Plaza", StringComparison.OrdinalIgnoreCase)
                                    ? "Entrance Plaza" : SaidPlaceNamed(words);
-string? SaidPlaceNamed(string words) => map.WayPoints.Where(w => w.Name is { } n && !string.Equals(n, from, StringComparison.OrdinalIgnoreCase) && words.Contains(n, StringComparison.OrdinalIgnoreCase))
+string? SaidPlaceNamed(string words) => map.WayPoints.Where(w => w.Name is { } n && !string.Equals(n, from, StringComparison.OrdinalIgnoreCase)
+                                                                 && (words.Contains(n, StringComparison.OrdinalIgnoreCase) || (w.Aliases ?? []).Any(a => words.Contains(a, StringComparison.OrdinalIgnoreCase))))
                                        .Select(w => w.Name!).OrderByDescending(n => n.Length).FirstOrDefault();
 
 // The repository: the folder with AIMs\AMDs and schemas, from where this program runs.
@@ -644,7 +710,7 @@ static string Passenger(string root, string text, string voice)
 // GETTING IN (2026-11-28, the author: "the User requests the Process driving the taxi to open the door"): the passenger's User also sends Messages in words - "open the door", then
 // "aboard <its Persona> <the M-Location it is in>" once its Persona sits in the taxi and it has given this Process the Right to move it for the ride, and "out" when it has got out.
 // The door is the taxi's Item Property OpenState. What the passenger says is heard only once it is on board: the taxi does not drive off without it.
-static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, CancellationToken stop)
+static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string token, CavWorld cabin, string vehicle, Ride ride, Func<string, Task<bool>>? recognise, Func<string, Task> seat, CancellationToken stop)
 {
     var seen = (await process.InboxAsync()).Select(m => m.ID).ToHashSet();
     ride.Seen = seen;
@@ -659,12 +725,14 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
             if (item is null) continue;
             var speech = item.ToJsonString().Contains("OSD-BSO-V1.5");
             // THE FARE (2026-11-28): a passenger is taken only once it has paid the Taxi Service; asked the first time it speaks or asks for the door
-            if (!paid.Contains(from))
+            if (recognise is null && !paid.Contains(from))
             {
                 var answer = await AskTaxiService(process, seen, $"paid {from}");
                 if (answer != "paid")
                 {
-                    await ride.Tell(process, from, new JsonObject { ["Say"] = $"The ride costs {Taxis.Fare} MV$: please pay the fare to the Taxi Service first." });
+                    // what the passenger asked is kept for when they are on board (2026-12-10: it is said once); Fare says what is asked for
+                    if (!speech && Asked(MessageText(item)) is { } first) ride.Wanted[from] = first;
+                    await ride.Tell(process, from, new JsonObject { ["Say"] = $"The ride costs {Taxis.Fare} MV$: please pay the fare to the Taxi Service.", ["Fare"] = Taxis.Fare });
                     Console.WriteLine($"  {from} has not paid the fare ({answer ?? "no answer"}): told so");
                     continue;
                 }
@@ -674,6 +742,20 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
             if (!speech)
             {
                 var words = (MessageText(item) ?? "").Trim();
+                // THE PERSONAL CAV (2026-12-12): its owner speaks to it from outside; its outside camera must see the owner's Persona near it before the door opens
+                if (recognise is not null && ride.Passenger != from && words.Length > 0 && !words.Equals("open the door", StringComparison.OrdinalIgnoreCase)
+                    && !words.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) && !words.Equals("out", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (await recognise(from))
+                    {
+                        if (Asked(words) is { } wishes) ride.Wanted[from] = wishes;
+                        var opened = await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
+                        Console.WriteLine($"  {from} seen by the outside camera: the door is open ({opened.Http})");
+                        await ride.Tell(process, from, new JsonObject { ["Say"] = $"I see you, {from}. The door is open: please get in.", ["GetIn"] = true });
+                    }
+                    else await ride.Tell(process, from, new JsonObject { ["Say"] = "I do not see you: please come in front of me." });
+                    continue;
+                }
                 if (words.Equals("open the door", StringComparison.OrdinalIgnoreCase))
                 {
                     var r = await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Open")]));
@@ -683,16 +765,25 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
                 else if (words.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) && words.Split(' ', StringSplitOptions.RemoveEmptyEntries) is [_, var persona, var at])
                 {
                     (ride.Passenger, ride.Persona, ride.Loc) = (from, persona, at);
+                    await seat(persona);
                     var r = await process.PerformAsync("Property Change", Uc2.C(vehicle, with: [Taxis.OpenState(vehicle, "Closed")]));
                     Console.WriteLine($"  {from}: {persona} is on board; the door is closed ({r.Http})");
-                    await ride.Tell(process, from, new JsonObject { ["Say"] = "Welcome aboard. Where would you like to go?" });
+                    var wanted = ride.Wanted.Remove(from, out var said0) ? said0 : null;
+                    await ride.Tell(process, from, new JsonObject { ["Say"] = wanted is null ? "Welcome aboard. Where would you like to go?" : "Welcome aboard." });
+                    if (wanted is not null) cabin.Hear(from, Passenger(Root(), wanted, "en_GB-alan-medium"));
                 }
                 else if (words.Equals("out", StringComparison.OrdinalIgnoreCase)) ride.Out = true;
-                // A DESTINATION IN WRITING (2026-12-07, "Thalia, take me to the Proving Ground"): the passenger on board names it, and the CAV hears it as the passenger's words
-                else if (words.StartsWith("go ", StringComparison.OrdinalIgnoreCase) && ride.Passenger == from)
+                // WHAT THE PASSENGER ON BOARD SAYS TO THE CAV IN WRITING (2026-12-10, "Taxi, ..."; 2026-12-07 it took only a destination): the CAV hears it as the passenger's words
+                else if (words.Length > 0 && ride.Passenger == from)
                 {
-                    cabin.Hear(from, Passenger(Root(),$"Take me to {words[3..].Trim()}", "en_GB-alan-medium"));
+                    cabin.Hear(from, Passenger(Root(), words, "en_GB-alan-medium"));
                     Console.WriteLine($"  {from}: {words} (written)");
+                }
+                // NOT YET ON BOARD, THE FARE PAID (2026-12-10, "Taxi, take me to ..." said beside the taxi): kept, and the passenger is asked to get on - it touches the door
+                else if (words.Length > 0)
+                {
+                    if (Asked(words) is { } asked) ride.Wanted[from] = asked;
+                    await ride.Tell(process, from, new JsonObject { ["Say"] = "Please get on: touch my door.", ["GetIn"] = true });
                 }
                 continue;
             }
@@ -724,6 +815,9 @@ static async Task Dialogue(MmmClient process, HttpClient http, Uri mmm, string t
         await Task.Delay(300, CancellationToken.None);
     }
 }
+
+// What a passenger's written Message asks of the CAV: null for the words of getting in and out.
+static string? Asked(string? text) => text?.Trim() is { Length: > 0 } t && t is not ("paid" or "hello" or "out" or "open the door") && !t.StartsWith("aboard ", StringComparison.OrdinalIgnoreCase) ? t : null;
 
 // A question to the Taxi Service (MM-Send) and its answer, the text of the Message it sends back; null when it says nothing within 10 s.
 static async Task<string?> AskTaxiService(MmmClient process, HashSet<string> seen, string question)
@@ -811,19 +905,13 @@ static string? MessageText(JsonNode? n) => n switch
 // Proving Ground's Town, which Street y=-66 joins. The places a passenger may ask for are named: those of the Proving Ground (on its frame here, moved to the world's) and the Taxi Rank.
 static class CityMap
 {
-    private static readonly Dictionary<(double, double), string> ProvingGroundNames = new()
+    // The places are the Geometry Service's: asked of it by a Message (Program: AskPlaces); with none to answer, what world.json records of them, which is what the Service itself reads.
+    public static RoadMap Of(JsonObject world, JsonObject env, IReadOnlyList<Geometry.Place>? places = null)
     {
-        [(-275, 0)] = "Entrance Plaza", [(23, 0)] = "Roundabout", [(-110, 80)] = "Park", [(-250, 160)] = "North-West Corner", [(-40, -160)] = "South-East Corner"
-    };
-
-    public static RoadMap Of(JsonObject world, JsonObject env)
-    {
-        var (ex, ey) = ((double)env["x"]!, (double)env["y"]!);
-        var Names = ProvingGroundNames.ToDictionary(n => (n.Key.Item1 + ex, n.Key.Item2 + ey), n => n.Value);
+        places ??= Geometry.Places(world);
+        var Names = places.GroupBy(p => (p.X, p.Y)).ToDictionary(g => g.Key, g => g.Last());
         var roads = env["roads"]!.AsArray().OfType<JsonObject>().Where(r => (string?)r["kind"] == "urban").ToList();
         if (world["city"]?["roads"] is JsonArray city) roads.AddRange(city.OfType<JsonObject>());
-        if (world["city"]?["roads"]?.AsArray().OfType<JsonObject>().FirstOrDefault(r => (string?)r["id"] == "Rank-Street") is { } rank)
-            Names[((double)rank["centreline"]![0]![0]!, (double)rank["centreline"]![0]![1]!)] = "Taxi Rank";
         var streets = roads.Select(r => r["centreline"]!.AsArray().Select(p => (X: (double)p![0]!, Y: (double)p[1]!)).ToArray()).ToList();
         bool On((double X, double Y) p, (double X, double Y)[] s) =>
             Math.Abs(s[0].X - s[1].X) < 1e-6 ? Math.Abs(p.X - s[0].X) < 1e-6 && p.Y >= Math.Min(s[0].Y, s[1].Y) - 1e-6 && p.Y <= Math.Max(s[0].Y, s[1].Y) + 1e-6
@@ -833,7 +921,7 @@ static class CityMap
                          let p = (X: a[0].X, Y: b[0].Y) where On(p, a) && On(p, b) select p).ToList();
         var points = corners.Concat(crossings).Distinct().ToList();
         string Id((double X, double Y) p) => $"J{p.X.ToString(CultureInfo.InvariantCulture)}_{p.Y.ToString(CultureInfo.InvariantCulture)}";
-        var wayPoints = points.Select(p => new WayPoint(Id(p), p.X, p.Y, Names.GetValueOrDefault(p))).ToList();
+        var wayPoints = points.Select(p => new WayPoint(Id(p), p.X, p.Y, Names.GetValueOrDefault(p)?.Name, Names.GetValueOrDefault(p)?.Aliases)).ToList();
         var segments = new List<RoadSegment>();
         foreach (var s in streets)
         {
@@ -854,6 +942,7 @@ sealed class Ride
     public string? Passenger, Persona, Loc;
     public volatile bool Out;
     public HashSet<string> Seen = [];
+    public Dictionary<string, string> Wanted = [];      // what a passenger asked before being on board
     private readonly Dictionary<string, int> replies = [];
     public readonly long Run = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     public async Task<int> Tell(MmmClient process, string to, JsonObject what)

@@ -54,7 +54,7 @@ public sealed class RouteSelectionPlanning(string instanceId) : IAimProcessor, I
         foreach (var w in map.WayPoints.Where(w => w.Name is { Length: > 0 }))
             items.Add(new JsonObject
             {
-                ["ItemID"] = w.Id, ["Name"] = w.Name, ["Reference"] = w.Id, ["Source"] = "OSD-BOO-V1.5",
+                ["ItemID"] = w.Id, ["Name"] = w.Name, ["Synonyms"] = new JsonArray((w.Aliases ?? []).Select(a => (JsonNode)a).ToArray()), ["Reference"] = w.Id, ["Source"] = "OSD-BOO-V1.5",
                 ["Text"] = $"{w.Name} is a place on the map of the car: the car can take the passenger there."
             });
         items.Add(new JsonObject { ["ItemID"] = "Places", ["Text"] = $"The places the car can take the passenger to: {string.Join(", ", map.WayPoints.Where(w => w.Name is { Length: > 0 }).Select(w => w.Name))}." });

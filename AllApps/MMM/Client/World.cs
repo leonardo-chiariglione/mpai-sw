@@ -6,10 +6,10 @@ namespace Mpai.Mmm.Client;
 // THE WORLD OF THE MMM, AS THE M-INSTANCE HAS IT (AllApps/MMM/World/world.json, written by make_world.py): the Metaverse Square, the buildings on it and the rooms in them.
 // A building is a Location of three dimensions - a Location Object with its Sub-Locations, the rooms - rendered by a 3D Model Object (glTF); the Square is a Location of two.
 // A door is a Right: a Process that holds the Right to move its Persona to the Location behind the door may enter, and the others are refused (403). The buildings and
-// their rooms are the MPAI Building Service's: not public. The MPAI building's atrium is public: anybody may enter, look, talk and ask. Its wings and rooms are not: the meeting room of a group holds the table and the seats of its meeting.
+// their rooms are MPAI's: not public. The MPAI building's atrium is public: anybody may enter, look, talk and ask. Its wings and rooms are not: the meeting room of a group holds the table and the seats of its meeting.
 public static class World
 {
-    // The Rights the MPAI Building Service gives a User it invites, and takes back when it takes the User out: to move any of its Personae through the doors of the Town Hall.
+    // The Rights MPAI gives a User it invites, and takes back when it takes the User out: to move any of its Personae through the doors of the Town Hall.
     public static string DoorID(string user, string location) => $"PA-Door-{user}-{location}";
     public static JsonObject DoorPA(string user, string location) =>
         Uc2.PA("MMM-2MP-V3.0", "MMMove", DoorID(user, location), ("RQ3", "To", "PointOfView2", Uc2.PointOfView(location)));
@@ -51,7 +51,7 @@ public static class World
         foreach (var b in world["buildings"]!.AsArray().OfType<JsonObject>())
         {
             var fp = b["footprint"]!.AsArray().Select(v => (double)v!).ToArray();
-            // A building the world says is public (the MPAI building: its atrium is a public space) is entered by anybody; its wings and rooms are the MPAI Building Service's, entered with a Right.
+            // A building the world says is public (the MPAI building: its atrium is a public space) is entered by anybody; its wings and rooms are MPAI's, entered with a Right.
             m.AddLocation((string)b["id"]!, holder: Meeting.BuildingService, isPublic: (bool?)b["public"] == true, x: (double)b["x"]!, y: (double)b["y"]!, size: Math.Max(fp[2] - fp[0], fp[3] - fp[1]));
             m.Get((string)b["id"]!)!.Model = (string)b["model"]!;
             foreach (var r in b["rooms"]!.AsArray().OfType<JsonObject>())
@@ -64,7 +64,7 @@ public static class World
                 if ((string)r["id"]! != Meeting.Room)
                 {
                     foreach (var s in (r["seats"] as JsonArray ?? []).OfType<JsonObject>())
-                        m.AddLocation((string)s["id"]!, holder: Meeting.BuildingService, x: (double)s["x"]!, y: (double)s["y"]!, size: 0.8, perceptible: false, at: (string)r["id"]!);
+                        m.AddLocation((string)s["id"]!, holder: Meeting.BuildingService, isPublic: (bool?)r["public"] == true, x: (double)s["x"]!, y: (double)s["y"]!, size: 0.8, perceptible: false, at: (string)r["id"]!);      // a seat of a public room (the atrium) is public: anybody there may sit
                     continue;
                 }
                 Meeting.ParcelX = (double)b["x"]! + (double)r["x"]!; Meeting.ParcelY = (double)b["y"]! + (double)r["y"]!;      // where the centre of the meeting room is in the world
@@ -75,7 +75,7 @@ public static class World
             }
         }
         // THE DOORS ARE ITEMS (2026-11-27): each door of the world is an Item (a 3D Model Object, Kind Door) at the place it is entered from, that gives access to the place beyond
-        // (Leads); the MPAI Building Service holds the Rights to it, as to the places. Its Item Properties: OpenState (it starts open) and LockState. Who may enter the place
+        // (Leads); MPAI holds the Rights to it, as to the places. Its Item Properties: OpenState (it starts open) and LockState. Who may enter the place
         // beyond may open and close it; closed, it stops a Persona.
         var at = new Dictionary<string, (double X, double Y)> { [(string)sq["id"]!] = ((double)sq["x"]!, (double)sq["y"]!) };
         foreach (var b in world["buildings"]!.AsArray().OfType<JsonObject>())
@@ -102,11 +102,12 @@ public static class World
         Meeting.DoorsNeedRights = true;
         Meeting.Doors = DoorsTo(world, Meeting.Room);
         Meeting.Areas = Areas(world);
-        Meeting.AllPlaces = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).Where(r => (bool?)r["public"] != true).Select(r => (string)r["id"]!).Except(HomeItems(world)).ToArray();      // a home is its owner's: the Building Service gives no Rights there
+        Meeting.AllPlaces = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).Where(r => (bool?)r["public"] != true).Select(r => (string)r["id"]!).Except(HomeItems(world)).ToArray();      // a home is its owner's: MPAI gives no Rights there
         Meeting.Home = HomeItems(world);
         m.AddService(Meeting.BuildingService);
         ProvingGround.Setup(m, world);                                    // the CAV Proving Ground, at the east end of Street y=-66
         Taxis.Setup(m, world);                                            // the taxis at the rank on Rank Street, the Taxi Service's (M3329)
+        GeometryService.Setup(m);                                         // the Geometry Service: the places, answered to whoever asks (2026-12-12)
         m.AddService(Meeting.Asr);
         m.AddService(Meeting.Secretary, Meeting.SecretaryPersona, "catalogue/Female_Adult_05.glb");
         foreach (var b in world["buildings"]!.AsArray().OfType<JsonObject>())

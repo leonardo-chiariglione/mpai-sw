@@ -1,0 +1,64 @@
+using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text.Json.Nodes;
+
+namespace Mpai.Mmm.Server;
+
+// MY CAV (2026-12-12, Apps\CAV\CAO\Mmm\PERSONAL-CAV.md; the user: "I could ask Pete to call my CAV, I go out of the apartment, I see my CAV in front of it"). A CAV Process of each human's
+// own, started when its owner asks Pete to call it - as TaxiDrivers starts the taxi's driver, but the CAV is the owner's: its vehicle (CAV-My<owner>-Vehicle) waits in front of the
+// Apartment, there is no fare and no hire, and it opens its door to the owner when its outside camera sees the owner's Persona near it. The taxi CAV is not touched.
+public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string folder)
+{
+    private readonly Dictionary<string, Process> running = [];
+    private readonly object gate = new();
+
+    public static string Who(string owner) => "My" + new string(owner.Where(char.IsLetterOrDigit).ToArray());
+    public static string VehicleOf(string owner) => $"CAV-{Who(owner)}-Vehicle";
+
+    // What the owner is told: the CAV is there ("ready"), it is coming ("coming"), or it cannot come (why).
+    public JsonObject Call(string owner)
+    {
+        lock (gate)
+        {
+            if (m.Get(VehicleOf(owner)) is not null && running.TryGetValue(owner, out var p0) && !p0.HasExited) return Answer("ready", "Your CAV is in front of the Apartment.");
+            if (running.TryGetValue(owner, out var p) && !p.HasExited) return Answer("coming", "Your CAV is on its way: it takes about a minute.");
+            var project = Path.Combine(repo, "Apps", "CAV", "CAO", "Mmm");
+            if (!Directory.Exists(project)) return Answer("none", "This M-Instance has no CAV to call.");
+            var who = Who(owner);
+            var log = Path.Combine(Path.GetTempPath(), "MMM", $"personal-cav-{who}-{DateTime.Now:yyyyMMdd-HHmmss}.log");
+            Directory.CreateDirectory(Path.GetDirectoryName(log)!);
+            var info = new ProcessStartInfo("dotnet") { WorkingDirectory = repo, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
+            foreach (var a in new[] { "run", "--no-build", "--project", project, "--", "--mmm", mmmUrl, "--who", who, "--first", owner, "--last", "CAV", "--org", "Personal CAV",
+                                      "--email", $"{who.ToLowerInvariant()}@example.invalid", "--credential", Credential(who), "--personal", "--owner", owner, "--listen" })
+                info.ArgumentList.Add(a);
+            try
+            {
+                var started = Process.Start(info)!;
+                var writer = new StreamWriter(log) { AutoFlush = true };
+                started.OutputDataReceived += (_, e) => { if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
+                started.ErrorDataReceived += (_, e) => { if (e.Data is not null) lock (writer) writer.WriteLine(e.Data); };
+                started.BeginOutputReadLine(); started.BeginErrorReadLine();
+                running[owner] = started;
+                Console.WriteLine($"Personal CAV of {owner} called (its log: {log}).");
+                return Answer("coming", "Your CAV is on its way: it takes about a minute.");
+            }
+            catch (Exception e) { return Answer("none", "Your CAV could not be started: " + e.Message); }
+        }
+    }
+
+    private static JsonObject Answer(string state, string text) => new() { ["state"] = state, ["text"] = text };
+
+    // The credential of a personal CAV's User: made once, kept beside the state of the M-Instance.
+    private string Credential(string who)
+    {
+        var file = Path.Combine(folder, "personal-cavs.json");
+        JsonObject kept = [];
+        try { if (File.Exists(file) && JsonNode.Parse(File.ReadAllText(file)) is JsonObject o) kept = o; } catch { }
+        if (kept[who]?.GetValue<string>() is { Length: > 0 } c) return c;
+        var made = Convert.ToHexString(RandomNumberGenerator.GetBytes(12));
+        kept[who] = made;
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(file, kept.ToJsonString());
+        return made;
+    }
+}

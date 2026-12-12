@@ -66,6 +66,9 @@ public sealed class ProvingGroundService(HttpClient http, MInstance m)
     private readonly MmmClient pg = new(http, ProvingGround.Service, m.TokenOf(ProvingGround.Service));
     private readonly HashSet<string> given = [];
     private (string, string)? shown;
+    private DateTimeOffset? nextRed, redUntil;
+    public bool RandomRed { get; set; }
+    public Random Rng { get; set; } = new();
     public Func<DateTimeOffset> Clock { get; set; } = () => DateTimeOffset.UtcNow;
 
     public async Task PumpAsync()
@@ -78,7 +81,16 @@ public sealed class ProvingGroundService(HttpClient http, MInstance m)
             var r = await pg.PerformAsync("Rights Change", Uc2.C(user, with: [pa, Uc2.Rights($"PG-Conditions-Right-{user}", "May", "Granted", ProvingGround.ConditionsID(user))]));
             if (r.Http != 200) given.Remove(user);
         }
-        var phase = ProvingGround.Phase(Clock().ToUnixTimeMilliseconds() / 1000.0);
+        var now = Clock();
+        var phase = ProvingGround.Phase(now.ToUnixTimeMilliseconds() / 1000.0);
+        // RANDOM RED (2026-12-12, to exercise a CAV that stops for the world): now and then every light is held red for 10 to 25 s, then the cycle goes on; 30 to 90 s between.
+        if (RandomRed)
+        {
+            nextRed ??= now.AddSeconds(Rng.Next(30, 91));
+            if (redUntil is null && now >= nextRed) { redUntil = now.AddSeconds(Rng.Next(10, 26)); Console.WriteLine($"Proving Ground: every light held red until {redUntil.Value.ToLocalTime():HH:mm:ss}."); }
+            else if (redUntil is { } until && now >= until) { redUntil = null; nextRed = now.AddSeconds(Rng.Next(30, 91)); }
+            if (redUntil is not null) phase = ("Red", "Red");
+        }
         if (shown == phase) return;
         shown = phase;
         foreach (var id in ProvingGround.Signals)
