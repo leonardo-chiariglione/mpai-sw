@@ -16,6 +16,8 @@ Claude never deletes a request. A request that needs a decision from you is mark
 ## Requests
 
 
+ORDER FOR THE NIGHT OF 2026-12-12/13 (requested 2026-12-12: "make the read-back per language as night work"): N-86 FIRST.
+
 ORDER FOR THE NIGHT OF 2026-12-07/08 (requested 2026-12-07: "Try it as a night work"): N-82 FIRST. N-83 is NOT to be started this night.
 STARTED EARLY (2026-12-07 about 23:00, "You can start the night work now"): a session of its own is doing this night's work. The scheduled job of 00:02 on 2026-12-08 must write nothing and stop, whatever Status it finds here.
 ORDER FOR THE NIGHT OF 2026-12-08/09 (requested 2026-12-07: "schedule for the following night the bigger one"): N-83 FIRST. Then N-84 (added 2026-12-08: the web pages for LocationName).
@@ -1561,4 +1563,9 @@ Notes (night 2026-12-08/09, 01:10-01:25):
 ### N-85 Finish the CAV tests that did not complete after the Trajectory Qualifier change (2026-12-09)
 Status: todo
 Request: on 2026-12-09 the Trajectories built by AMS Motion Selection Planning (AIMs\CAV\V2.0\Ams\MotionSelectionPlanning.cs, two builders) and by the test helpers in HighwayOncomingTests, MasEndToEndTests and MasStage1Tests got a SpatialQualifier (EssJson.EnuQualifier), because CAV-TRJ now requires one. HighwayOncomingTests and MasStage1Tests (9 tests) passed. Two broader runs ended with "Test host process crashed" after about 5 minutes, with 0 failed and 7 and 3 passed. Run, ONE TEST CLASS AT A TIME (dotnet test --no-build --filter "FullyQualifiedName~<Class>"; Mpai.Aif.Tests): AmsStage1Tests, RemoteEndToEndTests, MasEndToEndTests (its Step7 "on ice" is known to be marginal, see MKG\pending-changes.md N-62: say whether a failure is that one). For each class that crashes or fails, rerun it with the Qualifier lines of that class reverted (git stash of only those lines or a temporary copy) to say whether the change or the test host is the cause. Done = for each class: passed/failed/crashed, with and without the change if it crashed; nothing else changed. Report in Downloads\night-<date>.md.
+Needs: nothing.
+
+### N-86 The read-back and the short replies of the A-User, per language (2026-12-12)
+Status: todo
+Request: the sentences an A-User says about an order are English only (OrderGoal.ReadBack: "I will go out, close the door behind me and stand in front of it. Shall I?"; also "All right.", "It is already so.", "I cannot do that: ..."). Put them in the vocabulary files (AIMs/PGM/V1.0/Planning/vocabulary/<language>.json, one file per language, English the reference, the same areas in each; the words of an order are there since commit e49c3eab). Add an area for the read-back: one sentence per step (stand_outside, ring_bell, wait_for_door, tell_identity_if_asked, open_door, ask_who, report_visitor, greet_visitor, with the greeting's own words), the way the sentence is joined ("When the bell rings, I will ... and ..."), the question ("Shall I?") and the short replies. Languages: en, fr, de, es, pt, it (the six voices speak). The A-User answers in the language of the order (the language whose words matched the parts of the order; English when none matched). Extend EveryLanguageHasEveryAreaOfEnglish so that a language lacking a sentence fails. Done = a French order gets a French read-back, "oui" accepts it, the planned Workflow is the same as for the English order; PlanningTests and ThreeOrders pass; the same for de/es/pt/it with a scripted model; the order of the sentences in each language read once by you (the sentences are mine, not checked by a native speaker: say so in the note). Not to be done: no change to the Planning knowledge, no restart of the MMM world (publish only), nothing committed.
 Needs: nothing.
