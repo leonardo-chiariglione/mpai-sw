@@ -1,0 +1,44 @@
+{
+  "Language": "fr",
+  "Joiners": [
+    "et",
+    "puis",
+    "ensuite"
+  ],
+  "GoingOut": [
+    "dehors",
+    "sors",
+    "sortir",
+    "quitte",
+    "quitter",
+    "devant",
+    "porte",
+    "entrée"
+  ],
+  "Yes": [
+    "oui",
+    "oui merci",
+    "d'accord",
+    "bien sûr",
+    "vas-y"
+  ],
+  "No": [
+    "non",
+    "non merci",
+    "pas maintenant"
+  ],
+  "Greetings": [
+    "bonjour",
+    "bonsoir",
+    "salut",
+    "bienvenue",
+    "coucou"
+  ],
+  "GreetVerbs": [
+    "salue",
+    "saluer",
+    "accueille",
+    "accueillir"
+  ],
+  "DefaultGreeting": "Bonjour."
+}

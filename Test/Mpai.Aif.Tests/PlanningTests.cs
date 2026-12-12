@@ -68,6 +68,32 @@ public class PlanningTests(ITestOutputHelper output)
         Assert.Null(await OrderGoal.Of(new OnePerPart("stand_outside"), "prépare-moi un café", default));
     }
 
+    // The vocabulary is one file per language, English the reference: every language has every area English has, and says its own default greeting.
+    [Fact]
+    public void EveryLanguageHasEveryAreaOfEnglish()
+    {
+        var languages = OrderVocabulary.Languages;
+        Assert.Equal("en", languages[0].Language);
+        Assert.True(languages.Count >= 6, "en, fr, de, es, pt, it");
+        var missing = new List<string>();
+        foreach (var (language, file) in languages)
+        {
+            foreach (var area in OrderVocabulary.Areas) if ((file[area] as JsonArray)?.Count is not > 0) missing.Add($"{language}: {area}");
+            if (string.IsNullOrWhiteSpace((string?)file["DefaultGreeting"])) missing.Add($"{language}: DefaultGreeting");
+            if (!string.Equals((string?)file["Language"], language)) missing.Add($"{language}: Language");
+        }
+        Assert.True(missing.Count == 0, "Missing from the vocabulary: " + string.Join(", ", missing));
+    }
+
+    [Theory]
+    [InlineData("greet him", "Hello.")]
+    [InlineData("salue-le", "Bonjour.")]
+    [InlineData("begrüße ihn", "Hallo.")]
+    [InlineData("saluda al visitante", "Hola.")]
+    [InlineData("cumprimenta o visitante", "Olá.")]
+    [InlineData("saluta il visitatore", "Ciao.")]
+    public void AGreetingAskedForWithoutItsWords(string part, string said) => Assert.Equal(said, OrderGoal.Greeting(part));
+
     [Theory]
     [InlineData("oui", true)]
     [InlineData("d'accord", true)]

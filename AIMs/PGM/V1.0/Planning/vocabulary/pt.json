@@ -1,0 +1,46 @@
+{
+  "Language": "pt",
+  "Joiners": [
+    "e",
+    "depois"
+  ],
+  "GoingOut": [
+    "sair",
+    "sai",
+    "fora",
+    "frente",
+    "porta",
+    "entrada"
+  ],
+  "Yes": [
+    "sim",
+    "claro que sim",
+    "pode"
+  ],
+  "No": [
+    "não",
+    "nao",
+    "agora não"
+  ],
+  "Greetings": [
+    "olá",
+    "ola",
+    "bem-vindo",
+    "bem-vinda",
+    "bem-vindos",
+    "bem-vindas",
+    "bem vindo",
+    "bem vinda",
+    "bem vindos",
+    "bem vindas",
+    "bom dia",
+    "boa tarde",
+    "boa noite"
+  ],
+  "GreetVerbs": [
+    "cumprimenta",
+    "cumprimentar",
+    "saúda"
+  ],
+  "DefaultGreeting": "Olá."
+}

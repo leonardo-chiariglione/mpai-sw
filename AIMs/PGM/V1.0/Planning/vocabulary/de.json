@@ -1,0 +1,40 @@
+{
+  "Language": "de",
+  "Joiners": [
+    "und",
+    "dann"
+  ],
+  "GoingOut": [
+    "raus",
+    "hinaus",
+    "verlasse",
+    "verlassen",
+    "vor",
+    "tür",
+    "eingang"
+  ],
+  "Yes": [
+    "ja",
+    "ja bitte",
+    "klar"
+  ],
+  "No": [
+    "nein",
+    "nein danke",
+    "nicht jetzt"
+  ],
+  "Greetings": [
+    "hallo",
+    "willkommen",
+    "guten tag",
+    "guten morgen",
+    "guten abend",
+    "servus"
+  ],
+  "GreetVerbs": [
+    "begrüße",
+    "begrüßen",
+    "grüße"
+  ],
+  "DefaultGreeting": "Hallo."
+}

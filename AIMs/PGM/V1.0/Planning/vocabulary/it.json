@@ -1,0 +1,42 @@
+{
+  "Language": "it",
+  "Joiners": [
+    "e",
+    "poi"
+  ],
+  "GoingOut": [
+    "uscire",
+    "esci",
+    "fuori",
+    "davanti",
+    "porta",
+    "ingresso"
+  ],
+  "Yes": [
+    "sì",
+    "certo",
+    "va bene",
+    "certamente"
+  ],
+  "No": [
+    "no",
+    "no grazie",
+    "non adesso"
+  ],
+  "Greetings": [
+    "ciao",
+    "salve",
+    "benvenuto",
+    "benvenuta",
+    "benvenuti",
+    "benvenute",
+    "buongiorno",
+    "buonasera"
+  ],
+  "GreetVerbs": [
+    "saluta",
+    "salutare",
+    "accogli"
+  ],
+  "DefaultGreeting": "Ciao."
+}

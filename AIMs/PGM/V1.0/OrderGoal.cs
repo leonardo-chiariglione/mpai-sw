@@ -19,15 +19,15 @@ public static class OrderGoal
     public static bool? Answer(string said)
     {
         var t = said.Trim().TrimEnd('.', '!').ToLowerInvariant();
-        if (Regex.IsMatch(t, @"^(yes|yes please|yes do|yes do it|do it|ok|okay|go ahead|proceed|please do|sure|oui|oui merci|d'accord|bien sûr|vas-y|ja|ja bitte|klar|sí|si|claro|vale|adelante|sim|claro que sim|pode|sì|certo|va bene|certamente)$")) return true;
-        if (Regex.IsMatch(t, @"^(no|no thanks|no thank you|do not|don't|don't do it|do not do it|not now|non|non merci|pas maintenant|nein|nein danke|nicht jetzt|não|nao|agora não|no gracias|ahora no|no grazie|non adesso)$")) return false;
+        if (OrderVocabulary.Is("Yes", t)) return true;
+        if (OrderVocabulary.Is("No", t)) return false;
         return null;
     }
 
     // Null when the order is not made of these steps: Basic Knowledge then answers it as any other command.
     public static async Task<Order?> Of(ILanguageModel model, string order, PgmAim.Session session)
     {
-        var parts = Regex.Split(order, @"[,;.!]+|\b(?:and|then|et|puis|ensuite|und|dann|y|luego|e|poi|depois)\b", RegexOptions.IgnoreCase).Select(p => p.Trim()).Where(p => p.Length > 0).Take(8).ToList();
+        var parts = Regex.Split(order, @"[,;.!]+|" + OrderVocabulary.Pattern("Joiners"), RegexOptions.IgnoreCase).Select(p => p.Trim()).Where(p => p.Length > 0).Take(8).ToList();
         if (parts.Count == 0) return null;
         var labels = new JsonArray(Steps.Concat(["wait_for_bell", "only_a_condition"]).Select(l => (JsonNode)l).ToArray());
         var properties = new JsonObject();
@@ -65,7 +65,7 @@ public static class OrderGoal
             if (said[i] != "report_visitor" && Greeting(parts[i]) is not null) said[i] = "greet_visitor";
             if (said[i] == "wait_for_door" && !Regex.IsMatch(part, @"\bopen")) said[i] = "stand_outside";
             // going out is only for a part that speaks of out or of the door: the model took "sing me a song" for it, and an A-User never does what was not ordered
-            if (said[i] == "stand_outside" && !Regex.IsMatch(part, @"\b(out|outside|leave|exit|door|doorstep|entrance|there|porte|dehors|sors|sortir|quitte|quitter|devant|entrée|tür|raus|hinaus|verlasse|verlassen|vor|eingang|puerta|salir|sal|fuera|frente|entrada|sair|sai|fora|frente|porta|uscire|esci|fuori|davanti|ingresso)\b")) said[i] = "other";
+            if (said[i] == "stand_outside" && !OrderVocabulary.Of("GoingOut").IsMatch(part)) said[i] = "other";
         }
         var steps = said.Where(l => l is not ("wait_for_bell" or "only_a_condition")).Distinct().ToList();
         if (steps.Count == 0 || steps.Any(l => l == "other" || !Steps.Contains(l))) return null;
@@ -75,20 +75,12 @@ public static class OrderGoal
         return new Order(GoalOf(steps, onBell, everyTime, session, greeting), onBell, everyTime, steps);
     }
 
-    // THE WORDS OF A GREETING OR A WELCOME, in the languages the voices speak (en, fr, de, es, pt, it): what the order says is what is said, with a capital and a full stop.
-    private static readonly Regex Greetings = new(
-        @"\b(welcome home|welcome|hello|hullo|hi there|hi|hey there|hey|howdy|greetings|good morning|good afternoon|good evening|good day|how do you do|nice to meet you|pleased to meet you|"
-        + @"bonjour|bonsoir|salut|bienvenue|coucou|"
-        + @"hallo|willkommen|guten tag|guten morgen|guten abend|servus|"
-        + @"hola|bienvenid[oa]s?|buenos d[ií]as|buenas tardes|buenas noches|"
-        + @"ol[aá]|bem[- ]vind[oa]s?|bom dia|boa tarde|boa noite|"
-        + @"ciao|salve|benvenut[oa]|buongiorno|buonasera)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-
-    // The greeting a part of an order asks to say ("say welcome" -> "Welcome."); a part that only says "greet him" gets "Hello."; null when it is none.
+    // THE WORDS OF A GREETING OR A WELCOME, in the languages of the vocabulary (Planning/vocabulary): what the order says is what is said, with a capital and a full stop.
+    // The greeting a part of an order asks to say ("say welcome" -> "Welcome."); a part that only says "greet him" gets that of its language ("Hello."); null when it is none.
     public static string? Greeting(string part)
     {
-        if (Greetings.Match(part) is { Success: true } hit) return char.ToUpperInvariant(hit.Value[0]) + hit.Value[1..].ToLowerInvariant() + ".";
-        return Regex.IsMatch(part, @"\bgreet(s|ing)?\b", RegexOptions.IgnoreCase) ? "Hello." : null;
+        if (OrderVocabulary.Of("Greetings").Match(part) is { Success: true } hit) return char.ToUpperInvariant(hit.Value[0]) + hit.Value[1..].ToLowerInvariant() + ".";
+        return OrderVocabulary.DefaultGreetingFor(part);
     }
 
     private const string Mmm = "https://ontologies.mpai.community/MMM4/V3.0/mmm#";

@@ -1,0 +1,66 @@
+{
+  "Language": "en",
+  "Note": "The reference: every other language has the same areas. Words are plain words (matched whole, any case); the order of an area does not matter.",
+  "Joiners": [
+    "and",
+    "then"
+  ],
+  "GoingOut": [
+    "out",
+    "outside",
+    "leave",
+    "exit",
+    "door",
+    "doorstep",
+    "entrance",
+    "there"
+  ],
+  "Yes": [
+    "yes",
+    "yes please",
+    "yes do",
+    "yes do it",
+    "do it",
+    "ok",
+    "okay",
+    "go ahead",
+    "proceed",
+    "please do",
+    "sure"
+  ],
+  "No": [
+    "no",
+    "no thanks",
+    "no thank you",
+    "do not",
+    "don't",
+    "don't do it",
+    "do not do it",
+    "not now"
+  ],
+  "Greetings": [
+    "welcome home",
+    "welcome",
+    "hello",
+    "hullo",
+    "hi there",
+    "hi",
+    "hey there",
+    "hey",
+    "howdy",
+    "greetings",
+    "good morning",
+    "good afternoon",
+    "good evening",
+    "good day",
+    "how do you do",
+    "nice to meet you",
+    "pleased to meet you"
+  ],
+  "GreetVerbs": [
+    "greet",
+    "greets",
+    "greeting"
+  ],
+  "DefaultGreeting": "Hello."
+}
