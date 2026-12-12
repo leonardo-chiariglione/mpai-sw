@@ -1,0 +1,62 @@
+{
+  "Draft": true,
+  "Note": "How the Basic Events of a Goal are met: what to wait for and what may then be assumed.",
+  "Events": [
+    {
+      "Name": "bell",
+      "ItemType": "DoorbellSound",
+      "Fact": [
+        "happened",
+        "bell",
+        "?a"
+      ],
+      "Wait": [
+        "offer Bell (MMM-EVT-V3.0) from device \"Bell\""
+      ],
+      "Assume": [
+        [
+          "at",
+          "Visitor",
+          "?doorstep"
+        ]
+      ]
+    },
+    {
+      "Name": "door-opened",
+      "ItemID": "?frontDoor",
+      "Fact": [
+        "open",
+        "?frontDoor"
+      ],
+      "Wait": [
+        "offer Opened (MMM-EVT-V3.0) from device \"DoorOpened\""
+      ],
+      "Assume": []
+    },
+    {
+      "Name": "asked",
+      "ItemType": "IdentityQuestion",
+      "Open": [
+        "loop until Stop:",
+        "offer Heard (OSD-BTO-V1.5) from device \"Voice\"",
+        "branch on Heard contains \"who\" {"
+      ],
+      "Close": [
+        "end",
+        "}",
+        "<"
+      ],
+      "Assume": [
+        [
+          "at",
+          "?asker",
+          "?hall"
+        ],
+        [
+          "open",
+          "?frontDoor"
+        ]
+      ]
+    }
+  ]
+}

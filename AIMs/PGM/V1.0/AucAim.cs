@@ -14,15 +14,23 @@ namespace Mpai.Pgm;
 // An authorised Portable Avatar goes on (to Portable Avatar Demultiplexing, then to the Units); an authorised Process Action is requested of the M-Instance (Process Action Request),
 // whose Process Action Response it takes. Nothing else leaves it.
 //
+// AN ORDER (PGM-AUA 4.4): Basic Knowledge translates it into a Goal; A-User Control sends Planning its limits (AUC-PLN), keeps the Workflow Planning composes, has it said back,
+// and gives it at the Workflow output when the H-User accepts. A step of the Workflow that needs a Process Action asks for it (the Process Actions input, PortNumber 2): A-User
+// Control agrees, and the Request appears at the Process Action Request output with the identifier asked, or refuses with the same identifier and an error.
+//
 // In this slice A-User Control authorises everything that arrives, except when the Human Command is of a kind that stops (pause, terminate): then it stops the Process Actions
 // and the Portable Avatar. The partners DAC, USR, PAL and AUS (history) are not asked by A-User Control in this slice; the partners ask each other.
 public sealed class AucAim : PgmAim
 {
-    private readonly string _humanIn, _paResponse, _paIn, _avatarIn, _cxtIn, _prcIn, _bknIn, _dacIn, _usrIn, _palIn, _aufIn, _ausIn;
-    private readonly string _action, _avatarOut, _paRequest, _cxtOut, _prcOut, _bknOut, _dacOut, _usrOut, _palOut, _aufOut, _humanOut, _ausOut;
+    private readonly string _humanIn, _paResponse, _paIn, _cxtIn, _prcIn, _bknIn, _dacIn, _usrIn, _palIn, _aufIn, _ausIn;
+    private readonly string _action, _paRequest, _cxtOut, _prcOut, _bknOut, _dacOut, _usrOut, _palOut, _aufOut, _humanOut, _ausOut;
 
     private JsonObject? _command;
     private bool _authorised = true;
+    private readonly string _plnIn, _asked, _eventIn, _plnOut, _workflowOut;
+    private JsonObject? _proposed;                                            // the Workflow said to the H-User and not yet accepted
+    private readonly HashSet<string> _needed = new(StringComparer.Ordinal);   // the Process Actions the accepted Workflows need
+    public const string WorkflowReady = "Workflow: ready", WorkflowNone = "Workflow: none: ", WorkflowAccepted = "Workflow: accepted", WorkflowRefused = "Workflow: refused", Plan = "Plan";
 
     // A PENDING GOAL (M3313 2): a command to be done when something happens. Basic Knowledge understood it with a Condition (in the Constraints of GoalUnderstood);
     // A-User Control keeps it, asks Context Description to report the event, and when it is reported asks Basic Knowledge again, the Condition held.
@@ -62,13 +70,24 @@ public sealed class AucAim : PgmAim
     public JsonObject? FunctionsOutcome { get; private set; }
     public JsonArray? FunctionStatus { get; private set; }
 
+    // WHAT BECAME OF EACH PROCESS ACTION, in the Private Storage of this AIM (PGM Architecture 13.1: A-User Control holds the central control of the Module's Storage).
+    public AIF.SharedStorage.ISharedStorage? Records { get; set; }
+
+    private void Record(string id, JsonObject answer)
+    {
+        try { Records?.MPAI_AIFM_SharedStorage_Put($"actions/{Uri.EscapeDataString(id)}.json", System.Text.Encoding.UTF8.GetBytes(answer.ToJsonString())); }
+        catch (Exception e) { Console.WriteLine($"A-User Control: the outcome of {id} was not recorded: {e.Message}"); }
+    }
+
     public AucAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _humanIn = In("PGM-HCM-V1.0"); _paResponse = In("MMM-PAC-V2.2"); _paIn = In("MMM-PAT-V2.2"); _avatarIn = In("PAF-PAV-V1.6");
+        _humanIn = In("PGM-HCM-V1.0"); _paResponse = In("MMM-PAC-V2.2"); _paIn = In("MMM-PAT-V2.2");
         _cxtIn = In(Auc.Cxt); _prcIn = In(Auc.Prc); _bknIn = In(Auc.Bkn); _dacIn = In(Auc.Dac); _usrIn = In(Auc.Usr); _palIn = In(Auc.Pal); _aufIn = In(Auc.Auf); _ausIn = In(Auc.Aus);
-        _action = Out("MMM-ACT-V2.2"); _avatarOut = Out("PAF-PAV-V1.6"); _paRequest = Out("MMM-PAC-V2.2");
+        _action = Out("MMM-ACT-V2.2"); _paRequest = Out("MMM-PAC-V2.2");
         _cxtOut = Out(Auc.Cxt); _prcOut = Out(Auc.Prc); _bknOut = Out(Auc.Bkn); _dacOut = Out(Auc.Dac); _usrOut = Out(Auc.Usr); _palOut = Out(Auc.Pal); _aufOut = Out(Auc.Auf);
         _humanOut = Out("PGM-HCM-V1.0"); _ausOut = Out(Auc.Aus);
+        _plnIn = In("PGM-UCN-V1.0"); _eventIn = In("MMM-EVT-V3.0"); _asked = In("MMM-PAT-V2.2", 2);
+        _plnOut = Out("PGM-UCN-V1.0"); _workflowOut = Out("PGM-WKF-V1.0");
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -81,8 +100,76 @@ public sealed class AucAim : PgmAim
             var stops = (string?)hc["CommandType"] is "pause" or "terminate" or "override";
             _authorised = !stops;
             var session = Session.Of(hc);
+            if (stops) _needed.Clear();
+            var answer = _proposed is null ? null : OrderGoal.Answer(Command("CommandIntent") ?? "");
+            if (answer is { } accepted && _proposed is not null)
+            {
+                if (accepted)
+                {
+                    foreach (var right in _proposed["Rights"] as JsonArray ?? []) _needed.Add(Kind((string)right!));
+                    outputs.Add((_workflowOut, _proposed));
+                }
+                _proposed = null;
+                outputs.Add((_bknOut, Wording(session, accepted ? WorkflowAccepted : WorkflowRefused)));
+                return Done(Give(message, Merge(outputs)));
+            }
+            _proposed = null;
             var rq = Auc.Make(Auc.Cxt, Auc.Request, session);
-                        outputs.Add((_cxtOut, rq));
+            outputs.Add((_cxtOut, rq));
+        }
+
+        // A STEP OF AN ACCEPTED WORKFLOW ASKS FOR A PROCESS ACTION: agreed when the Workflow needs it and nothing has stopped the A-User, else refused.
+        if (Read(message, _asked) is { } asking && asking["ProcessActions"] is JsonObject wanted)
+        {
+            foreach (var (kind, node) in wanted)
+            {
+                if (node is not JsonObject pa) continue;
+                var id = ProcessActionKinds.IdOf(pa) ?? NewId("pa");
+                var session = Session.Of(_command);
+                if (!_authorised || !_needed.Contains(kind))
+                {
+                    var refused = ProcessActionRequest(session, id, kind, new JsonArray());
+                    refused["PAStatus"] = new JsonArray(new JsonObject { ["Error"] = "InsRights" });
+                    outputs.Add((_paRequest, refused));
+                    Record(id, refused);
+                    continue;
+                }
+                if (kind == "MM-Send" && SpeechOf(pa) is { Length: > 0 } words && Places.Contains(ToOf(pa)))
+                {
+                    outputs.Add((_bknOut, Wording(session, Say + words)));
+                    var said = ProcessActionRequest(session, id, kind, new JsonArray());
+                    said["PAStatus"] = new JsonArray(new JsonObject { ["Ack"] = "Ack" });
+                    outputs.Add((_paRequest, said));
+                    Record(id, said);
+                    Requested.Add(kind);
+                    continue;
+                }
+                var complements = Complements(session, kind, pa);
+                // A WALK IS THE ACTION MM-Animate: A-User Formation forms its animation (the Final Response of Basic Knowledge gives the Action) and the Portable Avatar it forms is the
+                // Stream of the Process Action, which is requested when the Portable Avatar is here. A-User Control directs; it makes no data.
+                if (kind == "MM-Animate" && !complements.Any(c => c?["WithItem"] is not null))
+                {
+                    _walk = (id, session, complements);
+                    Requested.Add(kind);
+                    var form = Auc.Make(Auc.Auf, Auc.Request, session);
+                    form["FormationControl"] = new JsonObject { ["Speech"] = "not_requested", ["Face"] = "optional", ["Body"] = "required", ["Avatar"] = "required" };
+                    form["ActionControl"] = new JsonArray(new JsonObject { ["Action"] = "MM-Animate", ["Control"] = "proceed" });
+                    outputs.Add((_aufOut, form));
+                    continue;
+                }
+                Requested.Add(kind);
+                var agreed = ProcessActionRequest(session, id, kind, complements);
+                outputs.Add((_paRequest, agreed));
+                Record(id, agreed);
+            }
+        }
+
+        // PLANNING'S ANSWER: the Workflow is kept and said back; with none, the reason is said.
+        if (Read(message, _plnIn) is { } plan && !Auc.IsRequest(plan))
+        {
+            _proposed = (plan["Workflow"] as JsonObject)?.DeepClone() as JsonObject;
+            var why = (string?)plan["Reason"]?["Description"] ?? "no reason was given";
+            outputs.Add((_bknOut, Wording(Session.Of(plan), _proposed is not null ? WorkflowReady : WorkflowNone + why)));
         }
 
         // Somebody else said something (OthersSpeech): Basic Knowledge is asked for the answer, with the human's command as the Objective it is judged against.
@@ -142,7 +229,22 @@ public sealed class AucAim : PgmAim
             outputs.Add((_bknOut, rq));
         }
 
-        if (Read(message, _bknIn) is { } bkn && !Auc.IsRequest(bkn) && Fresh(Auc.IdOf(bkn)))
+        // Basic Knowledge has a Goal: Planning is told within what limits to compose its Workflow.
+        if (Read(message, _bknIn) is { } goalOf && !Auc.IsRequest(goalOf) && (goalOf["GoalUnderstood"]?["Constraints"] as JsonArray)?.Any(c => (string?)c == Plan) == true && Fresh(Auc.IdOf(goalOf)))
+        {
+            if (!_authorised) outputs.Add((_humanOut, HumanResponse("rejected")));
+            else
+            {
+                var rq = new JsonObject { ["Header"] = "PGM-UCN-V1.0", ["Mode"] = Auc.Request };
+                Session.Of(goalOf).Stamp(rq);
+                rq["AUCPLNID"] = NewId("aucpln"); rq["AUCPLNTime"] = Time();
+                rq["Instruction"] = "GLA";
+                rq["Exchange"] = new JsonObject { ["Phase"] = "new" };
+                rq["Limits"] = new JsonObject { ["Rights"] = new JsonArray(AllowedActions.Select(a => (JsonNode)a).ToArray()), ["Rules"] = new JsonArray() };
+                outputs.Add((_plnOut, rq));
+            }
+        }
+        else if (Read(message, _bknIn) is { } bkn && !Auc.IsRequest(bkn) && Fresh(Auc.IdOf(bkn)))
         {
             if (bkn["FunctionsOutcome"] is JsonObject fo)
             {
@@ -190,8 +292,8 @@ public sealed class AucAim : PgmAim
             }
         }
 
-        // The Portable Avatar of A-User Formation, and its Process Actions: each Portable Avatar becomes the Stream of an MM-Animate of the Persona.
-        if (Read(message, _avatarIn) is { } avatar && _authorised && Fresh((string?)avatar["PortableAvatarID"])) { _avatar = avatar; Proceed(outputs); }
+        // The Process Actions of A-User Formation: A-User Control requests them. (The Portable Avatar is not here: it leaves the Module at its output for the User Agent; below,
+        // the Response of A-User Formation says that it is formed and gives its ID.)
         if (Read(message, _paIn) is { } actions && actions["ProcessActions"] is JsonObject pas && _authorised
             && Fresh("pat:" + string.Join(",", pas.Select(p => (string?)p.Value?[p.Key.Replace("-", "").Replace(" ", "") + "PAID"]))))
         {
@@ -204,6 +306,7 @@ public sealed class AucAim : PgmAim
         // the next one is requested; when none is left, A-User Formation is asked for the speech, if it is still to come.
         if (Read(message, _paResponse) is { } paResponse && _awaitingId is not null && (string?)paResponse["ProcessActionID"] == _awaitingId)
         {
+            Record(_awaitingId, paResponse);
             _awaitingId = null;
             var ack = paResponse["PAStatus"] is JsonArray st && st.Any(s => s is JsonObject o && o.ContainsKey("Ack"));
             Outcome = ack ? "done" : "failed";
@@ -216,6 +319,20 @@ public sealed class AucAim : PgmAim
         {
             if (auf["FunctionStatus"] is JsonArray fs) FunctionStatus = (JsonArray)fs.DeepClone();
             if (Outcome.Length == 0) Outcome = "formed";
+            // THE PORTABLE AVATAR IS FORMED (its ID is in the Response; the Portable Avatar is not): each becomes the Stream of an MM-Animate of the Persona.
+            if ((string?)auf["PortableAvatarID"] is { Length: > 0 } avatarId && _authorised && Fresh(avatarId))
+            {
+                var avatar = new JsonObject { ["Header"] = "PAF-PAV-V1.6", ["PortableAvatarID"] = avatarId };
+                if (_walk is { } walk)
+                {
+                    _walk = null;
+                    walk.Complements.Add(new JsonObject { ["WithItem"] = avatarId });
+                    var agreedWalk = ProcessActionRequest(walk.Session, walk.Id, "MM-Animate", walk.Complements);
+                    outputs.Add((_paRequest, agreedWalk));
+                    Record(walk.Id, agreedWalk);
+                }
+                else { _avatar = avatar; Proceed(outputs); }
+            }
         }
 
         return Done(Give(message, Merge(outputs)));
@@ -225,6 +342,13 @@ public sealed class AucAim : PgmAim
     // Actions they name, as a Rights Change carries them). A Process Action is allowed when a Rights Data with DeonticVerb May or Must names it and none with May Not does.
     // Without Rights (none given) the three of the first slice: Property Change, MM-Move, MM-Animate.
     public const string RightsSetting = "Auc.Rights";
+
+    // WORDS FOR A PLACE ARE SPEECH (PGM-AUA 4.4): an MM-Send of a Workflow step to one of these M-Locations is not requested of the M-Instance. A-User Control directs the speech -
+    // Basic Knowledge gives the words as the Final Response, A-User Formation forms the speech and the Portable Avatar - and answers the step; the Portable Avatar goes to the
+    // User Agent, which delivers it. (Setting Auc.Places, the M-Locations the A-User may speak at.)
+    public const string PlacesSetting = "Auc.Places", Say = "Say: ";
+    private (string Id, Session Session, JsonArray Complements)? _walk;   // a walk agreed: A-User Formation is directed to form its animation (the Action Planning gave); the step is requested when its Response gives the Portable Avatar
+    public string[] Places { get; init; } = [];
     public JsonArray? Rights { get; init; }
     public static readonly string[] SliceActions = ["Property Change", "MM-Move", "MM-Animate"];
     public const int MaxSteps = 8;   // a sequence: the walk, the door, the music, the words to the human, ...
@@ -337,10 +461,39 @@ public sealed class AucAim : PgmAim
             return;
         }
         var (kind, pa, avatar) = _toRequest.Dequeue();
-        if (avatar is not null) outputs.Add((_avatarOut, avatar));
         _awaiting = kind;
         Requested.Add(kind);
         var session = Session.Of(_command);
+        outputs.Add((_action, new JsonObject { ["Header"] = "MMM-ACT-V2.2", ["Action"] = kind }));
+        _awaitingId = NewId("pac");
+        outputs.Add((_paRequest, ProcessActionRequest(session, _awaitingId, kind, Complements(session, kind, pa))));
+    }
+
+    // The words of an MM-Send, and the Process it goes To.
+    private static string? SpeechOf(JsonObject pa) => (pa["MMSendPARQ"]?["RQ1"]?["Message"]?["MessageData"] as JsonArray)?.FirstOrDefault()?["MessageData"]?.GetValue<string>();
+    private static string ToOf(JsonObject pa) => (pa["MMSendPARQ"]?["RQ2"]?["To"] as JsonArray)?.FirstOrDefault()?.GetValue<string>() ?? "";
+
+    private static string Kind(string need) => need.IndexOf(" \"", StringComparison.Ordinal) is var q and >= 0 ? need[..q] : need;
+
+    private JsonObject Wording(Session session, string what)
+    {
+        var rq = Auc.Make(Auc.Bkn, Auc.Request, session, objective: Command("CommandIntent") ?? "");
+        rq["Exchange"] = new JsonObject { ["Phase"] = "continuation", ["ResponseID"] = _bknResponseId };
+        rq["Goal"] = new JsonObject { ["Objective"] = Command("CommandIntent") ?? "", ["Constraints"] = new JsonArray((JsonNode)what) };
+        rq["Actions"] = ActionsBlock();
+        return rq;
+    }
+
+    private static JsonObject ProcessActionRequest(Session session, string id, string kind, JsonArray complements) => new()
+    {
+        ["Header"] = "MMM-PAC-V2.2", ["MInstanceID"] = session.MInstance, ["UEnvironmentID"] = session.UEnvironment,
+        ["ProcessActionID"] = id, ["ProcessActionTime"] = Time(),
+        ["RQ-Complements"] = complements, ["PAStatus"] = new JsonArray(), ["DescrMetadata"] = kind
+    };
+
+    // The Request Complements of a Process Action, as those of its Request.
+    private static JsonArray Complements(Session session, string kind, JsonObject pa)
+    {
         var complements = new JsonArray();
         foreach (var (_, slot) in pa[kind.Replace("-", "").Replace(" ", "") + "PARQ"] as JsonObject ?? [])
         {
@@ -373,14 +526,7 @@ public sealed class AucAim : PgmAim
                     break;
             }
         }
-        outputs.Add((_action, new JsonObject { ["Header"] = "MMM-ACT-V2.2", ["Action"] = kind }));
-        _awaitingId = NewId("pac");
-        outputs.Add((_paRequest, new JsonObject
-        {
-            ["Header"] = "MMM-PAC-V2.2", ["MInstanceID"] = session.MInstance, ["UEnvironmentID"] = session.UEnvironment,
-            ["ProcessActionID"] = _awaitingId, ["ProcessActionTime"] = Time(),
-            ["RQ-Complements"] = complements, ["PAStatus"] = new JsonArray(), ["DescrMetadata"] = kind
-        }));
+        return complements;
     }
 
     // Several Data for the same Port in one firing: the Port carries the last (a Port is a Channel of one Message at a time in a firing).

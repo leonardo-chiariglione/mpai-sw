@@ -112,6 +112,23 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
+    },
+    {
+      "Name": "BKNPLNResponse",
+      "Direction": "Input",
+      "DataType": "PGM-KPL-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "BKNPLNRequest",
+      "Direction": "Output",
+      "DataType": "PGM-KPL-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
     }
   ],
   "SubAIMs": [],

@@ -12,7 +12,8 @@
                       {"Name": "DomainResponse",    "Direction": "Input",   "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "AUCPLNResponse",    "Direction": "Output",  "DataType": "PGM-UCN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "BKNPLNResponse",    "Direction": "Output",  "DataType": "PGM-KPL-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "DomainRequest",     "Direction": "Output",  "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                      {"Name": "DomainRequest",     "Direction": "Output",  "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Action",            "Direction": "Output",  "DataType": "MMM-ACT-V2.2", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [ ],
 

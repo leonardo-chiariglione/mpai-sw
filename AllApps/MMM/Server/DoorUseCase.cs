@@ -41,11 +41,6 @@ public sealed class DoorUseCase
     public const double WalkSpeed = 1.0;            // metres a second: the page draws the walk at this speed
     public const double RoomSize = 6;               // the room is 6 m by 6 m, its centre at 0,0; the door in the south wall, at 0,-3
     private static readonly double[] DoorAt = [0, -3], HostStart = [1.6, 1.4], DoorwayAt = [0, -2.2], StreetCentre = [0, -7.5], VisitorStart = [3.5, -9.5], OutsideDoor = [0, -3.8], VisitorIn = [0.6, -1.6];
-    private static readonly string[] ModuleAims =
-    [
-        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01",
-        "1PAF-PDX-V1.6-I01", Module, "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01"
-    ];
 
     private static string MI = "MI1";
     private readonly MInstance m;
@@ -66,6 +61,7 @@ public sealed class DoorUseCase
     private readonly ConcurrentDictionary<string, double[]> positions = new() { [HostPersona] = HostStart, [VisitorPersona] = VisitorStart };
     private readonly SemaphoreSlim toModule = new(1, 1);
     private readonly ConcurrentDictionary<string, JsonObject> avatars = new(StringComparer.Ordinal);   // the Portable Avatars of the Module, by ID: the Streams its MM-Animates name
+    private readonly ConcurrentDictionary<string, bool> streamed = new(StringComparer.Ordinal);   // the Portable Avatars some MM-Animate named as its Stream
     private int sounds, commands;
     private string? pending, lastCommand;   // the page shows the last command accepted until the Module requests a Property Change
     private int acceptedOf;                 // the command (its number) whose first acceptance was seen
@@ -154,13 +150,13 @@ public sealed class DoorUseCase
     public object ModuleStatus()
     {
         var s = api.Status(moduleId);   // over MPAI-MAS: FAILED, no AIMs (the instance does not report them yet)
-        var auc = provider?.Made.GetValueOrDefault("1PGM-AUC-V1.0-I01") as AucAim;
+        var auc = module?.MadeAims?.GetValueOrDefault("1PGM-AUC-V1.0-I01") as AucAim;
         return new
         {
             error = s.Error.ToString(), aims = s.Aims.Select(a => new { a.Aim, status = a.Status.ToString(), a.Reason, a.Reports }),
             auc = auc is null ? null : new { requested = auc.Requested, pending = auc.PendingGoal?.ToJsonString(), auc.Outcome, speech = auc.SpeechToCome, trace = auc.Trace },
-            auf = provider?.Made.GetValueOrDefault("1PGM-AUF-V1.0-I01") is AufAim auf ? new { trace = auf.Trace } : null,
-            made = provider?.Made.Keys.Order().ToArray(),
+            auf = module?.MadeAims?.GetValueOrDefault("1PGM-AUF-V1.0-I01") is AufAim auf ? new { trace = auf.Trace } : null,
+            made = module?.MadeAims?.Keys.Order().ToArray(),
             channels = (api as ControllerApi)?.ChannelAccounts(moduleId).Where(c => c.Contains("AUC") || c.Contains("AUF")).ToArray()
         };
     }
@@ -189,20 +185,15 @@ public sealed class DoorUseCase
         // The A-User Module, on the Controller: the L3s of the repository, copied with the settings of this App.
         var folder = Path.Combine(Path.GetTempPath(), "door-a-user-" + Environment.ProcessId);
         Directory.CreateDirectory(folder);
-        foreach (var aim in ModuleAims) File.Copy(Path.Combine(repo, "AIMs", "AMDs", aim + ".json"), Path.Combine(folder, aim + ".json"), overwrite: true);
-        var settings = new JsonObject
-        {
-            // The domain of the A-User: the Domain Knowledge of the door M-Instance, which Domain Access reads (2026-11-30; it gives Basic Knowledge the Items, the M-Locations and
-            // what is known of them, in place of the two lists Prompt Creation had)
-            ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.KnowledgeSetting] = DoorKnowledge },
-            ["1PGM-BKN-V1.0-I01"] = new JsonObject { [BknAim.PersonaSetting] = HostPersona, [BknAim.LevelSetting] = "1" },
-            ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = HostPersona, [AucAim.RightsSetting] = DoorRights },
-            ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = HostPersona, [BknAim.PersonaSetting] = HostPersona }
-        };
-        File.WriteAllText(Path.Combine(folder, "settings.json"), settings.ToJsonString());
         // The language model stays loaded for the whole demonstration (Ollama unloads an idle model after 5 minutes: the next command would wait for it to load again).
         model = new OllamaModel(llm) { KeepAlive = "3h" };
-        api = new ControllerApi(folder, Path.Combine(folder, "settings.json"), store => provider = new Provider(store, model, new Voice(voice)));
+        // The Module is configured by the same host class as the MMM A-User's (AUserModule): its AIMs, their L3s and settings, the Domain Knowledge and the Rights of the door M-Instance.
+        // The orders go through Planning (translation, read-back, acceptance), as for the MMM A-User: Planning has the State of the door M-Instance (DomainState), and this User Agent
+        // runs the accepted Workflow (OrderWorkflow) and takes the "yes".
+        string[] places = [Room, Doorway, Hall, Porch, Street];
+        module = new AUserModule(repo, folder, HostPersona, [Door], places, places, JsonNode.Parse(File.ReadAllText(Path.Combine(repo, DoorKnowledge)))!.AsObject(),
+            JsonNode.Parse(File.ReadAllText(Path.Combine(repo, DoorRights)))!.AsArray(), model, new Voice(voice)) { State = DomainState };
+        api = module.Api;
         Say("Controller", $"the A-User Module {Module} runs on the Controller of this program (Basic Knowledge with {llm})");
         }
 
@@ -287,16 +278,35 @@ public sealed class DoorUseCase
         finally { resetting = false; resetOne.Release(); }
     }
 
-    // The Module's provider: the PGM-AUA AIMs, with the language model, the voice, and PAF-PDX.
-    private sealed class Provider(AmdStore store, ILanguageModel model, ISpeechSynthesiser voice) : IAimProvider
+    private AUserModule? module;
+
+    // THE ORDER WORKFLOW the App shares with the MMM A-User (OrderWorkflow): the door is the front door; the waiting for the bell is the Visitor's.
+    private OrderWorkflow Orders => orders ??= new OrderWorkflow("A-User of the door App", MI, () => interpreter, () => workflowStop?.Token ?? CancellationToken.None, words => Say("A-User", words),
+        () => Door, IsOpen);
+    private OrderWorkflow? orders;
+
+    private bool IsOpen(string door) => (string?)m.Get(door)?.Properties.GetValueOrDefault("OpenState") == "Open";
+
+    // THE STATE OF THE DOOR M-INSTANCE, as Domain Access gives it to Planning: where the Host's Persona is, whom it serves, whether the door is open, and where the door leads - into the
+    // Room (the hall: the place behind it, as for the MMM A-User) and out to the Porch (the doorstep).
+    private JsonObject? DomainState()
     {
-        private readonly PgmProvider pgm = new(store, model, null, voice);
-        public readonly ConcurrentDictionary<string, IAimProcessor> Made = new();   // what it made, for the status page
-        public bool CanCreate(string aimName) => pgm.CanCreate(aimName) || aimName == "1PAF-PDX-V1.6-I01";
-        public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, AIF.SharedStorage.ISharedStorage? storage) =>
-            Made[aimName] = aimName == "1PAF-PDX-V1.6-I01" ? new Mpai.Paf.Pdx.PdxAimProcessor(aimName, AimPortReader.Load(store, aimName)) : pgm.Make(aimName, settings);
+        if (m.Get(HostPersona)?.Location is not { } at) return null;
+        var relations = new JsonArray();
+        void Is(string subject, string relation, string value) => relations.Add(new JsonObject
+        {
+            ["Relation"] = new JsonObject { ["Subject"] = subject, ["Relation"] = relation, ["Object"] = value }, ["Source"] = "captured"
+        });
+        Is(HostPersona, PlnAim.At, at is Porch or Street ? Porch : Room);
+        Is(HostPersona, PlnAim.Serves, Host);
+        Is(Door, PlnAim.OpenState, IsOpen(Door) ? "Open" : "Closed");
+        Is(Door, PlnAim.LeadsInto, Room);
+        Is(Door, PlnAim.LeadsOutTo, Porch);
+        // ALL THE M-LOCATIONS, EACH IN ITS CONTEXT: a place within the place that contains it, the outermost within the M-Instance; and the Items that stand in a place.
+        foreach (var (id, _) in m.List("MMM-LOC")) Is(id, PlnAim.Within, m.Get(id)?.Location ?? m.ID);
+        foreach (var item in new[] { Door, HostPersona, VisitorPersona, Table }) if (m.Get(item)?.Location is { } place) Is(item, PlnAim.Within, place);
+        return new JsonObject { ["Header"] = "PGM-STT-V1.0", ["StateID"] = PgmAim.NewId("stt"), ["StateTime"] = PgmAim.Time(), ["Relations"] = relations };
     }
-    private Provider? provider;
 
     // The voice of A-User Formation: the Text-To-Speech of MMC (Piper), as a Speech Object whose data is a WAV file (16 kHz, 16 bit, mono).
     private sealed class Voice(SummaryServices tts) : ISpeechSynthesiser
@@ -334,11 +344,13 @@ public sealed class DoorUseCase
         var response = new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) };
         var doing    = new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) };
         var avatar   = new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) };
-        return new DeviceRegistry()
+        var registry = new DeviceRegistry()
             .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room)
             .RegisterDevice("Response", response).RegisterDevice("Doing", doing).RegisterDevice("Avatar", avatar)
+            .RegisterDevice("Plan", new HostDevice { OnDeliver = (type, json) => OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) })
             // the prompts of the workflow, said on the page's log
             .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var words)) Say("A-User App", words); return Task.CompletedTask; });
+        return Orders.Register(registry);
     }
 
     // The workflow runs until a new scene or the end of the program; returns when the Module has been started (or the workflow ended without starting it).
@@ -368,6 +380,7 @@ public sealed class DoorUseCase
         // The code before the workflow wrote each Response at once.
         for (var i = 0; i < 40 && (command.Pending + hearing.Pending + room.Pending) > 0; i++) await Task.Delay(50);
         await Task.Delay(300);   // the last one read is being written
+        orders?.Stop();
         workflowStop?.Cancel();
         if (workflowRun is { } r) try { await r.WaitAsync(TimeSpan.FromSeconds(20)); } catch { }
     }
@@ -384,6 +397,7 @@ public sealed class DoorUseCase
             ["Header"] = "PGM-HCM-V1.0", ["Mode"] = "RQ", ["MInstance"] = MI, ["UEnvironment"] = Human, ["SessionID"] = "door-session",
             ["HumanCommandID"] = $"hc-{++commands}", ["HumanCommandTime"] = PgmAim.Time(), ["CommandType"] = "instruct", ["CommandIntent"] = text
         };
+        module?.Prepare(null);   // Domain Access reads the State as it is now
         await WriteAsync("PGM-HCM-V1.0", hc);
         await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text));
     }
@@ -411,6 +425,8 @@ public sealed class DoorUseCase
                     var (_, item) = await host.ReadAsync((string)t["ID"]!);
                     var bao = (item?["ItemValueOrRef"]?[0]?["BasicAudioObjects"]?[0]?["BAObjectIDOrBAObject"]?[0] as JsonObject)?.DeepClone();
                     if (bao is null) continue;
+                    // a workflow of an order that waits for the bell takes it, not the Module
+                    if (orders?.Publish(((string)t["ID"]!).StartsWith("Knock", StringComparison.Ordinal) ? "knock" : "bell", "") == true) { Say("User Agent", $"the Persona hears {t["ID"]}: the workflow of the order has it"); continue; }
                     Say("User Agent", $"the Persona hears {t["ID"]}: its Basic Audio Object goes to the A-User Module");
                     await WriteAsync("OSD-BAO-V1.5", bao);
                 }
@@ -442,13 +458,19 @@ public sealed class DoorUseCase
             case "MMM-PAC-V2.2":
                 await PerformAsync(data);
                 break;
+            case "PGM-WKF-V1.0":
+                Orders.Run(data);
+                break;
             case "PAF-PAV-V1.6":
                 avatars[(string?)data["PortableAvatarID"] ?? ""] = data;
                 Say("A-User Formation", $"Portable Avatar {data["PortableAvatarID"]}{(data["SPOOrSPOID"] is null ? " (motion)" : " (speech)")}");
                 // The words of a speech, for the log and the page's speech bubble: from the report of A-User Formation (the Controller's report of the Module, as /door/status).
-                if (data["SPOOrSPOID"] is not null && (provider?.Made.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault() is { } formed
+                if (data["SPOOrSPOID"] is not null && (module?.MadeAims?.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault() is { } formed
                     && formed.IndexOf("speech \"", StringComparison.Ordinal) is var q and >= 0 && formed.IndexOf('"', q + 8) is var e and > 0)
                     Say("A-User", $"says \"{formed[(q + 8)..e]}\"");
+                // THE USER AGENT DELIVERS THE SPEECH to the M-Instance (the Module gives the Portable Avatar at its output, never as a Process Action): the Persona is animated With it.
+                // A Portable Avatar that only walks is the Stream of the MM-Animate the Module asked for (PerformAsync).
+                if (data["SPOOrSPOID"] is not null && module?.SpokenWords is not null) _ = Task.Run(() => SpeakAsync(data));
                 break;
         }
     }
@@ -468,6 +490,7 @@ public sealed class DoorUseCase
             case "MM-Animate":
                 // The Stream is a Portable Avatar of the Module: it goes to the M-Instance with the Request.
                 var stream = Of("WithItem") ?? "";
+                streamed[stream] = true;
                 JsonObject? avatar = null;
                 for (var i = 0; i < 50 && !avatars.TryGetValue(stream, out avatar); i++) await Task.Delay(100);
                 // NO PORTABLE AVATAR: the Module is answered with an error all the same (2026-12-01: it was not answered, and A-User Control waited for that answer for ever - every
@@ -479,6 +502,12 @@ public sealed class DoorUseCase
                 break;
             case "Property Change":
                 r = await host.PerformAsync("Property Change", Uc2.C(Of("NilItem"), with: with));
+                // THE DOOR IS OUT OF REACH (the Workflow of an order names the door, not the way to it): the User Agent takes its Persona to the Doorway, as the MMM A-User's does, and asks again
+                if (r.Http == 409 && r.Response.PaStatus.Code == "LocOOR")
+                {
+                    Say("User Agent", $"{HostPersona} is out of reach of {Of("NilItem")}: it walks to the Doorway first: {await WalkAsync(host, HostPersona, Doorway)}");
+                    r = await host.PerformAsync("Property Change", Uc2.C(Of("NilItem"), with: with));
+                }
                 var detail = string.Join(" ", rq.OfType<JsonObject>().Select(o => o.ToJsonString()));
                 Say("User Agent", $"Property Change {detail}: the M-Instance answers {r.Http} {r.Response.PaStatus.Code}{(r.Response.PaStatus.Detail is { } d2 ? " (" + d2 + ")" : "")}");
                 break;
@@ -497,7 +526,7 @@ public sealed class DoorUseCase
                 var speech = with.FirstOrDefault(w => (string?)w["Header"] == "OSD-BSO-V1.5");
                 r = await host.PerformAsync("MU-Actuate", Uc2.C(Of("NilItem"), at: Of("AtItem") ?? Human, with: speech is null ? [] : [speech.DeepClone()]));
                 Say("User Agent", $"MU-Actuate of the Speech Object {Of("NilItem")} At {Of("AtItem") ?? Human}: the M-Instance answers {r.Http} {r.Response.PaStatus.Code}{(r.Response.PaStatus.Detail is { } d4 ? " (" + d4 + ")" : "")}");
-                if (r.Http is >= 200 and < 300 && (provider?.Made.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault(t => t.Contains("words to the human")) is { } told
+                if (r.Http is >= 200 and < 300 && (module?.MadeAims?.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault(t => t.Contains("words to the human")) is { } told
                     && told.IndexOf('"') is var q1 and >= 0 && told.IndexOf('"', q1 + 1) is var q2 and > 0)
                     Say("A-User", $"tells the human \"{told[(q1 + 1)..q2]}\"");
                 break;
@@ -515,6 +544,17 @@ public sealed class DoorUseCase
         };
         await WriteAsync("MMM-PAC-V2.2", rs);
         Say("User Agent", $"the Response of {kind} ({(ok ? "Ack" : "Error")}) goes to the A-User Module");
+    }
+
+    // The Persona says what a Portable Avatar of the Module carries: MM-Animate of the Persona With it, until the M-Instance says the speech is over.
+    private async Task SpeakAsync(JsonObject avatar)
+    {
+        // a Process Action Request that names this Portable Avatar as its Stream (the words of a conversation) speaks it already
+        await Task.Delay(1500);
+        if (streamed.ContainsKey((string?)avatar["PortableAvatarID"] ?? "")) return;
+        var r = await host.PerformAsync("MM-Animate", Uc2.C(HostPersona, with: [avatar.DeepClone()]));
+        Say("User Agent", $"MM-Animate of {HostPersona} With the Portable Avatar {avatar["PortableAvatarID"]} (speech): the M-Instance answers {r.Http} {r.Response.PaStatus.Code}{(r.Response.PaStatus.Detail is { } d ? " (" + d + ")" : "")}");
+        if (r.Http is >= 200 and < 300) await AnimatedAsync(host, HostPersona);
     }
 
     private static string ErrorOf(string code) => code switch
@@ -563,7 +603,7 @@ public sealed class DoorUseCase
         Say("Visitor", $"MM-Animate of {VisitorPersona} At the Porch: {await WalkAsync(visitor, VisitorPersona, Porch)}");
         if (me != visit) return;   // a new scene started during the walk
         // The bell: the sound of the bell at the door, an Audio Object MM-Added in the room (the bell rings inside).
-        var id = $"Sound-{++sounds}";
+        var id = $"{(sound == "knock" ? "Knock" : "Sound")}-{++sounds}";
         var pcm = sound == "knock" ? Knock() : Bell();
         var audio = new JsonObject
         {

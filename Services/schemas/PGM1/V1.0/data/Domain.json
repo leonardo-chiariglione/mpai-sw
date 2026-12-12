@@ -74,5 +74,7 @@
     "Explanation":                     { "type": "string", "description": "Response only. Human-readable explanation of the outcome." },
     "LocationObject":                  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/LocationObject.json",
                                          "description": "Response only. The places of the domain (e.g., an apartment, its rooms and its doors), each a Basic Location Object whose extent is a Right Parallelepiped." },
+    "State":                           { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/State.json",
+                                         "description": "Response only. What is the case, in the part of the domain that matters to the Request." },
     "DataXMData":                     { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":                   { "type": "string", "maxLength": 2048 } } }

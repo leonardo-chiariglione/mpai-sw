@@ -38,7 +38,7 @@
       "Persistence": "Once",
       "States": [
         {
-          "Subject": "Apt-FrontDoor",
+          "Subject": "?frontDoor",
           "Relation": "https://ontologies.mpai.community/MMM4/V3.0/draft#openState",
           "Object": "Open"
         }

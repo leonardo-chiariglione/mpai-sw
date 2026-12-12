@@ -270,6 +270,8 @@ public sealed class DacAim : PgmAim
     public JsonObject? Knowledge { get; set; }
     // The geometry of the domain (a Location Object, Space), given to a Request for it; set also while the Module runs (doors open and close).
     public JsonObject? Geometry { get; set; }
+    // The State of the domain now (a State, PGM-STT), given with the Response to a Domain Request; the host of the Module says where it is read.
+    public Func<JsonObject?>? State { get; set; }
     private readonly string _auc, _domainIn, _query, _historyIn, _domainOut, _answer, _historyOut, _response;
 
     public DacAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
@@ -300,6 +302,7 @@ public sealed class DacAim : PgmAim
             r["SourceAIM"] = "PGM-DAC-V1.0"; r["Subject"] = (string?)d["Subject"] ?? "context";
             r["QueryID"] = NewId("dom"); r["QueryTime"] = Time(); r["RequestID"] = (string?)d["QueryID"] ?? "";
             if (Geometry is not null) r["LocationObject"] = Geometry.DeepClone();
+            if (State?.Invoke() is { } state) { Session.Of(d).Stamp(state); r["State"] = state; }
             outputs.Add((_domainOut, r));
         }
         return Done(Give(message, outputs));

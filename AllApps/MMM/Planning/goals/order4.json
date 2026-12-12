@@ -1,0 +1,54 @@
+{
+  "Header": "MMC-GOA-DRAFT",
+  "MInstance": "MMM",
+  "UEnvironment": "MMM-Test",
+  "GoalID": "GOA-order4",
+  "GoalTime": {
+    "Header": "OSD-STM-V1.5",
+    "SimpleTimeID": "STM-draft",
+    "SimpleTimeData": [
+      {
+        "FlagsByte": 1,
+        "StartTime": 1796947200,
+        "EndTime": 1796947200,
+        "AccuracyPlusMinus": 1
+      }
+    ]
+  },
+  "SessionID": "draft",
+  "Provenance": {
+    "Source": "human_command",
+    "CommandID": "order4"
+  },
+  "Objectives": [
+    {
+      "ObjectiveID": "O1",
+      "Of": "Anna",
+      "Description": "The bell is rung.",
+      "Happens": {
+        "Action": "MM-Add",
+        "Actor": {
+          "ID": "Anna"
+        },
+        "Item": {
+          "Type": "https://ontologies.mpai.community/MMM4/V3.0/draft#DoorbellSound"
+        }
+      }
+    },
+    {
+      "ObjectiveID": "O2",
+      "Of": "Anna",
+      "Description": "Anna is back inside the apartment.",
+      "After": [
+        "O1"
+      ],
+      "States": [
+        {
+          "Subject": "Anna",
+          "Relation": "https://ontologies.mpai.community/MMM4/V3.0/draft#inside",
+          "Object": "?home"
+        }
+      ]
+    }
+  ]
+}

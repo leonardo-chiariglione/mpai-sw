@@ -43,7 +43,8 @@
       "DataType": "PGM-FRS-V1.0",
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "AUserState",
@@ -62,6 +63,15 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
+    },
+    {
+      "Name": "Action",
+      "Direction": "Input",
+      "DataType": "MMM-ACT-V2.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
     },
     {
       "Name": "PortableAvatar",

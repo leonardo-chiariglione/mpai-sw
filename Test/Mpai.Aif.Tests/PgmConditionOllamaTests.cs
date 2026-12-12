@@ -24,7 +24,7 @@ public class PgmConditionOllamaTests
         rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());
         rig.Write("OSD-BTO-V1.5", PgmAim.Text("Open the door if a bell rings and greet whoever is at the door."));
         await rig.RunAsync();
-        Assert.NotNull(auc.PendingGoal);
+        Assert.True(auc.PendingGoal is not null, "no pending goal; the Final Response was: " + rig.Latest.GetValueOrDefault("PGM-FRS-V1.0"));
         rig.Write("OSD-BAO-V1.5", new JsonObject
         {
             ["Header"] = "OSD-BAO-V1.5", ["BasicAudioObjectID"] = "bell-1",

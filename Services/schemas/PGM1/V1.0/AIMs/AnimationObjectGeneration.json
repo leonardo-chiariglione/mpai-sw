@@ -9,7 +9,8 @@
 
   "ExternalPorts":   [{"Name": "AUCAUFRequest", "Direction": "Input", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "CommunicativeFunctions", "Direction": "Input", "DataType": "PGM-CFN-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
-                      {"Name": "Actions", "Direction": "Input", "DataType": "MMM-ACT-V2.2", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "Actions", "Direction": "Input", "DataType": "MMM-ACT-V2.2", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "ActionsFromPlanning", "Direction": "Input", "DataType": "MMM-ACT-V2.2", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "FaceAnimationObject", "Direction": "Output", "DataType": "PAF-AMO-V1.6", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "BodyAnimationObject", "Direction": "Output", "DataType": "PAF-AMO-V1.6", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AUCAUFResponse", "Direction": "Output", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],

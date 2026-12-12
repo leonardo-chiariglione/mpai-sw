@@ -103,8 +103,9 @@ public class PgmSliceTests
         Assert.Equal("Property Change", (string?)rig.At("MMM-ACT-V2.2").Single()["Action"]);
         var request = rig.At("MMM-PAC-V2.2").Single();
         Assert.Equal("doors", (string?)request["RQ-Complements"]![0]!["NilItem"]);    // Property Change: RQ1, the Item, is the Nil Complement
-        // The Portable Avatar of the same formation waits until the M-Instance has answered the Process Action (M3313 4).
-        Assert.Empty(rig.At("PAF-PAV-V1.6"));
+        // The Portable Avatar of the same formation does not wait for the M-Instance: it leaves the Module at once, and the User Agent separates it for its Units;
+        // the Process Action goes to the User Agent too, which asks the M-Instance.
+        Assert.Contains("MM-Animate", rig.At("PAF-PAV-V1.6").Single().ToJsonString());
 
         // The test stub of the M-Instance answers the Process Action Request.
         var response = (JsonObject)request.DeepClone();
@@ -112,9 +113,8 @@ public class PgmSliceTests
         rig.Write("MMM-PAC-V2.2", response);
         await rig.RunAsync();
 
-        // The Module gives the Portable Avatar (speech, face, body and model together) to the Controller; the User Agent separates it for its Units.
-        var avatar = rig.At("PAF-PAV-V1.6").Single();
-        Assert.Contains("MM-Animate", avatar.ToJsonString());
+        // The answer does not give a second Portable Avatar.
+        Assert.Contains("MM-Animate", rig.At("PAF-PAV-V1.6").Single().ToJsonString());
         AssertAllValid(rig);
         Assert.Equal("done", ((AucAim)rig.Aims["1PGM-AUC-V1.0-I01"]).Outcome);
     }

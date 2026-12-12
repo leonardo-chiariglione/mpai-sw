@@ -2743,3 +2743,41 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - 2026-12-10: in Thalia-web, Human-CAV Interaction starts in Voice when no medium was chosen in it, and one press of Start is enough (the page counts it as the "Start" the workflow waits for).
 
 - 2026-12-10: Thalia-web keeps a registration (Register for access) for 24 hours (it was deleted when that App closed, so no other App could recognise the person); ACR says so; ACR and MAC, as HCI, start in Voice when no medium was chosen. M3245 3.3 (deleted when the session closes) and the Linux README row follow.
+
+- 2026-12-10: in the MMM the taxi is spoken to by itself ("Taxi, take me to the Proving Ground"): the words go to the CAV Process, which answers and drives; Thalia takes the person to the rank and no further. The CAV hears any written words of the passenger on board.
+
+## 2026-12-10: the taxi ride in the order given; Return to Windows in Thalia-web
+- MMM: fare asked and paid (Transact), "please get on", Right given to the CAV, touch of the door (CAV moves the Persona to the seat), at arrival the Right taken back, touch to get out. M3357 words the extension for A-Users only: a User or a CAV is a Process.
+- Thalia-web: "Return to Windows" shown to a person at this machine (page opened from localhost).
+- Only an Officer or the MMM Chair creates a meeting; "MMM Manager" is called "MMM Chair" (Chair Console).
+- CreateMeeting is a Process of the M-Instance (AllApps/MMM/Client/CreateMeeting.cs), called by "Pete, create an MMM meeting"; Officers and the MMM Chair only; invites into the running world; sends no email yet.
+- CreateMeeting emails the invitations from the Service mailbox in the name of the callers User; replies to the human.
+- The MPAI Building Service is now the Process "MPAI"; movement messages no longer speak as Thalia; the kept world was moved (state-before-MPAI-rename-2026-12-10.json).
+- What is said to the H-User (Pete) is turned into steps by the language model (viewer/pete/understand, Server/Pete.cs); the H-User can go to where an A-User is and leave a building. llama3.2:3b: 13 of 14 test sentences.
+
+## 2026-12-10 - MMM-TEC V3.0: Property Manage renamed Property Change
+
+- Schemas: MMM4/V3.0/data/AnyAction.json, MMM4/V3.0/api/MMM-API.json (upload from D:\AI\Services); AllApps/MMM/Api/MMM-API.json.
+- Web pages (V3.0) edited: Processes (47880), Definitions (47883), Process Actions > Property Change (47891).
+- V2.2 pages and schemas unchanged (published).
+- Rebuild the MKG for MMM-TEC V3.0.
+
+## 2026-12-10 - MMM-TEC V3.0: MM-Add, default perceptibility
+- Process Actions > MM-Add (page 48237): "If no Perceptibility State is set, the Item is perceptible." (published)
+- MMAddPA.json and MMM-API.json: description of PerceptibilityState with the default (upload: D:\AI\Services\schemas).
+- MMM V3.0 ontology and its chapter (page 48333): definition of MM-Add as on the Definitions page (chapter published; upload: D:\AI\Services\ontologies).
+- Done: the ontology and its chapter rebuilt from the current Definitions page.
+
+## 2026-12-11 - PGM-AUA A-User and MPAI-THL V1.0
+- Planning is an AIM (1PGM-PLN) of the Autonomous User Module; A-User Control is its StorageControl; new Ports of AUC, BKN and of the Module.
+- Schemas to upload: PGM1/V1.0/AIMs/AutonomousUser.json, AUserControl.json, data/Domain.json.
+- MPAI-THL V1.0, Workflow Description Language (page 48029): perform and needs added (published).
+- AIH-HSP V1.1: References and Data Types pages corrected (MPAI-PTF V1.0, MPAI-TFA V1.5).
+
+### 2026-12-11 (later) - PGM-AUA: Portable Avatar straight to the User Agent
+- AUserControl.json and AutonomousUser.json: PGM-AUC no longer has a PortableAvatar input or output; the Portable Avatar of PGM-AUF goes to the Module output (and by the Controller to the User Agent). A-User Control gets only the AUC-AUF Response (it carries PortableAvatarID). Open: who produces Actions and Process Actions of an order (Planning to AUF and to the User Agent?), and where the A-User's agree/refuse check goes then.
+- 2026-12-11 (later still) PGM-AUA: Planning gives the Actions of the Workflow to A-User Formation (Planning output Action, MMM-ACT; A-User Formation optional input Action and optional Final Response; Animation Object Generation Actions numbered 1 and ActionsFromPlanning 2; AutonomousUser connection Planning to AUF). A-User Control only directs (ActionControl proceed in the AUC-AUF Request) and takes the Portable Avatar ID from the Response; it no longer emits the Action in the order path. Open: PgmSliceTests.OpenTheDoorsWithText expects the Portable Avatar to wait for the M-Instance's answer to the Process Action (M3313 4); with the avatar straight to the User Agent that wait is the User Agent's.
+
+- 2026-12-11: the door App (AllApps/MMM/Server/DoorUseCase.cs) now plans orders through Planning like the MMM A-User: it gives Domain Access a State (Persona at Room or Porch, serves Host, Door open state, leads into Room, out to Porch), runs the accepted Workflow with the shared OrderWorkflow class (new file; AUserAgent uses it too), and the Persona says the Portable Avatar's speech by MM-Animate. Apps/PGM/AUA/PGM-AUA.orch delivers Plan (PGM-WKF-V1.0) to a "Plan" device. Run live: order, read-back, yes, bell, walk to the Doorway, door open, Visitor in. Planning has no "greet/welcome" action (only say-identity), so "say welcome" becomes "Who are you?".
+
+- 2026-12-11 (later): Planning knowledge (AIMs/PGM/V1.0/Planning/actions.json) has a "greet" action (MM-Send of the order's own words to the one who hears); OrderGoal has a step greet_visitor with a list of greeting words (en, fr, de, es, pt, it; OrderGoal.Greeting) and the Goal objective "Says" {Words, To}; Planning reads it. The State Domain Access gives Planning has the relation mmm#within (a place within its context, an Item within its place); PlnAim.Facts reads it as the fact "within". The door App gives every M-Location in its context (Doorway and Hall within Room, Porch within Street, Room and Street within the M-Instance). The MMM A-User's State gives it too (PlanRun.cs). The ontology MMM4 V3.0 does not define at, serves, leadsInto, leadsOutTo or within (the code used them before).

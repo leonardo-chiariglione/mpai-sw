@@ -82,14 +82,14 @@ public sealed class FrdAim : PgmAim
 // of the body (BAP, BVH) are for a realiser to make.
 public sealed class AogAim : PgmAim
 {
-    private readonly string _request, _functions, _action, _face, _body, _response;
+    private readonly string _request, _functions, _action, _planned, _face, _body, _response;
 
     // Where the Persona walks to, when the Action is a walk (the M-Location of the MM-Animate Process Action of the Final Response): A-User Formation gives it.
     public string? WalkTarget { get; set; }
 
     public AogAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _request = In(Auc.Auf); _functions = In(Communicative.Header); _action = In("MMM-ACT-V2.2");
+        _request = In(Auc.Auf); _functions = In(Communicative.Header); _action = In("MMM-ACT-V2.2"); _planned = In("MMM-ACT-V2.2", 2);
         _face = Out("PAF-AMO-V1.6", 1); _body = Out("PAF-AMO-V1.6", 2); _response = Out(Auc.Auf);
     }
 
@@ -103,7 +103,7 @@ public sealed class AogAim : PgmAim
     public override Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
-        var action = Read(message, _action);
+        var action = Read(message, _action) ?? Read(message, _planned);
         var functions = Read(message, _functions);
         if (action is null && functions is null) return Done(Give(message, outputs));
 
@@ -203,7 +203,8 @@ public static class AufResponse
 // Final Response Demultiplexing, Animation Object Generation, Text-To-Speech (the synthesiser given), Entity Face Description, Entity Body Description, and the multiplexing of the Portable Avatar.
 public sealed class AufAim : PgmAim
 {
-    private readonly string _request, _model, _speechModel, _final, _state, _avatar, _response, _actions, _avatarIdPort;
+    private readonly string _request, _model, _speechModel, _final, _state, _avatar, _response, _actions, _avatarIdPort, _actionIn;
+    private readonly Dictionary<string, JsonObject> _plannedActions = [];   // the Actions given by Planning, by keyword: formed when A-User Control directs it to proceed
     private readonly PsdAim _psd; private readonly FrdAim _frd; private readonly BplAim _bpl; private readonly AogAim _aog; private readonly EfdAim _efd; private readonly EbdAim _ebd;
     private readonly ISpeechSynthesiser _voice;
     private readonly string _avatarId;
@@ -222,7 +223,7 @@ public sealed class AufAim : PgmAim
     public AufAim(string instanceId, AimPortReader ports, PsdAim psd, FrdAim frd, BplAim bpl, AogAim aog, EfdAim efd, EbdAim ebd, ISpeechSynthesiser voice, string avatarId = "a-user-avatar") : base(instanceId, ports)
     {
         (_psd, _frd, _bpl, _aog, _efd, _ebd, _voice, _avatarId) = (psd, frd, bpl, aog, efd, ebd, voice, avatarId);
-        _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5");
+        _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5"); _actionIn = In("MMM-ACT-V2.2");
         _avatar = Out("PAF-PAV-V1.6"); _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V2.2");
     }
 
@@ -233,8 +234,19 @@ public sealed class AufAim : PgmAim
         if (Read(message, _model) is { } m) _avatarModel = m;
         if (Read(message, _speechModel) is { } sm) _speechModelObject = sm;
         if (Read(message, _state) is { } st) _aUserState = st;
-        if (_pendingRequest is null || _pendingFinal is null) return Give(message, []);
-        var request = _pendingRequest; var final = _pendingFinal;
+        if (Read(message, _actionIn) is { } given && (string?)given["Action"] is { Length: > 0 } keyword) _plannedActions[keyword] = given;
+        // A-User Control directs the formation of an Action Planning gave: ActionControl proceed. No Final Response goes with it: the Action alone is formed.
+        var directed = (_pendingRequest?["ActionControl"] as JsonArray)?.OfType<JsonObject>()
+            .Select(c => (string?)c["Control"] == "proceed" ? (string?)c["Action"] : null).FirstOrDefault(k => k is not null && _plannedActions.ContainsKey(k));
+        if (_pendingRequest is null || (_pendingFinal is null && directed is null)) return Give(message, []);
+        var request = _pendingRequest;
+        var final = _pendingFinal;
+        if (final is null)
+        {
+            final = new JsonObject { ["Header"] = "PGM-FRS-V1.0" };
+            Session.Of(request).Stamp(final);
+            final["FinalResponseID"] = Auc.IdOf(request);
+        }
         _pendingRequest = null; _pendingFinal = null;
         var finalId = (string?)final["FinalResponseID"] ?? "";
         var speechWanted = (string?)request["FormationControl"]?["Speech"] != "not_requested";
@@ -284,7 +296,7 @@ public sealed class AufAim : PgmAim
         // 5. Animation Object Generation
         var aog = await _aog.ProcessAsync(new Message
         {
-            Ports = With(_aog, (_aog.InputKey(Auc.Auf), request), (_aog.InputKey("MMM-ACT-V2.2"), formActions ? Take(frd, _frd, "MMM-ACT-V2.2") : null), (_aog.InputKey(Communicative.Header), plan))
+            Ports = With(_aog, (_aog.InputKey(Auc.Auf), request), (_aog.InputKey("MMM-ACT-V2.2"), formActions ? Take(frd, _frd, "MMM-ACT-V2.2") : null), (_aog.InputKey("MMM-ACT-V2.2", 2), directed is not null ? _plannedActions[directed] : null), (_aog.InputKey(Communicative.Header), plan))
         });
         var faceMotion = Take(aog, _aog, "PAF-AMO-V1.6", 1); var bodyMotion = Take(aog, _aog, "PAF-AMO-V1.6", 2);
         LastFaceAnimation = faceMotion; LastBodyAnimation = bodyMotion;

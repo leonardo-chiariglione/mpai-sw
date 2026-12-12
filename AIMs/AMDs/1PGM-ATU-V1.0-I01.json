@@ -151,6 +151,32 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
+    },
+    {
+      "Name": "Event",
+      "Direction": "Input",
+      "DataType": "MMM-EVT-V3.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ProcessActions",
+      "Direction": "Input",
+      "DataType": "MMM-PAT-V2.2",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Workflow",
+      "Direction": "Output",
+      "DataType": "PGM-WKF-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
     }
   ],
   "SubAIMs": [
@@ -215,6 +241,14 @@
         "ImplementerID": "1",
         "ImplementationID": "PGM-AUF-V1.0-I01",
         "AIMInstID": "1PGM-AUF-V1.0-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "PGM-PLN-V1.0-I01",
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
         "Relation": "Internal"
       }
     }
@@ -596,7 +630,7 @@
         "DataType": "PAF-PAV-V1.6"
       },
       "Input": {
-        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "AIMInstID": "",
         "DataType": "PAF-PAV-V1.6"
       }
     },
@@ -762,22 +796,113 @@
     },
     {
       "Output": {
-        "AIMInstID": "1PGM-AUC-V1.0-I01",
-        "DataType": "PAF-PAV-V1.6"
-      },
-      "Input": {
-        "AIMInstID": "",
-        "DataType": "PAF-PAV-V1.6"
-      }
-    },
-    {
-      "Output": {
         "AIMInstID": "",
         "DataType": "OSD-IID-V1.5"
       },
       "Input": {
         "AIMInstID": "1PGM-AUF-V1.0-I01",
         "DataType": "OSD-IID-V1.5"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-EVT-V3.0"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-EVT-V3.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "",
+        "DataType": "MMM-PAT-V2.2"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "MMM-PAT-V2.2",
+        "PortNumber": 2
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-WKF-V1.0"
+      },
+      "Input": {
+        "AIMInstID": "",
+        "DataType": "PGM-WKF-V1.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCN-V1.0"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "PGM-UCN-V1.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "PGM-UCN-V1.0"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUC-V1.0-I01",
+        "DataType": "PGM-UCN-V1.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "MMM-ACT-V2.2"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-AUF-V1.0-I01",
+        "DataType": "MMM-ACT-V2.2"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-BKN-V1.0-I01",
+        "DataType": "PGM-KPL-V1.0"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "PGM-KPL-V1.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "PGM-KPL-V1.0"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-BKN-V1.0-I01",
+        "DataType": "PGM-KPL-V1.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0"
+      }
+    },
+    {
+      "Output": {
+        "AIMInstID": "1PGM-DAC-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0"
+      },
+      "Input": {
+        "AIMInstID": "1PGM-PLN-V1.0-I01",
+        "DataType": "PGM-DOM-V1.0"
       }
     }
   ],
@@ -812,5 +937,6 @@
       "Type": "Specification",
       "URI": "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/"
     }
-  ]
+  ],
+  "StorageControl": "1PGM-AUC-V1.0-I01"
 }

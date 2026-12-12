@@ -48,7 +48,7 @@
         "APA1": {
           "Action": "Property Change",
           "Item": {
-            "ID": "Apt-FrontDoor"
+            "ID": "?frontDoor"
           },
           "ItemAttribute": {
             "Name": "OpenState",

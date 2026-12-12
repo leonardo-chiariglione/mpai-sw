@@ -15,6 +15,8 @@
 #    Response        - the Human Command Response, said on the human's panel when refused
 #    Doing           - the Actions of the Module
 #    Avatar          - the A-User's Portable Avatar: its speech and motion
+#    Plan            - the Workflow of an accepted order, run beside this one (PGM-AUA 4.4);
+#                      it offers from the devices Bell, DoorOpened and Voice
 #  It names no AIM. The same binding as the door App (Apps\PGM\AUA\PGM-AUA.orch); the
 #  words differ.
 #
@@ -38,6 +40,7 @@ on Start:
     deliver Action          (MMM-ACT-V2.2)  to device "Doing"
     deliver RoomRequest     (MMM-PAC-V2.2)  to device "Room"
     deliver Avatar          (PAF-PAV-V1.6)  to device "Avatar"
+    deliver Plan            (PGM-WKF-V1.0)  to device "Plan"
 
     prompt "I am ready: tell me what to do."
 

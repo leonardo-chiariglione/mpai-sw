@@ -3,7 +3,12 @@
   "Rules": [
     {
       "Deontic": "Must",
-      "Text": "A door of a home that a User opened in order to go out or in is closed after passing."
+      "Text": "A door of a home that a User opened in order to go out or in is closed after passing.",
+      "Do": {
+        "Opened": "?d",
+        "Passed": "?d",
+        "Then": "close"
+      }
     },
     {
       "Deontic": "May Not",

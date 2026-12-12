@@ -13,7 +13,7 @@ public sealed class PgmProvider : IAimProvider
     public static readonly string[] Aims =
     [
         "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01",
-        "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01"
+        "1PGM-PLN-V1.0-I01", "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01"
     ];
 
     private readonly AmdStore _store;
@@ -30,6 +30,14 @@ public sealed class PgmProvider : IAimProvider
 
     public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, AIF.SharedStorage.ISharedStorage? storage) => Make(aimName, settings);
 
+    // A-User Control keeps what became of the Process Actions in its Private Storage.
+    public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, AIF.SharedStorage.ISharedStorage? storage, AIF.SharedStorage.ISharedStorage? privateStorage)
+    {
+        var aim = Make(aimName, settings);
+        if (aim is AucAim auc) auc.Records = privateStorage;
+        return aim;
+    }
+
     public PgmAim Make(string aimName, IReadOnlyDictionary<string, string> settings)
     {
         AimPortReader Ports(string name) => AimPortReader.Load(_store, name);
@@ -42,20 +50,22 @@ public sealed class PgmProvider : IAimProvider
             // The Rights of the A-User's User in the M-Instance (a file of the Access: MMM-RGT-V3.0 Rights and the Process Actions they name; a relative path is of the repository)
             "1PGM-AUC-V1.0-I01" => new AucAim(aimName, Ports(aimName))
             {
-                FunctionLevel = Number(AucAim.LevelSetting) ?? 1, Persona = persona,
+                FunctionLevel = Number(AucAim.LevelSetting) ?? 1, Persona = persona, Places = List(AucAim.PlacesSetting) ?? [],
                 Rights = settings.TryGetValue(AucAim.RightsSetting, out var rf) && rf.Length > 0 && System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, rf) is var rff && System.IO.File.Exists(rff)
                     ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(rff)) as System.Text.Json.Nodes.JsonArray : null
             },
             "1PGM-CXT-V1.0-I01" => new CxtAim(aimName, Ports(aimName), _recogniser) { Asd = (AsdAim)Make("1PGM-ASD-V1.0-I01", settings) },
             "1PGM-ASD-V1.0-I01" => new AsdAim(aimName, Ports(aimName)),
             "1PGM-PRC-V1.0-I01" => new PrcAim(aimName, Ports(aimName)) { Items = List(PrcAim.ItemsSetting) ?? ["doors", "window", "table", "lamp"], MLocations = List(PrcAim.MLocationsSetting) ?? [], PersonaBehaviours = behaviours ?? Communicative.Behaviours },
-            "1PGM-BKN-V1.0-I01" => new BknAim(aimName, Ports(aimName), _model ?? OllamaModel.From(settings), persona) { LevelDeclared = Number(BknAim.LevelSetting) ?? 1 },
+            "1PGM-BKN-V1.0-I01" => new BknAim(aimName, Ports(aimName), _model ?? OllamaModel.From(settings), persona) { LevelDeclared = Number(BknAim.LevelSetting) ?? 1, PlansOrders = settings.TryGetValue(BknAim.OrdersSetting, out var po) && po == BknAim.PlanOrders },
             "1PGM-DAC-V1.0-I01" => new DacAim(aimName, Ports(aimName))
             {
                 // The Domain Knowledge of the App (a file; a relative path is of the repository)
                 Knowledge = settings.TryGetValue(DacAim.KnowledgeSetting, out var dk) && dk.Length > 0 && System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, dk) is var dkf && System.IO.File.Exists(dkf)
                     ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(dkf)) as System.Text.Json.Nodes.JsonObject : null
             },
+            "1PGM-PLN-V1.0-I01" => new PlnAim(aimName, Ports(aimName), System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root,
+                settings.TryGetValue(PlnAim.KnowledgeSetting, out var pk) && pk.Length > 0 ? pk : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))),
             "1PGM-USR-V1.0-I01" => new UsrAim(aimName, Ports(aimName)),
             "1PGM-PAL-V1.0-I01" => new PalAim(aimName, Ports(aimName)),
             "1PGM-PSD-V1.0-I01" => new PsdAim(aimName, Ports(aimName)),

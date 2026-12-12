@@ -79,6 +79,48 @@ public sealed class WorkflowInterpreter
         this.say     = say ?? (_ => { });
     }
 
+    // THE PROCESS ACTIONS ASKED FOR BY 'perform' AND NOT YET ANSWERED, by their identifier. Shared with the Workflows run beside this one: the Response of the M-Instance
+    // passes through the stream and deliver lines of whichever Workflow bound them.
+    private System.Collections.Concurrent.ConcurrentDictionary<string, TaskCompletionSource<(bool Done, string Why)>> asked = new(StringComparer.Ordinal);
+    private bool beside;
+
+    private void Answered(string dataType, string json)
+    {
+        if (asked.IsEmpty || !dataType.StartsWith("MMM-PAC", StringComparison.Ordinal)) return;
+        var (id, done, why) = ProcessActionData.StatusOf(json);
+        if (id is not null && done is { } how && asked.TryGetValue(id, out var waiting)) waiting.TrySetResult((how, why));
+    }
+
+    // A WORKFLOW RUN BESIDE THE ONE THAT IS RUNNING, on the Module that one started (PGM-AUA 4.4: a Workflow the Module gives is run beside the standing one). It neither
+    // starts nor stops the Module; what it offers is written at once, since the Module is executing.
+    public async Task RunBesideAsync(Workflow workflow, CancellationToken stop)
+    {
+        var other = new WorkflowInterpreter(north, devices, say) { asked = asked, beside = true, current = workflow };
+        if (workflow.Modules.FirstOrDefault() is not { } module || !running.TryGetValue(module, out var id))
+            throw new InvalidOperationException($"{workflow.Name}: the Module it is written against is not running.");
+        other.running[module] = id;
+        say($"workflow {workflow.Name} beside, over {module}");
+        Verify(workflow, say);
+        await other.WalkAsync(workflow.OnStart, stop);
+    }
+
+    private async Task PerformStepAsync(Step step, CancellationToken stop)
+    {
+        var id = "pa-" + Guid.NewGuid().ToString("N")[..12];
+        var waiting = new TaskCompletionSource<(bool Done, string Why)>(TaskCreationOptions.RunContinuationsAsynchronously);
+        asked[id] = waiting;
+        try
+        {
+            var written = await north.InputWriteAsync(ModuleId, step.Port!.DataType, step.Port.PortNumber, ProcessActionData.Of(step, id, Fill), -1);
+            if (written != AifError.OK) throw new InvalidOperationException($"line {step.Line}: the Module did not take the Process Action ({written}).");
+            say($"[C] perform {step.ProcessAction}");
+            var (done, why) = await waiting.Task.WaitAsync(step.Duration, stop);
+            if (!done) throw new InvalidOperationException($"line {step.Line}: {step.ProcessAction} was not done: {why}.");
+        }
+        catch (TimeoutException) { throw new InvalidOperationException($"line {step.Line}: {step.ProcessAction} got no Response in {step.Duration.TotalSeconds:0} s."); }
+        finally { asked.TryRemove(id, out _); }
+    }
+
     public async Task RunAsync(Workflow workflow, CancellationToken stop)
     {
         current = workflow;
@@ -237,7 +279,10 @@ public sealed class WorkflowInterpreter
                     {
                         await foreach (var (dataType, json) in device.ReadAsync(token))
                             if (into.TryGetValue(dataType, out var port))
+                            {
                                 WriteOutcome(await north.InputWriteAsync(ModuleId, dataType, port.PortNumber, json, -1), token);
+                                Answered(dataType, json);
+                            }
                     }
                     catch (OperationCanceledException) { }
                 }));
@@ -259,7 +304,12 @@ public sealed class WorkflowInterpreter
                                 if (read.Ok && read.Json is null) say($"read of {port.DataType}#{port.PortNumber} was OK and empty");
                                 // Once at its safe state, a device is given nothing more: the
                                 // Module may still be commanding it.
-                                if (read.Ok && read.Json is not null && Volatile.Read(ref safeStopped) == 0) await device.DeliverAsync(port.DataType, read.Json, token);
+                                if (read.Ok && read.Json is not null && Volatile.Read(ref safeStopped) == 0)
+                                {
+                                    // A Process Action the Module gives with a status is its refusal: it is not a Request to the M-Instance.
+                                    if (port.DataType.StartsWith("MMM-PAC", StringComparison.Ordinal) && ProcessActionData.StatusOf(read.Json).Done is not null) Answered(port.DataType, read.Json);
+                                    else await device.DeliverAsync(port.DataType, read.Json, token);
+                                }
                             }
                             catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
                             catch (Exception failed)
@@ -481,12 +531,14 @@ public sealed class WorkflowInterpreter
                     ? step.LiteralIsInstance ? step.Literal.Trim() : Literal(step.Port!.DataType, Fill(step.Literal))
                     : Known(step.Port!.Label, step.Line);
                 // a value the workflow wrote is also the datum of its label, so that a later step can show it ('display Welcome')
-                if (step.Literal is not null && step.Port!.Label.Length > 0) data[step.Port.Label] = (step.Port.DataType, json);
-                Take(step, json);
+                if ((step.Literal is not null || step.FromDevice) && step.Port!.Label.Length > 0) data[step.Port.Label] = (step.Port.DataType, json);
+                if (beside) WriteOutcome(await north.InputWriteAsync(ModuleId, step.Port!.DataType, step.Port.PortNumber, json, -1), stop);
+                else Take(step, json);
                 break;
             }
 
             case StepKind.Give: await GiveAsync(step, stop); break;
+            case StepKind.Perform: await PerformStepAsync(step, stop); break;
 
             // THE STATUS OF THE MODULE'S AIMS, as text a workflow can branch on:
             // one line per AIM - its name, ALIVE, DEGRADED or DEAD, why, and what

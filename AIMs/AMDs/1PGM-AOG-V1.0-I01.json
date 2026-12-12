@@ -32,6 +32,17 @@
       "Name": "Actions",
       "Direction": "Input",
       "DataType": "MMM-ACT-V2.2",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "ActionsFromPlanning",
+      "Direction": "Input",
+      "DataType": "MMM-ACT-V2.2",
+      "PortNumber": 2,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,

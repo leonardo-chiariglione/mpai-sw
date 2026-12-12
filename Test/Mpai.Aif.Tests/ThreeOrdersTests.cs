@@ -20,7 +20,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
     private const string Third = "ring the bell, wait for the door to open, and if you are asked, tell your identity";
 
     // Stands in for the language model where only the running of the workflows is tested.
-    private sealed class Translator : ILanguageModel
+    internal sealed class Translator : ILanguageModel
     {
         public Task<string> AnswerAsync(string system, string user, JsonObject schema)
         {
@@ -36,7 +36,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         }
     }
 
-    private sealed class Home : IAsyncDisposable
+    internal sealed class Home : IAsyncDisposable
     {
         public MInstance M = null!;
         private WebApplication app = null!;
@@ -144,17 +144,27 @@ public class ThreeOrdersTests(ITestOutputHelper output)
     private async Task<bool> RunAsync(ILanguageModel model, bool doorOpen, bool leoOutside, bool annaInHall)
     {
         await using var home = await Home.OpenAsync(model, doorOpen, leoOutside, annaInHall);
-        await home.LeoAgent.CommandAsync(First);
-        var one = await Until(home.LeoAgent, 0, t => t is "I am outside, in front of the front door." or "I am already in front of the front door, outside.", 90);
+        // each order is said back and runs when its human says yes (PGM-AUA 4.4)
+        async Task<bool> Order(AUserAgent a, string order)
+        {
+            var from = a.Since(0).Count;
+            await a.CommandAsync(order);
+            if (!await Until(a, from, t => t.EndsWith("Shall I?", StringComparison.Ordinal), 90)) return false;
+            await a.CommandAsync("yes");
+            return true;
+        }
+        var one = await Order(home.LeoAgent, First);
+        for (var i = 0; one && i < 360 && home.Where(Leo) != Step; i++) await Task.Delay(250);
+        one &= home.Where(Leo) == Step;
         await Task.Delay(9000);                                   // the door is closed behind, and the A-User is free again
-        await home.AnnaAgent.CommandAsync(Second);
+        one &= await Order(home.AnnaAgent, Second);
         await Task.Delay(2000);
-        await home.LeoAgent.CommandAsync(Third);
-        var three = await Until(home.AnnaAgent, 0, t => t.StartsWith("The visitor is", StringComparison.Ordinal), 150);
+        one &= await Order(home.LeoAgent, Third);
+        var three = await Until(home.AnnaAgent, 0, t => t.Contains("The visitor says:", StringComparison.Ordinal), 150);
         await Task.Delay(3000);
         var said = Conversation(home).ToList();
         var failed = said.Any(l => l.Contains("I could not") || l.Contains("I do not know") || l.Contains("Nobody opened") || l.Contains("I heard no answer") || l.Contains("I cannot"));
-        var right = one && three && !failed && said.Any(l => l == "Anna: The visitor is Leo.") && home.Where(Leo) == Step && home.DoorIsOpen;
+        var right = one && three && !failed && said.Any(l => l.StartsWith("Anna: Message to", StringComparison.Ordinal) && l.Contains("I am Leo", StringComparison.Ordinal)) && home.Where(Leo) == Step && home.DoorIsOpen;
         output.WriteLine($"=== door {(doorOpen ? "open" : "closed")}, Leo {(leoOutside ? "outside" : "in the living room")}, Anna {(annaInHall ? "in the hall" : "in the living room")}: {(right ? "RIGHT" : "WRONG")}  (Leo ends at {home.Where(Leo)}, door {(home.DoorIsOpen ? "open" : "closed")})");
         foreach (var l in said) output.WriteLine("    " + l);
         return right;
@@ -167,7 +177,11 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         foreach (var doorOpen in new[] { false, true })
             foreach (var leoOutside in new[] { false, true })
                 foreach (var annaInHall in new[] { false, true })
+                {
+                    // THREE_ORDERS_ONE=1 runs the first starting state only, for a quick check
                     if (!await RunAsync(new Translator(), doorOpen, leoOutside, annaInHall)) wrong++;
+                    if (Environment.GetEnvironmentVariable("THREE_ORDERS_ONE") is not null) { Assert.Equal(0, wrong); return; }
+                }
         output.WriteLine($"{8 - wrong} of 8 right");
         Assert.Equal(0, wrong);
     }
@@ -200,7 +214,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         var right = 0;
         foreach (var (said, wanted) in cases)
         {
-            var got = await home.AnnaAgent.StepsOfAsync(said) is { } s ? $"{(s.OnBell ? "bell" : "now")} {string.Join(",", s.Steps)}" : "other";
+            var got = await Mpai.Pgm.OrderGoal.Of(model, said, default) is { } s ? $"{(s.OnBell ? "bell" : "now")} {string.Join(",", s.Asked)}" : "other";
             if (got == wanted) right++;
             output.WriteLine($"{(got == wanted ? "right" : "WRONG")}  \"{said}\" -> {got}");
         }

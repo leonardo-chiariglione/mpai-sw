@@ -1,0 +1,99 @@
+{
+  "Draft": true,
+  "Facts": [],
+  "Derived": [
+    {
+      "Fact": [
+        "hears",
+        "?o",
+        "?x"
+      ],
+      "From": [
+        [
+          "at",
+          "?o",
+          "?l"
+        ],
+        [
+          "at",
+          "?x",
+          "?l"
+        ]
+      ]
+    },
+    {
+      "Fact": [
+        "hears",
+        "?o",
+        "?x"
+      ],
+      "From": [
+        [
+          "at",
+          "?o",
+          "?l"
+        ],
+        [
+          "at",
+          "?x",
+          "?m"
+        ],
+        [
+          "connects",
+          "?d",
+          "?l",
+          "?m"
+        ],
+        [
+          "open",
+          "?d"
+        ]
+      ]
+    }
+  ],
+  "Relations": {
+    "inside": [
+      [
+        "at",
+        "?s",
+        "?l"
+      ],
+      [
+        "inside",
+        "?l",
+        "?o"
+      ]
+    ],
+    "outsideOf": [
+      [
+        "at",
+        "?s",
+        "?l"
+      ],
+      [
+        "outsideOf",
+        "?l",
+        "?o"
+      ]
+    ],
+    "inFrontOf": [
+      [
+        "at",
+        "?s",
+        "?l"
+      ],
+      [
+        "inFrontOf",
+        "?l",
+        "?o"
+      ]
+    ],
+    "openState": [
+      [
+        "open",
+        "?s"
+      ]
+    ]
+  },
+  "Note": "How the facts of the State follow from one another. The places themselves are not here: they are the Domain's, and come with the State."
+}

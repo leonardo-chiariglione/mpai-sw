@@ -17,7 +17,7 @@ internal sealed class PgmRig
 
     public static readonly string[] SliceAims =
     [
-        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", Pdx
+        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1PGM-PLN-V1.0-I01", Pdx
     ];
 
     // ---- the schemas, by Header -----------------------------------------------------------------------------------------------------------------
@@ -77,6 +77,8 @@ internal sealed class PgmRig
         Store.Scan();
         var provider = new PgmProvider(Store, model, recogniser);
         settings ??= new Dictionary<string, string>();
+        // PGM_ORDERS_PLAN=1: the orders go through Planning (Bkn.Orders=Plan), to try the door App on the path of the MMM A-User.
+        if (Environment.GetEnvironmentVariable("PGM_ORDERS_PLAN") == "1") settings = new Dictionary<string, string>(settings) { [BknAim.OrdersSetting] = BknAim.PlanOrders };
         foreach (var aim in SliceAims)
         {
             Readers[aim] = AimPortReader.Load(Store, aim);

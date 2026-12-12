@@ -29,12 +29,12 @@
         {
           "Subject": "Leo",
           "Relation": "https://ontologies.mpai.community/MMM4/V3.0/draft#outsideOf",
-          "Object": "Apartment"
+          "Object": "?home"
         },
         {
           "Subject": "Leo",
           "Relation": "https://ontologies.mpai.community/MMM4/V3.0/draft#inFrontOf",
-          "Object": "Apt-FrontDoor"
+          "Object": "?frontDoor"
         }
       ],
       "Maintain": true

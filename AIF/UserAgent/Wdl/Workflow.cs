@@ -53,6 +53,7 @@ public enum StepKind
     Stream,           // stream L (T:n) from record "R" [at x2] - a record played to a boundary Port
                       //   or from device "D" - what a device produces, to a boundary Port
     Deliver,          // deliver L (T:n) to device "D" - what a boundary Port gives, to a device
+    Perform,          // perform (T:n) <Process Action> [<Complement> "<value>"]... [for <n>s] - asks the Module for a Process Action of MMM-TEC
     Loop,             // loop until Stop:
     Branch            // branch on V { ... } else { ... }
 }
@@ -100,6 +101,11 @@ public sealed class Step
     public IReadOnlyList<Step> Alternatives { get; init; } = Array.Empty<Step>();
     public int      Line          { get; init; }   // so a message can name the place
 
+    // A PROCESS ACTION THE STEP ASKS THE MODULE FOR (Perform): its name in MMM-TEC and its Complements, in the order written. The step does not act on the M-Instance:
+    // the Module agrees or refuses.
+    public string?  ProcessAction { get; init; }
+    public IReadOnlyList<Complement> Complements { get; init; } = Array.Empty<Complement>();
+
     // MEANWHILE (N-78, 2026-12-06): 'meanwhile prompt "..."', 'meanwhile display L', 'meanwhile present L'. The step begins and the NEXT step
     // begins at once, without waiting for it; it completes before the step after the next begins (or before the block ends). So words are
     // said while the Module works: 'meanwhile prompt "Wait while ..."' followed by 'ask L (T)'. Only the User Agent's renderings may be
@@ -122,4 +128,16 @@ public sealed class Workflow
     public IReadOnlyList<Step>   OnStart    { get; init; } = Array.Empty<Step>();
     public IReadOnlyList<Step>   OnStop     { get; init; } = Array.Empty<Step>();
     public IReadOnlyList<Step>   OnDegraded { get; init; } = Array.Empty<Step>();
+
+    // THE RIGHTS THE STEPS REQUIRE ('needs'): the Process Actions the Workflow asks for, and the Items they are asked on. Every 'perform' is covered by one of them.
+    public IReadOnlyList<Need>   Needs      { get; init; } = Array.Empty<Need>();
+}
+
+// A Complement of a Process Action: Nil, To, From, At or With, and its value.
+public sealed record Complement(string Kind, string Value);
+
+// One Right a Workflow requires: a Process Action, on an Item or M-Location when one is named (null: on any).
+public sealed record Need(string ProcessAction, string? Item)
+{
+    public override string ToString() => Item is null ? ProcessAction : ProcessAction + " \"" + Item + "\"";
 }

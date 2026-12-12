@@ -42,6 +42,7 @@ public sealed class BknAim : PgmAim
     {
         _model = model; _persona = persona;
         _request = In(Auc.Bkn); _prompt = In("PGM-PCP-V1.0"); _prcIn = In("PGM-KPR-V1.0"); _dacIn = In("PGM-KDA-V1.0"); _usrIn = In("PGM-KUS-V1.0"); _palIn = In("PGM-KPA-V1.0");
+        _plnIn = In("PGM-KPL-V1.0"); _plnOut = Out("PGM-KPL-V1.0");
         _final = Out("PGM-FRS-V1.0"); _response = Out(Auc.Bkn); _prcOut = Out("PGM-KPR-V1.0"); _dacOut = Out("PGM-KDA-V1.0"); _usrOut = Out("PGM-KUS-V1.0"); _palOut = Out("PGM-KPA-V1.0");
     }
 
@@ -49,6 +50,7 @@ public sealed class BknAim : PgmAim
     {
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq)) _pendingRequest = rq;
         if (Read(message, _prompt) is { } pcp) _pendingPrompt = pcp;
+        Read(message, _plnIn);          // Planning's answer to Basic Knowledge: the Workflow itself goes to A-User Control
         foreach (var (key, header) in new[] { (_prcIn, "PGM-KPR-V1.0"), (_dacIn, "PGM-KDA-V1.0"), (_usrIn, "PGM-KUS-V1.0"), (_palIn, "PGM-KPA-V1.0") })
             if (Read(message, key) is { } a && (string?)a["Mode"] == "RS") _answers[header] = a;
 
@@ -82,6 +84,26 @@ public sealed class BknAim : PgmAim
             outputs.Add((_response, rs));
             return Give(message, outputs);
         }
+        // WHAT A STEP OF A WORKFLOW SAYS: given as the Final Response, for A-User Formation to form the speech.
+        if (_pendingRequest is { } toForm && (toForm["Goal"]?["Constraints"] as JsonArray)?.Select(x => (string?)x)
+                .FirstOrDefault(c => c?.StartsWith(AucAim.Say, StringComparison.Ordinal) == true) is { } line2)
+        {
+            _pendingRequest = null;
+            outputs.AddRange(Spoken(toForm, line2[AucAim.Say.Length..]));
+            return Give(message, outputs);
+        }
+        // THE WORKFLOW OF AN ORDER, said to the H-User: what the A-User will do, that it does it or does not, or why it cannot.
+        if (_pendingRequest is { } about && (about["Goal"]?["Constraints"] as JsonArray)?.Select(x => (string?)x)
+                .FirstOrDefault(c => c?.StartsWith("Workflow: ", StringComparison.Ordinal) == true) is { } what && _order is { } order)
+        {
+            _pendingRequest = null;
+            var words = what == AucAim.WorkflowReady ? OrderGoal.ReadBack(order)
+                      : what == AucAim.WorkflowAccepted ? "All right."
+                      : what == AucAim.WorkflowRefused ? "All right, I will not."
+                      : "I cannot do that: " + what[AucAim.WorkflowNone.Length..] + ".";
+            outputs.AddRange(Spoken(about, words));
+            return Give(message, outputs);
+        }
         // Somebody else said something to the A-User (OthersSpeech).
         if (_pendingRequest is { } heardRequest && (heardRequest["Goal"]?["Constraints"] as JsonArray)?.Select(x => (string?)x)
                 .FirstOrDefault(c => c?.StartsWith(OthersSpeech.SaidBy, StringComparison.Ordinal) == true) is { } line)
@@ -94,6 +116,21 @@ public sealed class BknAim : PgmAim
         {
             _pendingRequest = null;
             outputs.AddRange(await Conclude(cont, _lastPrompt));
+            return Give(message, outputs);
+        }
+        // TRANSLATION (PGM-AUA 4.4): an order made of steps Planning knows is a Goal, given to Planning; A-User Control is told that it is to be planned.
+        if (PlansOrders && !_consulting && _pendingRequest is { } fresh && _pendingPrompt is { } asked && (string?)fresh["Exchange"]?["Phase"] == "new"
+            && await OrderGoal.Of(_model, (string?)asked["Prompt"] ?? "", Session.Of(fresh)) is { } found)
+        {
+            _order = found;
+            _dialog = (string?)asked["DialogID"] ?? Auc.IdOf(fresh);
+            _pendingRequest = null; _pendingPrompt = null; _lastPrompt = asked;
+            var goal = Knowledge.Query("PGM-KPL-V1.0", Session.Of(fresh), _dialog, 0); goal["Kind"] = "plan"; goal["Goal"] = found.Goal;
+            outputs.Add((_plnOut, goal));
+            var planning = Auc.Make(Auc.Bkn, Auc.Response, Session.Of(fresh), Auc.IdOf(fresh));
+            planning["DeliberationState"] = "deliberating";
+            planning["GoalUnderstood"] = new JsonObject { ["Objective"] = (string?)asked["Prompt"] ?? "", ["Constraints"] = new JsonArray((JsonNode)AucAim.Plan) };
+            outputs.Add((_response, planning));
             return Give(message, outputs);
         }
         // Turn 1: the request and the prompt are here - ask the four partners.
@@ -123,6 +160,28 @@ public sealed class BknAim : PgmAim
         return Give(message, outputs);
     }
 
+
+    private OrderGoal.Order? _order;       // the order being planned, or planned last
+    private readonly string _plnIn, _plnOut;
+
+    // Words of the A-User to its H-User, with nothing to do: a Final Response and the Response that concludes the Request.
+    private List<(string, JsonNode?)> Spoken(JsonObject request, string words)
+    {
+        var session = Session.Of(request);
+        var fr = new JsonObject { ["Header"] = "PGM-FRS-V1.0" };
+        session.Stamp(fr);
+        fr["FinalResponseID"] = NewId("frs");
+        fr["FinalResponseTime"] = Time();
+        fr["AUCBKNRequestID"] = Auc.IdOf(request);
+        fr["DialogID"] = _dialog;
+        fr["Text"] = Text(words);
+        var rs = Auc.Make(Auc.Bkn, Auc.Response, session, Auc.IdOf(request));
+        rs["Outcome"] = "achieved";
+        rs["DeliberationState"] = "concluded";
+        rs["Conclusion"] = new JsonObject { ["Headline"] = words, ["FinalResponseID"] = (string)fr["FinalResponseID"]! };
+        rs["ActionsOutcome"] = new JsonObject { ["Outcome"] = "not_requested", ["StepCount"] = 0 };
+        return [(_final, fr), (_response, rs)];
+    }
 
     private string? _asker;      // somebody whose request was reported to the human, and waits for the answer
     private int _answered;       // how many times others were answered since the human's last command: two A-Users do not talk for ever
@@ -231,6 +290,9 @@ public sealed class BknAim : PgmAim
 
     // The highest Level this Basic Knowledge produces (a setting of the implementation, Bkn.Level; 1 by default, as M3308 3.6 proposes for the models of the reference software).
     public const string LevelSetting = "Bkn.Level";
+    // Orders become Goals for Planning (setting Bkn.Orders = "Plan"): where Domain Access gives the State Planning reads.
+    public const string OrdersSetting = "Bkn.Orders", PlanOrders = "Plan";
+    public bool PlansOrders { get; init; }
     public int LevelDeclared { get; init; } = 1;
 
     // WHAT THE WORDS OF A COMMAND ASK FOR (English). A negated request ("do not open the door", "don't play") is taken out before the words are read.

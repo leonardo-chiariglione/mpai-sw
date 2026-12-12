@@ -1,7 +1,6 @@
 using System.Collections.Concurrent;
 using System.Text.Json.Nodes;
 using AIF.Controller;
-using AIF.Store;
 using Mpai.Aif.Api;
 using Mpai.Core;
 using Mpai.Core.OSD;
@@ -22,12 +21,6 @@ namespace Mpai.Mmm.Server;
 public sealed partial class AUserAgent
 {
     public const string Module = "1PGM-ATU-V1.0-I01";
-    private static readonly string[] ModuleAims =
-    [
-        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01",
-        "1PAF-PDX-V1.6-I01", Module, "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01"
-    ];
-
     public string User { get; }
     public string Persona { get; }
     private readonly MInstance m;
@@ -46,7 +39,7 @@ public sealed partial class AUserAgent
     private readonly ConcurrentDictionary<string, JsonObject> avatars = new(StringComparer.Ordinal);
     private readonly HashSet<string> heard = new(StringComparer.Ordinal);
     private readonly CancellationTokenSource stop = new();
-    private Provider? provider;
+    private AUserModule? module;
 
     // WHAT THE HUMAN IS TOLD: the A-User's words and how its commands go, numbered, for the page (it asks for those after the last it has).
     // Seq is the order of what is said among all the A-Users: the page, which asks each A-User separately, shows the lines in that order (2026-12-08).
@@ -104,24 +97,10 @@ public sealed partial class AUserAgent
         command = new(); hearing = new(); seeing = new(); room = new();
         Interlocked.Exchange(ref thinking, 0);
         var folder = Path.Combine(Path.GetTempPath(), "mmm-a-user", mine == 1 ? $"{User}-{Environment.ProcessId}" : $"{User}-{Environment.ProcessId}-{mine}");
-        Directory.CreateDirectory(folder);
-        foreach (var aim in ModuleAims) File.Copy(Path.Combine(repo, "AIMs", "AMDs", aim + ".json"), Path.Combine(folder, aim + ".json"), overwrite: true);
         // ITS DOMAIN KNOWLEDGE AND ITS RIGHTS (2026-12-01, "My MMM Life"), written from the world: the places and the doors by their names, and the sounds it may make - the bell and a
         // knock - so that "ring the bell" is a Process Action it can do (an MM-Add of the bell's sound); the Process Actions it may perform: walk its Persona, change a door, add a sound.
-        // (in a folder of their own: the Controller reads each .json of its folder as an AIM Metadata)
-        var data = Directory.CreateDirectory(Path.Combine(folder, "data")).FullName;
-        var knowledge = Path.Combine(data, "domain-knowledge.json"); File.WriteAllText(knowledge, KnowledgeOf().ToJsonString());
-        var rights = Path.Combine(data, "rights.json"); File.WriteAllText(rights, RightsOf().ToJsonString());
-        var settings = new JsonObject
-        {
-            ["1PGM-PRC-V1.0-I01"] = new JsonObject { [PrcAim.ItemsSetting] = doors.Count > 0 ? string.Join(",", doors.Keys) : " ", [PrcAim.MLocationsSetting] = string.Join(",", places.Keys) },
-            ["1PGM-BKN-V1.0-I01"] = new JsonObject { [BknAim.PersonaSetting] = Persona, [BknAim.LevelSetting] = "1" },
-            ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.KnowledgeSetting] = knowledge },
-            ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = Persona, [AucAim.RightsSetting] = rights },
-            ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = Persona, [BknAim.PersonaSetting] = Persona }
-        };
-        File.WriteAllText(Path.Combine(folder, "settings.json"), settings.ToJsonString());
-        api = new ControllerApi(folder, Path.Combine(folder, "settings.json"), store => provider = new Provider(store, new Counted(model, this, mine), voice));
+        module = new AUserModule(repo, folder, Persona, doors.Keys, places.Keys, places.Values.Concat(places.Values.Select(v => v + "-Doorstep")).Distinct(), KnowledgeOf(), RightsOf(), new Counted(model, this, mine), voice) { State = DomainState };
+        api = module.Api;
 
         // THE WORKFLOW asks the Controller to start the Module, binds the devices and says that the A-User is ready; it runs until the A-User is no more.
         Workflow workflow;
@@ -134,8 +113,10 @@ public sealed partial class AUserAgent
             .RegisterDevice("Response", new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Doing",    new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Avatar",   new HostDevice { OnDeliver = Delivered })
+            .RegisterDevice("Plan",     new HostDevice { OnDeliver = Delivered })
             // the prompts of the workflow: said on the human's panel; the first says the A-User is ready
             .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var words)) { Say("A-User", words); var first = !Ready; Ready = true; if (first) _ = Task.Run(RememberAsync); } return Task.CompletedTask; });
+        RegisterEvents(devices);
         interpreter = new WorkflowInterpreter(api.Async(), devices, line => Console.WriteLine($"A-User {User} [workflow] {line}"));
         var run = interpreter;
         _ = Task.Run(async () =>
@@ -150,16 +131,6 @@ public sealed partial class AUserAgent
 
     // The A-User is no more: its workflow ends, and its On Stop asks the Controller to stop the Module.
     public void Stop() { if (Lessons is not null) Lessons.Changed -= Teach; stop.Cancel(); }
-
-    // The Module's provider: the PGM-AUA AIMs, with the language model, the voice, and PAF-PDX.
-    private sealed class Provider(AmdStore store, ILanguageModel model, ISpeechSynthesiser voice) : IAimProvider
-    {
-        private readonly PgmProvider pgm = new(store, model, null, voice);
-        public readonly ConcurrentDictionary<string, IAimProcessor> Made = new();
-        public bool CanCreate(string aimName) => pgm.CanCreate(aimName) || aimName == "1PAF-PDX-V1.6-I01";
-        public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, AIF.SharedStorage.ISharedStorage? storage) =>
-            Made[aimName] = aimName == "1PAF-PDX-V1.6-I01" ? new Mpai.Paf.Pdx.PdxAimProcessor(aimName, AimPortReader.Load(store, aimName)) : pgm.Make(aimName, settings);
-    }
 
     // What the User Agent gives the Module goes to the device the workflow streams it from: the command and its words to Command, a sound heard to Hearing, a Response of the
     // M-Instance to Room. The interpreter writes them to the Module's Ports in the order each device produced them.
@@ -182,6 +153,8 @@ public sealed partial class AUserAgent
         // ONE ORDER AT A TIME (2026-12-08: an order given while the last was being worked out replaced it, and the actions of both came out mixed). While the A-User is at work the
         // next order waits; "stop" drops what is in hand and what waits.
         if (System.Text.RegularExpressions.Regex.IsMatch(text, @"^(?:please )?(?:stop|stop it|cancel|cancel that)[.!]*$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { await StopOrderAsync(); return; }
+        // the yes or no to what the A-User said it would do does not wait behind the order it answers
+        if (OrderGoal.Answer(text) is not null && !pumping) { await GiveAsync(text); return; }
         lock (orders)
         {
             if (pumping || !Idle) { orders.Enqueue(text); Say("A-User", "I am still on your last order; this one comes next."); Pump(); return; }
@@ -202,7 +175,6 @@ public sealed partial class AUserAgent
             return;
         }
         if (ForLater(text)) Keep(text);
-        if (await RunOrderAsync(text)) return;          // an order made of the known steps is run as its workflow (OrderWorkflow.cs)
         await GiveAsync(text);
     }
 
@@ -317,8 +289,7 @@ public sealed partial class AUserAgent
     // What its human has taught it, given again when something is accepted or withdrawn: Domain Access has it from then on.
     private void Teach(string human)
     {
-        if (human != Human || provider?.Made.GetValueOrDefault("1PGM-DAC-V1.0-I01") is not DacAim dac) return;
-        dac.Knowledge = KnowledgeOf();
+        if (human == Human) module?.Learned(KnowledgeOf);
     }
 
     // The order, given to the Module.
@@ -336,9 +307,9 @@ public sealed partial class AUserAgent
             ["HumanCommandID"] = $"hc-{++commands}", ["HumanCommandTime"] = PgmAim.Time(), ["CommandType"] = "instruct", ["CommandIntent"] = text
         };
         // WHERE IT IS (2026-12-08): the position of its Persona, given before the command, and the geometry as it is now (doors open or closed) to Domain Access.
+        module?.Prepare(m.InfoOf(User)?["X"] is not null ? GeometryOf : null);
         if (m.InfoOf(User) is { } info && info["X"] is not null)
         {
-            if (provider?.Made.GetValueOrDefault("1PGM-DAC-V1.0-I01") is DacAim dac) dac.Geometry = GeometryOf();
             var at = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"At: {(double)info["X"]!} {(double)info["Y"]!}");
             await WriteAsync("OSD-BVO-V1.5", new JsonObject { ["Header"] = "OSD-BVO-V1.5", ["BasicVisualObjectID"] = $"at-{User}-{++made}", ["DescrMetadata"] = at });
             await Task.Delay(300);
@@ -650,14 +621,16 @@ public sealed partial class AUserAgent
             case "MMM-PAC-V2.2":
                 await PerformAsync(data);
                 break;
+            case "PGM-WKF-V1.0":
+                RunPlan(data);
+                break;
             case "PAF-PAV-V1.6":
                 avatars[(string?)data["PortableAvatarID"] ?? ""] = data;
                 // what it says: the words A-User Formation formed (its report), with the speech of the Portable Avatar for the human's page
-                if (data["SPOOrSPOID"] is not null && (provider?.Made.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault() is { } formed
-                    && formed.IndexOf("speech \"", StringComparison.Ordinal) is var q and >= 0 && formed.IndexOf('"', q + 8) is var e and > 0)
+                if (data["SPOOrSPOID"] is not null && module?.SpokenWords is { } formed)
                 {
-                    Say("A-User", formed[(q + 8)..e], (string?)data["PortableAvatarID"]);
-                    await AloudAsync(formed[(q + 8)..e], data);
+                    Say("A-User", formed, (string?)data["PortableAvatarID"]);
+                    await AloudAsync(formed, data);
                 }
                 break;
         }
@@ -732,8 +705,7 @@ public sealed partial class AUserAgent
                 var speech = with.OfType<JsonObject>().FirstOrDefault(w => (string?)w["Header"] == "OSD-BSO-V1.5");
                 var uloc = Of("AtItem") ?? $"ULoc-{m.HumanOf(User) ?? User}";
                 r = await me.PerformAsync("MU-Actuate", Uc2.C(Of("NilItem"), at: uloc, with: speech is null ? [] : [speech.DeepClone()]));
-                var told = (provider?.Made.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault(t => t.Contains("words to the human")) is { } tr
-                           && tr.IndexOf('"') is var t1 and >= 0 && tr.IndexOf('"', t1 + 1) is var t2 and > 0 ? tr[(t1 + 1)..t2] : null;
+                var told = module?.WordsToHuman;
                 if (r.Http is >= 200 and < 300) { if (told is not null) Say("A-User", told); }
                 else Say("A-User", $"I could not tell you{(told is null ? "" : $" \"{told}\"")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;
@@ -741,6 +713,7 @@ public sealed partial class AUserAgent
             case "MM-Send":
                 var message = with.OfType<JsonObject>().FirstOrDefault(w => (string?)w["Header"] == "MMM-MSG-V3.0");
                 var toName = Of("ToItem") ?? "";
+                // (WORDS TO SOMEBODY AT A PLACE are speech: A-User Control directs A-User Formation to form it, and it comes as a Portable Avatar. Only words to the H-User are a Message.)
                 var recipient = m.HumanProcessOf(User) ?? (toName.StartsWith("ULoc-", StringComparison.Ordinal) ? toName["ULoc-".Length..] : toName);
                 r = await me.PerformAsync("MM-Send", Uc2.C(Of("NilItem"), to: recipient, with: message is null ? [] : [message.DeepClone()]));
                 var sentWords = Taxis.TextOf(message);

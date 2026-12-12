@@ -36,13 +36,15 @@
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
-      "IsRemote": false
+      "IsRemote": false,
+      "PortNumber": 1
     },
     {
-      "Name": "PortableAvatar",
+      "Name": "ProcessActionsAsked",
       "Direction": "Input",
-      "DataType": "PAF-PAV-V1.6",
       "IsOptional": true,
+      "DataType": "MMM-PAT-V2.2",
+      "PortNumber": 2,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -128,14 +130,6 @@
       "IsRemote": false
     },
     {
-      "Name": "PortableAvatar",
-      "Direction": "Output",
-      "DataType": "PAF-PAV-V1.6",
-      "Technology": "Software",
-      "Protocol": "",
-      "IsRemote": false
-    },
-    {
       "Name": "ProcessActionRequest",
       "Direction": "Output",
       "DataType": "MMM-PAC-V2.2",
@@ -211,6 +205,40 @@
       "Name": "AUCAUSRequest",
       "Direction": "Output",
       "DataType": "PGM-UCS-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Event",
+      "Direction": "Input",
+      "DataType": "MMM-EVT-V3.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCPLNResponse",
+      "Direction": "Input",
+      "DataType": "PGM-UCN-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Workflow",
+      "Direction": "Output",
+      "DataType": "PGM-WKF-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCPLNRequest",
+      "Direction": "Output",
+      "DataType": "PGM-UCN-V1.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false

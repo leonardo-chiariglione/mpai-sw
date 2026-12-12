@@ -49,7 +49,11 @@
         "InsRights: no Right to be at the destination",
         "a closed door is on the way"
       ],
-      "Basis": "MMM V3.0 definition; Rights and doors as the reference software enforces them"
+      "Basis": "MMM V3.0 definition; Rights and doors as the reference software enforces them",
+      "Right": "MM-Animate \"?to\"",
+      "WDL": [
+        "perform (MMM-PAT-V2.2) MM-Animate At \"?to\""
+      ]
     },
     {
       "Name": "open",
@@ -94,7 +98,11 @@
         "LocOOR: farther than 2.5 m from the door",
         "InsRights"
       ],
-      "Basis": "Item Property OpenState; reference software"
+      "Basis": "Item Property OpenState; reference software",
+      "Right": "Property Change \"?d\"",
+      "WDL": [
+        "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Open\""
+      ]
     },
     {
       "Name": "close",
@@ -136,7 +144,11 @@
         "LocOOR",
         "InsRights"
       ],
-      "Basis": "as open"
+      "Basis": "as open",
+      "Right": "Property Change \"?d\"",
+      "WDL": [
+        "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Closed\""
+      ]
     },
     {
       "Name": "ring",
@@ -174,7 +186,11 @@
       "Fails": [
         "InsRights"
       ],
-      "Basis": "reference software: MM-Add of an Audio Object. To check: perceptibility without MM-Enable"
+      "Basis": "reference software: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
+      "Right": "MM-Add \"?home\"",
+      "WDL": [
+        "perform (MMM-PAT-V2.2) MM-Add Nil \"Bell\" At \"?home\""
+      ]
     },
     {
       "Name": "ask-identity",
@@ -213,7 +229,54 @@
         "InsRights",
         "nobody hears"
       ],
-      "Basis": "speech as the reference software does it: MM-Add of an Audio Object. To check: perceptibility without MM-Enable"
+      "Basis": "speech as the reference software does it: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
+      "Right": "MM-Send \"?l\"",
+      "WDL": [
+        "perform (MMM-PAT-V2.2) MM-Send Nil \"Who are you?\" To \"?l\""
+      ]
+    },
+    {
+      "Name": "greet",
+      "Action": "MM-Add",
+      "Performer": "?a",
+      "Parameters": [
+        "?l",
+        "?o"
+      ],
+      "Needs": [
+        [
+          "at",
+          "?a",
+          "?l"
+        ],
+        [
+          "mayAdd",
+          "?a",
+          "?l"
+        ],
+        [
+          "hears",
+          "?o",
+          "?a"
+        ]
+      ],
+      "Adds": [
+        [
+          "greeted",
+          "?a",
+          "?o"
+        ]
+      ],
+      "Removes": [],
+      "Fails": [
+        "InsRights",
+        "nobody hears"
+      ],
+      "Basis": "a greeting said to somebody who hears it (speech as for ask-identity); the words are those the order gave (?words)",
+      "Right": "MM-Send \"?l\"",
+      "WDL": [
+        "perform (MMM-PAT-V2.2) MM-Send Nil \"?words\" To \"?l\""
+      ]
     },
     {
       "Name": "say-identity",
@@ -258,7 +321,11 @@
         "InsRights",
         "nobody hears"
       ],
-      "Basis": "as ask-identity"
+      "Basis": "as ask-identity",
+      "Right": "MM-Send \"?l\"",
+      "WDL": [
+        "perform (MMM-PAT-V2.2) MM-Send Nil \"I am ?name.\" To \"?l\""
+      ]
     },
     {
       "Name": "interpret",
@@ -286,7 +353,8 @@
       "Fails": [
         "the element asked for is not found"
       ],
-      "Basis": "InterpretPA V3.0; the reference software does not carry it out"
+      "Basis": "InterpretPA V3.0; the reference software does not carry it out",
+      "WDL": []
     },
     {
       "Name": "tell",
@@ -321,7 +389,11 @@
       "Fails": [
         "the receiving Process does not exist"
       ],
-      "Basis": "MMM V3.0 definition"
+      "Basis": "MMM V3.0 definition",
+      "Right": "MM-Send \"?h\"",
+      "WDL": [
+        "perform (MMM-PAT-V2.2) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\""
+      ]
     }
   ]
 }

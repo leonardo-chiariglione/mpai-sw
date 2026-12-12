@@ -59,6 +59,19 @@ public sealed class WorkflowReader
         new(@"^(?<label>[A-Za-z_][\w]*)\s*\(\s*(?<type>[^):]+?)\s*(?::\s*(?<pn>\d+)\s*)?\)\s*(?:=\s*(?<lit>.*))?$",
             RegexOptions.Compiled);
 
+    // THE PROCESS ACTIONS OF MPAI-MMM TECHNOLOGIES, the closed list 'perform' and 'needs' name.
+    private const string ProcessActionNames =
+        "Authenticate|Author|Convert|Discover|Execute|Hide|Identify|Interpret|License|MM-Add|MM-Animate|MM-Capture|MM-Move|MM-Send|MU-Actuate|MU-Add|MU-Animate|MU-Move|MU-Send|"
+        + "Modify|Post|Property Change|Register|Resolve|Rights Change|Transact|UM-Actuate|UM-Capture|UM-Send|Validate";
+
+    private static readonly Regex PerformLine = new(
+        @"^\(\s*(?<type>[^):]+?)\s*(?::\s*(?<pn>\d+)\s*)?\)\s+(?<pa>" + ProcessActionNames + @")(?<complements>(\s+(Nil|To|From|At|With)\s+""[^""]*"")*)(\s+for\s+(?<s>\d+)s)?$",
+        RegexOptions.Compiled);
+
+    private static readonly Regex ComplementPart = new(@"(?<kind>Nil|To|From|At|With)\s+""(?<value>[^""]*)""", RegexOptions.Compiled);
+
+    private static readonly Regex NeedPart = new(@"^(?<pa>" + ProcessActionNames + @")(\s+""(?<item>[^""]+)"")?$", RegexOptions.Compiled);
+
     public Workflow Read(string text)
     {
         var lines = Normalise(text);
@@ -78,10 +91,26 @@ public sealed class WorkflowReader
         var onDegraded = new List<Step>();
         List<Step>? current = null;
 
+        var needs = new List<Need>();
+
         int i = 1;
         while (i < lines.Count)
         {
             var line = lines[i].Text.Trim();
+
+            // 'needs <Process Action> ["<Item>"], ...' - the Rights the steps require; written before the first 'on'.
+            if (line.StartsWith("needs ", StringComparison.Ordinal))
+            {
+                if (current is not null) throw new WorkflowSyntaxError(lines[i].Line, "'needs' is written before 'on Start:'.");
+                foreach (var one in SplitData(line.Substring("needs ".Length)))
+                {
+                    var need = NeedPart.Match(one);
+                    if (!need.Success) throw new WorkflowSyntaxError(lines[i].Line, "'" + one + "' is not '<Process Action> [\"<Item>\"]'.");
+                    needs.Add(new Need(need.Groups["pa"].Value, need.Groups["item"].Success ? need.Groups["item"].Value : null));
+                }
+                i++;
+                continue;
+            }
 
             if (line.Equals("on Start:", StringComparison.OrdinalIgnoreCase)) { current = onStart; i++; continue; }
             if (line.Equals("on Stop:",  StringComparison.OrdinalIgnoreCase)) { current = onStop;  i++; continue; }
@@ -93,8 +122,16 @@ public sealed class WorkflowReader
             current.Add(ReadOne(lines, ref i));
         }
 
-        return new Workflow { Name = name, Modules = modules, OnStart = onStart, OnStop = onStop, OnDegraded = onDegraded };
+        // A STEP OUTSIDE THE NEEDS IS REFUSED, naming its line: what the Workflow says it requires is what it asks for.
+        foreach (var step in All(onStart).Concat(All(onStop)).Concat(All(onDegraded)).Where(s => s.Kind == StepKind.Perform))
+            if (!needs.Any(n => n.ProcessAction == step.ProcessAction && (n.Item is null || step.Complements.Any(c => c.Value == n.Item))))
+                throw new WorkflowSyntaxError(step.Line, "'perform " + step.ProcessAction + "' is not in the 'needs' of the Workflow.");
+
+        return new Workflow { Name = name, Modules = modules, OnStart = onStart, OnStop = onStop, OnDegraded = onDegraded, Needs = needs };
     }
+
+    private static IEnumerable<Step> All(IEnumerable<Step> steps) =>
+        steps.SelectMany(s => new[] { s }.Concat(All(s.Body)).Concat(All(s.Else)));
 
     // READS ONE STEP, AND WHERE IT IS A BLOCK, WHAT IS INSIDE IT. A block owns
     // every following line indented further than itself:
@@ -308,6 +345,24 @@ public sealed class WorkflowReader
             // not go round again.
             case "end":
                 return new Step { Kind = StepKind.EndLoop, Line = n };
+
+            // A PROCESS ACTION IS ASKED OF THE MODULE (PGM-AUA 4.4): the datum is the Process Action of MPAI-MMM, offered at the Input Port of that Data Type; the step ends with the
+            // Response of the M-Instance, which the Module has also received. The step does not act on the M-Instance by itself.
+            //
+            //     perform (MMM-PAT-V2.2) Property Change Nil "Apt-FrontDoor" With "OpenState=Open"
+            case "perform":
+            {
+                var m = PerformLine.Match(rest.Trim());
+                if (!m.Success)
+                    throw new WorkflowSyntaxError(n, "'perform' expects '(<DataType>[:<PortNumber>]) <Process Action> [Nil|To|From|At|With \"<value>\"]... [for <n>s]'.");
+                return new Step
+                {
+                    Kind = StepKind.Perform, ProcessAction = m.Groups["pa"].Value, Line = n,
+                    Port = new PortRef("", m.Groups["type"].Value.Trim(), m.Groups["pn"].Success ? int.Parse(m.Groups["pn"].Value, CultureInfo.InvariantCulture) : 1),
+                    Complements = ComplementPart.Matches(m.Groups["complements"].Value).Select(c => new Complement(c.Groups["kind"].Value, c.Groups["value"].Value)).ToList(),
+                    Duration = TimeSpan.FromSeconds(m.Groups["s"].Success ? int.Parse(m.Groups["s"].Value, CultureInfo.InvariantCulture) : 60)
+                };
+            }
 
             // WHAT IS SAID TO A PERSON IS A STEP. The words go in at the Port the
             // Module declares for them; the Speech Object and the Face Descriptors
@@ -583,7 +638,7 @@ public sealed class WorkflowReader
     {
         "workflow ", "on Start:", "on Stop:", "on Degraded:", "ask ", "acquire ", "type ", "prompt ",
         "display ", "present ", "wait ", "set ", "loop ", "branch ", "await ", "end", "say ", "offer ", "ask ", "run ", "run ",
-        "stream ", "deliver ", "meanwhile "
+        "stream ", "deliver ", "meanwhile ", "perform ", "needs "
     };
 
     // A brace stands on its own: it closes a block and is not a continuation

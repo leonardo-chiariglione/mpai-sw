@@ -14,11 +14,14 @@
       "May": [
         [
           "open",
-          "Apt-FrontDoor"
+          "?frontDoor"
         ]
       ],
       "Within": 90,
-      "Otherwise": "report that nobody opened"
+      "Otherwise": "report that nobody opened",
+      "WDL": [
+        "offer Opened (MMM-EVT-V3.0) from device \"DoorOpened\""
+      ]
     },
     {
       "Name": "answers-who",
@@ -37,26 +40,10 @@
         ]
       ],
       "Within": 30,
-      "Otherwise": "report that nobody answered"
-    },
-    {
-      "Name": "may-be-asked",
-      "After": [
-        [
-          "happened",
-          "bell",
-          "?a"
-        ]
-      ],
-      "May": [
-        [
-          "asked",
-          "?a",
-          "?o"
-        ]
-      ],
-      "Within": 90,
-      "Otherwise": "nothing"
+      "Otherwise": "report that nobody answered",
+      "WDL": [
+        "offer Answer (OSD-BTO-V1.5) from device \"Voice\""
+      ]
     }
   ]
 }

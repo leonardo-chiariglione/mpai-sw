@@ -268,6 +268,7 @@
   "PGM1/V1.0/AIMs/PerceptualDomainAccess.json": "valid",
   "PGM1/V1.0/AIMs/PersonalStatusDemultiplexing.json": "valid",
   "PGM1/V1.0/AIMs/PersonalityAlignment.json": "valid",
+  "PGM1/V1.0/AIMs/Planning.json": "valid",
   "PGM1/V1.0/AIMs/PromptContextualisation.json": "valid",
   "PGM1/V1.0/AIMs/PromptCreation.json": "valid",
   "PGM1/V1.0/AIMs/PromptPlanningandFormatting.json": "valid",
