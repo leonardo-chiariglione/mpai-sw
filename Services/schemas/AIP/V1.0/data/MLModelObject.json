@@ -1,15 +1,15 @@
 { "$schema":            "https://json-schema.org/draft/2020-12/schema",
-  "$id":                "https://services.mpai.community/schemas/AIP/V1.0/data/MLModelObject.json",
-  "title":              "ML Model Object V1.0",
-  "type":               "object",
-  "required":           [ "Header", "MLModelObjectID", "MLModelData" ],
+  "$id":                  "https://services.mpai.community/schemas/AIP/V1.0/data/MLModelObject.json",
+  "title":                "ML Model Object V1.0",
+  "type":                 "object",
+  "required":             [ "Header", "MLModelObjectID", "MLModelData" ],
   "additionalProperties": false,
-  "properties":         {
+  "properties":           {
 
-    "Header":           { "type": "string", "const": "AIP-MLO-V1.0" },
-    "MInstanceID":      { "type": "string" },
-    "MLModelObjectID":  { "type": "string" },
-    "MLModelObjectTime":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "Header":            { "type": "string", "const": "AIP-MLO-V1.0" },
+    "MInstanceID":       { "type": "string" },
+    "MLModelObjectID":   { "type": "string" },
+    "MLModelObjectTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "MLModelData":      { "type": "array", "items": { "anyOf": [
                         { "type": "object", "required": [ "DataLength", "DataURI" ], "additionalProperties": false, "properties": {

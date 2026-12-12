@@ -18,5 +18,5 @@
 
     "Attributes":           { "type": "object", "additionalProperties": false },
 
-    "DataXMData": { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
-    "DescrMetadata":        { "type": "string", "maxLength": 2048 } } }
+    "DataXMData":    { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata": { "type": "string", "maxLength": 2048 } } }

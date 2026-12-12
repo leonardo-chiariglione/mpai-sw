@@ -4,12 +4,12 @@
   "description":            "Type-coding-context of symbolic clinical record data.",
   "type":                   "object",
   "additionalProperties":   false,
-  "required":             [ "Header", "ClinicalRecordQualifierID", "ClinicalRecordType", "CodingSystem" ],
+  "required":               [ "Header", "ClinicalRecordQualifierID", "ClinicalRecordType", "CodingSystem" ],
   "properties":             {
 
-    "Header":               { "type": "string", "const": "TFA-CRQ-V1.5" },
-    "MInstanceID":          { "type": "string" },
-    "UEnvironmentID":       { "type": "string" },
+    "Header":                      { "type": "string", "const": "TFA-CRQ-V1.5" },
+    "MInstanceID":                 { "type": "string" },
+    "UEnvironmentID":              { "type": "string" },
     "ClinicalRecordQualifierID":   { "type": "string" },
     "ClinicalRecordQualifierTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 

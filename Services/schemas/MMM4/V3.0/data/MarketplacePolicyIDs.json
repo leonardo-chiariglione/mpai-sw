@@ -1,6 +1,6 @@
 { "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json",
-  "title": "Marketplace Policy IDs V3.0", "description": "Enumerated MPOL-* identifiers for marketplace policies.",
+  "$id":      "https://services.mpai.community/schemas/MMM4/V3.0/data/MarketplacePolicyIDs.json",
+  "title":    "Marketplace Policy IDs V3.0", "description": "Enumerated MPOL-* identifiers for marketplace policies.",
   "$comment": "Replace placeholders with authoritative MPOL-* codes; remove fallback when finalized.",
 
   "oneOf": [

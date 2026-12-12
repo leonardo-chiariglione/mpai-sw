@@ -2,4 +2,4 @@
   "$id":     "https://services.mpai.community/schemas/CAV2/V2.0/data/RouteCommandIDs.json",
   "title":   "Route Command ID",
   "type":    "string",
-  "enum":     [ "Execute", "Suspend", "Resume", "Change", "Stop" ] }
+  "enum":    [ "Execute", "Suspend", "Resume", "Change", "Stop" ] }

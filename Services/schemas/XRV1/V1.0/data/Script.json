@@ -15,7 +15,7 @@
     "ShowHeader":             { "type": "string" },
     "TitleOfProduction":      { "type": "string" },
     "Credits":                { "type": "string" },
-    "CopyrightInformation":  { "type": "string" },
+    "CopyrightInformation":   { "type": "string" },
     "ShowDescription":        { "type": "string" },
 
     "Characters":             { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {

@@ -32,4 +32,4 @@
     "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":      { "type": "string", "maxLength": 2048 } },
   "allOf":                [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Kind", "Goal" ], "properties": { "RequestID": false, "Outcome": false, "Missing": false, "Reason": false } } },
-  { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome" ], "properties": { "Kind": false, "Goal": false } } } ] }
+                            { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome" ], "properties": { "Kind": false, "Goal": false } } } ] }

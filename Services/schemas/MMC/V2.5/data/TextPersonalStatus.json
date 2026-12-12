@@ -6,15 +6,15 @@
   "additionalProperties":     false,
   "required":                 [ "Header", "TextPersonalStatusID" ],
   "anyOf":                    [ { "required": [ "TextCognitiveState" ] },
-                              { "required": [ "TextEmotion" ] },
-                              { "required": [ "TextSocialAttitude" ] } ],
+                                { "required": [ "TextEmotion" ] },
+                                { "required": [ "TextSocialAttitude" ] } ],
   "properties":               {
 
     "Header":                 { "type": "string", "const": "MMC-TPS-V2.5" },
     "MInstanceID":            { "type": "string" },
     "UEnvironmentID":         { "type": "string" },
-    "TextPersonalStatusID":  { "type": "string" },
-    "TextPersonalStatusTime":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "TextPersonalStatusID":   { "type": "string" },
+    "TextPersonalStatusTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "TextCognitiveState":    { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json" },
     "TextEmotion":           { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json" },

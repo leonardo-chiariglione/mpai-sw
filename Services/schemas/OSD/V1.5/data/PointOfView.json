@@ -33,7 +33,7 @@
 
     "FocalDistance":      { "type": "number", "description": "Focal distance of the Point of View (metres)." },
 
-    "SpatialQualifier": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the frame, the axes and their handedness, the units and the conventions of this Point of View." },
+    "SpatialQualifier":   { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the frame, the axes and their handedness, the units and the conventions of this Point of View." },
     "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                             "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Point of View in a trusted data exchange context." },
     "DescrMetadata":      { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Point of View (plain text, max 2048 characters)." } } }

@@ -12,7 +12,7 @@
     "UEnvironmentID":               { "type": "string" },
     "VEParticipantDescriptorsID":   { "type": "string" },
     "VEParticipantDescriptorsTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
-    "MultimodalSceneDescriptors":           { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/MultimodalSceneDescriptors.json" },
+    "MultimodalSceneDescriptors":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/MultimodalSceneDescriptors.json" },
 
     "SeatOccupation":               { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/SeatOccupation.json" },
 

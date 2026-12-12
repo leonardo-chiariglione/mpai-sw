@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "properties":           {
 
-    "Header":             { "type": "string", "const": "TFA-EHQ-V1.5" },
+    "Header":         { "type": "string", "const": "TFA-EHQ-V1.5" },
     "MInstanceID":    { "type": "string" },
     "UEnvironmentID": { "type": "string" },
 

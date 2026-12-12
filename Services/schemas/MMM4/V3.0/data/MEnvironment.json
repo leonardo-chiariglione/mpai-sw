@@ -2,7 +2,7 @@
   "$id":                    "https://services.mpai.community/schemas/MMM4/V3.0/data/MEnvironment.json",
   "title":                  "MEnvironment V3.0", 
   "type":                   "object", 
-  "properties": {
+  "properties":             {
 
     "Header":               { "type": "string", "const": "MMM-MEN-V3.0" },
     "MInstanceID":          { "type": "string" },

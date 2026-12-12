@@ -6,15 +6,15 @@
   "additionalProperties":     false,
   "required":                 [ "Header", "SpeechPersonalStatusID" ],
   "anyOf":                    [ { "required": [ "SpeechCognitiveState" ] },
-                              { "required": [ "SpeechEmotion" ] },
-                              { "required": [ "SpeechSocialAttitude" ] } ],
+                                { "required": [ "SpeechEmotion" ] },
+                                { "required": [ "SpeechSocialAttitude" ] } ],
   "properties":               {
 
-    "Header":                 { "type": "string", "const": "MMC-SPS-V2.5" },
-    "MInstanceID":            { "type": "string" },
-    "UEnvironmentID":         { "type": "string" },
-    "SpeechPersonalStatusID":  { "type": "string" },
-    "SpeechPersonalStatusTime":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "Header":                   { "type": "string", "const": "MMC-SPS-V2.5" },
+    "MInstanceID":              { "type": "string" },
+    "UEnvironmentID":           { "type": "string" },
+    "SpeechPersonalStatusID":   { "type": "string" },
+    "SpeechPersonalStatusTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SpeechCognitiveState":    { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json" },
     "SpeechEmotion":           { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json" },

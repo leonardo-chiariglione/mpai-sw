@@ -2,4 +2,4 @@
   "$id":     "https://services.mpai.community/schemas/MMM4/V3.0/data/DeontEx.json",
   "title":   "Deontic Expressions V1.5",
   "type":    "string",
-  "enum":   [ "May", "May Not", "Must" ] }
+  "enum":    [ "May", "May Not", "Must" ] }

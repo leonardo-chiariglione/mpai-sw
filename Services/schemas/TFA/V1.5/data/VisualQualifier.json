@@ -21,27 +21,27 @@
       "YUV":                      { "type": "string", "enum": [ "Y'UV", "Y'PbPr", "Y'CbCr", "YDbDr", "Y'IQ" ] },
       "CMYK":                     { "type": "string" } } },
 
-    "Formats":                     { "type": "object", "additionalProperties": false, "properties": {
-      "Content":                  { "type": "object", "additionalProperties": false, "properties": {
-        "TimeSampling":           { "type": "object", "additionalProperties": false, "properties": {
-          "Precision":            { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {                                     
-            "bits-per-pixel":     { "type": "integer" } } } },
-          "Time":                 { "type": "number" },
-          "Space":                { "type": "number" } } },
-        "2D":                     { "type": "object", "additionalProperties": false, "properties": {
-          "Static":               { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DStaticFormats.json" },
-          "Dynamic":              { "type": "object", "additionalProperties": false, "properties": {
-            "OtherContentFormat": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DDynamicFormats.json" } } } } },
-        "3D":                     { "type": "object", "additionalProperties": false, "properties": {
-          "Static":               { "type": "object", "additionalProperties": false, "properties": {
-            "MPAIContentFormat":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BoundingBox.json" },
-            "MPAIGeometryFormat": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/VisualGeometry.json" },
-            "OtherContentFormats":{ "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DStaticFormats.json" } } },
-          "Dynamic":              { "type": "object", "additionalProperties": false, "properties": {
-            "OtherContentFormats":{ "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DDynamicFormats.json" } } } } } } },
-      "Transport":                { "type": "object", "additionalProperties": false, "properties": {
-        "FileFormat":             { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/VisualFileFormats.json" },
-        "StreamFormat":           { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/VisualStreamFormats.json" } } } } },
+    "Formats":                    { "type": "object", "additionalProperties": false, "properties": {
+     "Content":                  { "type": "object", "additionalProperties": false, "properties": {
+       "TimeSampling":           { "type": "object", "additionalProperties": false, "properties": {
+         "Precision":            { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {                                     
+           "bits-per-pixel":     { "type": "integer" } } } },
+         "Time":                 { "type": "number" },
+         "Space":                { "type": "number" } } },
+       "2D":                     { "type": "object", "additionalProperties": false, "properties": {
+         "Static":               { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DStaticFormats.json" },
+         "Dynamic":              { "type": "object", "additionalProperties": false, "properties": {
+           "OtherContentFormat": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/Visual2DDynamicFormats.json" } } } } },
+       "3D":                     { "type": "object", "additionalProperties": false, "properties": {
+         "Static":               { "type": "object", "additionalProperties": false, "properties": {
+           "MPAIContentFormat":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/BoundingBox.json" },
+           "MPAIGeometryFormat": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/VisualGeometry.json" },
+           "OtherContentFormats":{ "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DStaticFormats.json" } } },
+         "Dynamic":              { "type": "object", "additionalProperties": false, "properties": {
+           "OtherContentFormats":{ "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/Visual3DDynamicFormats.json" } } } } } } },
+     "Transport":                { "type": "object", "additionalProperties": false, "properties": {
+       "FileFormat":             { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/VisualFileFormats.json" },
+       "StreamFormat":           { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/formats/VisualStreamFormats.json" } } } } },
     "Attributes":                 { "type": "object", "additionalProperties": false, "properties": {
       "Source":                   { "type": "object", "additionalProperties": false, "properties": {
         "Real":                   { "type": "string", "enum": [ "Raster" ] },

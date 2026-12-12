@@ -20,22 +20,22 @@
       "ObjectType":         { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/types/ObjectTypes.json", "description": "Type of the Object: one of Digital Human, Generic." },
       "MediaType":          { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/types/MediaTypes.json", "description": "Media type: one of Speech, Audio, Visual, 3D Model, Audio-Visual, Haptic, Smell, RADAR, LiDAR, Ultrasound." } } },
 
-    "CartPosition":         { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Cartesian position (X, Y, Z) in metres of the Object's representative point, in the reference frame (by default, ISO 8855: right-handed, X east, Y north, Z up)." },
-    "CartPositionAccuracy": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each Cartesian position component (X, Y, Z) in metres." },
-    "SpherPosition":        { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Spherical position (r, φ, θ) in the reference frame: r, the distance from the origin, in metres; φ, the azimuth, by default measured from +X towards +Y, and θ, the elevation above the X-Y plane, in degrees." },
-    "SpherPositionAccuracy":{ "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each spherical position component (r, φ, θ)." },
+    "CartPosition":          { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Cartesian position (X, Y, Z) in metres of the Object's representative point, in the reference frame (by default, ISO 8855: right-handed, X east, Y north, Z up)." },
+    "CartPositionAccuracy":  { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each Cartesian position component (X, Y, Z) in metres." },
+    "SpherPosition":         { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Spherical position (r, φ, θ) in the reference frame: r, the distance from the origin, in metres; φ, the azimuth, by default measured from +X towards +Y, and θ, the elevation above the X-Y plane, in degrees." },
+    "SpherPositionAccuracy": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each spherical position component (r, φ, θ)." },
 
-    "CartVelocity":         { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Cartesian velocity (X, Y, Z) in metres/s, in the reference frame." },
-    "CartVelocityAccuracy": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each Cartesian velocity component (X, Y, Z) in metres/s." },
-    "SpherVelocity":        { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Spherical velocity (r, φ, θ) in metres/s and degrees/s." },
-    "SpherVelocityAccuracy":{ "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each spherical velocity component (r, φ, θ)." },
+    "CartVelocity":          { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Cartesian velocity (X, Y, Z) in metres/s, in the reference frame." },
+    "CartVelocityAccuracy":  { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each Cartesian velocity component (X, Y, Z) in metres/s." },
+    "SpherVelocity":         { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Spherical velocity (r, φ, θ) in metres/s and degrees/s." },
+    "SpherVelocityAccuracy": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each spherical velocity component (r, φ, θ)." },
 
     "CartAccel":            { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Cartesian acceleration (X, Y, Z) in metres/s², in the reference frame." },
     "CartAccelAccuracy":    { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each Cartesian acceleration component (X, Y, Z) in metres/s²." },
     "SpherAccel":           { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Spherical acceleration (r, φ, θ) in metres/s² and degrees/s²." },
     "SpherAccelAccuracy":   { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Accuracy of each spherical acceleration component (r, φ, θ)." },
 
-    "SpatialQualifier": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the frame, the axes and their handedness, the units and the conventions of this Position." },
+    "SpatialQualifier":     { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the frame, the axes and their handedness, the units and the conventions of this Position." },
     "DataXMData":           { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                               "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Position in a trusted data exchange context." },
     "DescrMetadata":        { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Position instance (plain text, max 2048 characters)." } } }

@@ -5,11 +5,11 @@
   "type":                   "object",
   "additionalProperties":   false,
   "required":               [ "Header", "NeurophysiologicalSignalQualifierID", "SubTypes", "Formats" ],
-  "properties": {
+  "properties":             {
 
-    "Header":               { "type": "string", "const": "TFA-NPQ-V1.5" },
-    "MInstanceID":          { "type": "string" },
-    "UEnvironmentID":       { "type": "string" },
+    "Header":                                { "type": "string", "const": "TFA-NPQ-V1.5" },
+    "MInstanceID":                           { "type": "string" },
+    "UEnvironmentID":                        { "type": "string" },
     "NeurophysiologicalSignalQualifierID":   { "type": "string" },
     "NeurophysiologicalSignalQualifierTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 

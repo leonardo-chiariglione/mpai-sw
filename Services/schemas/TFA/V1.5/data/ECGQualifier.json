@@ -7,11 +7,11 @@
   "additionalProperties":   false,
   "properties":             {
 
-    "Header":               { "type": "string", "const": "TFA-ECQ-V1.5" },
+    "Header":           { "type": "string", "const": "TFA-ECQ-V1.5" },
     "MInstanceID":      { "type": "string" },
     "UEnvironmentID":   { "type": "string" },
 
-    "ECGQualifierID":       { "type": "string", "description": "Unique identifier for this qualifier." },
+    "ECGQualifierID":   { "type": "string", "description": "Unique identifier for this qualifier." },
     "ECGQualifierTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "SubTypes":              { "type": "object", "additionalProperties": false, "properties": {

@@ -7,11 +7,11 @@
   "Header":               "AIF-AMM-V3.0",
   "AIMType":              "XRV-LTP-V1.0",
 
-  "APIProfile":           "Basic",
+  "APIProfile":          "Basic",
   "Execution":           "Continuous",
   "OnDegraded":          "Continue",
   "Record":              "Always",
-  "Description":          "The Live Theatrical Performance (XRV-LTP) AIM receives Venue-specific Specifications and data from the Real and Virtual live-performance Environment, the live performance Script, historical and current Participant data, and Venue-specific commands, data, and associations between Script and Venue. As the Live Theatrical Performance proceeds, it controls the audience experience according to the Script based on the Actions of the Performance (Performers and related objects), Operators, and Participants.",
+  "Description":         "The Live Theatrical Performance (XRV-LTP) AIM receives Venue-specific Specifications and data from the Real and Virtual live-performance Environment, the live performance Script, historical and current Participant data, and Venue-specific commands, data, and associations between Script and Venue. As the Live Theatrical Performance proceeds, it controls the audience experience according to the Script based on the Actions of the Performance (Performers and related objects), Operators, and Participants.",
 
   "InternalTypes":        [{"Name": "CuePointID",               "DataType": "OSD-BTO-V1.5"},
                            {"Name": "REActionID",               "DataType": "OSD-BTO-V1.5"},

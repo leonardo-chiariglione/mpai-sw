@@ -340,7 +340,7 @@
         "RankedObjects":                     { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] },
         "FilteredSalientObjects":            { "type": "string", "enum": [ "produced", "partial", "missing", "not_requested" ] } } } } } },
   "allOf":                                   [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Instruction", "Exchange", "Goal" ], "properties": { "RequestID": false, "Outcome": false, "Reason": false, "StorageOutcome": false, "GoalUnderstood": false, "ContextDescriptorsID": false, "UserPresence": false, "AudioOutcome": false, "VisualOutcome": false, "TextOutcome": false, "SpeechOutcome": false, "UserOutcome": false, "IdentityEvents": false } } },
-  { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Goal": false, "Audio": false, "Visual": false, "Text": false, "Speech": false, "User": false, "DomainPolicy": false } } },
-  { "then": { "required": [ "Reason" ] }, "if": { "required": [ "Mode", "Outcome" ], "properties": {
+                                               { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Goal": false, "Audio": false, "Visual": false, "Text": false, "Speech": false, "User": false, "DomainPolicy": false } } },
+                                               { "then": { "required": [ "Reason" ] }, "if": { "required": [ "Mode", "Outcome" ], "properties": {
     "Mode":                                  { "const": "RS" },
     "Outcome":                               { "enum": [ "achieved_differently", "not_achieved" ] } } } } ] }

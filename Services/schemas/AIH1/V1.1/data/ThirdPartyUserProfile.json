@@ -7,11 +7,11 @@
   "required":             [ "Header", "ThirdPartyUserID", "ThirdPartyUserProfileID", "ThirdPartyUserProfileData", "Entitlements" ],
   "properties":           {
 
-    "Header":             { "type": "string", "const": "AIH-TPU-V1.1" },
-    "MInstanceID":        { "type": "string" },
-    "UEnvironmentID":     { "type": "string" },
-    "ThirdPartyUserID":   { "type": "string", "description": "Unique identifier of the Third-Party User." },
-    "ThirdPartyUserProfileID": { "type": "string", "description": "Unique identifier of the profile record." },
+    "Header":                    { "type": "string", "const": "AIH-TPU-V1.1" },
+    "MInstanceID":               { "type": "string" },
+    "UEnvironmentID":            { "type": "string" },
+    "ThirdPartyUserID":          { "type": "string", "description": "Unique identifier of the Third-Party User." },
+    "ThirdPartyUserProfileID":   { "type": "string", "description": "Unique identifier of the profile record." },
     "ThirdPartyUserProfileTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "ThirdPartyUserProfileData": { "type": "object", "description": "Who the Third-Party User is. It is always an organisation.",

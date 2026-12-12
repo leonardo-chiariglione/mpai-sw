@@ -7,9 +7,9 @@
   "required":               [ "Header", "PhysiologicalSignalQualifierID", "SubTypes", "Formats" ],
   "properties":             {
 
-    "Header":               { "type": "string", "const": "TFA-PSQ-V1.5" },
-    "MInstanceID":          { "type": "string" },
-    "UEnvironmentID":       { "type": "string" },
+    "Header":                           { "type": "string", "const": "TFA-PSQ-V1.5" },
+    "MInstanceID":                      { "type": "string" },
+    "UEnvironmentID":                   { "type": "string" },
     "PhysiologicalSignalQualifierID":   { "type": "string" },
     "PhysiologicalSignalQualifierTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 

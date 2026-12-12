@@ -7,12 +7,12 @@
   "additionalProperties":     false,
   "properties":               {
 
-    "Confidence": { "type": "number", "minimum": 0, "maximum": 1, "description": "How likely it is that the Social Attitude is the one the Entity has; Degree is its intensity." },
-    "Header":                 { "type": "string", "const": "MMC-ESA-V2.5" },
-    "MInstanceID":            { "type": "string" },
-    "UEnvironmentID":         { "type": "string" },
-    "SocialAttitudeID":       { "type": "string" },
-    "SocialAttitudeSpaceTime":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
+    "Confidence":              { "type": "number", "minimum": 0, "maximum": 1, "description": "How likely it is that the Social Attitude is the one the Entity has; Degree is its intensity." },
+    "Header":                  { "type": "string", "const": "MMC-ESA-V2.5" },
+    "MInstanceID":             { "type": "string" },
+    "UEnvironmentID":          { "type": "string" },
+    "SocialAttitudeID":        { "type": "string" },
+    "SocialAttitudeSpaceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpaceTime.json" },
 
     "SocialAttitudeCategory": { "type": "object", "additionalProperties": false, "properties": {
 

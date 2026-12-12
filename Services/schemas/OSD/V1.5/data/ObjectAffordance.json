@@ -118,4 +118,4 @@
 
     "DescrMetadata":             { "type": "string", "maxLength": 2048 } },
   "allOf":                       [ { "if": { "properties": { "SceneEnhancerData": { "properties": { "Scope": { "const": "object" } }, "required": [ "Scope" ] } }, "required": [ "SceneEnhancerData" ] }, "then": { "properties": { "SceneEnhancerData": { "required": [ "ObjectID" ] } } } },
-  { "if": { "properties": { "SceneEnhancerData": { "properties": { "Scope": { "const": "zone" } }, "required": [ "Scope" ] } }, "required": [ "SceneEnhancerData" ] }, "then": { "properties": { "SceneEnhancerData": { "properties": { "DomainContext": { "required": [ "ZoneID" ] } }, "required": [ "DomainContext" ] } } } } ] }
+                                   { "if": { "properties": { "SceneEnhancerData": { "properties": { "Scope": { "const": "zone" } }, "required": [ "Scope" ] } }, "required": [ "SceneEnhancerData" ] }, "then": { "properties": { "SceneEnhancerData": { "properties": { "DomainContext": { "required": [ "ZoneID" ] } }, "required": [ "DomainContext" ] } } } } ] }

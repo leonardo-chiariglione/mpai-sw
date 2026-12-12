@@ -20,7 +20,7 @@
     "Coordinates":        { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" },
                             "description": "Three numbers representing the position of a point in the coordinate system specified by CoordinatesType." },
 
-    "SpatialQualifier": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the frame, the axes and their handedness, the units and the conventions of these Coordinates." },
+    "SpatialQualifier":   { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the frame, the axes and their handedness, the units and the conventions of these Coordinates." },
     "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                             "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Coordinates instance in a trusted data exchange context." },
     "DescrMetadata":      { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Coordinates instance (plain text, max 2048 characters)." } } }

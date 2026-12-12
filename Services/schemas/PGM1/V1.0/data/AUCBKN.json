@@ -125,7 +125,7 @@
       "ItemAttribute":          { "type": "object", "additionalProperties": false, "required": [ "Name", "Value" ], "properties": { "Name": { "type": "string" }, "Value": { "type": [ "string", "number", "boolean" ] } } },
       "Text":                   { "type": "string", "description": "The words, for an Action that says something to a human." } } } } },
   "allOf":                      [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Instruction", "Exchange", "Goal" ], "properties": { "RequestID": false, "Outcome": false, "Reason": false, "StorageOutcome": false, "GoalUnderstood": false, "DeliberationState": false, "Conclusion": false, "UnmetNeeds": false, "ActionsOutcome": false, "FunctionsOutcome": false } } },
-  { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood", "DeliberationState" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Goal": false, "Correction": false, "Abandon": false, "Actions": false } } },
-  { "then": { "required": [ "Reason" ] }, "if": { "required": [ "Mode", "Outcome" ], "properties": {
+                                  { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome", "GoalUnderstood", "DeliberationState" ], "properties": { "Instruction": false, "Exchange": false, "Storage": false, "ProcessActionOutcome": false, "Goal": false, "Correction": false, "Abandon": false, "Actions": false } } },
+                                  { "then": { "required": [ "Reason" ] }, "if": { "required": [ "Mode", "Outcome" ], "properties": {
     "Mode":                     { "const": "RS" },
     "Outcome":                  { "enum": [ "achieved_differently", "not_achieved" ] } } } } ] }

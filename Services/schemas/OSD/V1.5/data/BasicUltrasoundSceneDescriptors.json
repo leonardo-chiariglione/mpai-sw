@@ -5,7 +5,7 @@
   "additionalProperties":                       false,
   "required":                                   [ "Header", "MInstanceID", "BasicUltrasoundSceneDescriptorsID",
                                                 "BasicUltrasoundSceneDescriptorsSpaceTime", "ObjectCount", "BasicUltrasoundSceneDescriptors" ],
-  "properties": {
+  "properties":                                 {
 
     "Header":                                   { "type": "string", "const": "OSD-BUS-V1.5" },
     "MInstanceID":                              { "type": "string" },

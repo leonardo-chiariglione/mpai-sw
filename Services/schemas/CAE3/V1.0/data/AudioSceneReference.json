@@ -7,9 +7,9 @@
   "required":               ["Header", "Polynomial"],
   "properties":             {
 
-    "Header":               { "type": "string", "const": "CAE-ASR-V1.0" },
-    "MInstanceID":          { "type": "string" },
-    "UEnvironmentID":       { "type": "string" },
+    "Header":                  { "type": "string", "const": "CAE-ASR-V1.0" },
+    "MInstanceID":             { "type": "string" },
+    "UEnvironmentID":          { "type": "string" },
     "AudioSceneReferenceID":   { "type": "string" },
     "AudioSceneReferenceTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 

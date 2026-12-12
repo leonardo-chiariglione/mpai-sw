@@ -7,8 +7,8 @@
     "Header":                         {    "type": "string", "const": "CUI-PRD-V2.1" },
     "MInstanceID":                    { "type": "string" },
     "UEnvironmentID":                 { "type": "string" },
-    "PrimaryRiskDescriptorsID":        { "type": "string" },
-    "PrimaryRiskDescriptorsTime":      { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
+    "PrimaryRiskDescriptorsID":       { "type": "string" },
+    "PrimaryRiskDescriptorsTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },
 
     "CyberRisk":                      {    "type": "object", "properties": {
       "Regulations":                  {    "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/MLModelQualifier.json" },

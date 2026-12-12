@@ -26,7 +26,7 @@
                             "description": "Road State produced by Traffic Obstacle Avoidance." },
     "CAVState":           { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/CAVState.json",
                             "description": "CAV State produced by Traffic Obstacle Avoidance." },
-    "FED": { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/FullEnvironmentDescriptors.json", "description": "Full Environment Descriptors produced by Full Environment Description." },
+    "FED":                { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/FullEnvironmentDescriptors.json", "description": "Full Environment Descriptors produced by Full Environment Description." },
     "AMSMASMessage":      { "$ref": "https://services.mpai.community/schemas/CAV2/V2.0/data/AMSMASMessage.json",
                             "description": "The decision this AMS Data records: the AMS-MAS Message sent to the Motion Actuation Subsystem." },
 

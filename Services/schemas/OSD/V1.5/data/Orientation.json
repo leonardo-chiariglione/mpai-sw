@@ -44,7 +44,7 @@
     "OrientAccelAccuracy":    { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" },
                                 "description": "Estimated accuracy of each angular acceleration component (α, β, γ) (degrees/s²)." },
 
-    "SpatialQualifier": { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the representation of this Orientation (Euler angles or quaternion), the order of the rotations or of the numbers, and the frame and axes." },
+    "SpatialQualifier":       { "$ref": "https://services.mpai.community/schemas/TFA/V1.5/data/SpatialQualifier.json", "description": "Spatial Qualifier stating the representation of this Orientation (Euler angles or quaternion), the order of the rotations or of the numbers, and the frame and axes." },
     "DataXMData":             { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json",
                                 "description": "MPAI-PTF Data Exchange Metadata providing provenance, authorisation, legal, security, and confidence information associated with this Orientation instance in a trusted data exchange context." },
     "DescrMetadata":          { "type": "string", "maxLength": 2048, "description": "Human-readable descriptive metadata of the Orientation instance (plain text, max 2048 characters)." } } }

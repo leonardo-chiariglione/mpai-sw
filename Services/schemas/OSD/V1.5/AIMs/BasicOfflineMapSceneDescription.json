@@ -8,8 +8,8 @@
   "InternalTypes":   [ ],
 
   "ExternalPorts":   [{"Name": "BasicOfflineMapObject",           "Direction": "Input",  "DataType": "OSD-BOO-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "SpatialAttitude",                 "Direction": "Input",  "DataType": "OSD-OSA-V1.5", "IsOptional": true, "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "BasicOfflineMapSceneDescriptors", "Direction": "Output", "DataType": "OSD-BOS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""}],
+                      {"Name": "SpatialAttitude",                 "Direction": "Input",  "DataType": "OSD-OSA-V1.5", "IsOptional": true, "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "BasicOfflineMapSceneDescriptors", "Direction": "Output", "DataType": "OSD-BOS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""}],
 
   "SubAIMs":         [ ],
 

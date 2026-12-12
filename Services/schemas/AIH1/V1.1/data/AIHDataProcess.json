@@ -7,7 +7,7 @@
 
     "Header":                     { "type": "string", "const": "AIH-AHP-V1.1" },
     "MInstanceID":                { "type": "string" },
-    "UEnvironmentID":                { "type": "string" },
+    "UEnvironmentID":             { "type": "string" },
     "UserID":                     { "type": "string" },
     "AIHDataProcessID":           { "type": "string" },
     "AIHDataProcessTime":         { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/Time.json" },

@@ -6,9 +6,9 @@
   "additionalProperties":         false,
   "properties":                   {
 
-    "Header":                     { "type": "string", "const": "TFA-BSQ-V1.5" },
-    "MInstanceID":                { "type": "string" },
-    "UEnvironmentID":             { "type": "string" },
+    "Header":                         { "type": "string", "const": "TFA-BSQ-V1.5" },
+    "MInstanceID":                    { "type": "string" },
+    "UEnvironmentID":                 { "type": "string" },
     "BehaviouralSignalQualifierID":   { "type": "string" },
     "BehaviouralSignalQualifierTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 

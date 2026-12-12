@@ -7,9 +7,9 @@
   "required":              [ "Header", "HealthDataQualifierID", "SpecialisedQualifier" ],
   "properties":            {
 
-    "Header":              { "type": "string", "const": "TFA-HDQ-V1.5" },
-    "MInstanceID":         { "type": "string" },
-    "UEnvironmentID":      { "type": "string" },
+    "Header":                  { "type": "string", "const": "TFA-HDQ-V1.5" },
+    "MInstanceID":             { "type": "string" },
+    "UEnvironmentID":          { "type": "string" },
     "HealthDataQualifierID":   { "type": "string" },
     "HealthDataQualifierTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 

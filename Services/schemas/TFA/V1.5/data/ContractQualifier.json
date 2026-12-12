@@ -4,7 +4,7 @@
   "description":                  "Subtypes, formats and implementation-defined attributes of contracts.",
   "type":                         "object",
   "required":                     [ "Header", "ContractQualifierID", "SubTypes", "Formats" ],
-  "additionalProperties": false,  "properties": {
+  "additionalProperties":         false,  "properties": {
 
     "Header":                     { "type": "string", "const": "TFA-CCQ-V1.5" },
     "MInstanceID":                { "type": "string" },

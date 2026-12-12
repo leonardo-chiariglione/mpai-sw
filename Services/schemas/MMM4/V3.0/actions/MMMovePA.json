@@ -3,7 +3,7 @@
   "title":                  "MM Move PA V3.0",
   "type":                   "object",
   "required":               [ "Header", "Time" ],
-  "properties": {
+  "properties":             {
 
     "Header":               { "type": "string", "const": "MMM-2MP-V3.0" },
     "MInstanceID":          { "type": "string" },

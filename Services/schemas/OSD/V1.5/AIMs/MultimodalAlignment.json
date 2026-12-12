@@ -8,14 +8,14 @@
   "InternalTypes":   [ ],
 
   "ExternalPorts":   [{"Name": "SpeechSceneDescriptors",        "Direction": "Input",  "DataType": "OSD-BSS-V1.5", "IsOptional": true, "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "AudioSceneDescriptors",         "Direction": "Input",  "DataType": "OSD-BAS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "VisualSceneDescriptors",        "Direction": "Input",  "DataType": "OSD-BVS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "LiDARSceneDescriptors",         "Direction": "Input",  "DataType": "OSD-BLS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "AlignedAudioSceneDescriptors",  "Direction": "Output", "DataType": "OSD-BAS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "AlignedVisualSceneDescriptors", "Direction": "Output", "DataType": "OSD-BVS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "BasicAudioSceneGeometry",       "Direction": "Output", "DataType": "OSD-BAG-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "BasicVisualSceneGeometry",      "Direction": "Output", "DataType": "OSD-BVG-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
-                     {"Name": "BasicMultimodalSceneDescriptors", "Direction": "Output", "DataType": "OSD-BMS-V1.5", "IsOptional": true, "Technology": "", "Protocol": "", "IsRemote": ""}],
+                      {"Name": "AudioSceneDescriptors",         "Direction": "Input",  "DataType": "OSD-BAS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "VisualSceneDescriptors",        "Direction": "Input",  "DataType": "OSD-BVS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "LiDARSceneDescriptors",         "Direction": "Input",  "DataType": "OSD-BLS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "AlignedAudioSceneDescriptors",  "Direction": "Output", "DataType": "OSD-BAS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "AlignedVisualSceneDescriptors", "Direction": "Output", "DataType": "OSD-BVS-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "BasicAudioSceneGeometry",       "Direction": "Output", "DataType": "OSD-BAG-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "BasicVisualSceneGeometry",      "Direction": "Output", "DataType": "OSD-BVG-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "BasicMultimodalSceneDescriptors", "Direction": "Output", "DataType": "OSD-BMS-V1.5", "IsOptional": true, "Technology": "", "Protocol": "", "IsRemote": ""}],
 
   "SubAIMs":         [ ],
 

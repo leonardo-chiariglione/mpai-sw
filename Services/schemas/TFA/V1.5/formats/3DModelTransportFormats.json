@@ -1,8 +1,8 @@
 { "$schema":  "https://json-schema.org/draft/2020-12/schema",
   "$id":      "https://services.mpai.community/schemas/TFA/V1.5/formats/3DModelTransportFormats.json",
   "title":    "3D Model Transport Formats V1.5",
-  "type": "string", "oneOf": [
-    { "const": "DASH", "description": "Dynamic Adaptive Streaming over HTTP for adaptive delivery of media content." },
+  "type":     "string", "oneOf": [
+        { "const": "DASH", "description": "Dynamic Adaptive Streaming over HTTP for adaptive delivery of media content." },
 
     { "const": "HLS", "description": "HTTP Live Streaming protocol for adaptive media streaming." },
 

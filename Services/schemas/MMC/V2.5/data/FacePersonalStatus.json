@@ -6,15 +6,15 @@
   "additionalProperties":     false,
   "required":                 [ "Header", "FacePersonalStatusID" ],
   "anyOf":                    [ { "required": [ "FaceCognitiveState" ] },
-                              { "required": [ "FaceEmotion" ] },
-                              { "required": [ "FaceSocialAttitude" ] } ],
+                                { "required": [ "FaceEmotion" ] },
+                                { "required": [ "FaceSocialAttitude" ] } ],
   "properties":               {
 
     "Header":                 { "type": "string", "const": "MMC-FPS-V2.5" },
     "MInstanceID":            { "type": "string" },
     "UEnvironmentID":         { "type": "string" },
-    "FacePersonalStatusID":  { "type": "string" },
-    "FacePersonalStatusTime":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "FacePersonalStatusID":   { "type": "string" },
+    "FacePersonalStatusTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "FaceCognitiveState":    { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json" },
     "FaceEmotion":           { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json" },

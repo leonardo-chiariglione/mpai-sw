@@ -6,15 +6,15 @@
   "additionalProperties":     false,
   "required":                 [ "Header", "BodyPersonalStatusID" ],
   "anyOf":                    [ { "required": [ "BodyCognitiveState" ] },
-                              { "required": [ "BodyEmotion" ] },
-                              { "required": [ "BodySocialAttitude" ] } ],
+                                { "required": [ "BodyEmotion" ] },
+                                { "required": [ "BodySocialAttitude" ] } ],
   "properties":               {
 
     "Header":                 { "type": "string", "const": "MMC-BPS-V2.5" },
     "MInstanceID":            { "type": "string" },
     "UEnvironmentID":         { "type": "string" },
-    "BodyPersonalStatusID":  { "type": "string" },
-    "BodyPersonalStatusTime":{ "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "BodyPersonalStatusID":   { "type": "string" },
+    "BodyPersonalStatusTime": { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
 
     "BodyCognitiveState":    { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/CognitiveState.json" },
     "BodyEmotion":           { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Emotion.json" },

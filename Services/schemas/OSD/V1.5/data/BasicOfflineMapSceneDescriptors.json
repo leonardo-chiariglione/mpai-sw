@@ -5,7 +5,7 @@
   "additionalProperties":                   false,
   "required":                               [ "Header", "MInstanceID", "BasicOfflineMapSceneDescriptorsID", "BOMSceneDescriptorsSpaceTime",
                                             	"ObjectCount", "BasicOfflineMapSceneDescriptors" ],
-  "properties": {
+  "properties":                             {
 
     "Header":                               { "type": "string", "const": "OSD-BOS-V1.5" },
     "MInstanceID":                          { "type": "string" },

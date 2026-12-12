@@ -8,8 +8,8 @@
   "InternalTypes":        [],
 
   "ExternalPorts":        [{"Name": "Request", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                          {"Name": "DomainKnowledge", "Direction": "Input", "DataType": "MMC-DKN-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
-                          {"Name": "RetrievedKnowledge", "Direction": "Output", "DataType": "MMC-DKN-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                           {"Name": "DomainKnowledge", "Direction": "Input", "DataType": "MMC-DKN-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                           {"Name": "RetrievedKnowledge", "Direction": "Output", "DataType": "MMC-DKN-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":              [],
 
@@ -36,4 +36,4 @@
                       { "Name": "GPU:CUDA:MemorySpeed", "Minimum": "/* GB/s */",           "Maximum": "/* GB/s */",           "Request": "/* GB/s */" } ],
 
   "DataXMData":         { },
-  "Documentation":     [{"Type": "Specification", "URI": "https://mpai.community/standards/mpai-mmc/v2-5/"}]}
+  "Documentation":      [{"Type": "Specification", "URI": "https://mpai.community/standards/mpai-mmc/v2-5/"}]}
