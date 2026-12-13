@@ -65,7 +65,7 @@
                           {"Output": {"AIMInstID": "1CAV-MAS-V2.0-I01", "DataType": "CAV-MRC-V2.0"}, "Input": {"AIMInstID": "", "DataType": "CAV-MRC-V2.0", "PortNumber": 1}},
                           {"Output": {"AIMInstID": "1CAV-MAS-V2.0-I01", "DataType": "CAV-WHC-V2.0"}, "Input": {"AIMInstID": "", "DataType": "CAV-WHC-V2.0", "PortNumber": 1}},
                           {"Output": {"AIMInstID": "1CAV-HCI-V2.0-I01", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMInstID": "", "DataType": "PAF-PAV-V1.6", "PortNumber": 1}},
-                          {"Output": {"AIMInstID": "1CAV-HCI-V2.0-I01", "DataType": "OSD-BTO-V1.5"}, "Input": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}},
+                          {"Output": {"AIMInstID": "1CAV-HCI-V2.0-I01", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}},
                           {"Output": {"AIMInstID": "1CAV-HCI-V2.0-I01", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}},
                           {"Output": {"AIMInstID": "1CAV-HCI-V2.0-I01", "DataType": "OSD-IID-V1.5"}, "Input": {"AIMInstID": "", "DataType": "OSD-IID-V1.5", "PortNumber": 1}},
                           {"Output": {"AIMInstID": "1CAV-AMS-V2.0-I01", "DataType": "CAV-AMD-V2.0"}, "Input": {"AIMInstID": "", "DataType": "CAV-AMD-V2.0", "PortNumber": 1}},

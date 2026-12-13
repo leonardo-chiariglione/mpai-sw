@@ -52,7 +52,7 @@
                        {"Output": {"AIMInstID": "1AIH-HDP-V1.1-I01", "DataType": "AIH-REG-V1.1", "PortNumber": 2}, "Input": {"AIMInstID": "", "DataType": "AIH-REG-V1.1", "PortNumber": 2}},
                        {"Output": {"AIMInstID": "1AIH-HDP-V1.1-I01", "DataType": "AIH-AHD-V1.1", "PortNumber": 3}, "Input": {"AIMInstID": "1AIH-ADT-V1.1-I01", "DataType": "AIH-AHD-V1.1"}},
                        {"Output": {"AIMInstID": "1AIH-HDP-V1.1-I01", "DataType": "AIH-AHD-V1.1", "PortNumber": 2}, "Input": {"AIMInstID": "1AIH-DIA-V1.1-I01", "DataType": "AIH-AHD-V1.1"}},
-                       {"Output": {"AIMInstID": "1AIH-DIA-V1.1-I01", "DataType": "AIH-AHD-V1.1"}, "Input": {"AIMInstID": "1AIH-HDP-V1.1-I01", "DataType": "AIH-AHD-V1.1"}},
+                       {"Output": {"AIMInstID": "1AIH-DIA-V1.1-I01", "DataType": "AIH-AHD-V1.1"}, "Input": {"AIMInstID": "1AIH-HDP-V1.1-I01", "DataType": "AIH-AHD-V1.1", "PortNumber": 1}},
                        {"Output": {"AIMInstID": "1AIH-HDP-V1.1-I01", "DataType": "AIH-AHD-V1.1", "PortNumber": 1}, "Input": {"AIMInstID": "1AIH-ARA-V1.1-I01", "DataType": "AIH-AHD-V1.1"}},
                        {"Output": {"AIMInstID": "1AIH-ARA-V1.1-I01", "DataType": "AIH-ARD-V1.1"}, "Input": {"AIMInstID": "1AIH-HDP-V1.1-I01", "DataType": "AIH-ARD-V1.1"}},
                        {"Output": {"AIMInstID": "1AIH-ARA-V1.1-I01", "DataType": "AIH-ARD-V1.1"}, "Input": {"AIMInstID": "", "DataType": "AIH-ARD-V1.1"}}],

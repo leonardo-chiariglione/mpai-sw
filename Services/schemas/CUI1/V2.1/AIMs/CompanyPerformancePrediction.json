@@ -45,7 +45,9 @@
 
   "ResourcePolicies": [{"Name": "Memory", "Minimum": "/* GB */", "Maximum": "/* GB */", "Request": "/* GB */"},
                        {"Name": "CPU:Number", "Minimum": "/* integer, 0=all */", "Maximum": "/* integer, 0=all */", "Request": "/* integer */"},
-                       {"Name": "CPU:Class", "Minimum": "/* Low | Medium | High */", "Maximum": "/* Low | Medium | High */", "Request": "/* Low | Medium | High */"}],
+                       {"Name": "CPU:Class", "Minimum": "/* Low | Medium | High */", "Maximum": "/* Low | Medium | High */", "Request": "/* Low | Medium | High */"},
+                       {"Name": "Reception", "Minimum": "/* MB/s */", "Maximum": "/* MB/s */", "Request": "/* MB/s */"},
+                       {"Name": "Transmission", "Minimum": "/* MB/s */", "Maximum": "/* MB/s */", "Request": "/* MB/s */"}],
 
   "DataXMData":     {},
 

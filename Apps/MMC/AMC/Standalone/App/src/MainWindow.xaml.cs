@@ -41,7 +41,6 @@ public partial class MainWindow : Window
     private IControllerApi?           _north;
     private AvatarUaHost?             _avatar;
     private SpeechListener?           _ears;
-    private MachineVoice?             _voice;
     private readonly TypedInput       _typed;
     private CancellationTokenSource?  _stopping;
     private Task?                     _running;
@@ -63,7 +62,6 @@ public partial class MainWindow : Window
             _avatar = new AvatarUaHost(Web, Dispatcher, AmdDir, AssetsDir);
             await _avatar.InitAsync();
             _ears  = new SpeechListener(_avatar);
-            _voice = new MachineVoice(_avatar, MachineName, () => new RemoteControllerApi(Program.ControllerUrl), Program.Record);
             var workflow = new WorkflowReader().Read(File.ReadAllText(WorkflowPath));
             _north = new RemoteControllerApi(Program.ControllerUrl);
             await Task.Delay(TimeSpan.FromSeconds(2.0));   // let the avatar/WebView settle before speaking
@@ -102,7 +100,6 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
-        try { _voice?.Dispose(); } catch { }
         try { (_north as IDisposable)?.Dispose(); } catch { }
         base.OnClosed(e);
     }
@@ -119,7 +116,7 @@ public partial class MainWindow : Window
     private async Task TellAsync(string words)
     {
         Dispatcher.Invoke(() => InstructionText.Text = words);
-        if (_voice is not null) await _voice.SayAsync(words);
+        await Task.CompletedTask;   // the words of the workflow are said by the Module (the step `say`); this window shows them
     }
 
     // Once in a turn: the microphone and the text box are asked for together, and a microphone that listens again does not tell again.

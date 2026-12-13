@@ -90,11 +90,11 @@ public class MqaAppTests
             })
             .RegisterPresent("screen", _ => Task.CompletedTask)
             .RegisterPresent("stage", _ => Task.CompletedTask)
-            .RegisterPresent("avatar", data => { if (data.ContainsKey("PAF-PAV-V1.6")) lock (log) log.Add("answer"); return Task.CompletedTask; });
+            .RegisterPresent("avatar", data => { if (data.TryGetValue("PAF-PAV-V1.6", out var pav)) lock (log) log.Add(pav.Contains("said") ? "said" : "answer"); return Task.CompletedTask; });   // what she says herself comes as a Portable Avatar too
 
         var why = await AppWorkflow.RunAsync(AppWorkflow.Load("MQA"), api, devices, stop.Token);
 
-        Assert.Equal(new[] { "start " + Module, "yes/no 1", "picture", "question", "advance " + Module, "answer", "yes/no 2", "stop " + Module }, log);
+        Assert.Equal(new[] { "start " + Module, "say", "said", "yes/no 1", "say", "said", "picture", "say", "said", "question", "advance " + Module, "answer", "say", "said", "yes/no 2", "say", "said", "stop " + Module }, log);
         var turn = api.Turns.Single();
         Assert.Contains(turn, d => d.DataType == "OSD-BVO-V1.5");
         Assert.Contains(turn, d => d.DataType == "OSD-BTO-V1.5" && d.Json.Contains("What is it?"));

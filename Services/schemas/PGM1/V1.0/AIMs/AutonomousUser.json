@@ -76,7 +76,7 @@
                       {"Output": {"AIMCode": "PGM-BKN-V1.0", "DataType": "PGM-FRS-V1.0"}, "Input": {"AIMCode": "PGM-AUF-V1.0", "DataType": "PGM-FRS-V1.0"}},
                       {"Output": {"AIMCode": "PGM-PAL-V1.0", "DataType": "MMC-EST-V2.5"}, "Input": {"AIMCode": "PGM-AUF-V1.0", "DataType": "MMC-EST-V2.5"}},
                       {"Output": {"AIMCode": "PGM-AUF-V1.0", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMCode": "", "DataType": "PAF-PAV-V1.6"}},
-                      {"Output": {"AIMCode": "PGM-AUF-V1.0", "DataType": "MMM-PAT-V2.2"}, "Input": {"AIMCode": "PGM-AUC-V1.0", "DataType": "MMM-PAT-V2.2"}},
+                      {"Output": {"AIMCode": "PGM-AUF-V1.0", "DataType": "MMM-PAT-V2.2"}, "Input": {"AIMCode": "PGM-AUC-V1.0", "DataType": "MMM-PAT-V2.2", "PortNumber": 1}},
                       {"Output": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-UCS-V1.0"}, "Input": {"AIMCode": "", "DataType": "PGM-UCS-V1.0"}},
                       {"Output": {"AIMCode": "", "DataType": "PGM-UCS-V1.0"}, "Input": {"AIMCode": "PGM-AUC-V1.0", "DataType": "PGM-UCS-V1.0"}},
                       {"Output": {"AIMCode": "", "DataType": "OSD-BSO-V1.5"}, "Input": {"AIMCode": "PGM-CXT-V1.0", "DataType": "OSD-BSO-V1.5"}},
@@ -122,7 +122,9 @@
                       {"Name": "GPU:Number",           "Minimum": "/* integer, 0=all */", "Maximum": "/* integer, 0=all */", "Request": "/* integer */"},
                       {"Name": "GPU:CUDA:Class",       "Minimum": "/* string */",         "Maximum": "/* string */",         "Request": "/* string */"},
                       {"Name": "GPU:CUDA:FrameBuffer", "Minimum": "/* GB */",             "Maximum": "/* GB */",             "Request": "/* GB */"},
-                      {"Name": "GPU:CUDA:MemorySpeed", "Minimum": "/* GB/s */",           "Maximum": "/* GB/s */",           "Request": "/* GB/s */"}],
+                      {"Name": "GPU:CUDA:MemorySpeed", "Minimum": "/* GB/s */",           "Maximum": "/* GB/s */",           "Request": "/* GB/s */"},
+                      {"Name": "Reception", "Minimum": "/* MB/s */",           "Maximum": "/* MB/s */",           "Request": "/* MB/s */"},
+                      {"Name": "Transmission", "Minimum": "/* MB/s */",           "Maximum": "/* MB/s */",           "Request": "/* MB/s */"}],
 
   "DataXMData":       { },
 

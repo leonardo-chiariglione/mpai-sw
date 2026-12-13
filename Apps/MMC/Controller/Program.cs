@@ -39,7 +39,11 @@ internal static class Program
         using var north = new ControllerApi(amds, settings,
             s => new CompositeProvider(new AmcProvider(s), new McaProvider(s), new MtsProvider(s), new NprProvider(s), new AmqProvider(s),
                 new AcrProvider(s), new MacProvider(s), new MqaProvider(s)));      // TST: its AIMs are MtsProvider's
-        var runner = new ControllerApiRunner(north, store);
+        // ONE CONTROLLER FOR EACH MODULE (AIF V3.0 CTR-1): every Module a client starts runs in a Controller of its own, made here; the Controller above only answers for the Modules started at load.
+        ControllerApi Make() => new ControllerApi(amds, settings,
+            s => new CompositeProvider(new AmcProvider(s), new McaProvider(s), new MtsProvider(s), new NprProvider(s), new AmqProvider(s),
+                new AcrProvider(s), new MacProvider(s), new MqaProvider(s)));
+        var runner = new ControllerApiRunner(north, store, Make);
         var server = new MasServer(runner, PortDataCodecs.Default(), url);
         Console.WriteLine($"  Listening:   {url}");
         Console.WriteLine($"  AMDs:        {amds}");

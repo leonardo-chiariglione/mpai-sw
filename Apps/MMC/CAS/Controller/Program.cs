@@ -35,7 +35,8 @@ internal static class Program
         var store = new AmdStore(amds);
         store.Scan();
         using var north = new ControllerApi(amds, settings, s => new Mpai.Mmc.Cps.CpsProvider(s));
-        var runner = new ControllerApiRunner(north, store);
+        // ONE CONTROLLER FOR EACH MODULE (AIF V3.0 CTR-1): every Module a client starts runs in a Controller of its own, made here; the Controller above only answers for the Modules started at load.
+        var runner = new ControllerApiRunner(north, store, () => new ControllerApi(amds, settings, s => new Mpai.Mmc.Cps.CpsProvider(s)));
         var server = new MasServer(runner, PortDataCodecs.Default(), url);
         Console.WriteLine($"  Listening:   {url}");
         Console.WriteLine($"  AMDs:        {amds}");

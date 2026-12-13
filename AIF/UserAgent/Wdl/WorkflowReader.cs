@@ -376,7 +376,7 @@ public sealed class WorkflowReader
             // The step ends when she has finished speaking.
             case "say":
             {
-                int at = rest.IndexOf(" give ", StringComparison.OrdinalIgnoreCase);
+                int at = rest.LastIndexOf(" give ", StringComparison.OrdinalIgnoreCase);   // the last: the words may contain " give " ("I will give it to you")
                 if (at < 0) throw new WorkflowSyntaxError(n, "'say' expects words then 'give'.");
 
                 var head = rest.Substring(0, at).Trim();

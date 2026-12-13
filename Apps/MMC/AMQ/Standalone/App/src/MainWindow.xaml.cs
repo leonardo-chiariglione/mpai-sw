@@ -116,7 +116,7 @@ public partial class MainWindow : Window
     private async Task TellAsync(string words)
     {
         Dispatcher.Invoke(() => InstructionText.Text = words);
-        if (_voice is not null) await _voice.SayAsync(words);
+        await Task.CompletedTask;   // said by the Module (the step `say` of the workflow), not by a Module this User Agent starts
     }
 
     // ---- the devices of this User Agent ---------------------------------------------------------------------------
@@ -188,8 +188,7 @@ public partial class MainWindow : Window
             Dispatcher.Invoke(() => AnswerText.Text = words);
             SetStatus("done.");
             if (AvatarUtterance.FromPortableAvatar(pav) is { } utterance) await _voice!.PresentAsync(utterance);
-            else if (words.Length > 0) await _voice!.SayAsync(words);
-            else SetStatus("The Module gave no answer.");
+            else SetStatus("The Module gave no speech.");
         });
 
         return devices;

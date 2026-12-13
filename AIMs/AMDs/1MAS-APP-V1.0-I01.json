@@ -19,7 +19,7 @@
   "SubAIMs":          [{ "Identifier": { "ImplementerID": "1", "ImplementationID": "PAF-RSR-V1.6-I01", "AIMInstID": "1PAF-RSR-V1.6-I01", "Relation": "Internal" } },
                        { "Identifier": { "ImplementerID": "1", "ImplementationID": "MMC-ASR-V2.5-I01", "AIMInstID": "1MMC-ASR-V2.5-I01", "Relation": "Internal" } }],
 
-  "Topology":         [{"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-BTO-V1.5"}},
+  "Topology":         [{"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}},
                           {"Output": {"AIMInstID": "", "DataType": "MMC-EPS-V2.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "MMC-EPS-V2.5"}},
                           {"Output": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMInstID": "", "DataType": "PAF-PAV-V1.6", "PortNumber": 1}},
                           {"Output": {"AIMInstID": "", "DataType": "OSD-BSO-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1MMC-ASR-V2.5-I01", "DataType": "OSD-BSO-V1.5", "PortNumber": 2}},

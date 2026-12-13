@@ -1,5 +1,7 @@
 using System.Text;
 using AIF.Controller;
+using Mpai.Aif.PortData;
+using Mpai.Aif.Api;
 using Mpai.Aims.Tts;
 using Mpai.Core;
 using Mpai.Core.OSD;
@@ -13,7 +15,11 @@ namespace Mpai.Mmm.Server;
 public sealed class SummaryServices(string root, string model = "llama3.1") : IDisposable
 {
     private readonly Lazy<OllamaClient> llm = new(() => new OllamaClient(model, context: 8192));
-    private readonly Lazy<PiperTtsAim> tts = new(() => TtsFactory.Create(ModelFiles.SettingsOf(root, "1MMC-TTS-V2.5-I01", new Dictionary<string, string>())));
+    // The voice is the Module 1MMC-TTS-V2.5-I01, started by a Controller of its own (AIF V3.0 CTR-1); the text is given at its Input Port and the speech taken at its Output Port.
+    private const string TtsAim = "1MMC-TTS-V2.5-I01";
+    private static AimModule TtsModule(string root, IReadOnlyDictionary<string, string> settings) =>
+        new(root, TtsAim, settings, (store, name, s) => new TtsAimProcessor(name, TtsFactory.Create(new Dictionary<string, string>(s)), AimPortReader.Load(store, name)));
+    private readonly Lazy<AimModule> tts = new(() => TtsModule(root, ModelFiles.SettingsOf(root, TtsAim, new Dictionary<string, string>())));
 
     private static readonly Dictionary<string, string> Names = new()
     {
@@ -44,27 +50,28 @@ public sealed class SummaryServices(string root, string model = "llama3.1") : ID
 
     // The text spoken in the language, as 16 kHz, 16 bit, mono PCM (what the clients play).
     // A MALE ENGLISH VOICE (2026-12-07: "Leo is male"): the Piper voice "alan" of Text-To-Speech, which the settings hold for en-GB.
-    private readonly Lazy<PiperTtsAim> male = new(() =>
+    private readonly Lazy<AimModule> male = new(() =>
     {
-        var s = new Dictionary<string, string>(ModelFiles.SettingsOf(root, "1MMC-TTS-V2.5-I01", new Dictionary<string, string>()));
+        var s = new Dictionary<string, string>(ModelFiles.SettingsOf(root, TtsAim, new Dictionary<string, string>()));
         var voice = (s["Voice:en-GB"], s["VoiceConfig:en-GB"]);
         foreach (var key in s.Keys.Where(k => k.StartsWith("Voice:", StringComparison.OrdinalIgnoreCase) || k.StartsWith("VoiceConfig:", StringComparison.OrdinalIgnoreCase)).ToList()) s.Remove(key);
         (s["VoiceModel"], s["VoiceConfig"]) = voice;
-        return TtsFactory.Create(s);
+        return TtsModule(root, s);
     });
 
     public Task<byte[]> SynthesiseMaleAsync(string text) => SpeakAsync(male.Value, text, "en");
     public Task<byte[]> SynthesiseAsync(string text, string language) => SpeakAsync(tts.Value, text, language);
 
-    private static async Task<byte[]> SpeakAsync(PiperTtsAim speaker, string text, string language)
+    private static async Task<byte[]> SpeakAsync(AimModule speaker, string text, string language)
     {
         var qualifier = new TextQualifier
         {
             TextQualifierID = Guid.NewGuid().ToString(),
             Attributes = new TextAttributes { Language = new Language { LanguageCode = language, LanguageFormat = LanguageFormat.Iso639_1 } }
         };
-        var spoken = await speaker.ProcessAsync(BasicTextObject.FromText(text, qualifier));
-        var wav = spoken.Data;
+        var given = await speaker.AdvanceAsync(new ControllerApi.Datum("OSD-BTO-V1.5", 1, MpaiJson.ToJson(BasicTextObject.FromText(text, qualifier))));
+        var speech = given.FirstOrDefault(d => d.DataType == "OSD-BSO-V1.5" && d.PortNumber == 1);
+        var wav = speech.Json is null ? Array.Empty<byte>() : PortObjects.ReadSpeech(speech.Json).Data;
         if (wav.Length < 44) throw new InvalidOperationException($"no voice spoke the summary in '{language}'");
         var rate = BitConverter.ToInt32(wav, 24);
         var pcm = Mpai.Mmm.Client.Speech.PcmOfWav(wav);
@@ -86,5 +93,10 @@ public sealed class SummaryServices(string root, string model = "llama3.1") : ID
         return result;
     }
 
-    public void Dispose() { if (llm.IsValueCreated) llm.Value.Dispose(); }
+    public void Dispose()
+    {
+        if (llm.IsValueCreated) llm.Value.Dispose();
+        if (tts.IsValueCreated) tts.Value.Dispose();
+        if (male.IsValueCreated) male.Value.Dispose();
+    }
 }

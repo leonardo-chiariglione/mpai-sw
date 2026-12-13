@@ -61,6 +61,25 @@ public class AppModulesTests
     private static bool Spoke(ControllerApi.Result r) =>
         AvatarUtterance.FromPortableAvatar(r.ByType("PAF-PAV-V1.6")) is { MachineSpeechWav.Length: > 200 };
 
+    // THE WORDS THE WORKFLOW SAYS (the WDL step `say`), given at the Port AMQ declares for them (OSD-BTO #2): the Module makes the voice with its own Text-To-Speech and the Portable
+    // Avatar with its own Portable Avatar Multiplexing - no second Module - and gives the Portable Avatar at its boundary, as it does for an answer.
+    [SkippableFact]
+    public void AmqSaysTheWordsItIsGivenAsAPortableAvatar()
+    {
+        Skip.IfNot(TestModels.Can("ggml-small.bin"), "The models cannot be had: the L3s declare them, and Access holds them or cannot obtain them.");
+        using var api = Controller();
+        int id = -1;
+        try
+        {
+            var r = Turn(api, AMQ, out id, Text(2, "Please select a picture."));
+            Assert.True(Spoke(r), $"{AMQ} gave no speech for the words it was given{Why(api, id)}");
+            var pav = JsonNode.Parse(r.ByType("PAF-PAV-V1.6") ?? "{}") as JsonObject;
+            var said = pav?["TextObject"] is JsonObject txo ? MpaiJson.FromJson<BasicTextObject>(txo.ToJsonString()).GetText() : "";
+            Assert.Contains("select a picture", said, StringComparison.OrdinalIgnoreCase);
+        }
+        finally { api.StopFlow(id); }
+    }
+
     [SkippableFact]
     public void AmqAnswersAQuestionAboutAPicture()
     {
@@ -98,8 +117,12 @@ public class AppModulesTests
             .RegisterPresent("stage", data => { if (data.TryGetValue("OSD-BVO-V1.5", out var v)) staged = v; return Task.CompletedTask; })
             .RegisterPresent("screen", data =>
             {
-                if (data.TryGetValue("Prompt", out var said1)) lock (prompts) prompts.Add(said1);
-                if (data.TryGetValue("PAF-PAV-V1.6", out var pav)) avatar = pav;
+                // What she says herself comes as the Module's Portable Avatar too (the step `say`); the answer is the one that is not one of her prompts.
+                if (data.TryGetValue("PAF-PAV-V1.6", out var pav))
+                {
+                    var words = AvatarUtterance.TextOfPortableAvatar(pav) ?? "";
+                    if (words.Contains("red", StringComparison.OrdinalIgnoreCase)) avatar = pav; else lock (prompts) prompts.Add(words);
+                }
                 return Task.CompletedTask;
             });
         var said = new List<string>();

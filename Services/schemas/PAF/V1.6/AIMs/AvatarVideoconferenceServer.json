@@ -53,6 +53,8 @@
                            {"Name": "GPU:Number", "Minimum": "/* integer, 0=all */", "Maximum": "/* integer, 0=all */", "Request": "/* integer */"},
                            {"Name": "GPU:CUDA:Class", "Minimum": "/* string */", "Maximum": "/* string */", "Request": "/* string */"},
                            {"Name": "GPU:CUDA:FrameBuffer", "Minimum": "/* GB */", "Maximum": "/* GB */", "Request": "/* GB */"},
-                           {"Name": "GPU:CUDA:MemorySpeed", "Minimum": "/* GB/s */", "Maximum": "/* GB/s */", "Request": "/* GB/s */"}],
+                           {"Name": "GPU:CUDA:MemorySpeed", "Minimum": "/* GB/s */", "Maximum": "/* GB/s */", "Request": "/* GB/s */"},
+                           {"Name": "Reception", "Minimum": "/* MB/s */", "Maximum": "/* MB/s */", "Request": "/* MB/s */"},
+                           {"Name": "Transmission", "Minimum": "/* MB/s */", "Maximum": "/* MB/s */", "Request": "/* MB/s */"}],
   "DataXMData":           {},
   "Documentation":        [{"Type": "Specification", "URI": "https://mpai.community/standards/mpai-paf/v1-6/"}] }

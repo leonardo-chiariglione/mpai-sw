@@ -200,6 +200,10 @@ aif:GPUCUDAFrameBuffer a owl:NamedIndividual, aif:Resource ; rdfs:label "GPU:CUD
     rdfs:seeAlso <https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy> .
 aif:GPUCUDAMemorySpeed a owl:NamedIndividual, aif:Resource ; rdfs:label "GPU:CUDA:MemorySpeed"@en ; skos:notation "GPU:CUDA:MemorySpeed" ; skos:definition "The memory speed of a CUDA GPU, in GHz."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;
     rdfs:seeAlso <https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy> .
+aif:Reception a owl:NamedIndividual, aif:Resource ; rdfs:label "Reception"@en ; skos:notation "Reception" ; skos:definition "The rate at which the Module receives data, in MB/s."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy> .
+aif:Transmission a owl:NamedIndividual, aif:Resource ; rdfs:label "Transmission"@en ; skos:notation "Transmission" ; skos:definition "The rate at which the Module transmits data, in MB/s."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;
+    rdfs:seeAlso <https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy> .
 aif:TokenAuthentication a owl:NamedIndividual, aif:AuthenticationMethod ; rdfs:label "Token Authentication"@en ; skos:notation "Token Authentication" ; skos:definition "Authentication by a token."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;
     rdfs:seeAlso <https://services.mpai.community/schemas/AIF/V3.0/data/AIFMetadata.json#/properties/Authentication> .
 aif:CertificateBasedAuthentication a owl:NamedIndividual, aif:AuthenticationMethod ; rdfs:label "Certificate-based Authentication"@en ; skos:notation "Certificate-based Authentication" ; skos:definition "Authentication by a certificate."@en ; dcterms:source <https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/> ;

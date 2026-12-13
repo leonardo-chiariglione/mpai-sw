@@ -12,6 +12,10 @@
 #  the answer as a Text Object and as a Speech Object, made by Text-To-Speech in
 #  the Module. The User Agent renders it with the avatar it keeps.
 #
+#  What she says herself - the questions and the instructions of this workflow - is said by the Module too: the words are given at the Port
+#  the Module declares for them (OSD-BTO-V1.5:2), its Text-To-Speech makes the voice and its Portable Avatar Multiplexing the Portable Avatar,
+#  which comes back at the same boundary Port as an answer (the step `say`). The User Agent starts no other Module for her voice.
+#
 #  There is no welcome here: this App runs under the MAS launcher, which welcomes
 #  the person and offers the Apps (MPAI-MAS.orch). The person chooses a picture,
 #  asks, hears the answer, and goes on with another picture until Stop.
@@ -27,7 +31,7 @@ on Start:
 
     # --- first she asks whether the person wants to ask about a picture (the answer is spoken or typed) ---
 
-    prompt "Do you want to ask a question about a picture?"
+    say (OSD-BTO-V1.5:2) "Do you want to ask a question about a picture?" give (PAF-PAV-V1.6)
     acquire Wanted (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "YesNo" } } }
 
     branch on Wanted contains "yes" {
@@ -36,13 +40,13 @@ on Start:
 
             # --- the picture the person chooses: the image folder opens, and the picture is shown on the stage ---
 
-            prompt "Please select a picture."
+            say (OSD-BTO-V1.5:2) "Please select a picture." give (PAF-PAV-V1.6)
             acquire Picture (OSD-BVO-V1.5) = { "VisualQualifier": { "Formats": { "Content": { "2D": { "Static": "JPEG" } } } } }
             present Picture
 
             # --- the question, spoken or typed, whichever comes first ---
 
-            prompt "Ask your question: speak, or type it and press Enter."
+            say (OSD-BTO-V1.5:2) "Ask your question: speak, or type it and press Enter." give (PAF-PAV-V1.6)
             acquire UserQuestion (OSD-BSO-V1.5) via VAD
                  or TypedQuestion (OSD-BTO-V1.5)
 
@@ -63,20 +67,19 @@ on Start:
 
             # --- another picture? yes: she asks to select it; else she says so and the App ends ---
 
-            prompt "Do you want to ask a question about another picture?"
+            say (OSD-BTO-V1.5:2) "Do you want to ask a question about another picture?" give (PAF-PAV-V1.6)
             acquire Another (OSD-BTO-V1.5) = { "TextQualifier": { "Attributes": { "TextRole": "YesNo" } } }
 
             branch on Another contains "yes" {
                 wait 1s
             } else {
-                prompt "Maybe another time."
+                say (OSD-BTO-V1.5:2) "Maybe another time." give (PAF-PAV-V1.6)
                 end
             }
 
     } else {
 
-        prompt "Maybe another time."
-
+        say (OSD-BTO-V1.5:2) "Maybe another time." give (PAF-PAV-V1.6)
     }
 on Stop:
     ask Controller to stop

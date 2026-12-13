@@ -45,7 +45,7 @@ public class CpsCasTests
 
         // Conversation with Personal Status and Conversation About a Scene have the same front end (decks of 2026-11-15): the Multimodal Frontend Description, then
         // Entity Body Description and Visual Object Identification (they replace Visual Instance Identification); every AIM under them has code.
-        string[] front = ["OSD-MFD", "PAF-EBD", "CVE-VOI", "MMC-ASR", "MMC-NLU", "MMC-PSE", "MMC-EDP", "PAF-PMX"];
+        string[] front = ["OSD-MFD", "PAF-EBD", "CVE-VOI", "MMC-ASR", "MMC-NLU", "MMC-PSE", "MMC-EDP", "PAF-PMX", "MMC-TTS"];   // the Text-To-Speech after them: the Module says its WordsToSay (OSD-BTO #1) itself
         Assert.Equal(front, Subs("1MMC-CPS-V2.5-I01"));
         Assert.Equal(front, Subs("1MMC-CAS-V2.5-I01"));
         void Leaves(string inst)

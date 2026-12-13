@@ -272,7 +272,8 @@
     {
       "Output": {
         "AIMInstID": "1MMC-ASR-V2.5-I02",
-        "DataType": "OSD-BTO-V1.5"
+        "DataType": "OSD-BTO-V1.5",
+        "PortNumber": 1
       },
       "Input": {
         "AIMInstID": "1OSD-MSM-V1.5-I01",

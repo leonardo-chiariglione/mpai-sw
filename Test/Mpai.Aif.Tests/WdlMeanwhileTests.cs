@@ -121,9 +121,12 @@ public class WdlMeanwhileTests(ITestOutputHelper output)
         const string words = "Thank you, wait while the model is uploaded.";
         var speech = await Mpai.Aims.Tts.TtsFactory.Create(TestModels.Settings("1MMC-TTS-V2.5-I01")).ProcessAsync(BasicTextObject.FromText(words));
         var speaking = TimeSpan.FromSeconds(Mpai.Osd.Speech.Audio.FromWav(speech.Data).Seconds);
-        var now = File.ReadAllText(Path.Combine(Repository.Root, "Apps", "MMC", "NPR", "MMC-NPR.orch"));
-        Assert.Contains("meanwhile prompt \"" + words + "\"", now);
-        var was = now.Replace("meanwhile prompt \"", "prompt \"");
+        // Since 2026-12-13 the App's workflow has the Module say the words (`say`, one thing at a time); `meanwhile` is measured on the same workflow with the words as a prompt.
+        var orch = File.ReadAllText(Path.Combine(Repository.Root, "Apps", "MMC", "NPR", "MMC-NPR.orch"));
+        var sayLine = "say (OSD-BTO-V1.5:2) \"" + words + "\" give (PAF-PAV-V1.6)";
+        Assert.Contains(sayLine, orch);
+        var now = orch.Replace(sayLine, "meanwhile prompt \"" + words + "\"");
+        var was = orch.Replace(sayLine, "prompt \"" + words + "\"");
         var page = MpaiJson.ToJson(BasicVisualObject.FromFile("npr-page.png", File.ReadAllBytes(Path.Combine(folder, "npr-page.png")), "Visual Object"));
 
         async Task<double> Measure(string text)
@@ -139,7 +142,7 @@ public class WdlMeanwhileTests(ITestOutputHelper output)
                 .RegisterPresent("screen", async data => { if (data.TryGetValue("Prompt", out var p) && p == words) await Task.Delay(speaking); })
                 .RegisterPresent("avatar", data =>
                 {
-                    if (data.ContainsKey("PAF-PAV-V1.6") && seconds < 0) { seconds = clock.Elapsed.TotalSeconds; done.Cancel(); }
+                    if (data.ContainsKey("PAF-PAV-V1.6") && clock.IsRunning && seconds < 0) { seconds = clock.Elapsed.TotalSeconds; done.Cancel(); }
                     return Task.CompletedTask;
                 });
             var interpreter = new Mpai.Ua.WorkflowInterpreter(api.Async(), devices, _ => { });

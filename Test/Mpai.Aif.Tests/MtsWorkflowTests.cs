@@ -44,7 +44,7 @@ public class MtsWorkflowTests
             {
                 if (data.ContainsKey("PAF-PAV-V1.6"))
                 {
-                    lock (log) log.Add("avatar");
+                    lock (log) log.Add(data["PAF-PAV-V1.6"].Contains("translation") ? "avatar" : "avatar said");   // what she says herself comes as a Portable Avatar too
                     if (log.Count(l => l == "avatar") == 2) stop.Cancel();
                 }
                 return Task.CompletedTask;
@@ -54,7 +54,10 @@ public class MtsWorkflowTests
 
         Assert.Equal(new[]
         {
-            "start 1MMC-MTS-V2.5-I01", "model", "languages",
+            "start 1MMC-MTS-V2.5-I01", "model",
+            "say", "avatar said",                                          // the welcome
+            "languages",
+            "say", "avatar said",                                          // now speak, or type
             "typed 1", "advance 1MMC-MTS-V2.5-I01", "shown translation 1", "avatar",
             "typed 2", "advance 1MMC-MTS-V2.5-I01", "shown translation 2", "avatar",
             "stop 1MMC-MTS-V2.5-I01"

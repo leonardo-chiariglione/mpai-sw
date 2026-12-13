@@ -44,23 +44,25 @@ public class AmqWorkflowTests
 
         var why = await AppWorkflow.RunAsync(AppWorkflow.Load("AMQ"), api, devices, stop.Token);
 
+        // What she says herself is said by the Module (the step `say`: the words at OSD-BTO-V1.5:2, the Portable Avatar back), one exchange for each, and presented as an answer is.
         Assert.Equal(new[]
         {
             "start 1MMC-AMQ-V2.5-I01",
-            "prompt: Do you want to ask a question about a picture?", "typed yes",
-            "prompt: Please select a picture.", "picture True", "stage",
-            "prompt: Ask your question: speak, or type it and press Enter.",   // in the .orch since 2026-12-07 (N-81)
-            "typed question", "advance 1MMC-AMQ-V2.5-I01", "avatar",
-            "prompt: Do you want to ask a question about another picture?", "typed no",
-            "prompt: Maybe another time.",
+            "say", "avatar", "typed yes",                                  // Do you want to ask a question about a picture?
+            "say", "avatar", "picture True", "stage",                      // Please select a picture.
+            "say", "avatar",                                               // Ask your question: speak, or type it and press Enter.
+            "typed question", "advance 1MMC-AMQ-V2.5-I01", "avatar",       // the answer
+            "say", "avatar", "typed no",                                   // Do you want to ask a question about another picture?
+            "say", "avatar",                                               // Maybe another time.
             "stop 1MMC-AMQ-V2.5-I01"
         }, log);
 
-        Assert.Single(api.Turns);
-        Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BVO-V1.5");
-        Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("What is this?"));
+        Assert.Equal(5, api.Said.Count);
+        Assert.Contains("Do you want to ask a question about a picture?", api.Said[0]);
+        var question = Assert.Single(api.Turns);
+        Assert.Contains(question, d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 1 && d.Json.Contains("What is this?"));
         // The machine's ID the .orch offers (changed from "MPAI as a Service" on 2026-12-04, ef08b1e0; the test followed on 2026-12-07, N-80).
-        Assert.Contains(api.Turns[0], d => d.DataType == "string" && System.Text.Json.JsonSerializer.Deserialize<string>(d.Json) == "What's in a picture");
+        Assert.Contains(question, d => d.DataType == "string" && System.Text.Json.JsonSerializer.Deserialize<string>(d.Json) == "What's in a picture");
         Assert.True(why.Length > 0);
     }
 }

@@ -139,6 +139,8 @@ INDIVIDUALS = [
     ('GPUCUDAClass', 'GPU:CUDA:Class', 'Resource', 'The compute capability of a CUDA GPU, from SM10 to SM90.', VOC, R, []),
     ('GPUCUDAFrameBuffer', 'GPU:CUDA:FrameBuffer', 'Resource', 'The frame buffer of a CUDA GPU: its size in GB and its memory type (GDDR to GDDR6X).', VOC, R, []),
     ('GPUCUDAMemorySpeed', 'GPU:CUDA:MemorySpeed', 'Resource', 'The memory speed of a CUDA GPU, in GHz.', VOC, R, []),
+    ('Reception', 'Reception', 'Resource', 'The rate at which the Module receives data, in MB/s.', VOC, R, []),
+    ('Transmission', 'Transmission', 'Resource', 'The rate at which the Module transmits data, in MB/s.', VOC, R, []),
     ('TokenAuthentication', 'Token Authentication', 'AuthenticationMethod', 'Authentication by a token.', VOC, AIFMD + '#/properties/Authentication', []),
     ('CertificateBasedAuthentication', 'Certificate-based Authentication', 'AuthenticationMethod', 'Authentication by a certificate.', VOC, AIFMD + '#/properties/Authentication', []),
     ('PasswordBasedAuthentication', 'Password-based Authentication', 'AuthenticationMethod', 'Authentication by a password.', VOC, AIFMD + '#/properties/Authentication', []),

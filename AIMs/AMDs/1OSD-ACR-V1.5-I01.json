@@ -27,7 +27,7 @@
                         {"Output": {"AIMInstID": "", "DataType": "OSD-BSO-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1MMC-ESD-V2.5-I01", "DataType": "OSD-BSO-V1.5"}},
                         {"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMInstID": "1PAF-EFD-V1.6-I01", "DataType": "OSD-BTO-V1.5"}},
                         {"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMInstID": "1MMC-ESD-V2.5-I01", "DataType": "OSD-BTO-V1.5"}},
-                        {"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-BTO-V1.5"}},
+                        {"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}},
                         {"Output": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMInstID": "", "DataType": "PAF-PAV-V1.6", "PortNumber": 1}},
                         {"Output": {"AIMInstID": "", "DataType": "OSD-B3O-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-B3O-V1.5"}},
                         {"Output": {"AIMInstID": "", "DataType": "string", "PortNumber": 1}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "string"}},

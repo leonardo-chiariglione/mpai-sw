@@ -22,7 +22,7 @@ namespace Mpai.Aif.Tests;
 public class AmsAgreementTests
 {
     private static readonly RoadMap Map = RoadMap.Grid(3).Named(CavDialogueTests.Places);
-    private static readonly JsonObject DomainType = (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Root, "Apps", "CAV", "CAO", "Access", "CavTecDomainKnowledge.json")))!;
+    private static readonly JsonObject DomainType = (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Root, "Apps", "CAV", "CAO", "Access", "CavTecDomainKnowledgeOntology.json")))!;
 
     private static string Retrieved(string said) => DkrAimProcessor.Retrieve(DkrAimProcessor.Merge(DomainType, RouteSelectionPlanning.Knowledge(Map)), said).ToJsonString();
 

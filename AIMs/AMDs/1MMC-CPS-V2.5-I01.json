@@ -79,6 +79,7 @@
       "Protocol": "",
       "IsRemote": false
     },
+    {"Name": "WordsToSay", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "PortNumber": 2, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
     {
       "Name": "PortableAvatar",
       "Direction": "Output",
@@ -150,6 +151,14 @@
         "ImplementerID": "1",
         "ImplementationID": "PAF-PMX-V1.6-I01",
         "AIMInstID": "1PAF-PMX-V1.6-I01",
+        "Relation": "Internal"
+      }
+    },
+    {
+      "Identifier": {
+        "ImplementerID": "1",
+        "ImplementationID": "MMC-TTS-V2.5-I01",
+        "AIMInstID": "1MMC-TTS-V2.5-I01",
         "Relation": "Internal"
       }
     }
@@ -411,7 +420,11 @@
         "AIMInstID": "",
         "DataType": "PAF-PAV-V1.6"
       }
-    }
+    },
+    {"Output": {"AIMInstID": "1MMC-EDP-V2.5-I01", "DataType": "OSD-BTO-V1.5"}, "Input": {"AIMInstID": "1MMC-TTS-V2.5-I01", "DataType": "OSD-BTO-V1.5"}},
+    {"Output": {"AIMInstID": "1MMC-TTS-V2.5-I01", "DataType": "OSD-BSO-V1.5"}, "Input": {"AIMInstID": "1PAF-PMX-V1.6-I01", "DataType": "OSD-BSO-V1.5"}},
+    {"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMInstID": "1MMC-TTS-V2.5-I01", "DataType": "OSD-BTO-V1.5"}},
+    {"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMInstID": "1PAF-PMX-V1.6-I01", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}}
   ],
   "Implementations": [
     {

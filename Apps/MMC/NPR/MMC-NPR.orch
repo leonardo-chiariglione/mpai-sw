@@ -24,28 +24,26 @@ on Start:
 
     # --- the page the person chooses, shown on the stage ---
 
-    prompt "Choose a newspaper page."
-
+    say (OSD-BTO-V1.5:2) "Choose a newspaper page." give (PAF-PAV-V1.6)
     acquire Page (OSD-BVO-V1.5)
     present Page
 
-    prompt "Click on a column and I will read it."
-
+    say (OSD-BTO-V1.5:2) "Click on a column and I will read it." give (PAF-PAV-V1.6)
     loop until Stop:
 
         # --- the point the person clicks, anywhere in a column ---
 
         acquire Column (OSD-PNT-V1.5)
 
+        # --- said by the Module before it works on the column: a Module does one thing at a time ---
+
+        say (OSD-BTO-V1.5:2) "Thank you, wait while the model is uploaded." give (PAF-PAV-V1.6)
+
         # --- the Module is given the page, the point and the machine's ID ---
 
         offer Page (OSD-BVO-V1.5)
         offer Column (OSD-PNT-V1.5)
         offer MachineID (string:1) = "Read newspapers"
-
-        # --- said WHILE the Module works on the column (meanwhile: the ask does not wait for the words) ---
-
-        meanwhile prompt "Thank you, wait while the model is uploaded."
 
         # --- and gives the text of the column, as the machine's Portable Avatar ---
 

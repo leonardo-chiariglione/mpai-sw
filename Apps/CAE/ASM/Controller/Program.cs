@@ -87,17 +87,20 @@ internal static class Program
         store.Scan();
         using var north = new ControllerApi(prepared.Amds, prepared.Settings,
             s => new CompositeProvider(new AsmProvider(prepared.Amds), new VciProvider(s), new LeafAimsProvider(s), new AmqProvider(s)));
-        var runner = new ControllerApiRunner(north, store);
+        // ONE CONTROLLER FOR EACH MODULE (AIF V3.0 CTR-1): ASM, and the Module that makes the machine's voice, each run in a Controller of their own; the Shared Storage of ASM is bound in its own.
+        ControllerApi Make() => new ControllerApi(prepared.Amds, prepared.Settings,
+            s => new CompositeProvider(new AsmProvider(prepared.Amds), new VciProvider(s), new LeafAimsProvider(s), new AmqProvider(s)));
+        var runner = new ControllerApiRunner(north, store, Make);
 
         // THE USER AGENT STARTS THE MODULE (the route Start of the Controller API); the Controller does what the L3 says, and keeps the Module's Shared Storage where it was told.
-        runner.Started += module =>
+        runner.Prepare = (api, id, module, person) =>
         {
             if (module != Asm) return;
             Directory.CreateDirectory(storage);
-            var bound = north.SharedStorageInit(runner.IdOf(Asm), storage);
+            var bound = api.SharedStorageInit(id, storage);
             Console.WriteLine($"  {Asm}: started; its Shared Storage is {storage} ({bound})");
             if (keepUntil is not null)
-                Console.WriteLine($"  What is stored from now on is kept until {keepUntil}: {north.SharedStorageKeep(storage, "Data", AIF.SharedStorage.StorageTime.Parse("until " + keepUntil))}");
+                Console.WriteLine($"  What is stored from now on is kept until {keepUntil}: {api.SharedStorageKeep(storage, "Data", AIF.SharedStorage.StorageTime.Parse("until " + keepUntil))}");
         };
 
         var server = new MasServer(runner, PortDataCodecs.Default(), url);

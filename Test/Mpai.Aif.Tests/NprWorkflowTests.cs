@@ -23,9 +23,17 @@ public class NprWorkflowTests
         public Task<(AifError Error, int ModuleId)> StartFlowAsync(string m)
         { int id; lock (Calls) { id = nextId++; started[id] = m; Calls.Add("start " + m); } return Task.FromResult((AifError.OK, id)); }
         public Task StopFlowAsync(int id) { lock (Calls) { Calls.Add("stop " + Of(id)); started.Remove(id); } return Task.CompletedTask; }
+        public readonly List<string> Said = new();
         public Task<ControllerApi.Result> AdvanceAsync(int id, IEnumerable<ControllerApi.Datum> inputs)
         {
-            lock (Calls) { Calls.Add("advance " + Of(id)); Offered.AddRange(inputs); }
+            var given = inputs.ToList();
+            // What the workflow says (the step `say`): the words at OSD-BTO-V1.5:2; the Module gives the Portable Avatar that says them.
+            if (given.Any(d => d.DataType == "OSD-BTO-V1.5" && d.PortNumber == 2))
+            {
+                lock (Calls) { Calls.Add("say"); Said.Add(given.First(d => d.PortNumber == 2).Json); }
+                return Task.FromResult(new ControllerApi.Result(AifError.OK, new[] { new ControllerApi.Datum("PAF-PAV-V1.6", 1, "{\"TextObject\":{\"Data\":\"said\"}}") }));
+            }
+            lock (Calls) { Calls.Add("advance " + Of(id)); Offered.AddRange(given); }
             Answered?.Invoke();
             return Task.FromResult(new ControllerApi.Result(AifError.OK, new[]
             {
@@ -63,7 +71,11 @@ public class NprWorkflowTests
             .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var p)) { lock (prompts) prompts.Add(p); lock (order) order.Add("prompt"); } return Task.CompletedTask; })
             .RegisterPresent("avatar", data =>
             {
-                if (data.TryGetValue("PAF-PAV-V1.6", out var pav)) { avatar = pav; lock (order) order.Add("avatar"); stop.Cancel(); }
+                if (data.TryGetValue("PAF-PAV-V1.6", out var pav))
+                {
+                    if (pav.Contains("said")) { lock (order) order.Add("said"); return Task.CompletedTask; }   // what she says herself comes as a Portable Avatar too
+                    avatar = pav; lock (order) order.Add("avatar"); stop.Cancel();
+                }
                 return Task.CompletedTask;
             });
 
@@ -74,12 +86,16 @@ public class NprWorkflowTests
         var why = string.Join(" / ", said);
 
         Assert.True(staged is not null, "the page was never presented: " + why);
-        Assert.Equal(new[] { "Choose a newspaper page.", "Click on a column and I will read it.", "Thank you, wait while the model is uploaded." }, prompts);
+        Assert.Empty(prompts);   // every word she says is said by the Module (the step `say`)
+        Assert.Equal(3, api.Said.Count);
+        Assert.Contains("Choose a newspaper page.", api.Said[0]);
+        Assert.Contains("Click on a column and I will read it.", api.Said[1]);
         Assert.True(avatar is not null, "the Portable Avatar was never presented: " + why);
-        Assert.Equal(new[] { "prompt", "page", "prompt", "prompt", "avatar" }, order);
+        Assert.Contains("wait while the model is uploaded", api.Said[2]);
+        Assert.Equal(new[] { "said", "page", "said", "said", "avatar" }, order);
 
         // The Module was started by the workflow, given the page, the Point and the machine's ID, and stopped by On Stop.
-        Assert.Equal(new[] { "start 1MMC-NPR-V2.5-I01", "advance 1MMC-NPR-V2.5-I01", "stop 1MMC-NPR-V2.5-I01" }, api.Calls);
+        Assert.Equal(new[] { "start 1MMC-NPR-V2.5-I01", "say", "say", "say", "advance 1MMC-NPR-V2.5-I01", "stop 1MMC-NPR-V2.5-I01" }, api.Calls);
         Assert.Contains(api.Offered, d => d.DataType == "OSD-BVO-V1.5");
         Assert.Contains(api.Offered, d => d.DataType == "OSD-PNT-V1.5" && d.Json.Contains("\"X\":10"));
         Assert.Contains(api.Offered, d => d.DataType == "string" && d.Json == "\"Read newspapers\"");

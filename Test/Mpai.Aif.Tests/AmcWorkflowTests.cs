@@ -37,9 +37,9 @@ public class AmcWorkflowTests
             })
             .RegisterPresent("avatar", data =>
             {
-                if (data.ContainsKey("PAF-PAV-V1.6"))
+                if (data.TryGetValue("PAF-PAV-V1.6", out var pav))
                 {
-                    lock (log) log.Add("avatar");
+                    lock (log) log.Add(pav.Contains("said") ? "avatar said" : "avatar");   // what she says herself comes as a Portable Avatar too
                     if (log.Count(l => l == "avatar") == 2) stop.Cancel();
                 }
                 return Task.CompletedTask;
@@ -50,6 +50,7 @@ public class AmcWorkflowTests
         Assert.Equal(new[]
         {
             "start 1MMC-AMC-V2.5-I01", "model",
+            "say", "avatar said",                                          // the welcome
             "typed 1", "face True", "advance 1MMC-AMC-V2.5-I01", "avatar",
             "typed 2", "face True", "advance 1MMC-AMC-V2.5-I01", "avatar",
             "stop 1MMC-AMC-V2.5-I01"

@@ -37,21 +37,22 @@ public class AcrWorkflowTests
                 lock (log) log.Add("speech");
                 return Task.FromResult<string?>("{\"Header\":\"OSD-BSO-V1.5\",\"Data\":\"AQIDBA==\"}");
             })
-            .RegisterPresent("avatar", data => { if (data.ContainsKey("PAF-PAV-V1.6")) lock (log) log.Add("avatar"); return Task.CompletedTask; })
+            .RegisterPresent("avatar", data => { if (data.TryGetValue("PAF-PAV-V1.6", out var pav)) lock (log) { var i = pav.IndexOf("said: "); log.Add(i >= 0 ? "said " + pav.Substring(i + 6, Math.Min(14, pav.Length - i - 6)) : "avatar"); } return Task.CompletedTask; })
             .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var said)) lock (log) log.Add("said " + said[..Math.Min(14, said.Length)]); return Task.CompletedTask; });
 
+        api.SayPort = 1;   // ACR has no other text input at OSD-BTO #2 for words: they go in at its Response (#1)
         var why = await AppWorkflow.RunAsync(AppWorkflow.Load("ACR"), api, devices, stop.Token);
 
-        // What the avatar says is said by `prompt` (written in Text, spoken in Voice); the Module is asked once, to register.
+        // What the avatar says is said by the Module (the step `say`, the words at OSD-BTO #1, its Response); the Module is asked once, to register.
         Assert.Equal(new[]
         {
             "start 1OSD-ACR-V1.5-I01",
-            "said Welcome to Acc", "name",
-            "said Thank you, Ada", "face True",
-            "said This is what t", "said Now please say", "speech",
+            "say", "said Welcome to Acc", "name",
+            "say", "said Thank you, Ada", "face True",
+            "say", "said This is what t", "say", "said Now please say", "speech",
             "model",
             "advance 1OSD-ACR-V1.5-I01",
-            "said Ada, you are r",
+            "say", "said Ada, you are r",
             "stop 1OSD-ACR-V1.5-I01"
         }, log);
 

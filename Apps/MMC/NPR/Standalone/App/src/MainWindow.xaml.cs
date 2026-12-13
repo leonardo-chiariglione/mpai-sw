@@ -43,7 +43,6 @@ public partial class MainWindow : Window
 
     private IControllerApi?           _north;
     private AvatarUaHost?             _avatar;
-    private MachineVoice?             _voice;
     private CancellationTokenSource?  _stopping;
     private Task?                     _running;
     private bool                      _closing;
@@ -61,7 +60,6 @@ public partial class MainWindow : Window
             SetStatus("Wait while the avatar loads");
             _avatar = new AvatarUaHost(Web, Dispatcher, AmdDir, AssetsDir);
             await _avatar.InitAsync();
-            _voice = new MachineVoice(_avatar, MachineName, () => new RemoteControllerApi(Program.ControllerUrl), Program.Record);
             var workflow = new WorkflowReader().Read(File.ReadAllText(WorkflowPath));
             _north = new RemoteControllerApi(Program.ControllerUrl);
             await Task.Delay(TimeSpan.FromSeconds(2.0));   // let the avatar/WebView settle before speaking
@@ -100,7 +98,6 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
-        try { _voice?.Dispose(); } catch { }
         try { (_north as IDisposable)?.Dispose(); } catch { }
         base.OnClosed(e);
     }
@@ -119,7 +116,6 @@ public partial class MainWindow : Window
         devices.RegisterAcquire(BVO, async (_, _) =>
         {
             Instruct("Choose a picture.");
-            await (_voice?.SayAsync("Choose a picture.") ?? Task.CompletedTask);
             return await StandardDevices.PictureAsync(Dispatcher, "NPR");
         });
 
@@ -173,7 +169,6 @@ public partial class MainWindow : Window
         {
             if (!data.TryGetValue("Prompt", out var words)) return;
             Instruct(words);
-            if (_voice is not null) await _voice.SayAsync(words);
         });
 
         // THE AVATAR: the machine's Portable Avatar. The words of the column are shown; the utterance is presented on the avatar and
@@ -184,8 +179,7 @@ public partial class MainWindow : Window
             var words = AvatarUtterance.TextOfPortableAvatar(pav) ?? "";
             Dispatcher.Invoke(() => ColumnText.Text = words);
             SetStatus("done.");
-            if (AvatarUtterance.FromPortableAvatar(pav) is { } utterance) await _voice!.PresentAsync(utterance);
-            else if (words.Length > 0) await _voice!.SayAsync(words);
+            if (AvatarUtterance.FromPortableAvatar(pav) is { } utterance) await StandardDevices.PresentAsync(_avatar!, utterance);
             else SetStatus("I could not read any text there.");
         });
 

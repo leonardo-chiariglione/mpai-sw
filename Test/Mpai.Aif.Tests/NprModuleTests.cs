@@ -111,7 +111,9 @@ public class NprModuleTests
             .RegisterPresent("screen", _ => Task.CompletedTask)
             .RegisterPresent("avatar", data =>
             {
-                if (data.TryGetValue("PAF-PAV-V1.6", out var pav) && AvatarUtterance.TextOfPortableAvatar(pav) is { } words)
+                // What she says herself (the step `say`) comes as a Portable Avatar too: the column is the one after "Click on a column".
+                if (data.TryGetValue("PAF-PAV-V1.6", out var pav) && AvatarUtterance.TextOfPortableAvatar(pav) is { } words
+                    && !words.StartsWith("Thank you, wait while") && !words.StartsWith("Choose a newspaper page") && !words.StartsWith("Click on a column"))
                 {
                     shown = words;
                     done.Cancel();                           // one column is enough: the person leaves (Stop)

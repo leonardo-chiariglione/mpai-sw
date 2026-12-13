@@ -14,6 +14,7 @@
                            {"Name": "AvatarModel", "Direction": "Input", "DataType": "OSD-B3O-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
                            {"Name": "MachineID", "Direction": "Input", "DataType": "string", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                            {"Name": "Summary", "Direction": "Input", "DataType": "MMC-SUM-V2.5", "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                           {"Name": "WordsToSay", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "PortNumber": 2, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                            {"Name": "PortableAvatar", "Direction": "Output", "DataType": "PAF-PAV-V1.6", "Technology": "Software", "Protocol": "", "IsRemote": false},
                            {"Name": "EditedSummary", "Direction": "Output", "DataType": "MMC-SUM-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
@@ -37,7 +38,9 @@
                            {"Output": {"AIMInstID": "", "DataType": "OSD-B3O-V1.5"}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-B3O-V1.5"}},
                            {"Output": {"AIMInstID": "", "DataType": "string"}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "string"}},
                            {"Output": {"AIMInstID": "", "DataType": "MMC-SUM-V2.5", "PortNumber": 1}, "Input": {"AIMInstID": "1MMC-EDP-V2.5-I01", "DataType": "MMC-SUM-V2.5"}},
-                           {"Output": {"AIMInstID": "1MMC-EDP-V2.5-I01", "DataType": "MMC-SUM-V2.5"}, "Input": {"AIMInstID": "", "DataType": "MMC-SUM-V2.5", "PortNumber": 1}}],
+                           {"Output": {"AIMInstID": "1MMC-EDP-V2.5-I01", "DataType": "MMC-SUM-V2.5"}, "Input": {"AIMInstID": "", "DataType": "MMC-SUM-V2.5", "PortNumber": 1}},
+                           {"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-BTO-V1.5", "PortNumber": 1}},
+                           {"Output": {"AIMInstID": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMInstID": "1PAF-RSR-V1.6-I01", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}}],
 
   "Implementations":      [{"ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1MMC-AMC-V2.5-I01.json",
                             "BinaryName": "Mpai.Mmc.Amc",

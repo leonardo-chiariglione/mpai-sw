@@ -703,6 +703,22 @@
     <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
     <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
   </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Reception">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>Reception</skos:notation>
+    <rdfs:label xml:lang="en">Reception</rdfs:label>
+    <skos:definition xml:lang="en">The rate at which the Module receives data, in MB/s.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#Transmission">
+    <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#Resource"/>
+    <skos:notation>Transmission</skos:notation>
+    <rdfs:label xml:lang="en">Transmission</rdfs:label>
+    <skos:definition xml:lang="en">The rate at which the Module transmits data, in MB/s.</skos:definition>
+    <dcterms:source rdf:resource="https://mpai.community/standards/mpai-aif/mpai-ontology/v3-0/"/>
+    <rdfs:seeAlso rdf:resource="https://services.mpai.community/schemas/AIF/V3.0/data/AIMMetadata.json#/$defs/ResourcePolicy"/>
+  </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="https://ontologies.mpai.community/AIF/V3.0/aif#TokenAuthentication">
     <rdf:type rdf:resource="https://ontologies.mpai.community/AIF/V3.0/aif#AuthenticationMethod"/>
     <skos:notation>Token Authentication</skos:notation>

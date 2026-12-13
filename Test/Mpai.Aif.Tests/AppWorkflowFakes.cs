@@ -11,6 +11,8 @@ internal sealed class ScriptedController : IAsyncControllerApi
 {
     public readonly List<string> Log;
     public readonly List<IReadOnlyList<ControllerApi.Datum>> Turns = new();
+    public readonly List<string> Said = new();
+    public int SayPort = 2;                              // the Port of the words: 2, or 1 where the Module has no other text input          // the words given at OSD-BTO-V1.5:2, one for each `say`
     private readonly Func<int, IReadOnlyList<ControllerApi.Datum>, IEnumerable<ControllerApi.Datum>> _answer;
 
     public ScriptedController(List<string> log, Func<int, IReadOnlyList<ControllerApi.Datum>, IEnumerable<ControllerApi.Datum>> answer)
@@ -28,6 +30,15 @@ internal sealed class ScriptedController : IAsyncControllerApi
     public Task<ControllerApi.Result> AdvanceAsync(int id, IEnumerable<ControllerApi.Datum> inputs)
     {
         var offered = inputs.ToList();
+        // WHAT THE WORKFLOW SAYS (the step `say`): the words at OSD-BTO-V1.5:2, and the Module gives the Portable Avatar that says them. It is
+        // logged as "say" and is not a turn of the conversation: it is not in Turns and the script does not answer it.
+        // The words are the only datum of the call, at the Port the Module declares for them (OSD-BTO-V1.5:2; :1 for the Modules that have no other text input).
+        if (offered.Count == 1 && offered[0].DataType == "OSD-BTO-V1.5" && offered[0].PortNumber == SayPort)
+        {
+            lock (Log) Log.Add("say");
+            Said.Add(offered[0].Json);
+            return Task.FromResult(new ControllerApi.Result(AifError.OK, new List<ControllerApi.Datum> { new("PAF-PAV-V1.6", 1, AppWorkflow.PortableAvatar("said: " + (Mpai.Core.MpaiJson.FromJson<Mpai.Core.BasicTextObject>(offered[0].Json)?.GetText() ?? ""))) }));
+        }
         int turn;
         lock (Log) { Turns.Add(offered); turn = Turns.Count; Log.Add("advance " + Of(id)); }
         return Task.FromResult(new ControllerApi.Result(AifError.OK, _answer(turn, offered).ToList()));

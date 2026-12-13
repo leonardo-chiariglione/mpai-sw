@@ -22,10 +22,14 @@ that holds it (checked against the schemas) or the gap.
 Rebuild: `python -I tools\build.py`, then `dotnet build measure\console` and `python -I measure\measure.py` (from this folder).
 The WordNet file (12.9 MB) is not in git: fetch it from the URL in SOURCES.md into sources\oewn-2024\ and check its SHA-256.
 
-## How to switch the CAV to the new Domain Knowledge
+## The CAV reads the new Domain Knowledge (switched 2026-12-12)
 
-The deployed file is unchanged: Apps\CAV\CAO\Access\CavTecDomainKnowledge.json. DKR reads its Domain Type layer from the Setting `DomainKnowledge`
-(a file of the Access); the L3 AIMs\AMDs\1MMC-DKR-V2.5-I02.json gives that file by its Uri on GitHub. To switch, change that Uri (and the
-Access entry of the Controller, AIF\Access\A7C9DC404F96C91CF659710B3148C4EA\source.json) from `.../CavTecDomainKnowledge.json` to
-`.../CavTecDomainKnowledgeOntology.json` - or copy the new file over the old one. Before switching, read M3332 3.5: the word "stop" now names
-three items, and "Stop at the lights" lost the Route Command Suspend it had with the old knowledge.
+DKR reads its Domain Type layer from the Setting `DomainKnowledge`, a file of the Access that the L3 AIMs\AMDs\1MMC-DKR-V2.5-I02.json gives by its Uri on GitHub
+and its SHA-256. Since 2026-12-12 that Uri is `.../Apps/CAV/CAO/Access/CavTecDomainKnowledgeOntology.json` (the old file CavTecDomainKnowledge.json stays: it is
+an input of build.py). The Source is new, so the Controller fetches it afresh: no old Access record holds a copy that would not be brought back.
+THE SHA-256 MUST FOLLOW EVERY REBUILD: after `python -I tools\build.py` and a push, compute the SHA-256 of the file as GitHub serves it (the LF blob:
+`git show HEAD:Apps/CAV/CAO/Access/CavTecDomainKnowledgeOntology.json | sha256sum`), put it in the AMD and in THIRD-PARTY-NOTICES.md and MODELS.md.
+What the CAV acts on is unchanged: Route Selection Planning acts only on items whose Reference it knows (the Route Commands and the places), so the many
+items of the ontology (signs, roads, vehicle) add words and answers, not actions. "Let me get out", "I want to get off", "stop the trip" name the Route Command Stop;
+"please go" names Execute. "Let me out" also names the Door, and "let me out at the corner" the Intersection: the Route is stopped in both. That the CAV
+should ask which of getting out and ending the trip is meant is for the HCI (M3361).

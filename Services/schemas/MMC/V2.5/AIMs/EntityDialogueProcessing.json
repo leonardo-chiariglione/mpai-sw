@@ -25,7 +25,7 @@
                       {"Name": "OutputSummary",          "Direction": "Output", "DataType": "MMC-SUM-V2.5", "PortNumber": 2, "IsOptional": true, "Technology": "", "Protocol": "", "IsRemote": ""},
                       {"Name": "MachineTextObject",     "Direction": "Output", "DataType": "OSD-BTO-V1.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
                       {"Name": "MachinePersonalStatus", "Direction": "Output", "DataType": "MMC-EPS-V2.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
-                      {"Name": "EditedSummary",         "Direction": "Output", "DataType": "MMC-SUM-V2.5",                     "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "EditedSummary",         "Direction": "Output", "DataType": "MMC-SUM-V2.5", "PortNumber": 1,    "Technology": "", "Protocol": "", "IsRemote": ""},
                       {"Name": "HCIMemoryData",         "Direction": "Output", "DataType": "MMC-HMD-V2.5", "IsOptional": true, "Technology": "", "Protocol": "", "IsRemote": ""}],
 
   "SubAIMs":         [ ],

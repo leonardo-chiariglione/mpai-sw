@@ -6,6 +6,7 @@ using AIF.Store;
 
 using Mpai.Core;
 using Mpai.Aims.Asr;          // AsrAimProcessor, AsrFactory
+using Mpai.Aims.Tts;          // TtsAimProcessor, TtsFactory
 using Mpai.Mmc.Nlu;           // NluAimProcessor
 using Mpai.Mmc.Qam;           // QamAimProcessor
 using Mpai.Mmc.Aqm;           // AqmPlugin
@@ -21,6 +22,7 @@ namespace Mpai.Providers;
 //   MMC-NLU - the Refined Text, the Text Descriptors Object, the Instance Identifier passed on
 //   MMC-QAM - Question Analysis: the Intention
 //   MMC-AQM - Answer to Question: the Machine Text (a language model through Ollama)
+//   MMC-TTS - text to speech: the speech of the answer and of the words the workflow says
 //   PAF-PMX - Portable Avatar Multiplexing: the answer in the machine's Portable Avatar
 // The picture, the microphone and the avatar are the User Agent's.
 public sealed class MqaProvider : IAimProvider, IDisposable
@@ -33,7 +35,7 @@ public sealed class MqaProvider : IAimProvider, IDisposable
     public string? ImplementationOf(string aimName) => CanCreate(aimName) ? AimBinaries.Of(aimName) : null;
 
     public bool CanCreate(string aimName) =>
-        aimName is "1CVE-VII-V1.0-I01" or "1MMC-ASR-V2.5-I01" or "1MMC-NLU-V2.5-I01" or "1MMC-QAM-V2.5-I01" or "1MMC-AQM-V2.5-I01" or "1PAF-PMX-V1.6-I01";
+        aimName is "1CVE-VII-V1.0-I01" or "1MMC-ASR-V2.5-I01" or "1MMC-NLU-V2.5-I01" or "1MMC-QAM-V2.5-I01" or "1MMC-AQM-V2.5-I01" or "1MMC-TTS-V2.5-I01" or "1PAF-PMX-V1.6-I01";
 
     public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, AIF.SharedStorage.ISharedStorage? storage)
         => aimName switch
@@ -43,6 +45,7 @@ public sealed class MqaProvider : IAimProvider, IDisposable
             "1MMC-NLU-V2.5-I01" => new NluAimProcessor(aimName, AimPortReader.Load(_store, aimName)),
             "1MMC-QAM-V2.5-I01" => new QamAimProcessor(aimName, AimPortReader.Load(_store, aimName)),
             "1MMC-AQM-V2.5-I01" => Aqm(aimName, settings),
+            "1MMC-TTS-V2.5-I01" => new TtsAimProcessor(aimName, TtsFactory.Create(settings), AimPortReader.Load(_store, aimName)),
             "1PAF-PMX-V1.6-I01" => new Mpai.Paf.Pmx.PmxAimProcessor(aimName, AimPortReader.Load(_store, aimName)),
             _ => throw new NotSupportedException($"MqaProvider does not provide '{aimName}'.")
         };

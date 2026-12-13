@@ -42,7 +42,6 @@ public partial class MainWindow : Window
     private IControllerApi?           _north;
     private AvatarUaHost?             _avatar;
     private SpeechListener?           _ears;
-    private MachineVoice?             _voice;
     private readonly TypedInput       _typed;
     private CancellationTokenSource?  _stopping;
     private Task?                     _running;
@@ -64,7 +63,6 @@ public partial class MainWindow : Window
             _avatar = new AvatarUaHost(Web, Dispatcher, AmdDir, AssetsDir);
             await _avatar.InitAsync();
             _ears  = new SpeechListener(_avatar);
-            _voice = new MachineVoice(_avatar, MachineName, () => new RemoteControllerApi(Program.ControllerUrl), Program.Record);
             var workflow = new WorkflowReader().Read(File.ReadAllText(WorkflowPath));
             // THE CONTROLLER IS A PROGRAM OF ITS OWN (MmcController): this User Agent only speaks the Controller API to it, and the workflow, read above, asks it to start the Module.
             _north = new RemoteControllerApi(Program.ControllerUrl);
@@ -104,7 +102,6 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
-        try { _voice?.Dispose(); } catch { }
         try { (_north as IDisposable)?.Dispose(); } catch { }
         base.OnClosed(e);
     }
@@ -115,7 +112,7 @@ public partial class MainWindow : Window
     private async Task TellAsync(string words)
     {
         Dispatcher.Invoke(() => InstructionText.Text = words);
-        if (_voice is not null) await _voice.SayAsync(words);
+        await Task.CompletedTask;   // the words of the workflow are said by the Module (the step `say`); this window shows them
     }
 
     // ---- the devices of this User Agent ---------------------------------------------------------------------------
@@ -186,8 +183,7 @@ public partial class MainWindow : Window
             var words = AvatarUtterance.TextOfPortableAvatar(pav) ?? "";
             Dispatcher.Invoke(() => AnswerText.Text = words);
             SetStatus("done.");
-            if (AvatarUtterance.FromPortableAvatar(pav) is { } utterance) await _voice!.PresentAsync(utterance);
-            else if (words.Length > 0) await _voice!.SayAsync(words);
+            if (AvatarUtterance.FromPortableAvatar(pav) is { } utterance) await StandardDevices.PresentAsync(_avatar!, utterance);
             else SetStatus("The Module gave no answer.");
         });
 

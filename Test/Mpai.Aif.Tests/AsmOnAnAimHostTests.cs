@@ -39,6 +39,8 @@ public class AsmOnAnAimHostTests
         foreach (var s in subs.Where(s => (string?)s!["Identifier"]!["AIMInstID"] == Vci).ToList()) subs.Remove(s);
         var topology = l3["Topology"]!.AsArray();
         foreach (var e in topology.Where(e => (string?)e!["Output"]!["AIMInstID"] == Vci || (string?)e["Input"]!["AIMInstID"] == Vci).ToList()) topology.Remove(e);
+        // the ends of the words (WordsToSay, OSD-BTO #2) to the Text and Speech Translation go with their Port
+        foreach (var e in topology.Where(e => ((string?)e!["Output"]!["AIMInstID"] == "" && (string?)e["Output"]!["DataType"] is "OSD-BSO-V1.5" or "OSD-BTO-V1.5")).ToList()) topology.Remove(e);
         var ports = l3["ExternalPorts"]!.AsArray();
         foreach (var port in ports.Where(p => (string?)p!["DataType"] == "OSD-BSO-V1.5" || (string?)p["DataType"] == "OSD-BTO-V1.5").ToList()) ports.Remove(port);
         foreach (var s in subs.Where(s => Placed.Contains((string?)s!["Identifier"]!["AIMInstID"]))) s["Identifier"]!["Relation"] = "External";

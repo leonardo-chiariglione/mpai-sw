@@ -34,8 +34,8 @@ public class McaWorkflowTests
             {
                 if (data.TryGetValue("PAF-PAV-V1.6", out var pav))
                 {
-                    lock (log) log.Add("avatar " + pav.Substring(pav.IndexOf("reply"), 7));
-                    if (log.Count(l => l.StartsWith("avatar ")) == 2) stop.Cancel();
+                    lock (log) log.Add(pav.Contains("reply") ? "avatar " + pav.Substring(pav.IndexOf("reply"), 7) : "avatar said");   // what she says herself comes as a Portable Avatar too
+                    if (log.Count(l => l.StartsWith("avatar reply")) == 2) stop.Cancel();
                 }
                 return Task.CompletedTask;
             });
@@ -46,6 +46,7 @@ public class McaWorkflowTests
         Assert.Equal(new[]
         {
             "start 1MMC-MCA-V2.5-I01", "model",
+            "say", "avatar said",                                          // the welcome
             "typed 1", "advance 1MMC-MCA-V2.5-I01", "avatar reply 1",
             "typed 2", "advance 1MMC-MCA-V2.5-I01", "avatar reply 2",
             "stop 1MMC-MCA-V2.5-I01"

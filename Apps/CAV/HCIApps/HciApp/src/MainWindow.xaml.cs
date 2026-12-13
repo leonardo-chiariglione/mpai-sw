@@ -43,7 +43,6 @@ public partial class MainWindow : Window
     private static readonly string TracePath = Path.Combine(AppContext.BaseDirectory, "hci-trace.log");
 
     private AvatarUaHost?            _avatar;
-    private MachineVoice?            _voice;
     private IControllerApi?          _north;
     private CancellationTokenSource? _stopping;
     private Task?                    _running;
@@ -58,7 +57,6 @@ public partial class MainWindow : Window
             SetStatus("loading...");
             _avatar = new AvatarUaHost(Web, Dispatcher, AmdDir, AssetsDir);
             await _avatar.InitAsync(faceName: "CAV");
-            _voice = new MachineVoice(_avatar, MachineName, () => new RemoteControllerApi(Program.ControllerUrl), Program.Record);
             var workflow = new WorkflowReader().Read(File.ReadAllText(WorkflowPath));
             _north = new RemoteControllerApi(Program.ControllerUrl);   // the Controller is a program of its own (HciController)
 
@@ -87,7 +85,6 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
-        try { _voice?.Dispose(); } catch { }
         try { (_north as IDisposable)?.Dispose(); } catch { }
         base.OnClosed(e);
     }
@@ -149,7 +146,6 @@ public partial class MainWindow : Window
         {
             if (!data.TryGetValue("Prompt", out var words)) return;
             Dispatcher.Invoke(() => InstructionText.Text = words);
-            if (_voice is not null) await _voice.SayAsync(words);
         });
 
         // THE PASSENGER RECOGNISED (OSD-IID): the label of the most likely person, shown.
@@ -172,8 +168,7 @@ public partial class MainWindow : Window
         devices.RegisterPresent("avatar", async data =>
         {
             if (!data.TryGetValue(PAV, out var pav)) return;
-            if (AvatarUtterance.FromPortableAvatar(pav) is { } utterance) await _voice!.PresentAsync(utterance);
-            else if (AvatarUtterance.TextOfPortableAvatar(pav) is { Length: > 0 } words) await _voice!.SayAsync(words);
+            if (AvatarUtterance.FromPortableAvatar(pav) is { } utterance) await StandardDevices.PresentAsync(_avatar!, utterance);
         });
 
         return devices;

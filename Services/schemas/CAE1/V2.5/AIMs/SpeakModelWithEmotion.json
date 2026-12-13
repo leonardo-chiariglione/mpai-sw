@@ -38,7 +38,9 @@
                             "Destination":      "/* Destination URI */"}],
 
   "ResourcePolicies":     [{"Name": "Memory",    "Minimum": "/* GB */",                  "Request": "/* GB */",                  "Maximum": "/* GB */"},
-                           {"Name": "CPU:Class", "Minimum": "/* Low | Medium | High */", "Request": "/* Low | Medium | High */", "Maximum": "/* Low | Medium | High */"}],
+                           {"Name": "CPU:Class", "Minimum": "/* Low | Medium | High */", "Request": "/* Low | Medium | High */", "Maximum": "/* Low | Medium | High */"},
+                           {"Name": "Reception", "Minimum": "/* MB/s */", "Request": "/* MB/s */", "Maximum": "/* MB/s */"},
+                           {"Name": "Transmission", "Minimum": "/* MB/s */", "Request": "/* MB/s */", "Maximum": "/* MB/s */"}],
 
   "DataXMData":           { },
 

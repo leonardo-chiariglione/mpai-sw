@@ -25,8 +25,7 @@ on Start:
     # The Avatar this client holds and draws: every utterance animates it.
     acquire AvatarModel (OSD-B3O-V1.5)
 
-    prompt "Welcome to the MPAI Conversation Service. Tell me what is on your mind: speak, or type and press Enter."
-
+    say (OSD-BTO-V1.5:2) "Welcome to the MPAI Conversation Service. Tell me what is on your mind: speak, or type and press Enter." give (PAF-PAV-V1.6)
     loop until Stop:
 
         acquire UserSpeech (OSD-BSO-V1.5) via VAD

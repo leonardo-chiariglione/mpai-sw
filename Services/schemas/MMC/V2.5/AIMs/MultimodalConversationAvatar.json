@@ -14,6 +14,7 @@
                       {"Name": "AvatarModel",    "Direction": "Input",  "DataType": "OSD-B3O-V1.5",                                      "Technology": "", "Protocol": "", "IsRemote": ""},
                       {"Name": "MachineID",      "Direction": "Input",  "DataType": "string",                        "IsOptional": true, "Technology": "", "Protocol": "", "IsRemote": ""},
                       {"Name": "Summary",        "Direction": "Input",  "DataType": "MMC-SUM-V2.5",                  "IsOptional": true, "Technology": "", "Protocol": "", "IsRemote": ""},
+                      {"Name": "WordsToSay", "Direction": "Input", "DataType": "OSD-BTO-V1.5", "PortNumber": 2, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "PortableAvatar", "Direction": "Output", "DataType": "PAF-PAV-V1.6",                                      "Technology": "", "Protocol": "", "IsRemote": ""},
                       {"Name": "EditedSummary",  "Direction": "Output", "DataType": "MMC-SUM-V2.5",                                      "Technology": "", "Protocol": "", "IsRemote": ""}],
 
@@ -36,7 +37,9 @@
                       {"Output": {"AIMCode": "", "DataType": "string"}, "Input": {"AIMCode": "PAF-PMX-V1.6", "DataType": "string"}},
                       {"Output": {"AIMCode": "PAF-PMX-V1.6", "DataType": "PAF-PAV-V1.6"}, "Input": {"AIMCode": "", "DataType": "PAF-PAV-V1.6"}},
                       {"Output": {"AIMCode": "", "DataType": "MMC-SUM-V2.5", "PortNumber": 1}, "Input": {"AIMCode": "MMC-EDP-V2.5", "DataType": "MMC-SUM-V2.5"}},
-                      {"Output": {"AIMCode": "MMC-EDP-V2.5", "DataType": "MMC-SUM-V2.5"}, "Input": {"AIMCode": "", "DataType": "MMC-SUM-V2.5", "PortNumber": 1}}],
+                      {"Output": {"AIMCode": "MMC-EDP-V2.5", "DataType": "MMC-SUM-V2.5", "PortNumber": 1}, "Input": {"AIMCode": "", "DataType": "MMC-SUM-V2.5", "PortNumber": 1}},
+                      {"Output": {"AIMCode": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMCode": "MMC-TTS-V2.5", "DataType": "OSD-BTO-V1.5"}},
+                      {"Output": {"AIMCode": "", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}, "Input": {"AIMCode": "PAF-PMX-V1.6", "DataType": "OSD-BTO-V1.5", "PortNumber": 2}}],
 
   "AIMLicence":       "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",
 
@@ -56,7 +59,9 @@
                       {"Name": "GPU:Number",           "Minimum": "/* integer, 0=all */", "Maximum": "/* integer, 0=all */", "Request": "/* integer */"},
                       {"Name": "GPU:CUDA:Class",       "Minimum": "/* string */",         "Maximum": "/* string */",         "Request": "/* string */"},
                       {"Name": "GPU:CUDA:FrameBuffer", "Minimum": "/* GB */",             "Maximum": "/* GB */",             "Request": "/* GB */"},
-                      {"Name": "GPU:CUDA:MemorySpeed", "Minimum": "/* GB/s */",           "Maximum": "/* GB/s */",           "Request": "/* GB/s */"}],
+                      {"Name": "GPU:CUDA:MemorySpeed", "Minimum": "/* GB/s */",           "Maximum": "/* GB/s */",           "Request": "/* GB/s */"},
+                      {"Name": "Reception", "Minimum": "/* MB/s */",           "Maximum": "/* MB/s */",           "Request": "/* MB/s */"},
+                      {"Name": "Transmission", "Minimum": "/* MB/s */",           "Maximum": "/* MB/s */",           "Request": "/* MB/s */"}],
 
   "DataXMData":       { },
 

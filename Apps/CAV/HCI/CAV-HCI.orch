@@ -33,12 +33,10 @@ on Start:
     # the Avatar Model the window draws: acquired once, offered in every turn
     acquire AvatarModel (OSD-B3O-V1.5)
 
-    prompt "Welcome to the M P A I Human C A V Interaction service."
-
+    say (OSD-BTO-V1.5:1) "Welcome to the M P A I Human C A V Interaction service." give (PAF-PAV-V1.6)
     # --- the ride: the passenger answers yes or no aloud, looking at the camera ---
 
-    prompt "Do you want a ride on the M P A I Connected Autonomous Vehicle? Look at the camera and answer yes or no."
-
+    say (OSD-BTO-V1.5:1) "Do you want a ride on the M P A I Connected Autonomous Vehicle? Look at the camera and answer yes or no." give (PAF-PAV-V1.6)
     acquire CabinAudio (OSD-BAO-V1.5) via VAD
     acquire Face (OSD-BVO-V1.5) = { "VisualQualifier": { "Attributes": { "VisualObjectType": "Face" } } }
     acquire CabinLiDAR (OSD-BLO-V1.5)
@@ -52,8 +50,7 @@ on Start:
 
         # --- the identification: the face and the passphrase ---
 
-        prompt "Look at the camera and speak your passphrase."
-
+        say (OSD-BTO-V1.5:1) "Look at the camera and speak your passphrase." give (PAF-PAV-V1.6)
         acquire CabinAudio (OSD-BAO-V1.5) via VAD
         acquire Face (OSD-BVO-V1.5) = { "VisualQualifier": { "Attributes": { "VisualObjectType": "Face" } } }
         acquire CabinLiDAR (OSD-BLO-V1.5)
@@ -76,8 +73,7 @@ on Start:
         branch on Identified {
 
             present PassengerID
-            prompt "Welcome {PassengerID}. While we have a comfortable travel, let us have a conversation. Say stop when you want to pause it."
-
+            say (OSD-BTO-V1.5:1) "Welcome {PassengerID}. While we have a comfortable travel, let us have a conversation. Say stop when you want to pause it." give (PAF-PAV-V1.6)
             # --- the conversation: each thing the passenger says is answered by the avatar ---
 
             loop until Stop:
@@ -92,23 +88,21 @@ on Start:
                 ask   PassengerID (OSD-IID-V1.5), RecognisedText (OSD-BTO-V1.5:2), MachinePortableAvatar (PAF-PAV-V1.6)
 
                 branch on RecognisedText contains "stop" {
-                    prompt "Conversation paused. Press Continue when you want to go on."
+                    say (OSD-BTO-V1.5:1) "Conversation paused. Press Continue when you want to go on." give (PAF-PAV-V1.6)
                     await "Continue"
-                    prompt "Let us continue our conversation."
+                    say (OSD-BTO-V1.5:1) "Let us continue our conversation." give (PAF-PAV-V1.6)
                 } else {
                     present MachinePortableAvatar
                 }
 
         } else {
 
-            prompt "I am sorry, you are not eligible to run the M P A I C A V."
-
+            say (OSD-BTO-V1.5:1) "I am sorry, you are not eligible to run the M P A I C A V." give (PAF-PAV-V1.6)
         }
 
     } else {
 
-        prompt "Maybe on another occasion."
-
+        say (OSD-BTO-V1.5:1) "Maybe on another occasion." give (PAF-PAV-V1.6)
     }
 
 on Stop:

@@ -641,7 +641,8 @@
       },
       "Input": {
         "AIMInstID": "1PGM-AUC-V1.0-I01",
-        "DataType": "MMM-PAT-V2.2"
+        "DataType": "MMM-PAT-V2.2",
+        "PortNumber": 1
       }
     },
     {

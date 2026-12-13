@@ -38,6 +38,7 @@ public class TstAppTests
                 foreach (var kv in data) if (kv.Key.StartsWith("Display:OSD-BTO")) lock (log) log.Add("shown " + MpaiJson.FromJson<BasicTextObject>(kv.Value)!.GetText());
                 return Task.CompletedTask;
             })
+            .RegisterPresent("avatar", data => { if (data.ContainsKey("PAF-PAV-V1.6")) lock (log) log.Add("said"); return Task.CompletedTask; })   // what she says herself comes as a Portable Avatar
             .RegisterPresent("speech", data =>
             {
                 if (data.ContainsKey("OSD-BSO-V1.5")) { lock (log) log.Add("played"); if (log.Count(l => l == "played") == 2) stop.Cancel(); }
@@ -48,14 +49,14 @@ public class TstAppTests
 
         Assert.Equal(new[]
         {
-            "start " + Module, "languages",
+            "start " + Module, "say", "said", "languages", "say", "said",
             "typed 1", "advance " + Module, "shown traduzione 1", "played",
             "typed 2", "advance " + Module, "shown traduzione 2", "played",
             "stop " + Module
         }, log);
         foreach (var turn in api.Turns) Assert.Contains(turn, d => d.DataType == "OSD-SEL-V1.5" && d.PortNumber == 1);
         Assert.Contains(api.Turns[0], d => d.DataType == "OSD-BTO-V1.5" && d.Json.Contains("sentence 1"));
-        Assert.DoesNotContain(api.Turns[0], d => d.DataType is "OSD-B3O-V1.5" or "string");          // no avatar, no machine name: TST gives no Portable Avatar
+        Assert.DoesNotContain(api.Turns[0], d => d.DataType is "OSD-B3O-V1.5" or "string");          // the turns of the conversation offer no avatar and no machine name: the Portable Avatar is for what she says herself
         Assert.True(why.Length > 0);
     }
 

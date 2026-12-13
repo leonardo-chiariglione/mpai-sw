@@ -40,10 +40,13 @@ public class HciWorkflowTests
             .RegisterAcquire("OSD-B3O-V1.5", (_, _) => Task.FromResult<string?>(AvatarUtterance.AvatarDatum("cav-avatar.glb")))
             .RegisterPresent("screen", data => { if (data.TryGetValue("Prompt", out var p)) lock (log) log.Add("prompt: " + p); return Task.CompletedTask; })
             .RegisterPresent("identity", data => { if (data.ContainsKey("OSD-IID-V1.5")) lock (log) log.Add("identity"); return Task.CompletedTask; })
-            .RegisterPresent("avatar", data => { if (data.TryGetValue("PAF-PAV-V1.6", out var pav)) lock (log) log.Add("avatar: " + System.Text.Json.Nodes.JsonNode.Parse(pav)?["TextObject"]?["Data"]?.GetValue<string>()); return Task.CompletedTask; });
+            .RegisterPresent("avatar", data => { if (data.TryGetValue("PAF-PAV-V1.6", out var pav)) lock (log) { var words = System.Text.Json.Nodes.JsonNode.Parse(pav)?["TextObject"]?["Data"]?.GetValue<string>() ?? ""; log.Add(words.StartsWith("said: ") ? "prompt: " + words[6..] : "avatar: " + words); } return Task.CompletedTask; });
         devices.Await = word => { lock (log) log.Add("button: " + word); return Task.CompletedTask; };
         return (devices, stop);
     }
+
+    // What she says herself is said by the Module (the step `say`): one exchange, logged as "say", before it is presented.
+    private static IEnumerable<string> Says(IEnumerable<string> expected) => expected.SelectMany(x => x.StartsWith("prompt:") ? new[] { "say", x } : new[] { x });
 
     private static readonly string[] Ride =
     {
@@ -68,7 +71,7 @@ public class HciWorkflowTests
             4 => Turn("Leonardo", "Stop for now.", "-"),
             _ => Turn("Leonardo", "Is it raining?", "No, it is sunny.")
         });
-        var (devices, stop) = Devices(log, stopAtAudio: 6);
+        api.SayPort = 1; var (devices, stop) = Devices(log, stopAtAudio: 6);
         var why = await AppWorkflow.RunAsync(Load(), api, devices, stop.Token);
 
         var expected = Ride.Concat(Identify).Concat(new[]
@@ -82,7 +85,7 @@ public class HciWorkflowTests
             "prompt: Let us continue our conversation."
         }).Concat(Listen).Concat(new[] { "avatar: No, it is sunny." })
           .Concat(new[] { "audio via VAD", "stop 1CAV-HCI-V2.0-I01" });
-        Assert.True(expected.SequenceEqual(log), "got: " + string.Join(" | ", log) + "\ninterpreter: " + why);
+        Assert.True(Says(expected).SequenceEqual(log), "got: " + string.Join(" | ", log) + "\ninterpreter: " + why);
 
         // Each turn offers the audio scene, the face, the LiDAR and the Avatar Model, in ONE exchange (three 'ask' lines were three).
         Assert.Equal(5, api.Turns.Count);
@@ -95,10 +98,10 @@ public class HciWorkflowTests
     {
         var log = new List<string>();
         var api = new ScriptedController(log, (_, _) => Turn("person", "No, thank you.", "-"));
-        var (devices, stop) = Devices(log, stopAtAudio: 99);
+        api.SayPort = 1; var (devices, stop) = Devices(log, stopAtAudio: 99);
         var why = await AppWorkflow.RunAsync(Load(), api, devices, stop.Token);
         var expected = Ride.Concat(new[] { "prompt: Maybe on another occasion.", "stop 1CAV-HCI-V2.0-I01" });
-        Assert.True(expected.SequenceEqual(log), "got: " + string.Join(" | ", log) + "\ninterpreter: " + why);
+        Assert.True(Says(expected).SequenceEqual(log), "got: " + string.Join(" | ", log) + "\ninterpreter: " + why);
     }
 
     [Fact]
@@ -106,9 +109,9 @@ public class HciWorkflowTests
     {
         var log = new List<string>();
         var api = new ScriptedController(log, (turn, _) => Turn("person", turn == 1 ? "yes" : "my passphrase", "-"));
-        var (devices, stop) = Devices(log, stopAtAudio: 99);
+        api.SayPort = 1; var (devices, stop) = Devices(log, stopAtAudio: 99);
         var why = await AppWorkflow.RunAsync(Load(), api, devices, stop.Token);
         var expected = Ride.Concat(Identify).Concat(new[] { "prompt: I am sorry, you are not eligible to run the M P A I C A V.", "stop 1CAV-HCI-V2.0-I01" });
-        Assert.True(expected.SequenceEqual(log), "got: " + string.Join(" | ", log) + "\ninterpreter: " + why);
+        Assert.True(Says(expected).SequenceEqual(log), "got: " + string.Join(" | ", log) + "\ninterpreter: " + why);
     }
 }

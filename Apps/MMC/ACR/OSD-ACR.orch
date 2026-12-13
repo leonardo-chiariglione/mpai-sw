@@ -25,19 +25,16 @@ on Start:
 
     # WHAT THE AVATAR SAYS IS SAID BY `prompt`: written in Text, spoken in Voice (the person chooses which, under the face of the lady). The Module is asked once, to register.
 
-    prompt "Welcome to Access Control Registration. You will register your face and voice as descriptors. The descriptors will be deleted after 24 hours. Please type your name."
-
+    say (OSD-BTO-V1.5:1) "Welcome to Access Control Registration. You will register your face and voice as descriptors. The descriptors will be deleted after 24 hours. Please type your name." give (PAF-PAV-V1.6)
     acquire UserName (OSD-BTO-V1.5)
 
-    prompt "Thank you, {UserName}. Please look at the camera."
+    say (OSD-BTO-V1.5:1) "Thank you, {UserName}. Please look at the camera." give (PAF-PAV-V1.6)
     wait 2s
 
     acquire UserFace (OSD-BVO-V1.5) = { "VisualQualifier": { "Attributes": { "VisualObjectType": "Face" } } }
     present UserFace
-    prompt "This is what the camera captured."
-
-    prompt "Now please say a short sentence, so that I can learn your voice."
-
+    say (OSD-BTO-V1.5:1) "This is what the camera captured." give (PAF-PAV-V1.6)
+    say (OSD-BTO-V1.5:1) "Now please say a short sentence, so that I can learn your voice." give (PAF-PAV-V1.6)
     acquire UserSpeech (OSD-BSO-V1.5) via VAD
 
     # The avatar this client holds and draws, and the words the registration is confirmed with, are what the Module's exchange asks for.
@@ -52,12 +49,12 @@ on Start:
     # THE MODULE SEARCHES ITS DATABASE AFTER STORING and answers for the face and for the speech; nothing means no.
     branch on FaceRegistered {
         branch on SpeechRegistered {
-            prompt "{UserName}, you are registered. Goodbye."
+            say (OSD-BTO-V1.5:1) "{UserName}, you are registered. Goodbye." give (PAF-PAV-V1.6)
         } else {
-            prompt "Your face is in the database, your voice is not: I could not take it. Press Start to try again, and speak clearly."
+            say (OSD-BTO-V1.5:1) "Your face is in the database, your voice is not: I could not take it. Press Start to try again, and speak clearly." give (PAF-PAV-V1.6)
         }
     } else {
-        prompt "You are not registered: no face was found in the picture. Press Start to try again, with your face well lit in front of the camera."
+        say (OSD-BTO-V1.5:1) "You are not registered: no face was found in the picture. Press Start to try again, with your face well lit in front of the camera." give (PAF-PAV-V1.6)
     }
 
 on Stop:

@@ -72,7 +72,7 @@ internal static class Program
             var total = microphone ? turnLimit : turns.Count;
 
             using var api = new RemoteControllerApi(controller);
-            using var voice = new Mpai.Mmc.Voice.MachineVoice(api, "Communicating Entities in Context");           // the machine's voice: the Module that makes speech from the words of the answer
+            var voice = new Mpai.Mmc.Voice.AnswerSpeech();           // the speech of the answer is the one in the Portable Avatar, made by the Module
 
             // THE SAME WORKFLOW AS FOR ANY CLIENT: the face, then what the person says, turn after turn. The face comes from the Camera Unit and the speech from the Microphone Unit, or from files or
             // typed words; the source of what does not come waits until the workflow abandons it. The workflow repeats until it is stopped: the App stops it when every turn is answered, or
@@ -147,9 +147,8 @@ internal static class Program
                         File.WriteAllText(file, avatar);
                         Console.WriteLine($"Turn {answered}: the Portable Avatar is in {file}");
                         Console.WriteLine(Said(avatar));
-                        // THE MACHINE SAYS ITS ANSWER: the words of the Portable Avatar are spoken (and the speech kept as answer-N.wav).
-                        if (Mpai.Aif.Api.AvatarUtterance.TextOfPortableAvatar(avatar) is { } words)
-                            if (await voice.SayAsync(words, Path.Combine(output, $"answer-{answered}.wav"), play: !quiet)) Console.WriteLine($"  Spoken: answer-{answered}.wav");
+                        // THE MACHINE SAYS ITS ANSWER: the speech in the Portable Avatar is played (and kept as answer-N.wav).
+                        if (await voice.PlayAsync(avatar, Path.Combine(output, $"answer-{answered}.wav"), play: !quiet)) Console.WriteLine($"  Spoken: answer-{answered}.wav");
                         if (answered == total) done.Cancel();
                     }
                 });
