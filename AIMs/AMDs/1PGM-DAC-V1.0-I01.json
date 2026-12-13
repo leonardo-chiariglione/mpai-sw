@@ -78,7 +78,10 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
-    }
+    },
+    {"Name": "DomainState", "Direction": "Input", "DataType": "PGM-STT-V1.0", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "DomainGeometry", "Direction": "Input", "DataType": "OSD-LOC-V1.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "DomainKnowledge", "Direction": "Input", "DataType": "MMC-DKN-V2.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false}
   ],
   "SubAIMs": [],
   "Topology": [],

@@ -177,7 +177,10 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
-    }
+    },
+    {"Name": "DomainState", "Direction": "Input", "DataType": "PGM-STT-V1.0", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "DomainGeometry", "Direction": "Input", "DataType": "OSD-LOC-V1.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "DomainKnowledge", "Direction": "Input", "DataType": "MMC-DKN-V2.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false}
   ],
   "SubAIMs": [
     {
@@ -905,7 +908,10 @@
         "AIMInstID": "1PGM-PLN-V1.0-I01",
         "DataType": "PGM-DOM-V1.0"
       }
-    }
+    },
+    {"Output": {"AIMInstID": "", "DataType": "PGM-STT-V1.0", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-DAC-V1.0-I01", "DataType": "PGM-STT-V1.0", "PortNumber": 1}},
+    {"Output": {"AIMInstID": "", "DataType": "OSD-LOC-V1.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-DAC-V1.0-I01", "DataType": "OSD-LOC-V1.5", "PortNumber": 1}},
+    {"Output": {"AIMInstID": "", "DataType": "MMC-DKN-V2.5", "PortNumber": 1}, "Input": {"AIMInstID": "1PGM-DAC-V1.0-I01", "DataType": "MMC-DKN-V2.5", "PortNumber": 1}}
   ],
   "Implementations": [
     {

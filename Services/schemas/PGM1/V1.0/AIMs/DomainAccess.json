@@ -14,7 +14,10 @@
                       {"Name": "DomainResponse",                "Direction": "Output", "DataType": "PGM-DOM-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "BKNDACResponse",                "Direction": "Output", "DataType": "PGM-KDA-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "DACInteractionHistoryRequest",  "Direction": "Output", "DataType": "PGM-IHI-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "AUCDACResponse",                "Direction": "Output", "DataType": "PGM-UCD-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                      {"Name": "AUCDACResponse",                "Direction": "Output", "DataType": "PGM-UCD-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "DomainState", "Direction": "Input", "DataType": "PGM-STT-V1.0", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "DomainGeometry", "Direction": "Input", "DataType": "OSD-LOC-V1.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "DomainKnowledge", "Direction": "Input", "DataType": "MMC-DKN-V2.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false}],
 
   "SubAIMs":         [{"AIMType": "PGM-PDA-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}},
                       {"AIMType": "PGM-DDA-V1.0", "Identifier": {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */", "Relation": ""}}],

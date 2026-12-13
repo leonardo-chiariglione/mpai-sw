@@ -150,15 +150,7 @@ public sealed class DoorUseCase
     public object ModuleStatus()
     {
         var s = api.Status(moduleId);   // over MPAI-MAS: FAILED, no AIMs (the instance does not report them yet)
-        var auc = module?.MadeAims?.GetValueOrDefault("1PGM-AUC-V1.0-I01") as AucAim;
-        return new
-        {
-            error = s.Error.ToString(), aims = s.Aims.Select(a => new { a.Aim, status = a.Status.ToString(), a.Reason, a.Reports }),
-            auc = auc is null ? null : new { requested = auc.Requested, pending = auc.PendingGoal?.ToJsonString(), auc.Outcome, speech = auc.SpeechToCome, trace = auc.Trace },
-            auf = module?.MadeAims?.GetValueOrDefault("1PGM-AUF-V1.0-I01") is AufAim auf ? new { trace = auf.Trace } : null,
-            made = module?.MadeAims?.Keys.Order().ToArray(),
-            channels = (api as ControllerApi)?.ChannelAccounts(moduleId).Where(c => c.Contains("AUC") || c.Contains("AUF")).ToArray()
-        };
+        return new { error = s.Error.ToString(), aims = s.Aims.Select(a => new { a.Aim, status = a.Status.ToString(), a.Reason, a.Reports }) };   // only what the Controller reports: no AIM is looked into
     }
 
     public IReadOnlyList<string> Log { get { lock (log) return log.ToList(); } }
@@ -192,7 +184,7 @@ public sealed class DoorUseCase
         // runs the accepted Workflow (OrderWorkflow) and takes the "yes".
         string[] places = [Room, Doorway, Hall, Porch, Street];
         module = new AUserModule(repo, folder, HostPersona, [Door], places, places, JsonNode.Parse(File.ReadAllText(Path.Combine(repo, DoorKnowledge)))!.AsObject(),
-            JsonNode.Parse(File.ReadAllText(Path.Combine(repo, DoorRights)))!.AsArray(), model, new Voice(voice)) { State = DomainState };
+            JsonNode.Parse(File.ReadAllText(Path.Combine(repo, DoorRights)))!.AsArray(), model, new Voice(voice));
         api = module.Api;
         Say("Controller", $"the A-User Module {Module} runs on the Controller of this program (Basic Knowledge with {llm})");
         }
@@ -331,7 +323,7 @@ public sealed class DoorUseCase
     // the Responses of the M-Instance to Room. The interpreter writes them to the Module's Ports, in the order each device produced them.
     private Task WriteAsync(string dataType, JsonNode data)
     {
-        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" => room, _ => hearing };
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" or "PGM-STT-V1.0" => room, _ => hearing };
         device.Produce(dataType, data.ToJsonString());
         return Task.CompletedTask;
     }
@@ -397,7 +389,7 @@ public sealed class DoorUseCase
             ["Header"] = "PGM-HCM-V1.0", ["Mode"] = "RQ", ["MInstance"] = MI, ["UEnvironment"] = Human, ["SessionID"] = "door-session",
             ["HumanCommandID"] = $"hc-{++commands}", ["HumanCommandTime"] = PgmAim.Time(), ["CommandType"] = "instruct", ["CommandIntent"] = text
         };
-        module?.Prepare(null);   // Domain Access reads the State as it is now
+        if (DomainState() is { } domainState) await WriteAsync("PGM-STT-V1.0", domainState);   // the State as it is now, given to Domain Access at its Port
         await WriteAsync("PGM-HCM-V1.0", hc);
         await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text));
     }
@@ -465,12 +457,11 @@ public sealed class DoorUseCase
                 avatars[(string?)data["PortableAvatarID"] ?? ""] = data;
                 Say("A-User Formation", $"Portable Avatar {data["PortableAvatarID"]}{(data["SPOOrSPOID"] is null ? " (motion)" : " (speech)")}");
                 // The words of a speech, for the log and the page's speech bubble: from the report of A-User Formation (the Controller's report of the Module, as /door/status).
-                if (data["SPOOrSPOID"] is not null && (module?.MadeAims?.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault() is { } formed
-                    && formed.IndexOf("speech \"", StringComparison.Ordinal) is var q and >= 0 && formed.IndexOf('"', q + 8) is var e and > 0)
-                    Say("A-User", $"says \"{formed[(q + 8)..e]}\"");
+                if (data["SPOOrSPOID"] is not null && AUserModule.SpokenWordsOf(data) is { } formed)
+                    Say("A-User", $"says \"{formed}\"");
                 // THE USER AGENT DELIVERS THE SPEECH to the M-Instance (the Module gives the Portable Avatar at its output, never as a Process Action): the Persona is animated With it.
                 // A Portable Avatar that only walks is the Stream of the MM-Animate the Module asked for (PerformAsync).
-                if (data["SPOOrSPOID"] is not null && module?.SpokenWords is not null) _ = Task.Run(() => SpeakAsync(data));
+                if (data["SPOOrSPOID"] is not null && AUserModule.SpokenWordsOf(data) is not null) _ = Task.Run(() => SpeakAsync(data));
                 break;
         }
     }
@@ -526,9 +517,8 @@ public sealed class DoorUseCase
                 var speech = with.FirstOrDefault(w => (string?)w["Header"] == "OSD-BSO-V1.5");
                 r = await host.PerformAsync("MU-Actuate", Uc2.C(Of("NilItem"), at: Of("AtItem") ?? Human, with: speech is null ? [] : [speech.DeepClone()]));
                 Say("User Agent", $"MU-Actuate of the Speech Object {Of("NilItem")} At {Of("AtItem") ?? Human}: the M-Instance answers {r.Http} {r.Response.PaStatus.Code}{(r.Response.PaStatus.Detail is { } d4 ? " (" + d4 + ")" : "")}");
-                if (r.Http is >= 200 and < 300 && (module?.MadeAims?.GetValueOrDefault("1PGM-AUF-V1.0-I01") as AufAim)?.Trace.LastOrDefault(t => t.Contains("words to the human")) is { } told
-                    && told.IndexOf('"') is var q1 and >= 0 && told.IndexOf('"', q1 + 1) is var q2 and > 0)
-                    Say("A-User", $"tells the human \"{told[(q1 + 1)..q2]}\"");
+                if (r.Http is >= 200 and < 300 && (string?)speech?["DescrMetadata"] is { Length: > 0 } told)
+                    Say("A-User", $"tells the human \"{told}\"");
                 break;
             default:
                 Say("User Agent", $"{kind}: not performed by this App");      // answered with an error, as above

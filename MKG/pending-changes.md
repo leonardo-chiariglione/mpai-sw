@@ -2811,3 +2811,10 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - Web pages of these Modules (AIM pages, Reference Models figures) and the Functional Requirements still to follow if they are to show WordsToSay and the Portable Avatar.
 - NPR: "Thank you, wait while the model is uploaded." is said by the Module before it reads the column (the step `say`), no longer `meanwhile`; the speaking time is added to the wait.
 - Upload set: Downloads\Upload-2026-12-13 (UPLOAD-LIST.md updated).
+
+## 2026-12-13 - PGM-AUA: the A-User Module is given its domain at Ports; the User Agent no longer sets anything on an AIM (audit item 2, UA-2/UA-6)
+- Principle (the user, 2026-12-13): the Module is zero trust; the User Agent is the shield between it and the external world and checks what goes in; what the Module gives out is trusted (conformance is tested before it runs).
+- PGM-DAC (Domain Access) L3 and L2 and PGM-ATU (Autonomous User Composite) L3 and L2 gained three optional input Ports each (the Composite's boundary ends go to Domain Access): DomainState (PGM-STT-V1.0, #1), DomainGeometry (OSD-LOC-V1.5, #1), DomainKnowledge (MMC-DKN-V2.5, #1). Until now the host set the State, the geometry and the Knowledge on the AIM in code.
+- The Portable Avatar of A-User Formation carries the words of the speech in its TextObject (PAF-PAV-V1.6 already allows it); the Speech Object of an MU-Actuate to the human carries its words in DescrMetadata. The User Agent used to read them from the trace of the AIM.
+- The status page of the door App (/door/status) shows only what the Controller reports; it no longer looks into the AIMs (AUC, AUF traces, channel names).
+- Workflows MMM-LIFE-A-User.orch and PGM-AUA.orch stream State and Geometry from the device Room and Knowledge from the device Command.

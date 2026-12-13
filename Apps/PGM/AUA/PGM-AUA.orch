@@ -34,6 +34,9 @@ on Start:
     stream  Sound           (OSD-BAO-V1.5)  from device "Hearing"
     stream  Sight           (OSD-BVO-V1.5)  from device "Seeing"
     stream  RoomAnswer      (MMM-PAC-V2.2)  from device "Room"
+    stream  State           (PGM-STT-V1.0)  from device "Room"
+    stream  Geometry        (OSD-LOC-V1.5)  from device "Room"
+    stream  Knowledge       (MMC-DKN-V2.5)  from device "Command"
 
     deliver Response        (PGM-HCM-V1.0)  to device "Response"
     deliver Action          (MMM-ACT-V2.2)  to device "Doing"

@@ -11,7 +11,9 @@
 #    Hearing         - what the A-User's Persona hears where it stands (a bell, a knock)
 #    Seeing          - what it sees (nothing is given today)
 #    Room            - the M-Instance: the Process Action Requests of the Module performed
-#                      as the A-User, and their Responses given back
+#                      as the A-User, and their Responses given back; also the State and the
+#                      geometry (a Location Object) of its domain, as they are when a command is given
+#    Command         - also the Domain Knowledge, given anew when its human teaches or withdraws something
 #    Response        - the Human Command Response, said on the human's panel when refused
 #    Doing           - the Actions of the Module
 #    Avatar          - the A-User's Portable Avatar: its speech and motion
@@ -35,6 +37,9 @@ on Start:
     stream  Sound           (OSD-BAO-V1.5)  from device "Hearing"
     stream  Sight           (OSD-BVO-V1.5)  from device "Seeing"
     stream  RoomAnswer      (MMM-PAC-V2.2)  from device "Room"
+    stream  State           (PGM-STT-V1.0)  from device "Room"
+    stream  Geometry        (OSD-LOC-V1.5)  from device "Room"
+    stream  Knowledge       (MMC-DKN-V2.5)  from device "Command"
 
     deliver Response        (PGM-HCM-V1.0)  to device "Response"
     deliver Action          (MMM-ACT-V2.2)  to device "Doing"

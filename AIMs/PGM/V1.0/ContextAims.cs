@@ -266,23 +266,30 @@ public sealed class DacAim : PgmAim
 {
     public const string KnowledgeSetting = "Domain.Knowledge";
     public const string RdfType = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", RdfsLabel = "http://www.w3.org/2000/01/rdf-schema#label", NamedAs = "is named in the request as";
-    // set also while the Module runs: an App's domain may grow (what a human teaches its A-User, N-82)
+    // THE DOMAIN, as the Module is given it at its boundary Ports (2026-12-13: the User Agent is the shield of the Module and gives data at Ports; it sets nothing on an AIM): the Domain Knowledge
+    // (MMC-DKN-V2.5; the Setting gives the first, and the Port gives it anew when an App's domain grows - what a human teaches its A-User, N-82), the geometry of the domain (a Location Object, Space,
+    // OSD-LOC-V1.5; also given anew while the Module runs: doors open and close) and the State of the domain now (a State, PGM-STT-V1.0), the latest each given. Each is kept until given again.
     public JsonObject? Knowledge { get; set; }
     // The geometry of the domain (a Location Object, Space), given to a Request for it; set also while the Module runs (doors open and close).
-    public JsonObject? Geometry { get; set; }
-    // The State of the domain now (a State, PGM-STT), given with the Response to a Domain Request; the host of the Module says where it is read.
-    public Func<JsonObject?>? State { get; set; }
-    private readonly string _auc, _domainIn, _query, _historyIn, _domainOut, _answer, _historyOut, _response;
+    public JsonObject? Geometry { get; private set; }
+    // The State of the domain, given with the Response to a Domain Request.
+    public JsonObject? State { get; private set; }
+    private readonly string _auc, _domainIn, _query, _historyIn, _domainOut, _answer, _historyOut, _response, _stateIn, _geometryIn, _knowledgeIn;
 
     public DacAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _auc = In(Auc.Dac); _domainIn = In("PGM-DOM-V1.0"); _query = In("PGM-KDA-V1.0"); _historyIn = In("PGM-IHI-V1.0");
         _domainOut = Out("PGM-DOM-V1.0"); _answer = Out("PGM-KDA-V1.0"); _historyOut = Out("PGM-IHI-V1.0"); _response = Out(Auc.Dac);
+        _stateIn = In("PGM-STT-V1.0"); _geometryIn = In("OSD-LOC-V1.5"); _knowledgeIn = In("MMC-DKN-V2.5");
     }
 
     public override Task<Message> ProcessAsync(Message message)
     {
         var outputs = new List<(string, JsonNode?)>();
+        // what the Module is given of its domain, before it answers
+        if (Read(message, _knowledgeIn) is { } knowledge) Knowledge = knowledge;
+        if (Read(message, _geometryIn) is { } geometry) Geometry = geometry;
+        if (Read(message, _stateIn) is { } state0) State = state0;
         if (Read(message, _query) is { } q && (string?)q["Mode"] == Auc.Request)
         {
             var a = Mpai.Pgm.Knowledge.Answer("PGM-KDA-V1.0", q);
@@ -302,7 +309,7 @@ public sealed class DacAim : PgmAim
             r["SourceAIM"] = "PGM-DAC-V1.0"; r["Subject"] = (string?)d["Subject"] ?? "context";
             r["QueryID"] = NewId("dom"); r["QueryTime"] = Time(); r["RequestID"] = (string?)d["QueryID"] ?? "";
             if (Geometry is not null) r["LocationObject"] = Geometry.DeepClone();
-            if (State?.Invoke() is { } state) { Session.Of(d).Stamp(state); r["State"] = state; }
+            if (State?.DeepClone() is JsonObject state) { Session.Of(d).Stamp(state); r["State"] = state; }
             outputs.Add((_domainOut, r));
         }
         return Done(Give(message, outputs));

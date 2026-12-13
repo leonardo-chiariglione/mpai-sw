@@ -99,7 +99,7 @@ public sealed partial class AUserAgent
         var folder = Path.Combine(Path.GetTempPath(), "mmm-a-user", mine == 1 ? $"{User}-{Environment.ProcessId}" : $"{User}-{Environment.ProcessId}-{mine}");
         // ITS DOMAIN KNOWLEDGE AND ITS RIGHTS (2026-12-01, "My MMM Life"), written from the world: the places and the doors by their names, and the sounds it may make - the bell and a
         // knock - so that "ring the bell" is a Process Action it can do (an MM-Add of the bell's sound); the Process Actions it may perform: walk its Persona, change a door, add a sound.
-        module = new AUserModule(repo, folder, Persona, doors.Keys, places.Keys, places.Values.Concat(places.Values.Select(v => v + "-Doorstep")).Distinct(), KnowledgeOf(), RightsOf(), new Counted(model, this, mine), voice) { State = DomainState };
+        module = new AUserModule(repo, folder, Persona, doors.Keys, places.Keys, places.Values.Concat(places.Values.Select(v => v + "-Doorstep")).Distinct(), KnowledgeOf(), RightsOf(), new Counted(model, this, mine), voice);
         api = module.Api;
 
         // THE WORKFLOW asks the Controller to start the Module, binds the devices and says that the A-User is ready; it runs until the A-User is no more.
@@ -136,7 +136,7 @@ public sealed partial class AUserAgent
     // M-Instance to Room. The interpreter writes them to the Module's Ports in the order each device produced them.
     private Task WriteAsync(string dataType, JsonNode data)
     {
-        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" => room, "OSD-BVO-V1.5" => seeing, _ => hearing };
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" or "PGM-STT-V1.0" or "OSD-LOC-V1.5" => room, "MMC-DKN-V2.5" => command, "OSD-BVO-V1.5" => seeing, _ => hearing };
         device.Produce(dataType, data.ToJsonString());
         return Task.CompletedTask;
     }
@@ -289,7 +289,7 @@ public sealed partial class AUserAgent
     // What its human has taught it, given again when something is accepted or withdrawn: Domain Access has it from then on.
     private void Teach(string human)
     {
-        if (human == Human) module?.Learned(KnowledgeOf);
+        if (human == Human) _ = WriteAsync("MMC-DKN-V2.5", KnowledgeOf());   // given to the Module at its Port
     }
 
     // The order, given to the Module.
@@ -307,9 +307,10 @@ public sealed partial class AUserAgent
             ["HumanCommandID"] = $"hc-{++commands}", ["HumanCommandTime"] = PgmAim.Time(), ["CommandType"] = "instruct", ["CommandIntent"] = text
         };
         // WHERE IT IS (2026-12-08): the position of its Persona, given before the command, and the geometry as it is now (doors open or closed) to Domain Access.
-        module?.Prepare(m.InfoOf(User)?["X"] is not null ? GeometryOf : null);
+        if (DomainState() is { } domainState) await WriteAsync("PGM-STT-V1.0", domainState);   // the State of the domain, as it is now, at the Port of Domain Access
         if (m.InfoOf(User) is { } info && info["X"] is not null)
         {
+            await WriteAsync("OSD-LOC-V1.5", GeometryOf());
             var at = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"At: {(double)info["X"]!} {(double)info["Y"]!}");
             await WriteAsync("OSD-BVO-V1.5", new JsonObject { ["Header"] = "OSD-BVO-V1.5", ["BasicVisualObjectID"] = $"at-{User}-{++made}", ["DescrMetadata"] = at });
             await Task.Delay(300);
@@ -627,7 +628,7 @@ public sealed partial class AUserAgent
             case "PAF-PAV-V1.6":
                 avatars[(string?)data["PortableAvatarID"] ?? ""] = data;
                 // what it says: the words A-User Formation formed (its report), with the speech of the Portable Avatar for the human's page
-                if (data["SPOOrSPOID"] is not null && module?.SpokenWords is { } formed)
+                if (data["SPOOrSPOID"] is not null && AUserModule.SpokenWordsOf(data) is { } formed)
                 {
                     Say("A-User", formed, (string?)data["PortableAvatarID"]);
                     await AloudAsync(formed, data);
@@ -705,7 +706,7 @@ public sealed partial class AUserAgent
                 var speech = with.OfType<JsonObject>().FirstOrDefault(w => (string?)w["Header"] == "OSD-BSO-V1.5");
                 var uloc = Of("AtItem") ?? $"ULoc-{m.HumanOf(User) ?? User}";
                 r = await me.PerformAsync("MU-Actuate", Uc2.C(Of("NilItem"), at: uloc, with: speech is null ? [] : [speech.DeepClone()]));
-                var told = module?.WordsToHuman;
+                var told = (string?)speech?["DescrMetadata"];   // the words the Speech Object says, as the Module gives them in it
                 if (r.Http is >= 200 and < 300) { if (told is not null) Say("A-User", told); }
                 else Say("A-User", $"I could not tell you{(told is null ? "" : $" \"{told}\"")}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                 break;

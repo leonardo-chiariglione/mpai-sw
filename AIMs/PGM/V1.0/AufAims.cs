@@ -273,6 +273,7 @@ public sealed class AufAim : PgmAim
         {
             var spoken = await _voice.SynthesiseAsync(toldWords);
             spoken["BasicSpeechObjectID"] = (string?)told["RQ1"]?["ItemID"] ?? NewId("spk");
+            spoken["DescrMetadata"] = toldWords.Length <= 2048 ? toldWords : toldWords[..2048];   // the words the speech says: the User Agent shows them to the human; it reads no trace of the Module
             told["RQ8"] = new JsonObject { ["Complement"] = "With", ["SpeechObject"] = spoken };
             Trace.Add($"formed {finalId}: words to the human \"{toldWords}\" as the Speech Object {spoken["BasicSpeechObjectID"]}");
         }
@@ -320,7 +321,8 @@ public sealed class AufAim : PgmAim
         pav["PortableAvatarTime"] = Time();
         pav["AvatarOrAvatarID"] = new JsonArray(_avatarModel is not null ? _avatarModel.DeepClone() : JsonValue.Create(_avatarId));
         if (_speechModelObject is not null) pav["MLModelOrMLModelID"] = new JsonArray(_speechModelObject.DeepClone());
-        if (speech is not null) pav["SPOOrSPOID"] = new JsonArray(speech);
+        // the words of the speech are in the Speech Object (DescrMetadata): the User Agent shows them; it reads no trace of the Module
+        if (speech is not null) { if (words.Length > 0) speech["DescrMetadata"] = words.Length <= 2048 ? words : words[..2048]; pav["SPOOrSPOID"] = new JsonArray(speech); }
         if (Take(efd, _efd, "PAF-FDO-V1.6") is { } fdo) pav["FaceDescriptorsObject"] = fdo;
         if (Take(ebd, _ebd, "PAF-BDO-V1.6") is { } bdo) pav["BodyDescriptorsObject"] = bdo;
 
