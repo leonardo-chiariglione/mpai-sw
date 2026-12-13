@@ -58,6 +58,7 @@ var minutesDir = Environment.GetEnvironmentVariable("ABV_MINUTES_DIR");
 var whisper = new Whisper(root);
 var meeting = new Meeting(root, avatars, whisper);
 var app = builder.Build();
+app.Lifetime.ApplicationStopping.Register(meeting.Dispose);       // the Modules of the conference stop with the server
 app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(20) });
 app.UseDefaultFiles();
 var types = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider(); types.Mappings[".glb"] = "model/gltf-binary"; types.Mappings[".mjs"] = "text/javascript";

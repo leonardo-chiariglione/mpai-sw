@@ -674,7 +674,7 @@ static byte[]? Announcement(string root, string text)
         settings["VoiceModel"] = settings["Voice:en-US"]; settings["VoiceConfig"] = settings["VoiceConfig:en-US"];
         foreach (var k in settings.Keys.Where(k => k.StartsWith("Voice:") || k.StartsWith("VoiceConfig:")).ToList()) settings.Remove(k);
         // The voice is the Module 1MMC-TTS-V2.5-I01, run by a Controller of its own (AIF V3.0 CTR-1), started once and kept for the next announcement.
-        var voice = VoiceHolder.Announcer ??= new Mpai.Mmm.Server.AimModule(root, "1MMC-TTS-V2.5-I01", settings,
+        var voice = VoiceHolder.Announcer ??= new Mpai.Aif.Api.AimModule(root, "1MMC-TTS-V2.5-I01", settings,
             (store, name, s) => new Mpai.Aims.Tts.TtsAimProcessor(name, Mpai.Aims.Tts.TtsFactory.Create(new Dictionary<string, string>(s)), AimPortReader.Load(store, name)));
         var given = voice.AdvanceAsync(new ControllerApi.Datum("OSD-BTO-V1.5", 1, MpaiJson.ToJson(BasicTextObject.FromText(text)))).GetAwaiter().GetResult();
         var speech = given.FirstOrDefault(d => d.DataType == "OSD-BSO-V1.5" && d.PortNumber == 1);
@@ -966,4 +966,4 @@ sealed class Ride
 }
 
 // The Module that speaks the CAV's announcements: kept, so that the voice is loaded once.
-file static class VoiceHolder { public static Mpai.Mmm.Server.AimModule? Announcer; }
+file static class VoiceHolder { public static Mpai.Aif.Api.AimModule? Announcer; }

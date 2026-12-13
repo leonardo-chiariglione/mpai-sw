@@ -56,6 +56,7 @@
     <ProjectReference Include="..\..\AIMs\PAF\V1.6\PDX\Mpai.Paf.Pdx.csproj" />
     <ProjectReference Include="..\..\AllApps\MMM\Instance\Mpai.Mmm.csproj" />
     <ProjectReference Include="..\..\AllApps\MMM\Server\Mpai.Mmm.Server.csproj" />
+    <ProjectReference Include="..\..\Apps\ABV\AVS\Server\Mpai.Abv.Server.csproj" />
     <ProjectReference Include="..\..\AllApps\MMM\Client\Mpai.Mmm.Client.csproj" />
     <ProjectReference Include="..\..\AIMs\MMC\V2.5\OCR\Mpai.Mmc.Ocr.csproj" />
     <ProjectReference Include="..\..\AIMs\CAE3\V1.0\AUS\Mpai.Cae.Aus.csproj" />

@@ -30,7 +30,23 @@ public sealed class VideoconferenceClientReceiver(string instanceId, IReadOnlyDi
     private JsonNode? room;                                                      // the AV Scene Descriptors the Portable Avatars carried
 
     public string InstanceId { get; } = instanceId;
-    public Task<Message> ProcessAsync(Message message) => throw new NotSupportedException("PAF-VCR runs continuously.");
+
+    // ONE EXCHANGE, for a Module of this AIM that is not continuous (the L3 whose Execution is Exchange): the Portable Avatar, the Point of View or the Text given at an Input Port is taken
+    // as it is when the AIM runs continuously, and what the receiver gives out comes at the Output Ports. The state of the avatars is kept from one exchange to the next.
+    public Task<Message> ProcessAsync(Message message)
+    {
+        var given = new Dictionary<string, string>();
+        foreach (var (key, text) in message.Ports)
+        {
+            var hash = key.IndexOf('#');
+            var dataType = hash < 0 ? key : key[..hash];
+            JsonNode? json;
+            try { json = JsonNode.Parse(text); } catch (System.Text.Json.JsonException) { json = null; }
+            if (json is null) continue;
+            foreach (var (outType, number, outText) in Take(dataType, json)) given[PortKey.Of(outType, number)] = outText;
+        }
+        return Task.FromResult(new Message { MessageId = message.MessageId, Ports = given });
+    }
 
     public async Task RunAsync(IAimPorts ports, AimContext context)
     {

@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 
 using AIF.Controller;
+using Mpai.Aif.Api;
 
 using Mpai.Paf.Pdx;
 using Mpai.Paf.Pmx;
@@ -12,13 +13,18 @@ using Mpai.Paf.Vcr;
 namespace Mpai.Abv.Server;
 
 // THE MEETING OF THE AVATAR-BASED VIDEOCONFERENCE, as the server of the demo holds it (ABV/PROTOCOL.md). Roles of the standard, by what runs here:
-//   VCT  - of each participant: the Portable Avatar it sends (ID, and at the introduction the Avatar Model), made by PMX; its speech is the microphone's PCM;
-//   AVS  - PDX gives the ID of a Portable Avatar; PMX puts into it the Audio-Visual Scene (the room) and the Spatial Attitude (the seat); the Portable Avatars go to every
-//          participant (the speech goes as audio, relayed, positioned by the client); there is no authentication and no translation today;
-//   VCR  - one per participant, holding the state of each avatar by its ID, seating it and adding its speech at the mouth; what it gives out is what the participant sees;
+// THIS PROGRAM IS THE USER AGENT of the conference (MPAI-AIF V3.0): it takes what the browsers send - checked here, against the rules of a name, an avatar and a seat, before it
+// goes anywhere - and gives data to Modules at their Ports by Data Type and Port Number; it takes what they give out. Each Module is run by a Controller of its own (CTR-1):
+//   VCT  - of each participant, a Module of Portable Avatar Multiplexing: the Portable Avatar it sends (ID, the Avatar Model at the introduction, the speech); the speech itself
+//          is the microphone's PCM;
+//   AVS  - one Module for the conference, a Composite of Portable Avatar Demultiplexing and Multiplexing: it takes the Portable Avatar of a participant and gives it back with
+//          the Audio-Visual Scene (the room) and the Spatial Attitude (the seat) it is given; the Portable Avatars go to every participant (the speech goes as audio, relayed,
+//          positioned by the client); there is no authentication and no translation today;
+//   VCR  - one Module per participant, holding the state of each avatar by its ID, seating it and adding its speech at the mouth; what it gives out is what the participant sees;
 //   VMS  - the minutes: Whisper recognises each utterance and a line is added to the Summary (the secretary's language model is not there today).
-public sealed class Meeting
+public sealed class Meeting : IDisposable
 {
+    private const string AvsAim = "1PAF-AVS-V1.6-I01", PdxAim = "1PAF-PDX-V1.6-I01", PmxAim = "1PAF-PMX-V1.6-I01", VctAim = "1PAF-PMX-V1.6-I02", VcrAim = "1PAF-VCR-V1.6-I02";
     public const int Seats = 5, SecretarySeat = 4;
     public const string SecretaryId = "Secretary", SecretaryAvatar = "Thalia";       // a woman of the same set, not offered to the participants
     private const double TableRadius = 1.05;      // the seats on a circle of 1.05 m: across the table is 2 m away, a neighbour 1.2 m
@@ -32,7 +38,7 @@ public sealed class Meeting
         public string Id = ""; public string Avatar = ""; public int Seat; public bool Secretary; public string Lang = "auto"; public bool Chair;
         public WebSocket? Ws;
         public readonly SemaphoreSlim SendLock = new(1, 1);
-        public readonly VideoconferenceClientReceiver Vcr = new("1PAF-VCR-V1.6-I01");
+        public AimModule? Vct, Vcr;                                                              // its Modules, each under a Controller of its own
         public readonly Dictionary<string, SeatView> View = new(StringComparer.Ordinal);       // what this participant's VCR last gave, by avatar ID
         public JsonObject? Introduced;                                                          // its Portable Avatar as the server sent it on: model, room, seat
         public bool Speaking; public long LastVoiced, LastRelayed; public int SpeechCount; public double Floor = 300;
@@ -44,9 +50,8 @@ public sealed class Meeting
     private readonly List<Participant> participants = [];
     private readonly List<string> minutes = [];
     private readonly Whisper whisper;
-    private readonly PmxAimProcessor pmx;
-    private readonly PdxAimProcessor pdx;
-    private readonly AimPortReader pmxPorts, pdxPorts;
+    private readonly string root;
+    private readonly AimModule avs;
     public IReadOnlyList<AvatarInfo> Avatars { get; }
     // THE CONFERENCE (2026-11-30): its organiser chairs it - the Secretary taking the minutes or not, a participant asked to leave, the end. At the end the minutes are a file
     // the organiser keeps, and every participant can take them; nobody joins an ended conference.
@@ -58,15 +63,13 @@ public sealed class Meeting
 
     public Meeting(string root, IReadOnlyList<AvatarInfo> avatars, Whisper whisper)
     {
-        var store = new AIF.Store.AmdStore(Path.Combine(root, "AIMs", "AMDs")); store.Scan();
-        pmxPorts = AimPortReader.Load(store, "1PAF-PMX-V1.6-I01");
-        pdxPorts = AimPortReader.Load(store, "1PAF-PDX-V1.6-I01");
-        pmx = new PmxAimProcessor("1PAF-PMX-V1.6-I01", pmxPorts);
-        pdx = new PdxAimProcessor("1PAF-PDX-V1.6-I01", pdxPorts);
+        this.root = root;
+        avs = new AimModule(root, AvsAim, new Dictionary<string, string>(), Make, [PdxAim, PmxAim]);
         Avatars = avatars;
         this.whisper = whisper;
         // The secretary is there from the start: a pure avatar, seated by the server.
         var secretary = new Participant { Id = SecretaryId, Avatar = SecretaryAvatar, Seat = SecretarySeat, Secretary = true };
+        secretary.Vct = new AimModule(root, VctAim, new Dictionary<string, string>(), Make);
         participants.Add(secretary);
         Introduce(secretary);
         Deliver(secretary.Introduced!);
@@ -110,38 +113,52 @@ public sealed class Meeting
         ["BMSDescriptorsSpaceTime"] = new JsonObject { ["Header"] = "OSD-SPT-V1.5", ["MInstanceID"] = "", ["SpaceTimeID"] = "room-st" }
     };
 
-    private Message Call(PmxAimProcessor aim, Dictionary<string, JsonNode> inputs) =>
-        aim.ProcessAsync(new Message { MessageId = Guid.NewGuid().ToString(), Ports = inputs.ToDictionary(p => p.Key, p => p.Value.ToJsonString()) }).GetAwaiter().GetResult();
+    // The code of each AIM, as the Controller asks for it by its AIM Instance Identifier.
+    private static IAimProcessor Make(AIF.Store.AmdStore store, string aim, IReadOnlyDictionary<string, string> settings) => aim switch
+    {
+        PdxAim => new PdxAimProcessor(aim, AimPortReader.Load(store, aim)),
+        PmxAim or VctAim => new PmxAimProcessor(aim, AimPortReader.Load(store, aim)),
+        VcrAim => new VideoconferenceClientReceiver(aim, settings),
+        _ => throw new ArgumentException($"{aim} is not an AIM of the conference.")
+    };
+
+    // One exchange with a Module: the data given at its Input Ports, the Portable Avatar it gave at its Output Port.
+    private static JsonObject Exchange(AimModule module, params ControllerApi.Datum[] inputs) =>
+        TryExchange(module, inputs) ?? throw new InvalidOperationException($"{module.Aim} gave no Portable Avatar.");
+
+    private static JsonObject? TryExchange(AimModule module, params ControllerApi.Datum[] inputs)
+    {
+        var given = module.AdvanceAsync(inputs).GetAwaiter().GetResult();
+        return given.FirstOrDefault(d => d.DataType == "PAF-PAV-V1.6") is { Json: { } json } ? JsonNode.Parse(json)!.AsObject() : null;
+    }
+
+    public void Dispose()
+    {
+        avs.Dispose();
+        List<Participant> all; lock (gate) all = participants.ToList();
+        foreach (var p in all) { p.Vct?.Dispose(); p.Vcr?.Dispose(); }
+    }
 
     // VCT of a participant: the Portable Avatar of its introduction - the ID and the Avatar Model (a Basic 3D Model Object that names the file the receivers hold).
     private JsonObject Vct(Participant p, bool introduction, JsonArray? speech = null)
     {
-        var inputs = new Dictionary<string, JsonNode> { [pmxPorts.InputOrDefault("string", "")] = JsonValue.Create(p.Id)! };
+        var inputs = new List<ControllerApi.Datum> { new("string", 1, JsonValue.Create(p.Id)!.ToJsonString()) };
         if (introduction)
-            inputs[pmxPorts.InputOrDefault("OSD-B3O-V1.5", "")] = new JsonObject { ["Header"] = "OSD-B3O-V1.5", ["Basic3DModelObjectID"] = p.Avatar };
-        var made = Call(pmx, inputs);
-        var pav = JsonNode.Parse(made.Ports[pmxPorts.Output("PAF-PAV-V1.6")])!.AsObject();
+            inputs.Add(new("OSD-B3O-V1.5", 1, new JsonObject { ["Header"] = "OSD-B3O-V1.5", ["Basic3DModelObjectID"] = p.Avatar }.ToJsonString()));
+        var pav = Exchange(p.Vct!, inputs.ToArray());
         if (speech is not null) pav["SPOOrSPOID"] = speech;
         return pav;
     }
 
-    // AVS: PDX gives the ID the Portable Avatar carries (authentication is not run today); PMX adds the room and the seat, starting from the Portable Avatar.
-    private JsonObject Avs(JsonObject fromParticipant)
-    {
-        var parts = pdx.ProcessAsync(new Message { MessageId = Guid.NewGuid().ToString(), Ports = new() { [pdxPorts.Input("PAF-PAV-V1.6")] = fromParticipant.ToJsonString() } }).GetAwaiter().GetResult();
-        var id = JsonNode.Parse(parts.Ports[pdxPorts.OutputOrDefault("string", "")])!.GetValue<string>();
-        var who = participants.First(p => p.Id == id);
-        var made = Call(pmx, new Dictionary<string, JsonNode>
-        {
-            [pmxPorts.InputOrDefault("PAF-PAV-V1.6", "")] = fromParticipant,
-            [pmxPorts.InputOrDefault("string", "")] = JsonValue.Create(id)!,
-            [pmxPorts.InputOrDefault("OSD-BMS-V1.5", "")] = Room(),
-            [pmxPorts.InputOrDefault("OSD-OSA-V1.5", "")] = Attitude(id, who.Seat)
-        });
-        return JsonNode.Parse(made.Ports[pmxPorts.Output("PAF-PAV-V1.6")])!.AsObject();
-    }
+    // AVS: the Module takes the Portable Avatar of a participant and gives it back with the room and the seat it is given (it finds the ID the Portable Avatar carries by itself;
+    // authentication is not run today). The seat is the sender's: this program knows whose Portable Avatar it is giving.
+    private JsonObject Avs(Participant from, JsonObject fromParticipant) =>
+        Exchange(avs,
+            new ControllerApi.Datum("PAF-PAV-V1.6", 1, fromParticipant.ToJsonString()),
+            new ControllerApi.Datum("OSD-BMS-V1.5", 1, Room().ToJsonString()),
+            new ControllerApi.Datum("OSD-OSA-V1.5", 1, Attitude(from.Id, from.Seat).ToJsonString()));
 
-    private void Introduce(Participant p) => p.Introduced = Avs(Vct(p, introduction: true));
+    private void Introduce(Participant p) => p.Introduced = Avs(p, Vct(p, introduction: true));
 
     // Every participant's VCR takes the Portable Avatar, and what it gives out is kept as that participant's view.
     private void Deliver(JsonObject pav)
@@ -151,10 +168,10 @@ public sealed class Meeting
 
     private static void Take(Participant c, JsonObject pav)
     {
-        foreach (var (type, _, json) in c.Vcr.Take("PAF-PAV-V1.6", pav.DeepClone()))
+        // The Portable Avatar goes in at the Module's Input Port; it gives out the Scene and the Portable Avatar as it is shown.
+        foreach (var avatar in new[] { TryExchange(c.Vcr!, new ControllerApi.Datum("PAF-PAV-V1.6", 1, pav.ToJsonString())) })
         {
-            if (type != "PAF-PAV-V1.6") continue;
-            var avatar = JsonNode.Parse(json)!;
+            if (avatar is null) continue;
             var list = avatar["AvatarOrAvatarID"]!.AsArray();
             var id = list.OfType<JsonValue>().Select(v => v.TryGetValue<string>(out var s) ? s : null).First(s => !string.IsNullOrEmpty(s))!;
             var model = list.OfType<JsonObject>().FirstOrDefault()?["Basic3DModelObjectID"]?.GetValue<string>() ?? "";
@@ -184,6 +201,8 @@ public sealed class Meeting
             var free = new[] { 0, 2, 3, 1 }.Where(s => participants.All(p => p.Seat != s)).ToList();
             if (free.Count == 0) return (null, "the meeting is full");
             var who = new Participant { Id = name, Avatar = avatar, Seat = free[0], Ws = ws, Lang = new[] { "it", "en", "fr", "pt", "es", "de" }.Contains(lang ?? "") ? lang! : "auto", Chair = chair && !participants.Any(x => x.Chair) };
+            who.Vct = new AimModule(root, VctAim, new Dictionary<string, string>(), Make);
+            who.Vcr = new AimModule(root, VcrAim, new Dictionary<string, string>(), Make);
             participants.Add(who);
             Introduce(who);
             foreach (var q in participants.Where(p => p != who)) Take(who, q.Introduced!);      // the newcomer's VCR learns who is there
@@ -199,6 +218,7 @@ public sealed class Meeting
             participants.Remove(who);
             foreach (var c in participants) c.View.Remove(who.Id);
         }
+        who.Vct?.Dispose(); who.Vcr?.Dispose();       // its Modules stop with it
     }
 
     public IEnumerable<Participant> Humans() { lock (gate) return participants.Where(p => !p.Secretary && p.Ws is { State: WebSocketState.Open }).ToList(); }
@@ -383,7 +403,7 @@ public sealed class Meeting
                 var speech = speaking
                     ? new JsonArray(new JsonObject { ["Header"] = "OSD-BSO-V1.5", ["BasicSpeechObjectID"] = $"speech-{p.Id}-{++p.SpeechCount}" })
                     : new JsonArray();
-                Deliver(Avs(Vct(p, introduction: false, speech)));
+                Deliver(Avs(p, Vct(p, introduction: false, speech)));
                 changed = true;
             }
         }
