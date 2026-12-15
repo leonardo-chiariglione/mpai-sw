@@ -2,12 +2,19 @@
 # The first run obtains the certificate from Let's Encrypt, over port 80: running it accepts the Let's Encrypt Subscriber Agreement (no email address is given).
 # While this window is open, what THL Web offers is reachable from the internet. Closing it ends that.
 # Caddy is not in the repository: D:\AI\Support\Caddy\caddy.exe (https://github.com/caddyserver/caddy/releases, Apache-2.0). Its certificate and keys are kept beside it.
-param([int]$ThlPort = 5110, [switch]$Check)
+param([int]$ThlPort = 5110, [switch]$Check, [string]$LanAddress = '')
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 $caddy = Join-Path $root 'Support\Caddy\caddy.exe'
 if (-not (Test-Path $caddy)) { throw "Caddy is not at $caddy." }
-$env:LAN_ADDRESS = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1).IPv4Address.IPAddress
+# -LanAddress: the address the router forwards to (the Thalia server gives it: Copy-To-Server sets its default there). With none, the first card that has a gateway.
+# After a restart the card may get its address late: wait up to 120 s for a given address.
+if ($LanAddress) {
+    for ($i = 0; $i -lt 60 -and -not (Get-NetIPAddress -IPAddress $LanAddress -ErrorAction SilentlyContinue | Where-Object AddressState -eq 'Preferred'); $i++) { Start-Sleep -Seconds 2 }
+    if (-not (Get-NetIPAddress -IPAddress $LanAddress -ErrorAction SilentlyContinue)) { Write-Host "$LanAddress is on no network card: the front cannot listen." -ForegroundColor Yellow }
+    $env:LAN_ADDRESS = $LanAddress
+}
+else { $env:LAN_ADDRESS = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1).IPv4Address.IPAddress }
 $env:CADDY_DATA = (Join-Path $root 'Support\Caddy\data') -replace '\\', '/'
 $env:THL_PORT = "$ThlPort"
 $config = Join-Path $PSScriptRoot 'Caddyfile'

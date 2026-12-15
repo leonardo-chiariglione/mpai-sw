@@ -7,7 +7,8 @@
 	storage file_system {$CADDY_DATA}
 }
 
-thalia.mpai.community {
+# 4443 here too: for a router that forwards its port 4443 unchanged
+thalia.mpai.community:443, thalia.mpai.community:4443 {
 	# the MMM world: its own paths; the rest is THL Web (whose screen asks under /api/ too: only the world's own parts of /api/ go to the world)
 	@mmm {
 		path /viewer /viewer/* /api/v3.0/* /api/v2.2/* /api/link/* /ws/* /door/* /join /join/*
