@@ -289,6 +289,10 @@
   },
   "usc": {
    "ai-modules": {
+    "add-emotion-to-speech": {
+     "name": "Add Emotion to Speech",
+     "url": "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/"
+    },
     "audio-analysis-for-preservation": {
      "name": "Audio Analysis for Preservation",
      "url": "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-analysis-for-preservation/"
@@ -333,10 +337,6 @@
      "name": "Basic Audio Scene Description",
      "url": "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/basic-audio-scene-description/"
     },
-    "emotion-enhanced-speech": {
-     "name": "Emotion Enhanced Speech",
-     "url": "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/"
-    },
     "emotion-feature-production": {
      "name": "Emotion Feature Production",
      "url": "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-feature-production/"
@@ -368,6 +368,10 @@
     "sound-field-description": {
      "name": "Sound Field Description",
      "url": "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/sound-field-description/"
+    },
+    "speak-model-with-emotion": {
+     "name": "Speak Model with Emotion",
+     "url": "https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speak-model-with-emotion/"
     },
     "speech-detection-and-separation": {
      "name": "Speech Detection and Separation",
@@ -462,6 +466,10 @@
     "full-environment-description": {
      "name": "Full Environment Description",
      "url": "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/full-environment-description/"
+    },
+    "hci-memory": {
+     "name": "HCI Memory",
+     "url": "https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/hci-memory/"
     },
     "human-cav-interaction": {
      "name": "Human-CAV Interaction",
@@ -787,6 +795,14 @@
      "name": "Visual Instance Identification",
      "url": "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-instance-identification/"
     },
+    "visual-object-acquisition": {
+     "name": "Visual Object Acquisition",
+     "url": "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-acquisition/"
+    },
+    "visual-object-delivery": {
+     "name": "Visual Object Delivery",
+     "url": "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-delivery/"
+    },
     "visual-object-identification": {
      "name": "Visual Object Identification",
      "url": "https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-identification/"
@@ -898,6 +914,10 @@
     "conversation-with-personal-status": {
      "name": "Conversation with Personal Status",
      "url": "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/conversation-with-personal-status/"
+    },
+    "domain-knowledge-retrieval": {
+     "name": "Domain Knowledge Retrieval",
+     "url": "https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/domain-knowledge-retrieval/"
     },
     "entity-dialogue-processing": {
      "name": "Entity Dialogue Processing",
@@ -1038,10 +1058,6 @@
    },
    "base": "https://mpai.community/standards/mpai-mmc/v2-5/",
    "data-types": {
-    "application-context": {
-     "name": "Application Context",
-     "url": "https://mpai.community/standards/mpai-mmc/v2-5/data-types/application-context/"
-    },
     "belief": {
      "name": "Belief",
      "url": "https://mpai.community/standards/mpai-mmc/v2-5/data-types/belief/"
@@ -1058,6 +1074,10 @@
      "name": "Discourse Structure Representation",
      "url": "https://mpai.community/standards/mpai-mmc/v2-5/data-types/discourse-structure-representation/"
     },
+    "domain-knowledge": {
+     "name": "Domain Knowledge",
+     "url": "https://mpai.community/standards/mpai-mmc/v2-5/data-types/domain-knowledge/"
+    },
     "emotion": {
      "name": "Emotion",
      "url": "https://mpai.community/standards/mpai-mmc/v2-5/data-types/emotion/"
@@ -1073,6 +1093,10 @@
     "goal": {
      "name": "Goal",
      "url": "https://mpai.community/standards/mpai-mmc/v2-5/data-types/goal/"
+    },
+    "hci-memory-data": {
+     "name": "HCI Memory Data",
+     "url": "https://mpai.community/standards/mpai-mmc/v2-5/data-types/hci-memory-data/"
     },
     "intent": {
      "name": "Intent",
@@ -1093,10 +1117,6 @@
     "personal-status": {
      "name": "Personal Status",
      "url": "https://mpai.community/standards/mpai-mmc/v2-5/data-types/personal-status/"
-    },
-    "predicate-role-mapping": {
-     "name": "Predicate Role Mapping",
-     "url": "https://mpai.community/standards/mpai-mmc/v2-5/data-types/predicate-role-mapping/"
     },
     "proposition": {
      "name": "Proposition",
@@ -1209,21 +1229,205 @@
    "ai-modules": {},
    "base": "https://mpai.community/standards/mpai-mmm/tec/v3-0/",
    "data-types": {
+    "account": {
+     "name": "Account",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/account/"
+    },
     "actions": {
      "name": "Action",
      "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/actions/"
+    },
+    "activity-data": {
+     "name": "Activity Data",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/activity-data/"
+    },
+    "asset": {
+     "name": "Asset",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/asset/"
+    },
+    "authentication": {
+     "name": "Authentication",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/authentication/"
+    },
+    "basic-discovery": {
+     "name": "Basic Discovery",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-discovery/"
+    },
+    "basic-event": {
+     "name": "Basic Event",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/"
+    },
+    "basic-interpretation": {
+     "name": "Basic Interpretation",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-interpretation/"
+    },
+    "capabilities": {
+     "name": "Capabilities",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/capabilities/"
     },
     "certificate-object": {
      "name": "Certificate Object",
      "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/certificate-object/"
     },
+    "contract-object": {
+     "name": "Contract Object",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/contract-object/"
+    },
+    "currency-object": {
+     "name": "Currency Object",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/currency-object/"
+    },
+    "discovery-object": {
+     "name": "Discovery Object",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/discovery-object/"
+    },
+    "event": {
+     "name": "Event",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/event/"
+    },
+    "fault-behaviour-report": {
+     "name": "Fault Behaviour Report",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/fault-behaviour-report/"
+    },
+    "fault-detection-report": {
+     "name": "Fault Detection Report",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/fault-detection-report/"
+    },
     "financial-error-report": {
      "name": "Financial Error Report",
      "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/financial-error-report/"
     },
+    "identifier": {
+     "name": "Identifier",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/identifier/"
+    },
+    "interpretation-object": {
+     "name": "Interpretation Object",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/interpretation-object/"
+    },
+    "ipp-message": {
+     "name": "IPP Message",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/ipp-message/"
+    },
+    "item": {
+     "name": "Item",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/item/"
+    },
     "item-property": {
      "name": "Item Property",
      "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/item-property/"
+    },
+    "licence": {
+     "name": "Licence",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/licence/"
+    },
+    "m-environment": {
+     "name": "M-Environment",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/m-environment/"
+    },
+    "m-instance": {
+     "name": "M-Instance",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/m-instance/"
+    },
+    "market-classes": {
+     "name": "Market Classes",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/market-classes/"
+    },
+    "marketplace-policy-ids": {
+     "name": "Marketplace Policy IDs",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/marketplace-policy-ids/"
+    },
+    "message": {
+     "name": "Message",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/message/"
+    },
+    "penalties": {
+     "name": "Penalties",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/penalties/"
+    },
+    "personal-data": {
+     "name": "Personal Data",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/personal-data/"
+    },
+    "personal-profile": {
+     "name": "Personal Profile",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/personal-profile/"
+    },
+    "process": {
+     "name": "Process",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/process/"
+    },
+    "process-action": {
+     "name": "Process Action",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/process-action/"
+    },
+    "program-object": {
+     "name": "Program Object",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/program-object/"
+    },
+    "provenance": {
+     "name": "Provenance",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/provenance/"
+    },
+    "r-item": {
+     "name": "R-Item",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/r-item/"
+    },
+    "resolution": {
+     "name": "Resolution",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/resolution/"
+    },
+    "rights": {
+     "name": "Rights",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/rights/"
+    },
+    "rules": {
+     "name": "Rules",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/rules/"
+    },
+    "service-access-token": {
+     "name": "Service Access Token",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/service-access-token/"
+    },
+    "service-pricing-model": {
+     "name": "Service Pricing Model",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/service-pricing-model/"
+    },
+    "simple-certificate": {
+     "name": "Simple Certificate",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/simple-certificate/"
+    },
+    "simple-contract": {
+     "name": "Simple Contract",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/simple-contract/"
+    },
+    "transaction": {
+     "name": "Transaction",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/transaction/"
+    },
+    "u-environment": {
+     "name": "U-Environment",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/u-environment/"
+    },
+    "universe-metaverse-map": {
+     "name": "Universe-Metaverse Map",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/universe-metaverse-map/"
+    },
+    "validation": {
+     "name": "Validation",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/validation/"
+    },
+    "value": {
+     "name": "Value",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/value/"
+    },
+    "value-metadata-ids": {
+     "name": "Value Metadata IDs",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/value-metadata-ids/"
+    },
+    "wallet": {
+     "name": "Wallet",
+     "url": "https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/wallet/"
     }
    },
    "version": "V3.0"
@@ -1234,44 +1438,101 @@
    "ai-modules": {
     "comparator": {
      "name": "Comparator",
-     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/comparator/"
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/comparator/"
+    },
+    "during-training-watermark-insertion": {
+     "name": "During-Training Watermark Insertion",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/during-training-watermark-insertion/"
     },
     "modification-module": {
      "name": "Modification Module",
-     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/modification-module/"
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modification-module/"
     },
     "modified-module": {
      "name": "Modified Module",
-     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/modified-module/"
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modified-module/"
     },
     "module-trainer": {
      "name": "Module Trainer",
-     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/module-trainer/"
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/module-trainer/"
     },
     "nir-watermark-decoder": {
      "name": "NIR Watermark Decoder",
-     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/nir-watermark-decoder/"
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nir-watermark-decoder/"
+    },
+    "no-inference-robustness": {
+     "name": "No Inference Robustness",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-inference-robustness/"
+    },
+    "no-training-imperceptibility": {
+     "name": "No Training Imperceptibility",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-training-imperceptibility/"
     },
     "nti-watermark-embedder": {
      "name": "NTI Watermark Embedder",
-     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/nti-watermark-embedder/"
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nti-watermark-embedder/"
+    },
+    "post-training-watermark-insertion": {
+     "name": "Post-Training Watermark Insertion",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/post-training-watermark-insertion/"
     },
     "unwatermarked-module": {
      "name": "Unwatermarked Module",
-     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/unwatermarked-module/"
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/unwatermarked-module/"
+    },
+    "watermark-extraction": {
+     "name": "Watermark Extraction",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermark-extraction/"
     },
     "watermarked-module": {
      "name": "Watermarked Module",
-     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/watermarked-module/"
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermarked-module/"
     },
     "wir-watermark-decoder": {
      "name": "WIR Watermark Decoder",
-     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/wir-watermark-decoder/"
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wir-watermark-decoder/"
+    },
+    "with-inference-robustness": {
+     "name": "With Inference Robustness",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-inference-robustness/"
+    },
+    "with-training-imperceptibility": {
+     "name": "With Training Imperceptibility",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-training-imperceptibility/"
+    },
+    "wti-watermark-embedder": {
+     "name": "WTI Watermark Embedder",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wti-watermark-embedder/"
     }
    },
-   "base": "https://mpai.community/standards/mpai-nnw/nnt/v1-1/",
-   "data-types": {},
-   "version": "V1.1"
+   "base": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/",
+   "data-types": {
+    "count-error": {
+     "name": "Count Error",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/count-error/"
+    },
+    "dataset": {
+     "name": "Dataset",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/dataset/"
+    },
+    "inference": {
+     "name": "Inference",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/inference/"
+    },
+    "locator": {
+     "name": "Locator",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/locator/"
+    },
+    "parameters": {
+     "name": "Parameters",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/parameters/"
+    },
+    "payload": {
+     "name": "Payload",
+     "url": "https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/payload/"
+    }
+   },
+   "version": "V1.2"
   },
   "tec": {
    "ai-modules": {},
@@ -1383,9 +1644,9 @@
      "name": "Multimodal Event Description",
      "url": "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-event-description/"
     },
-    "multimodal-scene-demultiplexing": {
+    "multimodal-scene-demultiplexing-2": {
      "name": "Multimodal Scene Demultiplexing",
-     "url": "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-demultiplexing/"
+     "url": "https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-demultiplexing-2/"
     },
     "multimodal-scene-description": {
      "name": "Multimodal Scene Description",
@@ -2231,6 +2492,10 @@
      "name": "Personality Alignment",
      "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/personality-alignment"
     },
+    "planning": {
+     "name": "Planning",
+     "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/planning/"
+    },
     "prompt-contextualisation": {
      "name": "Prompt Contextualisation",
      "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/prompt-contextualisation/"
@@ -2326,6 +2591,10 @@
      "name": "AUC-PAL",
      "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-pal/"
     },
+    "auc-pln": {
+     "name": "AUC-PLN",
+     "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-pln/"
+    },
     "auc-prc": {
      "name": "AUC-PRC",
      "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-prc/"
@@ -2349,6 +2618,10 @@
     "bkn-pal": {
      "name": "BKN-PAL",
      "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-pal/"
+    },
+    "bkn-pln": {
+     "name": "BKN-PLN",
+     "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-pln/"
     },
     "bkn-prc": {
      "name": "BKN-PRC",
@@ -2442,6 +2715,10 @@
      "name": "Selected Stance",
      "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/selected-stance/"
     },
+    "state": {
+     "name": "State",
+     "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/state/"
+    },
     "unmatched-entities": {
      "name": "Unmatched Entities",
      "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/unmatched-entities/"
@@ -2449,6 +2726,10 @@
     "visual-object-types": {
      "name": "Visual Object Types",
      "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/visual-object-types/"
+    },
+    "workflow": {
+     "name": "Workflow",
+     "url": "https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/workflow/"
     }
    },
    "version": "V1.0"
@@ -2564,6 +2845,10 @@
      "name": "Animation Qualifier",
      "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/animation/"
     },
+    "any": {
+     "name": "Any Qualifier",
+     "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/any/"
+    },
     "audio": {
      "name": "Audio Qualifier",
      "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio/"
@@ -2636,6 +2921,10 @@
      "name": "GNSS Qualifier",
      "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/gnss/"
     },
+    "health-data": {
+     "name": "Health Data Qualifier",
+     "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/health-data/"
+    },
     "interpretation": {
      "name": "Interpretation Qualifier",
      "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/interpretation/"
@@ -2692,9 +2981,17 @@
      "name": "Speech Qualifier",
      "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech/"
     },
+    "speech-descriptors": {
+     "name": "Speech Descriptors Qualifier",
+     "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech-descriptors/"
+    },
     "text": {
      "name": "Text Qualifier",
      "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/text/"
+    },
+    "text-descriptors": {
+     "name": "Text Descriptors Qualifier",
+     "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/text-descriptors/"
     },
     "time": {
      "name": "Time Qualifier",

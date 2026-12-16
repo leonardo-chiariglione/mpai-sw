@@ -54,14 +54,6 @@
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/audio-description-packaging/> .
 
-<https://mpai.community/kg/aim/CAE-USC/emotion-enhanced-speech> a mkg:AIM ;
-    mkg:acronym "CAE-USC/emotion-enhanced-speech" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:CAE ;
-    mkg:title "Emotion Enhanced Speech" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/emotion-enhanced-speech/> .
-
 <https://mpai.community/kg/aim/CAV-TEC/audio-sensors> a mkg:AIM ;
     mkg:acronym "CAV-TEC/audio-sensors" ;
     mkg:noAcronym true ;
@@ -109,6 +101,22 @@
     mkg:title "Visual Sensors" ;
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/visual-sensors/> .
+
+<https://mpai.community/kg/aim/CVE/visual-object-acquisition> a mkg:AIM ;
+    mkg:acronym "CVE/visual-object-acquisition" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:CVE ;
+    mkg:title "Visual Object Acquisition" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-acquisition/> .
+
+<https://mpai.community/kg/aim/CVE/visual-object-delivery> a mkg:AIM ;
+    mkg:acronym "CVE/visual-object-delivery" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:CVE ;
+    mkg:title "Visual Object Delivery" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-cve/v1-0/ai-modules/visual-object-delivery/> .
 
 <https://mpai.community/kg/aim/MMC/audio-segmentation> a mkg:AIM ;
     mkg:acronym "MMC/audio-segmentation" ;
@@ -237,6 +245,14 @@
     mkg:title "LiDAR Scene Description" ;
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/lidar-scene-description/> .
+
+<https://mpai.community/kg/aim/OSD/multimodal-scene-demultiplexing-2> a mkg:AIM ;
+    mkg:acronym "OSD/multimodal-scene-demultiplexing-2" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:OSD ;
+    mkg:title "Multimodal Scene Demultiplexing" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-demultiplexing-2/> .
 
 <https://mpai.community/kg/aim/OSD/radar-event-description> a mkg:AIM ;
     mkg:acronym "OSD/radar-event-description" ;
@@ -771,14 +787,6 @@
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-cve/v1-0/data-types/visual-profile/> .
 
-<https://mpai.community/kg/datatype/MMC/application-context> a mkg:DataType ;
-    mkg:acronym "MMC/application-context" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:MMC ;
-    mkg:title "Application Context" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/application-context/> .
-
 <https://mpai.community/kg/datatype/MMC/discourse-structure-representation> a mkg:DataType ;
     mkg:acronym "MMC/discourse-structure-representation" ;
     mkg:noAcronym true ;
@@ -794,14 +802,6 @@
     mkg:title "Personal Status" ;
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/personal-status/> .
-
-<https://mpai.community/kg/datatype/MMC/predicate-role-mapping> a mkg:DataType ;
-    mkg:acronym "MMC/predicate-role-mapping" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:MMC ;
-    mkg:title "Predicate Role Mapping" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/predicate-role-mapping/> .
 
 <https://mpai.community/kg/datatype/MMC/semantic-relations-in-discourse> a mkg:DataType ;
     mkg:acronym "MMC/semantic-relations-in-discourse" ;
@@ -834,6 +834,70 @@
     mkg:title "Time Event Relation" ;
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/time-event-relation/> .
+
+<https://mpai.community/kg/datatype/MMM-TEC/ipp-message> a mkg:DataType ;
+    mkg:acronym "MMM-TEC/ipp-message" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:MMM ;
+    mkg:title "IPP Message" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/ipp-message/> .
+
+<https://mpai.community/kg/datatype/MMM-TEC/m-environment> a mkg:DataType ;
+    mkg:acronym "MMM-TEC/m-environment" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:MMM ;
+    mkg:title "M-Environment" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/m-environment/> .
+
+<https://mpai.community/kg/datatype/MMM-TEC/m-instance> a mkg:DataType ;
+    mkg:acronym "MMM-TEC/m-instance" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:MMM ;
+    mkg:title "M-Instance" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/m-instance/> .
+
+<https://mpai.community/kg/datatype/MMM-TEC/market-classes> a mkg:DataType ;
+    mkg:acronym "MMM-TEC/market-classes" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:MMM ;
+    mkg:title "Market Classes" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/market-classes/> .
+
+<https://mpai.community/kg/datatype/MMM-TEC/marketplace-policy-ids> a mkg:DataType ;
+    mkg:acronym "MMM-TEC/marketplace-policy-ids" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:MMM ;
+    mkg:title "Marketplace Policy IDs" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/marketplace-policy-ids/> .
+
+<https://mpai.community/kg/datatype/MMM-TEC/process> a mkg:DataType ;
+    mkg:acronym "MMM-TEC/process" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:MMM ;
+    mkg:title "Process" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/process/> .
+
+<https://mpai.community/kg/datatype/MMM-TEC/u-environment> a mkg:DataType ;
+    mkg:acronym "MMM-TEC/u-environment" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:MMM ;
+    mkg:title "U-Environment" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/u-environment/> .
+
+<https://mpai.community/kg/datatype/MMM-TEC/value-metadata-ids> a mkg:DataType ;
+    mkg:acronym "MMM-TEC/value-metadata-ids" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:MMM ;
+    mkg:title "Value Metadata IDs" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/value-metadata-ids/> .
 
 <https://mpai.community/kg/datatype/OSD/3d-model-scene-geometry> a mkg:DataType ;
     mkg:acronym "OSD/3d-model-scene-geometry" ;
@@ -899,6 +963,22 @@
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/radar-scene-geometry/> .
 
+<https://mpai.community/kg/datatype/PGM-AUA/state> a mkg:DataType ;
+    mkg:acronym "PGM-AUA/state" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:PGM ;
+    mkg:title "State" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/state/> .
+
+<https://mpai.community/kg/datatype/PGM-AUA/workflow> a mkg:DataType ;
+    mkg:acronym "PGM-AUA/workflow" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:PGM ;
+    mkg:title "Workflow" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/workflow/> .
+
 <https://mpai.community/kg/datatype/PTF/cryptographic-instance-role-taxonomy> a mkg:DataType ;
     mkg:acronym "PTF/cryptographic-instance-role-taxonomy" ;
     mkg:noAcronym true ;
@@ -954,6 +1034,14 @@
     mkg:title "Animation Qualifier" ;
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/animation/> .
+
+<https://mpai.community/kg/datatype/TFA/any> a mkg:DataType ;
+    mkg:acronym "TFA/any" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:TFA ;
+    mkg:title "Any Qualifier" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/any/> .
 
 <https://mpai.community/kg/datatype/TFA/audio> a mkg:DataType ;
     mkg:acronym "TFA/audio" ;
@@ -1099,6 +1187,14 @@
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/gnss/> .
 
+<https://mpai.community/kg/datatype/TFA/health-data> a mkg:DataType ;
+    mkg:acronym "TFA/health-data" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:TFA ;
+    mkg:title "Health Data Qualifier" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/health-data/> .
+
 <https://mpai.community/kg/datatype/TFA/interpretation> a mkg:DataType ;
     mkg:acronym "TFA/interpretation" ;
     mkg:noAcronym true ;
@@ -1211,6 +1307,14 @@
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech/> .
 
+<https://mpai.community/kg/datatype/TFA/speech-descriptors> a mkg:DataType ;
+    mkg:acronym "TFA/speech-descriptors" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:TFA ;
+    mkg:title "Speech Descriptors Qualifier" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech-descriptors/> .
+
 <https://mpai.community/kg/datatype/TFA/text> a mkg:DataType ;
     mkg:acronym "TFA/text" ;
     mkg:noAcronym true ;
@@ -1218,6 +1322,14 @@
     mkg:title "Text Qualifier" ;
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/text/> .
+
+<https://mpai.community/kg/datatype/TFA/text-descriptors> a mkg:DataType ;
+    mkg:acronym "TFA/text-descriptors" ;
+    mkg:noAcronym true ;
+    mkg:ofStandard standard:TFA ;
+    mkg:title "Text Descriptors Qualifier" ;
+    mkg:webOnly true ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/text-descriptors/> .
 
 <https://mpai.community/kg/datatype/TFA/time> a mkg:DataType ;
     mkg:acronym "TFA/time" ;
@@ -1903,7 +2015,7 @@ part:NNW1 a mkg:Part ;
         datatype:NNW-PRM-V1.2,
         datatype:NNW-WLC-V1.2 ;
     mkg:title "NNW part 1 - NNT" ;
-    mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-1/> .
+    mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 part:NNW2 a mkg:Part ;
     mkg:acronym "NNW2" ;
@@ -28653,7 +28765,8 @@ datatype:MMM-ACC-V3.0 a mkg:DataType ;
     mkg:uses datatype:MMM-CPB-V3.0,
         datatype:MMM-RGT-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/account/> .
 
 datatype:MMM-ACD-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-ACD-V3.0" ;
@@ -28664,7 +28777,8 @@ datatype:MMM-ACD-V3.0 a mkg:DataType ;
     mkg:title "ActivityData V3.0" ;
     mkg:uses datatype:MMM-IPP-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/activity-data/> .
 
 datatype:MMM-ATP-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-ATP-V3.0" ;
@@ -28684,7 +28798,8 @@ datatype:MMM-BDV-V3.0 a mkg:DataType ;
     mkg:uses datatype:OSD-LOC-V1.5,
         datatype:OSD-PCE-V1.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-discovery/> .
 
 datatype:MMM-BIT-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-BIT-V3.0" ;
@@ -28697,7 +28812,8 @@ datatype:MMM-BIT-V3.0 a mkg:DataType ;
         datatype:OSD-LOC-V1.5,
         datatype:OSD-PCE-V1.5,
         datatype:OSD-TIM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-interpretation/> .
 
 datatype:MMM-CRO-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-CRO-V3.0" ;
@@ -28720,7 +28836,8 @@ datatype:MMM-CTO-V3.0 a mkg:DataType ;
     mkg:title "Contract Object V3.0" ;
     mkg:uses datatype:OSD-SPT-V1.5,
         datatype:PTF-DEM-V1.0,
-        datatype:TFA-CCQ-V1.5 .
+        datatype:TFA-CCQ-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/contract-object/> .
 
 datatype:MMM-CVP-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-CVP-V3.0" ;
@@ -28742,7 +28859,8 @@ datatype:MMM-FBR-V3.0 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Fault Behaviour Report V3.0" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/fault-behaviour-report/> .
 
 datatype:MMM-FDR-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-FDR-V3.0" ;
@@ -28752,7 +28870,8 @@ datatype:MMM-FDR-V3.0 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Fault Detection Report V3.0" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/fault-detection-report/> .
 
 datatype:MMM-FER-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-FER-V3.0" ;
@@ -28777,7 +28896,8 @@ datatype:MMM-IDF-V3.0 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Identifier V3.0" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/identifier/> .
 
 datatype:MMM-IDP-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-IDP-V3.0" ;
@@ -28793,7 +28913,8 @@ datatype:MMM-ITM-V3.0 a mkg:DataType ;
     mkg:uses datatype:MMM-CPB-V3.0,
         datatype:OSD-SPT-V1.5,
         datatype:PTF-DEM-V1.0,
-        datatype:TFA-AYQ-V1.5 .
+        datatype:TFA-AYQ-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/item/> .
 
 datatype:MMM-ITP-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-ITP-V3.0" ;
@@ -28847,7 +28968,8 @@ datatype:MMM-PDT-V3.0 a mkg:DataType ;
     mkg:title "Personal Data V3.0" ;
     mkg:uses datatype:MMM-RGT-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/personal-data/> .
 
 datatype:MMM-PNL-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-PNL-V3.0" ;
@@ -28858,7 +28980,8 @@ datatype:MMM-PNL-V3.0 a mkg:DataType ;
     mkg:title "Penalties V3.0" ;
     mkg:uses datatype:MMM-PAC-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/penalties/> .
 
 datatype:MMM-PRT-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-PRT-V3.0" ;
@@ -28892,7 +29015,8 @@ datatype:MMM-RIT-V3.0 a mkg:DataType ;
     mkg:title "R-Item V3.0" ;
     mkg:uses datatype:MMM-RGT-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/r-item/> .
 
 datatype:MMM-RVP-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-RVP-V3.0" ;
@@ -28907,7 +29031,8 @@ datatype:MMM-SAT-V3.0 a mkg:DataType ;
     mkg:title "Service Access Token V3.0" ;
     mkg:uses datatype:MMM-CUO-V3.0,
         datatype:MMM-RGT-V3.0,
-        datatype:OSD-STM-V1.5 .
+        datatype:OSD-STM-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/service-access-token/> .
 
 datatype:MMM-SCF-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-SCF-V3.0" ;
@@ -28918,7 +29043,8 @@ datatype:MMM-SCF-V3.0 a mkg:DataType ;
     mkg:title "Simple Certificate V3.0" ;
     mkg:uses datatype:MMM-PAT-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/simple-certificate/> .
 
 datatype:MMM-SCT-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-SCT-V3.0" ;
@@ -28930,7 +29056,8 @@ datatype:MMM-SCT-V3.0 a mkg:DataType ;
     mkg:uses datatype:MMM-LIC-V3.0,
         datatype:MMM-VAL-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/simple-contract/> .
 
 datatype:MMM-SIT-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-SIT-V3.0" ;
@@ -28943,7 +29070,8 @@ datatype:MMM-SIT-V3.0 a mkg:DataType ;
         datatype:OSD-LOC-V1.5,
         datatype:OSD-PCE-V1.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-interpretation/> .
 
 datatype:MMM-TRP-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-TRP-V3.0" ;
@@ -28967,7 +29095,8 @@ datatype:MMM-UMM-V3.0 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Universe Metaverse Map V3.0" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/universe-metaverse-map/> .
 
 datatype:MMM-VLD-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-VLD-V3.0" ;
@@ -28978,7 +29107,8 @@ datatype:MMM-VLD-V3.0 a mkg:DataType ;
     mkg:title "Validation V3.0" ;
     mkg:uses datatype:MMM-RGT-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/validation/> .
 
 datatype:MMM-VLP-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-VLP-V3.0" ;
@@ -31310,7 +31440,8 @@ datatype:MMM-ASS-V3.0 a mkg:DataType ;
         <https://mpai.community/kg/datatype/MMM4/MarketplacePolicyIDs>,
         <https://mpai.community/kg/datatype/MMM4/ValueMetadataIDs>,
         datatype:OSD-TIM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/asset/> .
 
 datatype:MMM-DSO-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-DSO-V3.0" ;
@@ -31321,7 +31452,8 @@ datatype:MMM-DSO-V3.0 a mkg:DataType ;
     mkg:title "Discovery Object V3.0" ;
     mkg:uses datatype:OSD-STM-V1.5,
         datatype:PTF-DEM-V1.0,
-        datatype:TFA-DVQ-V1.5 .
+        datatype:TFA-DVQ-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/discovery-object/> .
 
 datatype:MMM-IPP-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-IPP-V3.0" ;
@@ -31356,7 +31488,8 @@ datatype:MMM-ITO-V3.0 a mkg:DataType ;
     mkg:title "Interpretation Object V3.0" ;
     mkg:uses datatype:OSD-STM-V1.5,
         datatype:PTF-DEM-V1.0,
-        datatype:TFA-IFQ-V1.5 .
+        datatype:TFA-IFQ-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/interpretation-object/> .
 
 datatype:MMM-PAT-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-PAT-V3.0" ;
@@ -31408,7 +31541,8 @@ datatype:MMM-PPR-V3.0 a mkg:DataType ;
     mkg:uses datatype:MMM-PRG-V3.0,
         datatype:OSD-3DO-V1.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/personal-profile/> .
 
 datatype:MMM-PRG-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-PRG-V3.0" ;
@@ -31419,7 +31553,8 @@ datatype:MMM-PRG-V3.0 a mkg:DataType ;
     mkg:title "Program Object V3.0" ;
     mkg:uses datatype:OSD-STM-V1.5,
         datatype:PTF-DEM-V1.0,
-        datatype:TFA-PRQ-V1.5 .
+        datatype:TFA-PRQ-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/program-object/> .
 
 datatype:MMM-PRV-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-PRV-V3.0" ;
@@ -31430,7 +31565,8 @@ datatype:MMM-PRV-V3.0 a mkg:DataType ;
     mkg:title "Provenance V3.0" ;
     mkg:uses datatype:OSD-STM-V1.5,
         datatype:OSD-TIM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/provenance/> .
 
 datatype:MMM-RES-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-RES-V3.0" ;
@@ -31441,7 +31577,8 @@ datatype:MMM-RES-V3.0 a mkg:DataType ;
     mkg:title "Resolution V3.0" ;
     mkg:uses datatype:MMM-RGT-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/resolution/> .
 
 datatype:MMM-UCM-V2.2 a mkg:DataType ;
     mkg:acronym "MMM-UCM-V2.2" ;
@@ -31463,7 +31600,8 @@ datatype:MMM-WAL-V3.0 a mkg:DataType ;
     mkg:uses datatype:MMM-VAL-V3.0,
         <https://mpai.community/kg/datatype/MMM4/ItemOrID>,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/wallet/> .
 
 <https://mpai.community/kg/datatype/MMM4/BillingPeriods> a mkg:DataType ;
     mkg:acronym "MMM4/BillingPeriods" ;
@@ -33222,6 +33360,7 @@ aim:NNW-DWI-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/DuringTrainingWatermarkInsertion.json> ;
     mkg:sourceAI true ;
     mkg:title "During-Training Watermark Insertion V1.2" ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/during-training-watermark-insertion/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-PWI-V1.2 a mkg:AIM ;
@@ -33236,6 +33375,7 @@ aim:NNW-PWI-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/PostTrainingWatermarkInsertion.json> ;
     mkg:sourceAI true ;
     mkg:title "Post-Training Watermark Insertion V1.2" ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/post-training-watermark-insertion/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-WEX-V1.2 a mkg:AIM ;
@@ -33249,6 +33389,7 @@ aim:NNW-WEX-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WatermarkExtraction.json> ;
     mkg:sourceAI true ;
     mkg:title "Watermark Extraction V1.2" ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermark-extraction/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:PGM-PLN-V1.0 a mkg:AIM ;
@@ -33268,6 +33409,7 @@ aim:PGM-PLN-V1.0 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/PGM1/V1.0/AIMs/Planning.json> ;
     mkg:sourceAI true ;
     mkg:title "" ;
+    mkg:webPage <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/planning/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/planning/> .
 
 aim:XRV-LTP-V1.0 a mkg:AIM ;
@@ -33363,7 +33505,8 @@ datatype:MMM-AUT-V3.0 a mkg:DataType ;
         datatype:OSD-LOC-V1.5,
         datatype:OSD-PCE-V1.5,
         datatype:OSD-TIM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/authentication/> .
 
 datatype:MMM-BEV-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-BEV-V3.0" ;
@@ -33375,7 +33518,8 @@ datatype:MMM-BEV-V3.0 a mkg:DataType ;
     mkg:uses datatype:MMM-PAC-V3.0,
         <https://mpai.community/kg/datatype/MMM4/LogicOperators>,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/basic-event/> .
 
 <https://mpai.community/kg/datatype/MMM4/AnyItem> a mkg:DataType ;
     mkg:acronym "MMM4/AnyItem" ;
@@ -35081,7 +35225,8 @@ datatype:MMM-CUO-V3.0 a mkg:DataType ;
     mkg:title "Currency Object V3.0" ;
     mkg:uses datatype:OSD-STM-V1.5,
         datatype:PTF-DEM-V1.0,
-        datatype:TFA-CUQ-V1.5 .
+        datatype:TFA-CUQ-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/currency-object/> .
 
 <https://mpai.community/kg/datatype/MMM4/ItemOrID> a mkg:DataType ;
     mkg:acronym "MMM4/ItemOrID" ;
@@ -35108,7 +35253,8 @@ datatype:NNW-WLC-V1.2 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Locator V1.2" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/locator/> .
 
 datatype:OSD-3EV-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-3EV-V1.5" ;
@@ -36658,7 +36804,7 @@ aim:NNW-MDM-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/ModifiedModule.json> ;
     mkg:sourceAI true ;
     mkg:title "Modified Module V1.2" ;
-    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/modified-module/> ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modified-module/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-NIR-V1.2 a mkg:AIM ;
@@ -36682,6 +36828,7 @@ aim:NNW-NIR-V1.2 a mkg:AIM ;
         aim:NNW-MFM-V1.2,
         aim:NNW-NWD-V1.2 ;
     mkg:title "No Inference Robustness V1.2" ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-inference-robustness/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-NWD-V1.2 a mkg:AIM ;
@@ -36694,7 +36841,7 @@ aim:NNW-NWD-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/NIRWatermarkDecoder.json> ;
     mkg:sourceAI true ;
     mkg:title "NIR Watermark Decoder V1.2" ;
-    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/nir-watermark-decoder/> ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nir-watermark-decoder/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-NWE-V1.2 a mkg:AIM ;
@@ -36708,7 +36855,7 @@ aim:NNW-NWE-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/NTIWatermarkEmbedder.json> ;
     mkg:sourceAI true ;
     mkg:title "NTI Watermark Embedder V1.2" ;
-    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/nti-watermark-embedder/> ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/nti-watermark-embedder/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-WWD-V1.2 a mkg:AIM ;
@@ -36721,7 +36868,7 @@ aim:NNW-WWD-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WIRWatermarkDecoder.json> ;
     mkg:sourceAI true ;
     mkg:title "WIR Watermark Decoder V1.2" ;
-    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/wir-watermark-decoder/> ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wir-watermark-decoder/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-WWE-V1.2 a mkg:AIM ;
@@ -36736,6 +36883,7 @@ aim:NNW-WWE-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WTIWatermarkEmbedder.json> ;
     mkg:sourceAI true ;
     mkg:title "WTI Watermark Embedder V1.2" ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/wti-watermark-embedder/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:OSD-ASD-V1.5 a mkg:AIM ;
@@ -36867,7 +37015,8 @@ datatype:MMM-LIC-V3.0 a mkg:DataType ;
     mkg:uses datatype:MMM-RGT-V3.0,
         datatype:MMM-TRA-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/licence/> .
 
 datatype:MMM-MSG-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-MSG-V3.0" ;
@@ -36878,7 +37027,8 @@ datatype:MMM-MSG-V3.0 a mkg:DataType ;
     mkg:title "Message V3.0" ;
     mkg:uses datatype:AIF-TRC-V3.0,
         datatype:MMM-RGT-V3.0,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/message/> .
 
 datatype:OSD-BSD-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-BSD-V1.5" ;
@@ -36925,7 +37075,8 @@ datatype:PGM-KPL-V1.0 a mkg:DataType ;
     mkg:title "BKN-PLN V1.0" ;
     mkg:uses datatype:MMC-GOA-V2.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/bkn-pln/> .
 
 datatype:TFA-3MQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-3MQ-V1.5" ;
@@ -37848,6 +37999,7 @@ aim:CAV-HMM-V2.0 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/CAV2/V2.0/AIMs/HCIMemory.json> ;
     mkg:sourceAI true ;
     mkg:title "HCI Memory V2.0" ;
+    mkg:webPage <https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/hci-memory/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-cav/> .
 
 aim:CUI-RMG-V2.1 a mkg:AIM ;
@@ -37959,6 +38111,7 @@ aim:NNW-WIR-V1.2 a mkg:AIM ;
         aim:NNW-MFM-V1.2,
         aim:NNW-WWD-V1.2 ;
     mkg:title "With Inference Robustness V1.2" ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-inference-robustness/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:OSD-BOS-V1.5 a mkg:AIM ;
@@ -38008,7 +38161,6 @@ aim:OSD-MDX-V1.5 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/OSD/V1.5/AIMs/MultimodalSceneDemultiplexing.json> ;
     mkg:sourceAI true ;
     mkg:title "" ;
-    mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-demultiplexing/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-osd/v1-5/ai-modules/multimodal-scene-demultiplexing/> .
 
 aim:OSD-MED-V1.5 a mkg:AIM ;
@@ -38236,7 +38388,8 @@ datatype:MMM-CPB-V3.0 a mkg:DataType ;
         datatype:OSD-STM-V1.5,
         <https://mpai.community/kg/datatype/OSD/CoordinateTypes>,
         datatype:PTF-DEM-V1.0,
-        datatype:TFA-AYQ-V1.5 .
+        datatype:TFA-AYQ-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/capabilities/> .
 
 datatype:MMM-TRA-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-TRA-V3.0" ;
@@ -38247,7 +38400,8 @@ datatype:MMM-TRA-V3.0 a mkg:DataType ;
     mkg:title "Transaction V3.0" ;
     mkg:uses datatype:MMM-VAL-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/transaction/> .
 
 datatype:MMM-VAL-V3.0 a mkg:DataType ;
     mkg:acronym "MMM-VAL-V3.0" ;
@@ -38258,7 +38412,8 @@ datatype:MMM-VAL-V3.0 a mkg:DataType ;
     mkg:title "Value V3.0" ;
     mkg:uses datatype:MMM-CUO-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/value/> .
 
 datatype:OSD-BBX-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-BBX-V1.5" ;
@@ -38820,7 +38975,7 @@ aim:NNW-MFM-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/ModificationModule.json> ;
     mkg:sourceAI true ;
     mkg:title "Modification Module V1.2" ;
-    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/modification-module/> ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/modification-module/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:PAF-PBI-V1.6 a mkg:AIM ;
@@ -39140,6 +39295,7 @@ aim:CAE-AES-V2.5 a mkg:AIM ;
         aim:CAE-NEI-V2.5,
         aim:CAE-SFB-V2.5 ;
     mkg:title "Add Emotion to Speech V2.5" ;
+    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/add-emotion-to-speech/> .
 
 aim:CAE-EFP-V2.5 a mkg:AIM ;
@@ -39222,6 +39378,7 @@ aim:CAE-SME-V2.5 a mkg:AIM ;
     mkg:subAIM aim:CAE-PEI-V2.5,
         aim:CAE-SFA-V2.5 ;
     mkg:title "Speak Model with Emotion V2.5" ;
+    mkg:webPage <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speak-model-with-emotion/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-cae/usc/v2-5/ai-modules/speak-model-with-emotion/> .
 
 aim:CAE-SRA-V2.5 a mkg:AIM ;
@@ -39403,6 +39560,7 @@ aim:NNW-NTI-V1.2 a mkg:AIM ;
         aim:NNW-UWM-V1.2,
         aim:NNW-WMM-V1.2 ;
     mkg:title "No Training Imperceptibility V1.2" ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/no-training-imperceptibility/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-WTI-V1.2 a mkg:AIM ;
@@ -39433,6 +39591,7 @@ aim:NNW-WTI-V1.2 a mkg:AIM ;
         aim:NNW-WMM-V1.2,
         aim:NNW-WWE-V1.2 ;
     mkg:title "With Training Imperceptibility V1.2" ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/with-training-imperceptibility/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:OSD-BRS-V1.5 a mkg:AIM ;
@@ -39923,6 +40082,7 @@ aim:MMC-DKR-V2.5 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/MMC/V2.5/AIMs/DomainKnowledgeRetrieval.json> ;
     mkg:sourceAI true ;
     mkg:title "" ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/ai-modules/domain-knowledge-retrieval/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-mmc/v2-5/> .
 
 aim:NNW-CMP-V1.2 a mkg:AIM ;
@@ -39936,7 +40096,7 @@ aim:NNW-CMP-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/Comparator.json> ;
     mkg:sourceAI true ;
     mkg:title "Comparator V1.2" ;
-    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/comparator/> ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/comparator/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-MTR-V1.2 a mkg:AIM ;
@@ -39950,7 +40110,7 @@ aim:NNW-MTR-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/ModuleTrainer.json> ;
     mkg:sourceAI true ;
     mkg:title "Module Trainer V1.2" ;
-    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/module-trainer/> ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/module-trainer/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-UWM-V1.2 a mkg:AIM ;
@@ -39964,7 +40124,7 @@ aim:NNW-UWM-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/UnwatermarkedModule.json> ;
     mkg:sourceAI true ;
     mkg:title "Unwatermarked Module V1.2" ;
-    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/unwatermarked-module/> ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/unwatermarked-module/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:NNW-WMM-V1.2 a mkg:AIM ;
@@ -39978,7 +40138,7 @@ aim:NNW-WMM-V1.2 a mkg:AIM ;
     mkg:schema <https://services.mpai.community/schemas/NNW1/V1.2/AIMs/WatermarkedModule.json> ;
     mkg:sourceAI true ;
     mkg:title "Watermarked Module V1.2" ;
-    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-1/ai-modules/watermarked-module/> ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/ai-modules/watermarked-module/> ;
     mkg:webSpec <https://mpai.community/standards/mpai-nnw/nnt/v1-2/> .
 
 aim:OSD-TMA-V1.5 a mkg:AIM ;
@@ -40885,7 +41045,8 @@ datatype:NNW-CER-V1.2 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Count Error V1.2" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/count-error/> .
 
 datatype:OSD-BOS-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-BOS-V1.5" ;
@@ -41559,23 +41720,6 @@ datatype:XRV-PTD-V1.0 a mkg:DataType ;
     mkg:repository "D:\\AI" ;
     mkg:softwareKind "library" ;
     mkg:title "AIMs/MMC/V2.5/ASR" .
-
-standard:CVE a mkg:Standard ;
-    mkg:acronym "CVE" ;
-    mkg:inM3260 true ;
-    mkg:sourceAI true ;
-    mkg:specifies aim:CVE-DVI-V1.0,
-        aim:CVE-VCD-V1.0,
-        aim:CVE-VDI-V1.0,
-        aim:CVE-VII-V1.0,
-        aim:CVE-VOB-V1.0,
-        aim:CVE-VOI-V1.0,
-        aim:CVE-VSI-V1.0,
-        datatype:CVE-CLO-V1.0,
-        datatype:CVE-LTS-V1.0,
-        <https://mpai.community/kg/datatype/CVE/VisualProfile> ;
-    mkg:version "V1.0" ;
-    mkg:webSpec <https://mpai.community/standards/mpai-cve/> .
 
 aim:AIH-ARA-V1.1 a mkg:AIM ;
     mkg:acronym "AIH-ARA-V1.1" ;
@@ -42360,6 +42504,23 @@ datatype:OSD-LSD-V1.5 a mkg:DataType ;
     mkg:softwareKind "library" ;
     mkg:title "AIF/UserAgent/UaKit" .
 
+standard:CVE a mkg:Standard ;
+    mkg:acronym "CVE" ;
+    mkg:inM3260 true ;
+    mkg:sourceAI true ;
+    mkg:specifies aim:CVE-DVI-V1.0,
+        aim:CVE-VCD-V1.0,
+        aim:CVE-VDI-V1.0,
+        aim:CVE-VII-V1.0,
+        aim:CVE-VOB-V1.0,
+        aim:CVE-VOI-V1.0,
+        aim:CVE-VSI-V1.0,
+        datatype:CVE-CLO-V1.0,
+        datatype:CVE-LTS-V1.0,
+        <https://mpai.community/kg/datatype/CVE/VisualProfile> ;
+    mkg:version "V1.0" ;
+    mkg:webSpec <https://mpai.community/standards/mpai-cve/> .
+
 aim:CAE-SFT-V2.5 a mkg:AIM ;
     mkg:acronym "CAE-SFT-V2.5" ;
     mkg:apiProfile "Basic" ;
@@ -42889,7 +43050,8 @@ datatype:MMC-HMD-V2.5 a mkg:DataType ;
     mkg:title "HCI Memory Data V2.5" ;
     mkg:uses datatype:MMC-DKN-V2.5,
         datatype:MMC-EPS-V2.5,
-        datatype:OSD-BTO-V1.5 .
+        datatype:OSD-BTO-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/hci-memory-data/> .
 
 datatype:MMC-STT-V2.5 a mkg:DataType ;
     mkg:acronym "MMC-STT-V2.5" ;
@@ -43417,7 +43579,8 @@ datatype:MMM-RUL-V3.0 a mkg:DataType ;
     mkg:title "Rules V3.0" ;
     mkg:uses datatype:MMM-PAC-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/rules/> .
 
 datatype:OSD-BMO-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-BMO-V1.5" ;
@@ -44071,7 +44234,8 @@ datatype:MMM-EVT-V3.0 a mkg:DataType ;
         datatype:OSD-STM-V1.5,
         datatype:OSD-TEX-V1.5,
         datatype:OSD-TIM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/event/> .
 
 datatype:OSD-BLS-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-BLS-V1.5" ;
@@ -44096,7 +44260,8 @@ datatype:PGM-UCN-V1.0 a mkg:DataType ;
     mkg:title "AUC-PLN V1.0" ;
     mkg:uses datatype:MMC-WKF-V2.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-pgm/aua/v1-0/data-types/auc-pln/> .
 
 aim:AIH-HBE-V1.1 a mkg:AIM ;
     mkg:acronym "AIH-HBE-V1.1" ;
@@ -44413,7 +44578,8 @@ datatype:NNW-INF-V1.2 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Inference V1.2" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/inference/> .
 
 datatype:PGM-KPR-V1.0 a mkg:DataType ;
     mkg:acronym "PGM-KPR-V1.0" ;
@@ -45392,7 +45558,8 @@ datatype:MMM-SPM-V3.0 a mkg:DataType ;
         <https://mpai.community/kg/datatype/MMM4/EntityOrID>,
         datatype:OSD-STM-V1.5,
         datatype:OSD-TIM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/service-pricing-model/> .
 
 datatype:MMC-FPS-V2.5 a mkg:DataType ;
     mkg:acronym "MMC-FPS-V2.5" ;
@@ -46166,7 +46333,8 @@ datatype:MMC-DKN-V2.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Domain Knowledge V2.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmc/v2-5/data-types/domain-knowledge/> .
 
 datatype:MMC-SUM-V2.5 a mkg:DataType ;
     mkg:acronym "MMC-SUM-V2.5" ;
@@ -46494,7 +46662,8 @@ datatype:NNW-PLD-V1.2 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Payload V1.2" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/payload/> .
 
 aim:PGM-VSE-V1.0 a mkg:AIM ;
     mkg:acronym "PGM-VSE-V1.0" ;
@@ -46570,7 +46739,8 @@ datatype:MMM-PAC-V3.0 a mkg:DataType ;
     mkg:title "Process Action V3.0" ;
     mkg:uses datatype:MMM-VAL-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/process-action/> .
 
 datatype:OSD-EVD-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-EVD-V1.5" ;
@@ -46596,7 +46766,8 @@ datatype:NNW-PRM-V1.2 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Parameters V1.2" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/parameters/> .
 
 datatype:NNW-DST-V1.2 a mkg:DataType ;
     mkg:acronym "NNW-DST-V1.2" ;
@@ -46606,7 +46777,8 @@ datatype:NNW-DST-V1.2 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Dataset V1.2" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-nnw/nnt/v1-2/data-types/dataset/> .
 
 datatype:OSD-BOO-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-BOO-V1.5" ;
@@ -46990,7 +47162,8 @@ datatype:MMM-RGT-V3.0 a mkg:DataType ;
     mkg:title "Rights V3.0" ;
     mkg:uses datatype:MMM-PAC-V3.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-mmm/tec/v3-0/data-types/rights/> .
 
 datatype:CAV-AMM-V2.0 a mkg:DataType ;
     mkg:acronym "CAV-AMM-V2.0" ;
@@ -47825,17 +47998,17 @@ datatype:OSD-BAS-V1.5 a mkg:DataType ;
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-audio-scene-descriptors/> .
 
-standard:MMM a mkg:Standard ;
-    mkg:acronym "MMM" ;
-    mkg:inM3260 true ;
-    mkg:version "V3.0" ;
-    mkg:webSpec <https://mpai.community/standards/mpai-mmm/> .
-
 standard:PGM a mkg:Standard ;
     mkg:acronym "PGM" ;
     mkg:inM3260 true ;
     mkg:version "V1.0" ;
     mkg:webSpec <https://mpai.community/standards/mpai-pgm/> .
+
+standard:MMM a mkg:Standard ;
+    mkg:acronym "MMM" ;
+    mkg:inM3260 true ;
+    mkg:version "V3.0" ;
+    mkg:webSpec <https://mpai.community/standards/mpai-mmm/> .
 
 datatype:PAF-PAV-V1.6 a mkg:DataType ;
     mkg:acronym "PAF-PAV-V1.6" ;
