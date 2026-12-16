@@ -63,7 +63,12 @@ public sealed class MInstance
     // H-USER AND A-USER (the author, 2026-11-27). A registered human may deploy two Users, each with one Persona: the H-User, which the human drives directly, and the A-User,
     // which the human commands by text or speech and which acts with autonomy. The A-User's Persona is one of the catalogue's that make it recognisable as an A-User (the military
     // ones); the H-User's is any other. Which User is which follows from the Persona chosen for it: the Personal Profile (MMM-PPR) has no field for it.
-    public Func<string, bool> ForAUsers { get; set; } = name => name.StartsWith("Military_", StringComparison.Ordinal);
+    // THE A-USERS' CATEGORIES (2026-12-16, the user: "use another category instead of military and be prepared to offer other categories when all members of the first have been taken"):
+    // in this order; a person is offered the first category that still has a Persona nobody has chosen, the next one when all of it is taken. The military ones are no longer A-Users'.
+    public string[] AUserCategories { get; set; } = ["Medical_", "Fire_", "Construction_", "Police_", "Pilot_", "Security_"];
+    public int AUserRank(string name) => Array.FindIndex(AUserCategories, c => name.StartsWith(c, StringComparison.Ordinal));
+    private Func<string, bool>? forAUsers;
+    public Func<string, bool> ForAUsers { get => forAUsers ?? (name => AUserRank(name) >= 0); set => forAUsers = value; }
     // A VISITOR (the author, 2026-11-27) has one H-User only, no A-User, and its Persona is of another class, the sports Personae: everybody sees it is a Visitor. The other
     // humans' H-Users take neither the Visitors' Personae nor the A-Users'.
     public Func<string, bool> ForVisitors { get; set; } = name => name.StartsWith("Sports_", StringComparison.Ordinal);
@@ -259,7 +264,7 @@ public sealed class MInstance
     public JsonArray AvailableCatalogueEntries()
     {
         lock (gate) return new JsonArray(CatalogueEntries.Where(e => e?["Name"]?.GetValue<string>() is { } n && !items.Values.Any(i => i.DataType == "OSD-3DO-V1.5" && i.Model == CatalogueModel(n)))
-            .Select(e => { var c = e!.DeepClone().AsObject(); c["AUser"] = ForAUsers((string)e["Name"]!); c["Visitor"] = ForVisitors((string)e["Name"]!); return (JsonNode)c; }).ToArray());
+            .Select(e => { var c = e!.DeepClone().AsObject(); c["AUser"] = ForAUsers((string)e["Name"]!); c["AUserRank"] = AUserRank((string)e["Name"]!); c["Visitor"] = ForVisitors((string)e["Name"]!); return (JsonNode)c; }).ToArray());
     }
     // THE ACCOUNT LEVELS the Register Service offers (MMM-TEC Register, step 2): what a human is shown when it selects Registration. Both are free: there is no Service Pricing Model to pay.
     // Visitor: the public places of the MPAI building. Participant: the meetings the chair invited it to (the MPAI Building Service gives the Rights to those on the chair's list that hold a Participant Account).

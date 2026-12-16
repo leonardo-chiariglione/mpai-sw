@@ -198,6 +198,12 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
 
     // When the meeting ends (null: when the convener ends it): the rights it gave last until then. Ended: it is over, and nobody is given a seat or a door any more.
     public DateTimeOffset? EndsAt { get; set; }
+    // When the meeting starts (CreateMeeting, 2026-12-16: a meeting is created with the time it starts, which may be now). Before it, an invited guest is told when it starts and is not seated;
+    // the convener and the MMM Chair may enter at any time. null: open at once.
+    public DateTimeOffset? StartsAt { get; set; }
+    // The meeting CreateMeeting made, while it is not over: a second creation then only invites more people to it (title and start time stay).
+    public bool Created { get; set; }
+    public string? Title { get; set; }
     public Func<DateTimeOffset> Clock { get; set; } = () => DateTimeOffset.UtcNow;     // the time the meeting goes by (a test moves it)
     private DateTimeOffset? began;
     private bool ended;
@@ -246,10 +252,18 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     {
         foreach (var e in emails.Select(e => e.Trim()).Where(e => e.Length > 0)) { convenerEmail ??= e; invitedEmails.Add(e); }
     }
+    // INVITED WHILE THE WORLD RUNS (CreateMeeting, 2026-12-10): when one of these asks for its seat, a seat is added for it, as for who the convener admits.
+    private readonly HashSet<string> later = new(StringComparer.OrdinalIgnoreCase);
+    public void InviteLater(IEnumerable<string> emails)
+    {
+        foreach (var e in emails.Select(e => e.Trim()).Where(e => e.Length > 0)) { invitedEmails.Add(e); later.Add(e); }
+    }
+
     private void InvitedByEmail(string user)
     {
         // also for a User invited already: the chair who is the MMM Manager was never made the convener (2026-12-03)
         if (invitedEmails.Count == 0 || m.EmailOf(user) is not { } email || !invitedEmails.Contains(email.Trim())) return;
+        if (later.Contains(email.Trim())) admitted.Add(user);
         invited.Add(user);
         if (convener is null && string.Equals(email.Trim(), convenerEmail, StringComparison.OrdinalIgnoreCase)) convener = user;
     }
@@ -364,7 +378,9 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                         continue;
                     }
                     if (waiting.Remove(from) || from == convener && (waiting.Count > 0 || m.Get($"Waiting-for-{from}") is not null)) await TellWaiting();      // the chair is always told as things are: not a list left from an earlier run
-                    if (level == "Visitor") { await Say(building, $"Seat-{id}", from, "visitor account"); continue; }                         // the meeting rooms are for a Participant (or an Officer) Account
+                    // (2026-12-16, the user: "an invited visitor is admitted to the room"): a Visitor Account that is invited is seated like a Participant; before this point only the invited get here
+                    if (StartsAt is { } opens && Clock() < opens && from != convener && level != MInstance.Manager)
+                    { await Say(building, $"Seat-{id}", from, $"not yet;starts={opens:O}"); Note(from, $"early: the meeting starts at {opens:u}"); continue; }
                     var persona = Meeting.ParseSeat(text.Replace("join;", "")).GetValueOrDefault("persona") ?? $"{from}-Persona";
                     await Seat(from, persona, $"Seat-{id}");
                     personaOf[from] = persona;

@@ -1,0 +1,22 @@
+{
+    "Name": "MMM meeting",
+    "Description": "A meeting in the Meetings wing of the MPAI building: the MMM Chair creates it, with the time it starts, and the invited people take part.",
+    "WhatItDoes": "MMM meeting takes you into the MMM world and to the meeting room of the MPAI building. The MMM Chair is first asked for the meeting to create: its title, the guests, the time it starts (now, or later) and a message; the guests are invited by email in the Chair's name. Everybody else is taken to the meeting room: a guest who comes before the start is told when it starts and is seated then.",
+    "Manual": [
+        "Press Run: Thalia enters the MMM for you. If it is your first Metaverse App, you register in the MMM first: your role (Visitor or Participant), the Persona and the name of your H-User, then the name and the Persona of each of your two A-Users.",
+        "As the MMM Chair you are asked for the meeting to create: the title, the guests, the time it starts and a message. The guests receive an email from you; a guest who is not yet in Thalia is let in by your invitation and registers with the code sent to their email.",
+        "A Participant is taken to the meeting room. Before the start time a guest is told when the meeting starts and is seated then; keep the page open.",
+        "An invited Visitor is admitted to the meeting room like a Participant; a Visitor who is not invited sees the atrium only."
+    ],
+    "Icon": "icon.svg",
+    "Version": "1.0",
+    "Standard": "MPAI-MMM V3.0",
+    "UseCase": "TEC",
+    "NoModule": true,
+    "ComesWithThalia": true,
+    "Keywords": ["metaverse", "meeting", "MMM"],
+    "Categories": ["Metaverse"],
+    "Languages": ["en"],
+    "Asks": ["a microphone, to speak in the meeting"],
+    "Keeps": "The MMM world goes on from its last run."
+}

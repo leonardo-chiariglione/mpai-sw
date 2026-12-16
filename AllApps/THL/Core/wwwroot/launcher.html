@@ -436,7 +436,7 @@ function render() {
 // their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
 const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'Connected Autonomous Vehicle', CAO: 'Metaverse', TEC: 'Metaverse', AVS: 'Conference', VCA: 'Conference',
   MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
-  CPP: 'Finance', TMA: 'Media', LIFE: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
+  CPP: 'Finance', TMA: 'Media', LIFE: 'Metaverse', MEET: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
 // ABOUT THALIA (2026-12-15), THL Web only: a Type of its own, first in the list, whose panel says what Thalia is instead of listing Apps; the same words are over the sign-in card.
 const ABOUT_THALIA = 'About Thalia';
 const ABOUT_THALIA_TEXT = ['Welcome to Thalia, a demo service of AI-based applications based on MPAI standards.',
@@ -592,6 +592,7 @@ function meetingForm(where) {
     d.innerHTML = `<h3 style="margin:0 0 8px">MMM Conference</h3>
       <p class="desc" style="margin:0 0 10px">${service ? 'MPAI as a Service has its desktop create the conference. You chair it: the person signed in. One conference at a time.' : 'You chair it, with the name you registered with Thalia.'} A field left empty is as at the last meeting.</p>
       <label style="display:block;margin:6px 0">The title of the meeting (in the invitations, with the times in UTC)<br><input name="t" maxlength="100" style="width:100%" placeholder="e.g. MPAI-XRV weekly call"></label>
+      <label class="when" style="display:none;margin:6px 0">The meeting starts at (your time; now if you leave it as it is)<br><input name="s" type="datetime-local" style="width:100%"></label>
       <label class="msg" style="display:none;margin:6px 0">A message to the guests (in the invitation)<br><textarea name="x" rows="4" maxlength="2000" style="width:100%;font:inherit" placeholder="e.g. We discuss the draft of the standard: please read it before."></textarea></label>
       <div style="margin:6px 0">The guests: tick the people to call<div class="people" style="max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:4px"><span class="desc">Reading the list...</span></div></div>
       <label style="display:block;margin:6px 0">Others, not in the list: the emails of their MMM Accounts, separated by commas<br><input name="g" style="width:100%" placeholder="anna@example.com, bruno@example.com"></label>
@@ -602,13 +603,14 @@ function meetingForm(where) {
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="act secondary" value="no">Cancel</button><button class="act" value="yes">Start the conference</button></div>`;
     document.body.appendChild(d);
     if (world) {
-      d.querySelector('.msg').style.display = 'block';
+      d.querySelector('.msg').style.display = 'block'; d.querySelector('.when').style.display = 'block';
+      { const n = new Date(); n.setSeconds(0, 0); d.querySelector('[name=s]').value = new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }     // now, in the person's own clock
       d.querySelector('.desc').textContent = 'The meeting is created in the world you are in. Your User sends the invitations; replies come to you.';
       d.querySelector('[name=e]').closest('label').lastChild.textContent = ' Email the invitation to the guests now';
       for (const n of ['v', 'm', 'h']) d.querySelector('[name=' + n + ']').closest('label').style.display = 'none';
       d.querySelector('button[value=yes]').textContent = 'Create the meeting';
     }
-    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = [...[...d.querySelectorAll('.people input:checked')].map(x => x.value), ...d.querySelector('[name=g]').value.split(',').map(x => x.trim()).filter(Boolean)].join(', '), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; const e2 = d.querySelector('[name=e]').checked ? 'send' : 'none', ti = d.querySelector('[name=t]').value.trim(); d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v, Mail: e2, Message: d.querySelector('[name=x]').value.trim() }, g ? { Guests: g } : {}, ti ? { Title: ti } : {}) : null); });
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = [...[...d.querySelectorAll('.people input:checked')].map(x => x.value), ...d.querySelector('[name=g]').value.split(',').map(x => x.trim()).filter(Boolean)].join(', '), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; const e2 = d.querySelector('[name=e]').checked ? 'send' : 'none', ti = d.querySelector('[name=t]').value.trim(); const st = world && d.querySelector('[name=s]').value ? new Date(d.querySelector('[name=s]').value).toISOString() : ''; d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v, Mail: e2, Message: d.querySelector('[name=x]').value.trim() }, g ? { Guests: g } : {}, ti ? { Title: ti } : {}, st ? { Start: st } : {}) : null); });
     d.showModal();
     fetch('/api/people', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ ok: false })).then(r => {      // the registry's names; the emails stay on the machine
       const box = d.querySelector('.people'); box.innerHTML = '';
@@ -709,7 +711,8 @@ function welcome() {
   const v = $('#view');
   const typing = columnCard?.contains(document.activeElement) ? document.activeElement : null;
   v.innerHTML = '';
-  if (columnCard) { v.appendChild(columnCard); (typing || columnCard.querySelector('input'))?.focus(); }   // a one-time form: at the top of the column, the tiles under it
+  if (columnCard) { v.appendChild(columnCard); (typing || columnCard.querySelector('input'))?.focus(); return; }   // a one-time form: alone in the column, the tiles back when it is done (2026-12-16, the user)
+  if (catalogue?.web) return;      // THL Web has no tiles of Home at all (2026-12-16, the user: "the three cards should go"): its Home is the table of Apps
   let welcomeHidden = false;
   welcomeHidden = P.welcomeHidden === true || !!columnCard || !!catalogue?.web;
   if (!welcomeHidden) {
@@ -1174,8 +1177,9 @@ window.addEventListener('message', e => {
 function liveRun(r) { return !!r && !r.phase.startsWith('failed') && !r.phase.startsWith('stopped') && !r.phase.startsWith('ended'); }   // an App that ended by itself is not running any more
 function drawStage() {
   if (!staged || !catalogue) return;
-  const { id, where } = staged, run = runOf(id, where), a = appOf(id, where);
-  const stageApp = id === 'LIFE' && lifeRun?.go === 'taxi' ? (appOf('CAO', where) || a) : a;
+  const { id, where } = staged, run = runOf(id, where), a0 = appOf(id, where);
+  const stageApp = id === 'LIFE' && lifeRun?.go === 'taxi' ? (appOf('CAO', where) || a0) : id === 'LIFE' && lifeRun?.go === 'meet' ? (appOf('MEET', where) || a0) : a0;
+  const a = stageApp;           // the card says the name of the App pressed (MMM meeting), not that of the world's entry (2026-12-16)
   $('#stIcon').src = stageApp ? stageApp.icon : ''; $('#stName').textContent = stageApp ? stageApp.name : id;
   $('#stWhere').textContent = where === 'local' ? 'on this machine' : 'on MPAI as a Service';
   const msg = $('#stMsg'), frame = $('#stFrame');
@@ -1311,9 +1315,11 @@ function signInCard(knownEmail) {
 
 // REGISTER WITH THALIA (2026-11-26): the person registers once, with Thalia (name, organisation, email, password: Thalia represents the person, with its credential). The Apps that need the person's registration - the MMM first - obtain it
 // from Thalia: the person does not register again with each App.
-const fieldHtml = (id, label, type = 'text', hint = '') => `<label style="display:block;margin:4px 0"><span class="desc" style="display:block">${label}</span><input id="${id}" type="${type}" placeholder="${hint}" style="width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink)"></label>${type === 'password' ? `<label class="desc" style="display:block;margin:0 0 6px;cursor:pointer"><input type="checkbox" onchange="document.getElementById('${id}').type = this.checked ? 'text' : 'password'"> Show the password</label>` : ''}`;
+// what each field holds, told to the browser: left to guess, it filled the Organisation with an address entry (the email) (2026-12-16, the user)
+const FIELD_KIND = { pfFirst: 'given-name', pfLast: 'family-name', pfOrg: 'organization', pfMail: 'email', pfPass: 'current-password' };
+const fieldHtml = (id, label, type = 'text', hint = '') => `<label style="display:block;margin:4px 0"><span class="desc" style="display:block">${label}</span><input id="${id}" name="${id}" type="${type}" autocomplete="${FIELD_KIND[id] || 'off'}" placeholder="${hint}" style="width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink)"></label>${type === 'password' ? `<label class="desc" style="display:block;margin:0 0 6px;cursor:pointer"><input type="checkbox" onchange="document.getElementById('${id}').type = this.checked ? 'text' : 'password'"> Show the password</label>` : ''}`;
 async function getProfile() { try { return await (await fetch('/api/profile', { cache: 'no-store' })).json(); } catch { return {}; } }
-function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: the Apps that need to know who you are, such as the MMM, obtain it from Thalia.') {
+function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: the Apps that need to know who you are, such as the MMM, obtain it from Thalia.', namesOnly = false) {
   const c = document.createElement('section'); c.className = 'card';
   c.innerHTML = `<div><b style="font-size:17px"></b> <span class="desc lead"></span></div>
     <div class="pfGrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px">${fieldHtml('pfFirst', 'First name')}${fieldHtml('pfLast', 'Last name')}${fieldHtml('pfOrg', 'Organisation')}${fieldHtml('pfMail', 'Email', 'email').replace('<label style="', '<label style="grid-column:span 2;')}${fieldHtml('pfPass', 'Password', 'password', p.hasPassword ? 'kept; type to change' : 'at least 6 characters')}</div>
@@ -1323,6 +1329,12 @@ function profileCard(p, onDone, title = 'Register with Thalia', lead = 'Once: th
   $c('#pfFirst').value = p.first || ''; $c('#pfLast').value = p.last || ''; $c('#pfOrg').value = p.organisation || ''; $c('#pfMail').value = p.email || '';
   // Signed in to the Service: the email and the password are those of the account, set when signing in.
   if (catalogue?.account?.signedIn) { $c('#pfMail').readOnly = true; $c('#pfPass').parentElement.style.display = 'none'; }
+  // the first entry in the MMM (2026-12-16, the user): Thalia knows the email already; only the name and the organisation are asked
+  if (namesOnly) {
+    for (const f of [$c('#pfMail'), $c('#pfPass')]) { f.disabled = true; f.autocomplete = 'off'; f.parentElement.style.display = 'none'; }
+    const show = $c('#pfPass').parentElement.nextElementSibling; if (show && show.querySelector('input[type=checkbox]')) show.style.display = 'none';   // "Show the password"
+    $c('.go').textContent = 'Register';
+  }
   $c('.go').onclick = async () => {
     const body = { first: $c('#pfFirst').value, last: $c('#pfLast').value, organisation: $c('#pfOrg').value, email: $c('#pfMail').value, password: $c('#pfPass').value };
     const r = await (await fetch('/api/profile', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
@@ -1362,7 +1374,12 @@ async function toLife(go = 'life') {
     stage('LIFE', 'mas');
     const r = await (await fetch('/api/mmm/enter?go=' + go, { method: 'POST' })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
     if (r.ok && r.url) lifeRun = { app: 'LIFE', go, where: 'mas', phase: 'running', url: r.url };
-    else { lifeRun = null; unstage(); alert(r.text || 'The MMM world does not answer.'); return; }
+    else {
+      lifeRun = null; unstage();
+      // FIRST TIME IN THE MMM (2026-12-16): the world asks for the name; the registration is a card in Thalia, and the entry goes on as soon as it is saved
+      if (r.needsName) { let close; close = openDialog(profileCard(await getProfile(), () => { close(); toLife(go); }, 'Register in the MMM', r.text || 'This is your first time in the MMM. Please register by giving your first name, last name and organisation.', true)); return; }
+      alert(r.text || 'The MMM world does not answer.'); return;
+    }
     drawStage();
     return;
   }
@@ -1520,6 +1537,7 @@ function row(id, where, entry) {
     // THE CAV (2026-11-28, the author: "under MPAI as a Service there is no CAV - take a taxi"): its client is the MMM world of the User's Account, opened at the taxi rank
     // MY MMM LIFE (2026-12-01): its client is the MMM world of the User's Account, opened with the Persona seated at its desk, in the studio of its apartment (go=life)
     if (id === 'LIFE') { toLife(); return; }
+    if (id === 'MEET') { toLife('meet'); return; }      // BUSINESS MEETING (2026-12-16): the same world, entered at the meeting room
     // THE AVATAR VIDEOCONFERENCE APP (VCA, 2026-11-30: one App that includes VCT and VCR): its client is the page of the organiser's Avatar Videoconference Server, opened with the name registered with Thalia
     if (id === 'VCA') { joinConference(); return; }
     // THE METAVERSE CONFERENCE (TEC, 2026-11-30): before Run, the organiser says who is invited, how long and spoken or written; the chair is the organiser

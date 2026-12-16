@@ -347,7 +347,18 @@ Mpai.Mas.Server.SmtpMailSender? invitations = null;
 try { invitations = Mpai.Mas.Server.SmtpMailSender.Load(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MAS", "mail.json")); }
 catch (Exception e) { Console.Error.WriteLine("mailbox: " + e.Message); }
 var createMeeting = new CreateMeetingProcess(inside, m, meeting, Path.Combine(repo, "AllApps", "MMM", "Registry", "people.json"),
-    invitations is null ? null : invitations.Send, Environment.GetEnvironmentVariable("THL_MMM_ADDRESS") is { Length: > 0 } publicAt ? publicAt : "https://thalia.mpai.community:4443");
+    invitations is null ? null : invitations.Send, Environment.GetEnvironmentVariable("THL_MMM_ADDRESS") is { Length: > 0 } publicAt ? publicAt : "https://thalia.mpai.community:4443",
+    // an invitation lets the guest into Thalia: the emails go on the list this world is given (--register-only), once each
+    Arg("--register-only") is { Length: > 0 } listFile ? emails =>
+    {
+        lock (listFile)
+        {
+            var have = File.Exists(listFile) ? File.ReadAllText(listFile) : "";
+            var known = new HashSet<string>(have.Split('\n').Select(l => l.Trim()), StringComparer.OrdinalIgnoreCase);
+            var add = emails.Select(e => e.Trim()).Where(e => e.Length > 0 && known.Add(e)).ToList();
+            if (add.Count > 0) File.AppendAllText(listFile, (have.Length > 0 && !have.EndsWith('\n') ? Environment.NewLine : "") + string.Join(Environment.NewLine, add) + Environment.NewLine);
+        }
+    } : null);
 createMeeting.Start();
 _ = Task.Run(async () => { while (true) { try { await createMeeting.PumpAsync(); } catch (Exception e) { Console.Error.WriteLine("create meeting: " + e.Message); } await Task.Delay(300); } });
 // The A-Users of the world (with Accounts): each with its agent and its A-User Module; the language model of the Secretary (Ollama keeps one copy), the voices of the summary.

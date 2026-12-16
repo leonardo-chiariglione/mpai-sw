@@ -1,0 +1,90 @@
+// CREATEMEETING (2026-12-10, the user: "CreateMeeting is a Process, and Officers and Chairs have Right to call that Process"): a Process of the M-Instance that a User calls with a Message
+// ("Pete, create an MMM meeting"). It refuses who has no Right - only an Officer and the MMM Chair have it -, answers "form" to who has it, and, given the title, the guests and the hours,
+// invites the guests into the meeting of the running world and, if asked, emails them the invitation in the name of the caller's H-User (the name its human gave it at registration: Leo, not an
+// A-User's: 2026-12-16, the user), replies going to its human.
+using System.Text.Json.Nodes;
+using Mpai.Mmm;
+
+namespace Mpai.Mmm.Client;
+
+// send: (to, subject, body, reply to) - the mailbox of the Service; null: there is none, and no email is sent. address: where a guest enters.
+// allow: where the invited emails are added to the list of the people Thalia lets in (2026-12-16: an invitation is the Chair's approval, so a guest not on the list enters at once after the
+// code sent to the guest's email); null: there is no such list on this machine.
+public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingServices meeting, string registry, Action<string, string, string, string?>? send = null, string address = "", Action<IEnumerable<string>>? allow = null)
+{
+    public const string ID = "CreateMeeting";
+    private MmmClient? process;
+    private readonly HashSet<string> seen = [];
+
+    public void Start()
+    {
+        process = new MmmClient(http, ID, m.AddService(ID));
+        foreach (var (id, _) in m.InboxWithSenders(ID)) seen.Add(id);          // what was asked of an earlier run is not done again
+    }
+
+    private bool MayCreate(string user) => m.IsOfficerOrAbove(user) || m.ManagerEmail is { Length: > 0 } chair && string.Equals(m.EmailOf(user)?.Trim(), chair.Trim(), StringComparison.OrdinalIgnoreCase);
+
+    public async Task PumpAsync()
+    {
+        foreach (var (id, from) in m.InboxWithSenders(ID))
+        {
+            if (!seen.Add(id)) continue;
+            var text = Taxis.TextOf(m.Get(id)?.Body).Trim();
+            if (!text.StartsWith("create;", StringComparison.Ordinal)) continue;
+            string answer;
+            if (!MayCreate(from)) answer = "refused: only an Officer or the MMM Chair may create a meeting.";
+            else if (text == "create;ask") answer = "form";
+            else answer = await Task.Run(() => Create(from, text[7..]));
+            var reply = ID + "-reply-" + id;
+            await process!.PerformAsync("MM-Send", Uc2.C(reply, to: from, with: [Taxis.Message(reply, answer)]));
+            Console.WriteLine($"CreateMeeting, asked by {from}: {answer}");
+        }
+    }
+
+    private string Create(string from, string json)
+    {
+        JsonObject? given;
+        try { given = JsonNode.Parse(json) as JsonObject; } catch (System.Text.Json.JsonException) { given = null; }
+        if (given is null) return "The request could not be read.";
+        var emails = new List<string>(); var unknown = new List<string>();
+        JsonArray people;
+        try { people = JsonNode.Parse(File.ReadAllText(registry)) as JsonArray ?? new JsonArray(); } catch (Exception) { people = new JsonArray(); }
+        foreach (var guest in ((string?)given["Guests"] ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            if (guest.Contains('@')) emails.Add(guest);
+            else if (people.OfType<JsonObject>().FirstOrDefault(p => string.Equals((string?)p["Name"], guest, StringComparison.OrdinalIgnoreCase)) is { } p && (string?)p["Email"] is { Length: > 0 } email) emails.Add(email);
+            else unknown.Add(guest);
+        if (emails.Count == 0) return "No guest was named: the meeting was not created.";
+        meeting.InviteLater(emails);
+        try { allow?.Invoke(emails); } catch (Exception e) { Console.WriteLine($"CreateMeeting: the invited emails could not be added to the list of Thalia ({e.Message})"); }
+        // THE TIME IT STARTS (2026-12-16): given in UTC (the form sends it so); none, or already past: now. Before it an invited guest waits to be seated.
+        // MORE PEOPLE FOR A MEETING THAT IS OPEN (2026-12-16, the user: "after the meeting starts I could invite more people"): while the meeting this Process made is not over, a second call only invites
+        // the new guests to it; its title and its start time stay.
+        var now = DateTimeOffset.UtcNow;
+        var running = meeting.Created && !meeting.Ended;
+        var title = ((string?)given["Title"] ?? "").Trim();
+        DateTimeOffset start;
+        if (running) { start = meeting.StartsAt ?? now; title = meeting.Title ?? ""; }          // its title stays, whatever the form says
+        else
+        {
+            start = DateTimeOffset.TryParse((string?)given["Start"], System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out var asked) && asked > now.AddMinutes(1) ? asked.ToUniversalTime() : now;
+            meeting.StartsAt = start > now ? start : null; meeting.Created = true; meeting.Title = title;
+        }
+        var when = start > now ? $"starts {start:yyyy-MM-dd HH:mm} UTC" : "open now";
+        var made = running
+            ? $"The meeting{(title.Length > 0 ? $" \"{title}\"" : "")} is under way, {when}: {emails.Count} more invited{(unknown.Count > 0 ? $"; not known: {string.Join(", ", unknown)}" : "")}."
+            : $"The meeting{(title.Length > 0 ? $" \"{title}\"" : "")} is created, {when}: {emails.Count} invited{(unknown.Count > 0 ? $"; not known: {string.Join(", ", unknown)}" : "")}.";
+        if ((string?)given["Mail"] != "send") return made + " No email was asked for.";
+        if (send is null) return made + " No email is sent: there is no mailbox on this machine.";
+        var user = ((string?)given["User"] ?? "") is { Length: > 0 } u ? u : from;
+        var subject = title.Length > 0 ? $"MMM meeting: {title}" : "Invitation to an MMM meeting";
+        var message = ((string?)given["Message"] ?? "").Trim() is { Length: > 0 } said ? said.ReplaceLineEndings("\r\n") + "\r\n\r\n" : "";
+        var failed = new List<string>();
+        foreach (var to in emails)
+        {
+            var body = $"Hello,\r\n\r\nI am {user}, the H-User of {from} in the MPAI Metaverse Model, and I invite you to a meeting{(title.Length > 0 ? $" on \"{title}\"" : "")} in the MPAI building, {(start > now ? $"starting at {start:yyyy-MM-dd HH:mm} UTC" : "open now")}.\r\n\r\n" + message +
+                       $"Open Thalia at {address} and register or sign in with this email address ({to}): you are invited, so no further approval is needed. Choose your role, Visitor or Participant: both sit in the meeting. Then press \"MMM meeting\" under Metaverse.\r\n\r\nA reply to this email reaches {from}.\r\n";
+            try { send(to, subject, body, m.EmailOf(from)); } catch (Exception e) { failed.Add($"{to} ({e.Message})"); }
+        }
+        return made + $" {user} sent {emails.Count - failed.Count} invitation{(emails.Count - failed.Count == 1 ? "" : "s")}{(failed.Count > 0 ? $"; not sent to {string.Join(", ", failed)}" : "")}.";
+    }
+}

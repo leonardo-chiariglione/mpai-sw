@@ -497,7 +497,7 @@ async function persona(t) {
   root.scale.setScalar(1.7 / h); root.updateMatrixWorld(true);
   box.setFromObject(root, true); root.position.y -= box.min.y;
   const g = new THREE.Group(); g.add(root);
-  g.userData.aUser = /Military_/.test(file);                              // the A-Users' Personae (the military ones)
+  g.userData.aUser = /(Medical|Fire|Construction|Police|Pilot|Security)_/.test(file);      // the A-Users' Personae (2026-12-16: no longer the military ones; the categories are the M-Instance's, in MInstance.AUserCategories)
   const bone = re => { let b = null; root.traverse(o => { if (o.isBone && re.test(o.name)) b = o; }); return b; };
   g.userData.legs = { lt: bone(/L.?Thigh$/i), rt: bone(/R.?Thigh$/i), lc: bone(/L.?Calf$/i), rc: bone(/R.?Calf$/i), lf: bone(/L.?Foot$/i), rf: bone(/R.?Foot$/i) };
   const l = label(t.ID); l.position.set(0, 1.95, 0); g.add(l); g.userData.label = l;
@@ -662,15 +662,20 @@ let pendingHName = '';
 const hNameOk = (v, taken = []) => /^[A-Z][a-zA-Z]{1,19}$/.test(v) && !taken.some(n => n.toLowerCase() === v.toLowerCase());
 async function choosePersona(kind = 'H', title = null) {
   if (new URLSearchParams(location.search).has('persona') || new URLSearchParams(location.search).has('nochoice')) return null;
-  const list = (await fetch('/api/v3.0/register/personae', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []))
-    .filter(e => kind === 'A' ? e.AUser : kind === 'V' ? e.Visitor : !e.AUser && !e.Visitor);
+  // THE A-USERS' CATEGORIES (2026-12-16): the Personae offered for an A-User are those of the first category (in the M-Instance's order) that still has one nobody has chosen; when all of
+  // it is taken the next category is offered.
+  const pick = entries => kind === 'A'
+    ? entries.filter(e => e.AUser && e.AUserRank === Math.min(...entries.filter(x => x.AUser).map(x => x.AUserRank)))
+    : entries.filter(e => kind === 'V' ? e.Visitor : !e.AUser && !e.Visitor);
+  const list = pick(await fetch('/api/v3.0/register/personae', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []));
   if (!list.length) return null;
+  const categoryOf = l => (l[0]?.Name ?? '').split('_')[0];
   const box = document.createElement('div');
   // THE WINDOW (2026-11-28, the author: "this screen is not nice"): a card over the world - the names on the left, the Persona turning on the right (a hint until one is clicked),
   // the buttons in the colours of the page.
   Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: 40, background: 'rgba(10,13,18,.82)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', overflow: 'auto', boxSizing: 'border-box' });
   const [head, text, note] = kind === 'A'
-    ? ['Would you like an A-User?', 'A second User of yours: you tell it in words what to do, and it does it by itself. Its Persona is one of these, so that everybody can see it is an A-User.', 'Later: you are asked again next time. Never: you are not asked again.']
+    ? ['Would you like an A-User?', `A User of yours that you tell in words what to do, and that does it by itself. Its Persona is one of these (${categoryOf(list).toLowerCase()}), so that everybody can see it is an A-User.`, 'Later: you are asked again next time. Never: you are not asked again.']
     : kind === 'V'
     ? ['Your Persona', 'As a Visitor you have one User, which you drive yourself. Its Persona is one of these, the Visitors’ Personae.', '']
     : ['Your H-User', 'The User you drive yourself. Choose the Persona it will bring into the world.', ''];
@@ -692,7 +697,7 @@ async function choosePersona(kind = 'H', title = null) {
       <div id="pcView" style="position:relative;flex:0 0 280px;height:min(420px,48vh);background:#262d36;border-radius:10px;overflow:hidden"><div id="pcHint" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);font-size:14px">Click a name to see the Persona</div></div>
     </div>
     <div id="pcName" style="min-height:1.3em;color:var(--muted);text-align:center;font-size:14px"></div>
-    ${kind === 'A' ? '' : '<div style="display:flex;gap:8px;align-items:center;justify-content:center"><label for="pcHName" style="font-size:14px">Name of your ' + (kind === 'V' ? 'User' : 'H-User') + '</label><input id="pcHName" placeholder="e.g. Leonardo" maxlength="20" style="font-size:16px;padding:6px 10px;border-radius:7px;border:1px solid #556;background:#1d2128;color:inherit;width:11em"></div><div id="pcHWhy" style="min-height:1.2em;color:#f8b;text-align:center;font-size:13px;visibility:hidden">A name is one word of letters, with a capital first.</div>'}
+    ${kind === 'A' ? '' : '<div style="display:flex;gap:8px;align-items:center;justify-content:center"><label for="pcHName" style="font-size:14px">Name of your ' + (kind === 'V' ? 'User' : 'H-User') + '</label><input id="pcHName" placeholder="Name of your H-User" maxlength="20" style="font-size:16px;padding:6px 10px;border-radius:7px;border:1px solid #556;background:#1d2128;color:inherit;width:11em"></div><div id="pcHWhy" style="min-height:1.2em;color:#f8b;text-align:center;font-size:13px;visibility:hidden">A name is one word of letters, with a capital first.</div>'}
     <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">${kind === 'A' ? '<button id="pcNever" class="pcBtn">Never</button><button id="pcLater" class="pcBtn">Later</button>' : ''}<button id="pcGo" class="pcBtn primary" disabled>${kind === 'A' ? 'Deploy my A-User' : 'Next'}</button></div>
   </div>`;
   document.body.appendChild(box);
@@ -728,7 +733,8 @@ async function choosePersona(kind = 'H', title = null) {
     const turner = new THREE.Group(); turner.add(shown); ps.add(turner); shown = turner;
     pc.position.set(0, 1.0, 4.6); pc.lookAt(0, 0.9, 0);
   };
-  for (const e of list) { const d = document.createElement('div'); d.dataset.name = e.Name; d.textContent = e.Name.replaceAll('_', ' '); d.onclick = () => show(e.Name); d.ondblclick = () => { show(e.Name); go.click(); }; listEl.appendChild(d); }
+  const addEntries = l => { for (const e of l) { const d = document.createElement('div'); d.dataset.name = e.Name; d.textContent = e.Name.replaceAll('_', ' '); d.onclick = () => show(e.Name); d.ondblclick = () => { show(e.Name); go.click(); }; listEl.appendChild(d); } };
+  addEntries(list);
   const spin = () => { if (!box.isConnected) return; if (shown) shown.rotation.y = (turn += 0.01); pr.render(ps, pc); requestAnimationFrame(spin); };
   // THE A-USER IS NEVER CHOSEN FOR THE PERSON (2026-11-28, the author: "I selected male 3 but did not select a female for the a-user"): its window opens with no Persona chosen and
   // its button off, so a second click where the H-User's Next was does not deploy an A-User; only a Persona the person clicks does.
@@ -740,6 +746,9 @@ async function choosePersona(kind = 'H', title = null) {
     if (!now) return;
     const free = new Set(now.map(e => e.Name));
     for (const el of [...listEl.children]) if (!free.has(el.dataset.name)) el.remove();
+    if (kind === 'A' && !listEl.children.length) {            // every Persona of the category was taken meanwhile: the next category is offered
+      const next = pick(now); if (next.length) { addEntries(next); box.querySelector('#pcName').textContent = `All the ${categoryOf(list).toLowerCase()} Personae are taken: here are the ${categoryOf(next).toLowerCase()} ones.`; }
+    }
     if (current && !free.has(current)) { current = null; go.disabled = true; box.querySelector('#pcName').textContent = 'That Persona has just been chosen by someone else: choose another.'; }
   }, 2000);
   return await new Promise(res => {
@@ -913,7 +922,12 @@ async function enterWithAccount() {
   while (!info.Persona) {
     const choice = await choosePersona(info.AccountLevel === 'Visitor' ? 'V' : 'H');
     const reg = await act('identity/register', client.human, { With: [profileOf(client.name, {}, choice)] });
-    if (reg.http === 200) client.token = tokenOf(reg, client.name) ?? client.token;
+    if (reg.http === 200) {
+      client.token = tokenOf(reg, client.name) ?? client.token;
+      // THE NAME OF THE H-USER, given with its Persona (2026-12-16): a User that Thalia opened exists already, and the Register ignores the name of an existing User - it is told here, so
+      // that the person is not asked for it a second time
+      if (pendingHName) await fetch('huser/name', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: JSON.stringify({ Name: pendingHName }) }).catch(() => null);
+    }
     else if (!(reg.http === 409 && /was chosen by/.test(reg.body?.paStatus?.detail ?? ''))) { client.status = `cannot take the Persona: ${reg.body?.paStatus?.detail ?? reg.http}`; return; }
     info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) ?? info;
   }
@@ -926,7 +940,14 @@ async function enterWithAccount() {
   // THE MANAGER REGISTERS ITS A-USERS (any number of them: Anna, Leo, ...) in the Chair Console; the others are offered one, as before (2026-12-01)
   const manager = info.AccountLevelName === 'MMM Chair';
   const life = new URLSearchParams(location.search).get('go') === 'life';      // My MMM Life sets its own two A-Users up (myMmmLife)
-  if (!life && !manager && !info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
+  // THE FIRST METAVERSE APP, whichever it is (2026-12-16, the user: the registration asks for the avatar of the first A-User and for the second A-User too): a person that Thalia entered
+  // and that is not a Visitor names its two A-Users and chooses their Personae, as My MMM Life does for its own; what is put off with Later is asked again at the next entry.
+  if (!life && fromThalia && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') {
+    await lifeAUsers(info);
+    info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) ?? info;
+    hasAUser = !!info.AUser || (info.AUsers ?? []).length > 0;
+  }
+  else if (!life && !manager && !info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
   if ((info.AUsers ?? []).length) for (const a of info.AUsers) aUserPanel(a); else if (hasAUser) aUserPanel();
   // NO WINDOW PER A-USER (2026-12-09, the user: "we stopped using that"): every command begins with the name of who it is for and a comma, written in the one commands window (or Thalia's);
   // what an A-User answers comes there too. The panels are kept hidden, for the code that still fills them.
@@ -937,6 +958,7 @@ async function enterWithAccount() {
   if (info.AccountLevelName === 'MMM Chair') managerButton();
   const q = new URLSearchParams(location.search);
   if (q.get('go') === 'life') await myMmmLife(info);      // MY MMM LIFE (2026-12-01): seated at the desk of the studio, with the desk and the A-Users' panels
+  else if (q.get('go') === 'meet') meetNow(info);         // BUSINESS MEETING (2026-12-16): the MMM Chair is asked for the meeting to create, then everybody is taken to the meeting room
   if (q.get('link') || q.has('devices')) linkPanel(q.get('link'));
 }
 // AN ACCOUNT REGISTERED BEFORE NAMES WERE ASKED (2026-12-09): the H-User is named once, at the next entry, as it would have been at registration; the name is kept with the Account.
@@ -1176,35 +1198,45 @@ async function lifeAUsers(info) {
   let need = 2 - named.length;
   if (allowed >= 0) need = Math.min(need, allowed - have.length);
   if (need <= 0) return;
-  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const proposed = ['Anna', 'Leo', 'Maria'].filter(n => !named.some(a => a.Name === n)).slice(0, need);
-  const names = await new Promise(res => {
+  // ONE A-USER AT A TIME (2026-12-16, the user: "it should ask for the first A-User's name, then the persona; same for the second A-User"; and no name is suggested): its name, then its Persona.
+  const ordinals = ['first', 'second', 'third'];
+  for (let i = 0; i < need; i++) {
+    const ordinal = ordinals[named.length + i] ?? `number ${named.length + i + 1}`;
+    const taken = (await aUsersOfMine()).map(a => a.Name);
+    const name = await askAUserName(ordinal, taken);
+    if (!name) return;                                                          // Later: asked again at the next entry
+    for (;;) {
+      const choice = await choosePersona('A', `The Persona of ${name}`);
+      if (!choice || choice === '!never') return;                               // Later: asked again at the next entry
+      const problem = await registerAUser(name, choice);
+      if (!problem) break;
+      if (!/was chosen by/.test(problem)) { client.say['MMM'] = `${name} was not registered: ${problem}`; return; }
+    }
+  }
+}
+// THE NAME OF AN A-USER: one word of letters, with a capital first; null for Later.
+function askAUserName(ordinal, taken) {
+  return new Promise(res => {
     const box = document.createElement('div'); box.id = 'lifeSetup';
     Object.assign(box.style, { position: 'fixed', inset: '0', zIndex: 40, background: 'rgba(10,13,18,.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' });
     box.innerHTML = `<div style="background:#1b2027;border:1px solid #39424e;border-radius:14px;padding:22px 26px;max-width:480px;width:100%;display:flex;flex-direction:column;gap:12px">
-      <h2 style="margin:0">${need === 2 ? 'Your two A-Users' : 'Your second A-User'}</h2>
-      <p style="margin:0;color:var(--muted);line-height:1.45">An A-User is a User of yours that you tell in words what to do, and that does it by itself. Name ${need === 2 ? 'each' : 'it'}, then choose ${need === 2 ? 'their Personae' : 'its Persona'}.${named.length ? ' You have ' + named.map(a => esc(a.Name)).join(', ') + ' already.' : ''}</p>
-      ${proposed.map((n, i) => `<input class="lifeName" value="${n}" aria-label="Name of A-User ${i + 1}" style="font-size:17px;padding:7px 10px;border-radius:7px;border:1px solid #556;background:#1d2128;color:inherit">`).join('')}
+      <h2 style="margin:0">Your ${ordinal} A-User</h2>
+      <p style="margin:0;color:var(--muted);line-height:1.45">An A-User is a User of yours that you tell in words what to do, and that does it by itself. Give it a name, then you choose its Persona.${taken.length ? ' You have ' + taken.map(n => n.replace(/[&<>"]/g, '')).join(', ') + ' already.' : ''}</p>
+      <input class="lifeName" placeholder="Name of your ${ordinal} A-User" aria-label="Name of your ${ordinal} A-User" maxlength="20" style="font-size:17px;padding:7px 10px;border-radius:7px;border:1px solid #556;background:#1d2128;color:inherit">
       <div class="lifeWhy" style="min-height:1.3em;color:#f8b;font-size:14px"></div>
-      <button class="lifeGo" style="align-self:flex-end;font-size:16px;padding:8px 22px;border-radius:8px;cursor:pointer;background:#2f7a5b;border:1px solid #5a8;color:#fff">Choose the Personae</button></div>`;
+      <div style="display:flex;gap:10px;justify-content:flex-end"><button class="lifeLater" style="font-size:15px;padding:8px 20px;border-radius:8px;cursor:pointer;background:#252b34;border:1px solid #4a5462;color:#e8e8e8">Later</button><button class="lifeGo" style="font-size:16px;padding:8px 22px;border-radius:8px;cursor:pointer;background:#2f7a5b;border:1px solid #5a8;color:#fff">Choose its Persona</button></div></div>`;
     for (const ev of ['keydown', 'keyup', 'keypress']) box.addEventListener(ev, e => e.stopPropagation());
     document.body.appendChild(box);
-    box.querySelector('.lifeGo').onclick = () => {
-      const given = [...box.querySelectorAll('.lifeName')].map(e => e.value.trim()), taken = have.map(a => a.Name.toLowerCase());
-      const why = given.some(n => !/^[A-Z][a-zA-Z]{1,19}$/.test(n)) ? 'A name is one word of letters, with a capital first: Anna, Leo.'
-        : new Set(given.map(n => n.toLowerCase())).size !== given.length || given.some(n => taken.includes(n.toLowerCase())) ? 'Give each A-User a different name.' : '';
+    const input = box.querySelector('.lifeName'); input.focus();
+    const go = () => {
+      const v = input.value.trim();
+      const why = !/^[A-Z][a-zA-Z]{1,19}$/.test(v) ? 'A name is one word of letters, with a capital first.' : taken.some(n => n.toLowerCase() === v.toLowerCase()) ? 'You have an A-User with that name: choose another.' : '';
       if (why) { box.querySelector('.lifeWhy').textContent = why; return; }
-      box.remove(); res(given);
+      box.remove(); res(v);
     };
+    box.querySelector('.lifeGo').onclick = go; input.onkeydown = e => { if (e.key === 'Enter') go(); };
+    box.querySelector('.lifeLater').onclick = () => { box.remove(); res(null); };
   });
-  for (const name of names)
-    for (;;) {
-      const choice = await choosePersona('A', `The Persona of ${name}`);
-      if (!choice || choice === '!never') break;                                 // Later: asked again at the next entry
-      const problem = await registerAUser(name, choice);
-      if (!problem) break;
-      if (!/was chosen by/.test(problem)) { client.say['MMM'] = `${name} was not registered: ${problem}`; break; }
-    }
 }
 // THE TWO IN FRONT OF THE DESK: on the two chairs that look at it. One that the person has put in another room of the apartment stays where it is.
 async function seatAUsersAtDesk() {
@@ -1412,6 +1444,16 @@ async function takeMe(wanted) {
   if (mv.http !== 200) return { ok: false, text: `I could not take you there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
   Object.assign(client, { loc: p.room.id, at: p.room.id, ox, oy, x, y, yaw, seated: false, sent: '' });
   return { ok: true, text: `you are in the ${p.room.name}.` };
+}
+// BUSINESS MEETING (2026-12-16), the App's two modes by who presses it: the MMM Chair is asked for the meeting to create (title, guests, the time it starts) and then, like everybody else, is
+// taken to the meeting room; a guest who comes before the start is told when it starts and is seated then (askSeat waits; the page is kept open).
+async function meetNow(info) {
+  await pause(1500);
+  if (info?.AccountLevelName === 'MMM Chair') { const r = await createMeeting(client.hName || client.name); if (!r.ok) client.say['Meeting'] = r.text; }
+  prepareSeat(true);
+  for (let i = 0; (asking || i < 5) && !client.seatInfo; i++) await pause(1000);
+  if (client.seatInfo) { const r = await toMeeting(); client.say['Meeting'] = r.ok ? 'You are in the meeting room.' : r.text; }
+  else client.say['Meeting'] = 'No meeting is waiting for you.';
 }
 // "Thalia, take me to the meeting": the seat is asked for, and taken.
 async function toMeeting() {
@@ -1677,6 +1719,9 @@ async function askSeat() {
     for (let i = 0; i < 50 && !told; i++) { await pause(200); told = await read(`Seat-${join}`); }   // MPAI answers within a moment
     invitationNote(told === 'not invited');
     if (told === 'not invited') attempt--;      // it waits as long as it takes: the convener may admit it at any time
+    // EARLY (2026-12-16): the meeting has a start time; an invited guest is told when, and asks again every 15 s until it is seated
+    if ((told ?? '').startsWith('not yet;')) { startNote(new Date((told ?? '').split('starts=')[1] ?? '')); client.status = `${client.name}: the meeting has not started`; attempt--; await pause(15000); continue; }
+    startNote(null);
     if (told === 'the meeting is over') break;
     if (told === 'officer') { client.status = `${client.name}: MPAI Officer`; client.say['MMM'] = 'MPAI Officer: the Rights to every place of the building are yours.'; return null; }
     if (told === 'visitor account') { client.status = `${client.name}: a Visitor Account`; client.say['MMM'] = 'Your Account is a Visitor Account: you can visit the atrium. For the meeting, register again as a Participant.'; return null; }
@@ -1696,6 +1741,18 @@ function invitationNote(show) {
   Object.assign(p.style, { position: 'fixed', left: '50%', top: '12%', transform: 'translateX(-50%)', zIndex: 38, width: 'min(520px, calc(100vw - 32px))', background: '#3a2a12', color: '#fff', border: '2px solid #f2c94c', borderRadius: '12px', padding: '14px 18px', font: '17px system-ui, Arial', lineHeight: '1.45', textAlign: 'center' });
   p.innerHTML = '<b>You are not invited to this meeting with the email address of your Account.</b><br>The chair has been told that you are waiting. Ask the chair to admit you. The meeting rooms stay closed until then.';
   document.body.appendChild(p);
+}
+// THE MEETING HAS NOT STARTED (2026-12-16): said large, with the time in the person's own clock.
+function startNote(at) {
+  let p = document.getElementById('notYet');
+  if (!at) { p?.remove(); return; }
+  const when = isNaN(at) ? 'later' : at.toLocaleString([], { dateStyle: 'full', timeStyle: 'short' });
+  if (!p) {
+    p = document.createElement('div'); p.id = 'notYet';
+    Object.assign(p.style, { position: 'fixed', left: '50%', top: '12%', transform: 'translateX(-50%)', zIndex: 38, width: 'min(520px, calc(100vw - 32px))', background: '#12303a', color: '#fff', border: '2px solid #5ab', borderRadius: '12px', padding: '14px 18px', font: '17px system-ui, Arial', lineHeight: '1.45', textAlign: 'center' });
+    document.body.appendChild(p);
+  }
+  p.innerHTML = `<b>The meeting has not started.</b><br>It starts ${when} (your time). You are invited: you will be seated then. Keep this page open.`;
 }
 // THE CHAIR IS TOLD WHO WAITS (MPAI's Message Waiting-for-<chair>), with the address each registered with, and admits them or not.
 let waitingWatched = false;

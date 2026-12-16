@@ -199,12 +199,15 @@ static class ThlWeb
                         });
                     }
                     // MY MMM LIFE (2026-12-05): its client is the MMM world, which this machine starts at the press; for the MMM Manager only (the apartment is the Manager's)
-                    if (Described("LIFE") is { Count: > 0 } life)
-                        items.Add((JsonNode)new JsonObject
-                        {
-                            ["id"] = "LIFE", ["name"] = (string?)life["Name"] ?? "My MMM Life", ["description"] = (string?)life["Description"] ?? "", ["where"] = "mas",
-                            ["module"] = (string?)life["Module"], ["icon"] = "/api/icon/mas/LIFE"
-                        });
+                    // BUSINESS MEETING (2026-12-16, "MMM meeting"): the first of the Metaverse Apps that replace it; every registered person sees it (the MMM Chair creates the meeting, the others take part)
+                    // MMM LIFE is not offered until it has been tested (2026-12-16, the user: "we have not tested it yet"): add "LIFE" to this list to offer it again
+                    foreach (var mmmApp in new[] { "MEET" })
+                        if (Described(mmmApp) is { Count: > 0 } life)
+                            items.Add((JsonNode)new JsonObject
+                            {
+                                ["id"] = mmmApp, ["name"] = (string?)life["Name"] ?? mmmApp, ["description"] = (string?)life["Description"] ?? "", ["where"] = "mas",
+                                ["module"] = (string?)life["Module"], ["icon"] = "/api/icon/mas/" + mmmApp
+                            });
                     foreach (var id in AlsoListed)
                     {
                         if (id == "CAO" || items.Any(i => (string?)i!["id"] == id) || Described(id) is not { Count: > 0 } d) continue;
@@ -232,7 +235,7 @@ static class ThlWeb
         app.MapGet("/api/icon/mas/{id}", async (string id) =>
         {
             // an App the Service does not offer to browsers: its picture from its folder
-            if ((AlsoListed.Contains(id) || id == "LIFE") && (string?)Described(id)["Icon"] is { Length: > 0 } picture && Directory.GetDirectories(Path.Combine(root, "Apps"))
+            if ((AlsoListed.Contains(id) || id is "LIFE" or "MEET") && (string?)Described(id)["Icon"] is { Length: > 0 } picture && Directory.GetDirectories(Path.Combine(root, "Apps"))
                     .Select(f => Path.Combine(f, id, Path.GetFileName(picture))).FirstOrDefault(File.Exists) is { } file)
                 return Results.File(file, file.EndsWith(".svg", StringComparison.OrdinalIgnoreCase) ? "image/svg+xml" : "image/png");
             try
@@ -646,7 +649,7 @@ const ask = async d => (await fetch('/api/account/decide', { method: 'POST', hea
             var r = await Ask(ctx, HttpMethod.Post, "Mmm", new JsonObject { ["FirstName"] = (string?)p["first"], ["LastName"] = (string?)p["last"], ["Organisation"] = (string?)p["organisation"] }, w.Token);
             if (r.Status != 200 || (string?)(r.Body as JsonObject)?["Url"] is not { } url)
                 return Results.Json(new { ok = false, needsName = (bool?)(r.Body as JsonObject)?["NeedsName"] == true, text = Said(r, "The MMM did not let you in.") });
-            if (go is "taxi" or "life") url = url.Replace("&mic=1", "&mic=1&go=" + go);
+            if (go is "taxi" or "life" or "meet") url = url.Replace("&mic=1", "&mic=1&go=" + go);
             // A PERSON AT THIS MACHINE (the page opened from localhost) enters the world on this machine, not by the public name the Service gives to people outside (2026-12-09, the user)
             if (ctx.Connection.RemoteIpAddress is { } from && System.Net.IPAddress.IsLoopback(from) && ctx.Request.Host.Host is "localhost" or "127.0.0.1" or "[::1]"
                 && Uri.TryCreate(url, UriKind.Absolute, out var given2))

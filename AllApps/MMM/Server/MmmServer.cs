@@ -193,7 +193,7 @@ public static class MmmServer
                     // the User's identifier: the letters of the name, as the world's own page makes it
                     var user = new string((G("FirstName") + G("LastName")).Normalize(System.Text.NormalizationForm.FormD).Where(c => c < 128 && char.IsLetterOrDigit(c)).ToArray());
                     if (G("FirstName").Length == 0 || G("LastName").Length == 0 || G("Organisation").Length == 0 || user.Length == 0)
-                        return Results.Json(new Dictionary<string, object> { ["Message"] = "The first time, give your first name, last name and organisation.", ["NeedsName"] = true }, statusCode: 422);
+                        return Results.Json(new Dictionary<string, object> { ["Message"] = "This is your first time in the MMM. Please register by giving your first name, last name and organisation.", ["NeedsName"] = true }, statusCode: 422);
                     profile = new JsonObject
                     {
                         ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = m.ID, ["humanID"] = user + "-human", ["PersonalProfileID"] = $"Profile-{user}-human",
