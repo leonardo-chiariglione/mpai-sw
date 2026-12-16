@@ -166,7 +166,7 @@ if (W) {
       new THREE.TextureLoader().load(sg.image, tex => {
         tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
         const board = new THREE.Mesh(new THREE.PlaneGeometry(sg.width, sg.height), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
-        board.position.set(sg.x, sg.z + sg.height / 2, -sg.y); board.rotation.y = sg.facing === 'west' ? -Math.PI / 2 : 0; board.userData.mmmSign = /mmm-sign/.test(sg.image); signBoards.push(board); scene.add(board);
+        board.position.set(sg.x, sg.z + sg.height / 2, -sg.y); board.rotation.y = sg.facing === 'west' ? -Math.PI / 2 : sg.facing === 'north' ? Math.PI : sg.facing === 'east' ? Math.PI / 2 : 0; board.userData.mmmSign = /mmm-sign/.test(sg.image); signBoards.push(board); scene.add(board);
       });
     }
     const l = label(b.name); l.position.set(b.x, b.height + 0.8, -b.y); scene.add(l); buildingLabels.push(l);

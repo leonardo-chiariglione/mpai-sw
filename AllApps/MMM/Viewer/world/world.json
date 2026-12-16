@@ -24193,6 +24193,1067 @@
      ]
     }
    ]
+  },
+  {
+   "id": "Theatre",
+   "name": "Theatre",
+   "model": "world/theatre.glb",
+   "x": -40.0,
+   "y": -42.0,
+   "yaw": 0,
+   "height": 14.0,
+   "footprint": [
+    -15.0,
+    -15.0,
+    15.0,
+    15.0
+   ],
+   "sign": {
+    "image": "world/theatre-sign.png",
+    "x": -40.0,
+    "y": -26.6,
+    "z": 5.0,
+    "width": 9.0,
+    "height": 1.4,
+    "facing": "north"
+   },
+   "solids": [
+    [
+     -55.0,
+     -27.15,
+     -51.9,
+     -26.85
+    ],
+    [
+     -51.9,
+     -27.15,
+     -50.1,
+     -26.85
+    ],
+    [
+     -50.1,
+     -27.15,
+     -47.9,
+     -26.85
+    ],
+    [
+     -47.9,
+     -27.15,
+     -46.1,
+     -26.85
+    ],
+    [
+     -46.1,
+     -27.15,
+     -41.2,
+     -26.85
+    ],
+    [
+     -38.8,
+     -27.15,
+     -33.9,
+     -26.85
+    ],
+    [
+     -33.9,
+     -27.15,
+     -32.1,
+     -26.85
+    ],
+    [
+     -32.1,
+     -27.15,
+     -29.9,
+     -26.85
+    ],
+    [
+     -29.9,
+     -27.15,
+     -28.1,
+     -26.85
+    ],
+    [
+     -28.1,
+     -27.15,
+     -25.0,
+     -26.85
+    ],
+    [
+     -55.0,
+     -57.15,
+     -25.0,
+     -56.85
+    ],
+    [
+     -55.15,
+     -57.0,
+     -54.85,
+     -30.9
+    ],
+    [
+     -55.15,
+     -30.9,
+     -54.85,
+     -29.1
+    ],
+    [
+     -55.15,
+     -29.1,
+     -54.85,
+     -27.0
+    ],
+    [
+     -25.15,
+     -57.0,
+     -24.85,
+     -30.9
+    ],
+    [
+     -25.15,
+     -30.9,
+     -24.85,
+     -29.1
+    ],
+    [
+     -25.15,
+     -29.1,
+     -24.85,
+     -27.0
+    ],
+    [
+     -55.0,
+     -33.1,
+     -41.2,
+     -32.9
+    ],
+    [
+     -38.8,
+     -33.1,
+     -25.0,
+     -32.9
+    ],
+    [
+     -51.0,
+     -48.15,
+     -41.5,
+     -47.95
+    ],
+    [
+     -38.5,
+     -48.15,
+     -29.0,
+     -47.95
+    ],
+    [
+     -55.0,
+     -48.1,
+     -51.0,
+     -47.9
+    ],
+    [
+     -29.0,
+     -48.1,
+     -25.0,
+     -47.9
+    ],
+    [
+     -51.1,
+     -57.0,
+     -50.9,
+     -53.2
+    ],
+    [
+     -51.1,
+     -51.8,
+     -50.9,
+     -48.0
+    ],
+    [
+     -29.1,
+     -57.0,
+     -28.9,
+     -48.0
+    ]
+   ],
+   "doors": [],
+   "rooms": [
+    {
+     "id": "Theatre-Foyer",
+     "name": "Theatre foyer",
+     "x": 0.0,
+     "y": 12.0,
+     "footprint": [
+      -15.0,
+      -3.0,
+      15.0,
+      3.0
+     ],
+     "height": 4.5,
+     "kind": "foyer",
+     "acoustics": {
+      "Header": "CAE-ACP-V1.0",
+      "AcousticProfileID": "Acoustics-Theatre-Foyer",
+      "Reflectivity": [
+       {
+        "EarlyReflectionTime": 0.012,
+        "LateReflectionTime": 0.08
+       }
+      ],
+      "Reverberation": [
+       {
+        "RT60": {
+         "Header": "OSD-PLT-V1.5",
+         "PlotID": "RT60-Theatre-Foyer",
+         "Plot": {
+          "2D": [
+           [
+            125,
+            1.2
+           ],
+           [
+            250,
+            1.1
+           ],
+           [
+            500,
+            1.0
+           ],
+           [
+            1000,
+            0.9
+           ],
+           [
+            2000,
+            0.8
+           ],
+           [
+            4000,
+            0.65
+           ]
+          ]
+         }
+        },
+        "EDT": 0.6
+       }
+      ],
+      "Diffusion": 0.5,
+      "Absorption": 0.3
+     },
+     "door": {
+      "id": "Theatre-MainDoor",
+      "name": "Theatre, main door",
+      "from": "MVS",
+      "to": "Theatre-Foyer",
+      "x": -40.0,
+      "y": -27.0,
+      "axis": "y",
+      "width": 2.4,
+      "outside": 1
+     },
+     "public": true
+    },
+    {
+     "id": "Theatre-Auditorium",
+     "name": "Theatre auditorium",
+     "x": 0.0,
+     "y": 1.5,
+     "footprint": [
+      -15.0,
+      -7.5,
+      15.0,
+      7.5
+     ],
+     "height": 9.0,
+     "kind": "auditorium",
+     "acoustics": {
+      "Header": "CAE-ACP-V1.0",
+      "AcousticProfileID": "Acoustics-Theatre-Auditorium",
+      "Reflectivity": [
+       {
+        "EarlyReflectionTime": 0.02,
+        "LateReflectionTime": 0.1
+       }
+      ],
+      "Reverberation": [
+       {
+        "RT60": {
+         "Header": "OSD-PLT-V1.5",
+         "PlotID": "RT60-Theatre-Auditorium",
+         "Plot": {
+          "2D": [
+           [
+            125,
+            1.68
+           ],
+           [
+            250,
+            1.54
+           ],
+           [
+            500,
+            1.4
+           ],
+           [
+            1000,
+            1.26
+           ],
+           [
+            2000,
+            1.1199999999999999
+           ],
+           [
+            4000,
+            0.9099999999999999
+           ]
+          ]
+         }
+        },
+        "EDT": 0.84
+       }
+      ],
+      "Diffusion": 0.7,
+      "Absorption": 0.45
+     },
+     "door": {
+      "id": "Theatre-AuditoriumDoor",
+      "name": "auditorium door",
+      "from": "Theatre-Foyer",
+      "to": "Theatre-Auditorium",
+      "x": -40.0,
+      "y": -33.0,
+      "axis": "y",
+      "width": 2.4,
+      "outside": 1
+     },
+     "public": true,
+     "seats": [
+      {
+       "id": "Theatre-Auditorium-S1",
+       "x": -8.6,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S2",
+       "x": -7.75,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S3",
+       "x": -6.9,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S4",
+       "x": -6.05,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S5",
+       "x": -5.2,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S6",
+       "x": -4.35,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S7",
+       "x": -3.5,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S8",
+       "x": -2.65,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S9",
+       "x": 1.8,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S10",
+       "x": 2.65,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S11",
+       "x": 3.5,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S12",
+       "x": 4.35,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S13",
+       "x": 5.2,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S14",
+       "x": 6.05,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S15",
+       "x": 6.9,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S16",
+       "x": 7.75,
+       "y": 5.0,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S17",
+       "x": -8.6,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S18",
+       "x": -7.75,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S19",
+       "x": -6.9,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S20",
+       "x": -6.05,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S21",
+       "x": -5.2,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S22",
+       "x": -4.35,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S23",
+       "x": -3.5,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S24",
+       "x": -2.65,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S25",
+       "x": 1.8,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S26",
+       "x": 2.65,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S27",
+       "x": 3.5,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S28",
+       "x": 4.35,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S29",
+       "x": 5.2,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S30",
+       "x": 6.05,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S31",
+       "x": 6.9,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S32",
+       "x": 7.75,
+       "y": 3.9,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S33",
+       "x": -8.6,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S34",
+       "x": -7.75,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S35",
+       "x": -6.9,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S36",
+       "x": -6.05,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S37",
+       "x": -5.2,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S38",
+       "x": -4.35,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S39",
+       "x": -3.5,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S40",
+       "x": -2.65,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S41",
+       "x": 1.8,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S42",
+       "x": 2.65,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S43",
+       "x": 3.5,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S44",
+       "x": 4.35,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S45",
+       "x": 5.2,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S46",
+       "x": 6.05,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S47",
+       "x": 6.9,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S48",
+       "x": 7.75,
+       "y": 2.8,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S49",
+       "x": -8.6,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S50",
+       "x": -7.75,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S51",
+       "x": -6.9,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S52",
+       "x": -6.05,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S53",
+       "x": -5.2,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S54",
+       "x": -4.35,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S55",
+       "x": -3.5,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S56",
+       "x": -2.65,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S57",
+       "x": 1.8,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S58",
+       "x": 2.65,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S59",
+       "x": 3.5,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S60",
+       "x": 4.35,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S61",
+       "x": 5.2,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S62",
+       "x": 6.05,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S63",
+       "x": 6.9,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S64",
+       "x": 7.75,
+       "y": 1.7,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S65",
+       "x": -8.6,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S66",
+       "x": -7.75,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S67",
+       "x": -6.9,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S68",
+       "x": -6.05,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S69",
+       "x": -5.2,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S70",
+       "x": -4.35,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S71",
+       "x": -3.5,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S72",
+       "x": -2.65,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S73",
+       "x": 1.8,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S74",
+       "x": 2.65,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S75",
+       "x": 3.5,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S76",
+       "x": 4.35,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S77",
+       "x": 5.2,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S78",
+       "x": 6.05,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S79",
+       "x": 6.9,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S80",
+       "x": 7.75,
+       "y": 0.6,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S81",
+       "x": -8.6,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S82",
+       "x": -7.75,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S83",
+       "x": -6.9,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S84",
+       "x": -6.05,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S85",
+       "x": -5.2,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S86",
+       "x": -4.35,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S87",
+       "x": -3.5,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S88",
+       "x": -2.65,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S89",
+       "x": 1.8,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S90",
+       "x": 2.65,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S91",
+       "x": 3.5,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S92",
+       "x": 4.35,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S93",
+       "x": 5.2,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S94",
+       "x": 6.05,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S95",
+       "x": 6.9,
+       "y": -0.5,
+       "yaw": 180
+      },
+      {
+       "id": "Theatre-Auditorium-S96",
+       "x": 7.75,
+       "y": -0.5,
+       "yaw": 180
+      }
+     ]
+    },
+    {
+     "id": "Theatre-Stage",
+     "name": "Theatre stage",
+     "x": 0.0,
+     "y": -10.5,
+     "footprint": [
+      -11.0,
+      -4.5,
+      11.0,
+      4.5
+     ],
+     "height": 9.0,
+     "kind": "stage",
+     "acoustics": {
+      "Header": "CAE-ACP-V1.0",
+      "AcousticProfileID": "Acoustics-Theatre-Stage",
+      "Reflectivity": [
+       {
+        "EarlyReflectionTime": 0.015,
+        "LateReflectionTime": 0.09
+       }
+      ],
+      "Reverberation": [
+       {
+        "RT60": {
+         "Header": "OSD-PLT-V1.5",
+         "PlotID": "RT60-Theatre-Stage",
+         "Plot": {
+          "2D": [
+           [
+            125,
+            1.44
+           ],
+           [
+            250,
+            1.32
+           ],
+           [
+            500,
+            1.2
+           ],
+           [
+            1000,
+            1.08
+           ],
+           [
+            2000,
+            0.96
+           ],
+           [
+            4000,
+            0.78
+           ]
+          ]
+         }
+        },
+        "EDT": 0.72
+       }
+      ],
+      "Diffusion": 0.6,
+      "Absorption": 0.4
+     },
+     "door": {
+      "id": "Theatre-StageSteps",
+      "name": "stage steps",
+      "from": "Theatre-Auditorium",
+      "to": "Theatre-Stage",
+      "x": -40.0,
+      "y": -48.0,
+      "axis": "y",
+      "width": 3.0,
+      "outside": 1
+     }
+    },
+    {
+     "id": "Theatre-Backstage",
+     "name": "Backstage",
+     "x": -13.0,
+     "y": -10.5,
+     "footprint": [
+      -2.0,
+      -4.5,
+      2.0,
+      4.5
+     ],
+     "height": 4.0,
+     "kind": "backstage",
+     "acoustics": {
+      "Header": "CAE-ACP-V1.0",
+      "AcousticProfileID": "Acoustics-Theatre-Backstage",
+      "Reflectivity": [
+       {
+        "EarlyReflectionTime": 0.008,
+        "LateReflectionTime": 0.05
+       }
+      ],
+      "Reverberation": [
+       {
+        "RT60": {
+         "Header": "OSD-PLT-V1.5",
+         "PlotID": "RT60-Theatre-Backstage",
+         "Plot": {
+          "2D": [
+           [
+            125,
+            0.72
+           ],
+           [
+            250,
+            0.66
+           ],
+           [
+            500,
+            0.6
+           ],
+           [
+            1000,
+            0.54
+           ],
+           [
+            2000,
+            0.48
+           ],
+           [
+            4000,
+            0.39
+           ]
+          ]
+         }
+        },
+        "EDT": 0.36
+       }
+      ],
+      "Diffusion": 0.4,
+      "Absorption": 0.5
+     },
+     "door": {
+      "id": "Theatre-BackstageDoor",
+      "name": "backstage door",
+      "from": "Theatre-Stage",
+      "to": "Theatre-Backstage",
+      "x": -51.0,
+      "y": -52.5,
+      "axis": "x",
+      "width": 1.4,
+      "outside": 1
+     }
+    }
+   ]
   }
  ],
  "environments": [
