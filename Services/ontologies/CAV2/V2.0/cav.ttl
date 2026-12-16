@@ -15,11 +15,18 @@
 cav:CAV a owl:Class ; rdfs:label "Connected Autonomous Vehicle"@en ; skos:definition "Software and/or hardware that is able to receive and generate information consisting of data types specified by CAV-TEC and by referenced MPAI Technical Specifications used to enable a land-based vehicle to autonomously reach a specified Point of View from its current Point of View in compliance with applicable traffic laws or to interact with such vehicles, eg., Roadside Units or intelligent traffic signals."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     skos:notation "CAV" ;
     skos:altLabel "CAV"@en ;
+    skos:hiddenLabel "autonomous taxi"@en ;
+    skos:hiddenLabel "driverless taxi"@en ;
+    skos:hiddenLabel "self-driving taxi"@en ;
+    skos:hiddenLabel "the robot car"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Vehicle> .
 cav:EgoCAV a owl:Class ; rdfs:label "Ego CAV"@en ; skos:definition "The Object in the Environment that the CAV recognises as being itself."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     rdfs:subClassOf osd:Object ;
     rdfs:subClassOf cav:CAV ;
+    skos:hiddenLabel "this CAV"@en ;
     skos:hiddenLabel "this vehicle"@en ;
+    skos:hiddenLabel "your car"@en ;
+    skos:hiddenLabel "your vehicle"@en ;
     skos:hiddenLabel "yourself"@en .
 cav:CAVEnvironment a owl:Class ; rdfs:label "CAV Environment"@en ; skos:definition "The Digital Representation of the portion of the external environment of current interest to a CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     rdfs:subClassOf osd:DigitalRepresentation .
@@ -32,7 +39,20 @@ cav:MotionActuationSubsystem a owl:Class ; rdfs:label "Motion Actuation Subsyste
     skos:notation "MAS" .
 cav:HumanCAVInteraction a owl:Class ; rdfs:label "Human-CAV Interaction"@en ; skos:definition "The CAV Subsystem that is the CAV's interface with the humans: it hears what they say and sees them, answers them, and speaks for the CAV with a Portable Avatar."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/ai-modules/human-cav-interaction/> ;
     rdfs:subClassOf cav:Subsystem ;
-    skos:notation "HCI" .
+    skos:notation "HCI" ;
+    skos:hiddenLabel "are you a robot"@en ;
+    skos:hiddenLabel "are you listening"@en ;
+    skos:hiddenLabel "can you hear me"@en ;
+    skos:hiddenLabel "do you understand me"@en ;
+    skos:hiddenLabel "excuse me"@en ;
+    skos:hiddenLabel "good morning"@en ;
+    skos:hiddenLabel "repeat that"@en ;
+    skos:hiddenLabel "say that again"@en ;
+    skos:hiddenLabel "speak more slowly"@en ;
+    skos:hiddenLabel "speak up"@en ;
+    skos:hiddenLabel "thank you"@en ;
+    skos:hiddenLabel "what did you say"@en ;
+    skos:hiddenLabel "what is your name"@en .
 cav:EnvironmentSensingSubsystem a owl:Class ; rdfs:label "Environment Sensing Subsystem"@en ; skos:definition "The CAV Subsystem that senses the environment with the Environment Sensing Technologies and produces the Basic Environment Descriptors."@en ; dcterms:source "MPAI choice: named by the Definitions (Environment Sensing Technology, Subsystem), described on its AIM page"@en ;
     rdfs:subClassOf cav:Subsystem ;
     skos:notation "ESS" .
@@ -43,19 +63,40 @@ cav:RemoteSubsystem a owl:Class ; rdfs:label "Remote Subsystem"@en ; skos:defini
     rdfs:subClassOf cav:Subsystem .
 cav:Brake a owl:Class ; rdfs:label "Brake"@en ; skos:definition "A system activated by the Motion Actuation Subsystem having the function to decelerate a CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     rdfs:subClassOf cav:VehiclePart ;
+    skos:hiddenLabel "apply the brakes"@en ;
     skos:hiddenLabel "brake"@en ;
-    skos:hiddenLabel "slow down"@en .
+    skos:hiddenLabel "brake gently"@en ;
+    skos:hiddenLabel "brake hard"@en ;
+    skos:hiddenLabel "brake now"@en ;
+    skos:hiddenLabel "hit the brakes"@en ;
+    skos:hiddenLabel "press the brake"@en ;
+    skos:hiddenLabel "slow down"@en ;
+    skos:hiddenLabel "the emergency brake"@en ;
+    skos:hiddenLabel "why are you braking"@en ;
+    skos:hiddenLabel "why did you brake"@en .
 cav:Motor a owl:Class ; rdfs:label "Motor"@en ; skos:definition "A system activated by the Motion Actuation Subsystem having the function to accelerate a CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     rdfs:subClassOf cav:VehiclePart ;
     skos:altLabel "engine"@en ;
     skos:hiddenLabel "accelerate"@en ;
-    skos:hiddenLabel "faster"@en .
+    skos:hiddenLabel "faster"@en ;
+    skos:hiddenLabel "give it more power"@en ;
+    skos:hiddenLabel "more power"@en ;
+    skos:hiddenLabel "the electric motor"@en ;
+    skos:hiddenLabel "the engine"@en ;
+    skos:hiddenLabel "what is that noise from the engine"@en .
 cav:Wheel a owl:Class ; rdfs:label "Wheel"@en ; skos:definition "A wheel of the CAV, steered by a command of the Motion Actuation Subsystem."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/wheel-command/> ;
     rdfs:subClassOf cav:VehiclePart ;
     skos:altLabel "steering"@en ;
     skos:altLabel "steering wheel"@en ;
+    skos:hiddenLabel "a flat tyre"@en ;
+    skos:hiddenLabel "a puncture"@en ;
     skos:hiddenLabel "steer"@en ;
-    skos:hiddenLabel "turn"@en .
+    skos:hiddenLabel "steering wheel"@en ;
+    skos:hiddenLabel "the tires"@en ;
+    skos:hiddenLabel "the tyres"@en ;
+    skos:hiddenLabel "the wheels"@en ;
+    skos:hiddenLabel "turn"@en ;
+    skos:hiddenLabel "turn the wheel"@en .
 cav:EnvironmentSensingTechnology a owl:Class ; rdfs:label "Environment Sensing Technology"@en ; skos:definition "One of the technologies used to sense the environment by the Environment Sensing Subsystem, e.g., Audio, LiDAR, RADAR, Ultrasound, Visual, and Offline Map."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     skos:notation "EST" .
 cav:InertialMeasurementUnit a owl:Class ; rdfs:label "Inertial Measurement Unit"@en ; skos:definition "An inertial positioning device, e.g., odometer, accelerometer, speedometer, inclinometer, etc."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
@@ -73,12 +114,28 @@ cav:ProperAcceleration a owl:Class ; rdfs:label "Proper Acceleration"@en ; skos:
     rdfs:subClassOf cav:Acceleration .
 cav:Latitude a owl:Class ; rdfs:label "Latitude"@en ; skos:definition "A Data Type representing the angular distance of a point on the surface of the Earth placed North or South of the equator, measured in degrees."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
 cav:Longitude a owl:Class ; rdfs:label "Longitude"@en ; skos:definition "A Data Type representing the angular distance of a point west of the Greenwich meridian, measured in degrees."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
-cav:Traffic a owl:Class ; rdfs:label "Traffic"@en ; skos:definition "The set of CAVs, CAV-Aware entities, humans, and objects moving in or near a Road."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
-cav:CAVAware a owl:Class ; rdfs:label "CAV-Aware Entity"@en ; skos:definition "An attribute of equipment possessing some of the sensing and communication capabilities of a CAV without being a CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> .
+cav:Traffic a owl:Class ; rdfs:label "Traffic"@en ; skos:definition "The set of CAVs, CAV-Aware entities, humans, and objects moving in or near a Road."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:hiddenLabel "a lot of cars"@en ;
+    skos:hiddenLabel "a lot of traffic"@en ;
+    skos:hiddenLabel "how is the traffic"@en ;
+    skos:hiddenLabel "is the road busy"@en ;
+    skos:hiddenLabel "is the traffic heavy"@en ;
+    skos:hiddenLabel "is there much traffic"@en ;
+    skos:hiddenLabel "light traffic"@en ;
+    skos:hiddenLabel "no traffic"@en ;
+    skos:hiddenLabel "traffic ahead"@en ;
+    skos:hiddenLabel "traffic around us"@en .
+cav:CAVAware a owl:Class ; rdfs:label "CAV-Aware Entity"@en ; skos:definition "An attribute of equipment possessing some of the sensing and communication capabilities of a CAV without being a CAV."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:hiddenLabel "a connected traffic light"@en ;
+    skos:hiddenLabel "a smart junction"@en ;
+    skos:hiddenLabel "connected infrastructure"@en .
 cav:RoadsideUnit a owl:Class ; rdfs:label "Roadside Unit"@en ; skos:definition "A CAV located on the roadside that exchanges information with the CAVs in range."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     rdfs:subClassOf cav:CAV ;
     rdfs:subClassOf cav:CAVAware ;
-    skos:altLabel "RSU"@en .
+    skos:altLabel "RSU"@en ;
+    skos:hiddenLabel "the beacon at the roadside"@en ;
+    skos:hiddenLabel "the roadside unit"@en ;
+    skos:hiddenLabel "the unit on the pole"@en .
 cav:DataAttribute a owl:Class ; rdfs:label "Data Attribute"@en ; skos:definition "An attribute of a Data instance: Accuracy, Authorisation, Legality, Privacy, Reliability, Representativity or Security."@en ; dcterms:source "MPAI choice: the common class of the attributes of Data instances the Definitions define"@en .
 cav:AttributeAccuracy a owl:Class ; rdfs:label "Accuracy"@en ; skos:definition "An estimate of how well the measurement of a physical entity corresponds to the actual value of that entity."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     rdfs:subClassOf cav:DataAttribute .
@@ -410,13 +467,19 @@ cav:Road a owl:Class ; rdfs:label "Road"@en ; skos:definition "The entire surfac
     skos:altLabel "street"@en ;
     skos:hiddenLabel "the road"@en ;
     skos:hiddenLabel "this street"@en ;
+    skos:hiddenLabel "what is this road called"@en ;
     skos:hiddenLabel "what road is this"@en ;
+    skos:hiddenLabel "what street is this"@en ;
     skos:hiddenLabel "which road"@en ;
+    skos:hiddenLabel "which street are we on"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Carriageway> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pavement> ;
     skos:scopeNote "Article 1 (d); CAV-TEC Definitions 'Road': \"Road\" means the entire surface of any way or street open to public traffic"@en .
 cav:Carriageway a owl:Class ; rdfs:label "Carriageway"@en ; skos:definition "The part of a road normally used by vehicular traffic; a road may comprise several carriageways clearly separated from one another."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:altLabel "roadway"@en ;
+    skos:hiddenLabel "the dual carriageway"@en ;
+    skos:hiddenLabel "the opposite side of the road"@en ;
+    skos:hiddenLabel "the other carriageway"@en ;
     skos:hiddenLabel "the other side of the road"@en ;
     skos:hiddenLabel "the roadway"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Lane> ;
@@ -424,7 +487,14 @@ cav:Carriageway a owl:Class ; rdfs:label "Carriageway"@en ; skos:definition "The
 cav:Lane a owl:Class ; rdfs:label "Lane"@en ; skos:definition "Any one of the longitudinal strips into which the carriageway is divisible, whether or not marked, wide enough for one moving line of motor vehicles."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:altLabel "traffic lane"@en ;
     skos:hiddenLabel "change lanes"@en ;
+    skos:hiddenLabel "get in the left lane"@en ;
+    skos:hiddenLabel "get in the right lane"@en ;
     skos:hiddenLabel "move over"@en ;
+    skos:hiddenLabel "move to the left lane"@en ;
+    skos:hiddenLabel "move to the right lane"@en ;
+    skos:hiddenLabel "overtake"@en ;
+    skos:hiddenLabel "pass the car in front"@en ;
+    skos:hiddenLabel "stay in your lane"@en ;
     skos:hiddenLabel "the bus lane"@en ;
     skos:hiddenLabel "the fast lane"@en ;
     skos:hiddenLabel "the left lane"@en ;
@@ -436,10 +506,17 @@ cav:Intersection a owl:Class ; rdfs:label "Intersection"@en ; skos:definition "A
     skos:altLabel "crossway"@en ;
     skos:altLabel "fork"@en ;
     skos:altLabel "junction"@en ;
+    skos:hiddenLabel "at the crossroads"@en ;
+    skos:hiddenLabel "at the next intersection"@en ;
     skos:hiddenLabel "next junction"@en ;
+    skos:hiddenLabel "straight on at the junction"@en ;
     skos:hiddenLabel "the corner"@en ;
     skos:hiddenLabel "the crossing"@en ;
+    skos:hiddenLabel "the next turn"@en ;
+    skos:hiddenLabel "the next turning"@en ;
     skos:hiddenLabel "turn at the junction"@en ;
+    skos:hiddenLabel "turn left at the junction"@en ;
+    skos:hiddenLabel "turn right at the junction"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Road> ;
     skos:scopeNote "Article 1 (h): any level crossroad, junction or fork"@en .
 cav:Roundabout a owl:Class ; rdfs:label "Roundabout"@en ; skos:definition "An intersection at which traffic moves round a central island in one direction (OEWN: a road junction at which traffic streams circularly around a central island)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
@@ -447,18 +524,29 @@ cav:Roundabout a owl:Class ; rdfs:label "Roundabout"@en ; skos:definition "An in
     skos:altLabel "circle"@en ;
     skos:altLabel "rotary"@en ;
     skos:altLabel "traffic circle"@en ;
+    skos:hiddenLabel "at the roundabout"@en ;
+    skos:hiddenLabel "first exit"@en ;
+    skos:hiddenLabel "go around the roundabout"@en ;
     skos:hiddenLabel "go round"@en ;
     skos:hiddenLabel "second exit"@en ;
     skos:hiddenLabel "take the exit"@en ;
+    skos:hiddenLabel "the rotary"@en ;
     skos:hiddenLabel "the roundabout"@en ;
+    skos:hiddenLabel "third exit"@en ;
+    skos:hiddenLabel "traffic circle"@en ;
     skos:scopeNote "signs A 'Roundabout ahead', D 'Compulsory roundabout': Roundabout ahead"@en .
 cav:LevelCrossing a owl:Class ; rdfs:label "Level-crossing"@en ; skos:definition "Any level intersection between a road and a railway or tramway track with its own track formation."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:Intersection ;
     skos:altLabel "grade crossing"@en ;
     skos:altLabel "level crossing"@en ;
+    skos:hiddenLabel "grade crossing"@en ;
+    skos:hiddenLabel "level crossing"@en ;
+    skos:hiddenLabel "rail crossing"@en ;
     skos:hiddenLabel "railway crossing"@en ;
     skos:hiddenLabel "the barrier is down"@en ;
+    skos:hiddenLabel "the train is coming"@en ;
     skos:hiddenLabel "train crossing"@en ;
+    skos:hiddenLabel "wait for the train"@en ;
     skos:scopeNote "Article 1 (i): any level intersection between a road and a railway or tramway track"@en .
 cav:Motorway a owl:Class ; rdfs:label "Motorway"@en ; skos:definition "A road specially designed and built for motor traffic, not serving bordering properties, with separate carriageways and no level crossings, sign-posted as a motorway."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:Road ;
@@ -470,20 +558,38 @@ cav:Motorway a owl:Class ; rdfs:label "Motorway"@en ; skos:definition "A road sp
     skos:altLabel "superhighway"@en ;
     skos:altLabel "throughway"@en ;
     skos:altLabel "thruway"@en ;
+    skos:hiddenLabel "avoid the freeway"@en ;
     skos:hiddenLabel "avoid the motorway"@en ;
+    skos:hiddenLabel "get on the highway"@en ;
+    skos:hiddenLabel "get on the motorway"@en ;
+    skos:hiddenLabel "no highways"@en ;
+    skos:hiddenLabel "stay off the motorway"@en ;
+    skos:hiddenLabel "take the freeway"@en ;
     skos:hiddenLabel "take the highway"@en ;
+    skos:hiddenLabel "the expressway"@en ;
     skos:hiddenLabel "the motorway"@en ;
     skos:scopeNote "Article 1 (j): a road specially designed and built for motor traffic"@en .
 cav:BuiltUpArea a owl:Class ; rdfs:label "Built-up area"@en ; skos:definition "An area with entries and exits specially sign-posted as such, or otherwise defined in domestic legislation."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:altLabel "populated area"@en ;
     skos:altLabel "urban area"@en ;
+    skos:hiddenLabel "a built-up area"@en ;
     skos:hiddenLabel "downtown"@en ;
+    skos:hiddenLabel "in the city"@en ;
     skos:hiddenLabel "in town"@en ;
+    skos:hiddenLabel "leaving town"@en ;
     skos:hiddenLabel "out of town"@en ;
+    skos:hiddenLabel "outside the city"@en ;
+    skos:hiddenLabel "the centre of town"@en ;
     skos:hiddenLabel "the city centre"@en ;
+    skos:hiddenLabel "the suburbs"@en ;
+    skos:hiddenLabel "the town centre"@en ;
+    skos:hiddenLabel "through the town"@en ;
     skos:scopeNote "Article 1 (c): an area with entries and exits specially sign-posted as such"@en .
 cav:RoadSegment a owl:Class ; rdfs:label "Road Segment"@en ; skos:definition "A part of a road between two Way Points, identified by its Road, Section and Segment Number, with the lanes in it."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "the next section"@en ;
+    skos:hiddenLabel "the next stretch of road"@en ;
     skos:hiddenLabel "this part of the road"@en ;
+    skos:hiddenLabel "this section of the road"@en ;
     skos:hiddenLabel "this stretch"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#RoadSurfaceCondition> ;
     skos:scopeNote "Road.json $defs SegmentID; Route.json RouteSegments: Ordered sequence of route segments, each defined by two Way Points"@en .
@@ -493,28 +599,51 @@ cav:PedestrianCrossing a owl:Class ; rdfs:label "Pedestrian crossing"@en ; skos:
     skos:altLabel "crosswalk"@en ;
     skos:altLabel "zebra crossing"@en ;
     skos:hiddenLabel "crosswalk"@en ;
+    skos:hiddenLabel "pedestrians are crossing"@en ;
     skos:hiddenLabel "people crossing"@en ;
+    skos:hiddenLabel "someone is at the crossing"@en ;
+    skos:hiddenLabel "stop for the pedestrians"@en ;
     skos:hiddenLabel "zebra"@en ;
+    skos:hiddenLabel "zebra crossing"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay> ;
     skos:scopeNote "sign E 'Pedestrian crossing'; markings 'Parallel stripes'; VC68 Article 21: PEDESTRIAN CROSSING"@en .
 cav:Pavement a owl:Class ; rdfs:label "Pavement"@en ; skos:definition "The part of a road reserved for pedestrians, beside the carriageway (OEWN: walk consisting of a paved area for pedestrians; usually beside a street or roadway)."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:altLabel "sidewalk"@en ;
     skos:hiddenLabel "at the curb"@en ;
     skos:hiddenLabel "by the kerb"@en ;
+    skos:hiddenLabel "next to the sidewalk"@en ;
+    skos:hiddenLabel "on the pavement"@en ;
+    skos:hiddenLabel "pull up to the curb"@en ;
+    skos:hiddenLabel "pull up to the kerb"@en ;
+    skos:hiddenLabel "stop at the curb"@en ;
+    skos:hiddenLabel "stop at the kerb"@en ;
     skos:hiddenLabel "the footpath"@en ;
     skos:hiddenLabel "the sidewalk"@en ;
     skos:scopeNote "Article 20 (2) (VC68-20-2): Pedestrians use pavements or verges"@en .
 cav:StopLine a owl:Class ; rdfs:label "Stop line"@en ; skos:definition "A transverse line on the carriageway marking where a vehicle stops when a sign or signal requires it to stop."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:RoadMarking ;
+    skos:hiddenLabel "behind the line"@en ;
     skos:hiddenLabel "stop at the line"@en ;
+    skos:hiddenLabel "stop before the line"@en ;
     skos:hiddenLabel "the line"@en ;
     skos:hiddenLabel "the white line"@en ;
+    skos:hiddenLabel "wait behind the line"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Intersection> ;
     skos:scopeNote "road markings 'Stop line': Stop line"@en .
 cav:Tunnel a owl:Class ; rdfs:label "Tunnel"@en ; skos:definition "A passage of the road under ground or through a hill, where lights are used (VC68 Article 32)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "a tunnel ahead"@en ;
+    skos:hiddenLabel "avoid the tunnel"@en ;
+    skos:hiddenLabel "go through the tunnel"@en ;
+    skos:hiddenLabel "into the tunnel"@en ;
     skos:hiddenLabel "the tunnel"@en ;
+    skos:hiddenLabel "the underpass"@en ;
+    skos:hiddenLabel "through the tunnel"@en ;
     skos:scopeNote "sign E 'Tunnel'; VC68 Article 32: TUNNEL"@en .
 cav:BusStop a owl:Class ; rdfs:label "Bus stop"@en ; skos:definition "A place on a bus route where buses stop to set down and take on passengers (OEWN)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "at the bus stop"@en ;
+    skos:hiddenLabel "by the bus stop"@en ;
+    skos:hiddenLabel "stop at the bus stop"@en ;
+    skos:hiddenLabel "the bus station"@en ;
     skos:hiddenLabel "the bus stop"@en ;
     skos:scopeNote "sign E 'Bus stop'; VC68 Article 21 (2): BUS STOP"@en .
 cav:ParkingPlace a owl:Class ; rdfs:label "Parking place"@en ; skos:definition "A place where vehicles may be parked."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
@@ -523,41 +652,77 @@ cav:ParkingPlace a owl:Class ; rdfs:label "Parking place"@en ; skos:definition "
     skos:altLabel "parking lot"@en ;
     skos:hiddenLabel "car park"@en ;
     skos:hiddenLabel "find a parking"@en ;
+    skos:hiddenLabel "find a place to park"@en ;
+    skos:hiddenLabel "find a space"@en ;
+    skos:hiddenLabel "find parking"@en ;
+    skos:hiddenLabel "is there parking"@en ;
+    skos:hiddenLabel "look for a parking space"@en ;
     skos:hiddenLabel "park here"@en ;
+    skos:hiddenLabel "park over there"@en ;
+    skos:hiddenLabel "park the car here"@en ;
     skos:hiddenLabel "parking space"@en ;
+    skos:hiddenLabel "the parking lot"@en ;
+    skos:hiddenLabel "where can we park"@en ;
     skos:scopeNote "sign E 'Parking'; VC68 Article 1 (k): PARKING"@en .
 cav:EmergencyStoppingPlace a owl:Class ; rdfs:label "Emergency stopping place"@en ; skos:definition "A place beside the carriageway where a vehicle may stop in an emergency."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "a safe place to stop"@en ;
     skos:hiddenLabel "hard shoulder"@en ;
     skos:hiddenLabel "lay-by"@en ;
+    skos:hiddenLabel "pull onto the shoulder"@en ;
     skos:hiddenLabel "somewhere safe to stop"@en ;
+    skos:hiddenLabel "somewhere to pull over"@en ;
+    skos:hiddenLabel "stop in the lay-by"@en ;
+    skos:hiddenLabel "stop on the hard shoulder"@en ;
+    skos:hiddenLabel "the breakdown lane"@en ;
+    skos:hiddenLabel "the emergency lane"@en ;
     skos:scopeNote "sign E 'Emergency stopping place': EMERGENCY STOPPING PLACE"@en .
 cav:RoadWorks a owl:Class ; rdfs:label "Road works"@en ; skos:definition "Work on the road that narrows, closes or changes it for a time."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     skos:altLabel "road construction"@en ;
     skos:hiddenLabel "construction"@en ;
+    skos:hiddenLabel "construction ahead"@en ;
     skos:hiddenLabel "lane closed"@en ;
+    skos:hiddenLabel "men at work"@en ;
     skos:hiddenLabel "road closed"@en ;
+    skos:hiddenLabel "road works ahead"@en ;
     skos:hiddenLabel "roadworks"@en ;
+    skos:hiddenLabel "the lane is closed"@en ;
+    skos:hiddenLabel "the road is closed"@en ;
+    skos:hiddenLabel "there are roadworks"@en ;
     skos:scopeNote "sign A 'Road works'; CAV-TEC Definitions 'Road State' (roadwork position): Road works"@en .
 cav:TrafficSignal a owl:Class ; rdfs:label "Traffic Signals"@en ; skos:definition "The signs, light signals and markings on a road and around it, with their positions and what they mean to road users."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     skos:hiddenLabel "road signs and lights"@en ;
     skos:hiddenLabel "signals"@en ;
+    skos:hiddenLabel "the traffic signals"@en ;
+    skos:hiddenLabel "traffic control"@en ;
+    skos:hiddenLabel "what does that signal mean"@en ;
     skos:scopeNote "'Traffic - Signals': the traffic signals on a road and around it, their Spatial Attributes, and the semantics"@en .
 cav:RoadSign a owl:Class ; rdfs:label "Road sign"@en ; skos:definition "A sign beside or above a road conveying a warning, priority, prohibition, obligation, regulation or information to road users."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:TrafficSignal ;
     skos:altLabel "sign"@en ;
     skos:altLabel "traffic sign"@en ;
+    skos:hiddenLabel "can you read the sign"@en ;
+    skos:hiddenLabel "read that sign"@en ;
+    skos:hiddenLabel "road signs"@en ;
     skos:hiddenLabel "that sign"@en ;
+    skos:hiddenLabel "the signs"@en ;
+    skos:hiddenLabel "what does that sign mean"@en ;
+    skos:hiddenLabel "what does that sign say"@en ;
     skos:hiddenLabel "what does the sign say"@en ;
+    skos:hiddenLabel "what is on the sign"@en ;
     skos:hiddenLabel "what's that sign"@en ;
     skos:scopeNote "categories A to H: Danger warning signs ... Additional panels"@en .
 cav:DangerWarningSign a owl:Class ; rdfs:label "Danger warning sign"@en ; skos:definition "A road sign of category A of the Convention on Road Signs and Signals (danger warning signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:RoadSign ;
+    skos:hiddenLabel "danger sign"@en ;
+    skos:hiddenLabel "warning sign"@en ;
     skos:scopeNote "category A: Danger warning signs"@en .
 cav:PrioritySign a owl:Class ; rdfs:label "Priority sign"@en ; skos:definition "A road sign of category B of the Convention on Road Signs and Signals (priority signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:RoadSign ;
     skos:scopeNote "category B: Priority signs"@en .
 cav:ProhibitorySign a owl:Class ; rdfs:label "Prohibitory or restrictive sign"@en ; skos:definition "A road sign of category C of the Convention on Road Signs and Signals (prohibitory or restrictive signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:RoadSign ;
+    skos:hiddenLabel "prohibited sign"@en ;
+    skos:hiddenLabel "prohibition sign"@en ;
     skos:scopeNote "category C: Prohibitory or restrictive signs"@en .
 cav:MandatorySign a owl:Class ; rdfs:label "Mandatory sign"@en ; skos:definition "A road sign of category D of the Convention on Road Signs and Signals (mandatory signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:RoadSign ;
@@ -567,47 +732,65 @@ cav:SpecialRegulationSign a owl:Class ; rdfs:label "Special regulation sign"@en 
     skos:scopeNote "category E: Special regulation signs"@en .
 cav:InformationSign a owl:Class ; rdfs:label "Information, facilities or service sign"@en ; skos:definition "A road sign of category F of the Convention on Road Signs and Signals (information, facilities or service signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:RoadSign ;
+    skos:hiddenLabel "information sign"@en ;
     skos:scopeNote "category F: Information, facilities or service signs"@en .
 cav:DirectionSign a owl:Class ; rdfs:label "Direction, position or indication sign"@en ; skos:definition "A road sign of category G of the Convention on Road Signs and Signals (direction, position or indication signs)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:RoadSign ;
+    skos:hiddenLabel "direction sign"@en ;
     skos:scopeNote "category G: Direction, position or indication signs"@en .
 cav:AdditionalPanel a owl:Class ; rdfs:label "Additional panel"@en ; skos:definition "A road sign of category H of the Convention on Road Signs and Signals (additional panels)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:RoadSign ;
     skos:scopeNote "category H: Additional panels"@en .
 cav:StopSign a owl:Class ; rdfs:label "STOP sign"@en ; skos:definition "A priority sign requiring the driver to stop at the line and give way."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:PrioritySign ;
+    skos:hiddenLabel "a stop sign ahead"@en ;
+    skos:hiddenLabel "stop at the stop sign"@en ;
     skos:hiddenLabel "stop sign"@en ;
+    skos:hiddenLabel "there is a stop sign"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay> ;
     skos:scopeNote "sign B 'STOP': STOP"@en .
 cav:GiveWaySign a owl:Class ; rdfs:label "GIVE WAY sign"@en ; skos:definition "A priority sign requiring the driver to give way to the vehicles on the road approached."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:PrioritySign ;
     skos:altLabel "yield sign"@en ;
+    skos:hiddenLabel "a yield sign ahead"@en ;
     skos:hiddenLabel "give way"@en ;
+    skos:hiddenLabel "the upside-down triangle"@en ;
     skos:hiddenLabel "yield"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay> ;
     skos:scopeNote "sign B 'GIVE WAY': GIVE WAY"@en .
 cav:SpeedLimitSign a owl:Class ; rdfs:label "Maximum speed sign"@en ; skos:definition "A prohibitory sign limiting the speed to the figure it shows."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:ProhibitorySign ;
+    skos:hiddenLabel "speed limit sign"@en ;
     skos:hiddenLabel "speed sign"@en ;
     skos:hiddenLabel "the limit sign"@en ;
+    skos:hiddenLabel "what speed does the sign say"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SpeedLimit> ;
     skos:scopeNote "sign C 'Maximum speed limited to the figure indicated': MAXIMUM SPEED LIMITED TO THE FIGURE INDICATED"@en .
 cav:NoEntrySign a owl:Class ; rdfs:label "NO ENTRY sign"@en ; skos:definition "A prohibitory sign forbidding entry to all vehicles."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:ProhibitorySign ;
     skos:hiddenLabel "can't go in there"@en ;
+    skos:hiddenLabel "do not enter"@en ;
     skos:hiddenLabel "no entry"@en ;
     skos:hiddenLabel "wrong way"@en ;
+    skos:hiddenLabel "you cannot go in there"@en ;
     skos:scopeNote "sign C 'No entry': NO ENTRY"@en .
 cav:NoParkingSign a owl:Class ; rdfs:label "PARKING PROHIBITED sign"@en ; skos:definition "A prohibitory sign forbidding parking."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:ProhibitorySign ;
     skos:hiddenLabel "can you stop here"@en ;
     skos:hiddenLabel "can't park here"@en ;
     skos:hiddenLabel "no parking"@en ;
+    skos:hiddenLabel "no parking sign"@en ;
+    skos:hiddenLabel "no waiting"@en ;
+    skos:hiddenLabel "parking is not allowed"@en ;
+    skos:hiddenLabel "we cannot park here"@en ;
     skos:scopeNote "sign C 'Parking prohibited': PARKING PROHIBITED"@en .
 cav:OneWaySign a owl:Class ; rdfs:label "ONE-WAY sign"@en ; skos:definition "A special regulation sign showing that traffic moves in one direction only."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:SpecialRegulationSign ;
     skos:altLabel "one-way street"@en ;
+    skos:hiddenLabel "one way sign"@en ;
     skos:hiddenLabel "one way street"@en ;
+    skos:hiddenLabel "one-way street"@en ;
+    skos:hiddenLabel "this is a one way"@en ;
     skos:scopeNote "sign E 'One-way': ONE-WAY"@en .
 cav:TrafficLight a owl:Class ; rdfs:label "Traffic light signal"@en ; skos:definition "A light signal regulating traffic by colour (red, amber, green), position or flashing; a traffic light that communicates is CAV-Aware."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:TrafficSignal ;
@@ -616,10 +799,16 @@ cav:TrafficLight a owl:Class ; rdfs:label "Traffic light signal"@en ; skos:defin
     skos:altLabel "traffic signal"@en ;
     skos:hiddenLabel "green light"@en ;
     skos:hiddenLabel "red light"@en ;
+    skos:hiddenLabel "stop at the light"@en ;
     skos:hiddenLabel "the light"@en ;
+    skos:hiddenLabel "the light changed"@en ;
+    skos:hiddenLabel "the light is green"@en ;
+    skos:hiddenLabel "the light is red"@en ;
     skos:hiddenLabel "the lights"@en ;
     skos:hiddenLabel "the signal"@en ;
     skos:hiddenLabel "the traffic lights"@en ;
+    skos:hiddenLabel "traffic light ahead"@en ;
+    skos:hiddenLabel "wait for the green"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Intersection> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightAmber> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#LightAmberFlashing> ;
@@ -629,54 +818,91 @@ cav:TrafficLight a owl:Class ; rdfs:label "Traffic light signal"@en ; skos:defin
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficRule> ;
     skos:scopeNote "'Lights' (traffic light signals); CAV-TEC Definitions 'CAV - Aware' (Traffic Lights): Traffic light signals"@en .
 cav:TrafficLightState a owl:Class ; rdfs:label "Traffic light state"@en ; skos:definition "The aspect a traffic light shows at a time, each with its meaning to the driver."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "has the light changed"@en ;
     skos:hiddenLabel "is it green"@en ;
     skos:hiddenLabel "is it red"@en ;
+    skos:hiddenLabel "is the light green"@en ;
+    skos:hiddenLabel "is the light red"@en ;
     skos:hiddenLabel "what colour is the light"@en ;
+    skos:hiddenLabel "what colour is the traffic light"@en ;
+    skos:hiddenLabel "which colour is the light"@en ;
     skos:scopeNote "'Lights': Green, Amber, Red, Arrows, flashing lights: Green ... Amber ... Red"@en .
 cav:RoadMarking a owl:Class ; rdfs:label "Road marking"@en ; skos:definition "A line, arrow or inscription on the road surface conveying a regulation, warning or guidance."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     rdfs:subClassOf cav:TrafficSignal ;
     skos:hiddenLabel "double line"@en ;
+    skos:hiddenLabel "the centre line"@en ;
+    skos:hiddenLabel "the dashed line"@en ;
+    skos:hiddenLabel "the line in the middle"@en ;
     skos:hiddenLabel "the lines on the road"@en ;
+    skos:hiddenLabel "the markings on the road"@en ;
+    skos:hiddenLabel "the painted lines"@en ;
+    skos:hiddenLabel "the solid line"@en ;
     skos:hiddenLabel "white lines"@en ;
     skos:scopeNote "'Markings': Road markings"@en .
 cav:TrafficRule a owl:Class ; rdfs:label "Traffic Rules"@en ; skos:definition "The rules of the road applying where the CAV drives: Chapter II of the Vienna Convention on Road Traffic (1968) with the parameters of the Contracting Party."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     skos:altLabel "Highway Code"@en ;
     skos:altLabel "rules of the road"@en ;
+    skos:hiddenLabel "are we allowed to"@en ;
+    skos:hiddenLabel "can we do that"@en ;
     skos:hiddenLabel "is it legal"@en ;
+    skos:hiddenLabel "is it permitted"@en ;
+    skos:hiddenLabel "is that against the rules"@en ;
     skos:hiddenLabel "is that allowed"@en ;
+    skos:hiddenLabel "is that illegal"@en ;
     skos:hiddenLabel "the law"@en ;
     skos:hiddenLabel "the rules"@en ;
+    skos:hiddenLabel "what does the law say"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Driver> ;
     skos:scopeNote "'Traffic - Rules': The Digital Representation of the traffic rules applying to an Environment"@en .
 cav:TrafficBehaviour a owl:Class ; rdfs:label "Required behaviour"@en ; skos:definition "What a sign, a light or a rule requires a road user to do (stop, give way, proceed, no entry ...)."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
+    skos:hiddenLabel "what are you required to do"@en ;
+    skos:hiddenLabel "what does the rule require"@en ;
+    skos:hiddenLabel "what must you do here"@en ;
     skos:scopeNote "Signs-1968.json Effect.Behaviour (as made for CAV-TRR, 2026): Behaviour"@en .
 cav:GiveWay a owl:Class ; rdfs:label "Give way"@en ; skos:definition "To give way to other vehicles is not to continue or resume an advance or manoeuvre that might compel their drivers to change direction or speed abruptly."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:TrafficBehaviour ;
     skos:altLabel "yield"@en ;
+    skos:hiddenLabel "do we have priority"@en ;
+    skos:hiddenLabel "it is not our turn"@en ;
+    skos:hiddenLabel "let that car go first"@en ;
+    skos:hiddenLabel "let them go first"@en ;
     skos:hiddenLabel "let them pass"@en ;
     skos:hiddenLabel "priority"@en ;
     skos:hiddenLabel "right of way"@en ;
     skos:hiddenLabel "who goes first"@en ;
+    skos:hiddenLabel "who has priority"@en ;
     skos:scopeNote "Article 1 (aa): must not continue or resume his advance or manoeuvre"@en .
 cav:SpeedLimit a owl:Class ; rdfs:label "Speed limit"@en ; skos:definition "The maximum speed allowed on a road, set by the Contracting Party generally or locally and shown by signs."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
+    skos:hiddenLabel "are we over the limit"@en ;
     skos:hiddenLabel "are we speeding"@en ;
+    skos:hiddenLabel "how fast are we allowed to go"@en ;
     skos:hiddenLabel "how fast can we go"@en ;
     skos:hiddenLabel "speed limit here"@en ;
+    skos:hiddenLabel "the maximum speed"@en ;
     skos:hiddenLabel "too fast"@en ;
+    skos:hiddenLabel "what is the limit here"@en ;
+    skos:hiddenLabel "what is the speed limit"@en ;
     skos:hiddenLabel "what's the limit"@en ;
     skos:scopeNote "Article 13 (5) (VC68-13-5); Road Attributes MaxSpeed: general or local speed limits"@en .
 cav:AuthorizedOfficial a owl:Class ; rdfs:label "Authorized official"@en ; skos:definition "A person authorized to direct traffic, whose instructions take precedence over signs, lights and rules."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:RoadUserRole ;
     skos:altLabel "traffic cop"@en ;
     skos:altLabel "traffic police"@en ;
+    skos:hiddenLabel "a traffic officer"@en ;
+    skos:hiddenLabel "a traffic warden"@en ;
+    skos:hiddenLabel "follow the officer's signal"@en ;
     skos:hiddenLabel "police directing traffic"@en ;
     skos:hiddenLabel "the officer waving"@en ;
+    skos:hiddenLabel "the police officer"@en ;
     skos:hiddenLabel "the policeman"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficRule> ;
     skos:scopeNote "Article 6 (2), (4) (VC68-6-2, VC68-6-4): authorized officials directing traffic"@en .
 cav:Vehicle a owl:Class ; rdfs:label "Power-driven vehicle"@en ; skos:definition "Any self-propelled road vehicle other than a rail-borne one; a motor vehicle is one normally used for carrying persons or goods."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:altLabel "automotive vehicle"@en ;
     skos:altLabel "motor vehicle"@en ;
+    skos:hiddenLabel "that vehicle"@en ;
+    skos:hiddenLabel "the vehicle behind"@en ;
+    skos:hiddenLabel "the vehicle in front"@en ;
     skos:hiddenLabel "vehicle"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Battery> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Door> ;
@@ -688,40 +914,70 @@ cav:Car a owl:Class ; rdfs:label "Car"@en ; skos:definition "A motor vehicle wit
     skos:altLabel "auto"@en ;
     skos:altLabel "automobile"@en ;
     skos:altLabel "motorcar"@en ;
+    skos:hiddenLabel "a car is coming"@en ;
+    skos:hiddenLabel "that car"@en ;
     skos:hiddenLabel "the car"@en ;
+    skos:hiddenLabel "the car behind"@en ;
+    skos:hiddenLabel "the car in front"@en ;
     skos:hiddenLabel "this car"@en ;
     rdfs:seeAlso <https://schema.org/Car> .
 cav:Taxi a owl:Class ; rdfs:label "Taxi"@en ; skos:definition "A car that takes passengers where they want to go for a fare; a robotaxi is a taxi driven by a CAV."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
     rdfs:subClassOf cav:Car ;
     skos:altLabel "cab"@en ;
     skos:altLabel "taxicab"@en ;
+    skos:hiddenLabel "a cab"@en ;
+    skos:hiddenLabel "a taxi"@en ;
+    skos:hiddenLabel "hail a taxi"@en ;
     skos:hiddenLabel "ride"@en ;
     skos:hiddenLabel "robotaxi"@en ;
     skos:hiddenLabel "the cab"@en ;
+    skos:hiddenLabel "the taxi"@en ;
+    skos:hiddenLabel "this cab"@en ;
     skos:hiddenLabel "this taxi"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Passenger> ;
     rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/AutomatedDrivingSystemDedicatedVehicle> .
 cav:RemoteCAV a owl:Class ; rdfs:label "Remote CAV"@en ; skos:definition "A CAV in range, outside the Ego CAV, reachable through a wireless link."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     rdfs:subClassOf cav:CAV ;
+    skos:hiddenLabel "another CAV"@en ;
+    skos:hiddenLabel "the car ahead"@en ;
+    skos:hiddenLabel "the other CAV"@en ;
+    skos:hiddenLabel "the other taxi"@en ;
     skos:scopeNote "'Remote': located outside the Ego CAV and reachable through a wireless communication link"@en .
 cav:VehiclePart a owl:Class ; rdfs:label "Vehicle part"@en ; skos:definition "A part of the vehicle that a passenger or the CAV names: doors, windows, seats, lights, wipers, climate, horn."@en ; dcterms:source <https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.json> ;
+    skos:hiddenLabel "a part of the car"@en ;
+    skos:hiddenLabel "which part of the car"@en ;
     rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/VehiclePart> ;
     skos:scopeNote "Vehicle.Body, Vehicle.Cabin branches: Exterior lights; Light that is part of the Cabin"@en .
 cav:Door a owl:Class ; rdfs:label "Door"@en ; skos:definition "A door of the cabin, open or closed, locked or unlocked, with a child lock; VC68 Article 24 forbids opening a door without danger being excluded."@en ; dcterms:source <https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.json> ;
     rdfs:subClassOf cav:VehiclePart ;
     skos:altLabel "car door"@en ;
     skos:hiddenLabel "close the door"@en ;
+    skos:hiddenLabel "let me in"@en ;
     skos:hiddenLabel "let me out"@en ;
+    skos:hiddenLabel "lock the doors"@en ;
+    skos:hiddenLabel "open my door"@en ;
     skos:hiddenLabel "open the door"@en ;
+    skos:hiddenLabel "open the door for me"@en ;
+    skos:hiddenLabel "the door is closed"@en ;
+    skos:hiddenLabel "the door is open"@en ;
+    skos:hiddenLabel "the door is stuck"@en ;
+    skos:hiddenLabel "the door will not close"@en ;
     skos:hiddenLabel "the door won't open"@en ;
     skos:hiddenLabel "unlock the door"@en ;
+    skos:hiddenLabel "unlock the doors"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#TrafficRule> ;
     skos:scopeNote "Vehicle.Cabin.Door.Row1.PassengerSide.IsOpen / IsLocked / IsChildLockActive: Is item open or closed?"@en .
 cav:Seat a owl:Class ; rdfs:label "Seat"@en ; skos:definition "A seat of the cabin with its position; CAV-TEC Personal Preferences has the preferred seat position."@en ; dcterms:source <https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.json> ;
     rdfs:subClassOf cav:VehiclePart ;
     skos:altLabel "car seat"@en ;
+    skos:hiddenLabel "adjust the seat"@en ;
     skos:hiddenLabel "move the seat"@en ;
+    skos:hiddenLabel "move the seat back"@en ;
+    skos:hiddenLabel "move the seat forward"@en ;
     skos:hiddenLabel "my seat"@en ;
+    skos:hiddenLabel "take a seat"@en ;
+    skos:hiddenLabel "where do I sit"@en ;
+    skos:hiddenLabel "which seat is mine"@en ;
     skos:scopeNote "Vehicle.Cabin.Seat.Row1.PassengerSide.Position: Seat position on vehicle x-axis"@en .
 cav:VehicleLight a owl:Class ; rdfs:label "Vehicle lights"@en ; skos:definition "The exterior lights of the vehicle: driving (high) and passing (low) beams, fog lights, direction indicators, brake lights and hazard lights."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:VehiclePart ;
@@ -729,7 +985,13 @@ cav:VehicleLight a owl:Class ; rdfs:label "Vehicle lights"@en ; skos:definition 
     skos:altLabel "headlight"@en ;
     skos:hiddenLabel "dipped lights"@en ;
     skos:hiddenLabel "full beam"@en ;
+    skos:hiddenLabel "high beam"@en ;
     skos:hiddenLabel "lights on"@en ;
+    skos:hiddenLabel "low beam"@en ;
+    skos:hiddenLabel "switch on the lights"@en ;
+    skos:hiddenLabel "switch the lights off"@en ;
+    skos:hiddenLabel "the headlights"@en ;
+    skos:hiddenLabel "turn off the lights"@en ;
     skos:hiddenLabel "turn on the lights"@en ;
     skos:scopeNote "Articles 32, 33 (VC68-32, VC68-33); VSS Vehicle.Body.Lights: Between nightfall and dawn"@en .
 cav:DirectionIndicator a owl:Class ; rdfs:label "Direction indicator"@en ; skos:definition "The flashing light by which a driver warns before turning or moving laterally."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
@@ -739,20 +1001,36 @@ cav:DirectionIndicator a owl:Class ; rdfs:label "Direction indicator"@en ; skos:
     skos:altLabel "turn indicator"@en ;
     skos:altLabel "turn signal"@en ;
     skos:hiddenLabel "indicate"@en ;
+    skos:hiddenLabel "left indicator"@en ;
+    skos:hiddenLabel "put the indicator on"@en ;
+    skos:hiddenLabel "right indicator"@en ;
     skos:hiddenLabel "signal left"@en ;
     skos:hiddenLabel "signal right"@en ;
+    skos:hiddenLabel "the indicator"@en ;
+    skos:hiddenLabel "turn on the indicator"@en ;
+    skos:hiddenLabel "use your turn signal"@en ;
+    skos:hiddenLabel "you did not indicate"@en ;
     skos:scopeNote "Article 14 (3) (VC68-14-3); VSS Vehicle.Body.Lights.DirectionIndicator.Left.IsSignaling: give clear and sufficient warning"@en .
 cav:HazardLights a owl:Class ; rdfs:label "Hazard warning lights"@en ; skos:definition "All direction indicators flashing together, warning that the vehicle is a hazard; VC68 Article 23 (5) requires a warning when stationary."@en ; dcterms:source <https://github.com/COVESA/vehicle_signal_specification/releases/download/v6.1/vss.json> ;
     rdfs:subClassOf cav:VehicleLight ;
     skos:hiddenLabel "emergency lights"@en ;
     skos:hiddenLabel "flashers"@en ;
+    skos:hiddenLabel "hazard lights"@en ;
     skos:hiddenLabel "hazards"@en ;
+    skos:hiddenLabel "put the hazards on"@en ;
+    skos:hiddenLabel "switch on the hazard lights"@en ;
+    skos:hiddenLabel "turn on the hazards"@en ;
     skos:scopeNote "Vehicle.Body.Lights.Hazard.IsSignaling: Indicates if light is signaling or off"@en .
 cav:Horn a owl:Class ; rdfs:label "Horn"@en ; skos:definition "The audible warning device of the vehicle, used only to avoid an accident or, outside built-up areas, to warn a driver of overtaking."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:VehiclePart ;
     skos:hiddenLabel "beep"@en ;
+    skos:hiddenLabel "blow the horn"@en ;
     skos:hiddenLabel "honk"@en ;
     skos:hiddenLabel "sound the horn"@en ;
+    skos:hiddenLabel "sound your horn"@en ;
+    skos:hiddenLabel "use the horn"@en ;
+    skos:hiddenLabel "who honked"@en ;
+    skos:hiddenLabel "why did you honk"@en ;
     skos:scopeNote "Article 28 (VC68-28); VSS Vehicle.Body.Horn.IsActive: Audible warnings only to avoid an accident"@en .
 cav:Battery a owl:Class ; rdfs:label "Traction battery"@en ; skos:definition "The battery that powers the vehicle, with its remaining capacity (percentage) and the range it allows."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     rdfs:subClassOf cav:VehiclePart ;
@@ -760,6 +1038,15 @@ cav:Battery a owl:Class ; rdfs:label "Traction battery"@en ; skos:definition "Th
     skos:hiddenLabel "battery level"@en ;
     skos:hiddenLabel "charge"@en ;
     skos:hiddenLabel "do we have enough charge"@en ;
+    skos:hiddenLabel "do we need to charge"@en ;
+    skos:hiddenLabel "how far can you go"@en ;
+    skos:hiddenLabel "how much battery is left"@en ;
+    skos:hiddenLabel "how much charge is left"@en ;
+    skos:hiddenLabel "how much range do we have"@en ;
+    skos:hiddenLabel "is the battery low"@en ;
+    skos:hiddenLabel "the charging station"@en ;
+    skos:hiddenLabel "what is the range"@en ;
+    skos:hiddenLabel "where can we charge"@en ;
     skos:hiddenLabel "will the battery last"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Failure> ;
     skos:scopeNote "CAVState.json CAVState.BatteryState; FailureIDs BatteryLow; VSS TractionBattery.StateOfCharge.Displayed: Battery condition"@en .
@@ -773,32 +1060,65 @@ cav:Sensor a owl:Class ; rdfs:label "Environment Sensing Technology"@en ; skos:d
     skos:altLabel "sensing element"@en ;
     skos:altLabel "sensor"@en ;
     skos:altLabel "ultrasound"@en ;
+    skos:hiddenLabel "are your sensors working"@en ;
     skos:hiddenLabel "can you see it"@en ;
+    skos:hiddenLabel "can you see the pedestrian"@en ;
+    skos:hiddenLabel "can your radar see"@en ;
+    skos:hiddenLabel "do you see that"@en ;
     skos:hiddenLabel "how do you see"@en ;
+    skos:hiddenLabel "is the camera dirty"@en ;
+    skos:hiddenLabel "what do your cameras see"@en ;
+    skos:hiddenLabel "what do your sensors see"@en ;
     skos:hiddenLabel "your sensors"@en ;
     skos:scopeNote "'Environment Sensing Technology': Audio, LiDAR, RADAR, Ultrasound, Visual, and Offline Map"@en .
 cav:VehicleState a owl:Class ; rdfs:label "CAV State"@en ; skos:definition "The state of the CAV as its AMS assesses it: battery, brake, motor and wheel responsiveness."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:hiddenLabel "how is the vehicle"@en ;
+    skos:hiddenLabel "is everything working"@en ;
+    skos:hiddenLabel "is the car all right"@en ;
+    skos:hiddenLabel "status report"@en ;
+    skos:hiddenLabel "vehicle status"@en ;
     skos:scopeNote "'CAV - State': A description of the state of the CAV generated by the CAV's AMS"@en .
 cav:Speed a owl:Class ; rdfs:label "Speed"@en ; skos:definition "How fast the vehicle moves, as measured by the speedometer."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     skos:altLabel "velocity"@en ;
+    skos:hiddenLabel "drive more slowly"@en ;
     skos:hiddenLabel "drive slower"@en ;
+    skos:hiddenLabel "faster please"@en ;
+    skos:hiddenLabel "go a bit faster"@en ;
     skos:hiddenLabel "go faster"@en ;
+    skos:hiddenLabel "go slower"@en ;
     skos:hiddenLabel "how fast are we going"@en ;
+    skos:hiddenLabel "how fast are you going"@en ;
     skos:hiddenLabel "slow down"@en ;
+    skos:hiddenLabel "slow down a little"@en ;
+    skos:hiddenLabel "slower please"@en ;
     skos:hiddenLabel "speed up"@en ;
+    skos:hiddenLabel "speed up a little"@en ;
+    skos:hiddenLabel "what is our speed"@en ;
     skos:hiddenLabel "what speed"@en ;
+    skos:hiddenLabel "what speed are we doing"@en ;
+    skos:hiddenLabel "you are going too slowly"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#SpeedLimit> ;
     skos:scopeNote "'Data - Speedometer'; VSS Vehicle.Speed: the speed of a CAV as measured by the sensor"@en .
 cav:Failure a owl:Class ; rdfs:label "Failure"@en ; skos:definition "An equipment failure of the CAV the AMS tells the HCI: battery low or mechanics."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "a warning light is on"@en ;
+    skos:hiddenLabel "did something fail"@en ;
+    skos:hiddenLabel "the car has broken down"@en ;
+    skos:hiddenLabel "there is a fault"@en ;
+    skos:hiddenLabel "there is a problem with the car"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DDTFallback> ;
     skos:scopeNote "FailureIDs.json; AMSHCIMessage AMSMessage.FailureID: Identifier of a CAV equipment failure condition"@en .
 cav:Trip a owl:Class ; rdfs:label "Trip"@en ; skos:definition "A passenger's journey in the CAV from an origin to a destination along a Route, with its stops, arrival and fare."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
     skos:altLabel "journey"@en ;
     skos:altLabel "journeying"@en ;
+    skos:hiddenLabel "how is the trip going"@en ;
     skos:hiddenLabel "how long is the ride"@en ;
+    skos:hiddenLabel "how long is the trip"@en ;
     skos:hiddenLabel "our trip"@en ;
     skos:hiddenLabel "the journey"@en ;
     skos:hiddenLabel "the ride"@en ;
+    skos:hiddenLabel "the trip"@en ;
+    skos:hiddenLabel "the whole journey"@en ;
+    skos:hiddenLabel "this trip"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Destination> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Fare> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Origin> ;
@@ -806,15 +1126,30 @@ cav:Trip a owl:Class ; rdfs:label "Trip"@en ; skos:definition "A passenger's jou
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Stop> ;
     rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/Trip> .
 cav:Origin a owl:Class ; rdfs:label "Origin"@en ; skos:definition "The place where a trip begins."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    skos:hiddenLabel "collect me at"@en ;
     skos:hiddenLabel "from here"@en ;
     skos:hiddenLabel "pick me up"@en ;
+    skos:hiddenLabel "pick me up at"@en ;
     skos:hiddenLabel "pick-up point"@en ;
+    skos:hiddenLabel "start from here"@en ;
+    skos:hiddenLabel "the starting point"@en ;
+    skos:hiddenLabel "where I got in"@en ;
     skos:hiddenLabel "where we started"@en .
 cav:Destination a owl:Class ; rdfs:label "Destination"@en ; skos:definition "The place designated as the end of a trip."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
+    skos:hiddenLabel "I need to go to"@en ;
+    skos:hiddenLabel "I would like to get to"@en ;
+    skos:hiddenLabel "I would like to go to"@en ;
     skos:hiddenLabel "I'm going to"@en ;
+    skos:hiddenLabel "can you take me to"@en ;
+    skos:hiddenLabel "could you take me to"@en ;
     skos:hiddenLabel "drop me at"@en ;
+    skos:hiddenLabel "drop me off at"@en ;
     skos:hiddenLabel "drop-off"@en ;
+    skos:hiddenLabel "please take me to"@en ;
     skos:hiddenLabel "take me to"@en ;
+    skos:hiddenLabel "the destination"@en ;
+    skos:hiddenLabel "what is our destination"@en ;
+    skos:hiddenLabel "where are we going"@en ;
     skos:hiddenLabel "where to"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ArrivalTime> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Distance> .
@@ -822,44 +1157,98 @@ cav:Route a owl:Class ; rdfs:label "Route"@en ; skos:definition "A sequence of W
     skos:altLabel "itinerary"@en ;
     skos:altLabel "path"@en ;
     skos:hiddenLabel "another way"@en ;
+    skos:hiddenLabel "is this the right way"@en ;
+    skos:hiddenLabel "is this the shortest way"@en ;
+    skos:hiddenLabel "the best route"@en ;
+    skos:hiddenLabel "the fastest route"@en ;
+    skos:hiddenLabel "the scenic route"@en ;
+    skos:hiddenLabel "the shortest route"@en ;
     skos:hiddenLabel "the way"@en ;
+    skos:hiddenLabel "what route is this"@en ;
+    skos:hiddenLabel "which route are you taking"@en ;
     skos:hiddenLabel "which way"@en ;
+    skos:hiddenLabel "which way are we going"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Waypoint> ;
     skos:scopeNote "'Route': A Data Type representing a sequence of Waypoints"@en .
 cav:Waypoint a owl:Class ; rdfs:label "Waypoint"@en ; skos:definition "The coordinates of a point on an Offline Map."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
+    skos:hiddenLabel "a place on the way"@en ;
+    skos:hiddenLabel "a point on the route"@en ;
+    skos:hiddenLabel "a stop on the map"@en ;
     skos:scopeNote "'Waypoint': The coordinates of a point on an Offline Map"@en .
 cav:Stop a owl:Class ; rdfs:label "Stop"@en ; skos:definition "An intermediate place where the CAV halts on a trip before its destination (OEWN: a brief stay in the course of a journey)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     skos:altLabel "layover"@en ;
     skos:altLabel "stopover"@en ;
+    skos:hiddenLabel "and then take me to"@en ;
+    skos:hiddenLabel "before we go there"@en ;
     skos:hiddenLabel "drop my friend first"@en ;
+    skos:hiddenLabel "first drop my friend"@en ;
+    skos:hiddenLabel "go via"@en ;
     skos:hiddenLabel "make a stop"@en ;
     skos:hiddenLabel "on the way"@en ;
+    skos:hiddenLabel "pass by"@en ;
+    skos:hiddenLabel "stop by"@en ;
+    skos:hiddenLabel "stop off at"@en ;
     skos:hiddenLabel "stop on the way"@en ;
     skos:hiddenLabel "via"@en ;
+    skos:hiddenLabel "with a stop at"@en ;
+    skos:hiddenLabel "with a stop in"@en ;
     skos:scopeNote "AMSHCIMessage HCIMessage.RequestedRoutes 'List of requested Routes with Stops': List of requested Routes with Stops"@en .
 cav:Arrival a owl:Class ; rdfs:label "Arrival"@en ; skos:definition "The CAV reaching the destination of the Route; the estimated arrival time is known for each Way Point."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "are we at the destination"@en ;
+    skos:hiddenLabel "are we here"@en ;
+    skos:hiddenLabel "did we arrive"@en ;
+    skos:hiddenLabel "is this where we get out"@en ;
+    skos:hiddenLabel "this is it"@en ;
+    skos:hiddenLabel "this is my stop"@en ;
+    skos:hiddenLabel "we are there"@en ;
+    skos:hiddenLabel "we have arrived"@en ;
     skos:scopeNote "AMSHCIMessage RouteStatus 'Arrived'; Route EstimatedArrDepSpaceTime: Arrived: stopped at the Route's destination"@en .
 cav:ArrivalTime a owl:Class ; rdfs:label "Estimated arrival time"@en ; skos:definition "The time the CAV is expected to arrive at a Way Point, and so at the destination."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     skos:altLabel "ETA"@en ;
+    skos:hiddenLabel "I am in a hurry"@en ;
     skos:hiddenLabel "are we nearly there"@en ;
     skos:hiddenLabel "how long"@en ;
+    skos:hiddenLabel "how long until we arrive"@en ;
+    skos:hiddenLabel "how long will it take"@en ;
+    skos:hiddenLabel "how many minutes are left"@en ;
     skos:hiddenLabel "how much longer"@en ;
+    skos:hiddenLabel "how much time is left"@en ;
+    skos:hiddenLabel "how soon will we be there"@en ;
+    skos:hiddenLabel "what is the estimated arrival time"@en ;
+    skos:hiddenLabel "what time do we arrive"@en ;
     skos:hiddenLabel "what time will we arrive"@en ;
     skos:hiddenLabel "when do we get there"@en ;
+    skos:hiddenLabel "when will we arrive"@en ;
     skos:hiddenLabel "will I be late"@en ;
+    skos:hiddenLabel "will we be on time"@en ;
+    skos:hiddenLabel "will we make it"@en ;
     skos:scopeNote "Route.json RouteSegments.EstimatedArrDepSpaceTime: Estimated arrival and departure Space/Time at WayPoint2ID"@en .
 cav:Distance a owl:Class ; rdfs:label "Distance"@en ; skos:definition "The length of the way between two places; for a passenger, how far the destination still is."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
     skos:altLabel "length"@en ;
     skos:hiddenLabel "how far"@en ;
+    skos:hiddenLabel "how far have we gone"@en ;
     skos:hiddenLabel "how far is it"@en ;
+    skos:hiddenLabel "how far is the destination"@en ;
+    skos:hiddenLabel "how far to go"@en ;
     skos:hiddenLabel "how many kilometres"@en ;
-    skos:hiddenLabel "is it far"@en .
+    skos:hiddenLabel "how many kilometres are left"@en ;
+    skos:hiddenLabel "how many miles are left"@en ;
+    skos:hiddenLabel "how much further"@en ;
+    skos:hiddenLabel "is it far"@en ;
+    skos:hiddenLabel "the distance"@en .
 cav:PickUpSetDown a owl:Class ; rdfs:label "Standing (pick up or set down)"@en ; skos:definition "A vehicle is standing when it is stationary for the time needed to pick up or set down persons or to load or unload goods."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:altLabel "pull over"@en ;
     skos:hiddenLabel "drop me here"@en ;
+    skos:hiddenLabel "drop me off here"@en ;
+    skos:hiddenLabel "let me get out here"@en ;
+    skos:hiddenLabel "let me off here"@en ;
     skos:hiddenLabel "let me out here"@en ;
     skos:hiddenLabel "pick up"@en ;
+    skos:hiddenLabel "pick up my friend"@en ;
+    skos:hiddenLabel "pull in over there"@en ;
     skos:hiddenLabel "pull over"@en ;
+    skos:hiddenLabel "set me down here"@en ;
+    skos:hiddenLabel "stop at the corner"@en ;
     skos:hiddenLabel "stop here"@en ;
     skos:hiddenLabel "stop over there"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pavement> ;
@@ -867,56 +1256,122 @@ cav:PickUpSetDown a owl:Class ; rdfs:label "Standing (pick up or set down)"@en ;
     skos:scopeNote "Article 1 (k) (i): stationary for the time needed to pick up or set down persons"@en .
 cav:Parking a owl:Class ; rdfs:label "Parking"@en ; skos:definition "A vehicle is parked when it is stationary beyond the time needed to pick up or set down persons or goods."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:hiddenLabel "park"@en ;
+    skos:hiddenLabel "park and wait"@en ;
+    skos:hiddenLabel "park over there"@en ;
     skos:hiddenLabel "park the car"@en ;
+    skos:hiddenLabel "please park"@en ;
     skos:hiddenLabel "wait here"@en ;
     skos:scopeNote "Article 1 (k) (ii): stationary for any reason other than"@en .
 cav:RouteCommand a owl:Class ; rdfs:label "Route Command"@en ; skos:definition "A command of the HCI to the AMS on the current Route: Execute, Suspend, Resume, Change, Stop."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "give you a command"@en ;
+    skos:hiddenLabel "give you an order"@en ;
+    skos:hiddenLabel "what can I ask you"@en ;
+    skos:hiddenLabel "what can I tell you to do"@en ;
+    skos:hiddenLabel "what commands do you understand"@en ;
     skos:scopeNote "RouteCommandIDs.json: Command to apply to the current Route"@en .
 cav:RouteStatus a owl:Class ; rdfs:label "Route Status"@en ; skos:definition "The state of the Route the CAV drives: Executing, Suspended, Stopped, Arrived."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "are we moving"@en ;
+    skos:hiddenLabel "are we waiting"@en ;
+    skos:hiddenLabel "are you driving"@en ;
+    skos:hiddenLabel "what are you doing"@en ;
+    skos:hiddenLabel "what is happening"@en ;
+    skos:hiddenLabel "what is the status of the trip"@en ;
     skos:scopeNote "AMSHCIMessage AMSMessage.RouteStatus: State of the Route the CAV was commanded to drive"@en .
 cav:TrafficJam a owl:Class ; rdfs:label "Traffic jam"@en ; skos:definition "A queue of slow or stopped traffic, with its length, severity and the delay it causes."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     skos:altLabel "congestion"@en ;
     skos:altLabel "snarl-up"@en ;
+    skos:hiddenLabel "avoid the traffic"@en ;
+    skos:hiddenLabel "bumper to bumper"@en ;
     skos:hiddenLabel "delay"@en ;
+    skos:hiddenLabel "heavy traffic"@en ;
+    skos:hiddenLabel "how long is the queue"@en ;
+    skos:hiddenLabel "is there a traffic jam"@en ;
+    skos:hiddenLabel "is there congestion ahead"@en ;
     skos:hiddenLabel "is there traffic"@en ;
     skos:hiddenLabel "jam"@en ;
+    skos:hiddenLabel "stuck in traffic"@en ;
+    skos:hiddenLabel "the queue"@en ;
+    skos:hiddenLabel "the road is jammed"@en ;
+    skos:hiddenLabel "there is a traffic jam"@en ;
     skos:hiddenLabel "traffic"@en ;
+    skos:hiddenLabel "we are stuck in traffic"@en ;
     skos:hiddenLabel "why are we stuck"@en ;
+    skos:hiddenLabel "why is it so slow"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ArrivalTime> ;
     skos:scopeNote "RoadState.json TrafficJam (Length, Severity, EstimatedDelay): EstimatedDelay"@en .
 cav:Detour a owl:Class ; rdfs:label "Detour"@en ; skos:definition "A different way taken because the planned one is blocked or slow."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     skos:altLabel "roundabout way"@en ;
+    skos:hiddenLabel "a quicker way"@en ;
     skos:hiddenLabel "a shortcut"@en ;
     skos:hiddenLabel "another way"@en ;
     skos:hiddenLabel "avoid"@en ;
+    skos:hiddenLabel "avoid that road"@en ;
+    skos:hiddenLabel "avoid the jam"@en ;
     skos:hiddenLabel "diversion"@en ;
+    skos:hiddenLabel "find another way round"@en ;
+    skos:hiddenLabel "go around it"@en ;
     skos:hiddenLabel "go round it"@en ;
+    skos:hiddenLabel "is there a detour"@en ;
+    skos:hiddenLabel "is there a shortcut"@en ;
+    skos:hiddenLabel "is there a way around"@en ;
+    skos:hiddenLabel "take a detour"@en ;
+    skos:hiddenLabel "take the shortcut"@en ;
+    skos:hiddenLabel "use a diversion"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Route> ;
     skos:scopeNote "RoadState.json Hazard.RecommendedAction 'reroute'; RouteCommandIDs Change: reroute"@en .
 cav:RoadUserRole a owl:Class ; rdfs:label "Road user"@en ; skos:definition "Anyone using a road: drivers, passengers, pedestrians, cyclists and the persons who guide animals."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:hiddenLabel "other cars"@en ;
+    skos:hiddenLabel "other road users"@en ;
     skos:hiddenLabel "people on the road"@en ;
+    skos:hiddenLabel "road users"@en ;
+    skos:hiddenLabel "the people around us"@en ;
+    skos:hiddenLabel "who is on the road"@en ;
     skos:scopeNote "Chapter II, Article 7 (VC68-7-1): Road-users shall avoid any behaviour likely to endanger"@en .
 cav:Driver a owl:Class ; rdfs:label "Driver"@en ; skos:definition "Any person who drives a vehicle (including a cycle) or guides animals on a road; the requirement of a driver is deemed satisfied by a compliant automated driving system (Article 34 bis)."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:RoadUserRole ;
     skos:hiddenLabel "is anyone driving"@en ;
+    skos:hiddenLabel "is the car driving itself"@en ;
+    skos:hiddenLabel "is there a driver"@en ;
     skos:hiddenLabel "no driver"@en ;
+    skos:hiddenLabel "nobody is driving"@en ;
+    skos:hiddenLabel "there is no driver"@en ;
+    skos:hiddenLabel "where is the driver"@en ;
     skos:hiddenLabel "who is driving"@en ;
+    skos:hiddenLabel "who is driving the car"@en ;
+    skos:hiddenLabel "who is in control"@en ;
+    skos:hiddenLabel "who is steering"@en ;
+    skos:hiddenLabel "who is the driver"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ADS> ;
     rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/HumanDriver> ;
     skos:scopeNote "Article 1 (v); Article 34 bis: any person who drives a motor vehicle or other vehicle"@en .
 cav:Passenger a owl:Class ; rdfs:label "Passenger"@en ; skos:definition "A traveller riding in a vehicle who is not operating it (OEWN)."@en ; dcterms:source <https://github.com/globalwordnet/english-wordnet/releases/download/2024-edition/english-wordnet-2024.xml.gz> ;
     rdfs:subClassOf cav:RoadUserRole ;
     skos:altLabel "rider"@en ;
+    skos:hiddenLabel "I have a child with me"@en ;
+    skos:hiddenLabel "a second passenger"@en ;
     skos:hiddenLabel "my friend"@en ;
+    skos:hiddenLabel "my friend is with me"@en ;
+    skos:hiddenLabel "the passenger"@en ;
+    skos:hiddenLabel "there are three of us"@en ;
+    skos:hiddenLabel "there are two of us"@en ;
     rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/Passenger> .
 cav:Pedestrian a owl:Class ; rdfs:label "Pedestrian"@en ; skos:definition "A person going on foot (OEWN), using pavements or verges and crossing at crossings."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:RoadUserRole ;
     skos:altLabel "walker"@en ;
+    skos:hiddenLabel "a child crossing"@en ;
+    skos:hiddenLabel "a child on the road"@en ;
     skos:hiddenLabel "a man walking"@en ;
+    skos:hiddenLabel "a pedestrian"@en ;
+    skos:hiddenLabel "a person is crossing"@en ;
+    skos:hiddenLabel "a person on the road"@en ;
+    skos:hiddenLabel "pedestrians"@en ;
     skos:hiddenLabel "people"@en ;
+    skos:hiddenLabel "somebody on the road"@en ;
     skos:hiddenLabel "someone crossing"@en ;
+    skos:hiddenLabel "someone is walking"@en ;
     skos:hiddenLabel "that person"@en ;
+    skos:hiddenLabel "there is a person ahead"@en ;
+    skos:hiddenLabel "watch out for the people"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Pavement> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#PedestrianCrossing> ;
     skos:scopeNote "Article 20 (VC68-20-2, VC68-20-6): Pedestrians use pavements or verges"@en .
@@ -925,75 +1380,156 @@ cav:Cyclist a owl:Class ; rdfs:label "Cyclist"@en ; skos:definition "A person ri
     skos:altLabel "bicycler"@en ;
     skos:altLabel "bicyclist"@en ;
     skos:altLabel "biker"@en ;
+    skos:hiddenLabel "a bicycle ahead"@en ;
     skos:hiddenLabel "a bike"@en ;
+    skos:hiddenLabel "a cyclist"@en ;
+    skos:hiddenLabel "a cyclist is coming"@en ;
+    skos:hiddenLabel "a person on a bike"@en ;
     skos:hiddenLabel "bicycle"@en ;
+    skos:hiddenLabel "cyclists"@en ;
+    skos:hiddenLabel "give the cyclist room"@en ;
+    skos:hiddenLabel "someone on a bicycle"@en ;
     skos:hiddenLabel "the cyclist"@en ;
+    skos:hiddenLabel "watch the cyclist"@en ;
     skos:scopeNote "Article 1 (l); Article 27 (VC68-27): propelled solely by the muscular energy of the persons on that vehicle"@en .
 cav:Motorcyclist a owl:Class ; rdfs:label "Motor cyclist"@en ; skos:definition "A person riding a motor cycle."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:RoadUserRole ;
     skos:altLabel "motorcyclist"@en ;
+    skos:hiddenLabel "a biker"@en ;
+    skos:hiddenLabel "a motorbike ahead"@en ;
+    skos:hiddenLabel "a motorcycle"@en ;
+    skos:hiddenLabel "a motorcyclist"@en ;
+    skos:hiddenLabel "a person on a scooter"@en ;
+    skos:hiddenLabel "a scooter ahead"@en ;
     skos:hiddenLabel "motorbike"@en ;
     skos:hiddenLabel "scooter"@en ;
+    skos:hiddenLabel "someone on a motorbike"@en ;
     skos:scopeNote "Article 1 (n); Article 27: any two-wheeled vehicle, with or without a side-car, which is equipped with a propelling engine"@en .
 cav:PriorityVehicle a owl:Class ; rdfs:label "Priority vehicle"@en ; skos:definition "A vehicle with special luminous and audible warnings (ambulance, police, fire service) to which other road users make room."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     rdfs:subClassOf cav:RoadUserRole ;
     skos:altLabel "ambulance"@en ;
+    skos:hiddenLabel "I hear a siren"@en ;
+    skos:hiddenLabel "a fire engine is coming"@en ;
+    skos:hiddenLabel "a police car behind us"@en ;
+    skos:hiddenLabel "a vehicle with flashing lights"@en ;
     skos:hiddenLabel "ambulance"@en ;
+    skos:hiddenLabel "an ambulance is coming"@en ;
+    skos:hiddenLabel "an emergency vehicle behind"@en ;
     skos:hiddenLabel "emergency vehicle"@en ;
     skos:hiddenLabel "fire engine"@en ;
+    skos:hiddenLabel "let the ambulance pass"@en ;
     skos:hiddenLabel "police car"@en ;
+    skos:hiddenLabel "pull over for the ambulance"@en ;
     skos:hiddenLabel "siren"@en ;
+    skos:hiddenLabel "the ambulance"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#GiveWay> ;
     skos:scopeNote "Article 34 (1) (VC68-34-1); AMSAlertMessageIDs Ambulance, Authority: special luminous and audible warnings"@en .
 cav:Weather a owl:Class ; rdfs:label "Weather"@en ; skos:definition "Temperature, humidity, air pressure, ice, wind and water in its various states, as the CAV measures them."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
     skos:altLabel "atmospheric condition"@en ;
     skos:altLabel "weather condition"@en ;
+    skos:hiddenLabel "bad weather"@en ;
+    skos:hiddenLabel "good weather"@en ;
     skos:hiddenLabel "how cold is it outside"@en ;
+    skos:hiddenLabel "how is the weather"@en ;
+    skos:hiddenLabel "is it going to rain"@en ;
+    skos:hiddenLabel "is it going to snow"@en ;
     skos:hiddenLabel "is it raining"@en ;
+    skos:hiddenLabel "is the weather bad"@en ;
+    skos:hiddenLabel "is the weather ok for driving"@en ;
     skos:hiddenLabel "outside temperature"@en ;
+    skos:hiddenLabel "what is the forecast"@en ;
+    skos:hiddenLabel "what is the weather like"@en ;
     skos:hiddenLabel "what's the weather"@en ;
+    skos:hiddenLabel "will it rain"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ODD> ;
     skos:scopeNote "'Data - Weather': Temperature, Humidity, Air Pressure, Ice conditions, Wind conditions"@en .
 cav:Rain a owl:Class ; rdfs:label "Rain"@en ; skos:definition "Water falling in drops from vapor condensed in the atmosphere (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     rdfs:subClassOf cav:Weather ;
     skos:altLabel "rainfall"@en ;
+    skos:hiddenLabel "a shower"@en ;
     skos:hiddenLabel "downpour"@en ;
+    skos:hiddenLabel "heavy rain"@en ;
+    skos:hiddenLabel "is it raining hard"@en ;
+    skos:hiddenLabel "it is pouring"@en ;
+    skos:hiddenLabel "it is raining"@en ;
+    skos:hiddenLabel "light rain"@en ;
     skos:hiddenLabel "raining"@en ;
+    skos:hiddenLabel "the rain"@en ;
     skos:hiddenLabel "wet"@en ;
+    skos:hiddenLabel "wet weather"@en ;
+    skos:hiddenLabel "will it stop raining"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Grip> ;
     skos:scopeNote "WeatherData.json WeatherData.Rain: Rain"@en .
 cav:Snow a owl:Class ; rdfs:label "Snow"@en ; skos:definition "Precipitation falling from clouds in the form of ice crystals (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     rdfs:subClassOf cav:Weather ;
     skos:altLabel "snowfall"@en ;
+    skos:hiddenLabel "a blizzard"@en ;
+    skos:hiddenLabel "a snowstorm"@en ;
+    skos:hiddenLabel "heavy snow"@en ;
+    skos:hiddenLabel "is it snowing"@en ;
+    skos:hiddenLabel "it is snowing"@en ;
+    skos:hiddenLabel "snow on the road"@en ;
+    skos:hiddenLabel "snow tyres"@en ;
+    skos:hiddenLabel "snowfall"@en ;
     skos:hiddenLabel "snowing"@en ;
     skos:hiddenLabel "snowy"@en ;
+    skos:hiddenLabel "the snow"@en ;
     skos:scopeNote "WeatherData.json WeatherData.Snow: Snow"@en .
 cav:Fog a owl:Class ; rdfs:label "Fog"@en ; skos:definition "Droplets of water vapor suspended in the air near the ground (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     rdfs:subClassOf cav:Weather ;
     skos:hiddenLabel "can't see"@en ;
     skos:hiddenLabel "foggy"@en ;
+    skos:hiddenLabel "hazy"@en ;
+    skos:hiddenLabel "is it foggy"@en ;
     skos:hiddenLabel "mist"@en ;
+    skos:hiddenLabel "misty"@en ;
+    skos:hiddenLabel "the fog"@en ;
+    skos:hiddenLabel "there is fog"@en ;
+    skos:hiddenLabel "thick fog"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Visibility> ;
     skos:scopeNote "WeatherData.json WeatherData.Fog: Fog"@en .
 cav:Ice a owl:Class ; rdfs:label "Ice"@en ; skos:definition "Water frozen in the solid state (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     rdfs:subClassOf cav:Weather ;
     skos:altLabel "water ice"@en ;
+    skos:hiddenLabel "a frost"@en ;
+    skos:hiddenLabel "below zero"@en ;
     skos:hiddenLabel "black ice"@en ;
+    skos:hiddenLabel "freezing rain"@en ;
     skos:hiddenLabel "frozen road"@en ;
+    skos:hiddenLabel "ice on the road"@en ;
     skos:hiddenLabel "icy"@en ;
+    skos:hiddenLabel "is the road frozen"@en ;
+    skos:hiddenLabel "is the road icy"@en ;
+    skos:hiddenLabel "is there ice on the road"@en ;
+    skos:hiddenLabel "it is freezing"@en ;
+    skos:hiddenLabel "sleet"@en ;
+    skos:hiddenLabel "the road is icy"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#Grip> ;
     skos:scopeNote "WeatherData.json WeatherData.Ice: Ice"@en .
 cav:Wind a owl:Class ; rdfs:label "Wind"@en ; skos:definition "Air moving (sometimes with considerable force) from an area of high pressure to an area of low pressure (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     rdfs:subClassOf cav:Weather ;
     skos:altLabel "air current"@en ;
     skos:altLabel "current of air"@en ;
+    skos:hiddenLabel "a gale"@en ;
+    skos:hiddenLabel "a gust of wind"@en ;
+    skos:hiddenLabel "a side wind"@en ;
+    skos:hiddenLabel "a storm is coming"@en ;
+    skos:hiddenLabel "a strong wind"@en ;
+    skos:hiddenLabel "crosswind"@en ;
     skos:hiddenLabel "gust"@en ;
+    skos:hiddenLabel "is it very windy"@en ;
+    skos:hiddenLabel "it is windy"@en ;
     skos:hiddenLabel "storm"@en ;
+    skos:hiddenLabel "strong wind"@en ;
+    skos:hiddenLabel "the wind is strong"@en ;
     skos:hiddenLabel "windy"@en ;
     skos:scopeNote "WeatherData.json WeatherData.WindConditions: WindConditions"@en .
 cav:Hail a owl:Class ; rdfs:label "Hail"@en ; skos:definition "Precipitation of ice pellets when there are strong rising air currents (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     rdfs:subClassOf cav:Weather ;
+    skos:hiddenLabel "a hailstorm"@en ;
     skos:hiddenLabel "hailing"@en ;
+    skos:hiddenLabel "hailstones"@en ;
+    skos:hiddenLabel "it is hailing"@en ;
     skos:scopeNote "WeatherData.json WeatherData.Hail: Hail"@en .
 cav:OutsideTemperature a owl:Class ; rdfs:label "Air temperature"@en ; skos:definition "The degree of hotness or coldness of a body or environment (corresponding to its molecular activity) (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     rdfs:subClassOf cav:Weather ;
@@ -1001,15 +1537,37 @@ cav:OutsideTemperature a owl:Class ; rdfs:label "Air temperature"@en ; skos:defi
     skos:hiddenLabel "cold outside"@en ;
     skos:hiddenLabel "degrees"@en ;
     skos:hiddenLabel "hot outside"@en ;
+    skos:hiddenLabel "how cold is it"@en ;
+    skos:hiddenLabel "how hot is it outside"@en ;
+    skos:hiddenLabel "how many degrees"@en ;
+    skos:hiddenLabel "how warm is it outside"@en ;
+    skos:hiddenLabel "is it freezing outside"@en ;
+    skos:hiddenLabel "it is cold outside"@en ;
+    skos:hiddenLabel "it is hot outside"@en ;
+    skos:hiddenLabel "what is the temperature"@en ;
+    skos:hiddenLabel "what is the temperature outside"@en ;
     skos:scopeNote "WeatherData.json WeatherData.Temperature: Temperature"@en .
 cav:Illumination a owl:Class ; rdfs:label "Illumination"@en ; skos:definition "The light in which the CAV drives: day, night (between nightfall and dawn), dusk, low sun, artificial lighting; lights are used at night and when visibility is inadequate."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:altLabel "darkness"@en ;
     skos:altLabel "daylight"@en ;
     skos:altLabel "night"@en ;
+    skos:hiddenLabel "at dawn"@en ;
+    skos:hiddenLabel "at dusk"@en ;
     skos:hiddenLabel "at night"@en ;
+    skos:hiddenLabel "at sunset"@en ;
+    skos:hiddenLabel "dazzled by the sun"@en ;
+    skos:hiddenLabel "glare"@en ;
+    skos:hiddenLabel "is it dark"@en ;
+    skos:hiddenLabel "is it daytime"@en ;
     skos:hiddenLabel "is it light"@en ;
+    skos:hiddenLabel "is it night"@en ;
+    skos:hiddenLabel "it is dark outside"@en ;
+    skos:hiddenLabel "it is getting dark"@en ;
+    skos:hiddenLabel "it is night"@en ;
     skos:hiddenLabel "it's dark"@en ;
     skos:hiddenLabel "sun in the eyes"@en ;
+    skos:hiddenLabel "the sun is in my eyes"@en ;
+    skos:hiddenLabel "the sun is low"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ODD> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#VehicleLight> ;
     rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/Daylight> ;
@@ -1017,32 +1575,78 @@ cav:Illumination a owl:Class ; rdfs:label "Illumination"@en ; skos:definition "T
     skos:scopeNote "Article 32 (VC68-32); ISO 34503 / PAS 1883 environmental conditions: illumination: Between nightfall and dawn, and when visibility is inadequate"@en .
 cav:Visibility a owl:Class ; rdfs:label "Visibility"@en ; skos:definition "How far one can see; inadequate in fog, snowfall or heavy rain."@en ; dcterms:source <https://treaties.un.org/doc/Treaties/1977/05/19770524%2000-13%20AM/Ch_XI_B_19.pdf> ;
     skos:altLabel "visibleness"@en ;
+    skos:hiddenLabel "bad visibility"@en ;
     skos:hiddenLabel "can you see"@en ;
+    skos:hiddenLabel "can you see ahead"@en ;
+    skos:hiddenLabel "can you see the road"@en ;
+    skos:hiddenLabel "good visibility"@en ;
+    skos:hiddenLabel "how far can you see"@en ;
+    skos:hiddenLabel "how good is the visibility"@en ;
+    skos:hiddenLabel "is visibility good"@en ;
+    skos:hiddenLabel "limited visibility"@en ;
     skos:hiddenLabel "poor visibility"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#VehicleLight> ;
     skos:scopeNote "Article 32 (VC68-32); WeatherData Fog 'Fog density / visibility': when visibility is inadequate"@en .
 cav:RoadSurfaceCondition a owl:Class ; rdfs:label "Road surface condition"@en ; skos:definition "The state of the road surface: wetness, snow depth, ice, oil, and the friction it gives."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "dry road"@en ;
+    skos:hiddenLabel "how is the road surface"@en ;
     skos:hiddenLabel "is it safe"@en ;
+    skos:hiddenLabel "is it safe to drive on this road"@en ;
+    skos:hiddenLabel "is it slippery"@en ;
+    skos:hiddenLabel "is the road dry"@en ;
+    skos:hiddenLabel "is the road in good condition"@en ;
+    skos:hiddenLabel "is the road slippery"@en ;
     skos:hiddenLabel "is the road wet"@en ;
+    skos:hiddenLabel "is the surface wet"@en ;
     skos:hiddenLabel "slippery"@en ;
+    skos:hiddenLabel "the road is slippery"@en ;
+    skos:hiddenLabel "the road surface"@en ;
+    skos:hiddenLabel "wet road"@en ;
     skos:scopeNote "RoadState.json SurfaceCondition: WetnessLevel, SnowDepth, IcePresence, FrictionCoefficientEstimate"@en .
 cav:Grip a owl:Class ; rdfs:label "Grip"@en ; skos:definition "The friction between tyres and road, estimated as a coefficient."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     rdfs:subClassOf cav:RoadSurfaceCondition ;
     skos:altLabel "adhesive friction"@en ;
     skos:altLabel "friction"@en ;
     skos:altLabel "traction"@en ;
+    skos:hiddenLabel "aquaplaning"@en ;
+    skos:hiddenLabel "are we sliding"@en ;
+    skos:hiddenLabel "do you have grip"@en ;
+    skos:hiddenLabel "do you have traction"@en ;
+    skos:hiddenLabel "how is the grip"@en ;
+    skos:hiddenLabel "hydroplaning"@en ;
+    skos:hiddenLabel "is there enough grip"@en ;
+    skos:hiddenLabel "loss of grip"@en ;
     skos:hiddenLabel "skid"@en ;
     skos:hiddenLabel "skidding"@en ;
     skos:hiddenLabel "slipping"@en ;
+    skos:hiddenLabel "the car is sliding"@en ;
+    skos:hiddenLabel "the car is slipping"@en ;
+    skos:hiddenLabel "the tyres are slipping"@en ;
+    skos:hiddenLabel "the wheels are spinning"@en ;
+    skos:hiddenLabel "we are sliding"@en ;
     skos:scopeNote "RoadState.json SurfaceCondition.FrictionCoefficientEstimate; VehicleResponseVocabulary Surface.Friction: FrictionCoefficientEstimate"@en .
 cav:Hazard a owl:Class ; rdfs:label "Hazard"@en ; skos:definition "Something on the road that endangers driving: pothole, debris, animal, fallen tree, flooding, obstruction, ice patch."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     skos:altLabel "endangerment"@en ;
     skos:altLabel "jeopardy"@en ;
     skos:altLabel "peril"@en ;
     skos:altLabel "risk"@en ;
+    skos:hiddenLabel "a dangerous situation"@en ;
+    skos:hiddenLabel "an object on the road"@en ;
+    skos:hiddenLabel "avoid that"@en ;
+    skos:hiddenLabel "be careful"@en ;
+    skos:hiddenLabel "careful there"@en ;
     skos:hiddenLabel "danger"@en ;
+    skos:hiddenLabel "go around that"@en ;
+    skos:hiddenLabel "is it dangerous"@en ;
+    skos:hiddenLabel "is there danger ahead"@en ;
+    skos:hiddenLabel "look out"@en ;
     skos:hiddenLabel "obstacle"@en ;
+    skos:hiddenLabel "something ahead"@en ;
     skos:hiddenLabel "something in the road"@en ;
+    skos:hiddenLabel "there is an obstacle"@en ;
+    skos:hiddenLabel "there is something on the road"@en ;
+    skos:hiddenLabel "watch out"@en ;
+    skos:hiddenLabel "what is that ahead"@en ;
     skos:hiddenLabel "what's that on the road"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ArrivalTime> ;
     skos:scopeNote "RoadState.json Hazard.HazardType: pothole/debris/animal/fallen_tree/flooding/obstruction/ice_patch"@en .
@@ -1050,26 +1654,59 @@ cav:ADS a owl:Class ; rdfs:label "Automated driving system"@en ; skos:definition
     skos:altLabel "ADS"@en ;
     skos:altLabel "autopilot"@en ;
     skos:altLabel "self-driving system"@en ;
+    skos:hiddenLabel "are you in self-driving mode"@en ;
     skos:hiddenLabel "autonomous"@en ;
+    skos:hiddenLabel "is the autopilot on"@en ;
+    skos:hiddenLabel "is the system driving"@en ;
     skos:hiddenLabel "self-driving"@en ;
+    skos:hiddenLabel "switch to autopilot"@en ;
+    skos:hiddenLabel "the automated system"@en ;
+    skos:hiddenLabel "the autopilot"@en ;
+    skos:hiddenLabel "the car is driving itself"@en ;
     skos:hiddenLabel "the computer drives"@en ;
+    skos:hiddenLabel "turn on the autopilot"@en ;
+    skos:hiddenLabel "who is driving now"@en ;
     skos:hiddenLabel "who's driving"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#DrivingAutomationLevel> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#ODD> ;
     rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/AutomatedDrivingSystem> ;
     skos:scopeNote "Article 34 bis (ECE/TRANS/WP.1/2020/1/Rev.1); J3016 ADS (levels 3-5): while the vehicle is using an automated driving system"@en .
 cav:DDT a owl:Class ; rdfs:label "Dynamic driving task"@en ; skos:definition "All the real-time operational and tactical functions of driving (steering, speed, monitoring and responding to objects and events), excluding trip planning."@en ; dcterms:source <https://www.sae.org/standards/content/j3016_202104/> ;
-    skos:altLabel "DDT"@en .
+    skos:altLabel "DDT"@en ;
+    skos:hiddenLabel "the driving task"@en ;
+    skos:hiddenLabel "who does the driving"@en ;
+    skos:hiddenLabel "who is doing the driving"@en ;
+    skos:hiddenLabel "who is responsible for driving"@en ;
+    skos:hiddenLabel "who watches the road"@en .
 cav:DDTFallback a owl:Class ; rdfs:label "Fallback"@en ; skos:definition "The response, by the system or a user, to a system failure or to leaving the ODD, that ends in a minimal risk condition."@en ; dcterms:source <https://www.sae.org/standards/content/j3016_202104/> ;
+    skos:hiddenLabel "do I have to take over"@en ;
     skos:hiddenLabel "emergency"@en ;
+    skos:hiddenLabel "what do you do in an emergency"@en ;
+    skos:hiddenLabel "what happens if something fails"@en ;
+    skos:hiddenLabel "what happens if you fail"@en ;
     skos:hiddenLabel "what if something goes wrong"@en ;
+    skos:hiddenLabel "what if the battery runs out"@en ;
+    skos:hiddenLabel "what if the sensors fail"@en ;
+    skos:hiddenLabel "what if the system fails"@en ;
     skos:hiddenLabel "what if you break down"@en ;
+    skos:hiddenLabel "what if you cannot continue"@en ;
+    skos:hiddenLabel "who takes over"@en ;
+    skos:hiddenLabel "will you ask me to drive"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#MinimalRiskCondition> ;
     rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/DynamicDrivingTaskFallback> .
 cav:MinimalRiskCondition a owl:Class ; rdfs:label "Minimal risk condition"@en ; skos:definition "A stable, stopped condition the vehicle is brought to, to reduce the risk of a crash when a trip cannot go on."@en ; dcterms:source <https://www.sae.org/standards/content/j3016_202104/> ;
+    skos:hiddenLabel "is it safe to stop here"@en ;
+    skos:hiddenLabel "pull over safely"@en ;
     skos:hiddenLabel "safe stop"@en ;
+    skos:hiddenLabel "stop in a safe place"@en ;
+    skos:hiddenLabel "stop safely"@en ;
     skos:hiddenLabel "stopped safely"@en ;
+    skos:hiddenLabel "why are we stopped"@en ;
+    skos:hiddenLabel "why are we waiting"@en ;
     skos:hiddenLabel "why did we stop"@en ;
+    skos:hiddenLabel "why did you pull over"@en ;
+    skos:hiddenLabel "why did you stop"@en ;
+    skos:hiddenLabel "why have we stopped"@en ;
     rdfs:seeAlso <https://spec.edmcouncil.org/auto/ontology/AV/VehicleAutomationLevels/MinimalRiskCondition> .
 
 cav:hasSubsystem a owl:ObjectProperty ; rdfs:label "has Subsystem"@en ; skos:definition "A CAV is made of its Subsystems: HCI, ESS, AMS and MAS."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/definitions/> ;
@@ -1317,17 +1954,30 @@ cav:WheelStateEmergencyoverride a owl:NamedIndividual, cav:WheelStates ; rdfs:la
     rdfs:seeAlso <https://services.mpai.community/schemas/CAV2/V2.0/data/WheelStates.json> .
 cav:EntitlementCAVAlertAmbulance a owl:NamedIndividual, ptf:Entitlement ; rdfs:label "CAV-ALERT-AMBULANCE"@en ; skos:notation "CAV-ALERT-AMBULANCE" ; skos:definition "The Entitlement to send an AMS Alert with the value Ambulance, with a Priority Request."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> .
 cav:EntitlementCAVAlertPolice a owl:NamedIndividual, ptf:Entitlement ; rdfs:label "CAV-ALERT-POLICE"@en ; skos:notation "CAV-ALERT-POLICE" ; skos:definition "The Entitlement to send an AMS Alert with the value Police, with a Priority Request."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> .
+cav:EntitlementCAVAlertAuthority a owl:NamedIndividual, ptf:Entitlement ; rdfs:label "CAV-ALERT-AUTHORITY"@en ; skos:notation "CAV-ALERT-AUTHORITY" ; skos:definition "The Entitlement to send an AMS Alert with the value Authority."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> .
+cav:EntitlementCAVAlertHealth a owl:NamedIndividual, ptf:Entitlement ; rdfs:label "CAV-ALERT-HEALTH"@en ; skos:notation "CAV-ALERT-HEALTH" ; skos:definition "The Entitlement to send an AMS Alert with the value Health."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> .
+cav:EntitlementCAVAlertEvacuation a owl:NamedIndividual, ptf:Entitlement ; rdfs:label "CAV-ALERT-EVACUATION"@en ; skos:notation "CAV-ALERT-EVACUATION" ; skos:definition "The Entitlement to send an AMS Alert with the value Evacuation."@en ; dcterms:source <https://mpai.community/standards/mpai-cav/tec/v2-0/data-types/ams-alert-message-ids/> .
 cav:LightRed a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Red"@en ; skos:notation "Red" ; skos:definition "The red aspect of a traffic light signal; its effect on the driver: Stop."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     skos:altLabel "red light"@en ;
+    skos:hiddenLabel "it turned red"@en ;
     skos:hiddenLabel "it's red"@en ;
     skos:hiddenLabel "red light"@en ;
+    skos:hiddenLabel "red traffic light"@en ;
     skos:hiddenLabel "stop at the red"@en ;
+    skos:hiddenLabel "stop at the red light"@en ;
+    skos:hiddenLabel "the light is red"@en ;
+    skos:hiddenLabel "you ran the red light"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#StopLine> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_Stop> ;
     skos:scopeNote "'Lights' sign Lights-Red; effect Stop (VC68-5-2): Red"@en .
 cav:LightAmber a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Amber"@en ; skos:notation "Amber" ; skos:definition "The amber aspect of a traffic light signal; its effect on the driver: StopUnlessUnsafe."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     skos:hiddenLabel "amber light"@en ;
+    skos:hiddenLabel "it turned amber"@en ;
+    skos:hiddenLabel "it's orange"@en ;
+    skos:hiddenLabel "it's yellow"@en ;
     skos:hiddenLabel "orange light"@en ;
+    skos:hiddenLabel "the light is amber"@en ;
+    skos:hiddenLabel "the light is yellow"@en ;
     skos:hiddenLabel "yellow light"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_StopUnlessUnsafe> ;
     skos:scopeNote "'Lights' sign Lights-Amber; effect StopUnlessUnsafe (VC68-5-2): Amber"@en .
@@ -1336,61 +1986,166 @@ cav:LightGreen a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Green"
     skos:altLabel "green light"@en ;
     skos:hiddenLabel "go on green"@en ;
     skos:hiddenLabel "green light"@en ;
+    skos:hiddenLabel "it turned green"@en ;
     skos:hiddenLabel "it's green"@en ;
+    skos:hiddenLabel "the light is green"@en ;
+    skos:hiddenLabel "wait for the green"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_Proceed> ;
     skos:scopeNote "'Lights' sign Lights-Green; effect Proceed (VC68-5-2): Green"@en .
 cav:LightAmberFlashing a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Amber flashing"@en ; skos:notation "Amber flashing" ; skos:definition "The amber flashing aspect of a traffic light signal; its effect on the driver: ProceedWithCaution."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     skos:hiddenLabel "blinking amber"@en ;
+    skos:hiddenLabel "flashing amber light"@en ;
     skos:hiddenLabel "flashing yellow"@en ;
+    skos:hiddenLabel "the amber is flashing"@en ;
+    skos:hiddenLabel "the yellow light is blinking"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_ProceedWithCaution> ;
     skos:scopeNote "'Lights' sign Lights-Amber-Flashing-Light-Or-Two-Amber-Lights-Flashing-Alternately; effect ProceedWithCaution (VC68-5-2): Amber flashing"@en .
 cav:LightArrow a owl:NamedIndividual, cav:TrafficLightState ; rdfs:label "Arrow"@en ; skos:notation "Arrow" ; skos:definition "The arrow aspect of a traffic light signal; its effect on the driver: ProceedInDirection."@en ; dcterms:source "Convention on Road Signs and Signals, Vienna, 8 November 1968 - the signs by category (from M2430)"@en ;
     skos:hiddenLabel "filter arrow"@en ;
     skos:hiddenLabel "green arrow"@en ;
+    skos:hiddenLabel "green arrow light"@en ;
+    skos:hiddenLabel "the arrow for turning"@en ;
+    skos:hiddenLabel "the arrow is green"@en ;
     rdfs:seeAlso <https://raw.githubusercontent.com/leonardo-chiariglione/mpai-sw/main/Access/CAV/Ontology/automobile.ttl#beh_ProceedInDirection> ;
     skos:scopeNote "'Lights' sign Lights-Arrows; effect ProceedInDirection (VC68-5-2): Arrow"@en .
 cav:RouteCommandExecute a owl:NamedIndividual, cav:RouteCommand, cav:RouteCommandIDs ; rdfs:label "Route Command Execute"@en ; skos:notation "Route Command Execute" ; skos:definition "The Route Command Execute the HCI gives the AMS."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "drive now"@en ;
+    skos:hiddenLabel "go now"@en ;
     skos:hiddenLabel "let's go"@en ;
+    skos:hiddenLabel "move off"@en ;
+    skos:hiddenLabel "off you go"@en ;
+    skos:hiddenLabel "please drive"@en ;
+    skos:hiddenLabel "please go"@en ;
     skos:hiddenLabel "start"@en ;
+    skos:hiddenLabel "start the ride"@en ;
+    skos:hiddenLabel "start the trip"@en ;
+    skos:hiddenLabel "you can go now"@en ;
+    skos:hiddenLabel "you can start"@en ;
     skos:scopeNote "RouteCommandIDs.json Execute: Execute"@en .
 cav:RouteCommandSuspend a owl:NamedIndividual, cav:RouteCommand ; rdfs:label "Route Command Suspend"@en ; skos:notation "Route Command Suspend" ; skos:definition "The Route Command Suspend the HCI gives the AMS."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "can we stop for a moment"@en ;
+    skos:hiddenLabel "give me a minute"@en ;
+    skos:hiddenLabel "hold on a moment"@en ;
+    skos:hiddenLabel "just a moment"@en ;
+    skos:hiddenLabel "one moment please"@en ;
     skos:hiddenLabel "pause"@en ;
+    skos:hiddenLabel "pause the ride"@en ;
+    skos:hiddenLabel "pause the trip"@en ;
+    skos:hiddenLabel "please wait"@en ;
+    skos:hiddenLabel "pull over for a moment"@en ;
+    skos:hiddenLabel "stop for a minute"@en ;
+    skos:hiddenLabel "stop for a second"@en ;
+    skos:hiddenLabel "wait a minute"@en ;
+    skos:hiddenLabel "wait a moment"@en ;
+    skos:hiddenLabel "wait a second"@en ;
     skos:hiddenLabel "wait here"@en ;
     skos:scopeNote "RouteCommandIDs.json Suspend: Suspend"@en .
 cav:RouteCommandResume a owl:NamedIndividual, cav:RouteCommand, cav:RouteCommandIDs ; rdfs:label "Route Command Resume"@en ; skos:notation "Route Command Resume" ; skos:definition "The Route Command Resume the HCI gives the AMS."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "carry on please"@en ;
     skos:hiddenLabel "continue"@en ;
     skos:hiddenLabel "go on"@en ;
+    skos:hiddenLabel "let's carry on"@en ;
+    skos:hiddenLabel "let's continue"@en ;
+    skos:hiddenLabel "let's go on"@en ;
+    skos:hiddenLabel "off we go again"@en ;
+    skos:hiddenLabel "please continue"@en ;
+    skos:hiddenLabel "please go on"@en ;
+    skos:hiddenLabel "resume the trip"@en ;
+    skos:hiddenLabel "start again"@en ;
+    skos:hiddenLabel "start driving again"@en ;
+    skos:hiddenLabel "we can go now"@en ;
+    skos:hiddenLabel "you can go on"@en ;
     skos:scopeNote "RouteCommandIDs.json Resume: Resume"@en .
 cav:RouteCommandChange a owl:NamedIndividual, cav:RouteCommand, cav:RouteCommandIDs ; rdfs:label "Route Command Change"@en ; skos:notation "Route Command Change" ; skos:definition "The Route Command Change the HCI gives the AMS."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "I have changed my mind"@en ;
+    skos:hiddenLabel "I want to go somewhere else"@en ;
+    skos:hiddenLabel "another destination"@en ;
+    skos:hiddenLabel "can we go another way"@en ;
+    skos:hiddenLabel "change of destination"@en ;
     skos:hiddenLabel "change the route"@en ;
     skos:hiddenLabel "go another way"@en ;
+    skos:hiddenLabel "let's go elsewhere"@en ;
+    skos:hiddenLabel "not that way"@en ;
+    skos:hiddenLabel "take a different road"@en ;
+    skos:hiddenLabel "take me somewhere else"@en ;
+    skos:hiddenLabel "take me to a different place"@en ;
+    skos:hiddenLabel "take me to another place"@en ;
+    skos:hiddenLabel "use another route"@en ;
     skos:scopeNote "RouteCommandIDs.json Change: Change"@en .
 cav:RouteCommandStop a owl:NamedIndividual, cav:RouteCommand, cav:RouteCommandIDs ; rdfs:label "Route Command Stop"@en ; skos:notation "Route Command Stop" ; skos:definition "The Route Command Stop the HCI gives the AMS."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
+    skos:hiddenLabel "I do not want to go"@en ;
+    skos:hiddenLabel "I need to get off"@en ;
+    skos:hiddenLabel "I need to get out"@en ;
+    skos:hiddenLabel "I want to get off"@en ;
+    skos:hiddenLabel "I want to leave the car"@en ;
+    skos:hiddenLabel "cancel the ride"@en ;
+    skos:hiddenLabel "cancel this trip"@en ;
+    skos:hiddenLabel "end the ride"@en ;
     skos:hiddenLabel "end the trip"@en ;
+    skos:hiddenLabel "let me get out"@en ;
+    skos:hiddenLabel "let me off"@en ;
+    skos:hiddenLabel "let me out"@en ;
+    skos:hiddenLabel "let me out of the car"@en ;
+    skos:hiddenLabel "please let me out"@en ;
     skos:hiddenLabel "stop"@en ;
+    skos:hiddenLabel "stop the ride"@en ;
+    skos:hiddenLabel "stop the trip"@en ;
     skos:scopeNote "RouteCommandIDs.json Stop: Stop"@en .
 cav:Pothole a owl:NamedIndividual, cav:Hazard ; rdfs:label "Pothole"@en ; skos:notation "Pothole" ; skos:definition "A pit or hole produced by wear or weathering (especially in a road surface) (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     skos:altLabel "chuckhole"@en ;
+    skos:hiddenLabel "a bumpy road"@en ;
+    skos:hiddenLabel "a pothole ahead"@en ;
+    skos:hiddenLabel "a speed bump"@en ;
+    skos:hiddenLabel "an uneven road"@en ;
+    skos:hiddenLabel "avoid the pothole"@en ;
     skos:hiddenLabel "bumpy"@en ;
     skos:hiddenLabel "hole in the road"@en ;
+    skos:hiddenLabel "there is a pothole"@en ;
     skos:scopeNote "RoadState.json Hazard.HazardType 'pothole': pothole"@en .
 cav:Debris a owl:NamedIndividual, cav:Hazard ; rdfs:label "Debris"@en ; skos:notation "Debris" ; skos:definition "The remains of something that has been destroyed or broken up (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     skos:altLabel "detritus"@en ;
     skos:altLabel "rubble"@en ;
+    skos:hiddenLabel "a bag on the road"@en ;
+    skos:hiddenLabel "a box in the road"@en ;
+    skos:hiddenLabel "a branch on the road"@en ;
+    skos:hiddenLabel "a fallen tree"@en ;
+    skos:hiddenLabel "a rock on the road"@en ;
+    skos:hiddenLabel "a tree on the road"@en ;
     skos:hiddenLabel "rubbish on the road"@en ;
+    skos:hiddenLabel "stones on the road"@en ;
     skos:scopeNote "RoadState.json Hazard.HazardType 'debris': debris"@en .
 cav:AnimalOnRoad a owl:NamedIndividual, cav:Hazard ; rdfs:label "Animal on the road"@en ; skos:notation "Animal on the road" ; skos:definition "A living organism characterized by voluntary movement (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     skos:altLabel "animal"@en ;
     skos:altLabel "creature"@en ;
+    skos:hiddenLabel "a bird on the road"@en ;
     skos:hiddenLabel "a cat"@en ;
+    skos:hiddenLabel "a cat on the road"@en ;
+    skos:hiddenLabel "a cow on the road"@en ;
+    skos:hiddenLabel "a deer on the road"@en ;
     skos:hiddenLabel "a dog"@en ;
+    skos:hiddenLabel "a dog on the road"@en ;
+    skos:hiddenLabel "a fox"@en ;
+    skos:hiddenLabel "a goat"@en ;
+    skos:hiddenLabel "a horse on the road"@en ;
+    skos:hiddenLabel "a rabbit"@en ;
+    skos:hiddenLabel "an animal in the road"@en ;
+    skos:hiddenLabel "an animal on the road"@en ;
     skos:hiddenLabel "deer"@en ;
+    skos:hiddenLabel "sheep on the road"@en ;
+    skos:hiddenLabel "wildlife on the road"@en ;
     skos:scopeNote "RoadState.json Hazard.HazardType 'animal': animal"@en .
 cav:Flooding a owl:NamedIndividual, cav:Hazard ; rdfs:label "Flooding"@en ; skos:notation "Flooding" ; skos:definition "The rising of a body of water and its overflowing onto normally dry land (Open English WordNet)."@en ; dcterms:source <https://services.mpai.community/schemas/CAV2/V2.0/data/> ;
     skos:altLabel "deluge"@en ;
     skos:altLabel "flood"@en ;
     skos:altLabel "inundation"@en ;
+    skos:hiddenLabel "a big puddle"@en ;
+    skos:hiddenLabel "a flooded road"@en ;
+    skos:hiddenLabel "can we drive through the flood"@en ;
+    skos:hiddenLabel "can you drive through water"@en ;
+    skos:hiddenLabel "deep water ahead"@en ;
     skos:hiddenLabel "flood"@en ;
     skos:hiddenLabel "flooded"@en ;
+    skos:hiddenLabel "is the road flooded"@en ;
+    skos:hiddenLabel "the road is flooded"@en ;
     skos:hiddenLabel "water on the road"@en ;
     skos:scopeNote "RoadState.json Hazard.HazardType 'flooding': flooding"@en .
