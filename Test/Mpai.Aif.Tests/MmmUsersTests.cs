@@ -28,7 +28,7 @@ public class MmmUsersTests
     {
         var m = new MInstance(Repository.Schemas) { RequireCredentials = true };
         World.Setup(m, Repository.Root);
-        m.Catalogue = new HashSet<string>(["Female_Adult_01", "Male_Adult_01", "Military_Male_01", "Military_Male_02", "Sports_Male_01", "Sports_Female_01"], StringComparer.Ordinal);
+        m.Catalogue = new HashSet<string>(["Female_Adult_01", "Male_Adult_01", "Medical_Male_01", "Medical_Male_02", "Sports_Male_01", "Sports_Female_01"], StringComparer.Ordinal);
         if (state is not null) m.RestoreState(state);
         var app = MmmServer.Build(m, "http://127.0.0.1:0");
         await app.StartAsync();
@@ -57,14 +57,14 @@ public class MmmUsersTests
             var token = opened.Tokens["Leo"];
 
             // the H-User's Persona may not be one of the A-Users'
-            Assert.Equal(422, (await Register(http, "Leo-human", Profile("Leo-human", "Leo", choice: "Military_Male_01"), token)).Http);
+            Assert.Equal(422, (await Register(http, "Leo-human", Profile("Leo-human", "Leo", choice: "Medical_Male_01"), token)).Http);
             var h = await Register(http, "Leo-human", Profile("Leo-human", "Leo", choice: "Female_Adult_01"), token);
             Assert.Equal(200, h.Http);
             token = h.Tokens["Leo"];
             Assert.False(m.IsAUser("Leo"));
 
             // the A-User, with a military Persona
-            var a = await Register(http, "Leo-human", Profile("Leo-human", "Leo-A", choice: "Military_Male_01"), token);
+            var a = await Register(http, "Leo-human", Profile("Leo-human", "Leo-A", choice: "Medical_Male_01"), token);
             Assert.Equal(200, a.Http);
             Assert.True(m.IsAUser("Leo-A"));
             Assert.Equal("Leo-A", m.AUserOf("Leo-human"));
@@ -80,13 +80,13 @@ public class MmmUsersTests
 
             // another human's H-User may not take an A-User's Persona as its own
             var bea = await Register(http, "Bea-human", Profile("Bea-human", "Bea", Account("Bea", "Neri")));
-            Assert.Equal(422, (await Register(http, "Bea-human", Profile("Bea-human", "Bea", choice: "Military_Male_02"), bea.Tokens["Bea"])).Http);
+            Assert.Equal(422, (await Register(http, "Bea-human", Profile("Bea-human", "Bea", choice: "Medical_Male_02"), bea.Tokens["Bea"])).Http);
 
             // a second A-User is allowed (two since 2026-12-05); a third is refused
-            var second = await Register(http, "Leo-human", Profile("Leo-human", "Leo-B", choice: "Military_Male_02"), a.Tokens["Leo"]);
+            var second = await Register(http, "Leo-human", Profile("Leo-human", "Leo-B", choice: "Medical_Male_02"), a.Tokens["Leo"]);
             Assert.Equal(200, second.Http);
             Assert.True(m.IsAUser("Leo-B"));
-            Assert.Equal(422, (await Register(http, "Leo-human", Profile("Leo-human", "Leo-C", choice: "Military_Male_03"), second.Tokens["Leo"])).Http);
+            Assert.Equal(422, (await Register(http, "Leo-human", Profile("Leo-human", "Leo-C", choice: "Medical_Male_03"), second.Tokens["Leo"])).Http);
 
             state = m.SaveState();
         }
@@ -173,7 +173,7 @@ public class MmmUsersTests
             Assert.Equal(422, (await Register(http, "Vito-human", Profile("Vito-human", "Vito", visitorAccount, "Female_Adult_01"))).Http);       // not a Visitor's Persona
             var v = await Register(http, "Vito-human", Profile("Vito-human", "Vito", visitorAccount, "Sports_Male_01"));
             Assert.Equal(201, v.Http);
-            Assert.Equal(422, (await Register(http, "Vito-human", Profile("Vito-human", "Vito-A", choice: "Military_Male_01"), v.Tokens["Vito"])).Http);   // no A-User
+            Assert.Equal(422, (await Register(http, "Vito-human", Profile("Vito-human", "Vito-A", choice: "Medical_Male_01"), v.Tokens["Vito"])).Http);   // no A-User
             Assert.Null(m.AUserOf("Vito-human"));
 
             var pia = await Register(http, "Pia-human", Profile("Pia-human", "Pia", Account("Pia", "Rossi")));

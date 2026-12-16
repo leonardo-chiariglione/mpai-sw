@@ -38,7 +38,7 @@ public sealed class Apartment : IAsyncDisposable
         var a = new Apartment { Taught = taught };
         a.M = new MInstance(Repository.Schemas) { RequireCredentials = true, ManagerEmail = "leo@example.com" };
         World.Setup(a.M, Repository.Root);
-        a.M.Catalogue = new HashSet<string>(["Female_Adult_01", "Military_Male_01"], StringComparer.Ordinal);
+        a.M.Catalogue = new HashSet<string>(["Female_Adult_01", "Medical_Male_01"], StringComparer.Ordinal);
         if (state is not null) a.M.RestoreState(state);
         a.app = MmmServer.Build(a.M, "http://127.0.0.1:0");
         await a.app.StartAsync();
@@ -52,7 +52,7 @@ public sealed class Apartment : IAsyncDisposable
             Assert.Equal(201, h.Http);
             var leo = new MmmClient(a.http, HUser, h.Tokens[HUser]);
             Assert.Equal(200, (await leo.PerformAsync("MM-Add", Uc2.C($"{HUser}-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-Leo", 3, 0)))).Http);
-            var r = await new MmmClient(a.http, Human, h.Tokens[HUser]).PerformAsync("Register", new Complements { With = [Profile(AUser, "Military_Male_01")] });
+            var r = await new MmmClient(a.http, Human, h.Tokens[HUser]).PerformAsync("Register", new Complements { With = [Profile(AUser, "Medical_Male_01")] });
             Assert.Equal(200, r.Http);
             var me = new MmmClient(a.http, AUser, r.Tokens[AUser]);
             Assert.Equal(200, (await me.PerformAsync("MM-Add", Uc2.C(Persona, at: "MVS", with: Uc2.SpatialAttitude("SA-Leo-A", 2, 0)))).Http);

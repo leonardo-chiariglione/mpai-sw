@@ -740,8 +740,8 @@ public sealed partial class AUserAgent
     // the human, just before doing it. Elsewhere, and for anybody else's A-User, nothing is given here.
     private async Task AskedAsync(string what, string target, JsonObject pa, string paId)
     {
-        if (lastCommand.Length == 0 || !Meeting.Home.Contains(target) || m.Owner() is not { } owner || m.HumanOf(owner) != m.HumanOf(User)) return;
-        m.GiveHome(owner, Meeting.Home);
+        if (lastCommand.Length == 0 || !Meeting.Home.Contains(target) || m.OwnerOfHomeItem(target) is not { } owner || m.HumanOf(owner) != m.HumanOf(User)) return;      // the home the place belongs to: its owner's (2026-12-16: every person has one)
+        m.GiveHome(owner, m.HomeItemsOf(owner));
         var r = await new MmmClient(inside, owner, m.TokenOf(owner)).PerformAsync("Rights Change", Uc2.C(User, with: [pa, Uc2.Rights($"Req-{User}-{what}-{target}", "May", "Granted", paId)]));
         if (r.Http is < 200 or >= 300) Console.WriteLine($"A-User {User}: no Right for {what} {target}: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
     }

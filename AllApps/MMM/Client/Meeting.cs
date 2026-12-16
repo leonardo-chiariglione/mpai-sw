@@ -220,8 +220,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         var giver = building; var right = $"Seat-Right-{persona}";
         if (Meeting.Home.Contains(seatId))
         {
-            if (m.Owner() is not { } owner || m.HumanOf(owner) != m.HumanOf(user)) return false;
-            m.GiveHome(owner, Meeting.Home);
+            if (m.OwnerOfHomeItem(seatId) is not { } owner || m.HumanOf(owner) != m.HumanOf(user)) return false;      // a seat of a home: its owner's, or its owner's A-User's
+            m.GiveHome(owner, m.HomeItemsOf(owner));
             giver = new MmmClient(http, owner, m.TokenOf(owner)); right = $"Req-{user}-Sit";
         }
         var r = await giver.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights(right, "May", "Granted", Meeting.SitID(persona))]));
@@ -378,7 +378,9 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                         continue;
                     }
                     if (waiting.Remove(from) || from == convener && (waiting.Count > 0 || m.Get($"Waiting-for-{from}") is not null)) await TellWaiting();      // the chair is always told as things are: not a list left from an earlier run
-                    // (2026-12-16, the user: "an invited visitor is admitted to the room"): a Visitor Account that is invited is seated like a Participant; before this point only the invited get here
+                    // (2026-12-16, the user: "an invited visitor is admitted to the room"): in a meeting that MMM meeting created (Created), a Visitor Account that is invited is seated like a Participant;
+                    // in any other meeting the meeting rooms stay for a Participant (or an Officer) Account, as before. Before this point only the invited get here
+                    if (level == "Visitor" && !Created) { await Say(building, $"Seat-{id}", from, "visitor account"); continue; }
                     if (StartsAt is { } opens && Clock() < opens && from != convener && level != MInstance.Manager)
                     { await Say(building, $"Seat-{id}", from, $"not yet;starts={opens:O}"); Note(from, $"early: the meeting starts at {opens:u}"); continue; }
                     var persona = Meeting.ParseSeat(text.Replace("join;", "")).GetValueOrDefault("persona") ?? $"{from}-Persona";
@@ -945,7 +947,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (!Meeting.DoorsNeedRights || m.AccountLevelOf(user) is not { } level) return;
         if (levelGiven.TryGetValue(user, out var had) && had == level) return;
         levelGiven[user] = level;
-        if (level == MInstance.Manager && !m.IsAUser(user) && Meeting.Home.Length > 0) m.GiveHome(user, Meeting.Home);
+        if (!m.IsAUser(user) && Meeting.Home.Length > 0) m.AssignHome(user);      // every H-User is given its home: the Chair the Apartment, everybody else a Villa (2026-12-16)
         var with = new List<JsonNode>();
         foreach (var place in PlacesOfLevel(level).Distinct())
         {

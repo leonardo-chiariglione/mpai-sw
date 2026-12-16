@@ -153,12 +153,15 @@ if (W) {
   pad.position.set(sq.x, 0.02, -sq.y); pad.receiveShadow = true; scene.add(pad);
   const grid = new THREE.GridHelper(sq.size, sq.size / 2, 0x6b7380, 0x77808c); grid.position.set(sq.x, 0.045, -sq.y); scene.add(grid);
   const sl = label(sq.name); sl.position.set(sq.x, 0.5, -sq.y - sq.size / 2 + 1); scene.add(sl); buildingLabels.push(sl);
-  const wl = new GLTFLoader();
+  const wl = new GLTFLoader(), buildingModels = new Map();
   for (const b of W.buildings) {
     origin[b.id] = [b.x, b.y];
     for (const r of b.rooms) origin[r.id] = [b.x + r.x, b.y + r.y];
     for (const r of b.solids) solids.push(r);
-    wl.load(b.model, g => { g.scene.position.set(b.x, 0, -b.y); scene.add(g.scene); try { splitChairs(g.scene, b); } catch (e) { chairsNote = 'error: ' + e.message; console.warn('chairs', e); } });
+    // THE VILLAS ARE ONE MODEL (2026-12-16): loaded once, drawn for each villa as a copy that shares its geometry and materials
+    const again = W.buildings.filter(x => x.model === b.model).length > 1;
+    if (!buildingModels.has(b.model)) buildingModels.set(b.model, wl.loadAsync(b.model));
+    buildingModels.get(b.model).then(g => { const sc = again ? g.scene.clone() : g.scene; sc.position.set(b.x, 0, -b.y); scene.add(sc); if (!b.home) try { splitChairs(sc, b); } catch (e) { chairsNote = 'error: ' + e.message; console.warn('chairs', e); } });
     for (const sg of [b.sign, ...(b.signs ?? [])].filter(Boolean)) {      // a sign: a board with its picture (the logo and the name) on the roof or on a wall, facing the way world.json says
       new THREE.TextureLoader().load(sg.image, tex => {
         tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -760,6 +763,7 @@ async function choosePersona(kind = 'H', title = null) {
 async function resume() { return resumeWith(me.resume.token, me.resume.persona); }
 async function resumeWith(token, p) {
   client.token = token; client.persona = p.Persona ?? client.persona;
+  if (p.Home) setLifeHome(p.Home);                       // the home of this person: the Apartment (the Chair) or its Villa
   client.neverPlaced = !p.Location;                     // nowhere yet: only then may an entry choose a place for it
   const seat = W?.buildings.flatMap(b => b.rooms.flatMap(r => (r.seats ?? []).map(s => ({ s, b, r })))).find(x => x.s.id === p.Location);
   if (seat) {
@@ -948,6 +952,24 @@ async function enterWithAccount() {
     hasAUser = !!info.AUser || (info.AUsers ?? []).length > 0;
   }
   else if (!life && !manager && !info.AUser && !info.Autonomous && !info.AUserNever && info.AccountLevel !== 'Visitor') hasAUser = await deployAUser();
+  // THE A-USERS ARE IN THE WORLD, whichever App was started (2026-12-16, the user: "whatever app is started, the first time a person gets one H-User and two A-Users"): one registered
+  // but nowhere yet is seated in the studio of its human's home (My MMM Life does this itself); one already placed stays where it is.
+  // The first time a person is in the world, whichever App it started (2026-12-16, the user: "when people register, from any Metaverse App, the H-User should sit at the studio desk and the
+  // two A-Users sit in front"): its Persona is seated at the desk of the studio of its home, its A-Users on the two chairs in front. After that nobody is moved by an entry.
+  if (!life && fromThalia && !info.Autonomous) {
+    if (info.Home) setLifeHome(info.Home);
+    const desk = lifeSeat(LIFE.desk);
+    if (desk && client.neverPlaced) {
+      const mv = await sitAt(client.name, client.persona, client.loc, desk, desk.yaw, client.token);
+      if (mv.http === 200) Object.assign(client, { loc: desk.seat, at: desk.room, ox: desk.x, oy: desk.y, x: desk.x, y: desk.y, yaw: desk.yaw, seated: true, sent: '', neverPlaced: false });
+      else client.say['MMM'] = `You could not be seated at your desk: ${mv.body?.paStatus?.detail ?? mv.http}`;
+    }
+    if (info.AccountLevel !== 'Visitor' && (info.AUsers ?? []).length) {
+      info = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) ?? info;
+      const problems = desk ? await seatAUsersAtDesk() : [];
+      if (problems.length) client.say['MMM'] = problems.join(' ');
+    }
+  }
   if ((info.AUsers ?? []).length) for (const a of info.AUsers) aUserPanel(a); else if (hasAUser) aUserPanel();
   // NO WINDOW PER A-USER (2026-12-09, the user: "we stopped using that"): every command begins with the name of who it is for and a comma, written in the one commands window (or Thalia's);
   // what an A-User answers comes there too. The panels are kept hidden, for the code that still fills them.
@@ -1163,8 +1185,18 @@ async function aUsersConsole(el, redraw) {
 // spoken. The desk understands the set-up: how the person talks to each A-User ("I talk to Leo in text"), and where each A-User is ("Leo, sit down in the living room", "Anna,
 // sit down in the studio looking at me"); it says back what it understood, and what it did not - nothing is guessed. Anything else said to an A-User by name, once it is in the
 // apartment, is passed to the A-User, which decides how to do it.
-const LIFE = { building: 'Apartment', desk: 'Apt-Studio-S1',
+const LIFE = { building: 'Apartment', prefix: 'Apt-', desk: 'Apt-Studio-S1',
   rooms: [{ id: 'Apt-Studio', words: ['studio', 'study', 'office', 'desk'] }, { id: 'Apt-Living', words: ['living room', 'living', 'lounge', 'sitting room'] }, { id: 'Apt-Hall', words: ['entrance hall', 'entrance', 'hall'] }] };
+// THE HOME OF EVERY PERSON (2026-12-16, the user: "every person registering will be given an apartment"): the Chair's is the Apartment, everybody else's a Villa. The M-Instance says which (info.Home);
+// the desk, the rooms and what they are called are then those of that building (its rooms have a kind in world.json).
+const ROOM_WORDS = { studio: ['studio', 'study', 'office', 'desk'], living: ['living room', 'living', 'lounge', 'sitting room'], hall: ['entrance hall', 'entrance', 'hall'], dining: ['dining room', 'dining', 'kitchen'], guest: ['guest room', 'guest', 'spare room'] };
+function setLifeHome(homeId) {
+  const b = W?.buildings.find(x => x.id === homeId && x.home); if (!b) return;
+  LIFE.building = b.id; LIFE.prefix = b.id === 'Apartment' ? 'Apt-' : b.id + '-';
+  LIFE.rooms = b.rooms.filter(r => ROOM_WORDS[r.kind]).map(r => ({ id: r.id, words: ROOM_WORDS[r.kind] }));
+  const studio = b.rooms.find(r => r.kind === 'studio'); LIFE.desk = studio?.seats?.find(s => s.own)?.id ?? LIFE.desk;
+}
+const inAnyHome = loc => /^(Apt-|Villa\d+-)/.test(String(loc ?? ''));
 function lifeRoom(id) { const b = W?.buildings.find(x => x.id === LIFE.building); return b && b.rooms.find(r => r.id === id) ? { b, r: b.rooms.find(r => r.id === id) } : null; }
 function lifeSeat(id) {
   const b = W?.buildings.find(x => x.id === LIFE.building); if (!b) return null;
@@ -1179,7 +1211,7 @@ async function sitAt(user, persona, from, seat, yaw, token) {
   const right = { Header: 'MMM-RGT-V3.0', MInstanceID: 'MI1', RightsID: 'Seat-Move-' + persona, RightsData: [{ DeonticVerb: 'May', Level: 'Acquired', PAIDOrPA: [{ ProcessActionID: pa }] }] };
   // MPAI grants the Right to sit there (the Manager asks, for its Persona or one of its A-Users')
   const g = await fetch(`life/seat?persona=${encodeURIComponent(persona)}&seat=${encodeURIComponent(seat.seat)}`, { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } });
-  if (!g.ok) return { http: g.status, body: { paStatus: { detail: g.status === 403 ? 'only the MMM Chair seats its Personae in the apartment' : 'the seat was not granted' } } };
+  if (!g.ok) return { http: g.status, body: { paStatus: { detail: g.status === 403 ? 'only the owner of a home seats its Personae there' : 'the seat was not granted' } } };
   // a Persona not placed yet (an A-User just registered) is first put on the Square - a public place, where anybody may place its Persona - in front of the apartment's front
   // door, then seated (the rooms of the apartment are not places where Items are placed: refused 2026-12-01, "may not place Items at Apt-Living")
   if (!from) {
@@ -1240,7 +1272,7 @@ function askAUserName(ordinal, taken) {
 }
 // THE TWO IN FRONT OF THE DESK: on the two chairs that look at it. One that the person has put in another room of the apartment stays where it is.
 async function seatAUsersAtDesk() {
-  const free = ['Apt-Studio-S2', 'Apt-Studio-S3'];
+  const free = (W?.buildings.find(b => b.id === LIFE.building)?.rooms.find(r => r.kind === 'studio')?.seats ?? []).filter(x => !x.own).map(x => x.id).slice(0, 2);      // the two chairs in front of the desk
   const mine = namedAUsers(await aUsersOfMine()).slice(0, 2);
   for (const a of mine) { const i = free.indexOf(a.Location); if (i >= 0) free.splice(i, 1); }
   const problems = [];
@@ -1400,6 +1432,7 @@ function placeIn(world, said) {
   if (world.city?.taxiRank) consider('rank', world.city.taxiRank.id, world.city.taxiRank.name);
   for (const e of world.environments ?? []) consider('environment', e.id, e.name);
   for (const b of world.buildings ?? []) {
+    if (b.home && b.id !== LIFE.building) continue;          // a home is somebody's: "my studio" is the one of the person's own home (2026-12-16: with 33 villas, 34 studios were offered)
     for (const r of b.rooms ?? []) consider('room', r.id, r.name, { building: b, room: r });
     if (words(b.name).every(w => wanted.has(w))) found.push({ kind: 'building', id: b.id, name: b.name, building: b, room: b.rooms?.[0], score: 500 });   // the building named, no room of it: its first room
   }
@@ -1421,7 +1454,7 @@ async function takeMe(wanted) {
   if (client.aboard) return { ok: false, text: 'you are in a taxi.' };
   if (p.kind !== 'desk' && !p.room) return { ok: false, text: `I find the ${p.name}, but no way into it.` };
   if (p.kind === 'desk' || (desk && p.room.id === desk.room)) {
-    for (const d of doors.filter(d => d.id.startsWith('Apt-'))) await setDoor(d, true);
+    for (const d of doors.filter(d => d.id.startsWith(LIFE.prefix))) await setDoor(d, true);
     if (client.seated) await standUp();
     client.path = null; marker.visible = false;
     const mv = await sitAt(client.name, client.persona, client.loc, desk, desk.yaw, client.token);
@@ -1451,7 +1484,16 @@ async function meetNow(info) {
   await pause(1500);
   if (info?.AccountLevelName === 'MMM Chair') { const r = await createMeeting(client.hName || client.name); if (!r.ok) client.say['Meeting'] = r.text; }
   prepareSeat(true);
-  for (let i = 0; (asking || i < 5) && !client.seatInfo; i++) await pause(1000);
+  // the answer comes within a moment: a seat, or "not yet" / "not invited" (said on the page by startNote / invitationNote)
+  const answered = () => client.seatInfo || document.getElementById('notYet') || document.getElementById('notInvited');
+  for (let i = 0; i < 12 && asking && !answered(); i++) await pause(1000);
+  if (!client.seatInfo) {
+    // NOT THE CHAIR, OR THE MEETING NOT OPEN (2026-12-16, the user: "for other people they should be sent to the atrium; those invited will go to the meeting room at the start time"): the public
+    // room of the building of the meeting room, as the spatial information of the world has it; the page is kept open and the seat comes with the start time
+    const lobby = W?.buildings?.find(b => b.rooms?.some(r => r.id === 'MeetingRoom'))?.rooms?.find(r => r.public);
+    if (lobby && client.at !== lobby.id && !client.aboard) await takeMe(lobby.name);
+    for (let i = 0; asking && !client.seatInfo && i < 100000; i++) await pause(1000);        // until it is seated; Close the page to stop waiting
+  }
   if (client.seatInfo) { const r = await toMeeting(); client.say['Meeting'] = r.ok ? 'You are in the meeting room.' : r.text; }
   else client.say['Meeting'] = 'No meeting is waiting for you.';
 }
@@ -1469,7 +1511,7 @@ async function toMeeting() {
 async function toTaxiRank() {
   const bays = W?.city?.taxiRank?.bays; if (!bays?.length) return { ok: false, text: 'there is no taxi rank in this world.' };
   if (client.aboard) return { ok: false, text: 'you are in a taxi.' };
-  for (const d of doors.filter(d => d.id.startsWith('Apt-'))) await setDoor(d, true);
+  for (const d of doors.filter(d => d.id.startsWith(LIFE.prefix))) await setDoor(d, true);
   if (client.seated) await standUp();
   client.path = null; marker.visible = false;
   const there = (b, i) => { const t = drawn.get(`Taxi-${i + 1}`)?.target; return t && Math.hypot(t.x - b.x, -t.z - b.y) < 1.5; };
@@ -1644,7 +1686,9 @@ async function deskUnderstand(said) {
     }
     // everything else is for the A-User itself: what happens is its doing
     deskTo = a.User; aUserPanel(a);
-    await fetch('auser/command?a=' + encodeURIComponent(a.User), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: m[2] });
+    const sent = await fetch('auser/command?a=' + encodeURIComponent(a.User), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: m[2] }).catch(() => null);
+    // THE WORLD SAYS IF IT DID NOT TAKE THE ORDER (2026-12-16: "Pete is working on it" stayed on the screen for an A-User that was not in the world)
+    if (!sent?.ok) return { ok: false, text: `${a.Name} did not take the order: ${a.Location ? 'the world did not answer.' : `${a.Name} is not in the world yet.`}` };
     return { ok: true, text: `${a.Name} is working on it...` };       // until the A-User's answer, which then takes its place
   }
 }
@@ -2087,13 +2131,13 @@ async function meetingOver() {
 const outBtn = Object.assign(document.createElement('button'), { id: 'outBtn', textContent: 'Go out to the Square', hidden: true });
 outBtn.style.order = 8;
 document.getElementById('bar').appendChild(outBtn);
-setInterval(() => { outBtn.hidden = !(client && String(client.loc ?? '').startsWith('Apt-')); }, 1000);
+setInterval(() => { outBtn.hidden = !(client && inAnyHome(client.loc)); }, 1000);
 outBtn.onclick = async () => {
   outBtn.disabled = true;
   try {
     if (client.seated) await standUp();
-    for (const d of doors.filter(d => d.id.startsWith('Apt-'))) await setDoor(d, true);
-    const fd = W.buildings.find(b => b.id === 'Apartment').rooms.find(r => r.door?.from === 'MVS').door;
+    for (const d of doors.filter(d => d.id.startsWith(LIFE.prefix))) await setDoor(d, true);
+    const fd = W.buildings.find(b => b.id === LIFE.building).rooms.find(r => r.door?.from === 'MVS').door;
     const [tx, ty] = origin['MVS'] ?? [0, 0], x = fd.x, y = fd.y - 1.5;
     const mv = await act('locate/mm-move', client.name, { Nil: client.persona, From: client.loc, To: 'MVS', With: [spatial('SA-' + client.name + '-Square', x - tx, y - ty, 180)] });
     if (mv.http === 200) { Object.assign(client, { loc: 'MVS', at: 'MVS', ox: tx, oy: ty, x, y, yaw: 180, seated: false, path: null, sent: '' }); client.say['User'] = 'Metaverse Square.'; document.getElementById('outBtn').blur(); }

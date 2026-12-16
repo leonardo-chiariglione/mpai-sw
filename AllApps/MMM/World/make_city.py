@@ -15,6 +15,7 @@ Axes: x east, y north, z up, metres (AllApps/MMM/Docs/AXES.md).
 import json, math, os, random
 
 from meshes import Mesh
+import make_villa      # the villa district (2026-12-16): which blocks, and where its lanes are
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'Viewer', 'world')
@@ -125,6 +126,13 @@ for i in range(len(XS) - 1):
     for j in range(len(YS) - 1):
         x0, y0, x1, y1 = XS[i] + HALF, YS[j] + HALF, XS[i + 1] - HALF, YS[j + 1] - HALF
         if (XS[i], YS[j], XS[i + 1], YS[j + 1]) == CAMPUS: continue
+        if (XS[i], YS[j], XS[i + 1], YS[j + 1]) in make_villa.BLOCKS:
+            # THE VILLA DISTRICT (2026-12-16): the buildings are drawn and dropped, as for the Stadium; the sidewalk, the lawn and the lanes the rows of villas face (make_villa.py puts the villas)
+            _m, _n = m, len(solids); m = Mesh(); block(x0, y0, x1, y1); m = _m; del solids[_n:]
+            m.box('sidewalk', x0, y0, 0, x1, y1, Z_WALK)
+            m.box('grass', x0 + WALK, y0 + WALK, Z_WALK, x1 - WALK, y1 - WALK, Z_WALK + 0.02)
+            for ly0, ly1 in make_villa.lots((XS[i], YS[j], XS[i + 1], YS[j + 1]))[1]: m.box('asphalt', x0, ly0, Z_WALK, x1, ly1, Z_WALK + 0.03)
+            continue
         if (XS[i], YS[j], XS[i + 1], YS[j + 1]) == STADIUM:
             _m, _n = m, len(solids); m = Mesh(); block(x0, y0, x1, y1); m = _m; del solids[_n:]     # its buildings are drawn and dropped: the random numbers stay those of the city as it was
             m.box('sidewalk', x0, y0, 0, x1, y1, Z_WALK)                                  # the Stadium: a sidewalk round a pitch, nothing built

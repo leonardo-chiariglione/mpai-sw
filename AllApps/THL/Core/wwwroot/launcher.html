@@ -502,7 +502,8 @@ function typePicker(items) {
     if (Array.isArray(d.manual) && d.manual.length) { const ol = document.createElement('ol'); for (const line of d.manual) { const li = document.createElement('li'); li.textContent = line; ol.appendChild(li); } info.appendChild(ol); }
     else { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Not written yet.'; info.appendChild(p); }
   };
-  for (const t of (catalogue && catalogue.web ? [ABOUT_THALIA, ...TYPE_ORDER] : TYPE_ORDER)) {
+  // THL Web has no Other (2026-12-16, the user: "remove the Other category"): an App without a Type is not in its table
+  for (const t of (catalogue && catalogue.web ? [ABOUT_THALIA, ...TYPE_ORDER.filter(x => x !== 'Other')] : TYPE_ORDER)) {
     const k = t === ABOUT_THALIA ? 0 : items.filter(i => typeOf(i.id) === t).length; if (!k && t !== ABOUT_THALIA) continue;
     const d = document.createElement('div'); d.className = 'ptype'; d.dataset.t = t;
     d.innerHTML = `<span></span><span class="pn">${t === ABOUT_THALIA ? '' : k}</span>`; d.firstChild.textContent = t;

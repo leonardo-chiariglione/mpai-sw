@@ -1426,6 +1426,31 @@ public sealed class MInstance
         }
     }
 
+    // A HOME FOR EVERY PERSON (2026-12-16, the user: "every person registering will be given an apartment"): the homes of the world (the Chair's Apartment, the Villas) are given out
+    // one to each H-User that registers; the Rights to it - the building, its rooms, doors and seats - are the owner's, as the Chair's Apartment is the Chair's. Which home is whose is
+    // kept with the state of the M-Instance (HomeOwners); the Rights are given again when the M-Instance starts, as the world's Locations are those of the world as it now is.
+    public Dictionary<string, string[]> Homes { get; set; } = new();                    // the id of a home (its building) -> its Items: the building, its rooms, their doors and seats
+    private readonly Dictionary<string, string> homeOwners = new(StringComparer.Ordinal);   // the id of a home -> its owner, an H-User
+    public string? HomeIdOf(string user) { lock (gate) return homeOwners.FirstOrDefault(kv => kv.Value == user).Key; }
+    public string? HomeOwnerOf(string homeId) { lock (gate) return homeOwners.GetValueOrDefault(homeId); }
+    public string[] HomeItemsOf(string user) { lock (gate) return HomeIdOf(user) is { } id && Homes.TryGetValue(id, out var its) ? its : []; }
+    // The owner of the home an Item (a seat, a door, a room) belongs to; null when it is no home's or the home has no owner yet.
+    public string? OwnerOfHomeItem(string item) { lock (gate) { foreach (var (id, owner) in homeOwners) if (Homes.TryGetValue(id, out var its) && its.Contains(item)) return owner; return null; } }
+    // Gives the H-User its home: the Chair's is the Apartment, everybody else's the next free Villa. A User that has one keeps it. Returns the id of the home, null when none is free.
+    public string? AssignHome(string owner)
+    {
+        lock (gate)
+        {
+            if (HomeIdOf(owner) is { } have) { if (Homes.TryGetValue(have, out var mine)) GiveHome(owner, mine); return have; }
+            var chair = accountLevels.GetValueOrDefault(owner) == Manager;
+            var free = Homes.Keys.Where(id => !homeOwners.ContainsKey(id)).OrderBy(id => id, StringComparer.Ordinal).ToList();
+            var pick = chair && free.Contains("Apartment") ? "Apartment" : free.FirstOrDefault(id => id != "Apartment");
+            if (pick is null) return null;
+            homeOwners[pick] = owner; GiveHome(owner, Homes[pick]);
+            return pick;
+        }
+    }
+
     // The Rights given for requests are withdrawn: the request is done, or its A-User is told to stop.
     public void WithdrawRequested(string process) { lock (gate) if (holdings.TryGetValue(process, out var held)) held.RemoveAll(h => h.StartsWith("Req-", StringComparison.Ordinal)); }
 
@@ -1818,6 +1843,8 @@ public sealed class MInstance
             if (p.Autonomous) info["Autonomous"] = true;
             if (!p.Autonomous && p.HumanID is { } nh && hNames.TryGetValue(nh, out var hn)) info["HUserName"] = hn;
             if (p.HumanID is { } hid && aUserNever.Contains(hid)) info["AUserNever"] = true;
+            // THE HOME of the human (the H-User's): its A-Users live there too
+            if (processes.Values.FirstOrDefault(q => q.Kind == "User" && q.HumanID == p.HumanID && !q.Autonomous)?.ID is { } hUser && HomeIdOf(hUser) is { } homeId) info["Home"] = homeId;
             if (p.HumanID is { } rid && officerRequests.TryGetValue(rid, out var orq) && (orq.Status == "Pending" || !orq.Told))
                 info["OfficerRequest"] = new JsonObject { ["Status"] = orq.Status, ["Reason"] = orq.Reason, ["Asked"] = orq.Asked };
             if (processes.Values.FirstOrDefault(q => q.Kind == "User" && q.HumanID == p.HumanID && q.ID != user && q.Autonomous != p.Autonomous) is { } other)
@@ -1881,6 +1908,7 @@ public sealed class MInstance
                 ["OfficerRequests"] = System.Text.Json.JsonSerializer.SerializeToNode(officerRequests.Values.ToList()),
                 ["AUserNever"] = new JsonArray(aUserNever.Select(h => (JsonNode)JsonValue.Create(h)!).ToArray()),
                 ["HNames"] = System.Text.Json.JsonSerializer.SerializeToNode(hNames),
+                ["HomeOwners"] = System.Text.Json.JsonSerializer.SerializeToNode(homeOwners),
                 ["Activity"] = System.Text.Json.JsonSerializer.SerializeToNode(activity.Skip(Math.Max(0, activity.Count - KeptActivity)).ToList())
             };
         }
@@ -1919,6 +1947,9 @@ public sealed class MInstance
             foreach (var r in state["OfficerRequests"]?.Deserialize<List<OfficerRequest>>() ?? []) officerRequests[r.Human] = r;
             foreach (var h in state["AUserNever"] as JsonArray ?? []) if ((string?)h is { } hn) aUserNever.Add(hn);
             foreach (var (k, v) in state["HNames"]?.Deserialize<Dictionary<string, string>>() ?? []) hNames[k] = v;
+            // the homes are their owners' again (the world's Locations are those of the world as it now is: their holders were not kept)
+            foreach (var (k, v) in state["HomeOwners"]?.Deserialize<Dictionary<string, string>>() ?? [])
+                if (Homes.TryGetValue(k, out var homeItems) && processes.ContainsKey(v)) { homeOwners[k] = v; GiveHome(v, homeItems); }
             activity.InsertRange(0, state["Activity"]?.Deserialize<List<Activity>>() ?? []);
             return $"{users} Users, {restored} Items and {holdings.Count} holdings of Rights of the run that closed at {(string?)state["Saved"]}";
         }

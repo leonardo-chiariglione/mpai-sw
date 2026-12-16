@@ -58,7 +58,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         {
             var a = new Home { M = new MInstance(Repository.Schemas) { RequireCredentials = true, ManagerEmail = "pete@example.com" } };
             World.Setup(a.M, Repository.Root);
-            a.M.Catalogue = new HashSet<string>(["Female_Adult_01", "Military_Female_01", "Military_Male_01"], StringComparer.Ordinal);
+            a.M.Catalogue = new HashSet<string>(["Female_Adult_01", "Medical_Female_01", "Medical_Male_01"], StringComparer.Ordinal);
             a.app = MmmServer.Build(a.M, "http://127.0.0.1:0");
             await a.app.StartAsync();
             a.http = new HttpClient { BaseAddress = new Uri(a.app.Urls.First()) };
@@ -70,7 +70,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
             var mine = h.Tokens[Pete];
             var pete = new MmmClient(a.http, Pete, mine);
             Assert.Equal(200, (await pete.PerformAsync("MM-Add", Uc2.C($"{Pete}-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-Pete", 3, 0)))).Http);
-            foreach (var (user, choice, x) in new[] { (Anna, "Military_Female_01", 2), (Leo, "Military_Male_01", 1) })
+            foreach (var (user, choice, x) in new[] { (Anna, "Medical_Female_01", 2), (Leo, "Medical_Male_01", 1) })
             {
                 var r = await new MmmClient(a.http, Human, mine).PerformAsync("Register", new Complements { With = [Profile(user, choice)] });
                 Assert.True(r.Http == 200, $"{user}: {r.Http} {r.Response.PaStatus.Detail}");

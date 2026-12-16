@@ -38,6 +38,13 @@ public static class World
                  .SelectMany(r => new[] { (string?)r["id"], (string?)r["door"]?["id"] }.Concat((r["seats"] as JsonArray ?? []).OfType<JsonObject>().Select(s => (string?)s["id"])))
                  .Prepend((string?)b["id"])).OfType<string>().ToArray();
 
+    // Each home of the world, with its Items (the building, its rooms, their doors and seats): what an owner is given (MInstance.AssignHome).
+    public static Dictionary<string, string[]> HomesOf(JsonObject world) =>
+        world["buildings"]!.AsArray().OfType<JsonObject>().Where(b => (bool?)b["home"] == true)
+             .ToDictionary(b => (string)b["id"]!, b => b["rooms"]!.AsArray().OfType<JsonObject>()
+                 .SelectMany(r => new[] { (string?)r["id"], (string?)r["door"]?["id"] }.Concat((r["seats"] as JsonArray ?? []).OfType<JsonObject>().Select(s => (string?)s["id"])))
+                 .Prepend((string?)b["id"]).OfType<string>().ToArray());
+
     public static JsonObject Load(string repo) =>
         JsonNode.Parse(File.ReadAllText(Path.Combine(repo, "AllApps", "MMM", "Viewer", "world", "world.json")))!.AsObject();
 
@@ -104,6 +111,7 @@ public static class World
         Meeting.Areas = Areas(world);
         Meeting.AllPlaces = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).Where(r => (bool?)r["public"] != true).Select(r => (string)r["id"]!).Except(HomeItems(world)).ToArray();      // a home is its owner's: MPAI gives no Rights there
         Meeting.Home = HomeItems(world);
+        m.Homes = HomesOf(world);
         m.AddService(Meeting.BuildingService);
         ProvingGround.Setup(m, world);                                    // the CAV Proving Ground, at the east end of Street y=-66
         Taxis.Setup(m, world);                                            // the taxis at the rank on Rank Street, the Taxi Service's (M3329)

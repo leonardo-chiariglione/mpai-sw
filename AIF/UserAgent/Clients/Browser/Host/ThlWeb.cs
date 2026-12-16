@@ -200,8 +200,8 @@ static class ThlWeb
                     }
                     // MY MMM LIFE (2026-12-05): its client is the MMM world, which this machine starts at the press; for the MMM Manager only (the apartment is the Manager's)
                     // BUSINESS MEETING (2026-12-16, "MMM meeting"): the first of the Metaverse Apps that replace it; every registered person sees it (the MMM Chair creates the meeting, the others take part)
-                    // MMM LIFE is not offered until it has been tested (2026-12-16, the user: "we have not tested it yet"): add "LIFE" to this list to offer it again
-                    foreach (var mmmApp in new[] { "MEET" })
+                    // MMM LIFE is offered again (2026-12-16, the user: "add MMM life to the Metaverse Apps"; it had been taken out until tested): every person has a home now
+                    foreach (var mmmApp in new[] { "MEET", "LIFE" })
                         if (Described(mmmApp) is { Count: > 0 } life)
                             items.Add((JsonNode)new JsonObject
                             {

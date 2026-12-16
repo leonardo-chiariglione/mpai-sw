@@ -207,8 +207,9 @@ MeetingServices? seatsGiver = null;      // the meeting services, made below: th
 app.MapPost("/viewer/life/seat", async (HttpContext ctx, string persona, string seat) =>
 {
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller
-          && !m.IsAUser(caller) && m.AccountLevelOf(caller) == MInstance.Manager && m.HumanOf(caller) is { } human)) return Results.StatusCode(403);
-    if (!seat.StartsWith("Apt-", StringComparison.Ordinal) || !System.Text.RegularExpressions.Regex.IsMatch(seat, @"-S\d+$")) return Results.BadRequest("not a seat of the apartment");
+          && !m.IsAUser(caller) && m.HumanOf(caller) is { } human)) return Results.StatusCode(403);
+    // a seat of the caller's own home (the Apartment of the Chair, the Villa of anybody else: 2026-12-16)
+    if (m.OwnerOfHomeItem(seat) != caller || !System.Text.RegularExpressions.Regex.IsMatch(seat, @"-S\d+$")) return Results.BadRequest("not a seat of your home");
     var holder = m.Get(persona)?.Holder;
     if (holder is null || !(holder == caller || m.AUsersOf(human).Contains(holder))) return Results.StatusCode(403);
     return seatsGiver is not null && await seatsGiver.GrantSeatAsync(holder, persona, seat) ? Results.Ok() : Results.StatusCode(409);

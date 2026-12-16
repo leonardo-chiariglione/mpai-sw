@@ -543,7 +543,7 @@ public class MmmWorldTests
         Assert.Equal("Visitor", (string?)w.M.Get("Account-Bruno-human")!.Body!["AccountLevel"]);
         Assert.Equal("Anna-Persona", (string?)w.M.Get("Account-Anna-human")!.Body!["Items"]![0]!["ItemID"]);
         var b = new MmmClient(w.Http, "Bruno", bruno.Tokens["Bruno"]); var a = new MmmClient(w.Http, "Anna", anna.Tokens["Anna"]);
-        Assert.False((await AskSeat(b, w.Services)).ContainsKey("seat"));                    // invited by the chair, but its Account is a Visitor Account
+        Assert.False((await AskSeat(b, w.Services)).ContainsKey("seat"));                    // invited by the chair, but its Account is a Visitor Account (only in a meeting MMM meeting created is it seated)
         Assert.True((await AskSeat(a, w.Services)).ContainsKey("seat"));
     }
 
