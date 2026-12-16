@@ -981,6 +981,7 @@ async function enterWithAccount() {
   const q = new URLSearchParams(location.search);
   if (q.get('go') === 'life') await myMmmLife(info);      // MY MMM LIFE (2026-12-01): seated at the desk of the studio, with the desk and the A-Users' panels
   else if (q.get('go') === 'meet') meetNow(info);         // BUSINESS MEETING (2026-12-16): the MMM Chair is asked for the meeting to create, then everybody is taken to the meeting room
+  else if (q.get('go') === 'show') showNow(info);         // MMM SHOW (2026-12-16): everybody is taken to the auditorium of the Theatre and seated
   if (q.get('link') || q.has('devices')) linkPanel(q.get('link'));
 }
 // AN ACCOUNT REGISTERED BEFORE NAMES WERE ASKED (2026-12-09): the H-User is named once, at the next entry, as it would have been at registration; the name is kept with the Account.
@@ -1477,6 +1478,23 @@ async function takeMe(wanted) {
   if (mv.http !== 200) return { ok: false, text: `I could not take you there: ${mv.body?.paStatus?.detail ?? mv.http}.` };
   Object.assign(client, { loc: p.room.id, at: p.room.id, ox, oy, x, y, yaw, seated: false, sent: '' });
   return { ok: true, text: `you are in the ${p.room.name}.` };
+}
+// MMM SHOW (2026-12-16, the user: "make that the MMM Show App"): the person is taken to the auditorium of the Theatre and seated, facing the stage; the first free seat nearest the middle of the
+// third row. The first slice seats the H-User only: its A-Users stay where they are. The foyer and the auditorium are public, the stage is the performers'.
+async function showNow(info) {
+  const th = W?.buildings?.find(b => b.id === 'Theatre'), aud = th?.rooms?.find(r => r.kind === 'auditorium');
+  if (!aud?.seats?.length) { client.say['MMM show'] = 'MMM show: there is no theatre in this world.'; return; }
+  await pause(1500);
+  if (client.aboard) { client.say['MMM show'] = 'MMM show: you are in a taxi.'; return; }
+  if (client.seated && String(client.loc ?? '').startsWith('Theatre-Auditorium-S')) { client.say['MMM show'] = 'You are in your seat in the auditorium.'; return; }
+  const taken = new Set((client.things ?? []).map(t => t.At));
+  const free = aud.seats.filter(s => !taken.has(s.id)).sort((a, b) => (Math.abs(a.y - 2.8) * 2 + Math.abs(a.x) * 0.3) - (Math.abs(b.y - 2.8) * 2 + Math.abs(b.x) * 0.3));
+  if (!free.length) { client.say['MMM show'] = 'MMM show: the auditorium is full.'; return; }
+  const r = await takeMe(aud.name);
+  if (!r.ok) { client.say['MMM show'] = `MMM show: ${r.text}`; return; }
+  const s = free[0];
+  await takeSeat({ seat: s.id, x: th.x + aud.x + s.x, y: th.y + aud.y + s.y, yaw: s.yaw, room: aud.id });
+  client.say['MMM show'] = client.loc === s.id ? 'You are in your seat in the auditorium, facing the stage.' : `MMM show: you could not be seated. ${client.status ?? ''}`;
 }
 // BUSINESS MEETING (2026-12-16), the App's two modes by who presses it: the MMM Chair is asked for the meeting to create (title, guests, the time it starts) and then, like everybody else, is
 // taken to the meeting room; a guest who comes before the start is told when it starts and is seated then (askSeat waits; the page is kept open).
