@@ -80,6 +80,8 @@
   .ptype .pn { font-size:12px; opacity:.75; }
   .ptype:hover, .ptype.on { background:var(--accent); color:var(--on); }
   .papps { padding:6px 0; }
+  .pabout { padding:6px 18px; max-width:520px; line-height:1.45; }
+  .pabout p { margin:0 0 10px; }
   .papp { padding:7px 14px; cursor:pointer; color:var(--ink); }
   .papp:hover { background:#d6e0ff; } .papp.on { background:var(--accent); color:var(--on); font-weight:600; }
   .pdetail:not(:empty) { margin-top:12px; }
@@ -191,7 +193,6 @@
       <div class="searchbar">
         <input type="search" id="q" placeholder="Search Apps" autocomplete="off">
         <div class="seg" id="scope"><span data-s="local">This machine</span><span data-s="store">MPAI Store</span><span data-s="mas">MPAI as a Service</span></div>
-        <div class="webwelcome" id="webWelcome" hidden>Welcome to Thalia-web and enjoy MPAI Apps in your browser</div>
       </div>
       <div class="notice" id="notice" hidden></div>
       <div id="view"></div>
@@ -327,7 +328,7 @@ async function load() {
   if (text === shown) { drawStage(); return; }
   shown = text; catalogue = JSON.parse(text);
   // THL WEB (2026-12-04): this same page, in a browser on the internet: there is no window of Thalia to hide or close.
-  if (catalogue.web) { $('#ret').hidden = true; $('#quit').textContent = 'Exit'; $('#quit').title = 'Leave Thalia: you are signed out'; }
+  if (catalogue.web) { $('#ret').hidden = !catalogue.here; $('#quit').textContent = 'Exit'; $('#quit').title = 'Leave Thalia: you are signed out'; }
   if (new URLSearchParams(location.search).has('first')) { catalogue.apps = []; catalogue.running = []; }   // ?first=1 shows Thalia as a User sees it the first time: no Apps yet
   const open = new Set([...document.querySelectorAll('details[open]')].map(d => d.dataset.id));
   render(); drawStage();
@@ -356,11 +357,8 @@ $('#myCommand').onkeydown = e => {
 };
 // "Thalia, start a meeting" (2026-12-09, the user: one entry, everything by command): the form of the meeting is the one the MMM Conference App had; its answer is said in the Response
 async function startMeetingByCommand() {
-  const where = 'mas', given = await meetingForm(where);
-  if (!given) { $('#answered').textContent = 'Thalia: the meeting was not started.'; return; }
-  const r = await fetch(`/api/run/${where}/TEC`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(given) });
-  if (r.status === 409) { const j = await r.json().catch(() => ({})); $('#answered').textContent = 'Thalia: ' + (j.error || 'a conference is already running.'); return; }
-  $('#answered').textContent = r.ok ? 'Thalia: the meeting is being created (the world takes a few minutes). When it is ready, say: Thalia, take me to the meeting.' : 'Thalia: the meeting could not be started.';
+  const to = $('#stFrame').contentWindow, at = new URL(stagedUrl).origin, given = await meetingForm('world');
+  to.postMessage({ type: 'mmm-meeting-form', given: given || null }, at);
 }
 addEventListener('message', e => {
   if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;
@@ -393,13 +391,12 @@ function render() {
   if (catalogue.web && view === 'home' && !columnCard) { view = 'apps'; syncControls(); }
   $('.searchbar').hidden = false; $('#q').hidden = false;
   $('#scope').hidden = isRemote();
-  $('#webWelcome').hidden = !catalogue.web; $('.searchbar').style.flexWrap = catalogue.web ? 'wrap' : '';
   $('#machine').textContent = isRemote() ? `${catalogue.web ? 'Thalia: the demo Apps' : 'Remote Thalia: the Apps'} of MPAI as a Service at ${new URL(catalogue.mas).hostname}` : `${m.os}, ${m.arch}; graphics: ${m.gpu}`;
   $('#notice').hidden = view === 'home' || !(catalogue.masProblem && wheres().includes('mas'));        // said where the User looks in that place, not on Home
   $('#notice').textContent = catalogue.masProblem || '';
   $('#q').placeholder = view === 'running' ? 'Search running Apps' : 'Search Apps by name or by what they do';
 
-  $('.searchbar').hidden = view === 'store' || view === 'settings' || view === 'devices' || view === 'about';       // Home has it: it is where the User says where, and what, to look for
+  $('.searchbar').hidden = !!catalogue.web || view === 'store' || view === 'settings' || view === 'devices' || view === 'about';       // THL Web has no search box and no welcome line (2026-12-15: its first screen is the Types, with About Thalia first). Home has it: it is where the User says where, and what, to look for
   if (view === 'about') { $('#notice').hidden = true; if (!aboutDrawn) aboutView(); return; }
   if (view === 'store') { $('#notice').hidden = true; if (!storeDrawn) storeView(); return; }
   if (view === 'settings') { $('#notice').hidden = true; if (!settingsDrawn) settingsView(); return; }
@@ -439,7 +436,18 @@ function render() {
 // their Type - the mouse resting on a Type shows its Apps, a click on an App shows its card. An App M3337 does not list is under Other.
 const APP_TYPES = { ACR: 'Access', MAC: 'Access', EAE: 'Audio', ARP: 'Audio', ASM: 'Audio', HCI: 'Connected Autonomous Vehicle', CAO: 'Metaverse', TEC: 'Metaverse', AVS: 'Conference', VCA: 'Conference',
   MTS: 'Conversation', MCA: 'Conversation', CAS: 'Conversation', CPS: 'Conversation', AMC: 'Conversation', TST: 'Conversation', CEC: 'Conversation',
-  CPP: 'Finance', TMA: 'Media', AUA: 'Metaverse', LIFE: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
+  CPP: 'Finance', TMA: 'Media', LIFE: 'Metaverse', LTP: 'Performance', AMQ: 'Search', MQA: 'Search', AES: 'Speech', SME: 'Speech', SRS: 'Speech', NPR: 'Text' };
+// ABOUT THALIA (2026-12-15), THL Web only: a Type of its own, first in the list, whose panel says what Thalia is instead of listing Apps; the same words are over the sign-in card.
+const ABOUT_THALIA = 'About Thalia';
+const ABOUT_THALIA_TEXT = ['Welcome to Thalia, a demo service of AI-based applications based on MPAI standards.',
+  'The purpose is NOT to demonstrate the quality of MPAI applications. Thalia demonstrates that it is possible to implement AI-based applications in a variety of application domains using MPAI standard components.',
+  'Register to access Thalia. You will receive a confirmation of your registration.'];
+function aboutThaliaCard() {
+  const c = document.createElement('section'); c.className = 'card'; c.style.maxWidth = '460px';
+  c.innerHTML = '<b style="font-size:19px"></b>'; c.firstChild.textContent = ABOUT_THALIA;
+  for (const t of ABOUT_THALIA_TEXT) { const p = document.createElement('p'); p.className = 'desc'; p.textContent = t; c.appendChild(p); }
+  return c;
+}
 const TYPE_ORDER = ['Access', 'Audio', 'Conference', 'Connected Autonomous Vehicle', 'Conversation', 'Finance', 'Media', 'Metaverse', 'Performance', 'Search', 'Speech', 'Text', 'Other'];
 const typeOf = id => APP_TYPES[id] || 'Other';
 const NOT_PICKED = new Set(['VMS']);                                    // not an App to run: VMS is part of Avatar-Based Videoconference (the user: "NO TO VMS")
@@ -460,6 +468,7 @@ function typePicker(items) {
     pickedType = t;
     left.querySelectorAll('.ptype').forEach(d => d.classList.toggle('on', d.dataset.t === t));
     right.innerHTML = '';
+    if (t === ABOUT_THALIA) { const a = document.createElement('div'); a.className = 'pabout'; for (const x of ABOUT_THALIA_TEXT) { const p = document.createElement('p'); p.textContent = x; a.appendChild(p); } right.appendChild(a); return; }
     for (const i of items.filter(i => typeOf(i.id) === t).sort((x, y) => x.name.localeCompare(y.name))) {
       const b = document.createElement('div'); b.className = 'papp'; b.textContent = i.name; b.title = i.id;
       b.classList.toggle('on', i.id === pickedApp); b.onclick = () => open(i, b); b.onmouseenter = () => explain(i.id); right.appendChild(b);
@@ -493,10 +502,10 @@ function typePicker(items) {
     if (Array.isArray(d.manual) && d.manual.length) { const ol = document.createElement('ol'); for (const line of d.manual) { const li = document.createElement('li'); li.textContent = line; ol.appendChild(li); } info.appendChild(ol); }
     else { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Not written yet.'; info.appendChild(p); }
   };
-  for (const t of TYPE_ORDER) {
-    const k = items.filter(i => typeOf(i.id) === t).length; if (!k) continue;
+  for (const t of (catalogue && catalogue.web ? [ABOUT_THALIA, ...TYPE_ORDER] : TYPE_ORDER)) {
+    const k = t === ABOUT_THALIA ? 0 : items.filter(i => typeOf(i.id) === t).length; if (!k && t !== ABOUT_THALIA) continue;
     const d = document.createElement('div'); d.className = 'ptype'; d.dataset.t = t;
-    d.innerHTML = `<span></span><span class="pn">${k}</span>`; d.firstChild.textContent = t;
+    d.innerHTML = `<span></span><span class="pn">${t === ABOUT_THALIA ? '' : k}</span>`; d.firstChild.textContent = t;
     d.onmouseenter = () => show(t); d.onclick = () => show(t); left.appendChild(d);
   }
   // THE PANEL GOES when the mouse leaves the picker and the panel (a moment's grace to cross from one to the other), on Escape, on a click elsewhere, and with the picker
@@ -508,7 +517,8 @@ function typePicker(items) {
   addEventListener('pointerdown', e => { if (!box.contains(e.target) && !info.contains(e.target)) hide(); });
   const watch = setInterval(() => { if (!box.isConnected) { info.remove(); clearInterval(watch); } }, 500);
   box.append(left, right); document.body.appendChild(info);           // fixed in the page, not inside the blurred picker
-  if (pickedType && items.some(i => typeOf(i.id) === pickedType)) show(pickedType);
+  if (catalogue && catalogue.web && (!pickedType || pickedType === ABOUT_THALIA)) show(ABOUT_THALIA);        // THL Web opens on About Thalia
+  else if (pickedType && items.some(i => typeOf(i.id) === pickedType)) show(pickedType);
   const again = shownApp;                                                  // a panel that is open stays open when Thalia redraws; one that has gone does not come back
   if (again && items.some(i => i.id === again && typeOf(i.id) === pickedType)) explain(again);
   const kept = items.find(i => i.id === pickedApp);
@@ -576,12 +586,13 @@ function viaForm(title) {
 // The meeting of the MMM Conference: what Run-Meeting.ps1 would ask at its console. Empty fields: as at the last meeting.
 // N-72 (2026-12-04): asked from the distributed Thalia (where 'mas'), the conference is created by the Thalia of the desktop of MPAI as a Service and the invitations are sent by the Service's mailbox.
 function meetingForm(where) {
-  const service = where === 'mas';
+  const service = where === 'mas', world = where === 'world';        // world: CreateMeeting, in the running world: it asks only what it uses, and sends no email
   return new Promise(done => {
     const d = document.createElement('dialog'); d.className = 'card'; d.style.cssText = 'max-width:520px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px';
     d.innerHTML = `<h3 style="margin:0 0 8px">MMM Conference</h3>
       <p class="desc" style="margin:0 0 10px">${service ? 'MPAI as a Service has its desktop create the conference. You chair it: the person signed in. One conference at a time.' : 'You chair it, with the name you registered with Thalia.'} A field left empty is as at the last meeting.</p>
       <label style="display:block;margin:6px 0">The title of the meeting (in the invitations, with the times in UTC)<br><input name="t" maxlength="100" style="width:100%" placeholder="e.g. MPAI-XRV weekly call"></label>
+      <label class="msg" style="display:none;margin:6px 0">A message to the guests (in the invitation)<br><textarea name="x" rows="4" maxlength="2000" style="width:100%;font:inherit" placeholder="e.g. We discuss the draft of the standard: please read it before."></textarea></label>
       <div style="margin:6px 0">The guests: tick the people to call<div class="people" style="max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:4px"><span class="desc">Reading the list...</span></div></div>
       <label style="display:block;margin:6px 0">Others, not in the list: the emails of their MMM Accounts, separated by commas<br><input name="g" style="width:100%" placeholder="anna@example.com, bruno@example.com"></label>
       <label style="display:block;margin:6px 0"><input type="checkbox" name="e" checked> ${service ? 'Email the invitation to the guests now (sent by MPAI as a Service; their replies come to you)' : 'Email the invitation to the guests now (from your Outlook)'}</label>
@@ -590,7 +601,14 @@ function meetingForm(where) {
       <label style="display:block;margin:6px 0">The Secretary <select name="m"><option value="spoken">spoken (Whisper, the language model, the voices)</option><option value="written">written (requests typed)</option></select></label>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="act secondary" value="no">Cancel</button><button class="act" value="yes">Start the conference</button></div>`;
     document.body.appendChild(d);
-    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = [...[...d.querySelectorAll('.people input:checked')].map(x => x.value), ...d.querySelector('[name=g]').value.split(',').map(x => x.trim()).filter(Boolean)].join(', '), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; const e2 = d.querySelector('[name=e]').checked ? 'send' : 'none', ti = d.querySelector('[name=t]').value.trim(); d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v, Mail: e2 }, g ? { Guests: g } : {}, ti ? { Title: ti } : {}) : null); });
+    if (world) {
+      d.querySelector('.msg').style.display = 'block';
+      d.querySelector('.desc').textContent = 'The meeting is created in the world you are in. Your User sends the invitations; replies come to you.';
+      d.querySelector('[name=e]').closest('label').lastChild.textContent = ' Email the invitation to the guests now';
+      for (const n of ['v', 'm', 'h']) d.querySelector('[name=' + n + ']').closest('label').style.display = 'none';
+      d.querySelector('button[value=yes]').textContent = 'Create the meeting';
+    }
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = [...[...d.querySelectorAll('.people input:checked')].map(x => x.value), ...d.querySelector('[name=g]').value.split(',').map(x => x.trim()).filter(Boolean)].join(', '), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; const e2 = d.querySelector('[name=e]').checked ? 'send' : 'none', ti = d.querySelector('[name=t]').value.trim(); d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v, Mail: e2, Message: d.querySelector('[name=x]').value.trim() }, g ? { Guests: g } : {}, ti ? { Title: ti } : {}) : null); });
     d.showModal();
     fetch('/api/people', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ ok: false })).then(r => {      // the registry's names; the emails stay on the machine
       const box = d.querySelector('.people'); box.innerHTML = '';
@@ -1234,12 +1252,12 @@ const needsSignIn = () => !!(catalogue && catalogue.account && catalogue.account
 let signCard = null;
 function signInView() {
   columnCard = null; registerAsked = false;                     // the registration of the person's details is asked after signing in, with the account's email
-  $('#scope').hidden = true; $('.searchbar').hidden = !catalogue.web; $('#webWelcome').hidden = !catalogue.web; $('#q').hidden = !!catalogue.web;   // THL Web: the welcome is there before signing in too
+  $('#scope').hidden = true; $('.searchbar').hidden = true;
   $('#notice').hidden = !catalogue.masProblem; $('#notice').textContent = catalogue.masProblem || '';
   $('#machine').textContent = `${catalogue.web ? 'Thalia: the demo Apps' : 'Thalia: the Apps'} of MPAI as a Service at ${new URL(catalogue.mas).hostname}`;
   signCard = signCard || signInCard(catalogue.account.email || '');
   const v = $('#view');
-  if (signCard.parentElement !== v) { v.innerHTML = ''; v.appendChild(signCard); }      // drawn once: what is being typed stays
+  if (signCard.parentElement !== v) { v.innerHTML = ''; if (catalogue.web) v.appendChild(aboutThaliaCard()); v.appendChild(signCard); }      // drawn once: what is being typed stays
 }
 function signInCard(knownEmail) {
   const c = document.createElement('section'); c.className = 'card'; c.style.maxWidth = '460px';
@@ -1247,7 +1265,7 @@ function signInCard(knownEmail) {
   const show = (mode, email, password = '') => {
     const T = {
       signin: ['Sign in to Thalia', 'Your email and your password, the same for every Thalia App.', 'Sign in'],
-      register: ['New account', 'A code is sent to your email: the account is made when you give it back.', 'Send me the code'],
+      register: ['New account', 'Your email and a password. If you are invited, a code is sent to your email and the account is made when you give it back; if not, you will receive a message confirming your registration.', 'Register'],
       confirm: ['Give the code', 'The code was sent to your email. It is valid for 15 minutes.', 'Make my account'],
       recover: ['A new password', 'A code is sent to your email: with it you give a new password.', 'Send me the code'],
       reset: ['Give the code and the new password', 'The code was sent to your email, if it has an account. It is valid for 15 minutes.', 'Set the password'],
@@ -1280,6 +1298,7 @@ function signInCard(knownEmail) {
       $c('.go').disabled = false;
       if (r.next === 'confirm') { show('confirm', a, pass); const o = c.querySelector('.out'); o.style.color = 'var(--ok)'; o.textContent = r.text; return; }     // the password is right, the email not proved yet
       if (!r.ok) { say(r.text + (r.wait ? ` (${r.wait > 90 ? Math.ceil(r.wait / 60) + ' minutes' : r.wait + ' s'})` : ''), false); return; }
+      if (r.pending) { say(r.text, true); return; }                          // not yet on the list of invited people: the registration is kept, a message will confirm it
       if (mode === 'register') { show('confirm', a, pass); return; }
       if (mode === 'recover') { show('reset', a); return; }
       if (mode === 'unlock') { show('signin', a); c.querySelector('.out').textContent = r.text; return; }

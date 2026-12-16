@@ -169,6 +169,14 @@ static class ThlWeb
         }
 
         // ---- what the page asks ------------------------------------------------------------------------------------------------------------------------
+        // RETURN TO WINDOWS, FOR A PERSON AT THIS MACHINE (2026-12-10): the page opened from localhost fills this machine's screen, so it can be hidden as the desktop Thalia can.
+        app.MapPost("/api/windows", (HttpContext ctx) =>
+        {
+            if (!Here(ctx)) return Results.NotFound();
+            if (OperatingSystem.IsWindows()) { var w = GetForegroundWindow(); if (w != IntPtr.Zero) ShowWindow(w, 6); }   // SW_MINIMIZE
+            return Results.Ok();
+        });
+
         app.MapGet("/api/catalogue", async Task<IResult> (HttpContext ctx) =>
         {
             var who = await SignedIn(ctx);
@@ -215,7 +223,7 @@ static class ThlWeb
             return Results.Json(new JsonObject
             {
                 ["machine"] = new JsonObject { ["os"] = "", ["arch"] = "", ["gpu"] = "" },
-                ["profile"] = "remote", ["web"] = true,
+                ["profile"] = "remote", ["web"] = true, ["here"] = Here(ctx),
                 ["account"] = new JsonObject { ["required"] = true, ["signedIn"] = who is not null, ["email"] = ctx.Request.Cookies[EmailCookie] ?? "" },
                 ["mas"] = $"https://{ctx.Request.Host.Host}/", ["masProblem"] = problem, ["apps"] = items, ["running"] = running
             });
@@ -553,6 +561,13 @@ static class ThlWeb
                     var r = await Ask(ctx, HttpMethod.Delete, "Private/" + Uri.EscapeDataString(appName) + (key.Length > 0 ? "/" + Uri.EscapeDataString(key) : ""), session: mine);
                     return Results.Json(new { ok = r.Status == 200, text = Said(r, r.Status == 200 ? "Deleted." : "Not deleted.") });
                 }
+                case "decide":
+                {
+                    // the Yes or the No of a registration, from the link of the notice (the token says which email and is signed by the Service)
+                    var r = await Ask(ctx, HttpMethod.Post, "Account/Decide", new JsonObject { ["Token"] = (string?)given["Token"] ?? "", ["Decision"] = (string?)given["Decision"] ?? "" });
+                    var j = r.Body as JsonObject;
+                    return Results.Json(new { ok = r.Status == 200, text = Said(r, "Not done."), email = (string?)j?["Email"], enabled = (bool?)j?["Enabled"] == true });
+                }
                 case "register" or "confirm" or "recover" or "reset" or "askunlock" or "unlock":
                 {
                     var route = step switch { "register" => "Register", "confirm" => "Confirm", "recover" => "Recover", "reset" => "Reset", "askunlock" => "AskUnlock", _ => "Unlock" };
@@ -564,10 +579,31 @@ static class ThlWeb
                         var after = await SignIn(ctx, F("Email"), password);
                         return Results.Json(new { ok = after.Ok, text = after.Ok ? text : text + " " + after.Text, wait = after.Wait });
                     }
-                    return Results.Json(new { ok = r.Status == 200, text });
+                    // an email not yet on the list of invited people: its registration is kept by the Service and a message will confirm it (no code, no account yet)
+                    return Results.Json(new { ok = r.Status == 200, text, pending = step == "register" && r.Status == 200 && r.Body is JsonObject pb && (bool?)pb["Pending"] == true });
                 }
                 default: return Results.NotFound();
             }
+        });
+
+        // THE PAGE OF THE DECISION (the link of the notice of a registration): it only asks; the buttons POST to /api/account/decide
+        app.MapGet("/decide", (HttpContext ctx) =>
+        {
+            ctx.Response.Headers.CacheControl = "no-store";
+            return Results.Content(@"<!doctype html><html lang=""en""><head><meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width,initial-scale=1""><title>Thalia: a registration to decide</title>
+<style>body{font:17px system-ui,Segoe UI,sans-serif;max-width:560px;margin:12vh auto;padding:0 18px;color:#000}button{font:inherit;padding:10px 26px;margin-right:12px;border-radius:8px;border:1px solid #5b6273;cursor:pointer}#yes{background:#08752b;color:#fff;border-color:#08752b}</style></head>
+<body><h2>Thalia: a registration to decide</h2><p id=""q"">...</p><p id=""b"" hidden><button id=""yes"">Yes, enable</button><button id=""no"">No</button></p>
+<script>
+const t = new URLSearchParams(location.search).get('t') || '', q = document.getElementById('q'), b = document.getElementById('b');
+const ask = async d => (await fetch('/api/account/decide', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ Token: t, Decision: d }) })).json().catch(() => ({ ok: false, text: 'Thalia does not answer.' }));
+(async () => {
+  const r = await ask('');
+  if (!r.ok) { q.textContent = r.text; return; }
+  if (r.enabled) { q.textContent = r.email + ' is already enabled.'; return; }
+  q.textContent = r.email + ' asked to register at Thalia. Enable this email? If you press Yes, the person is told by email.'; b.hidden = false;
+  for (const [id, d] of [['yes', 'yes'], ['no', 'no']]) document.getElementById(id).onclick = async () => { b.hidden = true; q.textContent = '...'; const x = await ask(d); q.textContent = x.text; };
+})();
+</script></body></html>", "text/html; charset=utf-8");
         });
 
         app.MapGet("/api/account/private", async Task<IResult> (HttpContext ctx) =>
@@ -640,6 +676,15 @@ static class ThlWeb
 
 
     // THE MMM MANAGER (2026-12-05): the email this web application is started with (THL_MMM_MANAGER, Start-THL-Web.ps1); the one signed in is compared with it. None given: nobody.
+    // A PERSON AT THIS MACHINE: the page opened from localhost on it (not through a proxy, which says who asks in X-Forwarded-For)
+    private static bool Here(HttpContext ctx) =>
+        ctx.Connection.RemoteIpAddress is { } from && System.Net.IPAddress.IsLoopback(from) && ctx.Request.Host.Host is "localhost" or "127.0.0.1" or "[::1]"
+        && !ctx.Request.Headers.ContainsKey("X-Forwarded-For");
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr window, int how);
+
+
     private static bool IsMmmManager(HttpContext ctx) =>
         Environment.GetEnvironmentVariable("THL_MMM_MANAGER") is { Length: > 0 } manager && string.Equals(ctx.Request.Cookies[EmailCookie], manager, StringComparison.OrdinalIgnoreCase);
 
