@@ -1,25 +1,37 @@
 using System.Diagnostics;
-using System.Text.Json;
 using System.Text.Json.Nodes;
 
 namespace Mpai.Mmm.Client;
 
-// THE SCRIPTED SHOW OF THE THEATRE (2026-12-16, the user: "build the scripted show on the stage"; MMM show). The show is the Longer Evening of XRV-LTP, "The Lamplighter": its script is
-// Apps/MMM/SHOW/Show/show.json (what the Process Action lists of Test/Data/XRV/LongerEvening say, in the words of the Theatre of MMM city) and its voices are the recordings of its lines.
-// The performer is a Process of its own, the show's: the stage and the backstage are its - the Rights to them are its Rights - and the Persona Anna is its Persona. Each line is a Speech Object
-// (OSD-BSO-V1.5) that the show's Process places at the stage microphone, an Item of the whole Theatre building: whoever is in the building - the audience in the seats, the people in the foyer -
-// hears it, as it goes on (a Speech Object has its own duration). The first slice: Anna walks onto the stage, and her lines, Bot's, the guests' and the applause are heard as Speech Objects.
+// THE SCRIPTED SHOW OF THE THEATRE AND THE SQUARE (2026-12-16, the user: "build the scripted show on the stage" and "the two places are shown on the stage and on the screen (the MV square)").
+// The show is the Longer Evening of XRV-LTP, "The Lamplighter": Anna performs on the stage of the Theatre (the Real Environment of XRV-LTP) while Bot and three guests perform in the Metaverse Square
+// (its Virtual Environment); each place has a screen that shows the other one (drawn by the page). The script is Apps/MMM/SHOW/Show/show.json - the movements and the lines of the Process Action
+// lists of Test/Data/XRV/LongerEvening, in the words of the world - and its voices are the recordings of the lines.
+// Each performer is a Process of its own, with its own Persona. The stage and the backstage are Anna's (her Rights); the Square is public. A line is a Speech Object (OSD-BSO-V1.5) that the performer
+// places at the microphone of each place: whoever is in the Theatre (the Theatre's microphone is an Item of the whole building) or in the Square hears it, as it goes on (a Speech Object has its own
+// duration) - the two places hear one another, as they see one another on the screens.
 public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
 {
-    public const string Service = "TheatreShow", Performer = "Anna-Persona", Stage = "Theatre-Stage", Backstage = "Theatre-Backstage", Mic = "Theatre-Mic", Building = "Theatre";
+    public const string Stage = "Theatre-Stage", Backstage = "Theatre-Backstage", TheatreMic = "Theatre-Mic", SquareMic = "MVS-Mic", Building = "Theatre", Square = "MVS";
 
-    // In the world: the show's Process with the Persona Anna, the Rights to the stage and the backstage (they are not public), and the stage microphone. Called when the world is set up.
+    // who -> (Process, Persona, model, the M-Location its Persona is at)
+    private static readonly Dictionary<string, (string Service, string Persona, string Model, string Place)> Cast = new(StringComparer.Ordinal)
+    {
+        ["Anna"] = ("Anna-Show", "Anna-Persona", "catalogue/Female_Adult_09.glb", Stage),
+        ["Bot"] = ("Bot-Show", "Bot-Persona", "catalogue/Male_Adult_20.glb", Square),
+        ["Guest1"] = ("Guest1-Show", "Guest1-Persona", "catalogue/Female_Adult_10.glb", Square),
+        ["Guest2"] = ("Guest2-Show", "Guest2-Persona", "catalogue/Male_Adult_19.glb", Square),
+        ["Guest3"] = ("Guest3-Show", "Guest3-Persona", "catalogue/Female_Adult_11.glb", Square),
+    };
+
+    // In the world: each performer's Process with its Persona, the Rights to the stage and the backstage (they are not public) for Anna, and the microphones of the two places.
     public static void Setup(MInstance m, JsonObject world)
     {
         if (world["buildings"]!.AsArray().OfType<JsonObject>().FirstOrDefault(b => (string?)b["id"] == Building) is null) return;
-        m.AddService(Service, Performer, "catalogue/Female_Adult_09.glb");
-        foreach (var id in new[] { Stage, Backstage }) if (m.Get(id) is { } room) room.Holder = Service;
-        m.AddLocation(Mic, holder: Service, isPublic: true, x: 0, y: -6, size: 1, perceptible: false, at: Building);
+        foreach (var c in Cast.Values) m.AddService(c.Service, c.Persona, c.Model);
+        foreach (var id in new[] { Stage, Backstage }) if (m.Get(id) is { } room) room.Holder = Cast["Anna"].Service;
+        m.AddLocation(TheatreMic, holder: Cast["Anna"].Service, isPublic: true, x: 0, y: -6, size: 1, perceptible: false, at: Building);
+        m.AddLocation(SquareMic, holder: Cast["Anna"].Service, isPublic: true, x: -9, y: 0, size: 1, perceptible: false, at: Square);
     }
 
     private int running;
@@ -37,7 +49,7 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
     private async Task RunAsync()
     {
         var script = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(folder, "show.json")))!.AsObject();
-        var me = new MmmClient(http, Service, m.TokenOf(Service));
+        var clients = Cast.ToDictionary(c => c.Key, c => new MmmClient(http, c.Value.Service, m.TokenOf(c.Value.Service)), StringComparer.Ordinal);
         var run = Interlocked.Increment(ref runs);
         var clock = Stopwatch.StartNew();
         var lines = new List<Task>();
@@ -46,6 +58,7 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
         {
             var wait = TimeSpan.FromSeconds((double)e["t"]!) - clock.Elapsed;
             if (wait > TimeSpan.Zero) await Task.Delay(wait);
+            var who = (string)e["who"]!;
             double X() => (double?)e["x"] ?? 0;
             double Y() => (double?)e["y"] ?? 0;
             double Yaw() => (double?)e["yaw"] ?? 0;
@@ -54,13 +67,14 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
                 case "add":
                 case "move":
                     {
-                        // Anna is brought in at the wing of the stage (a second run begins from where she stands), then she walks
-                        var at = m.Get(Performer)?.Location;
-                        var sa = MeetingServices.SeatedAt($"SA-Anna-{run}-{++n}", Yaw(), X(), Y());
+                        // a performer is brought in where the script says (a second run begins from where it stands), then it walks
+                        var cast = Cast[who];
+                        var at = m.Get(cast.Persona)?.Location;
+                        var sa = MeetingServices.SeatedAt($"SA-{who}-{run}-{++n}", Yaw(), X(), Y());
                         var r = at is null
-                            ? await me.PerformAsync("MM-Add", Uc2.C(Performer, at: Stage, with: sa))
-                            : await me.PerformAsync("MM-Move", Uc2.C(Performer, from: at, to: Stage, with: sa));
-                        if (r.Http != 200) Console.Error.WriteLine($"show: {e["kind"]} Anna at {e["t"]}: {Uc2.Said(r)}");
+                            ? await clients[who].PerformAsync("MM-Add", Uc2.C(cast.Persona, at: cast.Place, with: sa))
+                            : await clients[who].PerformAsync("MM-Move", Uc2.C(cast.Persona, from: at, to: cast.Place, with: sa));
+                        if (r.Http != 200) Console.Error.WriteLine($"show: {e["kind"]} {who} at {e["t"]}: {Uc2.Said(r)}");
                         break;
                     }
                 case "say":
@@ -68,13 +82,16 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
                         var wav = Path.Combine(folder, (string)e["wav"]!);
                         if (!File.Exists(wav)) break;
                         var pcm = Speech.PcmOfWav(await File.ReadAllBytesAsync(wav));
-                        var id = $"Show{run}-{(string)e["who"]!}-{Path.GetFileNameWithoutExtension(wav)}";
-                        // each line goes on by itself: the next one is not waited for - the lines are the script's, and so is the time between them
-                        lines.Add(Task.Run(async () =>
-                        {
-                            var r = await Speech.CaptureAsync(me, id, "ULoc-" + Service, Mic, pcm);
-                            if (r.Http != 200) Console.Error.WriteLine($"show: line {id}: {Uc2.Said(r)}");
-                        }));
+                        var speaker = clients.GetValueOrDefault(who) ?? clients["Anna"];             // the applause is the audience's: the show's first Process puts it
+                        var service = Cast.TryGetValue(who, out var c) ? c.Service : Cast["Anna"].Service;
+                        var id = $"Show{run}-{who}-{Path.GetFileNameWithoutExtension(wav)}";
+                        // each line goes on by itself, in both places: the next one is not waited for - the lines are the script's, and so is the time between them
+                        foreach (var (mic, suffix) in new[] { (TheatreMic, ""), (SquareMic, "-S") })
+                            lines.Add(Task.Run(async () =>
+                            {
+                                var r = await Speech.CaptureAsync(speaker, id + suffix, "ULoc-" + service, mic, pcm);
+                                if (r.Http != 200) Console.Error.WriteLine($"show: line {id}{suffix}: {Uc2.Said(r)}");
+                            }));
                         break;
                     }
             }

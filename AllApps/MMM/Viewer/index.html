@@ -612,7 +612,7 @@ if (!client && new URLSearchParams(location.search).has('world')) {      // a me
   const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#101820;color:#fff;font:20px sans-serif;text-align:center;padding:24px;z-index:99';
   d.textContent = 'This address does not say who you are, so you cannot take part. Open your own personal link (the one you were sent), or on the PC that runs the meeting the address printed for it, which ends with &user=YourName.'; document.body.appendChild(d);
 }
-window.mmmClient = client; window.mmmCamera = camera; window.mmmDrawn = drawn; window.mmmHandAndSummary = () => handAndSummary(); window.mmmSendTo = (to, id, text) => sendTo(to, id, text); window.mmmTakeSeat = seat => takeSeat(seat); window.mmmWalls = () => { ensureWalls(); return wallScreens; }; window.mmmBoards = boards; window.mmmSeatChairs = () => seatChairs;   // for the tests: they drive the keys of a client from outside
+window.mmmClient = client; window.mmmCamera = camera; window.mmmDrawn = drawn; window.mmmHandAndSummary = () => handAndSummary(); window.mmmSendTo = (to, id, text) => sendTo(to, id, text); window.mmmTakeMe = (w) => takeMe(w); window.mmmTakeSeat = seat => takeSeat(seat); window.mmmWalls = () => { ensureWalls(); return wallScreens; }; window.mmmBoards = boards; window.mmmSeatChairs = () => seatChairs;   // for the tests: they drive the keys of a client from outside
 const HALF = 3.8;   // the Square is 8 m across
 // A yaw in (-180, 180]: the range of OSD Orientation V1.5 (the viewer keeps it in [0, 360) while it turns).
 const yaw180 = a => { const n = ((a % 360) + 360) % 360; return n > 180 ? n - 360 : n; };
@@ -2473,6 +2473,12 @@ async function capture() {   // MM-Capture: the Things of the M-Location that th
   const pov = { Header: 'OSD-OPV-V1.5', PointOfViewID: 'POV-' + client.name, CartPosition: [client.x, client.y, client.eye ?? 1.6], Orientation: [yaw180(client.yaw), 0, 0] };
   // IN THE THEATRE (2026-12-16, MMM show): the room, the stage and the stage microphone are one hall: whoever is in the building sees the stage and hears the performers (the show's Speech Objects)
   const r = await act('locate/mm-capture', client.name, { At: String(client.at ?? '').startsWith('Theatre-') ? 'Theatre' : client.at, With: [pov] });
+  // THE SCREENS OF THE SHOW (2026-12-16): the Theatre and the Square see one another - whoever is in one of them is also given what MM-Capture returns of the other, to draw it on the screen
+  if (W && String(client.at ?? '').startsWith('Theatre-')) {
+    const other = 'MVS';
+    const o = await act('locate/mm-capture', client.name, { At: other, With: [pov] });
+    client.otherThings = o.http === 200 ? (o.body?.complements?.With?.[0]?.ItemValueOrRef?.[0]?.Things ?? []) : [];
+  } else client.otherThings = [];
   const scene = r.body?.complements?.With?.[0]?.ItemValueOrRef?.[0];
   if (r.http === 200 && scene && W?.city?.taxiRank && !client.taxiStarted) startTaxi();
   if (r.http === 200 && scene && envs.has('ProvingGround') && !client.groundStarted) startGround();
@@ -3285,7 +3291,7 @@ function drive(dt) {   // the keys: W/S or up/down walk, A/D or left/right turn;
 async function refresh() {
   let state;
   if (client) {
-    state = { MInstanceID: 'MI1', Performed: 0, Recent: [], Things: client.things, Hidden: [] };
+    state = { MInstanceID: 'MI1', Performed: 0, Recent: [], Things: client.otherThings?.length ? [...client.things, ...client.otherThings.filter(o => !client.things.some(t => t.ID === o.ID))] : client.things, Hidden: [] };
     document.getElementById('title').textContent = client.status;
     renderEars();
         document.title = client.heard.length ? 'heard: ' + client.heard.slice(-3).join(', ') : 'M-Instance viewer';   // what the tab says: what this User has heard
@@ -3360,6 +3366,28 @@ async function refresh() {
 // north wall), with their chairs - the chairs of the room are one piece of the model of the building, cut into one piece for each seat of the meeting room - and the Personae that sit in them are
 // drawn aside, at the two ends of the wall. It is only a drawing, for the one who looks: nobody moves in the M-Instance, nobody else's view is changed, and when you turn away from the screen you
 // see the room as it is - they are back in their seats, the chairs with them. Your own view is never moved for you.
+// THE SCREEN OF THE SHOW (2026-12-16, MMM show): a screen on the back wall of the stage of the Theatre shows the Metaverse Square (the Real Environment shows the Virtual one; the Square shows only its own show, not the Theatre). Seen from the back of
+// the auditorium, the stage shows the Square on that screen: the view of a camera standing in the Square, drawn on a plane; only while you are in the Theatre.
+let showScreens = null;
+function screensRender() {
+  if (!W || !client || !String(client.at ?? '').startsWith('Theatre-')) return;
+  if (!showScreens) {
+    const make = (x, y, z, ry, cam) => {
+      const target = new THREE.WebGLRenderTarget(768, 432);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(10.0, 5.8, 0.12), new THREE.MeshBasicMaterial({ color: 0x15100c }));
+      const pic = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 5.4), new THREE.MeshBasicMaterial({ map: target.texture, toneMapped: false }));
+      pic.position.z = 0.07; frame.add(pic); frame.position.set(x, y, z); frame.rotation.y = ry; scene.add(frame);
+      const camera = new THREE.PerspectiveCamera(cam.fov, 16 / 9, 0.1, 300); camera.position.set(...cam.at); camera.lookAt(...cam.look);
+      return { target, frame, camera };
+    };
+    showScreens = [
+      make(-40, 2.9, 56.3, Math.PI, { fov: 58, at: [-1.5, 1.7, 0], look: [-11, 1.5, 0] }),         // the back wall of the stage, facing the audience (north): the Square, seen from its east side, looking west
+    ];
+  }
+  const was = renderer.getRenderTarget();
+  for (const s of showScreens) { renderer.setRenderTarget(s.target); renderer.render(scene, s.camera); }
+  renderer.setRenderTarget(was);
+}
 let screenShownNow = false;
 function splitChairs(root, b) {
   const room = b.rooms.find(r => r.id === 'MeetingRoom'); if (!room) { chairsNote = 'no room in ' + b.id; return; }
@@ -3470,10 +3498,10 @@ renderer.setAnimationLoop(() => {
   }
   if (W && client) for (const l of buildingLabels) l.visible = client.loc === 'MVS';
   if (W && client) for (const g of gates) g.label.visible = g.at === client.loc;
-  if (W && client) for (const d of doors) d.leaf.visible = !!d.locked || !d.open || Math.hypot(client.x - d.x, client.y - d.y) > 2;      // one rule (2026-12-03): every door is seen; it opens as one comes to it, unless it is closed or closed to this User, and closes behind
-  if (W && client) for (const d of doors) if (d.label) d.label.visible = (d.from === client.at && client.at !== 'MVS' || d.to === client.at && d.from !== 'MVS') && (client.at === 'Atrium' || d.id === 'MeetingRoom-door' || Math.hypot(client.x - d.x, client.y - d.y) < 22);   // the doors of the place it is in: in the atrium all of them, elsewhere those within 22 m (13 m hid them; all of them piled up), and the MMM meeting room's always (2026-12-03)   // the names of the buildings are for whoever is outside
+  if (W && client) for (const d of doors) d.leaf.visible = d.id !== 'Theatre-StageSteps' && (!!d.locked || !d.open || Math.hypot(client.x - d.x, client.y - d.y) > 2);      // the steps to the stage are an opening of the proscenium, never a leaf (only the Rights keep the audience off the stage)      // one rule (2026-12-03): every door is seen; it opens as one comes to it, unless it is closed or closed to this User, and closes behind
+  if (W && client) for (const d of doors) if (d.label) d.label.visible = d.id !== 'Theatre-StageSteps' && (d.from === client.at && client.at !== 'MVS' || d.to === client.at && d.from !== 'MVS') && (client.at === 'Atrium' || d.id === 'MeetingRoom-door' || Math.hypot(client.x - d.x, client.y - d.y) < 22);   // the doors of the place it is in: in the atrium all of them, elsewhere those within 22 m (13 m hid them; all of them piled up), and the MMM meeting room's always (2026-12-03)   // the names of the buildings are for whoever is outside
   if (W && client) environmentFollows(dt);
-  if (client) drive(dt); else controls.update(); renderer.render(scene, camera); labels.render(scene, camera);
+  if (client) drive(dt); else controls.update(); screensRender(); renderer.render(scene, camera); labels.render(scene, camera);
 });
 await refresh(); setInterval(refresh, 500);
 window.viewerReady = true;
