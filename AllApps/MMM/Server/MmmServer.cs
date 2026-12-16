@@ -278,7 +278,10 @@ public static class MmmServer
 
         // What a human that has not registered yet is shown: the Personae the M-Instance offers (Register takes the choice). No token: there is no User yet.
         // Registration options: the Account Levels, then (for the one chosen) the Personae the M-Instance makes available. No token: there is no User yet.
-        app.MapGet("/api/v3.0/register/options", (HttpContext ctx) => Results.Json(m.AccountLevels.Where(l => l.Id != "Officer" || MayBeOfficer(ctx) || m.RequireCredentials).Select(l => new { id = l.Id, name = l.Name, description = l.Description, price = 0 })));
+        // THE OFFICER LEVEL IS NOT OFFERED (2026-12-16): only Visitor and Participant are chosen at registration. To re-instate it, set officerOffered to true (the rest of the Officer
+        // mechanism - the request to the MMM Chair, the Manager Console - is kept as it was).
+        const bool officerOffered = false;
+        app.MapGet("/api/v3.0/register/options", (HttpContext ctx) => Results.Json(m.AccountLevels.Where(l => l.Id != "Officer" || (officerOffered && (MayBeOfficer(ctx) || m.RequireCredentials))).Select(l => new { id = l.Id, name = l.Name, description = l.Description, price = 0 })));
         app.MapGet("/api/v3.0/register/personae", () => Results.Json(m.AvailableCatalogueEntries()));      // the Personae nobody has chosen
         // THE PERSON'S ANSWERS (2026-11-27): Never to an A-User; the outcome of its Officer request seen.
         // the name of the person's H-User (2026-12-09): {"Name": "Leonardo"}; refused with the reason
