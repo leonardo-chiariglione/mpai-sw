@@ -3366,28 +3366,178 @@ async function refresh() {
 // north wall), with their chairs - the chairs of the room are one piece of the model of the building, cut into one piece for each seat of the meeting room - and the Personae that sit in them are
 // drawn aside, at the two ends of the wall. It is only a drawing, for the one who looks: nobody moves in the M-Instance, nobody else's view is changed, and when you turn away from the screen you
 // see the room as it is - they are back in their seats, the chairs with them. Your own view is never moved for you.
-// THE SCREEN OF THE SHOW (2026-12-16, MMM show): a screen on the back wall of the stage of the Theatre shows the Metaverse Square (the Real Environment shows the Virtual one; the Square shows only its own show, not the Theatre). Seen from the back of
-// the auditorium, the stage shows the Square on that screen: the view of a camera standing in the Square, drawn on a plane; only while you are in the Theatre.
-let showScreens = null;
-function screensRender() {
-  if (!W || !client || !String(client.at ?? '').startsWith('Theatre-')) return;
-  if (!showScreens) {
-    const make = (x, y, z, ry, cam) => {
-      const target = new THREE.WebGLRenderTarget(768, 432);
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(10.0, 5.8, 0.12), new THREE.MeshBasicMaterial({ color: 0x15100c }));
-      const pic = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 5.4), new THREE.MeshBasicMaterial({ map: target.texture, toneMapped: false }));
-      pic.position.z = 0.07; frame.add(pic); frame.position.set(x, y, z); frame.rotation.y = ry; scene.add(frame);
-      const camera = new THREE.PerspectiveCamera(cam.fov, 16 / 9, 0.1, 300); camera.position.set(...cam.at); camera.lookAt(...cam.look);
-      return { target, frame, camera };
-    };
-    showScreens = [
-      make(-40, 2.9, 56.3, Math.PI, { fov: 58, at: [-1.5, 1.7, 0], look: [-11, 1.5, 0] }),         // the back wall of the stage, facing the audience (north): the Square, seen from its east side, looking west
-    ];
-  }
-  const was = renderer.getRenderTarget();
-  for (const s of showScreens) { renderer.setRenderTarget(s.target); renderer.render(scene, s.camera); }
-  renderer.setRenderTarget(was);
+// THE SHOW VIEW (2026-12-16, MMM show): seated in the auditorium of the Theatre, the person sees what the XRV-LTP demonstration shows (the video "Real-Virtual Environments"): the Theatre stage on the
+// left and the Metaverse Square on the right, side by side, with the Cue that is running and what it does in each place under them. The two pictures are two cameras of this one world - one on the
+// stage of the Theatre, one on the Square - and the effects of the Cues are lights, light beams, a scrim, a portal, fireflies, confetti and fireworks drawn in it, at the time the show's clock says
+// (the server's: the show runs once, for everybody in it). The Theatre's scrim shows the Square, the Square's portal shows the Theatre: each is the view of the camera of the other place on a plane.
+const showCues = [
+  { id: 'C0', at: 0, scope: "Real: no Condition: it runs at the operator's Go", cond: t => t < 5 ? "waiting for the operator's Go" : "no Condition: the Cue runs when the operator's Go starts the show", th: t => t < 5 ? '' : 'House lights down', sq: t => t < 5 ? '' : 'Dusk in the Square' },
+  { id: 'C1', at: 16, scope: 'Mixed: its Condition comes from the Theatre and the Square', cond: () => 'REPerformanceStatus: Anna is present + VEParticipantStatus: Guest1 is present', th: () => 'Both stage lamps full', sq: () => 'Virtual lamp to 30%' },
+  { id: 'C2', at: 26, scope: 'Real: its Condition comes from the Theatre', cond: () => 'REParticipantStatus: Audience clapping 74/100', th: () => 'Lamp 2 amber, the follow spot on Anna', sq: () => 'The applause of the Theatre heard in the Square' },
+  { id: 'C3', at: 41, scope: 'Virtual: its Condition comes from the Square', cond: () => 'VEParticipantStatus: Guest1 raising arms; Guest2 raising arms; Guest3 raising arms', th: () => 'The scrim to half', sq: () => 'Fireflies around the lamp' },
+  { id: 'C4', at: 57, scope: 'Virtual: its Condition comes from the Square', cond: () => 'VEPerformanceStatus: Bot is present', th: () => 'Stage lamps and spot off', sq: () => 'Virtual lamp full' },
+  { id: 'C5', at: 77, scope: 'Real: its Condition comes from the Theatre', cond: () => 'REPerformanceStatus: Anna raising arms', th: () => 'The scrim full', sq: () => 'The portal to the Theatre full' },
+  { id: 'C6a', at: 96, scope: 'Real: its Condition comes from the Theatre', cond: () => 'REPerformanceStatus: Anna facing 0 degrees', th: () => 'All lamps full, confetti', sq: () => 'Fireworks over the Square' },
+];
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const showLevels = t => ({
+  house: 1 - 0.8 * ramp(t, 5, 8),                                                              // the house lights of the Theatre
+  dusk: ramp(t, 5, 11),                                                                        // the Square at dusk
+  lamps: Math.min(1, ramp(t, 16, 17.5) * (1 - ramp(t, 57, 58.5)) + ramp(t, 96, 97.5)),        // the stage lamps (C1 on, C4 off, C6a on)
+  amber: ramp(t, 26, 27.5),                                                                    // the second lamp, amber (C2)
+  follow: ramp(t, 26, 27.5),                                                                   // the follow spot on Anna (C2)
+  scrim: t < 41 ? 0 : t < 77 ? 0.5 * ramp(t, 41, 44) : 0.5 + 0.5 * ramp(t, 77, 80),          // the scrim: half (C3), full (C5)
+  portal: ramp(t, 77, 81),                                                                     // the portal of the Square (C5)
+  lamp: t < 16 ? 0 : t < 57 ? 0.3 * ramp(t, 16, 18) : 0.3 + 0.7 * ramp(t, 57, 59),            // the virtual lamp: 30% (C1), full (C4)
+  flies: ramp(t, 41, 46), applause: t >= 26 && t < 40, bot: t >= 57, confetti: t >= 96, fireworks: t >= 96,
+});
+const showStatus = { running: false, t: 0, at: 0, lines: [], end: 112, polled: 0 };
+const showTime = () => showStatus.running ? showStatus.t + (performance.now() - showStatus.at) / 1000 : 0;
+let showFx = null, showUi = null, showBase = null, showCue = -1, showHidden = null;
+const showMode = () => !!(W && client && /^Theatre-Auditorium-S\d+$/.test(client.loc ?? ''));
+
+function showBuild() {
+  const T = (x, y, z) => new THREE.Vector3(x, y, z);
+  const fx = { rtScrim: new THREE.WebGLRenderTarget(640, 360), rtPortal: new THREE.WebGLRenderTarget(640, 360), sky: new THREE.Color(0x9cc3e6) };
+  fx.camT = new THREE.PerspectiveCamera(52, 1.3, 0.1, 200); fx.camT.position.set(-40, 2.7, 39.5); fx.camT.lookAt(-40, 1.9, 52);     // the stage of the Theatre, from the back of the auditorium
+  fx.camS = new THREE.PerspectiveCamera(46, 1.3, 0.1, 400); fx.camS.position.set(6, 2.2, 0); fx.camS.lookAt(-11, 1.8, 0);       // the stage of the Square, from its east side, looking west
+  // the scrim of the Theatre (the Square on it) in front of the back curtain, the portal of the Square (the Theatre in it) in a golden frame
+  const panel = new THREE.MeshBasicMaterial({ color: 0x070a14, transparent: true, opacity: 0.9, toneMapped: false });
+  const pic = rt => new THREE.MeshBasicMaterial({ map: rt.texture, transparent: true, opacity: 0, toneMapped: false });
+  fx.scrimMat = pic(fx.rtScrim); fx.portalMat = pic(fx.rtPortal);
+  const scrim = new THREE.Group(); scrim.add(new THREE.Mesh(new THREE.PlaneGeometry(10.4, 5.8), panel)); const sp = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), fx.scrimMat); sp.position.z = 0.01; scrim.add(sp);
+  scrim.position.set(-40, 3.6, 56.2); scrim.rotation.y = Math.PI; scene.add(scrim);
+  const portal = new THREE.Group(); const gold = new THREE.Mesh(new THREE.BoxGeometry(10.6, 6.2, 0.22), new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.7, roughness: 0.35 }));
+  portal.add(gold); const pd = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), panel); pd.position.z = 0.12; portal.add(pd); const pp = new THREE.Mesh(new THREE.PlaneGeometry(10.0, 5.6), fx.portalMat); pp.position.z = 0.13; portal.add(pp);
+  portal.position.set(-14.4, 3.3, 0); portal.rotation.y = Math.PI / 2; scene.add(portal);
+  // the round stage of the Square
+  const pod = new THREE.Group(); const stone = new THREE.MeshStandardMaterial({ color: 0xd8c9a8, roughness: 0.85 });
+  const t1 = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.8, 0.2, 48), stone); t1.position.y = 0.1; const t2 = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.6, 0.2, 48), stone); t2.position.y = 0.3;
+  pod.add(t1, t2); pod.position.set(-9.5, 0, 0); scene.add(pod);
+  // the lamps of the Theatre: a white one and an amber one over the front of the stage, and the follow spot; each with its beam
+  const beamMat = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+  const lamp = (color, from, angle, power) => {
+    const l = new THREE.SpotLight(color, 0, 60, angle, 0.6, 2); l.position.copy(from); const tg = new THREE.Object3D(); scene.add(l, tg); l.target = tg;
+    const len = 12, b = new THREE.Mesh(new THREE.CylinderGeometry(0.05, Math.tan(angle) * len, len, 28, 1, true), beamMat(color)); scene.add(b);
+    return { l, tg, b, from, power, angle };
+  };
+  fx.white = lamp(0xdfe8ff, T(-45, 9.5, 45.5), 0.30, 900); fx.amber = lamp(0xffa84a, T(-35, 9.5, 45.5), 0.30, 800); fx.spot = lamp(0xffffff, T(-40, 9.5, 44), 0.11, 700);
+  // the virtual lamp of the Square, with its glow
+  const lampPost = new THREE.Group(); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.6, 12), new THREE.MeshStandardMaterial({ color: 0x1c2026 })); pole.position.y = 1.8; lampPost.add(pole);
+  fx.bulb = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 16), new THREE.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0, toneMapped: false })); fx.bulb.position.y = 3.8; lampPost.add(fx.bulb);
+  fx.lampLight = new THREE.PointLight(0x9fe8ff, 0, 14, 2); fx.lampLight.position.y = 3.8; lampPost.add(fx.lampLight); lampPost.position.set(-7.5, 0, -5.8); scene.add(lampPost); fx.lampPos = lampPost.position;
+  // the string lights over the Square (visible at dusk)
+  const bulbs = [], cable = []; for (const z of [-10.5, 10.5]) for (let i = 0; i <= 24; i++) { const x = -14 + i * 28 / 24, y = 5.8 - 0.9 * Math.sin(Math.PI * (i % 6) / 6); bulbs.push(x, y, z); cable.push(x, y, z); }
+  fx.strings = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(bulbs, 3)), new THREE.PointsMaterial({ color: 0xffe0a8, size: 0.42, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); fx.strings.frustumCulled = false; scene.add(fx.strings);
+  // the fireflies round the lamp
+  const ff = []; for (let i = 0; i < 70; i++) ff.push(0, 0, 0); fx.fly = { seed: Array.from({ length: 70 }, () => [Math.random() * 6.28, Math.random() * 6.28, 1.2 + Math.random() * 2.6, 0.5 + Math.random()]) };
+  fx.flies = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(ff, 3)), new THREE.PointsMaterial({ color: 0xd8ff7a, size: 0.16, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); fx.flies.frustumCulled = false; scene.add(fx.flies);
+  // the applause of the Theatre heard in the Square: rings spreading on the ground
+  fx.rings = [0, 1, 2].map(() => { const r = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 48), new THREE.MeshBasicMaterial({ color: 0xbfe9ff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })); r.rotation.x = -Math.PI / 2; r.position.set(-3.5, 0.08, 0); scene.add(r); return r; });
+  // Bot, a glow round it
+  fx.botGlow = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 2.0, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0x4fe0ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); scene.add(fx.botGlow);
+  // confetti over the stage
+  const N = 500, cp = new Float32Array(N * 3), cc = new Float32Array(N * 3), col = new THREE.Color(); for (let i = 0; i < N; i++) { cp.set([-51 + Math.random() * 22, Math.random() * 9, 45 + Math.random() * 12], i * 3); col.setHSL(Math.random(), 0.9, 0.6); cc.set([col.r, col.g, col.b], i * 3); }
+  fx.confetti = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(cp, 3)).setAttribute('color', new THREE.BufferAttribute(cc, 3)), new THREE.PointsMaterial({ size: 0.2, vertexColors: true, transparent: true, depthWrite: false, toneMapped: false })); fx.confetti.frustumCulled = false; fx.confetti.visible = false; scene.add(fx.confetti);
+  // fireworks over the Square: bursts of points that spread, fall and fade
+  fx.bursts = Array.from({ length: 6 }, () => { const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(90 * 3), 3)); const p = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.34, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); p.frustumCulled = false; p.visible = false; scene.add(p); return { p, vel: [], c: new THREE.Vector3(), born: -9 }; });
+  fx.nextBurst = 0;
+  return fx;
 }
+
+function showInterface() {
+  const el = document.createElement('div'); el.id = 'showUi';
+  el.style.cssText = 'position:fixed;inset:0;pointer-events:none;font:13px system-ui,sans-serif;color:#dfe6f2;z-index:3';
+  el.innerHTML = `
+    <div style="position:absolute;left:0;right:0;top:0;height:26px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#0c1220;font-weight:600"><span style="color:#7aa7ff">XRV-LTP</span> Real-Virtual Environments<span style="margin-left:auto;color:#ffd166;font:600 15px ui-monospace,monospace" id="showClock">00:00</span></div>
+    <div id="showTitleL" style="position:absolute;top:26px;left:8px;font-size:11px;text-shadow:0 0 4px #000"><span style="color:#ffb454">&#9679;</span> Real Environment &middot; <b>the Theatre</b></div>
+    <div id="showTitleR" style="position:absolute;top:26px;right:8px;font-size:11px;text-shadow:0 0 4px #000"><span style="color:#5cc8ff">&#9679;</span> Virtual Environment &middot; <b>the Square, a metaverse</b></div>
+    <div style="position:absolute;left:0;right:0;bottom:30px;height:176px;background:#0c1220;padding:8px 10px;box-sizing:border-box">
+      <div id="showCueHead" style="border:1px solid #2c3a55;border-radius:6px;padding:6px 10px;margin-bottom:6px"></div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1;border:1px solid #b9832f;border-radius:6px;padding:6px 10px;min-height:78px"><div style="font-size:10px;color:#8c97ab;letter-spacing:.08em">IN THE THEATRE: THE ACTIONS</div><div id="showActT" style="margin-top:3px;font-size:14px"></div><div id="showSayT" style="margin-top:6px;font-size:10px;color:#8c97ab"></div></div>
+        <div style="flex:1;border:1px solid #2b87a8;border-radius:6px;padding:6px 10px;min-height:78px"><div style="font-size:10px;color:#8c97ab;letter-spacing:.08em">IN THE SQUARE: THE ACTIONS</div><div id="showActS" style="margin-top:3px;font-size:14px"></div><div id="showSayS" style="margin-top:6px;font-size:10px;color:#8c97ab"></div></div>
+      </div></div>`;
+  document.body.appendChild(el); return el;
+}
+
+function showCaptions(t) {
+  let i = 0; for (let k = 0; k < showCues.length; k++) if (t >= showCues[k].at) i = k;
+  const c = showCues[i], q = id => showUi.querySelector('#' + id);
+  q('showCueHead').innerHTML = `<b style="font-size:15px">Cue ${c.id}</b> <span style="color:#8c97ab">(${i + 1} of 7)</span> &nbsp;${c.scope}<div style="font-size:11px;margin-top:2px"><span style="color:#8c97ab">CONDITION MET</span> &nbsp;${c.cond(t)}</div>`;
+  q('showActT').textContent = c.th(t) ? '→ ' + c.th(t) : '—'; q('showActS').textContent = c.sq(t) ? '→ ' + c.sq(t) : '—';
+  const said = place => { let l = null; for (const x of showStatus.lines) if (x.place === place && x.t <= t) l = x; return l && t - l.t < 9 ? `in the ${place === 'theatre' ? 'Theatre' : 'Square'}: ${l.who} says: “${l.text}”` : ''; };
+  q('showSayT').textContent = said('theatre'); q('showSayS').textContent = said('square');
+  q('showClock').textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+}
+
+// three.js 160 has no scene.environmentIntensity: the light of the environment map is each material's envMapIntensity
+let showMats = [], showMatsAt = 0; window.mmmShowDebug = () => ({ hemi: hemi.intensity, sun: sun.intensity, mats: showMats.length, env: showMats.slice(0, 5).map(m => m.envMapIntensity), t: showTime(), L: showLevels(showTime()) });
+function showEnv(v) { if (performance.now() - showMatsAt > 3000) { showMatsAt = performance.now(); const set = new Set(); scene.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m && m.isMeshStandardMaterial) set.add(m); }); showMats = [...set]; } for (const m of showMats) m.envMapIntensity = v; }
+function showGrade(kind, L) {
+  const b = showBase, sky = showFx.sky;
+  if (kind === 'T') { hemi.intensity = b.hemi * L.house; sun.intensity = b.sun * L.house; showEnv(b.env * L.house); hemi.color.setHex(0xffffff); hemi.groundColor.copy(b.ground); sky.setHex(0x06040a); }
+  else {
+    const d = L.dusk; hemi.intensity = b.hemi * (1 - 0.6 * d); sun.intensity = b.sun * (1 - 0.85 * d); showEnv(b.env * (1 - 0.72 * d));
+    hemi.color.setHex(0xffffff).lerp(new THREE.Color(0xffb98a), d); hemi.groundColor.copy(b.ground).lerp(new THREE.Color(0x331a14), d); sky.setHex(0x9cc3e6).lerp(new THREE.Color(0x4d2a1e), d);
+  }
+  scene.background = sky;
+}
+
+function showFrame(dt) {
+  if (!showMode()) {
+    if (showBase) { hemi.intensity = showBase.hemi; hemi.color.setHex(0xffffff); hemi.groundColor.copy(showBase.ground); sun.intensity = showBase.sun; showEnv(1); scene.background = showBase.bg; showBase = null; labels.domElement.style.display = ''; if (showUi) showUi.style.display = 'none'; for (const e of showHidden ?? []) e.style.display = ''; showHidden = null; if (showFx) for (const k of ['white', 'amber', 'spot']) { showFx[k].l.intensity = 0; showFx[k].b.visible = false; } }
+    return false;
+  }
+  if (!showBase) { showBase = { hemi: hemi.intensity, sun: sun.intensity, env: 1, bg: scene.background, ground: hemi.groundColor.clone() }; labels.domElement.style.display = 'none'; }
+  showFx ??= showBuild(); showUi ??= showInterface(); showUi.style.display = '';
+  for (const e of document.body.children) if (e !== showUi && !['stage', 'labels', 'bar'].includes(e.id) && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE' && e.style.display !== 'none' && ['fixed', 'absolute'].includes(getComputedStyle(e).position)) { e.style.display = 'none'; (showHidden ??= []).push(e); }      // the other panels are put aside while the show is seen
+  if (performance.now() - showStatus.polled > 700) {           // the show's clock and its lines, from the M-Instance
+    showStatus.polled = performance.now();
+    fetch('show/state', { headers: { Authorization: 'Bearer ' + client.token } }).then(r => r.ok ? r.json() : null).then(s => { if (s) { showStatus.running = s.running; showStatus.t = s.t; showStatus.at = performance.now(); showStatus.lines = s.lines ?? []; showStatus.end = s.end; } }).catch(() => { });
+  }
+  const t = showTime(), L = showLevels(t), fx = showFx, now = performance.now() / 1000;
+  showCaptions(t);
+  // lamps and beams
+  const anna = drawn.get('Anna-Persona')?.object.position, aim = anna ? new THREE.Vector3(anna.x, 1.0, anna.z) : new THREE.Vector3(-40, 1.0, 50.5);
+  for (const [k, level] of [['white', L.lamps], ['amber', L.lamps * L.amber], ['spot', L.lamps * L.follow]]) {
+    const o = fx[k]; o.l.intensity = o.power * level; o.tg.position.copy(aim);
+    const to = aim.clone(), dir = o.from.clone().sub(to), len = dir.length(); o.b.position.copy(o.from).addScaledVector(dir.normalize(), -len / 2); o.b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); o.b.scale.set(1, len / 12, 1);
+    o.b.material.opacity = (k === 'spot' ? 0.16 : 0.11) * level; o.b.visible = level > 0.01;
+  }
+  // the Square: the lamp, the string lights, the fireflies, the rings, Bot's glow
+  fx.bulb.material.opacity = L.lamp; fx.lampLight.intensity = 90 * L.lamp; fx.strings.material.opacity = L.dusk;
+  fx.flies.material.opacity = L.flies; { const p = fx.flies.geometry.attributes.position; fx.fly.seed.forEach((s, i) => p.setXYZ(i, fx.lampPos.x + Math.cos(now * 0.4 * s[3] + s[0]) * s[2], 0.6 + Math.abs(Math.sin(now * 0.5 * s[3] + s[1])) * 2.4, fx.lampPos.z + Math.sin(now * 0.35 * s[3] + s[0]) * s[2])); p.needsUpdate = true; }
+  fx.rings.forEach((r, i) => { const ph = L.applause ? ((now * 0.7 + i / 3) % 1) : 1; r.visible = L.applause; r.scale.setScalar(1 + ph * 5); r.material.opacity = (1 - ph) * 0.8; });
+  const bot = drawn.get('Bot-Persona')?.object; fx.botGlow.visible = L.bot && !!bot; if (bot) { fx.botGlow.position.set(bot.position.x, 1.0, bot.position.z); fx.botGlow.material.opacity = 0.22 + 0.08 * Math.sin(now * 3); }
+  // confetti and fireworks at the end
+  fx.confetti.visible = L.confetti; if (L.confetti) { const p = fx.confetti.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = p.getY(i) - dt * (1.2 + (i % 5) * 0.25); if (y < 0) y += 9; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(now + i) * dt * 0.4); } p.needsUpdate = true; }
+  if (L.fireworks && now - fx.nextBurst > 1.1) {
+    fx.nextBurst = now; const b = fx.bursts.find(x => !x.p.visible); if (b) {
+      b.c.set(-9 + Math.random() * 18, 9 + Math.random() * 4, -6 + Math.random() * 12); b.born = now; b.p.visible = true; b.p.material.color.setHSL(Math.random(), 0.9, 0.6);
+      b.vel = Array.from({ length: 90 }, () => { const v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize().multiplyScalar(3 + Math.random() * 3); return v; });
+    }
+  }
+  for (const b of fx.bursts) if (b.p.visible) { const age = now - b.born; if (age > 2.4) { b.p.visible = false; continue; } const p = b.p.geometry.attributes.position; b.vel.forEach((v, i) => p.setXYZ(i, b.c.x + v.x * age, b.c.y + v.y * age - age * age, b.c.z + v.z * age)); p.needsUpdate = true; b.p.material.opacity = 1 - age / 2.4; }
+  // the Theatre's scrim and the Square's portal
+  fx.scrimMat.opacity = L.scrim; fx.portalMat.opacity = L.portal;
+  const was = renderer.getRenderTarget();
+  renderer.setScissorTest(false);
+  fx.camT.aspect = fx.camS.aspect = 16 / 9; fx.camT.updateProjectionMatrix(); fx.camS.updateProjectionMatrix();
+  showGrade('S', L); renderer.setRenderTarget(fx.rtScrim); renderer.render(scene, fx.camS);
+  showGrade('T', L); renderer.setRenderTarget(fx.rtPortal); renderer.render(scene, fx.camT);
+  renderer.setRenderTarget(null);
+  const W2 = innerWidth, H2 = innerHeight, pw = Math.floor((W2 - 6) / 2), ph = H2 - 206 - 26;
+  renderer.setViewport(0, 0, W2, H2); renderer.clear();
+  renderer.setScissorTest(true);
+  for (const [kind, x, cam] of [['T', 0, fx.camT], ['S', pw + 6, fx.camS]]) {
+    cam.aspect = pw / ph; cam.updateProjectionMatrix(); showGrade(kind, L);
+    renderer.setViewport(x, 206, pw, ph); renderer.setScissor(x, 206, pw, ph); renderer.render(scene, cam);
+  }
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, W2, H2); renderer.setRenderTarget(was);
+  return true;
+}
+
 let screenShownNow = false;
 function splitChairs(root, b) {
   const room = b.rooms.find(r => r.id === 'MeetingRoom'); if (!room) { chairsNote = 'no room in ' + b.id; return; }
@@ -3501,7 +3651,7 @@ renderer.setAnimationLoop(() => {
   if (W && client) for (const d of doors) d.leaf.visible = d.id !== 'Theatre-StageSteps' && (!!d.locked || !d.open || Math.hypot(client.x - d.x, client.y - d.y) > 2);      // the steps to the stage are an opening of the proscenium, never a leaf (only the Rights keep the audience off the stage)      // one rule (2026-12-03): every door is seen; it opens as one comes to it, unless it is closed or closed to this User, and closes behind
   if (W && client) for (const d of doors) if (d.label) d.label.visible = d.id !== 'Theatre-StageSteps' && (d.from === client.at && client.at !== 'MVS' || d.to === client.at && d.from !== 'MVS') && (client.at === 'Atrium' || d.id === 'MeetingRoom-door' || Math.hypot(client.x - d.x, client.y - d.y) < 22);   // the doors of the place it is in: in the atrium all of them, elsewhere those within 22 m (13 m hid them; all of them piled up), and the MMM meeting room's always (2026-12-03)   // the names of the buildings are for whoever is outside
   if (W && client) environmentFollows(dt);
-  if (client) drive(dt); else controls.update(); screensRender(); renderer.render(scene, camera); labels.render(scene, camera);
+  if (client) drive(dt); else controls.update(); if (!showFrame(dt)) { renderer.render(scene, camera); labels.render(scene, camera); }
 });
 await refresh(); setInterval(refresh, 500);
 window.viewerReady = true;

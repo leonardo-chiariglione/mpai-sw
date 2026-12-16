@@ -206,6 +206,11 @@ app.MapGet("/viewer/auser/token", (HttpContext ctx, string a) =>
 MeetingServices? seatsGiver = null;      // the meeting services, made below: their MPAI grants the seats
 Mpai.Mmm.Client.TheatreShow? theatreShow = null;      // the scripted show of the Theatre (MMM show), made below
 // MMM SHOW (2026-12-16): the person seated in the auditorium starts the show if none is going on (one at a time); every registered User may.
+app.MapGet("/viewer/show/state", (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller && !m.IsAUser(caller))) return Results.StatusCode(403);
+    return theatreShow is null ? Results.NotFound() : Results.Json(theatreShow.Status());
+});
 app.MapPost("/viewer/show/start", (HttpContext ctx) =>
 {
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller && !m.IsAUser(caller))) return Results.StatusCode(403);

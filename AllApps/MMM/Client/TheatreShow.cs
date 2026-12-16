@@ -37,6 +37,17 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
     private int running;
     public bool Running => Volatile.Read(ref running) == 1;
     private int runs;
+    private volatile Stopwatch? show;      // the show's clock, while it goes on
+
+    // What the pages need to follow the show: whether it goes on, the seconds since it began, how long it lasts, and the lines (when, who, in which place, what is said) for the captions.
+    public JsonObject Status()
+    {
+        var t = show is { } c && Running ? c.Elapsed.TotalSeconds : -1.0;
+        var script = JsonNode.Parse(File.ReadAllText(Path.Combine(folder, "show.json")))!.AsObject();
+        var lines = new JsonArray(script["events"]!.AsArray().OfType<JsonObject>().Where(e => (string?)e["kind"] == "say")
+            .Select(e => (JsonNode)new JsonObject { ["t"] = (double)e["t"]!, ["who"] = (string)e["who"]!, ["place"] = (string)e["who"]! is "Anna" or "Audience" ? "theatre" : "square", ["text"] = (string?)e["text"] ?? "" }).ToArray());
+        return new JsonObject { ["running"] = Running, ["t"] = t, ["end"] = (double?)script["end"] ?? 112.0, ["lines"] = lines };
+    }
 
     // Starts the show if it is not going on: one at a time. Returns false if one is going on.
     public bool Start()
@@ -51,7 +62,7 @@ public sealed class TheatreShow(MInstance m, HttpClient http, string folder)
         var script = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(folder, "show.json")))!.AsObject();
         var clients = Cast.ToDictionary(c => c.Key, c => new MmmClient(http, c.Value.Service, m.TokenOf(c.Value.Service)), StringComparer.Ordinal);
         var run = Interlocked.Increment(ref runs);
-        var clock = Stopwatch.StartNew();
+        var clock = Stopwatch.StartNew(); show = clock;
         var lines = new List<Task>();
         var n = 0;
         foreach (var e in script["events"]!.AsArray().OfType<JsonObject>().OrderBy(e => (double)e["t"]!))
