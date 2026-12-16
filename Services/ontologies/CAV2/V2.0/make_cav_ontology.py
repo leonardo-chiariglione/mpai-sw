@@ -139,8 +139,9 @@ for schema in IDLISTS:
                                 holder=SCH + schema + '.json', extra={}))
 
 # the Entitlements CAV-TEC defines (page AMS Alert Message IDs; PTF Instance Credential Entitlements)
-for vid, nm_, what in (('EntitlementCAVAlertAmbulance', 'CAV-ALERT-AMBULANCE', 'Ambulance'), ('EntitlementCAVAlertPolice', 'CAV-ALERT-POLICE', 'Police')):
-    INDIVIDUALS.append(dict(id=vid, name=nm_, classes=['ptf:Entitlement'], d=f'The Entitlement to send an AMS Alert with the value {what}, with a Priority Request.', src=DT + 'ams-alert-message-ids/', holder=None, extra={}))
+for vid, nm_, what in (('EntitlementCAVAlertAmbulance', 'CAV-ALERT-AMBULANCE', 'Ambulance'), ('EntitlementCAVAlertPolice', 'CAV-ALERT-POLICE', 'Police'),
+                        ('EntitlementCAVAlertAuthority', 'CAV-ALERT-AUTHORITY', 'Authority'), ('EntitlementCAVAlertHealth', 'CAV-ALERT-HEALTH', 'Health'), ('EntitlementCAVAlertEvacuation', 'CAV-ALERT-EVACUATION', 'Evacuation')):
+    INDIVIDUALS.append(dict(id=vid, name=nm_, classes=['ptf:Entitlement'], d=f'The Entitlement to send an AMS Alert with the value {what}' + (', with a Priority Request.' if what in ('Ambulance', 'Police') else '.'), src=DT + 'ams-alert-message-ids/', holder=None, extra={}))
 
 # 3 THE DOMAIN OF M3332: the elements CAV-TEC V2.0 holds, and the classes that group them
 def holders(s): return [str(o) for o in g.objects(s, AUTO.mpaiHolder)]
