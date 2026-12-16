@@ -109,11 +109,12 @@ public static class World
         Meeting.DoorsNeedRights = true;
         Meeting.Doors = DoorsTo(world, Meeting.Room);
         Meeting.Areas = Areas(world);
-        Meeting.AllPlaces = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).Where(r => (bool?)r["public"] != true).Select(r => (string)r["id"]!).Except(HomeItems(world)).ToArray();      // a home is its owner's: MPAI gives no Rights there
+        Meeting.AllPlaces = world["buildings"]!.AsArray().OfType<JsonObject>().SelectMany(b => b["rooms"]!.AsArray().OfType<JsonObject>()).Where(r => (bool?)r["public"] != true).Select(r => (string)r["id"]!).Where(id => !id.StartsWith("Theatre-", StringComparison.Ordinal)).Except(HomeItems(world)).ToArray();      // the stage and the backstage are the show's, not MPAI's to give      // a home is its owner's: MPAI gives no Rights there
         Meeting.Home = HomeItems(world);
         m.Homes = HomesOf(world);
         m.AddService(Meeting.BuildingService);
-        ProvingGround.Setup(m, world);                                    // the CAV Proving Ground, at the east end of Street y=-66
+        TheatreShow.Setup(m, world);                                      // the Theatre's show: its Process, its Persona, the Rights to the stage, the stage microphone (2026-12-16)
+        ProvingGround.Setup(m, world);                                   // the CAV Proving Ground, at the east end of Street y=-66
         Taxis.Setup(m, world);                                            // the taxis at the rank on Rank Street, the Taxi Service's (M3329)
         GeometryService.Setup(m);                                         // the Geometry Service: the places, answered to whoever asks (2026-12-12)
         m.AddService(Meeting.Asr);

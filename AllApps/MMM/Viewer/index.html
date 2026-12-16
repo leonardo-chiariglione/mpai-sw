@@ -1495,6 +1495,8 @@ async function showNow(info) {
   const s = free[0];
   await takeSeat({ seat: s.id, x: th.x + aud.x + s.x, y: th.y + aud.y + s.y, yaw: s.yaw, room: aud.id });
   client.say['MMM show'] = client.loc === s.id ? 'You are in your seat in the auditorium, facing the stage.' : `MMM show: you could not be seated. ${client.status ?? ''}`;
+  // the person in the auditorium starts the show if none is going on (one at a time)
+  if (client.loc === s.id) fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).catch(() => { });
 }
 // BUSINESS MEETING (2026-12-16), the App's two modes by who presses it: the MMM Chair is asked for the meeting to create (title, guests, the time it starts) and then, like everybody else, is
 // taken to the meeting room; a guest who comes before the start is told when it starts and is seated then (askSeat waits; the page is kept open).
@@ -2469,7 +2471,8 @@ async function microphone() {
 }
 async function capture() {   // MM-Capture: the Things of the M-Location that this Point of View sees
   const pov = { Header: 'OSD-OPV-V1.5', PointOfViewID: 'POV-' + client.name, CartPosition: [client.x, client.y, client.eye ?? 1.6], Orientation: [yaw180(client.yaw), 0, 0] };
-  const r = await act('locate/mm-capture', client.name, { At: client.at, With: [pov] });
+  // IN THE THEATRE (2026-12-16, MMM show): the room, the stage and the stage microphone are one hall: whoever is in the building sees the stage and hears the performers (the show's Speech Objects)
+  const r = await act('locate/mm-capture', client.name, { At: String(client.at ?? '').startsWith('Theatre-') ? 'Theatre' : client.at, With: [pov] });
   const scene = r.body?.complements?.With?.[0]?.ItemValueOrRef?.[0];
   if (r.http === 200 && scene && W?.city?.taxiRank && !client.taxiStarted) startTaxi();
   if (r.http === 200 && scene && envs.has('ProvingGround') && !client.groundStarted) startGround();

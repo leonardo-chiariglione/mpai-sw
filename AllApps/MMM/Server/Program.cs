@@ -204,6 +204,13 @@ app.MapGet("/viewer/auser/token", (HttpContext ctx, string a) =>
 // A SEAT OF THE APARTMENT FOR THE MANAGER'S PERSONA OR ONE OF ITS A-USERS' (2026-12-01, "My MMM Life"): MPAI grants the Right to sit there, as it grants a seat of
 // the meeting room; the page then moves the Persona there. Only the Manager's H-User asks; only for the seats of the apartment.
 MeetingServices? seatsGiver = null;      // the meeting services, made below: their MPAI grants the seats
+Mpai.Mmm.Client.TheatreShow? theatreShow = null;      // the scripted show of the Theatre (MMM show), made below
+// MMM SHOW (2026-12-16): the person seated in the auditorium starts the show if none is going on (one at a time); every registered User may.
+app.MapPost("/viewer/show/start", (HttpContext ctx) =>
+{
+    if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller && !m.IsAUser(caller))) return Results.StatusCode(403);
+    return theatreShow is null ? Results.NotFound() : Results.Json(new { started = theatreShow.Start(), running = theatreShow.Running });
+});
 app.MapPost("/viewer/life/seat", async (HttpContext ctx, string persona, string seat) =>
 {
     if (!(ctx.Request.Headers.Authorization.ToString() is { } auth && auth.StartsWith("Bearer ", StringComparison.Ordinal) && m.ProcessOf(auth["Bearer ".Length..].Trim()) is { } caller
@@ -318,6 +325,7 @@ else Console.WriteLine("Whisper (the program and the model the L3 of ASR declare
 var meetingDemo = Array.IndexOf(args, "--meeting-demo");
 var meetingPause = meetingDemo >= 0 && meetingDemo + 1 < args.Length && double.TryParse(args[meetingDemo + 1], out var mp) ? mp : 5.0;
 var inside = new HttpClient { BaseAddress = new Uri(url) }; inside.DefaultRequestHeaders.Add("X-Mmm-Internal", internalKey);
+if (worldMode) theatreShow = new Mpai.Mmm.Client.TheatreShow(m, inside, Path.Combine(repo, "Apps", "MMM", "SHOW", "Show"));
 var meeting = new MeetingServices(inside, m, meetingDemo >= 0 ? MeetingUseCase.ScriptedRecognizer() : !noAsr && whisper.Available ? whisper.RecognizeAsync : null) { TranscribeAlways = meetingDemo >= 0 };
 seatsGiver = meeting;
 // --llm llama3.1: the language model of the Secretary and of the summary (default llama3.2:3b, which fits on a 4 GB card and leaves the processor to Whisper).

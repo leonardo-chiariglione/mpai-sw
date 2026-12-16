@@ -1,0 +1,247 @@
+{
+ "title": "The Lamplighter (the longer evening)",
+ "end": 112.0,
+ "events": [
+  {
+   "t": 0.6,
+   "kind": "add",
+   "who": "Anna",
+   "x": -9.0,
+   "y": 2.0,
+   "yaw": 270
+  },
+  {
+   "t": 12.0,
+   "kind": "move",
+   "who": "Anna",
+   "x": -8.1,
+   "y": 2,
+   "yaw": 270
+  },
+  {
+   "t": 13.0,
+   "kind": "move",
+   "who": "Anna",
+   "x": -5.4,
+   "y": 2,
+   "yaw": 270
+  },
+  {
+   "t": 14.0,
+   "kind": "move",
+   "who": "Anna",
+   "x": -2.7,
+   "y": 2,
+   "yaw": 270
+  },
+  {
+   "t": 15.0,
+   "kind": "move",
+   "who": "Anna",
+   "x": 0.0,
+   "y": 2,
+   "yaw": 225
+  },
+  {
+   "t": 15.6,
+   "kind": "move",
+   "who": "Anna",
+   "x": 0.0,
+   "y": 2,
+   "yaw": 0
+  },
+  {
+   "t": 16.0,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice1.wav",
+   "text": "Light the lamps, and let the evening begin."
+  },
+  {
+   "t": 19.4,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice2.wav",
+   "text": "Once upon a time, a lamp burned in an old theatre, every night, for every actor."
+  },
+  {
+   "t": 26.0,
+   "kind": "say",
+   "who": "Audience",
+   "wav": "applause.wav",
+   "text": "the audience applauds"
+  },
+  {
+   "t": 32.3,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice3.wav",
+   "text": "Thank you. But the lamp was lonely."
+  },
+  {
+   "t": 35.6,
+   "kind": "say",
+   "who": "Guest1",
+   "wav": "Guest1Voice1.wav",
+   "text": "Hello from the Square! Can you hear us in the Theatre?"
+  },
+  {
+   "t": 39.4,
+   "kind": "say",
+   "who": "Guest3",
+   "wav": "Guest3Voice1.wav",
+   "text": "Come on, everyone, arms up!"
+  },
+  {
+   "t": 44.0,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice4.wav",
+   "text": "Far away, another lamp was waiting, in a square under the stars."
+  },
+  {
+   "t": 48.8,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice5.wav",
+   "text": "The people there raised their arms, and the fireflies woke up."
+  },
+  {
+   "t": 53.3,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice6.wav",
+   "text": "Then my lamps went out."
+  },
+  {
+   "t": 58.0,
+   "kind": "say",
+   "who": "Bot",
+   "wav": "BotVoice1.wav",
+   "text": "Good evening, Anna. I am the lamp of the Square."
+  },
+  {
+   "t": 61.1,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice7.wav",
+   "text": "Your voice comes from so far away."
+  },
+  {
+   "t": 64.2,
+   "kind": "say",
+   "who": "Bot",
+   "wav": "BotVoice2.wav",
+   "text": "Your stage is dark now. Mine is bright."
+  },
+  {
+   "t": 67.3,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice8.wav",
+   "text": "Then lend me your light, and I will lend you my song."
+  },
+  {
+   "t": 71.4,
+   "kind": "say",
+   "who": "Bot",
+   "wav": "BotVoice3.wav",
+   "text": "Raise your arms, Anna, and the portal will open."
+  },
+  {
+   "t": 74.5,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice9.wav",
+   "text": "Like this?"
+  },
+  {
+   "t": 79.0,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice10.wav",
+   "text": "Bot, are you there? Come to me."
+  },
+  {
+   "t": 82.0,
+   "kind": "say",
+   "who": "Bot",
+   "wav": "BotVoice4.wav",
+   "text": "I am here, Anna. I can see you through the portal."
+  },
+  {
+   "t": 85.3,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice11.wav",
+   "text": "Then let the two lamps burn as one."
+  },
+  {
+   "t": 88.3,
+   "kind": "say",
+   "who": "Bot",
+   "wav": "BotVoice5.wav",
+   "text": "One stage, two places, one light."
+  },
+  {
+   "t": 91.3,
+   "kind": "say",
+   "who": "Bot",
+   "wav": "BotVoice6.wav",
+   "text": "Now turn around, Anna, and look at me."
+  },
+  {
+   "t": 94.0,
+   "kind": "move",
+   "who": "Anna",
+   "x": 0.0,
+   "y": 2,
+   "yaw": 135
+  },
+  {
+   "t": 94.6,
+   "kind": "move",
+   "who": "Anna",
+   "x": 0.0,
+   "y": 2,
+   "yaw": 90
+  },
+  {
+   "t": 95.2,
+   "kind": "move",
+   "who": "Anna",
+   "x": 0.0,
+   "y": 2,
+   "yaw": 45
+  },
+  {
+   "t": 95.8,
+   "kind": "move",
+   "who": "Anna",
+   "x": 0.0,
+   "y": 2,
+   "yaw": 180
+  },
+  {
+   "t": 97.0,
+   "kind": "say",
+   "who": "Anna",
+   "wav": "AnnaVoice12.wav",
+   "text": "Here we are. Together."
+  },
+  {
+   "t": 99.5,
+   "kind": "say",
+   "who": "Guest2",
+   "wav": "Guest2Voice1.wav",
+   "text": "Bravo!"
+  },
+  {
+   "t": 100.6,
+   "kind": "say",
+   "who": "Guest1",
+   "wav": "Guest1Voice2.wav",
+   "text": "Wonderful! Both places at once!"
+  }
+ ]
+}
