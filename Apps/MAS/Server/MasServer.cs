@@ -1072,7 +1072,7 @@ public sealed class MasServer
         if (segs[1] is "Register" or "Confirm" or "Login" or "Recover" or "Reset" or "AskUnlock" && !Invited(F("Email")))
         {
             Refused("this email is not on the list of invited people.");
-            await Write(ctx, 403, "application/json", Json(new { Ok = false, Message = "This service is for invited people: this email is not on its list." }));
+            await Write(ctx, 403, "application/json", Json(new { Ok = false, Message = "This email is not registered. Choose \"I have no account\" to register." }));
             return;
         }
         (bool Ok, string Message) r;
