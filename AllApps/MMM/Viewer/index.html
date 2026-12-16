@@ -2481,6 +2481,8 @@ async function capture() {   // MM-Capture: the Things of the M-Location that th
     if (me) { const o = origin[client.at] ?? [0, 0]; Object.assign(client, { x: me.X, y: me.Y, yaw: ((me.Yaw ?? 0) + 360) % 360, loc: client.at, ox: o[0], oy: o[1] }); }
     else { const places = ['MVS', ...envs.keys()]; client.at = places[(places.indexOf(client.at) + 1) % places.length]; }   // carried into another M-Location: looked for there
   }
+  // whoever sits in a seat of the auditorium (entering, or after the page was loaded again) asks for the show: it starts if none is going on, and only once for this page
+  if (r.http === 200 && scene && /^Theatre-Auditorium-S\d+$/.test(client.loc ?? '') && !client.showAsked) { client.showAsked = true; fetch('show/start', { method: 'POST', headers: { Authorization: 'Bearer ' + client.token } }).catch(() => { }); }
   if (r.http === 200 && scene) { client.things = scene.Things; if (W) { doorsAsSeen(scene.Things); conditionsAsSeen(scene.Things); } for (const t of scene.Things) if (t.Kind === 'Speech') hear(t); { const sc = scene.Things.find(t => t.Kind === 'Screen' && (t.Holder !== client.name || sharing?.own) && t.Streaming); watchScreen(sc?.ID ?? null, sc?.Holder === client.name); } }
   else if (W && r.http === 403 && client.loc !== 'MVS') meetingOver();   // the rights of the meeting are gone
 }
