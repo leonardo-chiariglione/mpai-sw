@@ -477,6 +477,32 @@ function handUp(g, up) {
   }
   u.quaternion.copy(rest); swing(u, z, best.a); g.updateMatrixWorld(true);
 }
+// BOTH ARMS UP (the demonstration's "arms up", Process Action Frames: the guests at 42 s, Anna at 77 s): as for the raised hand, each arm is turned about the front-to-back axis until it points up.
+function armsUp(g, up) {
+  if (!!g.userData.armsRaised === up) return;
+  const sides = [[boneOf(g, /L.?UpperArm$/i), boneOf(g, /L.?Forearm$/i), boneOf(g, /L.?Hand$/i)], [boneOf(g, /R.?UpperArm$/i), boneOf(g, /R.?Forearm$/i), boneOf(g, /R.?Hand$/i)]];
+  if (sides.some(([u, f, h]) => !u || !f || !h || !u.userData.armRest)) return;
+  g.userData.armsRaised = up;
+  if (!up) { armsAtRest(g); return; }
+  g.updateMatrixWorld(true);
+  const z = axisOf(g, 0, 0, 1);
+  for (const [u, f, h] of sides) {
+    u.quaternion.copy(u.userData.armRest); f.quaternion.copy(f.userData.armRest ?? f.quaternion); h.quaternion.copy(h.userData.handRest ?? h.quaternion); g.updateMatrixWorld(true);
+    const out = Math.sign(placeOf(g, f).x - placeOf(g, u).x) || 1, rest = u.userData.armRest;
+    let best = { cost: 1e9, a: 0 };
+    for (let a = -180; a <= 180; a += 3) {
+      u.quaternion.copy(rest); swing(u, z, a); u.updateMatrixWorld(true);
+      const s0 = placeOf(g, u), e = placeOf(g, f), len = e.distanceTo(s0) || 1;
+      const cost = Math.abs((e.x - s0.x) * out / len - 0.1) + ((e.y - s0.y) / len < 0.8 ? 5 : 0);
+      if (cost < best.cost) best = { cost, a };
+    }
+    u.quaternion.copy(rest); swing(u, z, best.a); g.updateMatrixWorld(true);
+  }
+}
+const SHOW_ARMS = { 'Guest1-Persona': [42, 48], 'Guest2-Persona': [42.5, 48.5], 'Guest3-Persona': [43, 49], 'Anna-Persona': [77, 84.5] };      // when each one has the arms up, from the Process Actions of the demonstration
+function showArms(t) {
+  for (const [id, [a, b]] of Object.entries(SHOW_ARMS)) { const d = drawn.get(id); if (d?.object) { try { armsUp(d.object, t >= a && t < b); } catch (e) { console.warn('arms up', e); } } }
+}
 function armsAtRest(frame) {
   for (const [u, f, h] of [[boneOf(frame, /L.?UpperArm$/i), boneOf(frame, /L.?Forearm$/i), boneOf(frame, /L.?Hand$/i)], [boneOf(frame, /R.?UpperArm$/i), boneOf(frame, /R.?Forearm$/i), boneOf(frame, /R.?Hand$/i)]]) {
     if (u?.userData.armDown) u.quaternion.copy(u.userData.armDown); if (f?.userData.armRest) f.quaternion.copy(f.userData.armRest); if (h?.userData.handRest) h.quaternion.copy(h.userData.handRest);
@@ -3394,7 +3420,25 @@ const showLevels = t => ({
 const showStatus = { running: false, t: 0, at: 0, lines: [], end: 112, polled: 0 };
 const showTime = () => showStatus.running ? showStatus.t + (performance.now() - showStatus.at) / 1000 : 0;
 let showFx = null, showUi = null, showBase = null, showCue = -1, showHidden = null;
-const showMode = () => !!(W && client && /^Theatre-Auditorium-S\d+$/.test(client.loc ?? ''));
+const inSeat = () => !!(W && client && /^Theatre-Auditorium-S\d+$/.test(client.loc ?? ''));
+const showMode = () => inSeat() && !!client.showFull;      // the split view only when the person asked for it: the seat view of the Theatre is the first one
+// The bar's "Full screen" button, in the place of "CAVs", while seated in the auditorium: it takes the page to the split view of the show (and the browser to full screen); pressed again, back to the seat.
+let showBtn = null;
+function showButton() {
+  const bar = document.getElementById('bar'); if (!bar || !client) return;
+  const seat = inSeat();
+  if (!seat) client.showFull = false;
+  if (!showBtn) {
+    showBtn = barAdd(document.createElement('button'), 9);
+    showBtn.onclick = () => { client.showFull = !client.showFull; try { if (client.showFull) document.documentElement.requestFullscreen?.(); else if (document.fullscreenElement) document.exitFullscreen(); } catch { } };
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && client?.showFull) client.showFull = false; });
+  }
+  const text = client.showFull ? 'Back to the seat' : 'Full screen';
+  if (showBtn.textContent !== text) showBtn.textContent = text;
+  showBtn.title = client.showFull ? 'Back to your seat in the auditorium.' : 'The Theatre and the Square side by side, full screen, with the Cues.';
+  const want = seat ? '' : 'none'; if (showBtn.style.display !== want) showBtn.style.display = want;
+  const cav = seat ? 'none' : ''; for (const b of bar.querySelectorAll('button')) if (b.textContent === 'CAVs' && b.style.display !== cav) b.style.display = cav;
+}
 
 function showBuild() {
   const T = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -3484,7 +3528,15 @@ function showGrade(kind, L) {
   scene.background = sky;
 }
 
+function showPoll() {
+  if (performance.now() - showStatus.polled > 700) {           // the show's clock and its lines, from the M-Instance
+    showStatus.polled = performance.now();
+    fetch('show/state', { headers: { Authorization: 'Bearer ' + client.token } }).then(r => r.ok ? r.json() : null).then(s => { if (s) { showStatus.running = s.running; showStatus.t = s.t; showStatus.at = performance.now(); showStatus.lines = s.lines ?? []; showStatus.end = s.end; } }).catch(() => { });
+  }
+}
 function showFrame(dt) {
+  showButton();
+  if (inSeat()) { showPoll(); showArms(showTime()); }
   if (!showMode()) {
     if (showBase) { hemi.intensity = showBase.hemi; hemi.color.setHex(0xffffff); hemi.groundColor.copy(showBase.ground); sun.intensity = showBase.sun; showEnv(1); scene.background = showBase.bg; showBase = null; labels.domElement.style.display = ''; if (showUi) showUi.style.display = 'none'; for (const e of showHidden ?? []) e.style.display = ''; showHidden = null; if (showFx) for (const k of ['white', 'amber', 'spot']) { showFx[k].l.intensity = 0; showFx[k].b.visible = false; } }
     return false;
@@ -3492,10 +3544,6 @@ function showFrame(dt) {
   if (!showBase) { showBase = { hemi: hemi.intensity, sun: sun.intensity, env: 1, bg: scene.background, ground: hemi.groundColor.clone() }; labels.domElement.style.display = 'none'; }
   showFx ??= showBuild(); showUi ??= showInterface(); showUi.style.display = '';
   for (const e of document.body.children) if (e !== showUi && !['stage', 'labels', 'bar'].includes(e.id) && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE' && e.style.display !== 'none' && ['fixed', 'absolute'].includes(getComputedStyle(e).position)) { e.style.display = 'none'; (showHidden ??= []).push(e); }      // the other panels are put aside while the show is seen
-  if (performance.now() - showStatus.polled > 700) {           // the show's clock and its lines, from the M-Instance
-    showStatus.polled = performance.now();
-    fetch('show/state', { headers: { Authorization: 'Bearer ' + client.token } }).then(r => r.ok ? r.json() : null).then(s => { if (s) { showStatus.running = s.running; showStatus.t = s.t; showStatus.at = performance.now(); showStatus.lines = s.lines ?? []; showStatus.end = s.end; } }).catch(() => { });
-  }
   const t = showTime(), L = showLevels(t), fx = showFx, now = performance.now() / 1000;
   showCaptions(t);
   // lamps and beams
