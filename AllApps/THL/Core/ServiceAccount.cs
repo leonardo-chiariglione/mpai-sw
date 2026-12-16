@@ -207,16 +207,16 @@ sealed class ServiceAccount(HttpClient http, Func<Uri> service, string thaliaDat
                     var route = step switch { "register" => "Register", "confirm" => "Confirm", "recover" => "Recover", "reset" => "Reset", "askunlock" => "AskUnlock", _ => "Unlock" };
                     var sent = new JsonObject { ["Email"] = F("Email"), ["Code"] = F("Code"), ["Password"] = P() };
                     (bool Ok, string Text) s; var pending = false;
-                    if (step == "register")
+                    if (step is "register" or "confirm")
                     {
-                        // an email not yet on the list of invited people is not refused: its registration is kept and the person is told a message will confirm it (no code, no account yet)
+                        // an email not yet on the list of invited people: after its code the registration is kept and the person is thanked, not signed in (a message will confirm it)
                         var (rs, rb) = await AskAsync(route, sent);
                         pending = rs == 200 && (bool?)rb["Pending"] == true;
                         s = (rs == 200, (string?)rb["Message"] ?? (rs == 200 ? "Done." : "Not done."));
                     }
                     else s = await StepAsync(route, sent);
                     // A registration confirmed, or a new password set: the person is signed in with it at once.
-                    if (s.Ok && step is "confirm" or "reset" && P().Length > 0)
+                    if (s.Ok && !pending && step is "confirm" or "reset" && P().Length > 0)
                     {
                         var after = await SignInAsync(F("Email"), P());
                         return Results.Json(new { ok = after.Ok, text = after.Ok ? s.Text : s.Text + " " + after.Text, wait = after.Wait });

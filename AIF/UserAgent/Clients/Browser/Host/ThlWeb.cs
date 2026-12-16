@@ -573,14 +573,16 @@ static class ThlWeb
                     var route = step switch { "register" => "Register", "confirm" => "Confirm", "recover" => "Recover", "reset" => "Reset", "askunlock" => "AskUnlock", _ => "Unlock" };
                     var r = await Ask(ctx, HttpMethod.Post, "Account/" + route, new JsonObject { ["Email"] = F("Email"), ["Code"] = F("Code"), ["Password"] = password });
                     var text = Said(r, r.Status == 200 ? "Done." : "Not done.");
+                    // an email not yet on the list of invited people: after its code the registration is kept by the Service and a message will confirm it (the person is thanked, not signed in)
+                    var waits = step is "register" or "confirm" && r.Status == 200 && r.Body is JsonObject pb && (bool?)pb["Pending"] == true;
+                    if (waits) return Results.Json(new { ok = true, text, pending = true });
                     // a registration confirmed, or a new password set: the person is signed in with it at once
                     if (r.Status == 200 && step is "confirm" or "reset" && password.Length > 0)
                     {
                         var after = await SignIn(ctx, F("Email"), password);
                         return Results.Json(new { ok = after.Ok, text = after.Ok ? text : text + " " + after.Text, wait = after.Wait });
                     }
-                    // an email not yet on the list of invited people: its registration is kept by the Service and a message will confirm it (no code, no account yet)
-                    return Results.Json(new { ok = r.Status == 200, text, pending = step == "register" && r.Status == 200 && r.Body is JsonObject pb && (bool?)pb["Pending"] == true });
+                    return Results.Json(new { ok = r.Status == 200, text, pending = false });
                 }
                 default: return Results.NotFound();
             }

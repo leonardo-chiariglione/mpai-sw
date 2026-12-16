@@ -1059,14 +1059,27 @@ public sealed class MasServer
         void Refused(string why) => Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} {segs[1]} refused for '{new string(F("Email").Where(c => !char.IsControl(c)).Take(254).ToArray())}': {why}");
         // A REGISTRATION OF SOMEBODY NOT YET ON THE LIST (2026-12-15): not turned down. It is kept (registration-requests.txt, beside the list of invited people) for whoever invites people,
         // no code is sent and no account is made; the person is told a message will confirm the registration. Everything else for such an email is refused as before.
-        if (segs[1] == "Register" && !Invited(F("Email")))
+        // 2026-12-16: the person proves the email first, with a code sent to it, as an invited person does; only when the code comes back is the request kept and the notice sent to whoever
+        // invites people, and the person is thanked. The account made by the code cannot be used (every route checks the list) until the person is enabled.
+        if (segs[1] is "Register" or "Confirm" && !Invited(F("Email")))
         {
             var asked = F("Email").Trim();
             if (asked.Length is < 3 or > 254 || !asked.Contains('@') || asked.Any(char.IsControl))
             { await Write(ctx, 400, "application/json", Json(new { Ok = false, Message = "Write a valid email address." })); return; }
-            KeepRequest(asked);
-            Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} Register asked by '{asked}', not on the list: kept for the invitations.");
-            await Write(ctx, 200, "application/json", Json(new { Ok = true, Pending = true, Message = "You will receive a message confirming your registration." }));
+            const string thanks = "Thank you for your registration. You will receive further confirmation.";
+            if (segs[1] == "Confirm")
+            {
+                var conf = accounts.Confirm(asked, F("Code"));
+                if (!conf.Ok) { Refused(conf.Message); await Write(ctx, 400, "application/json", Json(new { conf.Ok, conf.Message })); return; }
+                KeepRequest(asked);
+                Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} Register confirmed by '{asked}', not on the list: kept for the invitations.");
+                await Write(ctx, 200, "application/json", Json(new { Ok = true, Pending = true, Message = thanks }));
+                return;
+            }
+            if (accounts.Exists(asked)) { await Write(ctx, 200, "application/json", Json(new { Ok = true, Pending = true, Message = thanks })); return; }
+            if (!MayAskCode(asked)) { await Write(ctx, 429, "application/json", Json(new { Ok = false, Message = "A code was sent a moment ago: look for it in your email, or try again in a minute." })); return; }
+            var rr = Mailed(() => accounts.Register(asked, F("Password")), true);
+            await Write(ctx, rr.Ok ? 200 : 400, "application/json", Json(new { rr.Ok, rr.Message }));
             return;
         }
         if (segs[1] is "Register" or "Confirm" or "Login" or "Recover" or "Reset" or "AskUnlock" && !Invited(F("Email")))
@@ -1124,6 +1137,22 @@ public sealed class MasServer
         catch (System.IO.IOException) { return false; }                       // a list that cannot be read lets nobody in
     }
     private static readonly object requestsLock = new();
+    // A code to an email not on the list is sent once a minute per email and at most 30 an hour in all, so that the registration page cannot be used to fill somebody's mailbox.
+    private static readonly Dictionary<string, DateTime> codesAsked = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly Queue<DateTime> codesHour = new();
+    private static bool MayAskCode(string email)
+    {
+        lock (requestsLock)
+        {
+            var t = DateTime.UtcNow;
+            while (codesHour.Count > 0 && t - codesHour.Peek() > TimeSpan.FromHours(1)) codesHour.Dequeue();
+            if (codesHour.Count >= 30) return false;
+            if (codesAsked.TryGetValue(email, out var last) && t - last < TimeSpan.FromMinutes(1)) return false;
+            if (codesAsked.Count > 2000) codesAsked.Clear();
+            codesAsked[email] = t; codesHour.Enqueue(t);
+            return true;
+        }
+    }
     // The mailbox of the Service (the one of the codes), used to tell whoever invites people that somebody asked to register. The addresses to tell are in registration-notify.txt, one per
     // line, beside the list of invited people (not in the repository, as the list is not).
     public IMailSender? Mailer { get; init; }
@@ -1147,7 +1176,7 @@ public sealed class MasServer
                     var target = to;
                     _ = Task.Run(() =>
                     {
-                        try { Mailer.Send(target, "Thalia: a registration to decide", $"{email} asked to register at Thalia on {DateTime.Now:yyyy-MM-dd HH:mm}. The email is not on the list of invited people, so no account was made.\n\nTo decide, open this link and press Yes (the person is enabled and told by email) or No (nothing happens):\n{PublicUrl}/decide?t={MakeDecisionToken(email)}\n\nThe link is valid for 30 days. Opening it changes nothing until you press a button."); }
+                        try { Mailer.Send(target, "Thalia: a registration to decide", $"{email} asked to register at Thalia on {DateTime.Now:yyyy-MM-dd HH:mm}. The person proved the email with a code, but the email is not on the list of invited people, so it cannot sign in yet.\n\nTo decide, open this link and press Yes (the person is enabled and told by email) or No (nothing happens):\n{PublicUrl}/decide?t={MakeDecisionToken(email)}\n\nThe link is valid for 30 days. Opening it changes nothing until you press a button."); }
                         catch (Exception e) { Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} the notice of a registration could not be sent: {e.GetBaseException().Message}"); }
                     });
                 }
@@ -1213,7 +1242,10 @@ public sealed class MasServer
         }
         Console.WriteLine($"[Accounts] {DateTime.Now:yyyy-MM-dd HH:mm:ss} registration of '{email}' enabled.");
         var sent = "The person was told by email.";
-        try { Mailer?.Send(email, "Your registration to Thalia is confirmed", $"Your registration to Thalia, the demo service of AI-based applications based on MPAI standards, is confirmed.\n\nOpen {PublicUrl}, choose \"I have no account\", and register with this email address and a password. A code is sent to this address; give it back and your account is made."); }
+        var made = Accounts?.Exists(email) == true;       // the person gave the code already: the account is there, only the list was missing
+        try { Mailer?.Send(email, "Your registration to Thalia is confirmed", made
+            ? $"Your registration to Thalia, the demo service of AI-based applications based on MPAI standards, is confirmed.\n\nOpen {PublicUrl} and sign in with this email address and the password you chose."
+            : $"Your registration to Thalia, the demo service of AI-based applications based on MPAI standards, is confirmed.\n\nOpen {PublicUrl}, choose \"I have no account\", and register with this email address and a password. A code is sent to this address; give it back and your account is made."); }
         catch (Exception e) { sent = "The email to the person could not be sent: " + e.GetBaseException().Message; }
         await Write(ctx, 200, "application/json", Json(new { Ok = true, Email = email, Enabled = true, Message = "Enabled. " + sent }));
     }
