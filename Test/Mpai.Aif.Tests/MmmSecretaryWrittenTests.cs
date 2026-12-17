@@ -123,6 +123,8 @@ public class MmmSecretaryWrittenTests
         r = await Write(anna, "walk to the door", "askn:");
         Assert.True((bool?)r["Pass"]);
         Assert.False((bool)r["Written"]!);
+        r = await Write(anna, "yes", "askn:");                                                           // "Anna, yes": no question of the meeting before it - it is for her as the person's A-User
+        Assert.True((bool?)r["Pass"]);
 
         // with a language model, "put my hand up" is understood as a request of the meeting; "walk to the door" is none: passed back
         services.Interpret = (user, words) => Task.FromResult<(JsonObject?, string?)>(words.Contains("hand") ? (new JsonObject { ["UserCommandRQ"] = new JsonObject { ["Hand"] = "Raise" } }, null) : (null, null));

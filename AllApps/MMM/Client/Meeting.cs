@@ -847,7 +847,10 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             else { closing.Add(user); say.Add("Do you want to close the meeting for everybody? Say yes or no."); }
         }
         if (rq["Confirm"] is not null && !say.Any())          // a yes or a no with no question before it: the request was not understood - no OK, so the participant says it again
-        { await Reply(user, "Sorry, I did not catch a request. Please say it again.", null, pref); return; }
+        {
+            if (calledByName) { await Reply(user, "", null, pref, null, pass: true); return; }      // 2026-12-17 "Anna, yes": a yes called by her name with no question of the meeting before it is for her, as the person's A-User
+            await Reply(user, "Sorry, I did not catch a request. Please say it again.", null, pref); return;
+        }
         if (rq["ReturnToMeeting"] is JsonValue back && back.GetValue<bool>()) { ui["Mode"] = "meeting"; say.Add("Back to the meeting."); }
         if (say.Count == 0) say.Add("Done.");
         await Reply(user, "OK. " + string.Join(" ", say), ui, pref);      // understood: the written answer begins with OK (not said aloud: the author, 2026-11-12); no OK, not understood
