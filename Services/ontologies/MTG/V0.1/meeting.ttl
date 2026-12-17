@@ -1,0 +1,147 @@
+@prefix mtg: <https://ontologies.mpai.community/MTG/V0.1/meeting#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://ontologies.mpai.community/MTG/V0.1/meeting> a owl:Ontology ; rdfs:label "Holding an MMM meeting"@en ; owl:versionInfo "0.1" ;
+    rdfs:comment "A draft: not published, not part of a standard. The context ontology of a meeting, given to the A-User that is its Secretary."@en .
+
+mtg:Place a owl:Class ; rdfs:label "Place"@en .
+mtg:Thing a owl:Class ; rdfs:label "Thing"@en .
+mtg:Role a owl:Class ; rdfs:label "Role"@en .
+mtg:Activity a owl:Class ; rdfs:label "Activity"@en .
+mtg:MPAIBuilding a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the MPAI building"@en .
+mtg:MeetingsWing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the Meetings wing of the MPAI building"@en .
+mtg:MeetingRoom a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the meeting room"@en .
+mtg:Meeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the meeting"@en .
+mtg:Invitation a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "an invitation"@en .
+mtg:Seat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "a seat"@en .
+mtg:Board a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the board"@en .
+mtg:Hand a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the hand"@en .
+mtg:Floor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the floor"@en .
+mtg:Microphone a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the microphone"@en .
+mtg:Screen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the screen"@en .
+mtg:Slides a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the slides"@en .
+mtg:Summary a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the summary"@en .
+mtg:Minutes a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the minutes"@en .
+mtg:Language a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "a language"@en .
+mtg:Convener a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Role ; rdfs:label "the convener, the MMM Chair of the meeting"@en .
+mtg:Secretary a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Role ; rdfs:label "the Secretary, an A-User of the convener"@en .
+mtg:Participant a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Role ; rdfs:label "a participant"@en .
+mtg:Guest a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Role ; rdfs:label "a guest, invited by the convener"@en .
+mtg:Convening a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "convening the meeting"@en .
+mtg:Inviting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "inviting the guests"@en .
+mtg:WaitingForTheStart a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "waiting for the start"@en .
+mtg:Joining a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "joining the meeting"@en .
+mtg:BeingSeated a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "being seated"@en .
+mtg:Speaking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "speaking"@en .
+mtg:RaisingTheHand a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "raising the hand"@en ; skos:altLabel "raise my hand"@en ; skos:altLabel "put up my hand"@en .
+mtg:LoweringTheHand a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "lowering the hand"@en ; skos:altLabel "lower my hand"@en ; skos:altLabel "put my hand down"@en ; skos:altLabel "lower it"@en .
+mtg:Muting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "muting the microphone"@en ; skos:altLabel "mute me"@en ; skos:altLabel "mute my microphone"@en ; skos:altLabel "mute my mike"@en ; skos:altLabel "mute my mic"@en ; skos:altLabel "turn off my microphone"@en ; skos:altLabel "turn off my mike"@en ; skos:altLabel "turn off my mic"@en ; skos:altLabel "switch off my microphone"@en ; skos:altLabel "microphone off"@en ; skos:altLabel "mike off"@en ; skos:altLabel "mic off"@en .
+mtg:Unmuting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "unmuting the microphone"@en ; skos:altLabel "unmute me"@en ; skos:altLabel "unmute my microphone"@en ; skos:altLabel "unmute my mike"@en ; skos:altLabel "unmute my mic"@en ; skos:altLabel "turn on my microphone"@en ; skos:altLabel "turn on my mike"@en ; skos:altLabel "turn on my mic"@en ; skos:altLabel "microphone on"@en ; skos:altLabel "mike on"@en ; skos:altLabel "mic on"@en .
+mtg:SharingTheScreen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "sharing the screen"@en ; skos:altLabel "share my screen"@en ; skos:altLabel "share the screen"@en ; skos:altLabel "share my window"@en .
+mtg:StoppingTheSharing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "stopping the sharing"@en ; skos:altLabel "stop sharing"@en ; skos:altLabel "stop sharing my screen"@en ; skos:altLabel "stop the sharing"@en .
+mtg:EditingSlides a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "editing the slides"@en .
+mtg:KeepingMinutes a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "keeping the minutes"@en .
+mtg:AskingForASummary a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "asking for a summary"@en ; skos:altLabel "summarise the meeting"@en ; skos:altLabel "summarize the meeting"@en ; skos:altLabel "make a summary"@en ; skos:altLabel "a summary"@en .
+mtg:MakingTheSummary a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "making the summary"@en .
+mtg:ReadingTheSummary a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "reading the summary"@en .
+mtg:HidingTheSummary a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "hiding the summary"@en ; skos:altLabel "hide the summary"@en ; skos:altLabel "take the summary away"@en .
+mtg:StoppingTheReading a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "stopping the reading"@en ; skos:altLabel "stop reading"@en ; skos:altLabel "stop reading it"@en .
+mtg:AnsweringAloud a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "answering aloud"@en ; skos:altLabel "answer out loud"@en ; skos:altLabel "answer by voice"@en ; skos:altLabel "speak your answers"@en .
+mtg:AnsweringInWriting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "answering in writing"@en ; skos:altLabel "answer in writing"@en ; skos:altLabel "write your answers"@en .
+mtg:ReturningToTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "going back to the meeting"@en ; skos:altLabel "thank you"@en ; skos:altLabel "thanks"@en ; skos:altLabel "that is all"@en ; skos:altLabel "back to the meeting"@en ; skos:altLabel "goodbye"@en .
+mtg:ClosingTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "closing the meeting"@en ; skos:altLabel "close the meeting"@en .
+mtg:ConfirmingTheClosing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "confirming the closing"@en ; skos:altLabel "yes"@en ; skos:altLabel "go ahead"@en ; skos:altLabel "do it"@en .
+mtg:Leaving a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "leaving the meeting"@en .
+
+mtg:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .
+mtg:isAt a owl:ObjectProperty ; rdfs:domain mtg:Thing ; rdfs:range mtg:Place ; rdfs:label "X is Y"@en .
+mtg:usedFor a owl:ObjectProperty ; rdfs:domain mtg:Thing ; rdfs:range mtg:Activity ; rdfs:label "X is used for Y"@en .
+mtg:concerns a owl:ObjectProperty ; rdfs:domain mtg:Activity ; rdfs:range mtg:Thing ; rdfs:label "X concerns Y"@en .
+mtg:doneFrom a owl:ObjectProperty ; rdfs:domain mtg:Activity ; rdfs:range mtg:Place ; rdfs:label "X is done Y"@en .
+mtg:doneBy a owl:ObjectProperty ; rdfs:domain mtg:Activity ; rdfs:range mtg:Role ; rdfs:label "X is done by Y"@en .
+mtg:allowedBy a owl:ObjectProperty ; rdfs:domain mtg:Activity ; rdfs:range mtg:Role ; rdfs:label "X is allowed by Y"@en .
+mtg:followedBy a owl:ObjectProperty ; rdfs:domain mtg:Activity ; rdfs:range mtg:Activity ; rdfs:label "after X comes Y"@en .
+mtg:mayDo a owl:ObjectProperty ; rdfs:domain mtg:Role ; rdfs:range mtg:Activity ; rdfs:label "X may see to Y"@en .
+mtg:mayNotDo a owl:ObjectProperty ; rdfs:domain mtg:Role ; rdfs:range mtg:Activity ; rdfs:label "X may not see to Y"@en .
+mtg:shouldDo a owl:ObjectProperty ; rdfs:domain mtg:Role ; rdfs:range mtg:Activity ; rdfs:label "X should see to Y"@en .
+mtg:shouldNotDo a owl:ObjectProperty ; rdfs:domain mtg:Role ; rdfs:range mtg:Activity ; rdfs:label "X should refrain from Y"@en .
+
+mtg:MeetingsWing mtg:partOf mtg:MPAIBuilding .
+mtg:MeetingRoom mtg:partOf mtg:MeetingsWing .
+mtg:Meeting mtg:isAt mtg:MeetingRoom .
+mtg:Seat mtg:isAt mtg:MeetingRoom .
+mtg:Board mtg:isAt mtg:MeetingRoom .
+mtg:Microphone mtg:usedFor mtg:Speaking .
+mtg:Hand mtg:usedFor mtg:RaisingTheHand .
+mtg:Screen mtg:usedFor mtg:SharingTheScreen .
+mtg:Slides mtg:usedFor mtg:EditingSlides .
+mtg:Minutes mtg:usedFor mtg:MakingTheSummary .
+mtg:Summary mtg:usedFor mtg:ReadingTheSummary .
+mtg:Convening mtg:doneBy mtg:Convener .
+mtg:Inviting mtg:doneBy mtg:Convener .
+mtg:ClosingTheMeeting mtg:doneBy mtg:Convener .
+mtg:ConfirmingTheClosing mtg:doneBy mtg:Convener .
+mtg:WaitingForTheStart mtg:doneBy mtg:Guest .
+mtg:Joining mtg:doneBy mtg:Guest .
+mtg:BeingSeated mtg:doneBy mtg:Participant .
+mtg:Speaking mtg:doneBy mtg:Participant .
+mtg:RaisingTheHand mtg:doneBy mtg:Participant .
+mtg:LoweringTheHand mtg:doneBy mtg:Participant .
+mtg:Muting mtg:doneBy mtg:Participant .
+mtg:Unmuting mtg:doneBy mtg:Participant .
+mtg:SharingTheScreen mtg:doneBy mtg:Participant .
+mtg:StoppingTheSharing mtg:doneBy mtg:Participant .
+mtg:EditingSlides mtg:doneBy mtg:Participant .
+mtg:AskingForASummary mtg:doneBy mtg:Participant .
+mtg:ReadingTheSummary mtg:doneBy mtg:Participant .
+mtg:HidingTheSummary mtg:doneBy mtg:Participant .
+mtg:StoppingTheReading mtg:doneBy mtg:Participant .
+mtg:AnsweringAloud mtg:doneBy mtg:Secretary .
+mtg:AnsweringInWriting mtg:doneBy mtg:Secretary .
+mtg:KeepingMinutes mtg:doneBy mtg:Secretary .
+mtg:MakingTheSummary mtg:doneBy mtg:Secretary .
+mtg:ReturningToTheMeeting mtg:doneBy mtg:Participant .
+mtg:Leaving mtg:doneBy mtg:Participant .
+mtg:Joining mtg:doneFrom mtg:MeetingsWing .
+mtg:BeingSeated mtg:doneFrom mtg:MeetingRoom .
+mtg:Speaking mtg:doneFrom mtg:MeetingRoom .
+mtg:EditingSlides mtg:doneFrom mtg:MeetingRoom .
+mtg:Muting mtg:concerns mtg:Microphone .
+mtg:Unmuting mtg:concerns mtg:Microphone .
+mtg:RaisingTheHand mtg:concerns mtg:Hand .
+mtg:LoweringTheHand mtg:concerns mtg:Hand .
+mtg:SharingTheScreen mtg:concerns mtg:Screen .
+mtg:StoppingTheSharing mtg:concerns mtg:Screen .
+mtg:EditingSlides mtg:concerns mtg:Slides .
+mtg:AskingForASummary mtg:concerns mtg:Summary .
+mtg:MakingTheSummary mtg:concerns mtg:Summary .
+mtg:ReadingTheSummary mtg:concerns mtg:Summary .
+mtg:HidingTheSummary mtg:concerns mtg:Summary .
+mtg:KeepingMinutes mtg:concerns mtg:Minutes .
+mtg:Inviting mtg:concerns mtg:Invitation .
+mtg:ClosingTheMeeting mtg:concerns mtg:Meeting .
+mtg:Convening mtg:concerns mtg:Meeting .
+mtg:BeingSeated mtg:concerns mtg:Seat .
+mtg:Speaking mtg:concerns mtg:Floor .
+mtg:Convening mtg:followedBy mtg:Inviting .
+mtg:Inviting mtg:followedBy mtg:WaitingForTheStart .
+mtg:WaitingForTheStart mtg:followedBy mtg:Joining .
+mtg:Joining mtg:followedBy mtg:BeingSeated .
+mtg:BeingSeated mtg:followedBy mtg:Speaking .
+mtg:RaisingTheHand mtg:followedBy mtg:Speaking .
+mtg:Speaking mtg:followedBy mtg:LoweringTheHand .
+mtg:AskingForASummary mtg:followedBy mtg:MakingTheSummary .
+mtg:MakingTheSummary mtg:followedBy mtg:ReadingTheSummary .
+mtg:ClosingTheMeeting mtg:followedBy mtg:ConfirmingTheClosing .
+mtg:ConfirmingTheClosing mtg:followedBy mtg:Leaving .
+mtg:SharingTheScreen mtg:allowedBy mtg:Convener .
+mtg:EditingSlides mtg:allowedBy mtg:Convener .
+mtg:Convener mtg:mayDo mtg:ClosingTheMeeting .
+mtg:Participant mtg:mayNotDo mtg:ClosingTheMeeting .
+mtg:Participant mtg:mayDo mtg:AskingForASummary .
+mtg:Participant mtg:mayDo mtg:RaisingTheHand .
+mtg:Guest mtg:shouldDo mtg:WaitingForTheStart .
+mtg:Secretary mtg:shouldDo mtg:KeepingMinutes .
+mtg:Secretary mtg:shouldNotDo mtg:ClosingTheMeeting .

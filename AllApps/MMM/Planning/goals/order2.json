@@ -65,14 +65,14 @@
     {
       "ObjectiveID": "O3",
       "Of": "Anna",
-      "Description": "Pete knows who the visitor is.",
+      "Description": "Leo knows who the visitor is.",
       "After": [
         "O2"
       ],
       "By": "Telling",
       "Knows": {
         "Who": {
-          "ID": "Pete"
+          "ID": "Leo"
         },
         "About": {
           "Label": "Visitor"

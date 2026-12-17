@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:mtg="https://ontologies.mpai.community/MTG/V0.1/meeting#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#AnsweringInWriting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">answering in writing</rdfs:label>
+    <skos:altLabel xml:lang="en">answer in writing</skos:altLabel>
+    <skos:altLabel xml:lang="en">write your answers</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Secretary"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#followedBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">after X comes Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#HidingTheSummary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">hiding the summary</rdfs:label>
+    <skos:altLabel xml:lang="en">hide the summary</skos:altLabel>
+    <skos:altLabel xml:lang="en">take the summary away</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Summary"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#StoppingTheSharing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">stopping the sharing</rdfs:label>
+    <skos:altLabel xml:lang="en">stop sharing</skos:altLabel>
+    <skos:altLabel xml:lang="en">stop sharing my screen</skos:altLabel>
+    <skos:altLabel xml:lang="en">stop the sharing</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Screen"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#mayNotDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">X may not see to Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#concerns">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">X concerns Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Muting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">muting the microphone</rdfs:label>
+    <skos:altLabel xml:lang="en">mute me</skos:altLabel>
+    <skos:altLabel xml:lang="en">mute my microphone</skos:altLabel>
+    <skos:altLabel xml:lang="en">mute my mike</skos:altLabel>
+    <skos:altLabel xml:lang="en">mute my mic</skos:altLabel>
+    <skos:altLabel xml:lang="en">turn off my microphone</skos:altLabel>
+    <skos:altLabel xml:lang="en">turn off my mike</skos:altLabel>
+    <skos:altLabel xml:lang="en">turn off my mic</skos:altLabel>
+    <skos:altLabel xml:lang="en">switch off my microphone</skos:altLabel>
+    <skos:altLabel xml:lang="en">microphone off</skos:altLabel>
+    <skos:altLabel xml:lang="en">mike off</skos:altLabel>
+    <skos:altLabel xml:lang="en">mic off</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Microphone"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#StoppingTheReading">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">stopping the reading</rdfs:label>
+    <skos:altLabel xml:lang="en">stop reading</skos:altLabel>
+    <skos:altLabel xml:lang="en">stop reading it</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Language">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">a language</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Unmuting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">unmuting the microphone</rdfs:label>
+    <skos:altLabel xml:lang="en">unmute me</skos:altLabel>
+    <skos:altLabel xml:lang="en">unmute my microphone</skos:altLabel>
+    <skos:altLabel xml:lang="en">unmute my mike</skos:altLabel>
+    <skos:altLabel xml:lang="en">unmute my mic</skos:altLabel>
+    <skos:altLabel xml:lang="en">turn on my microphone</skos:altLabel>
+    <skos:altLabel xml:lang="en">turn on my mike</skos:altLabel>
+    <skos:altLabel xml:lang="en">turn on my mic</skos:altLabel>
+    <skos:altLabel xml:lang="en">microphone on</skos:altLabel>
+    <skos:altLabel xml:lang="en">mike on</skos:altLabel>
+    <skos:altLabel xml:lang="en">mic on</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Microphone"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Convening">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">convening the meeting</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Convener"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Meeting"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Inviting"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#allowedBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:label xml:lang="en">X is allowed by Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#usedFor">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">X is used for Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting">
+    <rdfs:label xml:lang="en">Holding an MMM meeting</rdfs:label>
+    <owl:versionInfo>0.1</owl:versionInfo>
+    <rdfs:comment xml:lang="en">A draft: not published, not part of a standard. The context ontology of a meeting, given to the A-User that is its Secretary.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#AnsweringAloud">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">answering aloud</rdfs:label>
+    <skos:altLabel xml:lang="en">answer out loud</skos:altLabel>
+    <skos:altLabel xml:lang="en">answer by voice</skos:altLabel>
+    <skos:altLabel xml:lang="en">speak your answers</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Secretary"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#isAt">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Place"/>
+    <rdfs:label xml:lang="en">X is Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#mayDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">X may see to Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#doneBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:label xml:lang="en">X is done by Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#ReturningToTheMeeting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">going back to the meeting</rdfs:label>
+    <skos:altLabel xml:lang="en">thank you</skos:altLabel>
+    <skos:altLabel xml:lang="en">thanks</skos:altLabel>
+    <skos:altLabel xml:lang="en">that is all</skos:altLabel>
+    <skos:altLabel xml:lang="en">back to the meeting</skos:altLabel>
+    <skos:altLabel xml:lang="en">goodbye</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#shouldDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">X should see to Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#doneFrom">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Place"/>
+    <rdfs:label xml:lang="en">X is done Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Board">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">the board</rdfs:label>
+    <mtg:isAt rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingRoom"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#partOf">
+    <rdfs:label xml:lang="en">part of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#shouldNotDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">X should refrain from Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Hand">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">the hand</rdfs:label>
+    <mtg:usedFor rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#RaisingTheHand"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Seat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">a seat</rdfs:label>
+    <mtg:isAt rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingRoom"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#RaisingTheHand">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">raising the hand</rdfs:label>
+    <skos:altLabel xml:lang="en">raise my hand</skos:altLabel>
+    <skos:altLabel xml:lang="en">put up my hand</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Hand"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Speaking"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#WaitingForTheStart">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">waiting for the start</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Guest"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Joining"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Secretary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:label xml:lang="en">the Secretary, an A-User of the convener</rdfs:label>
+    <mtg:shouldDo rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#KeepingMinutes"/>
+    <mtg:shouldNotDo rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#ClosingTheMeeting"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingsWing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Place"/>
+    <rdfs:label xml:lang="en">in the Meetings wing of the MPAI building</rdfs:label>
+    <mtg:partOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MPAIBuilding"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Guest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:label xml:lang="en">a guest, invited by the convener</rdfs:label>
+    <mtg:shouldDo rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#WaitingForTheStart"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Convener">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:label xml:lang="en">the convener, the MMM Chair of the meeting</rdfs:label>
+    <mtg:mayDo rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#ClosingTheMeeting"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#BeingSeated">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">being seated</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:doneFrom rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingRoom"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Seat"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Speaking"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#ReadingTheSummary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">reading the summary</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Summary"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Screen">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">the screen</rdfs:label>
+    <mtg:usedFor rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#SharingTheScreen"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Floor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">the floor</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Summary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">the summary</rdfs:label>
+    <mtg:usedFor rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#ReadingTheSummary"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#KeepingMinutes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">keeping the minutes</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Secretary"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Minutes"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Joining">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">joining the meeting</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Guest"/>
+    <mtg:doneFrom rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingsWing"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#BeingSeated"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingRoom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Place"/>
+    <rdfs:label xml:lang="en">in the meeting room</rdfs:label>
+    <mtg:partOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingsWing"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#MakingTheSummary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">making the summary</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Secretary"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Summary"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#ReadingTheSummary"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#AskingForASummary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">asking for a summary</rdfs:label>
+    <skos:altLabel xml:lang="en">summarise the meeting</skos:altLabel>
+    <skos:altLabel xml:lang="en">summarize the meeting</skos:altLabel>
+    <skos:altLabel xml:lang="en">make a summary</skos:altLabel>
+    <skos:altLabel xml:lang="en">a summary</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Summary"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MakingTheSummary"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Role"/>
+    <rdfs:label xml:lang="en">a participant</rdfs:label>
+    <mtg:mayNotDo rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#ClosingTheMeeting"/>
+    <mtg:mayDo rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#AskingForASummary"/>
+    <mtg:mayDo rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#RaisingTheHand"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#MPAIBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Place"/>
+    <rdfs:label xml:lang="en">in the MPAI building</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Microphone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">the microphone</rdfs:label>
+    <mtg:usedFor rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Speaking"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#SharingTheScreen">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">sharing the screen</rdfs:label>
+    <skos:altLabel xml:lang="en">share my screen</skos:altLabel>
+    <skos:altLabel xml:lang="en">share the screen</skos:altLabel>
+    <skos:altLabel xml:lang="en">share my window</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Screen"/>
+    <mtg:allowedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Convener"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#LoweringTheHand">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">lowering the hand</rdfs:label>
+    <skos:altLabel xml:lang="en">lower my hand</skos:altLabel>
+    <skos:altLabel xml:lang="en">put my hand down</skos:altLabel>
+    <skos:altLabel xml:lang="en">lower it</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Hand"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Speaking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">speaking</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:doneFrom rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingRoom"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Floor"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#LoweringTheHand"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#EditingSlides">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">editing the slides</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+    <mtg:doneFrom rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingRoom"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Slides"/>
+    <mtg:allowedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Convener"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Role">
+    <rdfs:label xml:lang="en">Role</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Slides">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">the slides</rdfs:label>
+    <mtg:usedFor rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#EditingSlides"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Place">
+    <rdfs:label xml:lang="en">Place</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Invitation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">an invitation</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Meeting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">the meeting</rdfs:label>
+    <mtg:isAt rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MeetingRoom"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#ConfirmingTheClosing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">confirming the closing</rdfs:label>
+    <skos:altLabel xml:lang="en">yes</skos:altLabel>
+    <skos:altLabel xml:lang="en">go ahead</skos:altLabel>
+    <skos:altLabel xml:lang="en">do it</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Convener"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Leaving"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity">
+    <rdfs:label xml:lang="en">Activity</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#ClosingTheMeeting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">closing the meeting</rdfs:label>
+    <skos:altLabel xml:lang="en">close the meeting</skos:altLabel>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Convener"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Meeting"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#ConfirmingTheClosing"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Leaving">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">leaving the meeting</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Participant"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Minutes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing"/>
+    <rdfs:label xml:lang="en">the minutes</rdfs:label>
+    <mtg:usedFor rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#MakingTheSummary"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Thing">
+    <rdfs:label xml:lang="en">Thing</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/MTG/V0.1/meeting#Inviting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Activity"/>
+    <rdfs:label xml:lang="en">inviting the guests</rdfs:label>
+    <mtg:doneBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Convener"/>
+    <mtg:concerns rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#Invitation"/>
+    <mtg:followedBy rdf:resource="https://ontologies.mpai.community/MTG/V0.1/meeting#WaitingForTheStart"/>
+  </owl:Class>
+</rdf:RDF>

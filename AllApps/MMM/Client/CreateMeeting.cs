@@ -1,5 +1,5 @@
 // CREATEMEETING (2026-12-10, the user: "CreateMeeting is a Process, and Officers and Chairs have Right to call that Process"): a Process of the M-Instance that a User calls with a Message
-// ("Pete, create an MMM meeting"). It refuses who has no Right - only an Officer and the MMM Chair have it -, answers "form" to who has it, and, given the title, the guests and the hours,
+// ("Leo, create an MMM meeting"). It refuses who has no Right - only an Officer and the MMM Chair have it -, answers "form" to who has it, and, given the title, the guests and the hours,
 // invites the guests into the meeting of the running world and, if asked, emails them the invitation in the name of the caller's H-User (the name its human gave it at registration: Leo, not an
 // A-User's: 2026-12-16, the user), replies going to its human.
 using System.Text.Json.Nodes;

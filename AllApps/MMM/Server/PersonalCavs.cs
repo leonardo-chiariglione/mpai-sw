@@ -4,8 +4,8 @@ using System.Text.Json.Nodes;
 
 namespace Mpai.Mmm.Server;
 
-// MY CAV (2026-12-12, Apps\CAV\CAO\Mmm\PERSONAL-CAV.md; the user: "I could ask Pete to call my CAV, I go out of the apartment, I see my CAV in front of it"). A CAV Process of each human's
-// own, started when its owner asks Pete to call it - as TaxiDrivers starts the taxi's driver, but the CAV is the owner's: its vehicle (CAV-My<owner>-Vehicle) waits in front of the
+// MY CAV (2026-12-12, Apps\CAV\CAO\Mmm\PERSONAL-CAV.md; the user: "I could ask Leo to call my CAV, I go out of the apartment, I see my CAV in front of it"). A CAV Process of each human's
+// own, started when its owner asks Leo to call it - as TaxiDrivers starts the taxi's driver, but the CAV is the owner's: its vehicle (CAV-My<owner>-Vehicle) waits in front of the
 // Apartment, there is no fare and no hire, and it opens its door to the owner when its outside camera sees the owner's Persona near it. The taxi CAV is not touched.
 public sealed class PersonalCavs(MInstance m, string repo, string mmmUrl, string folder)
 {

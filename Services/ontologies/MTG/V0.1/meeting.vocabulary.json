@@ -1,0 +1,792 @@
+{
+ "Ontology": "https://ontologies.mpai.community/MTG/V0.1/meeting#",
+ "Terms": [
+  {
+   "Id": "MPAIBuilding",
+   "Kind": "Place",
+   "Words": "in the MPAI building",
+   "Sayings": []
+  },
+  {
+   "Id": "MeetingsWing",
+   "Kind": "Place",
+   "Words": "in the Meetings wing of the MPAI building",
+   "Sayings": []
+  },
+  {
+   "Id": "MeetingRoom",
+   "Kind": "Place",
+   "Words": "in the meeting room",
+   "Sayings": []
+  },
+  {
+   "Id": "Meeting",
+   "Kind": "Thing",
+   "Words": "the meeting",
+   "Sayings": []
+  },
+  {
+   "Id": "Invitation",
+   "Kind": "Thing",
+   "Words": "an invitation",
+   "Sayings": []
+  },
+  {
+   "Id": "Seat",
+   "Kind": "Thing",
+   "Words": "a seat",
+   "Sayings": []
+  },
+  {
+   "Id": "Board",
+   "Kind": "Thing",
+   "Words": "the board",
+   "Sayings": []
+  },
+  {
+   "Id": "Hand",
+   "Kind": "Thing",
+   "Words": "the hand",
+   "Sayings": []
+  },
+  {
+   "Id": "Floor",
+   "Kind": "Thing",
+   "Words": "the floor",
+   "Sayings": []
+  },
+  {
+   "Id": "Microphone",
+   "Kind": "Thing",
+   "Words": "the microphone",
+   "Sayings": []
+  },
+  {
+   "Id": "Screen",
+   "Kind": "Thing",
+   "Words": "the screen",
+   "Sayings": []
+  },
+  {
+   "Id": "Slides",
+   "Kind": "Thing",
+   "Words": "the slides",
+   "Sayings": []
+  },
+  {
+   "Id": "Summary",
+   "Kind": "Thing",
+   "Words": "the summary",
+   "Sayings": []
+  },
+  {
+   "Id": "Minutes",
+   "Kind": "Thing",
+   "Words": "the minutes",
+   "Sayings": []
+  },
+  {
+   "Id": "Language",
+   "Kind": "Thing",
+   "Words": "a language",
+   "Sayings": []
+  },
+  {
+   "Id": "Convener",
+   "Kind": "Role",
+   "Words": "the convener, the MMM Chair of the meeting",
+   "Sayings": []
+  },
+  {
+   "Id": "Secretary",
+   "Kind": "Role",
+   "Words": "the Secretary, an A-User of the convener",
+   "Sayings": []
+  },
+  {
+   "Id": "Participant",
+   "Kind": "Role",
+   "Words": "a participant",
+   "Sayings": []
+  },
+  {
+   "Id": "Guest",
+   "Kind": "Role",
+   "Words": "a guest, invited by the convener",
+   "Sayings": []
+  },
+  {
+   "Id": "Convening",
+   "Kind": "Activity",
+   "Words": "convening the meeting",
+   "Sayings": []
+  },
+  {
+   "Id": "Inviting",
+   "Kind": "Activity",
+   "Words": "inviting the guests",
+   "Sayings": []
+  },
+  {
+   "Id": "WaitingForTheStart",
+   "Kind": "Activity",
+   "Words": "waiting for the start",
+   "Sayings": []
+  },
+  {
+   "Id": "Joining",
+   "Kind": "Activity",
+   "Words": "joining the meeting",
+   "Sayings": []
+  },
+  {
+   "Id": "BeingSeated",
+   "Kind": "Activity",
+   "Words": "being seated",
+   "Sayings": []
+  },
+  {
+   "Id": "Speaking",
+   "Kind": "Activity",
+   "Words": "speaking",
+   "Sayings": []
+  },
+  {
+   "Id": "RaisingTheHand",
+   "Kind": "Activity",
+   "Words": "raising the hand",
+   "Sayings": [
+    "raise my hand",
+    "put up my hand"
+   ]
+  },
+  {
+   "Id": "LoweringTheHand",
+   "Kind": "Activity",
+   "Words": "lowering the hand",
+   "Sayings": [
+    "lower my hand",
+    "put my hand down",
+    "lower it"
+   ]
+  },
+  {
+   "Id": "Muting",
+   "Kind": "Activity",
+   "Words": "muting the microphone",
+   "Sayings": [
+    "mute me",
+    "mute my microphone",
+    "mute my mike",
+    "mute my mic",
+    "turn off my microphone",
+    "turn off my mike",
+    "turn off my mic",
+    "switch off my microphone",
+    "microphone off",
+    "mike off",
+    "mic off"
+   ]
+  },
+  {
+   "Id": "Unmuting",
+   "Kind": "Activity",
+   "Words": "unmuting the microphone",
+   "Sayings": [
+    "unmute me",
+    "unmute my microphone",
+    "unmute my mike",
+    "unmute my mic",
+    "turn on my microphone",
+    "turn on my mike",
+    "turn on my mic",
+    "microphone on",
+    "mike on",
+    "mic on"
+   ]
+  },
+  {
+   "Id": "SharingTheScreen",
+   "Kind": "Activity",
+   "Words": "sharing the screen",
+   "Sayings": [
+    "share my screen",
+    "share the screen",
+    "share my window"
+   ]
+  },
+  {
+   "Id": "StoppingTheSharing",
+   "Kind": "Activity",
+   "Words": "stopping the sharing",
+   "Sayings": [
+    "stop sharing",
+    "stop sharing my screen",
+    "stop the sharing"
+   ]
+  },
+  {
+   "Id": "EditingSlides",
+   "Kind": "Activity",
+   "Words": "editing the slides",
+   "Sayings": []
+  },
+  {
+   "Id": "KeepingMinutes",
+   "Kind": "Activity",
+   "Words": "keeping the minutes",
+   "Sayings": []
+  },
+  {
+   "Id": "AskingForASummary",
+   "Kind": "Activity",
+   "Words": "asking for a summary",
+   "Sayings": [
+    "summarise the meeting",
+    "summarize the meeting",
+    "make a summary",
+    "a summary"
+   ]
+  },
+  {
+   "Id": "MakingTheSummary",
+   "Kind": "Activity",
+   "Words": "making the summary",
+   "Sayings": []
+  },
+  {
+   "Id": "ReadingTheSummary",
+   "Kind": "Activity",
+   "Words": "reading the summary",
+   "Sayings": []
+  },
+  {
+   "Id": "HidingTheSummary",
+   "Kind": "Activity",
+   "Words": "hiding the summary",
+   "Sayings": [
+    "hide the summary",
+    "take the summary away"
+   ]
+  },
+  {
+   "Id": "StoppingTheReading",
+   "Kind": "Activity",
+   "Words": "stopping the reading",
+   "Sayings": [
+    "stop reading",
+    "stop reading it"
+   ]
+  },
+  {
+   "Id": "AnsweringAloud",
+   "Kind": "Activity",
+   "Words": "answering aloud",
+   "Sayings": [
+    "answer out loud",
+    "answer by voice",
+    "speak your answers"
+   ]
+  },
+  {
+   "Id": "AnsweringInWriting",
+   "Kind": "Activity",
+   "Words": "answering in writing",
+   "Sayings": [
+    "answer in writing",
+    "write your answers"
+   ]
+  },
+  {
+   "Id": "ReturningToTheMeeting",
+   "Kind": "Activity",
+   "Words": "going back to the meeting",
+   "Sayings": [
+    "thank you",
+    "thanks",
+    "that is all",
+    "back to the meeting",
+    "goodbye"
+   ]
+  },
+  {
+   "Id": "ClosingTheMeeting",
+   "Kind": "Activity",
+   "Words": "closing the meeting",
+   "Sayings": [
+    "close the meeting"
+   ]
+  },
+  {
+   "Id": "ConfirmingTheClosing",
+   "Kind": "Activity",
+   "Words": "confirming the closing",
+   "Sayings": [
+    "yes",
+    "go ahead",
+    "do it"
+   ]
+  },
+  {
+   "Id": "Leaving",
+   "Kind": "Activity",
+   "Words": "leaving the meeting",
+   "Sayings": []
+  }
+ ],
+ "Relations": [
+  {
+   "Id": "isAt",
+   "Subject": "Thing",
+   "Object": "Place",
+   "Said": "{s} is {o}"
+  },
+  {
+   "Id": "usedFor",
+   "Subject": "Thing",
+   "Object": "Activity",
+   "Said": "{s} is used for {o}"
+  },
+  {
+   "Id": "concerns",
+   "Subject": "Activity",
+   "Object": "Thing",
+   "Said": "{s} concerns {o}"
+  },
+  {
+   "Id": "doneFrom",
+   "Subject": "Activity",
+   "Object": "Place",
+   "Said": "{s} is done {o}"
+  },
+  {
+   "Id": "doneBy",
+   "Subject": "Activity",
+   "Object": "Role",
+   "Said": "{s} is done by {o}"
+  },
+  {
+   "Id": "allowedBy",
+   "Subject": "Activity",
+   "Object": "Role",
+   "Said": "{s} is allowed by {o}"
+  },
+  {
+   "Id": "followedBy",
+   "Subject": "Activity",
+   "Object": "Activity",
+   "Said": "after {s} comes {o}"
+  },
+  {
+   "Id": "mayDo",
+   "Subject": "Role",
+   "Object": "Activity",
+   "Said": "{s} may see to {o}"
+  },
+  {
+   "Id": "mayNotDo",
+   "Subject": "Role",
+   "Object": "Activity",
+   "Said": "{s} may not see to {o}"
+  },
+  {
+   "Id": "shouldDo",
+   "Subject": "Role",
+   "Object": "Activity",
+   "Said": "{s} should see to {o}"
+  },
+  {
+   "Id": "shouldNotDo",
+   "Subject": "Role",
+   "Object": "Activity",
+   "Said": "{s} should refrain from {o}"
+  }
+ ],
+ "Statements": [
+  [
+   "MeetingsWing",
+   "partOf",
+   "MPAIBuilding"
+  ],
+  [
+   "MeetingRoom",
+   "partOf",
+   "MeetingsWing"
+  ],
+  [
+   "Meeting",
+   "isAt",
+   "MeetingRoom"
+  ],
+  [
+   "Seat",
+   "isAt",
+   "MeetingRoom"
+  ],
+  [
+   "Board",
+   "isAt",
+   "MeetingRoom"
+  ],
+  [
+   "Microphone",
+   "usedFor",
+   "Speaking"
+  ],
+  [
+   "Hand",
+   "usedFor",
+   "RaisingTheHand"
+  ],
+  [
+   "Screen",
+   "usedFor",
+   "SharingTheScreen"
+  ],
+  [
+   "Slides",
+   "usedFor",
+   "EditingSlides"
+  ],
+  [
+   "Minutes",
+   "usedFor",
+   "MakingTheSummary"
+  ],
+  [
+   "Summary",
+   "usedFor",
+   "ReadingTheSummary"
+  ],
+  [
+   "Convening",
+   "doneBy",
+   "Convener"
+  ],
+  [
+   "Inviting",
+   "doneBy",
+   "Convener"
+  ],
+  [
+   "ClosingTheMeeting",
+   "doneBy",
+   "Convener"
+  ],
+  [
+   "ConfirmingTheClosing",
+   "doneBy",
+   "Convener"
+  ],
+  [
+   "WaitingForTheStart",
+   "doneBy",
+   "Guest"
+  ],
+  [
+   "Joining",
+   "doneBy",
+   "Guest"
+  ],
+  [
+   "BeingSeated",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "Speaking",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "RaisingTheHand",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "LoweringTheHand",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "Muting",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "Unmuting",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "SharingTheScreen",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "StoppingTheSharing",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "EditingSlides",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "AskingForASummary",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "ReadingTheSummary",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "HidingTheSummary",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "StoppingTheReading",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "AnsweringAloud",
+   "doneBy",
+   "Secretary"
+  ],
+  [
+   "AnsweringInWriting",
+   "doneBy",
+   "Secretary"
+  ],
+  [
+   "KeepingMinutes",
+   "doneBy",
+   "Secretary"
+  ],
+  [
+   "MakingTheSummary",
+   "doneBy",
+   "Secretary"
+  ],
+  [
+   "ReturningToTheMeeting",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "Leaving",
+   "doneBy",
+   "Participant"
+  ],
+  [
+   "Joining",
+   "doneFrom",
+   "MeetingsWing"
+  ],
+  [
+   "BeingSeated",
+   "doneFrom",
+   "MeetingRoom"
+  ],
+  [
+   "Speaking",
+   "doneFrom",
+   "MeetingRoom"
+  ],
+  [
+   "EditingSlides",
+   "doneFrom",
+   "MeetingRoom"
+  ],
+  [
+   "Muting",
+   "concerns",
+   "Microphone"
+  ],
+  [
+   "Unmuting",
+   "concerns",
+   "Microphone"
+  ],
+  [
+   "RaisingTheHand",
+   "concerns",
+   "Hand"
+  ],
+  [
+   "LoweringTheHand",
+   "concerns",
+   "Hand"
+  ],
+  [
+   "SharingTheScreen",
+   "concerns",
+   "Screen"
+  ],
+  [
+   "StoppingTheSharing",
+   "concerns",
+   "Screen"
+  ],
+  [
+   "EditingSlides",
+   "concerns",
+   "Slides"
+  ],
+  [
+   "AskingForASummary",
+   "concerns",
+   "Summary"
+  ],
+  [
+   "MakingTheSummary",
+   "concerns",
+   "Summary"
+  ],
+  [
+   "ReadingTheSummary",
+   "concerns",
+   "Summary"
+  ],
+  [
+   "HidingTheSummary",
+   "concerns",
+   "Summary"
+  ],
+  [
+   "KeepingMinutes",
+   "concerns",
+   "Minutes"
+  ],
+  [
+   "Inviting",
+   "concerns",
+   "Invitation"
+  ],
+  [
+   "ClosingTheMeeting",
+   "concerns",
+   "Meeting"
+  ],
+  [
+   "Convening",
+   "concerns",
+   "Meeting"
+  ],
+  [
+   "BeingSeated",
+   "concerns",
+   "Seat"
+  ],
+  [
+   "Speaking",
+   "concerns",
+   "Floor"
+  ],
+  [
+   "Convening",
+   "followedBy",
+   "Inviting"
+  ],
+  [
+   "Inviting",
+   "followedBy",
+   "WaitingForTheStart"
+  ],
+  [
+   "WaitingForTheStart",
+   "followedBy",
+   "Joining"
+  ],
+  [
+   "Joining",
+   "followedBy",
+   "BeingSeated"
+  ],
+  [
+   "BeingSeated",
+   "followedBy",
+   "Speaking"
+  ],
+  [
+   "RaisingTheHand",
+   "followedBy",
+   "Speaking"
+  ],
+  [
+   "Speaking",
+   "followedBy",
+   "LoweringTheHand"
+  ],
+  [
+   "AskingForASummary",
+   "followedBy",
+   "MakingTheSummary"
+  ],
+  [
+   "MakingTheSummary",
+   "followedBy",
+   "ReadingTheSummary"
+  ],
+  [
+   "ClosingTheMeeting",
+   "followedBy",
+   "ConfirmingTheClosing"
+  ],
+  [
+   "ConfirmingTheClosing",
+   "followedBy",
+   "Leaving"
+  ],
+  [
+   "SharingTheScreen",
+   "allowedBy",
+   "Convener"
+  ],
+  [
+   "EditingSlides",
+   "allowedBy",
+   "Convener"
+  ],
+  [
+   "Convener",
+   "mayDo",
+   "ClosingTheMeeting"
+  ],
+  [
+   "Participant",
+   "mayNotDo",
+   "ClosingTheMeeting"
+  ],
+  [
+   "Participant",
+   "mayDo",
+   "AskingForASummary"
+  ],
+  [
+   "Participant",
+   "mayDo",
+   "RaisingTheHand"
+  ],
+  [
+   "Guest",
+   "shouldDo",
+   "WaitingForTheStart"
+  ],
+  [
+   "Secretary",
+   "shouldDo",
+   "KeepingMinutes"
+  ],
+  [
+   "Secretary",
+   "shouldNotDo",
+   "ClosingTheMeeting"
+  ]
+ ]
+}

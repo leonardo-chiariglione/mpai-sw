@@ -2903,3 +2903,8 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 ## 2026-12-17 - Gesture Descriptors schemas taken from the live site (PAF V1.6, TFA V1.5)
 - Services/schemas/PAF/V1.6/data/GestureDescriptorsObject.json and Services/schemas/TFA/V1.5/data/GestureDescriptorsQualifier.json copied unchanged from schemas.mpai.community (the files published there; the OneDrive copies were older drafts). Both now exist in D:\AI.
 - The MKG links the TFA page Gesture Descriptors to its schema; no TFA node is web-only any more (42,750 triples). Nothing else in the schemas changed.
+
+## 2026-12-17 - Meeting ontology (draft MTG V0.1), "Secretary," in My Command
+- New draft ontology Services/ontologies/MTG/V0.1 (meeting.ttl, meeting.owl, meeting.vocabulary.json and its generator): holding an MMM meeting, the sibling of the apartment ontology (APT V0.1). 44 terms in four kinds (Place, Thing, Role, Activity), 11 relations, 77 statements, 54 sayings. Not published, not a standard; the name MTG is a proposal. Planned use: the domain knowledge of the A-User that is the Secretary of a meeting (the convener chooses it, Anna or Pete, when convening); nothing reads it yet.
+- MMM meeting page: "Secretary, ..." typed or said in My Command goes to the Secretary and her answer is shown in The Response (written only with Text); "mike" and "mic" are taken as "microphone" before she gets the words. Her phrase list in the meeting program also accepts mike and mic (source only, not built). Page copied to the Thalia server (C:\Thalia\AllApps\MMM\Viewer\index.html); the old one is in the server's temporary folder.
+- Examples and comments of the MMM that named the H-User Pete now say Leo; Planning/goals/order2.json too.
