@@ -25,6 +25,16 @@ public sealed class AucAim : PgmAim
     private readonly string _humanIn, _paResponse, _paIn, _cxtIn, _prcIn, _bknIn, _dacIn, _usrIn, _palIn, _aufIn, _ausIn;
     private readonly string _action, _paRequest, _cxtOut, _prcOut, _bknOut, _dacOut, _usrOut, _palOut, _aufOut, _humanOut, _ausOut;
 
+    // THE DIALOGUE OF THE H-A USER DIALOGUE ARCHITECTURE (PGM-UDA): A-User Control directs Translation, Planning, State Generation, Read-back & Acceptance, Execution and the Harmoniser with
+    // a Request each and takes the Response (the status) of each. It gives Planning and the Harmoniser the Rules and the Rights, relays the Response of the M-Instance to a Process Action to
+    // the Harmoniser and tells State Generation and Planning of the Workflow's run (the Exec Report). The Rights are not its own to change: they come to it through the Rights Change
+    // Process Action.
+    public static readonly string[] Dialogue = [Auc.Trl, Auc.Pln, Auc.Stg, Auc.Rba, Auc.Exe, Auc.Hrm];
+    private readonly Dictionary<string, (string In, string Out)> _dialogue = new(StringComparer.Ordinal);
+    private readonly string _rulesOut, _rightsOut, _reportIn, _execOut, _personaOut;
+    public List<JsonObject> Statuses { get; } = new();         // the Responses of the dialogue AIMs taken, in order
+    public JsonObject? HarmonisationReport { get; private set; }
+
     private JsonObject? _command;
     private bool _authorised = true;
     private readonly string _plnIn, _asked, _eventIn, _plnOut, _workflowOut;
@@ -81,13 +91,16 @@ public sealed class AucAim : PgmAim
 
     public AucAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
-        _humanIn = In("PGM-HCM-V1.0"); _paResponse = In("MMM-PAC-V2.2"); _paIn = In("MMM-PAT-V2.2");
+        _humanIn = In("PGM-HCM-V1.0"); _paResponse = In("MMM-PAC-V3.0"); _paIn = In("MMM-PAT-V2.2");
         _cxtIn = In(Auc.Cxt); _prcIn = In(Auc.Prc); _bknIn = In(Auc.Bkn); _dacIn = In(Auc.Dac); _usrIn = In(Auc.Usr); _palIn = In(Auc.Pal); _aufIn = In(Auc.Auf); _ausIn = In(Auc.Aus);
         _action = Out("MMM-ACT-V2.2"); _paRequest = Out("MMM-PAC-V2.2");
         _cxtOut = Out(Auc.Cxt); _prcOut = Out(Auc.Prc); _bknOut = Out(Auc.Bkn); _dacOut = Out(Auc.Dac); _usrOut = Out(Auc.Usr); _palOut = Out(Auc.Pal); _aufOut = Out(Auc.Auf);
         _humanOut = Out("PGM-HCM-V1.0"); _ausOut = Out(Auc.Aus);
         _plnIn = In("PGM-UCN-V1.0"); _eventIn = In("MMM-EVT-V3.0"); _asked = In("MMM-PAT-V2.2", 2);
-        _plnOut = Out("PGM-UCN-V1.0"); _workflowOut = Out("PGM-WKF-V1.0");
+        _plnOut = Out("PGM-UCN-V1.0"); _workflowOut = Out("MMC-WKF-V2.5");
+        _rulesOut = Out("MMM-RUL-V3.0"); _rightsOut = Out("MMM-RGT-V3.0"); _reportIn = In("PGM-HRP-V1.0"); _execOut = Out("MMC-EXR-V2.5"); _personaOut = Out("MMM-PAC-V3.0");
+        // the directives to and the statuses of the dialogue AIMs (Translation, Planning, State Generation, Read-back & Acceptance, Execution) and of the Harmoniser
+        foreach (var code in Dialogue) _dialogue[code] = (In(code), Out(code));
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -101,6 +114,7 @@ public sealed class AucAim : PgmAim
             _authorised = !stops;
             var session = Session.Of(hc);
             if (stops) _needed.Clear();
+            DirectDialogue(outputs, session, stops);
             var answer = _proposed is null ? null : OrderGoal.Answer(Command("CommandIntent") ?? "");
             if (answer is { } accepted && _proposed is not null)
             {
@@ -117,6 +131,16 @@ public sealed class AucAim : PgmAim
             var rq = Auc.Make(Auc.Cxt, Auc.Request, session);
             outputs.Add((_cxtOut, rq));
         }
+
+        // THE STATUS OF A DIALOGUE AIM, and what the Harmoniser reports: kept, in order.
+        foreach (var code in Dialogue)
+            if (Read(message, _dialogue[code].In) is { } status && !Auc.IsRequest(status))
+            {
+                Statuses.Add(status);
+                Trace.Add($"status {code}: {(string?)status["Outcome"]}");
+                if (code == Auc.Trl && (string?)status["Outcome"] == "not_achieved") outputs.Add((_humanOut, HumanResponse("rejected")));
+            }
+        if (Read(message, _reportIn) is { } harmony) HarmonisationReport = harmony;
 
         // A STEP OF AN ACCEPTED WORKFLOW ASKS FOR A PROCESS ACTION: agreed when the Workflow needs it and nothing has stopped the A-User, else refused.
         if (Read(message, _asked) is { } asking && asking["ProcessActions"] is JsonObject wanted)
@@ -165,7 +189,7 @@ public sealed class AucAim : PgmAim
         }
 
         // PLANNING'S ANSWER: the Workflow is kept and said back; with none, the reason is said.
-        if (Read(message, _plnIn) is { } plan && !Auc.IsRequest(plan))
+        if (Read(message, _plnIn) is { } plan && !Auc.IsRequest(plan) && (plan["Workflow"] is not null || plan["Reason"] is not null))   // a plain status of Planning (achieved, no Workflow) says nothing to say
         {
             _proposed = (plan["Workflow"] as JsonObject)?.DeepClone() as JsonObject;
             var why = (string?)plan["Reason"]?["Description"] ?? "no reason was given";
@@ -304,15 +328,24 @@ public sealed class AucAim : PgmAim
 
         // The M-Instance's answer to a Process Action Request (for an MM-Animate: when the animation is over - the Persona has reached the place, the speech is said):
         // the next one is requested; when none is left, A-User Formation is asked for the speech, if it is still to come.
-        if (Read(message, _paResponse) is { } paResponse && _awaitingId is not null && (string?)paResponse["ProcessActionID"] == _awaitingId)
+        // Every Response of the M-Instance goes on (to the Harmoniser and, as the Exec Report, to State Generation and Planning); one to a Request of A-User Control's own also moves its queue.
+        if (Read(message, _paResponse) is { } paResponse)
         {
-            Record(_awaitingId, paResponse);
-            _awaitingId = null;
             var ack = paResponse["PAStatus"] is JsonArray st && st.Any(s => s is JsonObject o && o.ContainsKey("Ack"));
-            Outcome = ack ? "done" : "failed";
-            _awaiting = null;
-            if (!ack) { _toRequest.Clear(); _speakAfter = false; }
-            else RequestNext(outputs);
+            var own = _awaitingId is not null && (string?)paResponse["ProcessActionID"] == _awaitingId;
+            if (own)
+            {
+                Record(_awaitingId!, paResponse);
+                _awaitingId = null;
+                Outcome = ack ? "done" : "failed";
+                _awaiting = null;
+                if (!ack) { _toRequest.Clear(); _speakAfter = false; }
+                else RequestNext(outputs);
+            }
+            var relayed = (JsonObject)paResponse.DeepClone(); relayed["Header"] = "MMM-PAC-V3.0";
+            outputs.Add((_personaOut, relayed));
+            var done = own && ack && _toRequest.Count == 0 && _awaitingId is null;
+            outputs.Add((_execOut, ExecReport(Session.Of(paResponse), relayed, ack ? (done ? "completed" : null) : "failed")));
         }
 
         if (Read(message, _aufIn) is { } auf && !Auc.IsRequest(auf))
@@ -341,7 +374,9 @@ public sealed class AucAim : PgmAim
     // THE PROCESS ACTIONS THE A-USER MAY PERFORM (N-56, 2026-12-01): those its User's Rights in the M-Instance allow (setting Auc.Rights: MMM-RGT-V3.0 Rights and the Process
     // Actions they name, as a Rights Change carries them). A Process Action is allowed when a Rights Data with DeonticVerb May or Must names it and none with May Not does.
     // Without Rights (none given) the three of the first slice: Property Change, MM-Move, MM-Animate.
-    public const string RightsSetting = "Auc.Rights";
+    public const string RightsSetting = "Auc.Rights", RulesSetting = "Auc.Rules";
+    // The Rules of the M-Instance (MMM-RUL-V3.0), as the A-User's User Agent obtained them from the M-Instance: given to Planning and the Harmoniser with each Human Command.
+    public JsonObject? Rules { get; init; }
 
     // WORDS FOR A PLACE ARE SPEECH (PGM-AUA 4.4): an MM-Send of a Workflow step to one of these M-Locations is not requested of the M-Instance. A-User Control directs the speech -
     // Basic Knowledge gives the words as the Final Response, A-User Formation forms the speech and the Portable Avatar - and answers the step; the Portable Avatar goes to the
@@ -467,6 +502,44 @@ public sealed class AucAim : PgmAim
         outputs.Add((_action, new JsonObject { ["Header"] = "MMM-ACT-V2.2", ["Action"] = kind }));
         _awaitingId = NewId("pac");
         outputs.Add((_paRequest, ProcessActionRequest(session, _awaitingId, kind, Complements(session, kind, pa))));
+    }
+
+    // The directives of a Human Command: STP to every dialogue AIM when it stops the A-User; else Translation translates it, State Generation gives the State, Planning composes within the
+    // limits (the Rights it may have are the Process Actions it is allowed) and the Harmoniser harmonises; the Rules and the Rights go to Planning and the Harmoniser.
+    private void DirectDialogue(List<(string, JsonNode?)> outputs, Session session, bool stops)
+    {
+        // (the Data Type of Planning has no instruction to stop: what it holds is its Goal, which a stopped A-User never gets a State for)
+        if (stops) { foreach (var code in Dialogue.Where(c => c != Auc.Pln)) outputs.Add((_dialogue[code].Out, Auc.Directive(code, session, "STP"))); return; }
+        outputs.Add((_dialogue[Auc.Trl].Out, Auc.Directive(Auc.Trl, session, "TRA")));
+        outputs.Add((_dialogue[Auc.Stg].Out, Auc.Directive(Auc.Stg, session, "GST")));
+        var plan = Auc.Directive(Auc.Pln, session, "GLA");
+        plan["Limits"] = new JsonObject { ["Rights"] = new JsonArray(AllowedActions.Select(a => (JsonNode)a).ToArray()), ["Rules"] = new JsonArray() };
+        outputs.Add((_dialogue[Auc.Pln].Out, plan));
+        outputs.Add((_dialogue[Auc.Hrm].Out, Auc.Directive(Auc.Hrm, session, "HRM")));
+        // A-User Formation is directed to form the speech of the words the dialogue AIMs give it (the read-back, the MM-Send of a Workflow); the Body is not asked for.
+        var form = FormationRequest(session, speech: true);
+        form["FormationControl"]!["Body"] = "not_requested";
+        outputs.Add((_aufOut, form));
+        // the Rules of the M-Instance, when A-User Control has them (none held: the Rules output stays unsent)
+        if (Rules is not null) outputs.Add((_rulesOut, Rules.DeepClone()));
+        var rights = new JsonObject { ["Header"] = "MMM-RGT-V3.0", ["MInstanceID"] = session.MInstance, ["RightsID"] = NewId("rgt"),
+            ["RightsData"] = new JsonArray(new JsonObject { ["DeonticVerb"] = "May", ["Level"] = "Internal",
+                ["PAIDOrPA"] = new JsonArray(AllowedActions.Select(a => (JsonNode)new JsonObject { ["ProcessAction"] = Version3(ProcessActionRequest(session, NewId("pa"), a, new JsonArray())) }).ToArray()) }) };
+        outputs.Add((_rightsOut, rights));
+    }
+
+    // The same Process Action in the Header of MMM-TEC V3.0 (the Harmoniser and the dialogue AIMs speak V3.0).
+    private static JsonObject Version3(JsonObject pa) { pa["Header"] = "MMM-PAC-V3.0"; return pa; }
+
+    // What came back of the Process Actions: the Response, and the end of the Workflow when it has ended.
+    private JsonObject ExecReport(Session session, JsonObject response, string? end)
+    {
+        var report = new JsonObject { ["Header"] = "MMC-EXR-V2.5" };
+        session.Stamp(report);
+        report["ExecReportID"] = NewId("exr"); report["ExecReportTime"] = Time(); report["WorkflowID"] = "";
+        report["Responses"] = new JsonArray(response.DeepClone());
+        if (end is not null) report["End"] = end == "failed" ? new JsonObject { ["Status"] = "failed", ["Reason"] = "a Process Action was not acknowledged" } : new JsonObject { ["Status"] = "completed" };
+        return report;
     }
 
     // The words of an MM-Send, and the Process it goes To.

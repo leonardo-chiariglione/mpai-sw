@@ -1,0 +1,120 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "PGM-STG-V1.0-I01",
+    "AIMInstID": "1PGM-STG-V1.0-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "PGM-STG-V1.0",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Description": "State Generation",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "DomainState",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMC-STT-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ContextDescriptors",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "PGM-CXD-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ExecReport",
+      "Direction": "Input",
+      "DataType": "MMC-EXR-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyResponse",
+      "Direction": "Input",
+      "DataType": "MMC-ONQ-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "State",
+      "Direction": "Output",
+      "DataType": "MMC-STT-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "PlanObstacle",
+      "Direction": "Output",
+      "DataType": "MMC-OBS-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyRequest",
+      "Direction": "Output",
+      "DataType": "MMC-ONQ-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCSTGRequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCG-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCSTGResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCG-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PGM-STG-V1.0-I01.json",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Pgm.Stg",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "1 GB",
+      "Request": "2 GB",
+      "Maximum": "4 GB"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/state-generation/"
+    }
+  ]
+}

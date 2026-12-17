@@ -33,19 +33,23 @@ on Start:
 
     stream  Command         (PGM-HCM-V1.0)  from device "Command"
     stream  Text            (OSD-BTO-V1.5)  from device "Command"
+    stream  Sentence        (MMC-TDO-V2.5:1) from device "Command"
+    stream  Who             (string)        from device "Command"
+    stream  Answer          (MMC-TDO-V2.5:2) from device "Answering"
     stream  Speech          (OSD-BSO-V1.5)  from device "Hearing"
     stream  Sound           (OSD-BAO-V1.5)  from device "Hearing"
+    stream  Event           (MMM-EVT-V3.0)  from device "Hearing"
     stream  Sight           (OSD-BVO-V1.5)  from device "Seeing"
-    stream  RoomAnswer      (MMM-PAC-V2.2)  from device "Room"
-    stream  State           (PGM-STT-V1.0)  from device "Room"
+    stream  RoomAnswer      (MMM-PAC-V3.0)  from device "Room"
+    stream  State           (MMC-STT-V2.5)  from device "Room"
     stream  Geometry        (OSD-LOC-V1.5)  from device "Room"
     stream  Knowledge       (MMC-DKN-V2.5)  from device "Command"
 
     deliver Response        (PGM-HCM-V1.0)  to device "Response"
-    deliver Action          (MMM-ACT-V2.2)  to device "Doing"
-    deliver RoomRequest     (MMM-PAC-V2.2)  to device "Room"
+    deliver Action          (MMM-ACT-V3.0)  to device "Doing"
+    deliver RoomRequest     (MMM-PAC-V3.0)  to device "Room"
     deliver Avatar          (PAF-PAV-V1.6)  to device "Avatar"
-    deliver Plan            (PGM-WKF-V1.0)  to device "Plan"
+    deliver Plan            (MMC-WKF-V2.5)  to device "Plan"
 
     prompt "I am ready: tell me what to do."
 

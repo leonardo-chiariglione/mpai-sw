@@ -1,0 +1,119 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "MMC-RBA-V2.5-I01",
+    "AIMInstID": "1MMC-RBA-V2.5-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "MMC-RBA-V2.5",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Description": "Read-back & Acceptance",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "Workflow",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMC-WKF-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Answer",
+      "Direction": "Input",
+      "DataType": "MMC-TDO-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyResponse",
+      "Direction": "Input",
+      "DataType": "MMC-ONQ-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AcceptedWorkflow",
+      "Direction": "Output",
+      "DataType": "MMC-WKF-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Action",
+      "Direction": "Output",
+      "DataType": "MMM-ACT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Words",
+      "Direction": "Output",
+      "DataType": "PGM-FRS-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyRequest",
+      "Direction": "Output",
+      "DataType": "MMC-ONQ-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCRBARequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCA-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCRBAResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCA-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1MMC-RBA-V2.5-I01.json",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Mmc.Rba",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "1 GB",
+      "Request": "2 GB",
+      "Maximum": "4 GB"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-mmc/v2-5/"
+    }
+  ]
+}

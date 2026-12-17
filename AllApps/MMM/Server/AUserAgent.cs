@@ -33,7 +33,7 @@ public sealed partial class AUserAgent
     private readonly string repo;
     private ControllerApi api = null!;
     private int commands, acceptedOf;
-    private HostDevice command = new(), hearing = new(), seeing = new(), room = new();      // new ones with each Module (StartModule)
+    private HostDevice command = new(), hearing = new(), seeing = new(), room = new(), answering = new();      // new ones with each Module (StartModule)
     private CancellationTokenSource? moduleStop;
     private volatile int generation;                                                       // of the Module: what an earlier one still gives is dropped
     private readonly ConcurrentDictionary<string, JsonObject> avatars = new(StringComparer.Ordinal);
@@ -94,22 +94,23 @@ public sealed partial class AUserAgent
         moduleStop?.Cancel();
         var mine = ++generation;
         var token = (moduleStop = CancellationTokenSource.CreateLinkedTokenSource(stop.Token)).Token;
-        command = new(); hearing = new(); seeing = new(); room = new();
+        command = new(); hearing = new(); seeing = new(); room = new(); answering = new();
         Interlocked.Exchange(ref thinking, 0);
         var folder = Path.Combine(Path.GetTempPath(), "mmm-a-user", mine == 1 ? $"{User}-{Environment.ProcessId}" : $"{User}-{Environment.ProcessId}-{mine}");
         // ITS DOMAIN KNOWLEDGE AND ITS RIGHTS (2026-12-01, "My MMM Life"), written from the world: the places and the doors by their names, and the sounds it may make - the bell and a
         // knock - so that "ring the bell" is a Process Action it can do (an MM-Add of the bell's sound); the Process Actions it may perform: walk its Persona, change a door, add a sound.
-        module = new AUserModule(repo, folder, Persona, doors.Keys, places.Keys, places.Values.Concat(places.Values.Select(v => v + "-Doorstep")).Distinct(), KnowledgeOf(), RightsOf(), new Counted(model, this, mine), voice);
+        module = new AUserModule(repo, folder, Persona, doors.Keys, places.Keys, places.Values.Concat(places.Values.Select(v => v + "-Doorstep")).Distinct(), KnowledgeOf(), RightsOf(), new Counted(model, this, mine), voice, rules: RulesOf());
         api = module.Api;
 
         // THE WORKFLOW asks the Controller to start the Module, binds the devices and says that the A-User is ready; it runs until the A-User is no more.
         Workflow workflow;
         try { workflow = new WorkflowReader().Read(File.ReadAllText(Path.Combine(repo, "Apps", "MMM", "LIFE", "A-User", "MMM-LIFE-A-User.orch"))); }
         catch (Exception e) { Say("A-User", $"my workflow cannot be read ({e.Message})."); return; }
-        Task Delivered(string type, string json) => mine == generation ? OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) : Task.CompletedTask;
+        Task Delivered(string type, string json) { if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"A-User {User} [module gave] {type} {(type == "PAF-PAV-V1.6" ? "speech=[" + AUserModule.SpokenWordsOf(JsonNode.Parse(json)!.AsObject()) + "] body=[" + (JsonNode.Parse(json)!["BodyDescriptorsObject"]?["BodyDescriptorsData"]?.ToJsonString() ?? "") + "] " + DateTime.Now.ToString("HH:mm:ss.fff") : json[..Math.Min(200, json.Length)])}"); return DeliveredNow(type, json); }
+        Task DeliveredNow(string type, string json) => mine == generation ? OnOutputAsync(type, JsonNode.Parse(json)!.AsObject()) : Task.CompletedTask;
         room.OnDeliver = Delivered;   // a Process Action Request, performed on the M-Instance
         var devices = new DeviceRegistry()
-            .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room)
+            .RegisterDevice("Command", command).RegisterDevice("Hearing", hearing).RegisterDevice("Seeing", seeing).RegisterDevice("Room", room).RegisterDevice("Answering", answering)
             .RegisterDevice("Response", new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Doing",    new HostDevice { OnDeliver = Delivered })
             .RegisterDevice("Avatar",   new HostDevice { OnDeliver = Delivered })
@@ -136,7 +137,7 @@ public sealed partial class AUserAgent
     // M-Instance to Room. The interpreter writes them to the Module's Ports in the order each device produced them.
     private Task WriteAsync(string dataType, JsonNode data)
     {
-        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" or "PGM-STT-V1.0" or "OSD-LOC-V1.5" => room, "MMC-DKN-V2.5" => command, "OSD-BVO-V1.5" => seeing, _ => hearing };
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" or "MMC-TDO-V2.5" or "string" => command, "MMM-PAC-V3.0" or "MMC-STT-V2.5" or "OSD-LOC-V1.5" => room, "MMC-DKN-V2.5" => command, "OSD-BVO-V1.5" => seeing, _ => hearing };
         device.Produce(dataType, data.ToJsonString());
         return Task.CompletedTask;
     }
@@ -147,6 +148,9 @@ public sealed partial class AUserAgent
         if (string.IsNullOrWhiteSpace(text)) return;
         text = text.Trim();
         Say("You", text);
+        // an order is addressed by name ("Pete, leave the apartment ..."): the name of this A-User is not part of the order
+        if (System.Text.RegularExpressions.Regex.Match(text, "^" + System.Text.RegularExpressions.Regex.Escape(User.Split('-')[0]) + @"\s*[,:]\s+(?<order>.+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Singleline) is { Success: true } addressed)
+            text = addressed.Groups["order"].Value;
         // A CORRECTION IS NOT AN ORDER (N-82, Teaching.cs): it is translated, said back and kept only if accepted.
         try { if (await TaughtAsync(text)) return; }
         catch (Exception e) { pending = null; Say("A-User", $"I could not take that as a correction ({e.Message}). Nothing is kept."); return; }
@@ -154,10 +158,10 @@ public sealed partial class AUserAgent
         // next order waits; "stop" drops what is in hand and what waits.
         if (System.Text.RegularExpressions.Regex.IsMatch(text, @"^(?:please )?(?:stop|stop it|cancel|cancel that)[.!]*$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) { await StopOrderAsync(); return; }
         // the yes or no to what the A-User said it would do does not wait behind the order it answers
-        if (OrderGoal.Answer(text) is not null && !pumping) { await GiveAsync(text); return; }
+        if (OrderGoal.Answer(text) is not null) { await GiveAsync(text); return; }      // (2026-12-17: not held back while the waiting orders are given: the yes to an order given from the queue waited behind that very order, for five minutes)
         lock (orders)
         {
-            if (pumping || !Idle) { orders.Enqueue(text); Say("A-User", "I am still on your last order; this one comes next."); Pump(); return; }
+            if (pumping || !Idle) { if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"A-User {User} [busy] pumping={pumping} thinking={thinking} performing={performing} accepted={acceptedOf}/{commands} quiet={Environment.TickCount64 - Interlocked.Read(ref active)} ms"); orders.Enqueue(text); Say("A-User", "I am still on your last order; this one comes next."); Pump(); return; }
             pumping = true;
         }
         try { await ObeyAsync(text); }
@@ -307,7 +311,8 @@ public sealed partial class AUserAgent
             ["HumanCommandID"] = $"hc-{++commands}", ["HumanCommandTime"] = PgmAim.Time(), ["CommandType"] = "instruct", ["CommandIntent"] = text
         };
         // WHERE IT IS (2026-12-08): the position of its Persona, given before the command, and the geometry as it is now (doors open or closed) to Domain Access.
-        if (DomainState() is { } domainState) await WriteAsync("PGM-STT-V1.0", domainState);   // the State of the domain, as it is now, at the Port of Domain Access
+        if (DomainState() is { } domainState) await WriteAsync("MMC-STT-V2.5", domainState);   // the State of the domain, as it is now, at the Port of Domain Access
+        await GiveMeetingAsync();      // in a meeting room: its State and Knowledge (AUserMeeting.cs)
         if (m.InfoOf(User) is { } info && info["X"] is not null)
         {
             await WriteAsync("OSD-LOC-V1.5", GeometryOf());
@@ -317,6 +322,15 @@ public sealed partial class AUserAgent
         }
         await WriteAsync("PGM-HCM-V1.0", hc);
         await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text));
+        // THE SENTENCE FOR THE AUTONOMOUS USER (2026-12-17): the yes or no to what it said goes to Text Descriptors Object 2 (Read-back & Acceptance), any other words to Object 1 with
+        // the name of whom they come from (Translation).
+        var tdo = new JsonObject
+        {
+            ["Header"] = "MMC-TDO-V2.5", ["TextDescriptorsObjectID"] = $"t-{User}-{commands}", ["MInstanceID"] = m.ID, ["UEnvironmentID"] = "ULocHuman",
+            ["TextDescriptorsData"] = new JsonArray(new JsonObject { ["Data"] = text })
+        };
+        if (OrderGoal.Answer(text) is not null) { answering.Produce("MMC-TDO-V2.5", tdo.ToJsonString()); acceptedOf = commands; }      // a yes or a no is the answer to what was said back: nothing else is waited for; the steps of an accepted order keep the A-User at work (performing)
+        else { command.Produce("string", JsonValue.Create(HUserName())!.ToJsonString()); command.Produce("MMC-TDO-V2.5", tdo.ToJsonString()); }
     }
 
     // THE GEOMETRY OF THE WORLD as a Location Object (Space): each building, its rooms, their doors and, outside each front door of a home, the place to stand in front of it.
@@ -562,7 +576,9 @@ public sealed partial class AUserAgent
                             meeting = true;
                             if (!Audible((string?)t["At"])) continue;      // said where it cannot be heard
                             Say("Heard",words[OthersSpeech.SaidBy.Length..]);
-                            if (Publish("voice", words[OthersSpeech.SaidBy.Length..])) continue;      // a workflow is waiting: it has it, not the Module
+                            if (Publish("voice", words[OthersSpeech.SaidBy.Length..])) continue;
+                            // the words are also an Event of the Module: the answer an Execution waits for ("offer Answer"), whose words fill {Answer} in what it says next
+                            await WriteAsync("MMM-EVT-V3.0", new JsonObject { ["Header"] = "MMM-EVT-V3.0", ["MInstanceID"] = m.ID, ["EventID"] = $"evt-{User}-{++made}", ["Offer"] = "Answer", ["DescrMetadata"] = words[OthersSpeech.SaidBy.Length..] is var said && said.IndexOf(": ", StringComparison.Ordinal) is var colon and >= 0 ? said[(colon + 2)..] : words[OthersSpeech.SaidBy.Length..] });      // a workflow is waiting: it has it, not the Module
                             await WriteAsync("OSD-BSO-V1.5", new JsonObject { ["Header"] = "OSD-BSO-V1.5", ["BasicSpeechObjectID"] = $"heard-{User}-{++made}", ["DescrMetadata"] = words });
                             continue;
                         }
@@ -619,14 +635,20 @@ public sealed partial class AUserAgent
                     if (result != "accepted") Say("A-User", $"I cannot do that ({result}).");
                 }
                 break;
-            case "MMM-PAC-V2.2":
+            case "MMM-PAC-V3.0":
                 await PerformAsync(data);
                 break;
-            case "PGM-WKF-V1.0":
-                RunPlan(data);
+            case "MMC-WKF-V2.5":
+                // THE ACCEPTED WORKFLOW IS RUN BY EXECUTION IN THE MODULE (2026-12-17): the User Agent no longer runs its steps itself (two runs of one Workflow did the door twice and failed the walk);
+                // it performs the Process Actions the Harmoniser lets through, and is at work while it does.
+                Active();
                 break;
             case "PAF-PAV-V1.6":
                 avatars[(string?)data["PortableAvatarID"] ?? ""] = data;
+                // an animation of the Persona's walk (A-User Formation formed it for an MM-Animate of Execution): the Stream the next walk step names
+                if (data["SPOOrSPOID"] is null && data["BodyDescriptorsObject"]?["BodyDescriptorsData"] is JsonArray { Count: > 0 } bodies
+                    && bodies.Any(b => ((string?)b?["Data"] ?? "").Contains("MM-Animate", StringComparison.Ordinal) || ((string?)b?["Data"] ?? "").StartsWith("Walk Body", StringComparison.Ordinal)))
+                    walks.Enqueue((string?)data["PortableAvatarID"] ?? "");
                 // what it says: the words A-User Formation formed (its report), with the speech of the Portable Avatar for the human's page
                 if (data["SPOOrSPOID"] is not null && AUserModule.SpokenWordsOf(data) is { } formed)
                 {
@@ -651,6 +673,7 @@ public sealed partial class AUserAgent
     {
         Acted();                                    // something heard, and now something done: the order waited for it
         var kind = (string?)pac["DescrMetadata"] ?? "";
+        if (AIF.Controller.TurnTrace.Enabled) Console.WriteLine($"A-User {User} [perform] {kind} {DateTime.Now:HH:mm:ss.fff} walks={walks.Count} complements={pac["RQ-Complements"]?.ToJsonString()}");
         var rq = pac["RQ-Complements"] as JsonArray ?? [];
         string? Of(string key) => rq.OfType<JsonObject>().Select(o => (string?)o[key]).FirstOrDefault(v => v is not null);
         var with = rq.OfType<JsonObject>().Select(o => o["Item"]).OfType<JsonObject>().Select(i => (JsonNode)i.DeepClone()).ToArray();
@@ -659,6 +682,8 @@ public sealed partial class AUserAgent
         {
             case "MM-Animate":
                 var stream = Of("WithItem") ?? "";
+                // no Stream named: the walk A-User Formation formed for this step (Execution asks for the walk; it names no Stream)
+                for (var w = 0; w < 50 && stream.Length == 0; w++) { if (!walks.TryDequeue(out stream!)) { stream = ""; await Task.Delay(100); } }
                 JsonObject? avatar = null;
                 for (var i = 0; i < 50 && !avatars.TryGetValue(stream, out avatar); i++) await Task.Delay(100);
                 // NO PORTABLE AVATAR: the Module is answered with an error all the same (2026-12-01: unanswered, A-User Control waits for ever)
@@ -726,15 +751,16 @@ public sealed partial class AUserAgent
                 return;
         }
         var ok = r.Http is >= 200 and < 300;
-        await WriteAsync("MMM-PAC-V2.2", new JsonObject
+        await WriteAsync("MMM-PAC-V3.0", new JsonObject
         {
-            ["Header"] = "MMM-PAC-V2.2", ["MInstanceID"] = m.ID, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),
+            ["Header"] = "MMM-PAC-V3.0", ["MInstanceID"] = m.ID, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),
             ["RQ-Complements"] = rq.DeepClone(),
             ["PAStatus"] = new JsonArray(ok ? new JsonObject { ["Ack"] = "Ack" } : new JsonObject { ["Error"] = r.Response.PaStatus.Code is "Clash" or "IncID" or "InsRights" or "LocOOR" ? r.Response.PaStatus.Code : "FaultyReq" })
         });
     }
 
     private int made;
+    private readonly System.Collections.Concurrent.ConcurrentQueue<string> walks = new();   // the walking Portable Avatars formed and not yet used by a walk step
 
     // THE HUMAN'S REQUEST GIVES THE RIGHT (2026-12-08): what the Module does is what its human asked; in the human's home, the A-User is given the Right for that one thing, by
     // the human, just before doing it. Elsewhere, and for anybody else's A-User, nothing is given here.
@@ -749,9 +775,9 @@ public sealed partial class AUserAgent
     private Task MayAddAsync(string place) => AskedAsync("Add", place, World.AddPA(User, place), World.AddID(User, place));
     private Task MayChangeAsync(string door) => AskedAsync("Change", door, Uc2.PA("MMM-PCP-V3.0", "PropertyChange", $"PA-Change-{User}-{door}", ("RQ1", "Nil", "ItemID", door)), $"PA-Change-{User}-{door}");
 
-    private Task AnswerAsync(JsonObject pac, JsonArray rq, bool ok, string error) => WriteAsync("MMM-PAC-V2.2", new JsonObject
+    private Task AnswerAsync(JsonObject pac, JsonArray rq, bool ok, string error) => WriteAsync("MMM-PAC-V3.0", new JsonObject
     {
-        ["Header"] = "MMM-PAC-V2.2", ["MInstanceID"] = m.ID, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),
+        ["Header"] = "MMM-PAC-V3.0", ["MInstanceID"] = m.ID, ["ProcessActionID"] = (string?)pac["ProcessActionID"] ?? "", ["ProcessActionTime"] = PgmAim.Time(),
         ["RQ-Complements"] = rq.DeepClone(),
         ["PAStatus"] = new JsonArray(ok ? new JsonObject { ["Ack"] = "Ack" } : new JsonObject { ["Error"] = error })
     });
@@ -798,10 +824,14 @@ public sealed partial class AUserAgent
             items.Add(new JsonObject { ["ItemID"] = "taught", ["Name"] = "what the human taught", ["Synonyms"] = new JsonArray(), ["Reference"] = "Taught", ["Type"] = "https://ontologies.mpai.community/APT/V0.1/apartment#Lesson",
                                        ["Text"] = "Your human taught you: " + string.Join(". ", taught.Select(l => vocabulary.Say(l.Statements))) + "." });
         }
+        AddMeetingKnowledge(items);      // the meeting room it sits in, if it does (AUserMeeting.cs)
         return new JsonObject { ["Header"] = "MMC-DKN-V2.5", ["DomainKnowledgeID"] = $"MMM-World-{User}", ["Domain"] = "The world of the MMM as this A-User knows it: its places, its doors and the sounds it can make.", ["Items"] = items };
     }
 
     // ITS RIGHTS, as the door App's (MMM-RGT): to animate its Persona, to change a door, to add a sound. The M-Instance checks each Process Action with its own Rights.
+    // The Rules the M-Instance has in force (it holds them as an Item and starts with the file of the MMM App's Planning knowledge).
+    private JsonObject? RulesOf() { m.LoadRules(repo); return m.RulesInForce; }
+
     private JsonArray RightsOf()
     {
         JsonObject Time(string id) => new() { ["Header"] = "OSD-STM-V1.5", ["SimpleTimeID"] = id + "-T", ["SimpleTimeData"] = new JsonArray(new JsonObject { ["FlagsByte"] = 3, ["StartTime"] = 1767254400000, ["EndTime"] = 1767254400000, ["AccuracyMode"] = "single", ["AccuracyPlusMinus"] = 1 }) };

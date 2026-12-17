@@ -1,0 +1,147 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "MMC-PLN-V2.5-I01",
+    "AIMInstID": "1MMC-PLN-V2.5-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "MMC-PLN-V2.5",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Description": "Planning",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "Goal",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMC-GOA-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "State",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMC-STT-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Rules",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMM-RUL-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Rights",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMM-RGT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "PlanObstacle",
+      "Direction": "Input",
+      "DataType": "MMC-OBS-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ExecReport",
+      "Direction": "Input",
+      "DataType": "MMC-EXR-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyResponse",
+      "Direction": "Input",
+      "DataType": "MMC-ONQ-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Workflow",
+      "Direction": "Output",
+      "DataType": "MMC-WKF-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "NotUnderstood",
+      "Direction": "Output",
+      "DataType": "MMC-NUN-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyRequest",
+      "Direction": "Output",
+      "DataType": "MMC-ONQ-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCPLNRequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCN-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCPLNResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCN-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1MMC-PLN-V2.5-I01.json",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Mmc.Pln",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "1 GB",
+      "Request": "2 GB",
+      "Maximum": "4 GB"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-mmc/v2-5/"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "PGM-HRM-V1.0-I01",
+    "AIMInstID": "1PGM-HRM-V1.0-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "PGM-HRM-V1.0",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Description": "Harmoniser",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "ExecutionAction",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMM-ACT-V3.0",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "BasicKnowledgeAction",
+      "Direction": "Input",
+      "DataType": "MMM-ACT-V3.0",
+      "PortNumber": 2,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ExecutionProcessActionRequest",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMM-PAC-V3.0",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "BasicKnowledgeProcessAction",
+      "Direction": "Input",
+      "DataType": "MMM-PAC-V3.0",
+      "PortNumber": 2,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "PersonaProcessActionResponse",
+      "Direction": "Input",
+      "DataType": "MMM-PAC-V3.0",
+      "PortNumber": 3,
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Event",
+      "Direction": "Input",
+      "DataType": "MMM-EVT-V3.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AcceptedWorkflow",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMC-WKF-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Rules",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMM-RUL-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Rights",
+      "Direction": "Input",
+      "IsOptional": true,
+      "DataType": "MMM-RGT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Action",
+      "Direction": "Output",
+      "DataType": "MMM-ACT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ProcessActionRequest",
+      "Direction": "Output",
+      "DataType": "MMM-PAC-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "HarmonisationReport",
+      "Direction": "Output",
+      "DataType": "PGM-HRP-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCHRMRequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCH-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "AUCHRMResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCH-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1PGM-HRM-V1.0-I01.json",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Pgm.Hrm",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "1 GB",
+      "Request": "2 GB",
+      "Maximum": "4 GB"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-pgm/aua/v1-0/ai-modules/harmoniser/"
+    }
+  ]
+}

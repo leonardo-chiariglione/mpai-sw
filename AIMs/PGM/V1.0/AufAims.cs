@@ -203,7 +203,7 @@ public static class AufResponse
 // Final Response Demultiplexing, Animation Object Generation, Text-To-Speech (the synthesiser given), Entity Face Description, Entity Body Description, and the multiplexing of the Portable Avatar.
 public sealed class AufAim : PgmAim
 {
-    private readonly string _request, _model, _speechModel, _final, _state, _avatar, _response, _actions, _avatarIdPort, _actionIn;
+    private readonly string _request, _model, _speechModel, _final, _state, _avatar, _response, _actions, _avatarIdPort, _actionIn, _actionIn3;
     private readonly Dictionary<string, JsonObject> _plannedActions = [];   // the Actions given by Planning, by keyword: formed when A-User Control directs it to proceed
     private readonly PsdAim _psd; private readonly FrdAim _frd; private readonly BplAim _bpl; private readonly AogAim _aog; private readonly EfdAim _efd; private readonly EbdAim _ebd;
     private readonly ISpeechSynthesiser _voice;
@@ -223,9 +223,13 @@ public sealed class AufAim : PgmAim
     public AufAim(string instanceId, AimPortReader ports, PsdAim psd, FrdAim frd, BplAim bpl, AogAim aog, EfdAim efd, EbdAim ebd, ISpeechSynthesiser voice, string avatarId = "a-user-avatar") : base(instanceId, ports)
     {
         (_psd, _frd, _bpl, _aog, _efd, _ebd, _voice, _avatarId) = (psd, frd, bpl, aog, efd, ebd, voice, avatarId);
-        _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5"); _actionIn = In("MMM-ACT-V2.2");
+        _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5"); _actionIn = In("MMM-ACT-V2.2"); _actionIn3 = In("MMM-ACT-V3.0");
+        In("MMC-NUN-V2.5", 1); In("MMC-NUN-V2.5", 2);   // what Translation and Planning did not understand (the H-User is told in the Portable Avatar; nothing is received yet)
         _avatar = Out("PAF-PAV-V1.6"); _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V2.2");
     }
+
+    private JsonObject? _lastRequest;
+    private (JsonObject? Pending, JsonObject? Last)? _walkHeld;
 
     public override async Task<Message> ProcessAsync(Message message)
     {
@@ -235,9 +239,22 @@ public sealed class AufAim : PgmAim
         if (Read(message, _speechModel) is { } sm) _speechModelObject = sm;
         if (Read(message, _state) is { } st) _aUserState = st;
         if (Read(message, _actionIn) is { } given && (string?)given["Action"] is { Length: > 0 } keyword) _plannedActions[keyword] = given;
+        // THE ACTION OF EXECUTION (2026-12-17): a walk the Harmoniser lets through (the Action MM-Animate of MMM-TEC V3.0) is formed at once, under the Request A-User Control gave last:
+        // the animation Portable Avatar is the Stream of the MM-Animate the User Agent is asked to perform.
+        if (Read(message, _actionIn3) is { } executed && (string?)executed["Action"] is "MM-Animate" && (_pendingRequest ?? _lastRequest) is { } basis)
+        {
+            _plannedActions["MM-Animate"] = executed;
+            _walkHeld = (_pendingRequest, _lastRequest);   // the Request of the dialogue that waits stays as it is: the walk is formed under a Request of its own
+            var walk = Auc.Make(Auc.Auf, Auc.Request, Session.Of(basis));
+            walk["FormationControl"] = new JsonObject { ["Speech"] = "not_requested", ["Face"] = "optional", ["Body"] = "required", ["Avatar"] = "required" };
+            walk["ActionControl"] = new JsonArray(new JsonObject { ["Action"] = "MM-Animate", ["Control"] = "proceed" });
+            _pendingRequest = walk;
+        }
         // A-User Control directs the formation of an Action Planning gave: ActionControl proceed. No Final Response goes with it: the Action alone is formed.
         var directed = (_pendingRequest?["ActionControl"] as JsonArray)?.OfType<JsonObject>()
             .Select(c => (string?)c["Control"] == "proceed" ? (string?)c["Action"] : null).FirstOrDefault(k => k is not null && _plannedActions.ContainsKey(k));
+        // WORDS OF THE DIALOGUE (the read-back, a Workflow's MM-Send) come with no Request of Basic Knowledge to answer: they are formed under the Request A-User Control gave last.
+        if (_pendingRequest is null && _lastRequest is not null && _pendingFinal is not null && string.IsNullOrEmpty((string?)_pendingFinal["AUCBKNRequestID"])) _pendingRequest = _lastRequest;
         if (_pendingRequest is null || (_pendingFinal is null && directed is null)) return Give(message, []);
         var request = _pendingRequest;
         var final = _pendingFinal;
@@ -247,7 +264,8 @@ public sealed class AufAim : PgmAim
             Session.Of(request).Stamp(final);
             final["FinalResponseID"] = Auc.IdOf(request);
         }
-        _pendingRequest = null; _pendingFinal = null;
+        _pendingRequest = null; _pendingFinal = null; _lastRequest = request;
+        if (_walkHeld is { } held) { (_pendingRequest, _lastRequest) = held; _walkHeld = null; }
         var finalId = (string?)final["FinalResponseID"] ?? "";
         var speechWanted = (string?)request["FormationControl"]?["Speech"] != "not_requested";
         var formActions = _actionsFormedFor != finalId;

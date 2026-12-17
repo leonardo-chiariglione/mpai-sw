@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Mpai.Mmc.Pln</AssemblyName>
+    <RootNamespace>Mpai.Mmc.Pln</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Core\Mpai.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\AIF\Controller\AIF.Controller.csproj" />
+    <!-- PgmAim (the base of the AIMs that read and write Data by Port), the order-to-Goal translation and the planner -->
+    <ProjectReference Include="..\..\..\PGM\V1.0\Mpai.Pgm.csproj" />
+  </ItemGroup>
+</Project>

@@ -13,7 +13,8 @@ public static class OrderGoal
 {
     private static readonly string[] Steps = ["stand_outside", "ring_bell", "wait_for_door", "tell_identity_if_asked", "open_door", "ask_who", "report_visitor", "greet_visitor", "other"];
 
-    public sealed record Order(JsonObject Goal, bool OnBell, bool EveryTime, IReadOnlyList<string> Asked);
+    // Language: that of the order (OrderVocabulary.LanguageOf), in which the A-User answers. Greeting: the words of the greeting, when one is asked.
+    public sealed record Order(JsonObject Goal, bool OnBell, bool EveryTime, IReadOnlyList<string> Asked, string Language = "en", string Greeting = "Hello.");
 
     // True for the words that accept, false for those that refuse, null for anything else (a new order).
     public static bool? Answer(string said)
@@ -71,8 +72,13 @@ public static class OrderGoal
         if (steps.Count == 0 || steps.Any(l => l == "other" || !Steps.Contains(l))) return null;
         var onBell = said.Contains("wait_for_bell");
         var everyTime = onBell && Regex.IsMatch(order, @"\b(whenever|every time)\b", RegexOptions.IgnoreCase);
-        var greeting = parts.Select(Greeting).FirstOrDefault(g => g is not null) ?? "Hello.";
-        return new Order(GoalOf(steps, onBell, everyTime, session, greeting), onBell, everyTime, steps);
+        var language = OrderVocabulary.LanguageOf(order);
+        var greeting = parts.Select(Greeting).FirstOrDefault(g => g is not null)
+            ?? (string?)OrderVocabulary.Languages.FirstOrDefault(l => l.Language == language).File?["DefaultGreeting"] ?? "Hello.";
+        var made = new Order(GoalOf(steps, onBell, everyTime, session, greeting), onBell, everyTime, steps, language, greeting);
+        // The language of the order and what is said back in it go with the Goal to Planning and, with the Workflow, to Read-back & Acceptance (2026-12-17): the human is answered in its own language.
+        made.Goal["Language"] = language; made.Goal["ReadBack"] = ReadBack(made);
+        return made;
     }
 
     // THE WORDS OF A GREETING OR A WELCOME, in the languages of the vocabulary (Planning/vocabulary): what the order says is what is said, with a capital and a full stop.
@@ -135,22 +141,16 @@ public static class OrderGoal
         return goal;
     }
 
-    // THE READ-BACK: what the A-User will do, said to its human before it is accepted.
+    // THE READ-BACK: what the A-User will do, said to its human before it is accepted, in the language of the order (the sentences are in Planning/vocabulary, area Replies).
     public static string ReadBack(Order order)
     {
-        var parts = order.Asked.Select(s => s switch
-        {
-            "stand_outside" => "go out, close the door behind me and stand in front of it",
-            "ring_bell" => "ring the bell",
-            "wait_for_door" => "wait for the door to open",
-            "tell_identity_if_asked" => "say who I am if I am asked",
-            "open_door" => "open the door",
-            "ask_who" => "ask the visitor who it is",
-            "report_visitor" => "tell you who it is",
-            "greet_visitor" => "greet the visitor",
-            _ => s
-        }).ToList();
-        var all = parts.Count == 1 ? parts[0] : string.Join(", ", parts[..^1]) + " and " + parts[^1];
-        return order.OnBell ? $"{(order.EveryTime ? "Every time" : "When")} the bell rings, I will {all}. Shall I?" : $"I will {all}. Shall I?";
+        var l = order.Language;
+        var parts = order.Asked.Select(s => OrderVocabulary.StepSentence(l, s).Replace("{greeting}", order.Greeting.TrimEnd('.'))).ToList();
+        var all = parts.Count == 1 ? parts[0] : string.Join(OrderVocabulary.Reply(l, "Comma"), parts[..^1]) + OrderVocabulary.Reply(l, "And") + parts[^1];
+        var sentence = OrderVocabulary.Reply(l, order.OnBell ? (order.EveryTime ? "EveryTime" : "When") : "Now").Replace("{0}", all);
+        return sentence + " " + OrderVocabulary.Reply(l, "Question");
     }
+
+    // A short reply about the order (Accepted, Refused, AlreadySo, Cannot with its reason), in the language of the order; English when there is none.
+    public static string Reply(Order? order, string key, string? reason = null) => OrderVocabulary.Reply(order?.Language ?? "en", key).Replace("{0}", reason ?? "");
 }

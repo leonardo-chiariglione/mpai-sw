@@ -8,27 +8,30 @@ using Xunit.Abstractions;
 
 namespace Mpai.Aif.Tests;
 
-// THE THREE ORDERS OF M3357, run as workflows (2026-12-10), from every starting state: the front door open or closed, Leo inside or already outside, Anna in the living room or in the
-// entrance hall. Right: Anna tells that the visitor is Leo, Leo is outside, the door is open and nothing failed. The world is in process, on a state of the test's own.
+// THE THREE ORDERS OF M3357, run as workflows (2026-12-10), from every starting state: the front door open or closed, Pete inside or already outside, Anna in the living room or in the
+// entrance hall. Right: Anna tells that the visitor is Pete, Pete is outside, the door is open and nothing failed. The world is in process, on a state of the test's own.
 [Trait("Group", "ThreeOrders"), Collection("MmmMeeting")]
 public class ThreeOrdersTests(ITestOutputHelper output)
 {
-    private const string Human = "Pete-human", Pete = "Pete", Anna = "Anna-Pete", Leo = "Leo-Pete";
+    private const string Human = "Leo-human", Leo = "Leo", Anna = "Anna-Leo", Pete = "Pete-Leo";
     private const string Hall = "Apt-Hall", Step = "Apt-Hall-Doorstep", Door = "Apt-FrontDoor";
-    private const string First = "leave the apartment and stand in front of the entrance door of the apartment";
-    private const string Second = "when the bell rings, open the door, ask the visitor who it is, and tell me its identity";
-    private const string Third = "ring the bell, wait for the door to open, and if you are asked, tell your identity";
+    private const string First = "Pete, leave the apartment and stand in front of the entrance door of the apartment";
+    private const string Second = "Anna, when the bell rings, open the door, ask the visitor who it is, and tell me its identity";
+    private const string Third = "Pete, ring the bell, wait for the door to open, and if you are asked, tell your identity";
 
     // Stands in for the language model where only the running of the workflows is tested.
     internal sealed class Translator : ILanguageModel
     {
+        // the order as the A-User translates it: without the name it is addressed by
+        private static string Bare(string order) => order[(order.IndexOf(", ", StringComparison.Ordinal) + 2)..];
+
         public Task<string> AnswerAsync(string system, string user, JsonObject schema)
         {
             if (schema["properties"]?["part1"] is null) return Task.FromResult("{}");
             var order = user.Split('\n')[0]["The order: ".Length..];
-            string[] labels = order == First ? ["stand_outside", "stand_outside"]
-                : order == Second ? ["wait_for_bell", "open_door", "ask_who", "report_visitor"]
-                : order == Third ? ["ring_bell", "wait_for_door", "only_a_condition", "tell_identity_if_asked"]
+            string[] labels = order == Bare(First) ? ["stand_outside", "stand_outside"]
+                : order == Bare(Second) ? ["wait_for_bell", "open_door", "ask_who", "report_visitor"]
+                : order == Bare(Third) ? ["ring_bell", "wait_for_door", "only_a_condition", "tell_identity_if_asked"]
                 : ["other"];
             var answer = new JsonObject();
             for (var i = 0; i < labels.Length; i++) answer[$"part{i + 1}"] = labels[i];
@@ -41,7 +44,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         public MInstance M = null!;
         private WebApplication app = null!;
         private HttpClient http = null!;
-        public AUserAgent AnnaAgent = null!, LeoAgent = null!;
+        public AUserAgent AnnaAgent = null!, PeteAgent = null!;
 
         private static JsonObject Profile(string user, string choice, JsonObject? account = null)
         {
@@ -64,29 +67,29 @@ public class ThreeOrdersTests(ITestOutputHelper output)
             a.http = new HttpClient { BaseAddress = new Uri(a.app.Urls.First()) };
             var services = new MeetingServices(a.http, a.M);
             await services.StartAsync();
-            var account = new JsonObject { ["AccountLevel"] = "Participant", ["Credential"] = "secret-1", ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = "Pete", ["LastName"] = "Rossi", ["Organisation"] = "MPAI", ["Email"] = "pete@example.com" }) };
-            var h = await new MmmClient(a.http, Human).PerformAsync("Register", new Complements { With = [Profile(Pete, "Female_Adult_01", account)] });
+            var account = new JsonObject { ["AccountLevel"] = "Participant", ["Credential"] = "secret-1", ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = "Leo", ["LastName"] = "Rossi", ["Organisation"] = "MPAI", ["Email"] = "pete@example.com" }) };
+            var h = await new MmmClient(a.http, Human).PerformAsync("Register", new Complements { With = [Profile(Leo, "Female_Adult_01", account)] });
             Assert.Equal(201, h.Http);
-            var mine = h.Tokens[Pete];
-            var pete = new MmmClient(a.http, Pete, mine);
-            Assert.Equal(200, (await pete.PerformAsync("MM-Add", Uc2.C($"{Pete}-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-Pete", 3, 0)))).Http);
-            foreach (var (user, choice, x) in new[] { (Anna, "Medical_Female_01", 2), (Leo, "Medical_Male_01", 1) })
+            var mine = h.Tokens[Leo];
+            var pete = new MmmClient(a.http, Leo, mine);
+            Assert.Equal(200, (await pete.PerformAsync("MM-Add", Uc2.C($"{Leo}-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-Leo", 3, 0)))).Http);
+            foreach (var (user, choice, x) in new[] { (Anna, "Medical_Female_01", 2), (Pete, "Medical_Male_01", 1) })
             {
                 var r = await new MmmClient(a.http, Human, mine).PerformAsync("Register", new Complements { With = [Profile(user, choice)] });
                 Assert.True(r.Http == 200, $"{user}: {r.Http} {r.Response.PaStatus.Detail}");
-                mine = r.Tokens[Pete];                     // the H-User's token changes at each Register
+                mine = r.Tokens[Leo];                     // the H-User's token changes at each Register
                 Assert.Equal(200, (await new MmmClient(a.http, user, r.Tokens[user]).PerformAsync("MM-Add", Uc2.C($"{user}-Persona", at: "MVS", with: Uc2.SpatialAttitude("SA-" + user, x, 0)))).Http);
             }
             await services.PumpAsync();
             await a.PlaceAsync(Anna, Hall);
             if (!annaInHall) await a.PlaceAsync(Anna, "Apt-Living");
-            await a.PlaceAsync(Leo, Hall);
-            await a.PlaceAsync(Leo, leoOutside ? Step : "Apt-Living");
+            await a.PlaceAsync(Pete, Hall);
+            await a.PlaceAsync(Pete, leoOutside ? Step : "Apt-Living");
             await a.DoorAsync(doorOpen);
             a.AnnaAgent = a.Agent(Anna, model);
-            a.LeoAgent = a.Agent(Leo, model);
-            for (var i = 0; i < 300 && !(a.AnnaAgent.Ready && a.LeoAgent.Ready); i++) await Task.Delay(100);
-            Assert.True(a.AnnaAgent.Ready && a.LeoAgent.Ready, "the A-Users are not ready");
+            a.PeteAgent = a.Agent(Pete, model);
+            for (var i = 0; i < 300 && !(a.AnnaAgent.Ready && a.PeteAgent.Ready); i++) await Task.Delay(100);
+            Assert.True(a.AnnaAgent.Ready && a.PeteAgent.Ready, "the A-Users are not ready");
             return a;
         }
 
@@ -100,7 +103,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         // The human puts an A-User's Persona somewhere before the test begins.
         private async Task PlaceAsync(string user, string place)
         {
-            var pete = new MmmClient(http, Pete, M.TokenOf(Pete));
+            var pete = new MmmClient(http, Leo, M.TokenOf(Leo));
             Assert.Equal(200, (await pete.PerformAsync("Rights Change", Uc2.C(user, with: [World.DoorPA(user, place), Uc2.Rights($"Req-{user}-Move-{place}", "May", "Granted", World.DoorID(user, place))]))).Http);
             var moved = await new MmmClient(http, user, M.TokenOf(user)).PerformAsync("MM-Move", Uc2.C($"{user}-Persona", to: place, with: Uc2.SpatialAttitude($"SA-{user}-{place}", 0, 0)));
             Assert.True(moved.Http == 200, $"{user} to {place}: {moved.Http} {moved.Response.PaStatus.Code} {moved.Response.PaStatus.Detail}");
@@ -119,7 +122,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
 
         public async ValueTask DisposeAsync()
         {
-            AnnaAgent?.Stop(); LeoAgent?.Stop();
+            AnnaAgent?.Stop(); PeteAgent?.Stop();
             await Task.Delay(1500);
             http.Dispose();
             await app.DisposeAsync();
@@ -139,7 +142,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
 
     private static string Lines(AUserAgent a, string name) => string.Join("\n", a.Since(0).Where(e => e.Who == "A-User" && !e.Text.StartsWith("I am ready", StringComparison.Ordinal)).Select(e => $"{e.Seq:0000000} {name}: {e.Text}"));
     private static IEnumerable<string> Conversation(Home h) =>
-        (Lines(h.AnnaAgent, "Anna") + "\n" + Lines(h.LeoAgent, "Leo")).Split('\n').Where(l => l.Length > 0).OrderBy(l => l, StringComparer.Ordinal).Select(l => l[8..]);
+        (Lines(h.AnnaAgent, "Anna") + "\n" + Lines(h.PeteAgent, "Pete")).Split('\n').Where(l => l.Length > 0).OrderBy(l => l, StringComparer.Ordinal).Select(l => l[8..]);
 
     private async Task<bool> RunAsync(ILanguageModel model, bool doorOpen, bool leoOutside, bool annaInHall)
     {
@@ -149,23 +152,23 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         {
             var from = a.Since(0).Count;
             await a.CommandAsync(order);
-            if (!await Until(a, from, t => t.EndsWith("Shall I?", StringComparison.Ordinal), 90)) return false;
+            if (!await Until(a, from, t => t.EndsWith("Is that right?", StringComparison.Ordinal), 90)) return false;
             await a.CommandAsync("yes");
             return true;
         }
-        var one = await Order(home.LeoAgent, First);
-        for (var i = 0; one && i < 360 && home.Where(Leo) != Step; i++) await Task.Delay(250);
-        one &= home.Where(Leo) == Step;
+        var one = await Order(home.PeteAgent, First);
+        for (var i = 0; one && i < 360 && home.Where(Pete) != Step; i++) await Task.Delay(250);
+        one &= home.Where(Pete) == Step;
         await Task.Delay(9000);                                   // the door is closed behind, and the A-User is free again
         one &= await Order(home.AnnaAgent, Second);
         await Task.Delay(2000);
-        one &= await Order(home.LeoAgent, Third);
-        var three = await Until(home.AnnaAgent, 0, t => t.Contains("The visitor says:", StringComparison.Ordinal), 150);
+        one &= await Order(home.PeteAgent, Third);
+        var three = await Until(home.AnnaAgent, 0, t => t.StartsWith("The visitor says: I am Pete", StringComparison.Ordinal), 150);   // not the read-back, which also holds "The visitor says:"
         await Task.Delay(3000);
         var said = Conversation(home).ToList();
         var failed = said.Any(l => l.Contains("I could not") || l.Contains("I do not know") || l.Contains("Nobody opened") || l.Contains("I heard no answer") || l.Contains("I cannot"));
-        var right = one && three && !failed && said.Any(l => l.StartsWith("Anna: Message to", StringComparison.Ordinal) && l.Contains("I am Leo", StringComparison.Ordinal)) && home.Where(Leo) == Step && home.DoorIsOpen;
-        output.WriteLine($"=== door {(doorOpen ? "open" : "closed")}, Leo {(leoOutside ? "outside" : "in the living room")}, Anna {(annaInHall ? "in the hall" : "in the living room")}: {(right ? "RIGHT" : "WRONG")}  (Leo ends at {home.Where(Leo)}, door {(home.DoorIsOpen ? "open" : "closed")})");
+        var right = one && three && !failed && said.Any(l => l.StartsWith("Anna: The visitor says: I am Pete", StringComparison.Ordinal)) && home.Where(Pete) == Step && home.DoorIsOpen;
+        output.WriteLine($"=== door {(doorOpen ? "open" : "closed")}, Pete {(leoOutside ? "outside" : "in the living room")}, Anna {(annaInHall ? "in the hall" : "in the living room")}: {(right ? "RIGHT" : "WRONG")}  (Pete ends at {home.Where(Pete)}, door {(home.DoorIsOpen ? "open" : "closed")})");
         foreach (var l in said) output.WriteLine("    " + l);
         return right;
     }
@@ -174,11 +177,14 @@ public class ThreeOrdersTests(ITestOutputHelper output)
     public async Task TheThreeOrdersFromEveryStartingState()
     {
         var wrong = 0;
+        var state = 0;
         foreach (var doorOpen in new[] { false, true })
             foreach (var leoOutside in new[] { false, true })
                 foreach (var annaInHall in new[] { false, true })
                 {
                     // THREE_ORDERS_ONE=1 runs the first starting state only, for a quick check
+                    // THREE_ORDERS_STATE=5 runs the fifth starting state only (door open, the first A-User in the living room)
+                    if (Environment.GetEnvironmentVariable("THREE_ORDERS_STATE") is { } only && ++state != int.Parse(only)) continue;
                     if (!await RunAsync(new Translator(), doorOpen, leoOutside, annaInHall)) wrong++;
                     if (Environment.GetEnvironmentVariable("THREE_ORDERS_ONE") is not null) { Assert.Equal(0, wrong); return; }
                 }

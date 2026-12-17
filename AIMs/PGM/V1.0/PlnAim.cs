@@ -64,12 +64,14 @@ public sealed class PlnAim : PgmAim
             if (planned.Workflow is null) rs["Reason"] = new JsonObject { ["Code"] = "insufficient_context", ["Description"] = planned.Reason };
             else
             {
-                var workflow = new JsonObject { ["Header"] = "PGM-WKF-V1.0" };
+                var workflow = new JsonObject { ["Header"] = "MMC-WKF-V2.5" };
                 session.Stamp(workflow);
                 workflow["WorkflowID"] = NewId("wkf"); workflow["WorkflowTime"] = Time(); workflow["GoalID"] = (string?)goal["GoalID"] ?? ""; workflow["ProcessID"] = me;
                 workflow["Rights"] = new JsonArray(planned.Rights.Select(r => (JsonNode)r).ToArray());
                 workflow["WDL"] = planned.Workflow;
                 workflow["DescrMetadata"] = string.Join("\n", planned.Lines);
+                if ((string?)goal["Language"] is { } language) workflow["Language"] = language;
+                if ((string?)goal["ReadBack"] is { } readBack) workflow["ReadBack"] = readBack;
                 rs["Workflow"] = workflow;
             }
             outputs.Add((_aucOut, rs));
@@ -92,7 +94,7 @@ public sealed class PlnAim : PgmAim
     }
 
     // The State of Domain Access as the facts Planning searches: where each is, which doors are open, and who serves whom (the one that is to act, and its H-User).
-    private static (List<string[]> Facts, string? Me, string? Human) Facts(JsonObject? state)
+    public static (List<string[]> Facts, string? Me, string? Human) Facts(JsonObject? state)
     {
         var facts = new List<string[]>();
         string? me = null, human = null, door = null, hall = null, doorstep = null;

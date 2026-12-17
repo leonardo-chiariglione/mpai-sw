@@ -1,0 +1,137 @@
+{
+  "Identifier": {
+    "ImplementerID": "1",
+    "ImplementationID": "MMC-TRL-V2.5-I01",
+    "AIMInstID": "1MMC-TRL-V2.5-I01"
+  },
+  "Header": "AIF-AMM-V3.0",
+  "AIMType": "MMC-TRL-V2.5",
+  "APIProfile": "Basic",
+  "OnDegraded": "Continue",
+  "Description": "Translation",
+  "InternalTypes": [],
+  "ExternalPorts": [
+    {
+      "Name": "TextDescriptors",
+      "Direction": "Input",
+      "DataType": "MMC-TDO-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "SpeechDescriptors",
+      "Direction": "Input",
+      "DataType": "MMC-SDO-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "SourceID",
+      "Direction": "Input",
+      "DataType": "string",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyResponse",
+      "Direction": "Input",
+      "DataType": "MMC-ONQ-V2.5",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Goal",
+      "Direction": "Output",
+      "DataType": "MMC-GOA-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "NotUnderstood",
+      "Direction": "Output",
+      "DataType": "MMC-NUN-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "NotAnOrder",
+      "Direction": "Output",
+      "DataType": "MMC-TDO-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "OntologyRequest",
+      "Direction": "Output",
+      "DataType": "MMC-ONQ-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "ContextDescriptors",
+      "Direction": "Input",
+      "DataType": "PGM-CXD-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCTRLRequest",
+      "Direction": "Input",
+      "DataType": "PGM-UCT-V1.0",
+      "IsOptional": true,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCTRLResponse",
+      "Direction": "Output",
+      "DataType": "PGM-UCT-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    }
+  ],
+  "SubAIMs": [],
+  "Topology": [],
+  "Implementations": [
+    {
+      "ImplementationURI": "https://github.com/leonardo-chiariglione/mpai-sw/blob/main/AIMs/AMDs/1MMC-TRL-V2.5-I01.json",
+      "MASPort": 443,
+      "BinaryName": "Mpai.Mmc.Trl",
+      "Architecture": "x86-64",
+      "OperatingSystem": "Windows",
+      "Version": "1.0",
+      "Source": "AIMStorage"
+    }
+  ],
+  "ResourcePolicies": [
+    {
+      "Name": "Memory",
+      "Minimum": "1 GB",
+      "Request": "2 GB",
+      "Maximum": "4 GB"
+    }
+  ],
+  "DataXMData": {},
+  "Documentation": [
+    {
+      "Type": "Specification",
+      "URI": "https://mpai.community/standards/mpai-mmc/v2-5/"
+    }
+  ]
+}

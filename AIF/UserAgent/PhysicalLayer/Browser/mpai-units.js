@@ -165,6 +165,8 @@ registerProcessor('mpai-p16',P);`;
   // Returns { onBlock(cb), onNotice(cb), setMuted(bool), state(), close() }; state() = { audio, track: { label, readyState, enabled, systemMuted } | null }.
   async function streamMicrophone(o = {}) {
     const blockSize = o.blockSize ?? 1024, rate = o.sampleRate ?? 16000, tone = !!o.tone;
+    // THE DEVICE THE USER CHOSE (2026-12-17: the meeting opened the default one, whatever Thalia had been told): named by its label; the default one when none is named or it is not there now
+    const openDevice = async () => { const id = await deviceByLabel('audioinput', o.deviceLabel); return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, ...(id ? { deviceId: { exact: id } } : {}) } }); };
     const mctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: rate });
     const listeners = [], notices = o.onNotice ? [o.onNotice] : [], timers = [];
     let stream = null, src = null, muted = false, reopening = false;
@@ -179,7 +181,7 @@ registerProcessor('mpai-p16',P);`;
       src = mctx.createGain(); const osc = mctx.createOscillator(); osc.frequency.value = 220; const g = mctx.createGain(); osc.connect(g); g.connect(src); osc.start();
       timers.push(setInterval(() => { g.gain.value = (Date.now() / 1000 | 0) % 6 < 3 ? 0.3 : 0; }, 100));
     } else {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      stream = await openDevice();
       src = mctx.createMediaStreamSource(stream);
     }
     src.connect(node); node.connect(mctx.destination);
@@ -189,7 +191,7 @@ registerProcessor('mpai-p16',P);`;
       if (reopening) return; reopening = true;
       for (let k = 0; k < 30; k++) {
         try {
-          const s2 = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+          const s2 = await openDevice();
           try { src.disconnect(); } catch { }
           stream = s2; src = mctx.createMediaStreamSource(s2); src.connect(node);
           s2.getAudioTracks().forEach(t => { t.enabled = !muted; t.onended = reopen; });

@@ -15,6 +15,7 @@
       "Name": "AUCAUFRequest",
       "Direction": "Input",
       "DataType": "PGM-UCF-V1.0",
+      "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -68,6 +69,35 @@
       "Name": "Action",
       "Direction": "Input",
       "DataType": "MMM-ACT-V2.2",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "ExecutedAction",
+      "Direction": "Input",
+      "DataType": "MMM-ACT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "NotUnderstood",
+      "Direction": "Input",
+      "DataType": "MMC-NUN-V2.5",
+      "PortNumber": 1,
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "NotUnderstoodByPlanning",
+      "Direction": "Input",
+      "DataType": "MMC-NUN-V2.5",
+      "PortNumber": 2,
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false,
