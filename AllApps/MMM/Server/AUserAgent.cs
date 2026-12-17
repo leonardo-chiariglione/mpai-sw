@@ -58,7 +58,7 @@ public sealed partial class AUserAgent
         if (who == "A-User" && speech is null) toSpeak[speech = $"say-{Interlocked.Increment(ref said)}"] = text;
         lock (log) { log.Add(new Entry(log.Count + 1, Interlocked.Increment(ref spoken_), DateTime.Now.ToString("HH:mm:ss"), who, text, speech)); if (log.Count > 400) log.RemoveRange(0, 100); }
         Console.WriteLine($"A-User {User} - {who}: {text}");
-        if (who == "A-User") asking = text.TrimEnd().EndsWith('?');      // what was said back ends in a question: the human's yes or no answers it
+        if (who == "A-User" && text.TrimEnd().EndsWith('?')) asking = true;      // what was said back ends in a question: the human's yes or no answers it; other lines (e.g. "this one comes next") do not cancel it, the answer does
         if (who != "Heard") Record(who == "You", text);
         else
         {
@@ -324,6 +324,7 @@ public sealed partial class AUserAgent
         }
         // A yes or a no to a question the A-User asked is the answer to it and no sentence of the conversation: it is not said to the others (2026-12-17: it was answered "Yes, I am here.").
         var answers = asking && OrderGoal.Answer(text) is not null;
+        if (answers) asking = false;
         if (!answers) { await WriteAsync("PGM-HCM-V1.0", hc); await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text)); }
         // THE SENTENCE FOR THE AUTONOMOUS USER (2026-12-17): the yes or no to what it said goes to Text Descriptors Object 2 (Read-back & Acceptance), any other words to Object 1 with
         // the name of whom they come from (Translation).
