@@ -2900,6 +2900,6 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - MMM-TEC V3.0 Definitions page: "Rights Manage" (Action) replaced by "Rights Change"; no alias or note in the ontology (only the Service name "Rights Manage" remains). MMM ontology regenerated and its web chapter (MMM-TEC V3.0 Ontology) updated.
 - CAV-TEC V2.0 ontology regenerated (passenger phrases, three new Entitlements, Roadside Unit) and its web chapter updated.
 
-## 2026-12-17 - Gesture Descriptors Object schema added (PAF V1.6)
-- Services/schemas/PAF/V1.6/data/GestureDescriptorsObject.json copied unchanged from the schemas folder in OneDrive (the file the user gave). The MKG now has the node PAF/GestureDescriptorsObject (42,754 triples).
-- The Object refers to TFA/V1.5/data/GestureDescriptorsQualifier.json, which exists only in OneDrive (draft of 16 August, empty SubTypes and Attributes) and is not in the published TFA V1.5 schemas; the TFA page Gesture Descriptors stays web-only until that schema is placed.
+## 2026-12-17 - Gesture Descriptors schemas taken from the live site (PAF V1.6, TFA V1.5)
+- Services/schemas/PAF/V1.6/data/GestureDescriptorsObject.json and Services/schemas/TFA/V1.5/data/GestureDescriptorsQualifier.json copied unchanged from schemas.mpai.community (the files published there; the OneDrive copies were older drafts). Both now exist in D:\AI.
+- The MKG links the TFA page Gesture Descriptors to its schema; no TFA node is web-only any more (42,750 triples). Nothing else in the schemas changed.
