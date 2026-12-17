@@ -124,6 +124,15 @@ public sealed class Planning
             }
         }
 
+        // WHAT THE ORDER TOLD OF AN ACTION goes into the lines of its steps (?guests, ?start, ...): no quote nor semicolon, which would end the words of a step
+        foreach (var asked in objectives.Select(Asked).Where(a => a is not null))
+            foreach (var (name, value) in asked!.Value.Parameters)
+            {
+                var clean = value.Replace("\"", "").Replace(";", ",").Trim();
+                if (name == "secretary" && clean.ToLowerInvariant() is "me" or "myself" or "i") clean = "me";
+                lines = lines.Select(l => l.Replace("?" + name, clean)).ToList();
+            }
+        lines = lines.Select(l => System.Text.RegularExpressions.Regex.Replace(l, @";\w+=\?\w+", "")).ToList();      // what the order did not tell is not said
         // an A-User gives its name, not its identifier ("Leo" of "Leo-Pete")
         lines = lines.Select(l => l.Replace("?name", me.Split('-')[0])).ToList();
         if (lines.Count == 0) lines.Add("prompt \"It is already so.\"");
@@ -181,6 +190,13 @@ public sealed class Planning
             }
             return facts => Bindings(patterns, 0, Everything(facts), new()).Any();       // with what the space says
         }
+        // AN ACTION OF AN ONTOLOGY, ASKED FOR WITH ITS PARAMETERS (2026-12-17, "send an MMM meeting notice to ..."): the Objective is an act whose IntentPayload names the Action; it is done when the Action's
+        // Adds hold.
+        if ((string?)objective["ActionType"] == "act" && Asked(objective) is { } asked && actions.OfType<JsonObject>().FirstOrDefault(a => (string?)a["Name"] == asked.Action) is { } named)
+        {
+            var done = named["Adds"]!.AsArray().Select(a => Key(Filled(Words(a), new Dictionary<string, string> { ["?a"] = here["?me"] }))).ToList();
+            return facts => done.All(facts.Contains);
+        }
         if (objective["Happens"] is JsonObject happens)
         {
             var type = Local((string?)happens["Item"]?["Type"] ?? "");
@@ -200,6 +216,17 @@ public sealed class Planning
             return facts => facts.Contains(key);
         }
         return null;
+    }
+
+    // The Action an Objective asks for, and what it was told of it (the IntentPayload: {"Action": the name, "Parameters": {name: value}}).
+    private static (string Action, Dictionary<string, string> Parameters)? Asked(JsonObject objective)
+    {
+        try
+        {
+            if (JsonNode.Parse((string?)objective["IntentPayload"] ?? "") is not JsonObject p || (string?)p["Action"] is not { } action) return null;
+            return (action, (p["Parameters"] as JsonObject ?? []).ToDictionary(x => x.Key, x => (string?)x.Value ?? "", StringComparer.Ordinal));
+        }
+        catch (System.Text.Json.JsonException) { return null; }
     }
 
     private JsonObject? EventOf(JsonObject basicEvent)

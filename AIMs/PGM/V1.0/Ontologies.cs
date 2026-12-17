@@ -28,11 +28,14 @@ public sealed class OntologyIndex
     public IReadOnlyList<string> Unreadable { get; }
     // WHAT AN ACTION NEEDS AND CHANGES (2026-12-17, M3360): an Action of an ontology says, in facts, what must hold for it, what it adds and removes, which Right it takes and how it fails.
     // The sentences are made when the ontology is read, with the facts said in the words the ontology gives them.
-    public sealed record ActionInfo(string Iri, string Words, string Performer, string Needs, string Adds, string Removes, string Right, string Fails, string Basis, string PlanKind);
+    public sealed record ActionInfo(string Iri, string Words, string Performer, string Needs, string Adds, string Removes, string Right, string Fails, string Basis, string PlanKind, string Name = "", IReadOnlyDictionary<string, string>? Ask = null, string Say = "");
     private readonly Dictionary<string, ActionInfo> actions = new();                  // Action IRI -> what it needs and changes
     private readonly Dictionary<string, List<string>> realisedBy = new();             // Activity IRI -> the Actions that carry it out
     public int ActionCount => actions.Count;
     public ActionInfo? ActionOf(Term t) => actions.GetValueOrDefault(t.Iri);
+    // The Actions an A-User may be asked for (they say what they need to be told) and what they take: name (what it is), separated by ' | '.
+    public const string AskedForBy = "It can be asked for by giving: ", ReadBackAs = "It is read back as: ";
+    public IEnumerable<(Term Term, ActionInfo Action)> Askable => Terms.Where(t => actions.TryGetValue(t.Iri, out var a) && a.Ask is { Count: > 0 }).Select(t => (t, actions[t.Iri]));
 
     private readonly Dictionary<string, List<string>> statements;   // term IRI -> what is known of it, each as a sentence
 
@@ -104,7 +107,8 @@ public sealed class OntologyIndex
         {
             var id = (string)a["Id"]!; var iri = @base + id;
             actions[iri] = new ActionInfo(iri, (string?)a["Words"] ?? id, (string?)a["Performer"] ?? "", All(a["Needs"]), All(a["Adds"]), All(a["Removes"]), (string?)a["Right"] ?? "",
-                string.Join("; ", (a["Fails"] as JsonArray ?? []).Select(x => (string?)x ?? "")), (string?)a["Basis"] ?? "", (string?)v["PlanKind"] ?? "");
+                string.Join("; ", (a["Fails"] as JsonArray ?? []).Select(x => (string?)x ?? "")), (string?)a["Basis"] ?? "", (string?)v["PlanKind"] ?? "",
+                (string?)a["Name"] ?? id, (a["Ask"] as JsonObject)?.ToDictionary(x => x.Key, x => (string?)x.Value ?? "", StringComparer.Ordinal), (string?)a["Say"] ?? "");
             if ((string?)a["Realises"] is { } act) { if (!realised.TryGetValue(@base + act, out var l)) realised[@base + act] = l = []; l.Add(iri); }
         }
     }
@@ -138,7 +142,8 @@ public sealed class OntologyIndex
     {
         var what = $"{Regex.Replace(t.Words.Trim(), @"^(in|at|to|on|of|by|from)\s+", "", RegexOptions.IgnoreCase)}: {("AEIOU".Contains(t.Kind[0]) ? "an" : "a")} {t.Kind} of the {t.Ontology} ontology";
         var text = statements.TryGetValue(t.Iri, out var known) ? what + ". " + string.Join(". ", known.Take(4)) : what;
-        if (actions.TryGetValue(t.Iri, out var self)) return text + ". " + DoSentence(self);
+        if (actions.TryGetValue(t.Iri, out var self))
+            return text + ". " + DoSentence(self) + (self.Say.Length > 0 ? ". " + ReadBackAs + self.Say : "") + (self.Ask is { Count: > 0 } ask ? (self.Say.Length > 0 && ".?!".Contains(self.Say[^1]) ? " " : ". ") + AskedForBy + string.Join(" | ", ask.Select(x => $"{x.Key} ({x.Value})")) : "");
         if (realisedBy.TryGetValue(t.Iri, out var by))
             text += ". It is carried out by " + string.Join(" or ", by.Take(2).Select(i => actions[i]).Select(a => $"the Action \"{a.Words}\" ({DoSentence(a)})"));
         return text;

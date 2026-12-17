@@ -15,6 +15,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared')]
 import action_knowledge as AK
 import apartment_actions as AA
+import importlib.util
+# The Actions of other ontologies that Planning may put in a plan beside the door's (_Planned): read from where they are written, not copied
+_spec = importlib.util.spec_from_file_location('meeting_actions', os.path.join(HERE, '..', '..', 'MTG', 'V0.1', 'meeting_actions.py'))
+MA = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(MA)
+PLANNED = [a for a in MA.ACTIONS if a.get('_Planned')]
 BASE = 'https://ontologies.mpai.community/APT/V0.1/apartment#'
 
 # ---- the kinds of terms and the terms: (id, parent, the words for it)
@@ -104,7 +109,7 @@ def write():
         'Statements': [list(s) for s in STATEMENTS],
         **AK.vocabulary(AA.ACTIONS, AA.FACTS, AA.PLAN_KIND)}, indent=1) + '\n')
     planner = os.path.join(HERE, '..', '..', '..', '..', 'AIMs', 'PGM', 'V1.0', 'Planning', 'actions.json')
-    put2 = open(planner, 'w', encoding='utf-8', newline='\n'); put2.write(AK.planner_file(AA.ACTIONS)); put2.close()
+    put2 = open(planner, 'w', encoding='utf-8', newline='\n'); put2.write(AK.planner_file(AA.ACTIONS + PLANNED)); put2.close()
     print(len(TERMS), 'terms,', len(RELATIONS), 'relations,', len(STATEMENTS), 'statements,', len(graph), 'triples')
 
 

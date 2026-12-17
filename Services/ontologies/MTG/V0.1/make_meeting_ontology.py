@@ -26,7 +26,7 @@ TERMS = [
     ('Hand', 'Thing', 'the hand'), ('Floor', 'Thing', 'the floor'), ('Microphone', 'Thing', 'the microphone'), ('Screen', 'Thing', 'the screen'), ('Slides', 'Thing', 'the slides'),
     ('Summary', 'Thing', 'the summary'), ('Minutes', 'Thing', 'the minutes'), ('Language', 'Thing', 'a language'),
     ('Convener', 'Role', 'the convener, the MMM Chair of the meeting'), ('Secretary', 'Role', 'the Secretary, an A-User of the convener'), ('Participant', 'Role', 'a participant'),
-    ('Guest', 'Role', 'a guest, invited by the convener'),
+    ('Guest', 'Role', 'a guest, invited by the convener'), ('AUser', 'Role', 'an A-User, an Autonomous User that serves a human'),
     ('Convening', 'Activity', 'convening the meeting'), ('Inviting', 'Activity', 'inviting the guests'), ('WaitingForTheStart', 'Activity', 'waiting for the start'),
     ('Joining', 'Activity', 'joining the meeting'), ('BeingSeated', 'Activity', 'being seated'), ('Speaking', 'Activity', 'speaking'),
     ('RaisingTheHand', 'Activity', 'raising the hand'), ('LoweringTheHand', 'Activity', 'lowering the hand'),
@@ -88,7 +88,7 @@ STATEMENTS = [
     ('Participant', 'mayDo', 'AskingForASummary'), ('Participant', 'mayDo', 'RaisingTheHand'),
     ('Guest', 'shouldDo', 'WaitingForTheStart'), ('Secretary', 'shouldDo', 'KeepingMinutes'), ('Secretary', 'shouldNotDo', 'ClosingTheMeeting'),
 ]
-STATEMENTS += [(a['_Id'], 'realises', a['_Realises']) for a in MA.ACTIONS] + [(a['_Id'], 'performedBy', a['Performer']) for a in MA.ACTIONS] \
+STATEMENTS += [(a['_Id'], 'realises', a['_Realises']) for a in MA.ACTIONS] + [(a['_Id'], 'performedBy', a.get('_PerformedBy', a['Performer'])) for a in MA.ACTIONS] \
     + [(a['_Id'], 'askedBy', a['AskedBy']) for a in MA.ACTIONS]
 
 # ---- other words for a Place or a Thing (the names people use for it; the MMM Meeting App's room is also "the MMM room")
@@ -143,7 +143,7 @@ def write():
         else: assert (kind(s), kind(o)) == known[r], (s, r, o)
     for i in SAYINGS: assert kind(i) == 'Activity', i
     AK.check(MA.ACTIONS, MA.FACTS, [i for i in parents if kind(i) == 'Activity'])
-    assert all(a['Performer'] in parents and a['AskedBy'] in parents for a in MA.ACTIONS)
+    assert all(a.get('_PerformedBy', a['Performer']) in parents and a['AskedBy'] in parents for a in MA.ACTIONS)
     for i in SYNONYMS: assert kind(i) in ('Place', 'Thing'), i
 
     graph = rdflib.Graph().parse(data=text, format='turtle')

@@ -44,6 +44,14 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
     private string Create(string from, string json)
     {
         JsonObject? given;
+        // An A-User asks in words it can carry in a Workflow: guests=...;start=...;hours=...;secretary=...;title=... (a form of its own, with no quotes), a User's page asks with JSON.
+        if (!json.TrimStart().StartsWith('{'))
+        {
+            given = new JsonObject { ["Mail"] = "send" };
+            foreach (var pair in json.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                if (pair.IndexOf('=') is var eq and > 0 && pair[(eq + 1)..].Trim() is { Length: > 0 } value) given[char.ToUpperInvariant(pair[0]) + pair[1..eq]] = value;
+        }
+        else
         try { given = JsonNode.Parse(json) as JsonObject; } catch (System.Text.Json.JsonException) { given = null; }
         if (given is null) return "The request could not be read.";
         var emails = new List<string>(); var unknown = new List<string>();
@@ -56,6 +64,10 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
         if (emails.Count == 0) return "No guest was named: the meeting was not created.";
         // THE SECRETARY (2026-12-17, the user: "an A-User of the Chair"): one of the caller's A-Users, chosen in the form; with none given the room's own Secretary stays
         var secretary = ((string?)given["Secretary"] ?? "").Trim();
+        // "me", or a first name, is one of the caller's A-Users: the caller itself when it is an A-User ("you will serve as secretary" is said to Anna)
+        var mine = m.AUsersOf(m.HumanOf(from) ?? from);
+        if (secretary.Length > 0 && !mine.Contains(secretary))
+            secretary = secretary.ToLowerInvariant() is "me" or "myself" or "i" ? (m.IsAUser(from) ? from : "") : mine.FirstOrDefault(a => a.StartsWith(secretary + "-", StringComparison.OrdinalIgnoreCase)) ?? secretary;
         if (secretary.Length > 0 && !m.AUsersOf(m.HumanOf(from) ?? from).Contains(secretary)) return $"{secretary} is not one of your A-Users: the meeting was not created.";
         meeting.InviteLater(emails);
         try { allow?.Invoke(emails); } catch (Exception e) { Console.WriteLine($"CreateMeeting: the invited emails could not be added to the list of Thalia ({e.Message})"); }
@@ -71,6 +83,8 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
         {
             start = DateTimeOffset.TryParse((string?)given["Start"], System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out var asked) && asked > now.AddMinutes(1) ? asked.ToUniversalTime() : now;
             meeting.StartsAt = start > now ? start : null; meeting.Created = true; meeting.Title = title;
+            // HOW LONG IT LASTS (2026-12-17, "for one hour"): from its start; its Rights end with it
+            if (double.TryParse((string?)given["Hours"], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var hours) && hours > 0 && hours <= 12) meeting.EndsAt = start.AddHours(hours);
             // the Secretary comes now: the convener's A-User - or, with none chosen, the room's own
             if (secretary.Length > 0 && meeting.UseSecretaryAsync(secretary).GetAwaiter().GetResult() is { } why) { Console.WriteLine($"CreateMeeting: {why}"); secretary = ""; }
             if (secretary.Length == 0 && meeting.SecretaryOnCreation) meeting.JoinOwnSecretaryAsync().GetAwaiter().GetResult();
@@ -82,7 +96,7 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
             : $"The meeting{(title.Length > 0 ? $" \"{title}\"" : "")} is created, {when}: {emails.Count} invited{(unknown.Count > 0 ? $"; not known: {string.Join(", ", unknown)}" : "")}.";
         if ((string?)given["Mail"] != "send") return made + " No email was asked for.";
         if (send is null) return made + " No email is sent: there is no mailbox on this machine.";
-        var user = ((string?)given["User"] ?? "") is { Length: > 0 } u ? u : from;
+        var user = ((string?)given["User"] ?? "") is { Length: > 0 } u ? u : m.HumanProcessOf(from) is { } hu ? (string?)m.InfoOf(hu)?["HUserName"] ?? from : from;
         var subject = title.Length > 0 ? $"MMM meeting: {title}" : "Invitation to an MMM meeting";
         var message = ((string?)given["Message"] ?? "").Trim() is { Length: > 0 } said ? said.ReplaceLineEndings("\r\n") + "\r\n\r\n" : "";
         var failed = new List<string>();

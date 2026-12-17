@@ -58,6 +58,7 @@ def plain(a):
 
 
 def planner_file(actions):
+    """Planning reads these: the Actions of the domain it plans in, and those of any ontology that are _Planned (an Action Planning may put in a plan with the others)."""
     return json.dumps({'Draft': True, 'Actions': [plain(a) for a in actions]}, indent=2, ensure_ascii=False) + '\n'
 
 
@@ -94,5 +95,5 @@ def vocabulary(actions, facts, plan_kind):
     return {
         'PlanKind': plan_kind,
         'Facts': [{'Id': n, 'Words': arity, 'Said': said} for n, (arity, said) in facts.items()],
-        'Actions': [dict(plain(a), Id=a['_Id'], Words=a['_Words'], **({'Realises': a['_Realises']} if '_Realises' in a else {})) for a in actions],
+        'Actions': [dict(plain(a), Id=a['_Id'], Words=a['_Words'], **({'Realises': a['_Realises']} if '_Realises' in a else {}), **({'Ask': a['_Ask']} if '_Ask' in a else {}), **({'Say': a['_Say']} if '_Say' in a else {})) for a in actions],
     }

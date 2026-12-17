@@ -18,6 +18,7 @@ public sealed class ReadbackAim : PgmAim
     private JsonObject? _proposed;
     private string _language = "en";
     public bool Waiting => _proposed is not null;
+    public JsonObject? Proposed => _proposed;       // the Workflow read back and waiting for the yes
 
     public ReadbackAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {

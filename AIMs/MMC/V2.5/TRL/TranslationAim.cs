@@ -32,7 +32,7 @@ public sealed class TranslationAim : PgmAim
     // any other sentence is passed on as before. Without Domain Access (the setting Translation.AsksDomainAccess) a sentence that is no order is passed on at once.
     public const string AsksDomainAccessSetting = "Translation.AsksDomainAccess";
     public bool AsksDomainAccess { get; init; }
-    private readonly Dictionary<string, (JsonObject Tdo, string Sentence)> _asked = new();
+    private readonly Dictionary<string, (JsonObject Tdo, string Sentence, string? From)> _asked = new();
 
     // Whether the sentence asks the one it is said to to DO something (an instruction or a request), as against a question, a statement or a greeting.
     private async Task<bool> IsInstructionAsync(string sentence)
@@ -47,12 +47,66 @@ public sealed class TranslationAim : PgmAim
     // What the H-User is told when an order cannot be taken further: what the ontologies hold of its words, or that they hold nothing.
     private static string ReasonOf(JsonObject answer)
     {
-        var known = (answer["Entries"] as JsonArray ?? []).OfType<JsonObject>().Take(3).Select(e => (string?)e["Meaning"] ?? "")
+        var known = (answer["Entries"] as JsonArray ?? []).OfType<JsonObject>().Where(e => ((string?)e["Meaning"] ?? "").Contains(Asked) is false).Take(3).Select(e => (string?)e["Meaning"] ?? "")
             .Select(m => m.IndexOf(". ", StringComparison.Ordinal) is var i and > 0 ? m[..i] : m).Where(m => m.Length > 0)
             .Select(m => m.IndexOf(": ", StringComparison.Ordinal) is var j and > 0 ? $"{m[..j]} ({m[(j + 2)..]})" : m).ToList();
         if (answer["Found"]?.GetValue<bool>() == true && known.Count > 0) return "I do not know how to do that. I know " + string.Join(", ", known) + ", but not how to carry out what you ask.";
         if (answer["Found"]?.GetValue<bool>() == false && (string?)answer["DescrMetadata"] is { Length: > 0 }) return "I do not know how to do that, and I could not read my ontologies.";
         return "I do not know how to do that.";
+    }
+
+    // WHAT THE A-USER MAY BE ASKED FOR (2026-12-17): the Actions Domain Access gives with what each needs to be told. The sentence is matched to one of them by the language model, which also
+    // takes from the sentence what the Action needs; the Goal is an act (an Objective whose IntentPayload names the Action and its Parameters), read back and carried out like any order.
+    private const string Asked = "It can be asked for by giving: ", ReadAs = "It is read back as: ";
+    private async Task<JsonObject?> AskedForAsync(JsonObject answer, JsonObject tdo, string sentence, string? from)
+    {
+        var options = new List<(string Id, string Name, string Words, List<(string Name, string What)> Wants, string Say)>();
+        foreach (var e in (answer["Entries"] as JsonArray ?? []).OfType<JsonObject>())
+        {
+            var meaning = (string?)e["Meaning"] ?? ""; var at = meaning.IndexOf(Asked, StringComparison.Ordinal);
+            if (at < 0 || (string?)e["Term"] is not { } iri) continue;
+            var said = meaning.IndexOf(ReadAs, StringComparison.Ordinal) is var r and >= 0 && r < at ? meaning[(r + ReadAs.Length)..at].Trim() : "";
+            var wants = meaning[(at + Asked.Length)..].Split(" | ", StringSplitOptions.RemoveEmptyEntries)
+                .Select(p => p.IndexOf(" (", StringComparison.Ordinal) is var i and > 0 ? (p[..i], p[(i + 2)..].TrimEnd(')')) : (p, "")).ToList();
+            var id = iri[(iri.IndexOf('#') + 1)..];
+            options.Add((id, id, meaning.Split(':')[0], wants, said));
+        }
+        if (options.Count == 0) return null;
+        var properties = new JsonObject { ["action"] = new JsonObject { ["type"] = "string", ["enum"] = new JsonArray(options.Select(o => (JsonNode)o.Id).Append("none").ToArray()) } };
+        foreach (var w in options.SelectMany(o => o.Wants).GroupBy(w => w.Name)) properties[w.Key] = new JsonObject { ["type"] = "string" };
+        var schema = new JsonObject { ["type"] = "object", ["properties"] = properties, ["required"] = new JsonArray("action") };
+        var system = "A User says something to another User who serves it. Say which of these things the sentence asks the other User to do, or none, and take from the sentence what that thing needs to be told; "
+            + "leave out what the sentence does not say. The time now is " + DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm'Z'") + " UTC. Things: "
+            + string.Join(" ", options.Select(o => $"{o.Id}: {o.Words}. Needs: " + string.Join("; ", o.Wants.Select(w => $"{w.Name} = {w.What}")) + "."));
+        JsonObject? chosen;
+        try { chosen = JsonNode.Parse(await _model.AnswerAsync(system, "The sentence: " + sentence, schema)) as JsonObject; }
+        catch (Exception e) { Console.WriteLine($"Translation: could not match the sentence to an Action: {e.Message}"); return null; }
+        if ((string?)chosen?["action"] is not { } picked || options.FirstOrDefault(o => o.Id == picked) is not { Id: not null } option) return null;
+        var parameters = new JsonObject();
+        foreach (var w in option.Wants) if ((string?)chosen![w.Name] is { Length: > 0 } value) parameters[w.Name] = value;
+        var session = Session.Of(tdo);
+        var goal = new JsonObject { ["Header"] = "MMC-GOA-V2.5" };
+        session.Stamp(goal);
+        goal["GoalID"] = NewId("goa"); goal["GoalTime"] = Time();
+        goal["Provenance"] = new JsonObject { ["Source"] = "human_command" };
+        if (from is not null) goal["Provenance"]!["SourceID"] = from;
+        goal["Objectives"] = new JsonArray(new JsonObject
+        {
+            ["ObjectiveID"] = "O1", ["Description"] = option.Words, ["ActionType"] = "act",
+            ["IntentPayload"] = new JsonObject { ["Action"] = option.Id, ["Parameters"] = parameters }.ToJsonString()
+        });
+        goal["Language"] = "en";
+        goal["ReadBack"] = ReadBackOf(option.Say, option.Words, parameters);
+        return goal;
+    }
+
+    // What the A-User says it will do: the sentences of the Action's own template whose values were given ("me" is "I"); with no template, the Action's words and its values.
+    private static string ReadBackOf(string template, string words, JsonObject values)
+    {
+        if (template.Length == 0) return "I will " + words + (values.Count > 0 ? ": " + string.Join(", ", values.Select(p => $"{p.Key} {p.Value}")) : "") + ". Shall I?";
+        var sentences = System.Text.RegularExpressions.Regex.Split(template, @"(?<=[.?!])\s+").Select(t => System.Text.RegularExpressions.Regex.Replace(t, @"\{(\w+)\}", m =>
+            (string?)values[m.Groups[1].Value] is { Length: > 0 } v ? (v.ToLowerInvariant() is "me" or "myself" ? "I" : v) : "\u0001"));
+        return string.Join(" ", sentences.Where(t => !t.Contains('\u0001')));
     }
 
     public override async Task<Message> ProcessAsync(Message message)
@@ -61,6 +115,7 @@ public sealed class TranslationAim : PgmAim
         if (Read(message, _onqIn) is { } answer && (string?)answer["Mode"] == "RS" && _asked.Remove((string?)answer["RequestID"] ?? "", out var held))
         {
             if (!await IsInstructionAsync(held.Sentence)) outputs.Add((_notOrder, held.Tdo));
+            else if (await AskedForAsync(answer, held.Tdo, held.Sentence, held.From) is { } asked) outputs.Add((_goal, asked));
             else
             {
                 var nun = new JsonObject { ["Header"] = "MMC-NUN-V2.5" };
@@ -80,7 +135,7 @@ public sealed class TranslationAim : PgmAim
             if (order is null && AsksDomainAccess)
             {
                 var id = NewId("onq");
-                _asked[id] = (tdo, sentence);
+                _asked[id] = (tdo, sentence, from);
                 var query = new JsonObject { ["Header"] = "MMC-ONQ-V2.5", ["Mode"] = "RQ" };
                 session.Stamp(query);
                 query["OntologyQueryID"] = id; query["OntologyQueryTime"] = Time(); query["Part"] = "ActionsAndProcessActions"; query["Query"] = sentence;

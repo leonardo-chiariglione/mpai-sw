@@ -30,7 +30,7 @@ public class CreateMeetingTests
             string? chairToken = null;
             async Task<string> Ask2(string what)
             {
-                var id = "CreateMeeting-ask-2";
+                var id = "CreateMeeting-ask-2-" + Guid.NewGuid().ToString("N")[..6];
                 Assert.InRange((await new MmmClient(http, "DoraVerdi", chairToken).PerformAsync("MM-Send", Uc2.C(id, to: CreateMeetingProcess.ID, with: [Taxis.Message(id, what)]))).Http, 200, 299);
                 await process.PumpAsync();
                 return Taxis.TextOf(m.Get(CreateMeetingProcess.ID + "-reply-" + id)?.Body);
@@ -59,9 +59,15 @@ public class CreateMeetingTests
             }
 
             Assert.Equal("form", await Ask("DoraVerdi", "chair@example.com", "create;ask"));
+            // the words an A-User carries in a Workflow (2026-12-17): the guests, the time it starts, how long it lasts
+            var first = await Ask2("create;guests=bruno@example.com;start=2099-01-01T22:00:00Z;hours=1;secretary=me;title=Notice");
+            Assert.Contains("is created, starts 2099-01-01 22:00 UTC", first);
+            Assert.Equal(DateTimeOffset.Parse("2099-01-01T23:00:00Z"), meeting.EndsAt);
+            Assert.Equal("MMM meeting: Notice", "MMM meeting: " + meeting.Title);
+            Assert.Equal("bruno@example.com", Assert.Single(sent).To);
             var done = await Ask2("create;{\"Guests\":\"anna@example.com\",\"Mail\":\"send\",\"User\":\"Pete\",\"Message\":\"Please read the draft.\"}");
             Assert.Contains("Pete sent 1 invitation", done);
-            var mail = Assert.Single(sent);
+            var mail = sent[1];
             Assert.Equal(("anna@example.com", "chair@example.com"), (mail.To, mail.Reply));
             Assert.Contains("I am Pete", mail.Body);
             Assert.Contains("Please read the draft.", mail.Body);

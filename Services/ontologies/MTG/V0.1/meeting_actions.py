@@ -22,9 +22,12 @@ FACTS = {
     'invited': (1, '{0} is invited by the convener'),
     'admitted': (1, '{0} is admitted to the meeting'),
     'convened': (0, 'the meeting has been convened'),
+    'serves': (2, '{0} serves {1}'),
+    'noticeSent': (1, '{0} has sent the notice of a meeting'),
 }
 
 S, C, P = 'Secretary', 'Convener', 'Participant'
+AU = 'AUser'
 
 
 def act(i, words, realises, performer, asked_by, action, needs, adds, removes, fails, right, basis, params=('?u',)):
@@ -94,3 +97,23 @@ ACTIONS = [
     act('EndTheMeeting', 'end the meeting', 'ClosingTheMeeting', C, C, 'MM-Send', [['convener', '?u'], ['meetingOpen']], [], [['meetingOpen']],
         ['only the convener ends the meeting'], 'Meeting "?u"', 'The convener asks the meeting service directly, with no question from the Secretary.'),
 ]
+
+
+# ---- an A-User sends the notice of a meeting (2026-12-17, "Anna, send an MMM meeting notice to ..., start time at 22 UTC for one hour, you will serve as secretary").
+# The A-User of the Chair calls the CreateMeeting Process; Planning may put the Action in a plan (_Planned), and the A-User may be asked for it (_Ask: what it needs to be told).
+ACTIONS.append({
+    '_Id': 'SendAMeetingNotice', '_Words': 'send the notice of a meeting, with the time it starts and how long it lasts', '_Realises': 'Inviting', '_PerformedBy': AU, '_Planned': True,
+    '_Say': 'I will create the meeting and send the notice to {guests}. It starts at {start}. It lasts {hours} hour(s). {secretary} will serve as Secretary. {title} is its title. Shall I?',
+    '_Ask': {'guests': 'the email addresses the notice goes to, separated by commas',
+             'start': 'when the meeting starts, as a UTC time such as 2026-12-17T22:00:00Z',
+             'hours': 'how many hours it lasts, as a number',
+             'secretary': 'who serves as Secretary: me, when the one asked is to serve, or the name of one of the Chair\'s A-Users',
+             'title': 'the title of the meeting, when one is given'},
+    'Name': 'SendAMeetingNotice', 'Action': 'MM-Send', 'Performer': '?a', 'AskedBy': C,
+    'Parameters': ['?guests', '?start', '?hours', '?secretary', '?title'],
+    'Needs': [['serves', '?a', '?h']], 'Adds': [['noticeSent', '?a']], 'Removes': [],
+    'Fails': ['only an Officer or the MMM Chair may create a meeting', 'no guest is named'],
+    'Basis': 'The A-User calls the CreateMeeting Process of the M-Instance in the name of its H-User: the meeting is created with the time it starts and how long it lasts, the guests are invited and the notice is emailed to them in the H-User\'s name.',
+    'Right': 'MM-Send "CreateMeeting"',
+    'WDL': ['perform (MMM-PAT-V2.2) MM-Send Nil "create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title" To "CreateMeeting"'],
+})

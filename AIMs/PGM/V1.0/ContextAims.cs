@@ -316,7 +316,11 @@ public sealed class DacAim : PgmAim
         r["Part"] = (string?)rq["Part"] ?? "ItemsAndSpace";
         var hits = Ontologies.Find((string?)rq["Query"] ?? "");
         r["Found"] = hits.Count > 0;
-        r["Entries"] = new JsonArray(hits.Select(h => (JsonNode)new JsonObject { ["Term"] = h.Term.Iri, ["Meaning"] = Ontologies.Meaning(h.Term) }).ToArray());
+        var entries = hits.Select(h => (JsonNode)new JsonObject { ["Term"] = h.Term.Iri, ["Meaning"] = Ontologies.Meaning(h.Term) }).ToList();
+        // WHAT THE A-USER MAY BE ASKED FOR (2026-12-17): about its Actions, the ontologies also give the Actions that can be asked for, with what each needs to be told
+        if ((string?)rq["Part"] == "ActionsAndProcessActions")
+            entries.AddRange(Ontologies.Askable.Where(a => hits.All(h => h.Term.Iri != a.Term.Iri)).Select(a => (JsonNode)new JsonObject { ["Term"] = a.Term.Iri, ["Meaning"] = Ontologies.Meaning(a.Term) }));
+        r["Entries"] = new JsonArray(entries.ToArray());
         if (Ontologies.Terms.Count == 0) r["DescrMetadata"] = "No ontology could be read" + (Ontologies.Unreadable.Count > 0 ? ": " + string.Join("; ", Ontologies.Unreadable) : ".");
         else if (Ontologies.Unreadable.Count > 0) r["DescrMetadata"] = "Not read: " + string.Join("; ", Ontologies.Unreadable);
         if (r["DescrMetadata"] is JsonValue d && ((string)d!).Length > 2048) r["DescrMetadata"] = ((string)d!)[..2048];

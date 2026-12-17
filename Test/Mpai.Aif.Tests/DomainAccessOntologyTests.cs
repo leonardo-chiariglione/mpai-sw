@@ -122,7 +122,12 @@ public class DomainAccessOntologyTests
         public Task<string> AnswerAsync(string system, string user, JsonObject schema)
         {
             if (schema["properties"]?["instruction"] is not null)
-                return Task.FromResult(new JsonObject { ["instruction"] = user.Contains("go to", StringComparison.OrdinalIgnoreCase) }.ToJsonString());
+                return Task.FromResult(new JsonObject { ["instruction"] = user.Contains("go to", StringComparison.OrdinalIgnoreCase) || user.Contains("send", StringComparison.OrdinalIgnoreCase) }.ToJsonString());
+            // the Action asked for, from what Domain Access says can be asked for
+            if (schema["properties"]?["action"] is not null)
+                return Task.FromResult(user.Contains("meeting notice", StringComparison.OrdinalIgnoreCase)
+                    ? new JsonObject { ["action"] = "SendAMeetingNotice", ["guests"] = "leonardo@cedeo.net", ["start"] = "2026-12-17T22:00:00Z", ["hours"] = "1", ["secretary"] = "me" }.ToJsonString()
+                    : new JsonObject { ["action"] = "none" }.ToJsonString());
             var answer = new JsonObject();
             foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(user, @"^(part\d+): ", System.Text.RegularExpressions.RegexOptions.Multiline)) answer[m.Groups[1].Value] = "other";
             return Task.FromResult(answer.ToJsonString());
@@ -204,5 +209,41 @@ public class DomainAccessOntologyTests
         Assert.Contains("It is carried out by the Action", meaning);
         Assert.Contains("switch off the microphone of a participant", meaning);
         Assert.Contains("it needs that", meaning);
+    }
+
+    // "Anna, send an MMM meeting notice to ..., start time at 22 UTC for one hour, you will serve as secretary" (2026-12-17): Translation matches it to the Action the ontology says may be asked for,
+    // Planning plans it, the A-User reads it back, and on the yes Execution sends the Process CreateMeeting what to create.
+    [Fact]
+    public async Task A_meeting_notice_is_read_back_and_on_a_yes_CreateMeeting_is_asked_for_it()
+    {
+        var rig = new PgmRig(new StandInModel(), null, new Dictionary<string, string>
+        {
+            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1"
+        });
+        ((StgAim)rig.Aims["1PGM-STG-V1.0-I01"]).Initial = new JsonObject
+        {
+            ["Header"] = "MMC-STT-V2.5", ["MInstance"] = "mi", ["UEnvironment"] = "ue", ["SessionID"] = "s1", ["StateID"] = "state0",
+            ["Relations"] = new JsonArray(new JsonObject { ["Relation"] = new JsonObject { ["Subject"] = "Leo", ["Relation"] = "https://ontologies.mpai.community/MMM4/V3.0/mmm#serves", ["Object"] = "Pete" } })
+        };
+        rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());
+        await rig.RunAsync();
+        rig.Write("string", JsonValue.Create("pete")!);
+        rig.Write("MMC-TDO-V2.5", Tdo("Anna, send an MMM meeting notice to leonardo@cedeo.net, start time at 22 UTC for one hour, you will serve as secretary"), 1);
+        await rig.RunAsync();
+        var rba = (Mpai.Mmc.Rba.ReadbackAim)rig.Aims["1MMC-RBA-V2.5-I01"];
+        Console.WriteLine("test: read back: " + rba.Said);
+        Assert.Equal("I will create the meeting and send the notice to leonardo@cedeo.net. It starts at 2026-12-17T22:00:00Z. It lasts 1 hour(s). I will serve as Secretary. Shall I?", rba.Said.Trim());
+        Assert.True(rba.Waiting);
+        var wkf = (string?)rba.Proposed?["WDL"] ?? "";
+        Console.WriteLine("test: workflow: " + wkf.Replace("\n", " / "));
+        Assert.Contains("create;guests=leonardo@cedeo.net;start=2026-12-17T22:00:00Z;hours=1;secretary=me", wkf);
+        Assert.DoesNotContain("?title", wkf);
+        Assert.Contains("MM-Send \"CreateMeeting\"", wkf);
+        // the yes: Execution asks the M-Instance (the Process Action MM-Send, to CreateMeeting)
+        rig.AnswerProcessActions = true;
+        rig.Write("MMC-TDO-V2.5", Tdo("yes"), 2);
+        await rig.RunAsync();
+        var acts = rig.At("MMM-ACT-V3.0").Concat(rig.At("MMM-PAC-V3.0")).OfType<JsonObject>().Select(p => p.ToJsonString()).ToList();
+        Assert.Contains(acts, a => a.Contains("\"Action\":\"MM-Send\""));      // Execution asks the User Agent for it; what it carries is the line of the Workflow checked above
     }
 }
