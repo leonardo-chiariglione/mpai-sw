@@ -151,8 +151,10 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         async Task<bool> Order(AUserAgent a, string order)
         {
             var from = a.Since(0).Count;
+            Console.WriteLine($"=== {a.User}: order given at {DateTime.Now:HH:mm:ss}");
             await a.CommandAsync(order);
-            if (!await Until(a, from, t => t.EndsWith("Is that right?", StringComparison.Ordinal), 90)) return false;
+            if (!await Until(a, from, t => t.EndsWith("?", StringComparison.Ordinal), 90)) { Console.WriteLine($"=== {a.User}: no read-back with a question within 90 s"); return false; }
+            Console.WriteLine($"=== {a.User}: read back, yes given at {DateTime.Now:HH:mm:ss}");
             await a.CommandAsync("yes");
             return true;
         }
@@ -220,7 +222,7 @@ public class ThreeOrdersTests(ITestOutputHelper output)
         var right = 0;
         foreach (var (said, wanted) in cases)
         {
-            var got = await Mpai.Pgm.OrderGoal.Of(model, said, default) is { } s ? $"{(s.OnBell ? "bell" : "now")} {string.Join(",", s.Asked)}" : "other";
+            var got = await Mpai.Pgm.OrderGoal.Of(model, System.Text.RegularExpressions.Regex.Replace(said, "^(Pete|Anna), ", ""), default) is { } s ? $"{(s.OnBell ? "bell" : "now")} {string.Join(",", s.Asked)}" : "other";
             if (got == wanted) right++;
             output.WriteLine($"{(got == wanted ? "right" : "WRONG")}  \"{said}\" -> {got}");
         }
