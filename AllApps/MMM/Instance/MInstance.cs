@@ -267,12 +267,12 @@ public sealed class MInstance
             .Select(e => { var c = e!.DeepClone().AsObject(); c["AUser"] = ForAUsers((string)e["Name"]!); c["AUserRank"] = AUserRank((string)e["Name"]!); c["Visitor"] = ForVisitors((string)e["Name"]!); return (JsonNode)c; }).ToArray());
     }
     // THE ACCOUNT LEVELS the Register Service offers (MMM-TEC Register, step 2): what a human is shown when it selects Registration. Both are free: there is no Service Pricing Model to pay.
-    // Visitor: the public places of the MPAI building. Participant: the meetings the chair invited it to (the MPAI Building Service gives the Rights to those on the chair's list that hold a Participant Account).
+    // Visitor: the public places of the MPAI building. Participant: the meetings the chair invited it to (MPAI gives the Rights to those on the chair's list that hold a Participant Account).
     public IReadOnlyList<(string Id, string Name, string Description)> AccountLevels { get; set; } =
     [
         ("Visitor", "Visitor", "The public places of the MPAI building: the atrium, where anybody may come in, look, talk and ask. A visit: you are forgotten when you leave, and register again next time. Free."),
         ("Participant", "Participant", "Meetings you have been invited to: the Rights to the meeting rooms, for the meeting, if you are on the chair's list. Free."),
-        ("Officer", "Officer", "All of MPAI: the Rights to every place of the building - the members' rooms, the offices of MPAI, all the meeting rooms. Your request goes to the MMM Manager; meanwhile you are a Participant. Free.")
+        ("Officer", "Officer", "All of MPAI: the Rights to every place of the building - the members' rooms, the offices of MPAI, all the meeting rooms. Your request goes to the MMM Chair; meanwhile you are a Participant. Free.")
     ];
     public string? AccountLevelOf(string user) { lock (gate) return accountLevels.GetValueOrDefault(user); }
     private readonly Dictionary<string, string> accountLevels = new(StringComparer.Ordinal);
@@ -337,6 +337,33 @@ public sealed class MInstance
 
     // ---------------------------------------------------------------- reading
     public Item? Get(string id) { lock (gate) return items.GetValueOrDefault(id); }
+
+    // THE RULES OF THE M-INSTANCE (2026-12-17): an Item of the M-Instance, accessible to every Process (Public). A Rules Item that supersedes another
+    // (SupersededRulesID) replaces it in force; the one in force is the one no other Rules Item supersedes.
+    public const string RulesHeader = "MMM-RUL-V3.0";
+    public void SetRules(JsonObject rules)
+    {
+        var id = (string?)rules["RulesID"] ?? throw new ArgumentException("Rules without a RulesID");
+        lock (gate) items[id] = new Item { ID = id, DataType = RulesHeader, Body = rules, Public = true, Holder = ID };
+    }
+    public JsonObject? RulesInForce
+    {
+        get
+        {
+            lock (gate)
+            {
+                var all = items.Values.Where(i => i.DataType == RulesHeader && i.Body is not null).ToList();
+                var superseded = all.Select(i => (string?)i.Body!["SupersededRulesID"]).Where(x => x is not null).ToHashSet();
+                return all.Where(i => !superseded.Contains(i.ID)).Select(i => i.Body).FirstOrDefault();
+            }
+        }
+    }
+    // The Rules the M-Instance starts with: the file of the MMM App's Planning knowledge, if it is there and none is held yet.
+    public void LoadRules(string repo)
+    {
+        var file = System.IO.Path.Combine(repo, "AllApps", "MMM", "Planning", "knowledge", "Rules.json");
+        if (RulesInForce is null && System.IO.File.Exists(file) && JsonNode.Parse(System.IO.File.ReadAllText(file)) is JsonObject rules) SetRules(rules);
+    }
 
     // An Item that a walk goes round (a table, a piece of furniture): its footprint, width east-west and depth north-south, metres, centred on the Item.
     public void SetFootprint(string id, double width, double depth) { lock (gate) if (items.TryGetValue(id, out var it)) it.Footprint = [width, depth]; }
@@ -1719,8 +1746,8 @@ public sealed class MInstance
     }
 
     // ---------------------------------------------------------------- OFFICER REQUESTS AND THE MANAGER (2026-11-27)
-    // A person who chooses Officer, and is not one the chair designated, enters as a Participant and its request goes to the MMM Manager, who approves or refuses it in the
-    // Manager Console; the person is told the outcome when it enters (or at once, if it is in the world).
+    // A person who chooses Officer, and is not one the chair designated, enters as a Participant and its request goes to the MMM Chair, who approves or refuses it in the
+    // Chair Console; the person is told the outcome when it enters (or at once, if it is in the world).
     public sealed class OfficerRequest
     {
         public string Human { get; set; } = "";
@@ -1785,7 +1812,7 @@ public sealed class MInstance
     }
     public void NeverAUser(string user) { lock (gate) if (processes.GetValueOrDefault(user)?.HumanID is { } h) aUserNever.Add(h); }
     public bool IsManager(string user) { lock (gate) return accountLevels.GetValueOrDefault(user) == Manager; }
-    // WHO ACTS ON THE MPAI BUILDING SERVICE (2026-11-27): the Manager's H-User - the User the Manager drives - not its A-User (the Manager Console).
+    // WHO ACTS ON THE MPAI BUILDING SERVICE (2026-11-27): the Manager's H-User - the User the Manager drives - not its A-User (the Chair Console).
     public bool ActsForTheService(string user) { lock (gate) return accountLevels.GetValueOrDefault(user) == Manager && processes.GetValueOrDefault(user) is { Autonomous: false }; }
 
     // The email of a human's Account (its Personal Profile), if it has one.
@@ -1813,7 +1840,7 @@ public sealed class MInstance
         lock (gate)
         {
             var level = accountLevels.GetValueOrDefault(user);
-            if (level == Manager) return "MMM Manager";
+            if (level == Manager) return "MMM Chair";
             if (level != "Officer" || !processes.TryGetValue(user, out var p)) return level;
             var org = items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V3.0" && i.Holder == p.HumanID)?.Body?["PersonalProfile"]?["Data"]?[0]?["Organisation"]?.GetValue<string>();
             return string.Equals(org?.Trim(), "MPAI", StringComparison.OrdinalIgnoreCase) ? "MPAI Officer" : "Officer";
@@ -1831,7 +1858,7 @@ public sealed class MInstance
             var levelName = accountLevels.GetValueOrDefault(user);
             if (levelName == "Officer" && items.Values.FirstOrDefault(i => i.DataType == "MMM-PPR-V3.0" && i.Holder == p.HumanID)?.Body?["PersonalProfile"]?["Data"]?[0]?["Organisation"]?.GetValue<string>() is { } org
                 && string.Equals(org.Trim(), "MPAI", StringComparison.OrdinalIgnoreCase)) levelName = "MPAI Officer";
-            if (levelName == Manager) levelName = "MMM Manager";
+            if (levelName == Manager) levelName = "MMM Chair";
             info["AccountLevelName"] = levelName;
             if (persona is not null)
             {

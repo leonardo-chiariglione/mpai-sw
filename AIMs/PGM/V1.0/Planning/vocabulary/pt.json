@@ -42,5 +42,27 @@
     "cumprimentar",
     "saúda"
   ],
-  "DefaultGreeting": "Olá."
+  "DefaultGreeting": "Olá.",
+  "Replies": {
+    "Steps": {
+      "stand_outside": "sair, fechar a porta atrás de mim e ficar à frente dela",
+      "ring_bell": "tocar a campainha",
+      "wait_for_door": "esperar que a porta se abra",
+      "tell_identity_if_asked": "dizer quem sou se me perguntarem",
+      "open_door": "abrir a porta",
+      "ask_who": "perguntar ao visitante quem é",
+      "report_visitor": "dizer-lhe quem é",
+      "greet_visitor": "dizer «{greeting}» ao visitante"
+    },
+    "Comma": ", ",
+    "And": " e ",
+    "Now": "Vou {0}.",
+    "When": "Quando a campainha tocar, vou {0}.",
+    "EveryTime": "Sempre que a campainha tocar, vou {0}.",
+    "Question": "Posso fazê-lo?",
+    "Accepted": "Está bem.",
+    "Refused": "Está bem, não o farei.",
+    "AlreadySo": "Já está assim.",
+    "Cannot": "Não posso fazer isso: {0}."
+  }
 }

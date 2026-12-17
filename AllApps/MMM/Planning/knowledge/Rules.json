@@ -1,0 +1,206 @@
+{
+  "Header": "MMM-RUL-V3.0",
+  "MInstanceID": "MI1",
+  "RulesID": "rules-public-spaces-and-delegation",
+  "RulesVersion": "1",
+  "PenaltiesID": "none",
+  "RuleData": [
+    {
+      "Process": {
+        "Metadata": {}
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Add",
+        "Status": "Model"
+      },
+      "Item": {
+        "Qualifier": {
+          "Space": "Public",
+          "LocationObject": "bears the Public attribute"
+        }
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {}
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Animate",
+        "Status": "Model"
+      },
+      "Item": {
+        "Qualifier": {
+          "Space": "Public",
+          "LocationObject": "bears the Public attribute"
+        }
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {}
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Capture",
+        "Status": "Model"
+      },
+      "Item": {
+        "Qualifier": {
+          "Space": "Public",
+          "LocationObject": "bears the Public attribute"
+        }
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {}
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Move",
+        "Status": "Model"
+      },
+      "Item": {
+        "Qualifier": {
+          "Space": "Public",
+          "LocationObject": "bears the Public attribute"
+        }
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {}
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Send",
+        "Status": "Model"
+      },
+      "Item": {
+        "Qualifier": {
+          "Space": "Public",
+          "LocationObject": "bears the Public attribute"
+        }
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {}
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MU-Actuate",
+        "Status": "Model"
+      },
+      "Item": {
+        "Qualifier": {
+          "Space": "Public",
+          "LocationObject": "bears the Public attribute"
+        }
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {}
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "Property Change",
+        "Status": "Model"
+      },
+      "Item": {
+        "Qualifier": {
+          "Space": "Public",
+          "LocationObject": "bears the Public attribute"
+        }
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {
+          "AskedBy": "a Process holding the Rights for the Process Action"
+        }
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Add",
+        "Status": "Model"
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {
+          "AskedBy": "a Process holding the Rights for the Process Action"
+        }
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Animate",
+        "Status": "Model"
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {
+          "AskedBy": "a Process holding the Rights for the Process Action"
+        }
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Capture",
+        "Status": "Model"
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {
+          "AskedBy": "a Process holding the Rights for the Process Action"
+        }
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Move",
+        "Status": "Model"
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {
+          "AskedBy": "a Process holding the Rights for the Process Action"
+        }
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MM-Send",
+        "Status": "Model"
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {
+          "AskedBy": "a Process holding the Rights for the Process Action"
+        }
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "MU-Actuate",
+        "Status": "Model"
+      }
+    },
+    {
+      "Process": {
+        "Metadata": {
+          "AskedBy": "a Process holding the Rights for the Process Action"
+        }
+      },
+      "DeonticVerb": "May",
+      "ProcessAction": {
+        "ProcessActionID": "Property Change",
+        "Status": "Model"
+      }
+    }
+  ],
+  "DescrMetadata": "Rule 1: Actions and Process Actions may be performed in public spaces; the Location Objects of those spaces must bear the Public attribute. Rule 2: a Process asked by another Process to perform an Action or Process Action is granted the Right to perform it if the asking Process already holds the Rights for it."
+}

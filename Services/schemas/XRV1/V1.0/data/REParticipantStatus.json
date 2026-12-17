@@ -44,7 +44,7 @@
       "BiometricData":         { "$ref": "https://services.mpai.community/schemas/AIH1/V1.1/data/BiometricData.json" },
 
       "Participants":          { "type": "array", "minItems": 0, "items": { "type": "object", "required": ["REParticipantID"], "additionalProperties": false, "properties": {
-        "REParticipantID":     { "type": "string" },
+        "REParticipantID":     { "type": "string" },        
         "DistanceFromCentroid":{ "type": "number", "minimum": 0 } } } } } } } } },
 
     "DataXMData":              { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },

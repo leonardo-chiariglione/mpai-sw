@@ -60,9 +60,6 @@ static class OwnClients
             "AVS" => new(null, null, "dotnet", $"run -c Release --project \"{P(@"Apps\ABV\AVS\Server")}\"", false, Page: "http://localhost:{port}/?name={nameq}&chair={key}",
                          Env: new() { ["ABV_PORT"] = "{port}", ["ABV_CHAIR_KEY"] = "{key}", ["ABV_ORGANISER"] = "{name}", ["ABV_MINUTES_DIR"] = @"{downloads}\MPAI ABV" }, Tailnet: 8444),
             // MMM Conference (TEC): not here - the conference component (Mpai.Mmm.Conference) creates and stops it; Program.cs shows its card
-            // A-User opens the door (PGM-AUA): the MMM server of the room with its door, the Host User (the A-User App) and the Visitor, and its page; the language model of Basic Knowledge first
-            "AUA" => new(null, null, "dotnet", $"run --project \"{P(@"AllApps\MMM\Server\Mpai.Mmm.Server.csproj")}\" -- http://127.0.0.1:{{port}} --door --llm llama3.2:3b", true, Page: "http://127.0.0.1:{port}/viewer/door.html?from=thalia",
-                         MasArgs: "--controller {controller}"),
             _ => null
         };
     }

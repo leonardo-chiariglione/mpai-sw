@@ -36,5 +36,27 @@
     "begrüßen",
     "grüße"
   ],
-  "DefaultGreeting": "Hallo."
+  "DefaultGreeting": "Hallo.",
+  "Replies": {
+    "Steps": {
+      "stand_outside": "hinausgehen, die Tür hinter mir schließen und mich davor stellen",
+      "ring_bell": "klingeln",
+      "wait_for_door": "warten, bis sich die Tür öffnet",
+      "tell_identity_if_asked": "sagen, wer ich bin, wenn ich gefragt werde",
+      "open_door": "die Tür öffnen",
+      "ask_who": "den Besucher fragen, wer er ist",
+      "report_visitor": "Ihnen sagen, wer es ist",
+      "greet_visitor": "zum Besucher „{greeting}“ sagen"
+    },
+    "Comma": ", ",
+    "And": " und ",
+    "Now": "Ich werde {0}.",
+    "When": "Wenn es klingelt, werde ich {0}.",
+    "EveryTime": "Jedes Mal, wenn es klingelt, werde ich {0}.",
+    "Question": "Soll ich?",
+    "Accepted": "In Ordnung.",
+    "Refused": "In Ordnung, ich tue es nicht.",
+    "AlreadySo": "Das ist schon so.",
+    "Cannot": "Das kann ich nicht: {0}."
+  }
 }

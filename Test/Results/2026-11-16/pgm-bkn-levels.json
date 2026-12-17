@@ -1,41 +1,15 @@
 {
   "Model": "mpai-014912763a85",
-  "Made": "2026-12-09 11:41",
+  "Made": "2026-12-17 01:30",
   "Runs": [
     {
       "Sentence": "go and open the doors",
       "LevelRequested": 0,
-      "RunSeconds": 12.5,
+      "RunSeconds": 17.4,
       "Invalid": [],
-      "Reply": "The doors are now open.",
-      "Words": [
-        {
-          "Word": "The",
-          "Start": 0,
-          "End": 0.245
-        },
-        {
-          "Word": "doors",
-          "Start": 0.245,
-          "End": 0.613
-        },
-        {
-          "Word": "are",
-          "Start": 0.613,
-          "End": 0.859
-        },
-        {
-          "Word": "now",
-          "Start": 0.859,
-          "End": 1.104
-        },
-        {
-          "Word": "open.",
-          "Start": 1.104,
-          "End": 1.533
-        }
-      ],
-      "SpeechSeconds": 1.53,
+      "Reply": "",
+      "Words": [],
+      "SpeechSeconds": 0.5,
       "FunctionsOutcome": {
         "LevelRequested": 0,
         "LevelProduced": 0,
@@ -45,225 +19,95 @@
       "Functions": [],
       "Plan": [],
       "FunctionStatus": [],
-      "ProcessActions": [],
-      "Actions": null,
+      "ProcessActions": [
+        "Property Change "
+      ],
+      "Actions": [
+        {
+          "Header": "MMM-ACT-V2.2",
+          "Action": "MM-Animate"
+        }
+      ],
       "Conformance": [],
       "FaceAnimation": null,
-      "BodyAnimation": null
+      "BodyAnimation": [
+        {
+          "Data": "MM-Animate: the Persona moves in the M-Instance"
+        }
+      ]
     },
     {
       "Sentence": "go and open the doors",
       "LevelRequested": 1,
-      "RunSeconds": 27.5,
+      "RunSeconds": 19.7,
       "Invalid": [],
-      "Reply": "The doors are now open.",
-      "Words": [
-        {
-          "Word": "The",
-          "Start": 0,
-          "End": 0.245
-        },
-        {
-          "Word": "doors",
-          "Start": 0.245,
-          "End": 0.613
-        },
-        {
-          "Word": "are",
-          "Start": 0.613,
-          "End": 0.859
-        },
-        {
-          "Word": "now",
-          "Start": 0.859,
-          "End": 1.104
-        },
-        {
-          "Word": "open.",
-          "Start": 1.104,
-          "End": 1.533
-        }
-      ],
-      "SpeechSeconds": 1.53,
+      "Reply": "",
+      "Words": [],
+      "SpeechSeconds": 0.5,
       "FunctionsOutcome": {
         "LevelRequested": 1,
         "LevelProduced": 1,
         "LevelDeclared": 2,
         "FunctionCount": 1
       },
-      "Functions": [
+      "Functions": [],
+      "Plan": [],
+      "FunctionStatus": [],
+      "ProcessActions": [
+        "Property Change "
+      ],
+      "Actions": [
         {
-          "FunctionID": "f1",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "doors"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required"
+          "Header": "MMM-ACT-V2.2",
+          "Action": "MM-Animate"
         }
       ],
-      "Plan": [
-        {
-          "FunctionID": "f1",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "doors"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required",
-          "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
-            "TowardsTarget": true,
-            "Amplitude": 0.72
-          },
-          "Times": {
-            "Start": 0,
-            "Peak": 0.122,
-            "End": 0.813
-          }
-        }
-      ],
-      "FunctionStatus": [
-        {
-          "FunctionID": "f1",
-          "Status": "Realised",
-          "Behaviour": "Point"
-        }
-      ],
-      "ProcessActions": [],
-      "Actions": null,
       "Conformance": [],
       "FaceAnimation": null,
       "BodyAnimation": [
         {
-          "Data": "Point RightHand 0.00-0.81 peak 0.12 amplitude 0.72 towards doors (Deictic f1)"
+          "Data": "MM-Animate: the Persona moves in the M-Instance"
         }
       ]
     },
     {
       "Sentence": "go and open the doors",
       "LevelRequested": 2,
-      "RunSeconds": 38,
+      "RunSeconds": 33.2,
       "Invalid": [],
-      "Reply": "The doors are now open.",
-      "Words": [
-        {
-          "Word": "The",
-          "Start": 0,
-          "End": 0.245
-        },
-        {
-          "Word": "doors",
-          "Start": 0.245,
-          "End": 0.613
-        },
-        {
-          "Word": "are",
-          "Start": 0.613,
-          "End": 0.859
-        },
-        {
-          "Word": "now",
-          "Start": 0.859,
-          "End": 1.104
-        },
-        {
-          "Word": "open.",
-          "Start": 1.104,
-          "End": 1.533
-        }
-      ],
-      "SpeechSeconds": 1.53,
+      "Reply": "",
+      "Words": [],
+      "SpeechSeconds": 0.5,
       "FunctionsOutcome": {
         "LevelRequested": 2,
         "LevelProduced": 2,
         "LevelDeclared": 2,
         "FunctionCount": 1
       },
-      "Functions": [
+      "Functions": [],
+      "Plan": [],
+      "FunctionStatus": [],
+      "ProcessActions": [
+        "Property Change "
+      ],
+      "Actions": [
         {
-          "FunctionID": "f1",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "doors"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required",
-          "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
-            "TowardsTarget": true
-          }
+          "Header": "MMM-ACT-V2.2",
+          "Action": "MM-Animate"
         }
       ],
-      "Plan": [
-        {
-          "FunctionID": "f1",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "doors"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required",
-          "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
-            "TowardsTarget": true,
-            "Amplitude": 0.72
-          },
-          "Times": {
-            "Start": 0,
-            "Peak": 0.122,
-            "End": 0.813
-          }
-        }
-      ],
-      "FunctionStatus": [
-        {
-          "FunctionID": "f1",
-          "Status": "Realised",
-          "Behaviour": "Point"
-        }
-      ],
-      "ProcessActions": [],
-      "Actions": null,
       "Conformance": [],
       "FaceAnimation": null,
       "BodyAnimation": [
         {
-          "Data": "Point RightHand 0.00-0.81 peak 0.12 amplitude 0.72 towards doors (Deictic f1)"
+          "Data": "MM-Animate: the Persona moves in the M-Instance"
         }
       ]
     },
     {
       "Sentence": "hello! who are you?",
       "LevelRequested": 0,
-      "RunSeconds": 53.8,
+      "RunSeconds": 37.9,
       "Invalid": [],
       "Reply": "I am your autonomous assistant in this metaverse building.",
       "Words": [
@@ -332,7 +176,7 @@
     {
       "Sentence": "hello! who are you?",
       "LevelRequested": 1,
-      "RunSeconds": 45.2,
+      "RunSeconds": 25,
       "Invalid": [],
       "Reply": "I am your assistant in this metaverse building.",
       "Words": [
@@ -443,7 +287,7 @@
     {
       "Sentence": "hello! who are you?",
       "LevelRequested": 2,
-      "RunSeconds": 11.8,
+      "RunSeconds": 24,
       "Invalid": [],
       "Reply": "I am your assistant in this metaverse building.",
       "Words": [
@@ -559,7 +403,7 @@
     {
       "Sentence": "is the lamp on the table?",
       "LevelRequested": 0,
-      "RunSeconds": 40.1,
+      "RunSeconds": 34.9,
       "Invalid": [],
       "Reply": "Yes, the lamp is on the table.",
       "Words": [
@@ -618,7 +462,7 @@
     {
       "Sentence": "is the lamp on the table?",
       "LevelRequested": 1,
-      "RunSeconds": 53.7,
+      "RunSeconds": 35.8,
       "Invalid": [],
       "Reply": "Yes, the lamp is on the table.",
       "Words": [
@@ -826,7 +670,7 @@
     {
       "Sentence": "is the lamp on the table?",
       "LevelRequested": 2,
-      "RunSeconds": 11.8,
+      "RunSeconds": 11.2,
       "Invalid": [],
       "Reply": "Yes, the lamp is on the table.",
       "Words": [
@@ -941,37 +785,11 @@
     {
       "Sentence": "close the window, it is cold",
       "LevelRequested": 0,
-      "RunSeconds": 7.3,
+      "RunSeconds": 14.1,
       "Invalid": [],
-      "Reply": "The window is now closed.",
-      "Words": [
-        {
-          "Word": "The",
-          "Start": 0,
-          "End": 0.247
-        },
-        {
-          "Word": "window",
-          "Start": 0.247,
-          "End": 0.679
-        },
-        {
-          "Word": "is",
-          "Start": 0.679,
-          "End": 0.864
-        },
-        {
-          "Word": "now",
-          "Start": 0.864,
-          "End": 1.111
-        },
-        {
-          "Word": "closed.",
-          "Start": 1.111,
-          "End": 1.667
-        }
-      ],
-      "SpeechSeconds": 1.67,
+      "Reply": "",
+      "Words": [],
+      "SpeechSeconds": 0.5,
       "FunctionsOutcome": {
         "LevelRequested": 0,
         "LevelProduced": 0,
@@ -981,7 +799,9 @@
       "Functions": [],
       "Plan": [],
       "FunctionStatus": [],
-      "ProcessActions": [],
+      "ProcessActions": [
+        "Property Change "
+      ],
       "Actions": null,
       "Conformance": [],
       "FaceAnimation": null,
@@ -990,216 +810,57 @@
     {
       "Sentence": "close the window, it is cold",
       "LevelRequested": 1,
-      "RunSeconds": 33.2,
+      "RunSeconds": 31.5,
       "Invalid": [],
-      "Reply": "The window is now closed.",
-      "Words": [
-        {
-          "Word": "The",
-          "Start": 0,
-          "End": 0.247
-        },
-        {
-          "Word": "window",
-          "Start": 0.247,
-          "End": 0.679
-        },
-        {
-          "Word": "is",
-          "Start": 0.679,
-          "End": 0.864
-        },
-        {
-          "Word": "now",
-          "Start": 0.864,
-          "End": 1.111
-        },
-        {
-          "Word": "closed.",
-          "Start": 1.111,
-          "End": 1.667
-        }
-      ],
-      "SpeechSeconds": 1.67,
+      "Reply": "",
+      "Words": [],
+      "SpeechSeconds": 0.5,
       "FunctionsOutcome": {
         "LevelRequested": 1,
         "LevelProduced": 1,
         "LevelDeclared": 2,
         "FunctionCount": 1
       },
-      "Functions": [
-        {
-          "FunctionID": "f1",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "window"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required"
-        }
+      "Functions": [],
+      "Plan": [],
+      "FunctionStatus": [],
+      "ProcessActions": [
+        "Property Change "
       ],
-      "Plan": [
-        {
-          "FunctionID": "f1",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "window"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required",
-          "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
-            "TowardsTarget": true,
-            "Amplitude": 0.72
-          },
-          "Times": {
-            "Start": 0,
-            "Peak": 0.124,
-            "End": 0.879
-          }
-        }
-      ],
-      "FunctionStatus": [
-        {
-          "FunctionID": "f1",
-          "Status": "Realised",
-          "Behaviour": "Point"
-        }
-      ],
-      "ProcessActions": [],
       "Actions": null,
       "Conformance": [],
       "FaceAnimation": null,
-      "BodyAnimation": [
-        {
-          "Data": "Point RightHand 0.00-0.88 peak 0.12 amplitude 0.72 towards window (Deictic f1)"
-        }
-      ]
+      "BodyAnimation": null
     },
     {
       "Sentence": "close the window, it is cold",
       "LevelRequested": 2,
-      "RunSeconds": 26,
+      "RunSeconds": 23.1,
       "Invalid": [],
-      "Reply": "The window is now closed.",
-      "Words": [
-        {
-          "Word": "The",
-          "Start": 0,
-          "End": 0.247
-        },
-        {
-          "Word": "window",
-          "Start": 0.247,
-          "End": 0.679
-        },
-        {
-          "Word": "is",
-          "Start": 0.679,
-          "End": 0.864
-        },
-        {
-          "Word": "now",
-          "Start": 0.864,
-          "End": 1.111
-        },
-        {
-          "Word": "closed.",
-          "Start": 1.111,
-          "End": 1.667
-        }
-      ],
-      "SpeechSeconds": 1.67,
+      "Reply": "",
+      "Words": [],
+      "SpeechSeconds": 0.5,
       "FunctionsOutcome": {
         "LevelRequested": 2,
         "LevelProduced": 2,
         "LevelDeclared": 2,
         "FunctionCount": 1
       },
-      "Functions": [
-        {
-          "FunctionID": "f1",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "window"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required",
-          "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
-            "TowardsTarget": true
-          }
-        }
+      "Functions": [],
+      "Plan": [],
+      "FunctionStatus": [],
+      "ProcessActions": [
+        "Property Change "
       ],
-      "Plan": [
-        {
-          "FunctionID": "f1",
-          "Function": "Deictic",
-          "Target": {
-            "Kind": "Item",
-            "ID": "window"
-          },
-          "Anchor": {
-            "Position": "During",
-            "FirstWord": 0,
-            "LastWord": 1
-          },
-          "Intensity": 0.6,
-          "Requirement": "Required",
-          "Behaviour": {
-            "Name": "Point",
-            "BodyPart": "RightHand",
-            "TowardsTarget": true,
-            "Amplitude": 0.72
-          },
-          "Times": {
-            "Start": 0,
-            "Peak": 0.124,
-            "End": 0.879
-          }
-        }
-      ],
-      "FunctionStatus": [
-        {
-          "FunctionID": "f1",
-          "Status": "Realised",
-          "Behaviour": "Point"
-        }
-      ],
-      "ProcessActions": [],
       "Actions": null,
       "Conformance": [],
       "FaceAnimation": null,
-      "BodyAnimation": [
-        {
-          "Data": "Point RightHand 0.00-0.88 peak 0.12 amplitude 0.72 towards window (Deictic f1)"
-        }
-      ]
+      "BodyAnimation": null
     },
     {
       "Sentence": "no, stop, wait a moment",
       "LevelRequested": 0,
-      "RunSeconds": 23,
+      "RunSeconds": 3.3,
       "Invalid": [],
       "Reply": "Okay, I\u0027ll wait.",
       "Words": [
@@ -1238,7 +899,7 @@
     {
       "Sentence": "no, stop, wait a moment",
       "LevelRequested": 1,
-      "RunSeconds": 6.8,
+      "RunSeconds": 9.5,
       "Invalid": [],
       "Reply": "Okay, let me think for a moment.",
       "Words": [
@@ -1342,7 +1003,7 @@
     {
       "Sentence": "no, stop, wait a moment",
       "LevelRequested": 2,
-      "RunSeconds": 8.7,
+      "RunSeconds": 9.4,
       "Invalid": [],
       "Reply": "Wait a moment, please.",
       "Words": [

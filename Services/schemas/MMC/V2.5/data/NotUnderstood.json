@@ -1,0 +1,23 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://services.mpai.community/schemas/MMC/V2.5/data/NotUnderstood.json",
+  "title":                "Not Understood V2.5",
+  "description":          "The answer of Translation or of Planning when an order cannot be taken further: Translation could not express the Goal of an order, Planning could not compose a Workflow for a Goal. It is for an order only: a sentence that is not an order is passed on as a Text Descriptors Object.",
+  "type":                 "object",
+  "additionalProperties": false,
+  "required":             [ "Header", "MInstance", "UEnvironment", "SessionID", "NotUnderstoodID", "NotUnderstoodTime", "From", "Reason" ],
+
+  "properties":           {
+
+    "Header":             { "type": "string", "const": "MMC-NUN-V2.5" },
+    "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
+    "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
+    "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },
+    "NotUnderstoodID":    { "type": "string" },
+    "NotUnderstoodTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "From":               { "type": "string", "enum": [ "Translation", "Planning" ], "description": "The AIM that could not take the order further." },
+    "GoalID":             { "type": "string", "description": "From Planning: identifier of the Goal for which no Workflow could be composed." },
+    "Sentence":           { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/TextDescriptorsObject.json", "description": "From Translation: the order, as it was given." },
+    "Reason":             { "type": "string", "description": "What was not understood, in words the H-User can be told." },
+
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

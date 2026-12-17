@@ -23,7 +23,7 @@
     {
       "Name": "ProcessActionResponse",
       "Direction": "Input",
-      "DataType": "MMM-PAC-V2.2",
+      "DataType": "MMM-PAC-V3.0",
       "IsOptional": true,
       "Technology": "Software",
       "Protocol": "",
@@ -230,7 +230,23 @@
     {
       "Name": "Workflow",
       "Direction": "Output",
-      "DataType": "PGM-WKF-V1.0",
+      "DataType": "MMC-WKF-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Rules",
+      "Direction": "Output",
+      "DataType": "MMM-RUL-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "Rights",
+      "Direction": "Output",
+      "DataType": "MMM-RGT-V3.0",
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
@@ -242,6 +258,116 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
+    },
+    {
+      "Name": "HarmonisationReport",
+      "Direction": "Input",
+      "DataType": "PGM-HRP-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "ExecReport",
+      "Direction": "Output",
+      "DataType": "MMC-EXR-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "PersonaProcessActionResponse",
+      "Direction": "Output",
+      "DataType": "MMM-PAC-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCTRLRequest",
+      "Direction": "Output",
+      "DataType": "PGM-UCT-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCTRLResponse",
+      "Direction": "Input",
+      "DataType": "PGM-UCT-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "AUCSTGRequest",
+      "Direction": "Output",
+      "DataType": "PGM-UCG-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCSTGResponse",
+      "Direction": "Input",
+      "DataType": "PGM-UCG-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "AUCRBARequest",
+      "Direction": "Output",
+      "DataType": "PGM-UCA-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCRBAResponse",
+      "Direction": "Input",
+      "DataType": "PGM-UCA-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "AUCEXERequest",
+      "Direction": "Output",
+      "DataType": "PGM-UCE-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCEXEResponse",
+      "Direction": "Input",
+      "DataType": "PGM-UCE-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "AUCHRMRequest",
+      "Direction": "Output",
+      "DataType": "PGM-UCH-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false
+    },
+    {
+      "Name": "AUCHRMResponse",
+      "Direction": "Input",
+      "DataType": "PGM-UCH-V1.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
     }
   ],
   "SubAIMs": [],

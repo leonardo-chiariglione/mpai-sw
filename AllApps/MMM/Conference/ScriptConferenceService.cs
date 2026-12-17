@@ -19,6 +19,7 @@ namespace Mpai.Mmm.Conference;
 //   - the Avatar-Based conference (kind abv): refused with a plain message.
 public sealed class ScriptConferenceOptions
 {
+    public Func<string, bool>? MayConvene { get; init; }           // may this email create a meeting? null: an Officer or the Manager (tests give their own)
     public required string Root { get; init; }                   // the repository (D:\AI)
     public required string DataFolder { get; init; }             // where each conference keeps its outcome file
     public int MaxConcurrent { get; init; } = 1;
@@ -59,6 +60,30 @@ public sealed partial class ScriptConferenceService(ScriptConferenceOptions opti
         catch { return false; }
     }
 
+    // Who is an Officer: the Account Level the world of the MMM keeps for the Account with this email (its state file); the Manager is the one named to the services (THL_MMM_MANAGER),
+    // otherwise the President of the registry, as Run-Meeting.ps1 takes it.
+    private bool MayConvene(string email)
+    {
+        bool Same(string? other) => string.Equals(other?.Trim(), email, StringComparison.OrdinalIgnoreCase);
+        var manager = Environment.GetEnvironmentVariable("THL_MMM_MANAGER");
+        try
+        {
+            if (string.IsNullOrWhiteSpace(manager) && JsonNode.Parse(File.ReadAllText(Path.Combine(options.Root, "AllApps", "MMM", "Registry", "people.json"))) is JsonArray people)
+                manager = people.OfType<JsonObject>().Where(p => (string?)p["Role"] == "President").Select(p => (string?)p["Email"]).FirstOrDefault(e => !string.IsNullOrWhiteSpace(e));
+        }
+        catch (Exception) { }
+        if (Same(manager)) return true;
+        try
+        {
+            var state = JsonNode.Parse(File.ReadAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MPAI", "MMM", "MI1-world", "state.json")))!;
+            var items = state["Items"] is JsonArray list ? list.Select(i => i) : ((JsonObject)state["Items"]!).Select(i => i.Value);
+            var humans = items.Select(i => i?["Body"] as JsonObject).Where(b => (string?)b?["Header"] == "MMM-ACC-V3.0" && Same((string?)b!["Email"])).Select(b => (string?)b!["HumanID"]).ToHashSet();
+            return ((JsonObject)state["Processes"]!).Any(p => (string?)p.Value?["Kind"] == "User" && humans.Contains((string?)p.Value?["HumanID"])
+                && (string?)state["AccountLevels"]?[(string?)p.Value?["ID"] ?? ""] is "Officer" or "Manager");
+        }
+        catch (Exception) { return false; }       // no world yet, or its state not readable: nobody but the Manager
+    }
+
     [GeneratedRegex(@"^[\w.+-]+@[\w.-]+\.\w+$")] private static partial Regex EmailRx();
 
     // no control characters and no quotes in what goes on the script's command line (it goes as one argument each, never through a shell)
@@ -73,6 +98,9 @@ public sealed partial class ScriptConferenceService(ScriptConferenceOptions opti
         if (r.Secretary is not ("spoken" or "written")) return new(false, "", $"Unknown Secretary: {r.Secretary}.", 400);
         if (r.Mail is not ("send" or "file" or "none")) return new(false, "", $"Unknown mail policy: {r.Mail}.", 400);
         if (r.Hours is { } hh && !(hh is > 0 and <= 24)) return new(false, "", "How long: between 0.5 and 24 hours.", 400);
+
+        // ONLY AN OFFICER CREATES A MEETING (2026-12-10, the user): or the MMM Manager
+        if (!(options.MayConvene ?? MayConvene)(r.ChairEmail.Trim())) return new(false, "", "Only an MPAI Officer may create a meeting.", 403);
 
         string id;
         Record rec;

@@ -16,7 +16,8 @@
     "ShowConsoleData":         { "type": "array", "items": { "type": "object", "additionalProperties": false, "properties": {
 
       "MetaverseObject":       { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/MetaverseObject.json" },
-
+      
+      "ShowControl":           { "type": "string", "enum": [ "Go", "Hold", "Skip", "Back" ] },
       "Rigging":               { "type": "object", "additionalProperties": false, "properties": {
         "ManufacturerID":      { "type": "string" },
         "OperationID":         { "type": "string" },

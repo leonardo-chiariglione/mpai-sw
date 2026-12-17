@@ -43,7 +43,8 @@ public sealed class BknAim : PgmAim
         _model = model; _persona = persona;
         _request = In(Auc.Bkn); _prompt = In("PGM-PCP-V1.0"); _prcIn = In("PGM-KPR-V1.0"); _dacIn = In("PGM-KDA-V1.0"); _usrIn = In("PGM-KUS-V1.0"); _palIn = In("PGM-KPA-V1.0");
         _plnIn = In("PGM-KPL-V1.0"); _plnOut = Out("PGM-KPL-V1.0");
-        _final = Out("PGM-FRS-V1.0"); _response = Out(Auc.Bkn); _prcOut = Out("PGM-KPR-V1.0"); _dacOut = Out("PGM-KDA-V1.0"); _usrOut = Out("PGM-KUS-V1.0"); _palOut = Out("PGM-KPA-V1.0");
+        _final = Out("PGM-FRS-V1.0"); Out("MMM-ACT-V3.0"); Out("MMM-PAC-V3.0");   // its own Actions and Process Actions, for the Harmoniser (nothing is sent yet)
+        _response = Out(Auc.Bkn); _prcOut = Out("PGM-KPR-V1.0"); _dacOut = Out("PGM-KDA-V1.0"); _usrOut = Out("PGM-KUS-V1.0"); _palOut = Out("PGM-KPA-V1.0");
     }
 
     public override async Task<Message> ProcessAsync(Message message)
@@ -97,10 +98,11 @@ public sealed class BknAim : PgmAim
                 .FirstOrDefault(c => c?.StartsWith("Workflow: ", StringComparison.Ordinal) == true) is { } what && _order is { } order)
         {
             _pendingRequest = null;
+            // in the language of the order (N-86, 2026-12-13); the reason Planning gives is in English (its knowledge is)
             var words = what == AucAim.WorkflowReady ? OrderGoal.ReadBack(order)
-                      : what == AucAim.WorkflowAccepted ? "All right."
-                      : what == AucAim.WorkflowRefused ? "All right, I will not."
-                      : "I cannot do that: " + what[AucAim.WorkflowNone.Length..] + ".";
+                      : what == AucAim.WorkflowAccepted ? OrderGoal.Reply(order, "Accepted")
+                      : what == AucAim.WorkflowRefused ? OrderGoal.Reply(order, "Refused")
+                      : OrderGoal.Reply(order, "Cannot", what[AucAim.WorkflowNone.Length..]);
             outputs.AddRange(Spoken(about, words));
             return Give(message, outputs);
         }

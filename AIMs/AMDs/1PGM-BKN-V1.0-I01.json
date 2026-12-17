@@ -129,8 +129,25 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
-    }
-  ],
+    },
+    {
+      "Name": "Actions",
+      "Direction": "Output",
+      "DataType": "MMM-ACT-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    },
+    {
+      "Name": "ProcessActions",
+      "Direction": "Output",
+      "DataType": "MMM-PAC-V3.0",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    }],
   "SubAIMs": [],
   "Topology": [],
   "Implementations": [

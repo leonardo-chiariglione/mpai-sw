@@ -79,9 +79,21 @@
       "Protocol": "",
       "IsRemote": false
     },
-    {"Name": "DomainState", "Direction": "Input", "DataType": "PGM-STT-V1.0", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "DomainState", "Direction": "Input", "DataType": "MMC-STT-V2.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
     {"Name": "DomainGeometry", "Direction": "Input", "DataType": "OSD-LOC-V1.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
-    {"Name": "DomainKnowledge", "Direction": "Input", "DataType": "MMC-DKN-V2.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false}
+    {"Name": "DomainKnowledge", "Direction": "Input", "DataType": "MMC-DKN-V2.5", "PortNumber": 1, "IsOptional": true, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "RequestFromTranslation", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    {"Name": "RequestFromPlanning", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    {"Name": "RequestFromStateGeneration", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "PortNumber": 3, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    {"Name": "RequestFromReadbackAndAcceptance", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "PortNumber": 4, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    {"Name": "RequestFromExecution", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "PortNumber": 5, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    {"Name": "OntologyResponse", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "PortNumber": 6, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+    {"Name": "ResponseToTranslation", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "ResponseToPlanning", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "ResponseToStateGeneration", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "PortNumber": 3, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "ResponseToReadbackAndAcceptance", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "PortNumber": 4, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "ResponseToExecution", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "PortNumber": 5, "Technology": "Software", "Protocol": "", "IsRemote": false},
+    {"Name": "OntologyRequest", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "PortNumber": 6, "Technology": "Software", "Protocol": "", "IsRemote": false}
   ],
   "SubAIMs": [],
   "Topology": [],

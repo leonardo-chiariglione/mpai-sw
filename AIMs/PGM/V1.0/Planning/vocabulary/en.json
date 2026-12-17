@@ -62,5 +62,28 @@
     "greets",
     "greeting"
   ],
-  "DefaultGreeting": "Hello."
+  "DefaultGreeting": "Hello.",
+  "Replies": {
+    "Note": "What the A-User says about an order, in the language of the order. {0} is filled in; {greeting} is the greeting's own words.",
+    "Steps": {
+      "stand_outside": "go out, close the door behind me and stand in front of it",
+      "ring_bell": "ring the bell",
+      "wait_for_door": "wait for the door to open",
+      "tell_identity_if_asked": "say who I am if I am asked",
+      "open_door": "open the door",
+      "ask_who": "ask the visitor who it is",
+      "report_visitor": "tell you who it is",
+      "greet_visitor": "say \"{greeting}\" to the visitor"
+    },
+    "Comma": ", ",
+    "And": " and ",
+    "Now": "I will {0}.",
+    "When": "When the bell rings, I will {0}.",
+    "EveryTime": "Every time the bell rings, I will {0}.",
+    "Question": "Shall I?",
+    "Accepted": "All right.",
+    "Refused": "All right, I will not.",
+    "AlreadySo": "It is already so.",
+    "Cannot": "I cannot do that: {0}."
+  }
 }

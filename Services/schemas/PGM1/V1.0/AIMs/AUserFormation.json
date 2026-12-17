@@ -14,6 +14,8 @@
                       {"Name": "AUserState",     "Direction": "Input",  "DataType": "MMC-EST-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "AvatarID",       "Direction": "Input",  "DataType": "OSD-IID-V1.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "Action",         "Direction": "Input",  "DataType": "MMM-ACT-V2.2", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "NotUnderstood", "Direction": "Input",  "DataType": "MMC-NUN-V2.5", "PortNumber": 1, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "NotUnderstoodByPlanning", "Direction": "Input",  "DataType": "MMC-NUN-V2.5", "PortNumber": 2, "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
                       {"Name": "PortableAvatar", "Direction": "Output", "DataType": "PAF-PAV-V1.6", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "AUCAUFResponse", "Direction": "Output", "DataType": "PGM-UCF-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "ProcessActions", "Direction": "Output", "DataType": "MMM-PAT-V2.2", "Technology": "Software", "Protocol": "", "IsRemote": false}],

@@ -17,7 +17,7 @@ internal sealed class PgmRig
 
     public static readonly string[] SliceAims =
     [
-        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1PGM-PLN-V1.0-I01", Pdx
+        "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1MMC-TRL-V2.5-I01", "1MMC-PLN-V2.5-I01", "1PGM-STG-V1.0-I01", "1MMC-RBA-V2.5-I01", "1PGM-EXE-V1.0-I01", "1PGM-HRM-V1.0-I01", Pdx
     ];
 
     // ---- the schemas, by Header -----------------------------------------------------------------------------------------------------------------
@@ -69,24 +69,26 @@ internal sealed class PgmRig
     // Outputs the Topology does not connect to anything (the Ports PAF-PDX declares that the A-User Module leaves unconnected): given and not delivered.
     public List<(string Aim, string DataType)> Unconnected { get; } = new();
 
-    private readonly List<(string OutAim, string DataType, string InAim)> _topology = new();
+    private readonly List<(string OutAim, string DataType, string InAim, int? OutPort, int? InPort)> _topology = new();
 
     public PgmRig(ILanguageModel model, ISpeechRecogniser? recogniser = null, IReadOnlyDictionary<string, string>? settings = null)
     {
         Store = new AmdStore(Repository.Amds);
         Store.Scan();
         var provider = new PgmProvider(Store, model, recogniser);
+        var uda = new Mpai.Providers.UdaMmcProvider(Store, model);
         settings ??= new Dictionary<string, string>();
         // PGM_ORDERS_PLAN=1: the orders go through Planning (Bkn.Orders=Plan), to try the door App on the path of the MMM A-User.
         if (Environment.GetEnvironmentVariable("PGM_ORDERS_PLAN") == "1") settings = new Dictionary<string, string>(settings) { [BknAim.OrdersSetting] = BknAim.PlanOrders };
         foreach (var aim in SliceAims)
         {
             Readers[aim] = AimPortReader.Load(Store, aim);
-            Aims[aim] = aim == Pdx ? new Mpai.Paf.Pdx.PdxAimProcessor(aim, Readers[aim]) : provider.Make(aim, settings);
+            Aims[aim] = aim == Pdx ? new Mpai.Paf.Pdx.PdxAimProcessor(aim, Readers[aim])
+                : uda.CanCreate(aim) ? uda.Create(aim, settings, null) : provider.Make(aim, settings);
         }
         var amd = JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Amds, Module + ".json")))!;
         foreach (var t in amd["Topology"]!.AsArray())
-            _topology.Add(((string)t!["Output"]!["AIMInstID"]!, (string)t["Output"]!["DataType"]!, (string)t["Input"]!["AIMInstID"]!));
+            _topology.Add(((string)t!["Output"]!["AIMInstID"]!, (string)t["Output"]!["DataType"]!, (string)t["Input"]!["AIMInstID"]!, (int?)t["Output"]!["PortNumber"], (int?)t["Input"]!["PortNumber"]));
     }
 
     // ---- the router -----------------------------------------------------------------------------------------------------------------------------
@@ -98,10 +100,11 @@ internal sealed class PgmRig
     private static string TypeOf(string key) => key[..key.IndexOf('#')];
 
     // A Message at the boundary of the Module, for the AIM the Topology connects that Data Type to.
-    public void Write(string dataType, JsonNode data)
+    // portNumber: the Port of the Module's boundary, when there are several of one Data Type (the text of an order is TDO 1, the answer to its read-back TDO 2).
+    public void Write(string dataType, JsonNode data, int? portNumber = null)
     {
-        foreach (var t in _topology.Where(t => t.OutAim == "" && t.DataType == dataType))
-            Deliver(t.InAim, Readers[t.InAim].Input(dataType), data.ToJsonString());
+        foreach (var t in _topology.Where(t => t.OutAim == "" && t.DataType == dataType && (portNumber is null || t.OutPort == portNumber)))
+            Deliver(t.InAim, Readers[t.InAim].Input(dataType, t.InPort ?? 1), data.ToJsonString());
     }
 
     // The latest Data of each Data Type delivered to an AIM (for a report).
@@ -126,7 +129,7 @@ internal sealed class PgmRig
             {
                 var rq = (JsonObject)_unanswered.Dequeue().DeepClone();
                 rq["PAStatus"] = new JsonArray(new JsonObject { ["Ack"] = "Ack" });
-                Write("MMM-PAC-V2.2", rq);
+                Write("MMM-PAC-V3.0", rq);
                 continue;
             }
             if (++Firings > maxFirings) throw new InvalidOperationException("The slice does not settle: " + Firings + " firings.");
@@ -142,8 +145,8 @@ internal sealed class PgmRig
                 if (destinations.Count == 0) { Unconnected.Add((aim, type)); continue; }
                 foreach (var d in destinations)
                 {
-                    if (d.InAim == "") { Boundary.Add((type, node)); if (type == "MMM-PAC-V2.2" && node is JsonObject pac) _unanswered.Enqueue(pac); }
-                    else Deliver(d.InAim, Readers[d.InAim].Input(type), outJson);
+                    if (d.InAim == "") { Boundary.Add((type, node)); if (type == "MMM-PAC-V3.0" && node is JsonObject pac) _unanswered.Enqueue(pac); }
+                    else Deliver(d.InAim, Readers[d.InAim].Input(type, d.InPort ?? 1), outJson);
                 }
             }
         }

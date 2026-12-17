@@ -78,8 +78,16 @@
       "Technology": "Software",
       "Protocol": "",
       "IsRemote": false
-    }
-  ],
+    },
+    {
+      "Name": "NotAnOrder",
+      "Direction": "Input",
+      "DataType": "MMC-TDO-V2.5",
+      "Technology": "Software",
+      "Protocol": "",
+      "IsRemote": false,
+      "IsOptional": true
+    }],
   "SubAIMs": [],
   "Topology": [],
   "Implementations": [

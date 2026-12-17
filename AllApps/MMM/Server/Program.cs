@@ -354,6 +354,7 @@ if (!args.Contains("--no-summary")) { meeting.Summarise = summary.SummariseAsync
 // What the Secretary understands when a participant speaks to it: the JSON Interface of the Voice Command Interface, with the Application Context of the Secretary (the language model is loaded at the first request).
 using var secretaryUnderstands = new SecretaryInterpreter(repo, llm);
 if (!args.Contains("--no-summary")) meeting.Interpret = secretaryUnderstands.InterpretAsync;
+meeting.SecretaryOnCreation = args.Contains("--world");      // in the world of Thalia the Secretary comes when a meeting is created: the convener's A-User (2026-12-17)
 await meeting.StartAsync();
 // CreateMeeting (2026-12-10): the Process an Officer or the MMM Chair calls to create a meeting in this world.
 // the invitations go from the mailbox of MPAI as a Service (mail.json, Set-Mail.ps1), when this machine has one

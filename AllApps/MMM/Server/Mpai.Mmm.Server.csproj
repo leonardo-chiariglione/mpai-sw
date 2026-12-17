@@ -35,6 +35,7 @@
     <!-- the Controller API over MPAI-MAS: the door App with the A-User Module on an instance of MPAI as a Service (- -controller, 2026-11-26) -->
     <ProjectReference Include="..\..\..\AIF\UserAgent\Remote\Mpai.Mas.Client.csproj" />
     <ProjectReference Include="..\..\..\AIMs\PGM\V1.0\Mpai.Pgm.csproj" />
+    <ProjectReference Include="..\..\..\AIMs\Providers\Mpai.Providers.csproj" />      <!-- UdaMmcProvider: Translation, Planning, Read-back & Acceptance of the A-User Module (2026-12-17) -->
     <ProjectReference Include="..\..\..\AIMs\PAF\V1.6\PDX\Mpai.Paf.Pdx.csproj" />
     <!-- The workflow interpreter of the User Agent: the door App runs Apps/PGM/AUA/PGM-AUA.orch (N-80, 2026-12-07) -->
     <ProjectReference Include="..\..\..\AIF\UserAgent\Ua\Mpai.Ua.csproj" />

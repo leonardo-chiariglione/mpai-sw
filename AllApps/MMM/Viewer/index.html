@@ -1422,6 +1422,8 @@ function deskPanel() {
       if (e.data?.type === 'mmm-meeting-form') {
         const text = e.data.given ? await askCreateMeeting(JSON.stringify({ ...e.data.given, User: client.hName || client.name })) : 'The meeting was not created.';
         tellThalia({ type: 'mmm-answer', text: 'CreateMeeting: ' + text }); deskShows('CreateMeeting', text);
+        // A NEW MEETING HAS ITS SECRETARY (2026-12-17): the seat this page was given before - the world may hold an earlier meeting - did not name her; the seat is asked again, and tells who she is
+        if (/ is created/.test(text) && client.seatInfo) askSeat().then(seat => { if (seat) client.seatInfo = { ...client.seatInfo, ...seat }; }).catch(() => { });
       }
       if (e.data?.type === 'mmm-command') handle(String(e.data.text ?? '').trim());
       if (e.data?.type === 'mmm-medium') { thaliaAloud = e.data.voice === true; if (thaliaAloud) listenInPane(); else ear?.close(); }
@@ -1440,7 +1442,9 @@ async function createMeeting(who) {
   if (!inThalia) return { ok: false, text: `${who}: the form of the meeting is in Thalia: ask it from there.` };
   const answer = await askCreateMeeting('ask');
   if (answer !== 'form') return { ok: false, text: `${who}: ${answer}` };
-  tellThalia({ type: 'mmm-start-meeting' });
+  // the form asks who the Secretary is, one of this person's A-Users (2026-12-17)
+  const mine = await fetch('me', { headers: { Authorization: 'Bearer ' + client.token }, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  tellThalia({ type: 'mmm-start-meeting', aUsers: (mine?.AUsers ?? []).map(a => ({ User: a.User, Name: a.Name })) });
   return { ok: true, text: `${who}: CreateMeeting asks for the title, the guests and the duration.` };
 }
 // WHERE IS IT? (2026-12-10, the user: "you should not teach them what is Atrium, you should teach them to consult spatial information"). No place is named in this program: what was said is
@@ -1668,6 +1672,8 @@ async function peteStep(step) {
   }
 }
 // WHAT THE DESK UNDERSTANDS: { ok, text } - text is what it says back.
+// WHO THE SECRETARY IS: the room's own, or the A-User the convener chose (the seat tells it: secretary=<User>)
+const secTo = () => client?.seatInfo?.secretary || 'Secretary';
 function toSecretary(text) {
   if (!client.askSecretary) return { ok: false, text: 'The Secretary is in the meeting room: take a seat in a meeting to speak to her.' };
   return client.askSecretary(text);
@@ -1736,13 +1742,18 @@ async function deskUnderstand(said) {
       aUserPanel(a).setMode(mode);
       return { ok: true, text: mode === 'text' ? `${a.Name} answers you in writing.` : `${a.Name} answers you aloud.` };
     }
-    // everything else is for the A-User itself: what happens is its doing
-    deskTo = a.User; aUserPanel(a);
-    const sent = await fetch('auser/command?a=' + encodeURIComponent(a.User), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: m[2] }).catch(() => null);
-    // THE WORLD SAYS IF IT DID NOT TAKE THE ORDER (2026-12-16: "Leo is working on it" stayed on the screen for an A-User that was not in the world)
-    if (!sent?.ok) return { ok: false, text: `${a.Name} did not take the order: ${a.Location ? 'the world did not answer.' : `${a.Name} is not in the world yet.`}` };
-    return { ok: true, text: `${a.Name} is working on it...` };       // until the A-User's answer, which then takes its place
+    // the Secretary of the meeting I am in, called by her name: her meeting requests first (the Secretary answers; if it is none, the words come back to her as A-User)
+    if (client.askSecretaryByName && a.User === secTo()) { const r = client.askSecretaryByName(m[2], a); if (r) return r; }
+    return toAUser(a, m[2]);
   }
+}
+// everything else is for the A-User itself: what happens is its doing
+async function toAUser(a, text) {
+  deskTo = a.User; aUserPanel(a);
+  const sent = await fetch('auser/command?a=' + encodeURIComponent(a.User), { method: 'POST', headers: { Authorization: 'Bearer ' + client.token }, body: text }).catch(() => null);
+  // THE WORLD SAYS IF IT DID NOT TAKE THE ORDER (2026-12-16: "Leo is working on it" stayed on the screen for an A-User that was not in the world)
+  if (!sent?.ok) return { ok: false, text: `${a.Name} did not take the order: ${a.Location ? 'the world did not answer.' : `${a.Name} is not in the world yet.`}` };
+  return { ok: true, text: `${a.Name} is working on it...` };       // until the A-User's answer, which then takes its place
 }
 // LINKING A DEVICE TO THE ACCOUNT (2026-11-26). Thalia - or another program acting for the person - asked to be linked and shows a code; opened with ?link=<request>, after the person
 // entered with its password, this panel shows the device and the code: approved, the device is given a key of its own and enters as the person without the password. The panel
@@ -2415,9 +2426,9 @@ function offerMic() {
   document.getElementById('bar').appendChild(b);
 }
 async function microphone() {
-  const tone = new URLSearchParams(location.search).get('mic') === 'tone';   // &mic=tone: a test tone in bursts instead of a microphone (for trying the room without people)
+  const micParam = new URLSearchParams(location.search).get('mic'), tone = micParam === 'tone';   // &mic=tone: a test tone in bursts instead of a microphone (for trying the room without people); &mic=<label>: the microphone Thalia chose (2026-12-17: it was not used)
   let mic;
-  try { mic = await MpaiUnits.microphone.stream({ blockSize: 1024, sampleRate: 16000, tone, onNotice: t => { client.say['Microphone Unit'] = t; } }); }   // the Microphone Unit: it stays open, can be muted, opens again by itself
+  try { mic = await MpaiUnits.microphone.stream({ blockSize: 1024, sampleRate: 16000, tone, deviceLabel: tone ? undefined : micParam || undefined, onNotice: t => { client.say['Microphone Unit'] = t; } }); }   // the Microphone Unit: it stays open, can be muted, opens again by itself
   catch (e) { client.status += ' (no microphone)'; return; }
   const micBtn = document.createElement('button'); micBtn.id = 'micBtn'; micBtn.textContent = 'Mic: on';   // the User can switch its microphone off and on: muted, nothing is captured or sent
   Object.assign(micBtn.style, { order: 4, background: 'var(--panel)', color: 'inherit', border: '1px solid #5a8', borderRadius: '8px', padding: '0 14px', fontSize: '14px', lineHeight: '1.15', cursor: 'pointer' });
@@ -2585,7 +2596,7 @@ function startSummary() {
   async function request() {
     sum.busy = true;
     const id = `Summary-${client.name}-${Date.now()}`;
-    await sendTo('Secretary', id, `summary;lang=${lang.value};mode=${form.value}`);
+    await sendTo(secTo(), id, `summary;lang=${lang.value};mode=${form.value}`);
     let answer = null;
     for (let i = 0; i < 600 && !answer; i++) { await wait(500); answer = await readMessage('Summary-for-' + id); }
     sum.busy = false;
@@ -2597,7 +2608,7 @@ function startSummary() {
   document.getElementById('summaryClose').onclick = () => hide();
   document.getElementById('summaryUpdate').onclick = () => { if (!sum.busy) { stopSpeech(); request(); } };
   // THE SUMMARY IS FOR THE PARTICIPANTS: the Secretary is told the language chosen here, and when any participant asks for a summary this one is sent it too, written, in that language (Summary-Latest-<User>).
-  lang.onchange = () => sendTo('Secretary', `Pref-${client.name}-${Date.now()}`, `pref;lang=${lang.value}`);
+  lang.onchange = () => sendTo(secTo(), `Pref-${client.name}-${Date.now()}`, `pref;lang=${lang.value}`);
   let lastVersion = null;
   setInterval(async () => {
     if (sum.busy) return;
@@ -2937,18 +2948,26 @@ function startSecretary() {
   const written = () => client.seatInfo?.speech === '0';
   const box = document.getElementById('secText');
   ['keydown', 'keyup', 'keypress'].forEach(k => box.addEventListener(k, e => e.stopPropagation()));      // typing does not walk the Persona
-  box.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const t = box.value.trim(); if (!t) return; box.value = ''; if (!secretaryOn) { client.say['Secretary'] = 'The Secretary is off.'; return; } sendTo('Secretary', `Ask-${client.name}-${Date.now()}`, 'ask:' + t); client.say['Secretary'] = 'Sent to the Secretary: ' + t; });
+  box.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const t = box.value.trim(); if (!t) return; box.value = ''; if (!secretaryOn) { client.say['Secretary'] = 'The Secretary is off.'; return; } sendTo(secTo(), `Ask-${client.name}-${Date.now()}`, 'ask:' + t); client.say['Secretary'] = 'Sent to the Secretary: ' + t; });
   const set = on => { open = on; client.dialogue = on && !written(); document.getElementById('secHelp').hidden = !on; document.getElementById('secHead').textContent = written() ? 'Write to the Secretary' : 'Say (or write) to the Secretary'; if (on) setTimeout(() => box.focus(), 0); b.style.borderColor = on ? '#f2c94c' : '#5a8'; b.style.background = on ? '#4a4020' : 'var(--panel)'; if (!on) client.say['Secretary'] = 'Back to the meeting.'; else client.say['Secretary'] = written() ? 'Write your request in the box: the room still hears you.' : 'The Secretary listens: what you say is not heard by the room.'; };
   swSet(true); client.say['Secretary'] = '';
   // FROM THE COMMANDS WINDOW (Thalia's My Command, or the desk): "Secretary, ..." is what the participant writes in the box of the panel; her answer is shown in The Response by say() below.
+  // BY HER NAME, ANNA (2026-12-17, the user): the same A-User, called by her name; the requests of the meeting are done by her as Secretary, anything else she takes as the person's A-User
+  client.askSecretaryByName = (t, a) => {
+    if (!secretaryOn) return null;
+    client.passOn = { text: t, a };
+    sendTo(secTo(), `Ask-${client.name}-${Date.now()}`, 'askn:' + t.replace(/\b(mike|mic)\b/gi, 'microphone'));
+    return { ok: true, text: `${a.Name}: ...` };
+  };
   client.askSecretary = t => {
     if (!secretaryOn) return { ok: false, text: 'The Secretary is off.' };
     // "mike" and "mic" are the microphone (2026-12-17: "mute my mike" was not understood)
-    sendTo('Secretary', `Ask-${client.name}-${Date.now()}`, 'ask:' + t.replace(/\b(mike|mic)\b/gi, 'microphone'));
+    sendTo(secTo(), `Ask-${client.name}-${Date.now()}`, 'ask:' + t.replace(/\b(mike|mic)\b/gi, 'microphone'));
     return { ok: true, text: 'Secretary: ...' };
   };
   b.onclick = () => { if (!secretaryOn) { client.say['Secretary'] = 'The Secretary is off: press Secretary: off to switch her on.'; return; } set(!open); };
   const say = reply => {
+    if (reply.Pass) { const p = client.passOn; client.passOn = null; if (p) toAUser(p.a, p.text).then(r => deskShows('', r.text, r.ok ? '#9fd28c' : '#f8b')); return; }
     if (reply.Written && reply.Say) { deskLines = deskLines.filter(l => l.line !== 'Secretary: ...'); deskShows('Secretary', reply.Say); }      // in The Response, with its source (2026-12-12); her answer takes the place of the dots
     if (reply.Speech && (!inThalia || thaliaAloud)) {      // in Thalia with Text chosen she is written only, as the A-Users are
       if (speaking) { try { speaking.onended = null; speaking.stop(); } catch { } }

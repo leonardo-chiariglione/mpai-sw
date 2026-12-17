@@ -1,0 +1,28 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://services.mpai.community/schemas/MMC/V2.5/data/OntologyQuery.json",
+  "title":                "Ontology Query V2.5",
+  "description":          "The Data Type exchanged between an AIM that draws upon the Ontology and the Ontology. It has two modes, told apart by Mode: Request (RQ), sent by the AIM, that asks about a part of the Ontology; and Response (RS), sent by the Ontology, that gives what it holds. Every Request is answered by a Response.",
+  "type":                 "object",
+  "additionalProperties": false,
+  "required":             [ "Header", "Mode", "MInstance", "UEnvironment", "SessionID", "OntologyQueryID", "OntologyQueryTime", "Part" ],
+
+  "properties":           {
+
+    "Header":             { "type": "string", "const": "MMC-ONQ-V2.5" },
+    "Mode":               { "type": "string", "enum": [ "RQ", "RS" ], "description": "RQ: Request (AIM to Ontology). RS: Response (Ontology to AIM)." },
+    "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
+    "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
+    "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },
+    "OntologyQueryID":    { "type": "string", "description": "Identifier of this Request or Response." },
+    "OntologyQueryTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "RequestID":          { "type": "string", "description": "Response only. ID of the Request this Response answers." },
+    "Part":               { "type": "string", "enum": [ "ActionsAndProcessActions", "ItemsAndSpace", "BehaviourOfOthers", "Communication" ], "description": "The part of the Ontology the Request is about." },
+    "Query":              { "type": "string", "description": "Request only. What is asked about: a term, an Action, a Process Action, an Item or a place." },
+
+    "Found":              { "type": "boolean", "description": "Response only. Whether the Ontology holds what was asked about." },
+    "Entries":            { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "Term" ], "properties": {
+      "Term":             { "type": "string" },
+      "Meaning":          { "type": "string", "description": "What the term means in this part of the Ontology: for an Action or a Process Action, what it needs and changes." } } }, "description": "Response only. What the Ontology holds about the Query." },
+
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

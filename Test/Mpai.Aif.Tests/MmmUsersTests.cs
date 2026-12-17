@@ -104,7 +104,7 @@ public class MmmUsersTests
     }
 
     // THE ROLE AT THE FIRST ENTRY, OFFICER BY REQUEST, NEVER (2026-11-27). Thalia opens an Account with all four of first name, last name, organisation and email, and no Account
-    // Level; the person chooses it at its first entry, once. An Officer request goes to the MMM Manager, who answers it in the Manager Console; the person is told once. Never to
+    // Level; the person chooses it at its first entry, once. An Officer request goes to the MMM Chair, who answers it in the Chair Console; the person is told once. Never to
     // an A-User is kept, also over a restart.
     [Fact]
     public async Task TheRoleIsChosenAtTheFirstEntryAndAnOfficerRequestIsAnsweredByTheManager()
@@ -132,7 +132,7 @@ public class MmmUsersTests
             m.RequestOfficer("Olga-human");
             Assert.Equal("Pending", (string?)m.InfoOf("Olga")!["OfficerRequest"]?["Status"]);
 
-            // the Manager Console: only the Manager sees the requests and answers them
+            // the Chair Console: only the Manager sees the requests and answers them
             var boss = await Register(http, "Boss-human", Profile("Boss-human", "Boss", Account("Boss", "Capo")));
             Assert.True(m.IsManager("Boss"));
             HttpRequestMessage As(HttpMethod method, string url, string token) { var r = new HttpRequestMessage(method, url); r.Headers.Authorization = new("Bearer", token); return r; }

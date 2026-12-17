@@ -1,0 +1,46 @@
+{ "Identifier":       {"ImplementerID": "/* String assigned by IIDRA */", "ImplementationID": "/* String assigned by Implementer */", "AIMCode": "/* The AIM Instance ID of the L3 (its AIMInstID), given by the concatenation of the two strings ImplementerID and ImplementationID, in this order, with no space and no character between them. */"},
+  "Header":           "AIF-AMM-V3.0",
+  "AIMType":          "MMC-RBA-V2.5",
+
+  "APIProfile":       "Basic",
+  "Description":      "Read-back & Acceptance",
+
+  "InternalTypes":   [ ],
+
+  "ExternalPorts":   [{"Name": "Workflow", "Direction": "Input", "DataType": "MMC-WKF-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Answer", "Direction": "Input", "DataType": "MMC-TDO-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "OntologyResponse", "Direction": "Input", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "AcceptedWorkflow", "Direction": "Output", "DataType": "MMC-WKF-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Action", "Direction": "Output", "DataType": "MMM-ACT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Words", "Direction": "Output", "DataType": "PGM-FRS-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "OntologyRequest", "Direction": "Output", "DataType": "MMC-ONQ-V2.5", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "AUCRBARequest", "Direction": "Input", "DataType": "PGM-UCA-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "AUCRBAResponse", "Direction": "Output", "DataType": "PGM-UCA-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+
+  "SubAIMs":         [ ],
+
+  "Topology":        [ ],
+
+  "AIMLicence":       "/* AIM Licence offered by the Implementer (AIF-LIC-V3.0): Grant, Term, Updates, Payment, TermsURI - or omit it if the AIM needs no AIM Licence */",
+
+  "Implementations": [{ "ImplementationURI":"/* absolute URI locating the Implementation */",
+                        "BinaryName":       "/* provided by implementer */",
+                        "Architecture":     "/* x86-64 | ARM64 */",
+                        "MASPort":          443,
+                        "Firewall":         [{ "Protocol": "TCP | UDP", "Version": "IPV4 | IPV6", "Direction": "Ingress | Egress | Both", "Range": "9990[-9999]", "Source": "0.0.0.0/0" }],
+                        "OperatingSystem":  "/* Windows | Linux | MacOS */",
+                        "Version":          "/* implementer version */",
+                        "Source":           "/* AIMStorage | MPAIStore */",
+                        "Destination":      "/* provided by implementer */" }],
+
+  "ResourcePolicies":[{"Name": "Memory",               "Minimum": "/* GB */",             "Maximum": "/* GB */",             "Request": "/* GB */"},
+                      {"Name": "CPU:Number",           "Minimum": "/* integer, 0=all */", "Maximum": "/* integer, 0=all */", "Request": "/* integer */"},
+                      {"Name": "CPU:Class",            "Minimum": "/* string */",         "Maximum": "/* string */",         "Request": "/* string */"},
+                      {"Name": "GPU:Number",           "Minimum": "/* integer, 0=all */", "Maximum": "/* integer, 0=all */", "Request": "/* integer */"},
+                      {"Name": "GPU:CUDA:Class",       "Minimum": "/* string */",         "Maximum": "/* string */",         "Request": "/* string */"},
+                      {"Name": "GPU:CUDA:FrameBuffer", "Minimum": "/* GB */",             "Maximum": "/* GB */",             "Request": "/* GB */"},
+                      {"Name": "GPU:CUDA:MemorySpeed", "Minimum": "/* GB/s */",           "Maximum": "/* GB/s */",           "Request": "/* GB/s */"}],
+
+  "DataXMData":       { },
+
+  "Documentation":   [{"Type": "Specification", "URI": "https://mpai.community/standards/mpai-mmc/v2-5/"}]}

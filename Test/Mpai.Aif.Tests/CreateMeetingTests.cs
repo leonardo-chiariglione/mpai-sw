@@ -1,0 +1,72 @@
+using System.Text.Json.Nodes;
+using Mpai.Mmm;
+using Mpai.Mmm.Client;
+using Mpai.Mmm.Server;
+
+namespace Mpai.Aif.Tests;
+
+// CREATEMEETING (2026-12-10): a Process an Officer or the MMM Chair calls; others are refused.
+[Trait("Group", "Fast")]
+[Collection("MmmMeeting")]
+public class CreateMeetingTests
+{
+    [Fact]
+    public async Task TheChairIsGivenTheFormAndAParticipantIsRefused()
+    {
+        var m = new MInstance(Repository.Schemas) { RequireCredentials = true, ManagerEmail = "chair@example.com" };
+        World.Setup(m, Repository.Root);
+        m.Catalogue = new HashSet<string>(["Female_Adult_01", "Male_Adult_01"], StringComparer.Ordinal);
+        var app = MmmServer.Build(m, "http://127.0.0.1:0");
+        await app.StartAsync();
+        try
+        {
+            using var http = new HttpClient { BaseAddress = new Uri(app.Urls.First()) };
+            var meeting = new MeetingServices(http, m);
+            await meeting.StartAsync();
+            var sent = new List<(string To, string Body, string? Reply)>();      // no real mail: what would be sent is kept
+            var process = new CreateMeetingProcess(http, m, meeting, Path.Combine(Repository.Root, "AllApps", "MMM", "Registry", "people.json"), (to, subject, body, reply) => sent.Add((to, body, reply)), "https://mmm.example");
+            process.Start();
+
+            string? chairToken = null;
+            async Task<string> Ask2(string what)
+            {
+                var id = "CreateMeeting-ask-2";
+                Assert.InRange((await new MmmClient(http, "DoraVerdi", chairToken).PerformAsync("MM-Send", Uc2.C(id, to: CreateMeetingProcess.ID, with: [Taxis.Message(id, what)]))).Http, 200, 299);
+                await process.PumpAsync();
+                return Taxis.TextOf(m.Get(CreateMeetingProcess.ID + "-reply-" + id)?.Body);
+            }
+
+            async Task<string> Ask(string user, string email, string what, string model = "Female_Adult_01")
+            {
+                var profile = new JsonObject
+                {
+                    ["Header"] = "MMM-PPR-V3.0", ["MInstanceID"] = "MI1", ["humanID"] = user + "-human", ["PersonalProfileID"] = "Profile-" + user,
+                    ["PersonalProfile"] = new JsonObject
+                    {
+                        ["AccountLevel"] = "Participant", ["Credential"] = "secret1",
+                        ["Data"] = new JsonArray(new JsonObject { ["FirstName"] = user, ["LastName"] = "Test", ["Organisation"] = "MPAI", ["Email"] = email }),
+                        ["Processes"] = new JsonArray(new JsonObject { ["ProcessIDOrProcess"] = new JsonArray(new JsonObject { ["ProcessID"] = user }), ["PersonaIDOrPersona"] = new JsonArray(new JsonObject { ["PersonaID"] = user + "-Persona", ["PersonaChoice"] = model }) })
+                    }
+                };
+                var entered = await new MmmClient(http, user + "-human", null).PerformAsync("Register", new Complements { With = [profile] });
+                Assert.True(entered.Http == 201, entered.Http + " " + System.Text.Json.JsonSerializer.Serialize(entered.Response));
+                chairToken ??= entered.Tokens[user];
+                var client = new MmmClient(http, user, entered.Tokens[user]);
+                var id = "CreateMeeting-ask-" + user;
+                Assert.InRange((await client.PerformAsync("MM-Send", Uc2.C(id, to: CreateMeetingProcess.ID, with: [Taxis.Message(id, what)]))).Http, 200, 299);
+                await process.PumpAsync();
+                return Taxis.TextOf(m.Get(CreateMeetingProcess.ID + "-reply-" + id)?.Body);
+            }
+
+            Assert.Equal("form", await Ask("DoraVerdi", "chair@example.com", "create;ask"));
+            var done = await Ask2("create;{\"Guests\":\"anna@example.com\",\"Mail\":\"send\",\"User\":\"Pete\",\"Message\":\"Please read the draft.\"}");
+            Assert.Contains("Pete sent 1 invitation", done);
+            var mail = Assert.Single(sent);
+            Assert.Equal(("anna@example.com", "chair@example.com"), (mail.To, mail.Reply));
+            Assert.Contains("I am Pete", mail.Body);
+            Assert.Contains("Please read the draft.", mail.Body);
+            Assert.StartsWith("refused", await Ask("ElioBlu", "bruno@example.com", "create;ask", "Male_Adult_01"));
+        }
+        finally { await app.StopAsync(); }
+    }
+}

@@ -13,7 +13,7 @@ public sealed class PgmProvider : IAimProvider
     public static readonly string[] Aims =
     [
         "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01",
-        "1PGM-PLN-V1.0-I01", "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01"
+        "1PGM-PLN-V1.0-I01", "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01", "1PGM-HRM-V1.0-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01"
     ];
 
     private readonly AmdStore _store;
@@ -52,7 +52,9 @@ public sealed class PgmProvider : IAimProvider
             {
                 FunctionLevel = Number(AucAim.LevelSetting) ?? 1, Persona = persona, Places = List(AucAim.PlacesSetting) ?? [],
                 Rights = settings.TryGetValue(AucAim.RightsSetting, out var rf) && rf.Length > 0 && System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, rf) is var rff && System.IO.File.Exists(rff)
-                    ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(rff)) as System.Text.Json.Nodes.JsonArray : null
+                    ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(rff)) as System.Text.Json.Nodes.JsonArray : null,
+                Rules = settings.TryGetValue(AucAim.RulesSetting, out var ruf) && ruf.Length > 0 && System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, ruf) is var rulf && System.IO.File.Exists(rulf)
+                    ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(rulf)) as System.Text.Json.Nodes.JsonObject : null
             },
             "1PGM-CXT-V1.0-I01" => new CxtAim(aimName, Ports(aimName), _recogniser) { Asd = (AsdAim)Make("1PGM-ASD-V1.0-I01", settings) },
             "1PGM-ASD-V1.0-I01" => new AsdAim(aimName, Ports(aimName)),
@@ -66,6 +68,9 @@ public sealed class PgmProvider : IAimProvider
             },
             "1PGM-PLN-V1.0-I01" => new PlnAim(aimName, Ports(aimName), System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root,
                 settings.TryGetValue(PlnAim.KnowledgeSetting, out var pk) && pk.Length > 0 ? pk : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))),
+            "1PGM-HRM-V1.0-I01" => new HrmAim(aimName, Ports(aimName)),
+            "1PGM-STG-V1.0-I01" => new StgAim(aimName, Ports(aimName)),
+            "1PGM-EXE-V1.0-I01" => new ExeAim(aimName, Ports(aimName)),
             "1PGM-USR-V1.0-I01" => new UsrAim(aimName, Ports(aimName)),
             "1PGM-PAL-V1.0-I01" => new PalAim(aimName, Ports(aimName)),
             "1PGM-PSD-V1.0-I01" => new PsdAim(aimName, Ports(aimName)),

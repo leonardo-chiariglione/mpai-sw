@@ -50,6 +50,37 @@ public static class OrderVocabulary
     // Whether what was said is, whole, one of the words of the area ("oui", "d'accord").
     public static bool Is(string area, string said) => Words(area).Any(w => string.Equals(w, said, StringComparison.OrdinalIgnoreCase));
 
+    // WHAT THE A-USER SAYS ABOUT AN ORDER (2026-12-13, N-86): the area Replies of each file - one sentence per step (Steps), how the steps are joined (Comma, And), the sentence
+    // (Now, When, EveryTime), the Question, and the short replies (Accepted, Refused, AlreadySo, Cannot). A language that lacks one gets English, and a test fails for it.
+    public static readonly string[] ReplyKeys = ["Comma", "And", "Now", "When", "EveryTime", "Question", "Accepted", "Refused", "AlreadySo", "Cannot"];
+    public static readonly string[] StepKeys = ["stand_outside", "ring_bell", "wait_for_door", "tell_identity_if_asked", "open_door", "ask_who", "report_visitor", "greet_visitor"];
+
+    public static string Reply(string? language, string key) => ReplyIn(language, f => f[key]) ?? key;
+    public static string StepSentence(string? language, string step) => ReplyIn(language, f => f["Steps"]?[step]) ?? step;
+
+    private static string? ReplyIn(string? language, Func<JsonNode, JsonNode?> pick)
+    {
+        foreach (var (l, file) in Languages.Where(l => l.Language == language).Concat(Languages.Where(l => l.Language == "en")))
+            if (file["Replies"] is JsonNode replies && pick(replies) is JsonValue v && v.TryGetValue<string>(out var s) && s.Length > 0) return s;
+        return null;
+    }
+
+    // THE LANGUAGE OF AN ORDER: the language whose words (Joiners, GoingOut, Greetings, GreetVerbs) match most often in it; English when none matches. A tie goes to the
+    // language listed first (English, then the others by name).
+    public static string LanguageOf(string order)
+    {
+        var best = "en"; var most = 0;
+        foreach (var (language, file) in Languages)
+        {
+            var words = new[] { "Joiners", "GoingOut", "Greetings", "GreetVerbs" }.SelectMany(a => (file[a] as JsonArray)?.Select(n => (string?)n ?? "") ?? []).Where(w => w.Length > 0).Distinct().ToList();
+            if (words.Count == 0) continue;
+            var n = Regex.Matches(order, @"(?<![\p{L}\p{N}])(?:" + string.Join("|", words.OrderByDescending(w => w.Length).Select(Regex.Escape)) + @")(?![\p{L}\p{N}])",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant).Count;
+            if (n > most) { most = n; best = language; }
+        }
+        return best;
+    }
+
     // The greeting a part asks for without giving its words ("greet him", "salue-le"): that of the language of the verb; null when the part does not ask for one.
     public static string? DefaultGreetingFor(string part)
     {

@@ -1,14 +1,14 @@
 { "$schema":              "https://json-schema.org/draft/2020-12/schema",
-  "$id":                  "https://services.mpai.community/schemas/PGM1/V1.0/data/State.json",
-  "title":                "State V1.0",
-  "description":          "What is the case, at a time, in the part of an M-Instance or of the Universe that matters to a Goal: relations between Items, and what Processes know. It says how things are, not how a User is: that is the Entity State of MPAI-MMC.",
+  "$id":                  "https://services.mpai.community/schemas/MMC/V2.5/data/State.json",
+  "title":                "State V2.5",
+  "description":          "What is the case, at a time, in the part of an M-Instance or of the Universe that matters to a Goal: relations between Items, and what Processes know. It says how things are, not how a User is: that is the Entity State. State Generation produces it and Planning uses it.",
   "type":                 "object",
   "additionalProperties": false,
   "required":             [ "Header", "MInstance", "UEnvironment", "SessionID", "StateID", "StateTime", "Relations" ],
 
   "properties":           {
 
-    "Header":             { "type": "string", "const": "PGM-STT-V1.0" },
+    "Header":             { "type": "string", "const": "MMC-STT-V2.5" },
     "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
     "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
     "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },

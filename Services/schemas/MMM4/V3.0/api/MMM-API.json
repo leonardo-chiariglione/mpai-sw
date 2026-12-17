@@ -7825,7 +7825,7 @@
           "const": "With"
          },
          "PerceptibilityState": {
-          "type": "integer",
+          "type": "integer", "description": "0=Imperceptible, 1=Perceptible. If no Perceptibility State is set, the Item is perceptible.",
           "enum": [
            0,
            1
@@ -14494,7 +14494,7 @@
       "description": "The Action of a Process adding an Asset to its repository and making it perceptible."
      },
      {
-      "const": "Property Manage",
+      "const": "Property Change",
       "description": "The Action of a Process modifying the perceptible characteristics of an Item:"
      },
      {
@@ -19124,7 +19124,7 @@
           "const": "With"
          },
          "PerceptibilityState": {
-          "type": "integer",
+          "type": "integer", "description": "0=Imperceptible, 1=Perceptible. If no Perceptibility State is set, the Item is perceptible.",
           "enum": [
            0,
            1
@@ -24339,6 +24339,12 @@
    "MMM4_V30_Rules": {
     "title": "Rules V3.0",
     "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "Header",
+     "RulesID",
+     "RuleData"
+    ],
     "properties": {
      "Header": {
       "type": "string",
@@ -24353,22 +24359,55 @@
      "RulesID": {
       "type": "string"
      },
-     "RulesTime": {
+     "RulesVersion": {
+      "type": "string"
+     },
+     "SupersededRulesID": {
+      "type": "string"
+     },
+     "PublicationTime": {
       "$ref": "#/components/schemas/OSD_V15_SimpleTime"
      },
-     "RulesData": {
+     "EffectiveTime": {
+      "$ref": "#/components/schemas/OSD_V15_SimpleTime"
+     },
+     "NoticePeriod": {
+      "$ref": "#/components/schemas/OSD_V15_SimpleTime"
+     },
+     "RetentionPeriod": {
+      "$ref": "#/components/schemas/OSD_V15_SimpleTime"
+     },
+     "PenaltiesID": {
+      "type": "string"
+     },
+     "CertificateID": {
+      "type": "string"
+     },
+     "RuleData": {
       "type": "array",
       "minItems": 1,
       "items": {
        "type": "object",
        "additionalProperties": false,
        "required": [
-        "PenaltiesID",
+        "Process",
         "DeonticVerb",
-        "PAIDOrPA",
-        "Level"
+        "ProcessAction"
        ],
        "properties": {
+        "Process": {
+         "type": "object",
+         "additionalProperties": false,
+         "minProperties": 1,
+         "properties": {
+          "ProcessID": {
+           "type": "string"
+          },
+          "Metadata": {
+           "type": "object"
+          }
+         }
+        },
         "DeonticVerb": {
          "type": "string",
          "enum": [
@@ -24377,46 +24416,66 @@
           "May Not"
          ]
         },
-        "PAIDOrPA": {
-         "type": "array",
-         "minItems": 1,
-         "uniqueItems": true,
-         "items": {
-          "oneOf": [
-           {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-             "ProcessAction"
-            ],
-            "properties": {
-             "ProcessAction": {
-              "$ref": "#/components/schemas/MMM4_V30_ProcessAction"
-             }
-            }
-           },
-           {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-             "ProcessActionID"
-            ],
-            "properties": {
-             "ProcessActionID": {
-              "type": "string"
-             },
-             "Status": {
-              "type": "string",
-              "enum": [
-               "Model",
-               "Final"
-              ],
-              "default": "Model"
-             }
+        "ProcessAction": {
+         "oneOf": [
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "ProcessAction"
+           ],
+           "properties": {
+            "ProcessAction": {
+             "$ref": "#/components/schemas/MMM4_V30_ProcessAction"
             }
            }
-          ]
+          },
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "ProcessActionID"
+           ],
+           "properties": {
+            "ProcessActionID": {
+             "type": "string"
+            },
+            "Status": {
+             "type": "string",
+             "enum": [
+              "Model",
+              "Final"
+             ],
+             "default": "Model"
+            }
+           }
+          }
+         ]
+        },
+        "Item": {
+         "type": "object",
+         "additionalProperties": false,
+         "minProperties": 1,
+         "properties": {
+          "ItemID": {
+           "type": "string"
+          },
+          "Metadata": {
+           "type": "object"
+          },
+          "Qualifier": {
+           "type": "object"
+          },
+          "Parameters": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          }
          }
+        },
+        "Time": {
+         "$ref": "#/components/schemas/OSD_V15_SimpleTime"
         }
        }
       }

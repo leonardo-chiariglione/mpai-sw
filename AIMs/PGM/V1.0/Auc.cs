@@ -54,6 +54,49 @@ public static class Auc
         return o;
     }
 
+    // THE DIALOGUE AIMS OF THE UDA: the directive (Mode RQ) of A-User Control to Translation (TRL), Planning (PLN, PGM-UCN), State Generation (STG), Read-back & Acceptance (RBA), Execution (EXE)
+    // or the Harmoniser (HRM), and the status (Mode RS) that answers it.
+    public const string Trl = "PGM-UCT-V1.0", Pln = "PGM-UCN-V1.0", Stg = "PGM-UCG-V1.0", Rba = "PGM-UCA-V1.0", Exe = "PGM-UCE-V1.0", Hrm = "PGM-UCH-V1.0";
+
+    // The status that answers a directive of one of these types: achieved, or not with the Reason.
+    public static JsonObject Status(JsonObject request, string outcome = "achieved", string? reason = null)
+    {
+        var header = (string)request["Header"]!;
+        var acr = header switch { Trl => "TRL", Pln => "PLN", Stg => "STG", Rba => "RBA", Exe => "EXE", Hrm => "HRM", _ => throw new System.ArgumentException(header) };
+        var o = new JsonObject { ["Header"] = header, ["Mode"] = Response };
+        PgmAim.Session.Of(request).Stamp(o);
+        o[$"AUC{acr}ID"] = PgmAim.NewId("auc" + acr.ToLowerInvariant());
+        o[$"AUC{acr}Time"] = PgmAim.Time();
+        o["RequestID"] = (string?)request[$"AUC{acr}ID"] ?? "";
+        o["Outcome"] = outcome;
+        if (outcome != "achieved") o["Reason"] = new JsonObject { ["Code"] = reason ?? "not_permitted", ["Description"] = reason ?? "" };
+        return o;
+    }
+
+    // A directive (Mode RQ) of A-User Control to one of the dialogue AIMs, under an Instruction its Data Type names (TRA, GST, RBK, ACC, EXE, PAU, HRM or STP).
+    public static JsonObject Directive(string header, PgmAim.Session session, string instruction)
+    {
+        var acr = header switch { Trl => "TRL", Pln => "PLN", Stg => "STG", Rba => "RBA", Exe => "EXE", Hrm => "HRM", _ => throw new System.ArgumentException(header) };
+        var o = new JsonObject { ["Header"] = header, ["Mode"] = Request };
+        session.Stamp(o);
+        o[$"AUC{acr}ID"] = PgmAim.NewId("auc" + acr.ToLowerInvariant());
+        o[$"AUC{acr}Time"] = PgmAim.Time();
+        o["Instruction"] = instruction;
+        o["Exchange"] = new JsonObject { ["Phase"] = "new" };
+        return o;
+    }
+
+    // The words an AIM of the dialogue says (the read-back, a Workflow's MM-Send): a Final Response with only its Text, which A-User Formation forms into speech. It answers no Request
+    // of Basic Knowledge (AUCBKNRequestID is absent), which is how A-User Formation tells it from one of Basic Knowledge's.
+    public static JsonObject Words(PgmAim.Session session, string text)
+    {
+        var o = new JsonObject { ["Header"] = "PGM-FRS-V1.0" };
+        session.Stamp(o);
+        o["FinalResponseID"] = PgmAim.NewId("frs"); o["FinalResponseTime"] = PgmAim.Time();
+        o["Text"] = PgmAim.Text(text);
+        return o;
+    }
+
     public static string IdOf(JsonObject o) => (string?)o[$"AUC{Acr((string)o["Header"]!)}ID"] ?? "";
 
     public static bool IsRequest(JsonObject? o) => (string?)o?["Mode"] == Request;

@@ -1,0 +1,25 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://services.mpai.community/schemas/MMC/V2.5/data/PlanObstacle.json",
+  "title":                "Plan Obstacle V2.5",
+  "description":          "What stands in the way of a plan, as State Generation tells Planning: something that was Refused, such as a Process Action that the M-Instance did not accept, or something Missing, such as an Item or a piece of knowledge the plan needs and the A-User does not have.",
+  "type":                 "object",
+  "additionalProperties": false,
+  "required":             [ "Header", "MInstance", "UEnvironment", "SessionID", "PlanObstacleID", "PlanObstacleTime", "Kind" ],
+
+  "properties":           {
+
+    "Header":             { "type": "string", "const": "MMC-OBS-V2.5" },
+    "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
+    "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
+    "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },
+    "PlanObstacleID":     { "type": "string" },
+    "PlanObstacleTime":   { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "Kind":               { "type": "string", "enum": [ "Refused", "Missing" ] },
+    "WorkflowID":         { "type": "string", "description": "Identifier of the Workflow in which the obstacle was met, when there is one." },
+    "GoalID":             { "type": "string", "description": "Identifier of the Goal the plan is for." },
+    "ProcessActionID":    { "type": "string", "description": "Kind Refused: identifier of the Process Action that was refused." },
+    "Missing":            { "type": "string", "description": "Kind Missing: what is missing, for example which door is meant." },
+    "Reason":             { "type": "string", "description": "Why it was refused or why it is missing." },
+
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

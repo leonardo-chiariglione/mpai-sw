@@ -81,7 +81,23 @@ public class PlanningTests(ITestOutputHelper output)
             foreach (var area in OrderVocabulary.Areas) if ((file[area] as JsonArray)?.Count is not > 0) missing.Add($"{language}: {area}");
             if (string.IsNullOrWhiteSpace((string?)file["DefaultGreeting"])) missing.Add($"{language}: DefaultGreeting");
             if (!string.Equals((string?)file["Language"], language)) missing.Add($"{language}: Language");
+            // the read-back and the short replies (N-86): every sentence English has, with the places to fill in
+            foreach (var key in OrderVocabulary.ReplyKeys)
+            {
+                var s = (string?)file["Replies"]?[key];
+                if (string.IsNullOrEmpty(s)) missing.Add($"{language}: Replies.{key}");
+                else if (key is "Now" or "When" or "EveryTime" or "Cannot" && !s.Contains("{0}")) missing.Add($"{language}: Replies.{key} without {{0}}");
+            }
+            foreach (var step in OrderVocabulary.StepKeys)
+            {
+                var s = (string?)file["Replies"]?["Steps"]?[step];
+                if (string.IsNullOrWhiteSpace(s)) missing.Add($"{language}: Replies.Steps.{step}");
+                else if (step == "greet_visitor" && !s.Contains("{greeting}")) missing.Add($"{language}: Replies.Steps.greet_visitor without {{greeting}}");
+            }
         }
+        // and English has no sentence the others lack
+        var english = languages[0].File["Replies"]!.AsObject().Select(p => p.Key).Where(k => k != "Note" && k != "Steps").ToList();
+        Assert.True(english.All(OrderVocabulary.ReplyKeys.Contains), "Replies of English not checked: " + string.Join(", ", english.Where(k => !OrderVocabulary.ReplyKeys.Contains(k))));
         Assert.True(missing.Count == 0, "Missing from the vocabulary: " + string.Join(", ", missing));
     }
 
@@ -101,6 +117,69 @@ public class PlanningTests(ITestOutputHelper output)
     [InlineData("non merci", false)]
     [InlineData("nein", false)]
     public void YesAndNoInOtherLanguages(string said, bool yes) => Assert.Equal(yes, OrderGoal.Answer(said));
+
+    // THE READ-BACK IN THE LANGUAGE OF THE ORDER (N-86): the same two orders in six languages, with a scripted model; the A-User says what it will do in that language, the yes of that
+    // language accepts, and Planning makes the same Workflow as for the English order (the greeting's own words apart). The sentences are not checked by a native speaker.
+    private const string EnglishOrder = "leave the apartment and stand in front of the entrance door of the apartment", EnglishBellOrder = "when the bell rings, open the door and say welcome";
+    public static readonly TheoryData<string, string, string, string, string, string, string> Orders = new()
+    {
+        { "en", EnglishOrder, "I will go out, close the door behind me and stand in front of it. Shall I?",
+          EnglishBellOrder, "When the bell rings, I will open the door and say \"Welcome\" to the visitor. Shall I?", "yes", "Welcome." },
+        { "fr", "quitte l'appartement et place-toi devant la porte d'entrée de l'appartement", "Je vais sortir, fermer la porte derrière moi et me tenir devant. Je le fais ?",
+          "quand on sonne, ouvre la porte et dis bienvenue", "Quand on sonnera, je vais ouvrir la porte et dire « Bienvenue » au visiteur. Je le fais ?", "oui", "Bienvenue." },
+        { "de", "verlasse die Wohnung und stell dich vor die Eingangstür", "Ich werde hinausgehen, die Tür hinter mir schließen und mich davor stellen. Soll ich?",
+          "wenn es klingelt, öffne die Tür und sag willkommen", "Wenn es klingelt, werde ich die Tür öffnen und zum Besucher „Willkommen“ sagen. Soll ich?", "ja", "Willkommen." },
+        { "es", "sal del apartamento y quédate frente a la puerta de entrada", "Voy a salir, cerrar la puerta detrás de mí y quedarme delante de ella. ¿Lo hago?",
+          "cuando suene el timbre, abre la puerta y di bienvenido", "Cuando suene el timbre, voy a abrir la puerta y decir «Bienvenido» al visitante. ¿Lo hago?", "sí", "Bienvenido." },
+        { "pt", "sai do apartamento e fica à frente da porta de entrada", "Vou sair, fechar a porta atrás de mim e ficar à frente dela. Posso fazê-lo?",
+          "quando tocar a campainha, abre a porta e diz bem-vindo", "Quando a campainha tocar, vou abrir a porta e dizer «Bem-vindo» ao visitante. Posso fazê-lo?", "sim", "Bem-vindo." },
+        { "it", "esci dall'appartamento e mettiti davanti alla porta d'ingresso", "Farò questo: uscire, chiudermi la porta alle spalle e stare davanti alla porta. Lo faccio?",
+          "quando suona il campanello, apri la porta e di benvenuto", "Quando suonerà il campanello, farò questo: aprire la porta e dire «Benvenuto» al visitatore. Lo faccio?", "sì", "Benvenuto." },
+    };
+
+    [Theory, MemberData(nameof(Orders))]
+    public async Task TheReadBackIsInTheLanguageOfTheOrder(string language, string order, string readBack, string bellOrder, string bellReadBack, string yes, string greeting)
+    {
+        var model = new Scripted();
+        var one = await OrderGoal.Of(model, order, default);
+        Assert.NotNull(one);
+        Assert.Equal(language, one.Language);
+        Assert.Equal(readBack, OrderGoal.ReadBack(one));
+        var bell = await OrderGoal.Of(model, bellOrder, default);
+        Assert.NotNull(bell);
+        Assert.Equal(language, bell.Language);
+        Assert.Equal(bellReadBack, OrderGoal.ReadBack(bell));
+        Assert.True(OrderGoal.Answer(yes));
+        Assert.Equal(OrderVocabulary.Reply(language, "Accepted"), OrderGoal.Reply(one, "Accepted"));
+        output.WriteLine($"{language}: {OrderGoal.ReadBack(one)} / {OrderGoal.ReadBack(bell)} / {OrderGoal.Reply(one, "Accepted")} / {OrderGoal.Reply(one, "Refused")} / {OrderGoal.Reply(one, "Cannot", "why")}");
+        // the same Workflow as for the English order
+        var enOne = (await OrderGoal.Of(model, EnglishOrder, default))!;
+        var enBell = (await OrderGoal.Of(model, EnglishBellOrder, default))!;
+        foreach (var at in new[] { Hall, "Apt-Living" })
+        {
+            Assert.Equal(new Planning(Knowledge).Plan(enOne.Goal, State("Leo", at, false), "Leo", "Pete").Lines, new Planning(Knowledge).Plan(one.Goal, State("Leo", at, false), "Leo", "Pete").Lines);
+            Assert.Equal(new Planning(Knowledge).Plan(enBell.Goal, State("Anna", at, false), "Anna", "Pete").Lines.Select(l => l.Replace("\"Welcome.\"", $"\"{greeting}\"")),
+                         new Planning(Knowledge).Plan(bell.Goal, State("Anna", at, false), "Anna", "Pete").Lines);
+        }
+    }
+
+    // An order whose words are of no language of the vocabulary is answered in English.
+    [Fact]
+    public void AnOrderOfNoKnownWordsIsAnsweredInEnglish() => Assert.Equal("en", OrderVocabulary.LanguageOf("xyz qqq"));
+
+    // A model scripted for the two orders of every language: an order of 2 parts is going out (stand_outside twice); one of 3 parts is the bell order (wait_for_bell, open_door,
+    // greet_visitor).
+    internal sealed class Scripted : ILanguageModel
+    {
+        public Task<string> AnswerAsync(string system, string user, JsonObject schema)
+        {
+            var n = schema["properties"]!.AsObject().Count;
+            var labels = n == 2 ? new[] { "stand_outside", "stand_outside" } : new[] { "wait_for_bell", "open_door", "greet_visitor" };
+            var answer = new JsonObject();
+            for (var i = 0; i < n; i++) answer[$"part{i + 1}"] = i < labels.Length ? labels[i] : "other";
+            return Task.FromResult(answer.ToJsonString());
+        }
+    }
 
     private sealed class OnePerPart(string label) : ILanguageModel
     {

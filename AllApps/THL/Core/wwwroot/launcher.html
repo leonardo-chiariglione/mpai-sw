@@ -261,6 +261,7 @@ const isRemote = () => catalogue && catalogue.profile === 'remote';   // a Remot
 const wheres = () => isRemote() ? ['mas'] : ['local', 'mas'].filter(w => effScope() === 'both' || effScope() === w);
 
 let masAsked = false;                          // the start of this machine's Service was asked by this page
+let foundNote = '';   // what Find my microphone told, kept across the redraw of the Devices page
 let storeDrawn = false, storeQuery = '', storeOpen = null, devicesDrawn = false, settingsDrawn = false, aboutDrawn = false;
 function syncControls() {
   for (const s of document.querySelectorAll('#scope span')) s.classList.toggle('on', s.dataset.s === scope);
@@ -356,13 +357,13 @@ $('#myCommand').onkeydown = e => {
   else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && past.length) { e.preventDefault(); pastAt = Math.max(0, Math.min(past.length - 1, pastAt + (e.key === 'ArrowUp' ? -1 : 1))); box.value = past[pastAt]; }
 };
 // "Thalia, start a meeting" (2026-12-09, the user: one entry, everything by command): the form of the meeting is the one the MMM Conference App had; its answer is said in the Response
-async function startMeetingByCommand() {
-  const to = $('#stFrame').contentWindow, at = new URL(stagedUrl).origin, given = await meetingForm('world');
+async function startMeetingByCommand(aUsers) {
+  const to = $('#stFrame').contentWindow, at = new URL(stagedUrl).origin, given = await meetingForm('world', aUsers);
   to.postMessage({ type: 'mmm-meeting-form', given: given || null }, at);
 }
 addEventListener('message', e => {
   if (staged?.id !== 'LIFE' || e.source !== $('#stFrame').contentWindow || !stagedUrl || e.origin !== new URL(stagedUrl).origin) return;
-  if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand();
+  if (e.data?.type === 'mmm-start-meeting') startMeetingByCommand(e.data.aUsers);
   if (e.data?.type === 'mmm-answer') $('#answered').textContent = e.data.text;
   if (e.data?.type === 'mmm-heard') { heardIs(e.data.text); $('#answered').textContent = '...'; }
 });
@@ -586,7 +587,7 @@ function viaForm(title) {
 }
 // The meeting of the MMM Conference: what Run-Meeting.ps1 would ask at its console. Empty fields: as at the last meeting.
 // N-72 (2026-12-04): asked from the distributed Thalia (where 'mas'), the conference is created by the Thalia of the desktop of MPAI as a Service and the invitations are sent by the Service's mailbox.
-function meetingForm(where) {
+function meetingForm(where, aUsers = []) {
   const service = where === 'mas', world = where === 'world';        // world: CreateMeeting, in the running world: it asks only what it uses, and sends no email
   return new Promise(done => {
     const d = document.createElement('dialog'); d.className = 'card'; d.style.cssText = 'max-width:520px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px';
@@ -610,8 +611,14 @@ function meetingForm(where) {
       d.querySelector('[name=e]').closest('label').lastChild.textContent = ' Email the invitation to the guests now';
       for (const n of ['v', 'm', 'h']) d.querySelector('[name=' + n + ']').closest('label').style.display = 'none';
       d.querySelector('button[value=yes]').textContent = 'Create the meeting';
+      // THE SECRETARY IS ONE OF THE PERSON'S A-USERS (2026-12-17, the user: "an A-User always represents a registered person"; the form asks who the Secretary is)
+      if (aUsers.length) {
+        const l = document.createElement('label'); l.style.cssText = 'display:block;margin:6px 0'; l.innerHTML = 'Who is the Secretary of the meeting? One of your A-Users<br><select name="a" style="width:100%"></select>';
+        for (const u of aUsers) { const o = document.createElement('option'); o.value = u.User; o.textContent = u.Name; l.querySelector('select').appendChild(o); }
+        d.querySelector('.act.secondary').parentElement.before(l);
+      }
     }
-    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = [...[...d.querySelectorAll('.people input:checked')].map(x => x.value), ...d.querySelector('[name=g]').value.split(',').map(x => x.trim()).filter(Boolean)].join(', '), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; const e2 = d.querySelector('[name=e]').checked ? 'send' : 'none', ti = d.querySelector('[name=t]').value.trim(); const st = world && d.querySelector('[name=s]').value ? new Date(d.querySelector('[name=s]').value).toISOString() : ''; d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v, Mail: e2, Message: d.querySelector('[name=x]').value.trim() }, g ? { Guests: g } : {}, ti ? { Title: ti } : {}, st ? { Start: st } : {}) : null); });
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.preventDefault(); const ok = b.value === 'yes'; const g = [...[...d.querySelectorAll('.people input:checked')].map(x => x.value), ...d.querySelector('[name=g]').value.split(',').map(x => x.trim()).filter(Boolean)].join(', '), h = d.querySelector('[name=h]').value, m = d.querySelector('[name=m]').value, v = d.querySelector('[name=v]').value; const e2 = d.querySelector('[name=e]').checked ? 'send' : 'none', ti = d.querySelector('[name=t]').value.trim(), sec = d.querySelector('[name=a]')?.value || ''; const st = world && d.querySelector('[name=s]').value ? new Date(d.querySelector('[name=s]').value).toISOString() : ''; d.close(); d.remove(); done(ok ? Object.assign({ Hours: h, Mode: m, Via: v, Mail: e2, Message: d.querySelector('[name=x]').value.trim() }, g ? { Guests: g } : {}, ti ? { Title: ti } : {}, st ? { Start: st } : {}, sec ? { Secretary: sec } : {}) : null); });
     d.showModal();
     fetch('/api/people', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ ok: false })).then(r => {      // the registry's names; the emails stay on the machine
       const box = d.querySelector('.people'); box.innerHTML = '';
@@ -878,9 +885,10 @@ async function devicesView() {
     const card = deviceCard(title, devices.map(d => ({ label: d.label, id: d.deviceId })), pref, what);
     if (what === 'mic' && devices.length > 1) {
       const find = document.createElement('button'); find.className = 'act'; find.textContent = 'Find my microphone'; find.title = 'Speak while Thalia listens to each microphone: it keeps the one that hears you';
-      find.onclick = async () => { find.disabled = true; await findMic(card.querySelector('.verdict'), card.querySelector('.preview')); devicesDrawn = false; render(); };
+      find.onclick = async () => { find.disabled = true; const v0 = card.querySelector('.verdict'); await findMic(v0, card.querySelector('.preview')); foundNote = v0.textContent; devicesDrawn = false; render(); };   // the page is drawn again with the microphone chosen; what Thalia found is told again in the new card (it was lost, and the User saw only the button again)
       card.querySelector('.buttons').appendChild(find);
     }
+    if (what === 'mic' && foundNote) { card.querySelector('.verdict').textContent = foundNote; foundNote = ''; }
     v.appendChild(card);
   }
   // The screens: the browser tells them to a page that the User allows (window management); one screen when it does not.
@@ -1257,6 +1265,7 @@ const needsSignIn = () => !!(catalogue && catalogue.account && catalogue.account
 let signCard = null;
 function signInView() {
   columnCard = null; registerAsked = false;                     // the registration of the person's details is asked after signing in, with the account's email
+  storeDrawn = false; devicesDrawn = false; settingsDrawn = false; aboutDrawn = false;      // the sign-in card replaces what was drawn: after signing in the page of the view is drawn again (2026-12-17: Devices stayed "drawn" under the card)
   $('#scope').hidden = true; $('.searchbar').hidden = true;
   $('#notice').hidden = !catalogue.masProblem; $('#notice').textContent = catalogue.masProblem || '';
   $('#machine').textContent = `${catalogue.web ? 'Thalia: the demo Apps' : 'Thalia: the Apps'} of MPAI as a Service at ${new URL(catalogue.mas).hostname}`;
@@ -1307,7 +1316,7 @@ function signInCard(knownEmail) {
       if (mode === 'register') { show('confirm', a, pass); return; }
       if (mode === 'recover') { show('reset', a); return; }
       if (mode === 'unlock') { show('signin', a); c.querySelector('.out').textContent = r.text; return; }
-      say(r.text, true); signCard = null; columnCard = null; registerAsked = false; shown = ''; await load();
+      say(r.text, true); signCard = null; columnCard = null; registerAsked = false; shown = ''; goView('apps'); await load();      // signed in: the card goes and the selection of Apps shows (2026-12-17)
     };
   };
   show('signin', knownEmail);

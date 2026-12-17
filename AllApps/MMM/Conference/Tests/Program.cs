@@ -7,11 +7,12 @@ File.WriteAllText(script, "param([string]$Outcome,[string]$Title,[string]$Guests
 File.WriteAllText(stop, "'stopped' | Set-Content -Path '" + Path.Combine(tmp, "stopped.txt") + "'\n");
 bool world = false; int fails = 0;
 void Check(bool ok, string what) { Console.WriteLine((ok ? "PASS  " : "FAIL  ") + what); if (!ok) fails++; }
-var svc = new ScriptConferenceService(new ScriptConferenceOptions { Root = tmp, DataFolder = tmp, MeetingScript = script, StopScript = stop, PortOpen = _ => Task.FromResult(world) });
+var svc = new ScriptConferenceService(new ScriptConferenceOptions { Root = tmp, DataFolder = tmp, MayConvene = e => e != "guest@example.org", MeetingScript = script, StopScript = stop, PortOpen = _ => Task.FromResult(world) });
 var req = new ConferenceRequest { ChairEmail = "ann@example.org", ChairName = "Ann Lee", Title = "Plan", Guests = ["Bob", "Cy"], Hours = 2, Via = "cloudflare", Secretary = "written", Mail = "file" };
 Check(!(await svc.StartAsync(req with { ChairEmail = "" })).Ok, "no chair is refused");
 Check((await svc.StartAsync(req with { Kind = "abv" })).Status == 400, "abv is refused plainly");
 Check((await svc.StartAsync(req with { Hours = 99 })).Status == 400, "hours out of range refused");
+Check((await svc.StartAsync(req with { ChairEmail = "guest@example.org" })).Status == 403, "who is not an Officer is refused");
 var r = await svc.StartAsync(req); Check(r.Ok && r.Id.Length == 8, "start answers at once with an id");
 var r2 = await svc.StartAsync(req with { ChairEmail = "bo@example.org" }); Check(r2.Status == 409 && r2.Message.Contains("Ann Lee"), "second conference refused, names the chair: " + r2.Message);
 await Task.Delay(1500); Check((await svc.StatusAsync(r.Id))!.State == ConferenceStates.Starting, "starting while the world is not up");
@@ -26,7 +27,7 @@ Check((await svc.StartAsync(req)).Ok, "a new conference can start after the firs
 // the Service's desk (phase 3): the relay's protocol over the component
 {
     world = false;
-    var desk = new Mpai.Mas.Server.ComponentConferenceDesk(new ScriptConferenceService(new ScriptConferenceOptions { Root = tmp, DataFolder = tmp, MeetingScript = script, StopScript = stop, PortOpen = _ => Task.FromResult(world) }));
+    var desk = new Mpai.Mas.Server.ComponentConferenceDesk(new ScriptConferenceService(new ScriptConferenceOptions { Root = tmp, DataFolder = tmp, MayConvene = e => e != "guest@example.org", MeetingScript = script, StopScript = stop, PortOpen = _ => Task.FromResult(world) }));
     var (st0, n0) = await desk.AskAsync(HttpMethod.Get, null); Check(st0 == 200 && (string?)n0["State"] == "none", "desk: nothing running");
     var (st1, b1) = await desk.AskAsync(HttpMethod.Post, new System.Text.Json.Nodes.JsonObject { ["ChairEmail"] = "ann@example.org", ["ChairName"] = "Ann", ["Guests"] = "Bob", ["Title"] = "T", ["Hours"] = "1", ["Mode"] = "written", ["Via"] = "direct", ["Mail"] = "send" });
     Check(st1 == 200 && (bool?)b1["Ok"] == true, "desk: create answers 200");

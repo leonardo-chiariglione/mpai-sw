@@ -17,7 +17,7 @@
       "RQ1":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "Nil" },  "Item":               { "type": "string" } } },
       "RQ2":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "At" },   "MLocationID":        { "type": "string" } } },
       "RQ3":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "With" }, "SpatialAttitude":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SpatialAttitude.json" } } },
-      "RQ4":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "With" }, "PerceptibilityState":{ "type": "integer", "enum": [ 0, 1 ] } } },
+      "RQ4":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "With" }, "PerceptibilityState":{ "type": "integer", "description": "0=Imperceptible, 1=Perceptible. If no Perceptibility State is set, the Item is perceptible.", "enum": [ 0, 1 ] } } },
       "RQ5":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "With" }, "Rights":             { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Rights.json" } } },
       "RQ6":               { "type": "object", "properties": { "Complement": { "type": "string", "const": "With" }, "SPM":                { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ServicePricingModel.json" } } } } },
 

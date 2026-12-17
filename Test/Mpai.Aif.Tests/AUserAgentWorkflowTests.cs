@@ -16,6 +16,17 @@ public class AUserAgentWorkflowTests
     {
         public Task<string> AnswerAsync(string system, string user, JsonObject schema)
         {
+            // Translation asks for a label for each part of the order (2026-12-17)
+            if (System.Text.RegularExpressions.Regex.IsMatch(user, @"^part\d+: ", System.Text.RegularExpressions.RegexOptions.Multiline))
+            {
+                var labels = new JsonObject();
+                foreach (System.Text.RegularExpressions.Match part in System.Text.RegularExpressions.Regex.Matches(user, @"^(part\d+): (.*)$", System.Text.RegularExpressions.RegexOptions.Multiline))
+                {
+                    var t = part.Groups[2].Value.ToLowerInvariant();
+                    labels[part.Groups[1].Value] = t.Contains("when") ? "wait_for_bell" : t.Contains("open") ? "open_door" : t.Contains("welcome") ? "say_welcome" : "other";
+                }
+                return Task.FromResult(labels.ToJsonString());
+            }
             if (schema["properties"]?["condition"] is not null && schema["properties"]?["reply"] is null)
                 return Task.FromResult(new JsonObject { ["condition"] = "when the bell rings", ["sound"] = "Bell" }.ToJsonString());
             var answer = system.Contains("it has happened now")
@@ -51,6 +62,8 @@ public class AUserAgentWorkflowTests
 
             await agent.CommandAsync("When the bell rings, open the door and say welcome.");
             await Task.Delay(3000);   // the command is taken; the agent has begun to listen where the Persona stands
+            await agent.CommandAsync("yes");   // the read-back said what it will do: the H-User accepts
+            await Task.Delay(3000);
             Assert.True(File.Exists(order), "the waiting order was not kept");
 
             // THE WORLD IS CLOSED AND OPENED AGAIN (2026-12-07): the A-User stops; another is started for the same User, and still waits for the bell.

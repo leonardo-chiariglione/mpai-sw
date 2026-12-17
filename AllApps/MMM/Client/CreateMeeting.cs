@@ -54,6 +54,9 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
             else if (people.OfType<JsonObject>().FirstOrDefault(p => string.Equals((string?)p["Name"], guest, StringComparison.OrdinalIgnoreCase)) is { } p && (string?)p["Email"] is { Length: > 0 } email) emails.Add(email);
             else unknown.Add(guest);
         if (emails.Count == 0) return "No guest was named: the meeting was not created.";
+        // THE SECRETARY (2026-12-17, the user: "an A-User of the Chair"): one of the caller's A-Users, chosen in the form; with none given the room's own Secretary stays
+        var secretary = ((string?)given["Secretary"] ?? "").Trim();
+        if (secretary.Length > 0 && !m.AUsersOf(m.HumanOf(from) ?? from).Contains(secretary)) return $"{secretary} is not one of your A-Users: the meeting was not created.";
         meeting.InviteLater(emails);
         try { allow?.Invoke(emails); } catch (Exception e) { Console.WriteLine($"CreateMeeting: the invited emails could not be added to the list of Thalia ({e.Message})"); }
         // THE TIME IT STARTS (2026-12-16): given in UTC (the form sends it so); none, or already past: now. Before it an invited guest waits to be seated.
@@ -68,8 +71,12 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
         {
             start = DateTimeOffset.TryParse((string?)given["Start"], System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out var asked) && asked > now.AddMinutes(1) ? asked.ToUniversalTime() : now;
             meeting.StartsAt = start > now ? start : null; meeting.Created = true; meeting.Title = title;
+            // the Secretary comes now: the convener's A-User - or, with none chosen, the room's own
+            if (secretary.Length > 0 && meeting.UseSecretaryAsync(secretary).GetAwaiter().GetResult() is { } why) { Console.WriteLine($"CreateMeeting: {why}"); secretary = ""; }
+            if (secretary.Length == 0 && meeting.SecretaryOnCreation) meeting.JoinOwnSecretaryAsync().GetAwaiter().GetResult();
         }
         var when = start > now ? $"starts {start:yyyy-MM-dd HH:mm} UTC" : "open now";
+        if (secretary.Length > 0 && !running) when += $"; {secretary} is the Secretary";
         var made = running
             ? $"The meeting{(title.Length > 0 ? $" \"{title}\"" : "")} is under way, {when}: {emails.Count} more invited{(unknown.Count > 0 ? $"; not known: {string.Join(", ", unknown)}" : "")}."
             : $"The meeting{(title.Length > 0 ? $" \"{title}\"" : "")} is created, {when}: {emails.Count} invited{(unknown.Count > 0 ? $"; not known: {string.Join(", ", unknown)}" : "")}.";

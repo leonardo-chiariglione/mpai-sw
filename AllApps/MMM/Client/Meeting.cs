@@ -7,18 +7,18 @@ namespace Mpai.Mmm.Client;
 
 // A MEETING, AS SERVICES OF THE M-INSTANCE (MMM Phase 3). ABV's meeting - a room, its seats, the Secretary who takes the minutes - rebuilt in MMM terms:
 //  - the room is a Location (MeetingRoom, on MeetingParcel) and its seats are Locations inside it: nothing about a meeting in the room itself;
-//  - the MPAI Building Service is a Process. The places of a meeting are those it assigns, where the participating Users place their Personae: a User asks (MM-Send
-//    "join"), the MPAI Building Service gives it the right to move its Persona to a free seat (Rights Change - what the meeting code of ABV was) and tells it which
+//  - MPAI is a Process. The places of a meeting are those it assigns, where the participating Users place their Personae: a User asks (MM-Send
+//    "join"), MPAI gives it the right to move its Persona to a free seat (Rights Change - what the meeting code of ABV was) and tells it which
 //    (MM-Send); the User moves its Persona there (MM-Move);
 //  - the Secretary is a machine Process with a Persona of its own, that takes a seat like any participant and takes the minutes of what it is told
-//    (here as text Messages: Phase 4 gives it Speech Objects and an ASR service). The minutes belong to the room: the Secretary hands them to the MPAI Building Service.
+//    (here as text Messages: Phase 4 gives it Speech Objects and an ASR service). The minutes belong to the room: the Secretary hands them to MPAI.
 // The services act on the M-Instance only through its MMM-API, as any Process does; they are not part of the M-Instance.
 public static class Meeting
 {
-    public const string Parcel = "MeetingParcel", Room = "MeetingRoom", BuildingService = "MPAIBuildingService", BuildingServiceName = "MPAI Building Service", Secretary = "Secretary", Asr = "ASR", SecretaryPersona = "Secretary-Persona", Minutes = "Minutes-" + Room;
+    public const string Parcel = "MeetingParcel", Room = "MeetingRoom", BuildingService = "MPAI", BuildingServiceName = "MPAI", Secretary = "Secretary", Asr = "ASR", SecretaryPersona = "Secretary-Persona", Minutes = "Minutes-" + Room;
     public static double ParcelX { get; set; } = 12;
     public static double ParcelY { get; set; } = 0;   // where the parcel is, in metres (east, north); the world sets them
-    // In the world of the MMM (World.Setup) the doors of the building are Rights: the MPAI Building Service gives them to the Users it invites. Doors: the Locations behind them.
+    // In the world of the MMM (World.Setup) the doors of the building are Rights: MPAI gives them to the Users it invites. Doors: the Locations behind them.
     public static bool DoorsNeedRights { get; set; }
     public static string[] Doors { get; set; } = [];
     // Every place of the world that needs a Right (the wings and the rooms): an MPAI Officer's Account is given the Rights to all of them.
@@ -62,8 +62,8 @@ public static class Meeting
     public static string[] Home { get; set; } = [];      // the Items of the homes: their Rights are their owner's
     public static void Reset() { ParcelX = 12; ParcelY = 0; Seats = DefaultSeats; AllSeats = DefaultSeats; DoorsNeedRights = false; Doors = []; AllPlaces = []; Areas = []; Home = []; Reception = null; }
 
-    // What the M-Instance starts with: the Services, the Room and its Seats. The Parcel, the Room and the Seats are the MPAI Building Service's: not public, so that
-    // entering needs a Right, which the MPAI Building Service gives.
+    // What the M-Instance starts with: the Services, the Room and its Seats. The Parcel, the Room and the Seats are MPAI's: not public, so that
+    // entering needs a Right, which MPAI gives.
     public static void Setup(MInstance m)
     {
         m.AddService(BuildingService);
@@ -95,14 +95,14 @@ public static class Meeting
     // What a User asks: to join, with the Persona it brings (one of its own; if it names none, the one of its name).
     public static string JoinText(string persona) => $"join;persona={persona}";
 
-    // What the MPAI Building Service tells a User: its seat, and the Persona the right is for.
+    // What MPAI tells a User: its seat, and the Persona the right is for.
     public static string SeatText((string ID, double X, double Y, double Yaw) seat, string persona, bool convener = false)
     {
         var w = WorldOf(seat);
         return string.Create(CultureInfo.InvariantCulture, $"seat={seat.ID};x={w.X};y={w.Y};yaw={seat.Yaw};room={Room};persona={persona}") + (convener ? ";convener=1" : "");
     }
 
-    // THE RIGHTS OF A MEETING last as long as the meeting does: they carry its period (RightsTime, a Simple Time from its start to its end) and the MPAI Building Service withdraws them when it ends.
+    // THE RIGHTS OF A MEETING last as long as the meeting does: they carry its period (RightsTime, a Simple Time from its start to its end) and MPAI withdraws them when it ends.
     public static JsonObject ForTheMeeting(JsonObject rights, DateTimeOffset start, DateTimeOffset? end)
     {
         if (end is null) return rights;
@@ -129,24 +129,25 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     private readonly Dictionary<string, (string Speaker, long Since, long SpeechMs, long ActualMs)> asked = new();   // forwarded Speech Object -> who spoke, when the Secretary got it, how long it lasts, how much of it there is
     private readonly List<(string Speaker, long SpeechMs, long TotalMs)> latencies = [];
     private readonly MmmClient building = new(http, Meeting.BuildingService, m.TokenOf(Meeting.BuildingService));
-    private readonly MmmClient secretary = new(http, Meeting.Secretary, m.TokenOf(Meeting.Secretary));
+    private string secId = Meeting.Secretary, secPersona = Meeting.SecretaryPersona;      // who the Secretary is: the room's own, or an A-User of the convener (UseSecretaryAsync)
+    private MmmClient secretary = new(http, Meeting.Secretary, m.TokenOf(Meeting.Secretary));
     private readonly MmmClient? reception = Meeting.Reception is null ? null : new(http, Meeting.ReceptionService, m.TokenOf(Meeting.ReceptionService));
     private readonly Dictionary<string, string> seatOf = new();               // User -> seat
     private readonly HashSet<string> handled = new();
     private readonly List<string> minutes = [];
     private readonly SemaphoreSlim one = new(1, 1);
 
-    // Who may be in the meeting is a human decision, the convener's: the first User that convenes it. The MPAI Building Service seats only the Users it has been told to
-    // invite (the Secretary, a machine of the room, is always invited). An invitation is a Message from the MPAI Building Service; it replaces the meeting code of ABV.
+    // Who may be in the meeting is a human decision, the convener's: the first User that convenes it. MPAI seats only the Users it has been told to
+    // invite (the Secretary, a machine of the room, is always invited). An invitation is a Message from MPAI; it replaces the meeting code of ABV.
     private string? convener;
     private readonly HashSet<string> invited = [Meeting.Secretary];
     private readonly Dictionary<string, string> personaOf = new();            // User -> the Persona it brought
     private readonly HashSet<string> participants = new();                   // the Secretary's: the Users that have a seat and receive the minutes
     private int sequence;
 
-    // THE HANDS RAISED. A participant raises a hand to ask for the floor: the MPAI Building Service keeps who has one up and tells every participant (Hands-for-<User>), and the Secretary
+    // THE HANDS RAISED. A participant raises a hand to ask for the floor: MPAI keeps who has one up and tells every participant (Hands-for-<User>), and the Secretary
     // notes it in the minutes. A hand comes down when its owner lowers it, when the convener lowers it, or by itself once its owner has spoken for at least HandLowersAfterMs (the
-    // Secretary tells the MPAI Building Service how long its owner's VOICE lasted - the time the level of the speech is above Loud - with no speech recognition: the author, 2026-11-19,
+    // Secretary tells MPAI how long its owner's VOICE lasted - the time the level of the speech is above Loud - with no speech recognition: the author, 2026-11-19,
     // "lower the hand when that person speaks but only for how long the voice lasts").
     public const long HandLowersAfterMs = 5000;
 
@@ -186,6 +187,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     public delegate Task<(JsonObject? Command, string? Hint)> Interpreter(string user, string words);
     public Interpreter? Interpret { get; set; }
     private readonly Queue<(string User, string Words)> dialogueAsked = new();
+    private readonly HashSet<string> byName = new();      // who called the Secretary by her name (an A-User's): a request that is none of the meeting's goes back to the page
     private readonly HashSet<string> dialogueIds = new();                      // the pieces sent to the ASR Service that are a dialogue with the Secretary, not the meeting
     private bool RemoveDialogue(string id) { lock (dialogueIds) return dialogueIds.Remove(id); }
     private readonly SemaphoreSlim dialogueOne = new(1, 1);
@@ -204,19 +206,21 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     // The meeting CreateMeeting made, while it is not over: a second creation then only invites more people to it (title and start time stay).
     public bool Created { get; set; }
     public string? Title { get; set; }
+    // The Secretary of the meeting chosen by its convener: one of the convener's A-Users (its User ID). null: the room's own Secretary, as before. (2026-12-17)
+    public string? SecretaryUser { get; set; }
     public Func<DateTimeOffset> Clock { get; set; } = () => DateTimeOffset.UtcNow;     // the time the meeting goes by (a test moves it)
     private DateTimeOffset? began;
     private bool ended;
     public bool Ended => ended;
     private JsonObject Meant(JsonObject rights) => Meeting.ForTheMeeting(rights, began ??= Clock(), EndsAt);
 
-    // THE END OF THE MEETING: the MPAI Building Service withdraws the rights of every participant - the doors, the seat, the speech - and tells the Secretary. What the participants had of the
+    // THE END OF THE MEETING: MPAI withdraws the rights of every participant - the doors, the seat, the speech - and tells the Secretary. What the participants had of the
     // meeting (the minutes) they keep; they get no more, and cannot come in again.
-    // A SEAT OF THE APARTMENT (2026-12-01, "My MMM Life"): the Building Service grants the Right to sit there to the User whose Persona it is - the Manager's, or one of the
+    // A SEAT OF THE APARTMENT (2026-12-01, "My MMM Life"): MPAI grants the Right to sit there to the User whose Persona it is - the Manager's, or one of the
     // Manager's A-Users' - as it grants a seat of the meeting room. The caller checks who may ask.
     public async Task<bool> GrantSeatAsync(string user, string persona, string seatId)
     {
-        // a seat of a home is given by its owner, for the request in hand; any other by the Building Service
+        // a seat of a home is given by its owner, for the request in hand; any other by MPAI
         var giver = building; var right = $"Seat-Right-{persona}";
         if (Meeting.Home.Contains(seatId))
         {
@@ -234,8 +238,8 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         ended = true;
         m.StopScreens();                                       // a screen shared in the room is over with the meeting
         await EndSummaries();                                  // a summary asked and not stopped is made now, of what was said since it was asked
-        foreach (var user in seatOf.Keys.Concat(invited).Where(u => u != Meeting.Secretary).Distinct().ToList()) await Revoke(user);
-        await Say(building, $"Ended-{++sequence}", Meeting.Secretary, "ended");
+        foreach (var user in seatOf.Keys.Concat(invited).Where(u => u != secId).Distinct().ToList()) await Revoke(user);
+        await Say(building, $"Ended-{++sequence}", secId, "ended");
     }
 
     // The Users invited before anybody has registered (--invite A,B,C): the first is the convener. Each is given its seat, and the right to the doors, when it asks to join.
@@ -298,10 +302,37 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     {
         if (started) return;          // once: a second MM-Add would put the Secretary's Persona back at the Square
         started = true;
-        await secretary.PerformAsync("MM-Add", Uc2.C(Meeting.SecretaryPersona, at: "MVS", with: Uc2.SpatialAttitude("SA-Secretary", 0, 3)));
+        if (!SecretaryOnCreation) await AddSecretaryPersonaAsync();
         if (reception is not null && Meeting.Reception is { } r)             // the lady at the counter, in the atrium, facing the door
             await reception.PerformAsync("MM-Add", Uc2.C(r.Persona, at: r.At, with: SeatedAt("SA-Reception", r.Yaw, r.X, r.Y)));
-        await Say(secretary, "Join-Secretary", Meeting.BuildingService, Meeting.JoinText(Meeting.SecretaryPersona));
+        if (!SecretaryOnCreation) await SaySecretaryJoinAsync();
+    }
+
+    // THE SECRETARY OF THE MEETING IS AN A-USER OF ITS CONVENER (2026-12-17, the user: "an H- or A-user always represents a registered person; when I convene a meeting I should be asked who the
+    // secretary should be"). In a world that creates meetings (SecretaryOnCreation) the room has no Secretary until the meeting is created: then the convener's A-User comes - or, a convener with
+    // no A-User, the room's own, as before. The A-User is already in the world: she does not come to the Square, she asks to join like any participant and takes a seat from where she is.
+    public bool SecretaryOnCreation { get; set; }
+    public string SecretaryId => secId;
+    private bool secretaryJoined;
+    private async Task AddSecretaryPersonaAsync() => await secretary.PerformAsync("MM-Add", Uc2.C(secPersona, at: "MVS", with: Uc2.SpatialAttitude("SA-Secretary", 0, 3)));
+    private async Task SaySecretaryJoinAsync() => await Say(secretary, "Join-Secretary", Meeting.BuildingService, Meeting.JoinText(secPersona));
+    public async Task<string?> UseSecretaryAsync(string aUser)         // null: done; else why not
+    {
+        if (secretaryJoined) return "The meeting has its Secretary already.";
+        var persona = m.AUsers().FirstOrDefault(a => a.User == aUser).Persona;
+        if (persona is null) return $"{aUser} is not an A-User that has a Persona in the world.";
+        secretaryJoined = true;
+        m.Remove(Meeting.SecretaryPersona);      // the room's own Secretary, still in a world kept from an earlier meeting, leaves: this meeting has an A-User for its Secretary
+        invited.Remove(secId); secId = aUser; secPersona = persona; secretary = new MmmClient(http, aUser, m.TokenOf(aUser)); invited.Add(aUser);
+        SecretaryUser = aUser;
+        await SaySecretaryJoinAsync();
+        return null;
+    }
+    public async Task JoinOwnSecretaryAsync()                            // a meeting made by somebody with no A-User: the room's own Secretary comes
+    {
+        if (secretaryJoined) return;
+        secretaryJoined = true;
+        await AddSecretaryPersonaAsync(); await SaySecretaryJoinAsync();
     }
 
     private static Task<MmmClient.Result> Say(MmmClient from, string id, string to, string text) =>
@@ -339,21 +370,21 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                 {
                     var part = text.Split(';');
                     var who = part.Length > 2 && part[2].StartsWith("user=", StringComparison.Ordinal) && from == convener ? part[2][5..] : from;     // only the convener lowers another's hand
-                    if (seatOf.ContainsKey(who) && who != Meeting.Secretary) await SetHand(who, part.Length > 1 && part[1] == "up", who == from ? "" : " (by the convener)");
+                    if (seatOf.ContainsKey(who) && who != secId) await SetHand(who, part.Length > 1 && part[1] == "up", who == from ? "" : " (by the convener)");
                 }
                 else if (text.StartsWith("share;", StringComparison.Ordinal))
                 {
                     // Showing a screen is the convener's to give, one participant at a time (and to take back).
                     var part = text.Split(';'); var who = part.Length > 2 && part[2].StartsWith("user=", StringComparison.Ordinal) ? part[2][5..] : "";
                     if (from != convener) { await Say(building, $"Refused-{id}", from, "only the convener lets a participant share a screen"); continue; }
-                    if (seatOf.ContainsKey(who) && who != Meeting.Secretary)
+                    if (seatOf.ContainsKey(who) && who != secId)
                     {
                         var grant = part.Length > 1 && part[1] == "grant";
                         lock (sharers) { if (grant) sharers.Add(who); else sharers.Remove(who); }
                         await Say(building, $"Sharing-for-{who}", who, grant ? "granted" : "revoked");
                     }
                 }
-                else if (from == Meeting.Secretary && text.StartsWith("spoke;", StringComparison.Ordinal))
+                else if (from == secId && text.StartsWith("spoke;", StringComparison.Ordinal))
                 {
                     var part = Meeting.ParseSeat(text["spoke;".Length..]);
                     if (part.TryGetValue("user", out var talker) && part.TryGetValue("ms", out var ms) && long.TryParse(ms, out var spent))
@@ -388,17 +419,17 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                     personaOf[from] = persona;
                     bool mayShare; lock (sharers) mayShare = sharers.Contains(from);
                     if (mayShare) await Say(building, $"Sharing-for-{from}", from, "granted");
-                    if (from != Meeting.Secretary && HandsUp.Count > 0) await ShowHands(from);                 // a newcomer is told who has a hand up - when somebody has one; with none there is nothing to tell
-                    if (from != Meeting.Secretary) await Say(building, $"Participant-{from}-{++sequence}", Meeting.Secretary, $"participant;user={from}");
+                    if (from != secId && HandsUp.Count > 0) await ShowHands(from);                 // a newcomer is told who has a hand up - when somebody has one; with none there is nothing to tell
+                    if (from != secId) await Say(building, $"Participant-{from}-{++sequence}", secId, $"participant;user={from}");
                 }
             }
             foreach (var (id, from) in await secretary.InboxAsync())
             {
-                if (!handled.Add($"{Meeting.Secretary}|{id}")) continue;
+                if (!handled.Add($"{secId}|{id}")) continue;
                 var item = (await secretary.ReadAsync(id)).Item;
                 if (Speech.Is(item))                                                  // sent to the Secretary directly: a stream is a dialogue with it, listened to as it goes on
                 {
-                    if (Speech.DurationMs(item) == 0 && Speech.PcmOf(item).Length == 0) { if (handled.Add($"{Meeting.Secretary}|tap|{id}")) _ = TapAsync(id, from, true); }
+                    if (Speech.DurationMs(item) == 0 && Speech.PcmOf(item).Length == 0) { if (handled.Add($"{secId}|tap|{id}")) _ = TapAsync(id, from, true); }
                     else { await CountVoice(from, VoicedMs(Speech.PcmOf(item!))); await Forward(id, from, item!); }
                     continue;
                 }
@@ -436,6 +467,12 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                 {
                     lock (dialogueAsked) dialogueAsked.Enqueue((from, text[4..].Trim()));
                 }
+                else if (text.StartsWith("askn:", StringComparison.Ordinal))        // A REQUEST TO THE SECRETARY BY HER OWN NAME (2026-12-17, Anna): the requests of the meeting are hers to do; anything else goes back, passed on to her as the person's A-User
+                {
+                    var asked = text[5..].Trim();
+                    if (Plain(asked) is null && Interpret is null) await Reply(from, "", null, null, null, pass: true);
+                    else { lock (byName) byName.Add(from); lock (dialogueAsked) dialogueAsked.Enqueue((from, asked)); }      // not of the list: the language model understands it; if it is no request of the meeting, it is passed back
+                }
                 else if (text.StartsWith("say:", StringComparison.Ordinal))
                 {
                     minutes.Add($"{(from == Meeting.BuildingService ? Meeting.BuildingServiceName : from)}: {text[4..].Trim()}");      // the Service by its name
@@ -471,11 +508,11 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             var id = (string)thing["ID"]!;
             if ((bool?)thing["Streaming"] == true)           // a stream is not waited for: the Secretary listens to it as it goes on
             {
-                if (handled.Add($"{Meeting.Secretary}|tap|{id}")) _ = TapAsync(id, (string?)thing["Holder"] ?? "?");
+                if (handled.Add($"{secId}|tap|{id}")) _ = TapAsync(id, (string?)thing["Holder"] ?? "?");
                 continue;
             }
-            if (handled.Contains($"{Meeting.Secretary}|tap|{id}")) continue;      // it was listened to, in pieces, while it went on
-            if (!handled.Add($"{Meeting.Secretary}|heard|{id}")) continue;
+            if (handled.Contains($"{secId}|tap|{id}")) continue;      // it was listened to, in pieces, while it went on
+            if (!handled.Add($"{secId}|heard|{id}")) continue;
             var item = (await secretary.ReadAsync(id)).Item;
             if (!Speech.Is(item)) continue;
             await CountVoice((string?)thing["Holder"] ?? "?", VoicedMs(Speech.PcmOf(item!)));
@@ -496,7 +533,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         return ms;
     }
 
-    // A participant with a hand up has spoken for that long: the MPAI Building Service is told (it lowers the hand at HandLowersAfterMs). No speech recognition.
+    // A participant with a hand up has spoken for that long: MPAI is told (it lowers the hand at HandLowersAfterMs). No speech recognition.
     private async Task CountVoice(string speaker, long voicedMs)
     {
         if (voicedMs <= 0 || !HandsUp.Contains(speaker)) return;
@@ -580,14 +617,14 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     {
         lock (hands) { if (up == hands.Contains(user)) return; if (up) hands.Add(user); else hands.Remove(user); handSpoken.Remove(user); }
         await ShowHands();
-        await Say(building, $"Hand-{user}-{++sequence}", Meeting.Secretary, $"say:{user} {(up ? "raised a hand" : "lowered the hand")}{how}");
+        await Say(building, $"Hand-{user}-{++sequence}", secId, $"say:{user} {(up ? "raised a hand" : "lowered the hand")}{how}");
     }
 
     // Every participant is told who has a hand up: a Message of its own, replaced at each change.
     private async Task ShowHands(string? only = null)
     {
         string list; lock (hands) list = string.Join(",", hands);
-        foreach (var u in only is null ? seatOf.Keys.Where(u => u != Meeting.Secretary).ToList() : [only]) await Say(building, $"Hands-for-{u}", u, "hands:" + list);
+        foreach (var u in only is null ? seatOf.Keys.Where(u => u != secId).ToList() : [only]) await Say(building, $"Hands-for-{u}", u, "hands:" + list);
     }
 
     // What was said to the Secretary is answered. Slow (the language model, the voice), so it has its own pump.
@@ -615,10 +652,10 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
     // a language, two requests at once - goes to the Voice Command Interface. Not in the standard: a convention of this implementation.
     private static readonly (string Pattern, Func<JsonObject> Request)[] PlainCommands =
     [
-        (@"^(raise|put up) my hand$", () => new JsonObject { ["Hand"] = "Raise" }),
-        (@"^(lower my hand|put my hand down|lower it)$", () => new JsonObject { ["Hand"] = "Lower" }),
-        (@"^(mute me|mute my microphone|(turn|switch) (off )?my microphone( off)?|microphone off)$", () => new JsonObject { ["Microphone"] = "Off" }),
-        (@"^(unmute me|unmute my microphone|(turn|switch) on my microphone|(turn|switch) my microphone on|microphone on)$", () => new JsonObject { ["Microphone"] = "On" }),
+        (@"^(raise|put up) my hands?$", () => new JsonObject { ["Hand"] = "Raise" }),
+        (@"^(lower my hands?|put my hands? down|lower it)$", () => new JsonObject { ["Hand"] = "Lower" }),
+        (@"^(mute me|mute my (microphone|mike|mic)|(turn|switch) (off )?my (microphone|mike|mic)( off)?|(microphone|mike|mic) off)$", () => new JsonObject { ["Microphone"] = "Off" }),
+        (@"^(unmute me|unmute my (microphone|mike|mic)|(turn|switch) on my (microphone|mike|mic)|(turn|switch) my (microphone|mike|mic) on|(microphone|mike|mic) on)$", () => new JsonObject { ["Microphone"] = "On" }),
         (@"^(share my screen|share the screen|share my window)$", () => new JsonObject { ["Screen"] = "Share" }),
         (@"^(stop sharing( my screen| the screen)?|stop the sharing)$", () => new JsonObject { ["Screen"] = "Stop" }),
         (@"^(summari[sz]e the meeting|make a summary|a summary)$", () => new JsonObject { ["Summary"] = new JsonObject() }),
@@ -707,7 +744,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             var done = new Dictionary<string, string> { ["en"] = english };
             async Task<string> In(string lang) { if (done.TryGetValue(lang, out var had)) return had; var t = Translate is null ? english : await Translate(english, lang); done[lang] = t; return t; }
             var id = $"Running-{user}-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
-            foreach (var to in participants.Where(u => u != Meeting.Secretary).Append(user).Distinct().ToList())
+            foreach (var to in participants.Where(u => u != secId).Append(user).Distinct().ToList())
             {
                 string lang; if (to == user) lang = s.Language; else lock (summaryLang) lang = summaryLang.GetValueOrDefault(to, "en");
                 var t = await In(lang);
@@ -771,6 +808,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         }
         // The requests of the list are carried out without the language model; with none (--no-summary), they are the only ones understood.
         var plain = Plain(words);
+        bool calledByName; lock (byName) calledByName = byName.Remove(user);
         if (plain is null && Interpret is null)
         {
             await Reply(user, "Sorry, I understand only the requests of the list. Please write one of them as it is written there.", null, pref);
@@ -779,6 +817,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         var command = plain is not null ? new JsonObject { ["UserCommandRQ"] = plain } : (await Interpret!(user, words)).Command;
         if (command?["UserCommandRQ"] is not JsonObject rq)
         {
+            if (calledByName) { await Reply(user, "", null, pref, null, pass: true); return; }      // called by her name and no request of the meeting: the words are for her as the person's A-User
             await Reply(user, "Sorry, I did not catch a request. I can summarise the meeting, raise or lower your hand, switch your microphone, or close the meeting.", null, pref);
             return;
         }
@@ -816,12 +855,16 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
 
     // The answer of the Secretary to one participant: a Message of its own, in a few words, spoken (and written too if the participant asked for it).
     // aloud: what she says by voice when the participant has her answers in writing only (the OK of a request she understood, 2026-11-12: the participant hears that it went through).
-    private async Task Reply(string user, string text, JsonObject? ui, Preference? pref = null, string? aloud = null)
+    private async Task Reply(string user, string text, JsonObject? ui, Preference? pref = null, string? aloud = null, bool pass = false)
     {
         pref ??= preferences.TryGetValue(user, out var p0) ? p0 : preferences[user] = new Preference();
-        var reply = new JsonObject { ["Say"] = text, ["Written"] = true, ["Do"] = ui ?? new JsonObject() };
+        var reply = new JsonObject { ["Say"] = text, ["Written"] = !pass, ["Do"] = ui ?? new JsonObject() };
+        if (pass) reply["Pass"] = true;                                        // not a request of the meeting: the page gives the words to the A-User
         var spoken = pref.Voice ? text : aloud;
         if (spoken is not null && Synthesise is not null) { try { reply["Speech"] = Convert.ToBase64String(await Synthesise(spoken, "en")); } catch (Exception) { } }          // 16 kHz, 16 bits, mono
+        // A WORLD KEPT FROM EARLIER MEETINGS HAS THEIR REPLIES (2026-12-17: after a restart the numbering began again at 1 and the new replies were refused: nobody answered). The first reply
+        // is the first number still free - where a page loaded again starts to read.
+        if (pref.Sequence == 0) while (m.Get($"Secretary-{user}-{pref.Sequence + 1}") is not null) pref.Sequence++;
         await Say(secretary, $"Secretary-{user}-{++pref.Sequence}", user, reply.ToJsonString());
     }
 
@@ -854,7 +897,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
                     if (r.Mode == "spoken" && Synthesise is not null) reply["Speech"] = Convert.ToBase64String(await Synthesise(text, language));          // 16 kHz, 16 bits, mono
                     await Say(secretary, answer, r.User, reply.ToJsonString());
                     // and the others: the participants are all sent it, written, in the language of each
-                    foreach (var other in participants.Where(u => u != r.User && u != Meeting.Secretary).ToList())
+                    foreach (var other in participants.Where(u => u != r.User && u != secId).ToList())
                     {
                         string lang; lock (summaryLang) lang = summaryLang.GetValueOrDefault(other, "en");
                         var t = await In(lang);
@@ -903,7 +946,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         return pieces;
     }
 
-    // The minutes belong to the room: the Secretary hands them to the MPAI Building Service, and gives a copy to each participant - an Item of its own for each, so that a
+    // The minutes belong to the room: the Secretary hands them to MPAI, and gives a copy to each participant - an Item of its own for each, so that a
     // participant who is taken out of the meeting keeps what it had and is given no more.
     private async Task Publish(string? only = null)
     {
@@ -912,7 +955,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         foreach (var u in only is null ? participants.ToList() : [only]) await Say(secretary, $"{Meeting.Minutes}-for-{u}", u, text);
     }
 
-    // The doors of the building are Rights the MPAI Building Service gives a User when it invites it, and takes back when it takes the User out (the world of the MMM).
+    // The doors of the building are Rights MPAI gives a User when it invites it, and takes back when it takes the User out (the world of the MMM).
     private async Task Doors(string user, bool grant)
     {
         if (!Meeting.DoorsNeedRights) return;
@@ -926,7 +969,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         await building.PerformAsync("Rights Change", Uc2.C(user, with: with.ToArray()));
     }
 
-    // THE RIGHTS OF AN ACCOUNT LEVEL (the author, 2026-11-27). The MPAI Building Service holds the Rights to the places of the building, and gives each User the Rights of the
+    // THE RIGHTS OF AN ACCOUNT LEVEL (the author, 2026-11-27). MPAI holds the Rights to the places of the building, and gives each User the Rights of the
     // Level of its Account - the H-User and the A-User alike, each its own: to move its Persona to the place and to walk it there (MM-Move, MM-Animate). The public places
     // (the square, the Atrium, the Library, the Cafe) need none. A Visitor: no more. A Participant: the Member Companies area (and the meeting room it is invited to, by
     // invitation). An Officer: also the MPAI meeting rooms and the Offices of MPAI. The Manager: every place. They do not end with a meeting; they are the Account's.
@@ -971,7 +1014,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         await Say(building, $"Invitation-{user}", user, $"invitation;room={Meeting.Room};from={convener}");
     }
 
-    // The convener takes a User out of the meeting: the MPAI Building Service withdraws its right to a seat (the Rights of Use Case 2: May Not prevails) and tells the Secretary.
+    // The convener takes a User out of the meeting: MPAI withdraws its right to a seat (the Rights of Use Case 2: May Not prevails) and tells the Secretary.
     private async Task Revoke(string user)
     {
         invited.Remove(user);
@@ -980,10 +1023,10 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (personaOf.TryGetValue(user, out var persona) && seatOf.TryGetValue(user, out var seatId))
             await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SitPA(persona, seatId), Uc2.Rights($"Seat-Revoke-{persona}", "May Not", "Granted", Meeting.SitID(persona)),
                                                                        Meeting.SpeakPA(user, seatId), Uc2.Rights($"Speak-Revoke-{user}", "May Not", "Granted", Meeting.SpeakID(user))]));
-        await Say(building, $"Left-{user}-{++sequence}", Meeting.Secretary, $"left;user={user}");
+        await Say(building, $"Left-{user}-{++sequence}", secId, $"left;user={user}");
     }
 
-    // The MPAI Building Service gives a User the right to move its Persona to a free seat, and tells it which. A User that has a seat is told it again.
+    // MPAI gives a User the right to move its Persona to a free seat, and tells it which. A User that has a seat is told it again.
     private async Task Seat(string user, string persona, string replyId)
     {
         if (!seatOf.TryGetValue(user, out var seatId))
@@ -995,7 +1038,7 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
             seatId ??= Meeting.InOrderFor(user, Meeting.Seats.Where(s => !seatOf.ContainsValue(s.ID) && sitting.All(p => p.At != s.ID))).FirstOrDefault().ID;
             if (seatId is null)
             {
-                var left = sitting.FirstOrDefault(p => !seatOf.ContainsValue(p.At) && p.Holder != Meeting.Secretary && !IsInvited(p.Holder));
+                var left = sitting.FirstOrDefault(p => !seatOf.ContainsValue(p.At) && p.Holder != secId && !IsInvited(p.Holder));
                 if (left.At is not null) { foreach (var p in sitting.Where(p => p.At == left.At)) m.MoveOut(p.Persona, "Atrium"); seatId = left.At; }
             }
             if (seatId is null && admitted.Contains(user)) seatId = Meeting.AddSeat(m, m.PersonaeAt(Meeting.AllSeats.Select(s => s.ID)).Where(p => p.Holder != user).Select(p => p.At));      // one nobody else sits on (also one added before a restart)
@@ -1010,16 +1053,16 @@ public sealed class MeetingServices(HttpClient http, MInstance m, Recognizer? re
         if (user == convener)            // the convener's: to share a screen in the room (the others see it)
             await building.PerformAsync("Rights Change", Uc2.C(user, with: [Meeting.SharePA(user), Meant(Uc2.Rights($"Share-Right-{user}", "May", "Granted", Meeting.ShareID(user)))]));
         await Doors(user, true);         // in the world of the MMM: and the right to go through the doors of the building to it
-        await Say(building, replyId, user, Meeting.SeatText(Meeting.Seats.First(s => s.ID == seatId), persona, user == convener) + (recognize is null ? ";speech=0" : ""));      // no speech recognition: the page writes to the Secretary
+        await Say(building, replyId, user, Meeting.SeatText(Meeting.Seats.First(s => s.ID == seatId), persona, user == convener) + (recognize is null ? ";speech=0" : "") + (secId == Meeting.Secretary ? "" : ";secretary=" + secId));      // no speech recognition: the page writes to the Secretary
     }
 
     // The Secretary moves its Persona to the seat it was given.
     private async Task Sit(Dictionary<string, string> seat)
     {
         var yaw = double.Parse(seat["yaw"], CultureInfo.InvariantCulture);
-        var pa = Meeting.SitPA(Meeting.SecretaryPersona, seat["seat"]);
-        await secretary.PerformAsync("MM-Move", Uc2.C($"{Meeting.Secretary}-Persona", from: "MVS", to: seat["seat"],
-            with: [SeatedAt($"SA-Secretary-Seat", yaw), pa, Uc2.Rights($"Seat-Move-{Meeting.SecretaryPersona}", "May", "Acquired", Meeting.SitID(Meeting.SecretaryPersona))]));
+        var pa = Meeting.SitPA(secPersona, seat["seat"]);
+        await secretary.PerformAsync("MM-Move", Uc2.C(secPersona, from: secId == Meeting.Secretary ? "MVS" : (string?)m.InfoOf(secId)?["Location"] ?? "MVS", to: seat["seat"],
+            with: [SeatedAt($"SA-Secretary-Seat", yaw), pa, Uc2.Rights($"Seat-Move-{secPersona}", "May", "Acquired", Meeting.SitID(secPersona))]));
     }
 
     // The Spatial Attitude of a Persona at its seat: at the seat's centre, looking at the table's.

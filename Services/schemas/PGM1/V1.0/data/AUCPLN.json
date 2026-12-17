@@ -52,7 +52,7 @@
       "Category":              { "type": "string" },
       "Result":                { "type": "string", "enum": [ "written", "not_authorised", "not_attempted" ] } } } },
 
-    "Workflow":                { "$ref": "https://services.mpai.community/schemas/PGM1/V1.0/data/Workflow.json", "description": "Response only. The Workflow composed." },
+    "Workflow":                { "$ref": "https://services.mpai.community/schemas/MMC/V2.5/data/Workflow.json", "description": "Response only. The Workflow composed." },
 
     "DataXMData":              { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":           { "type": "string", "maxLength": 2048 } },

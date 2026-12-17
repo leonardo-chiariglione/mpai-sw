@@ -23,7 +23,7 @@
     { "const": "MU-Move",         "description": "The Action of a Process moving an MU-Added R-Item from a U-Location to another U-Location via a Trajectory giving it an assigned Spatial Attitude when the R-Item is at the new U-Location." },
     { "const": "MU-Send",         "description": "The Action of a Process in an M-Instance sending a Message to Processes in the Universe." },
     { "const": "Post",            "description": "The Action of a Process adding an Asset to its repository and making it perceptible." },
-    { "const": "Property Manage", "description": "The Action of a Process modifying the perceptible characteristics of an Item:" },
+    { "const": "Property Change", "description": "The Action of a Process modifying the perceptible characteristics of an Item:" },
     { "const": "Register",        "description": "The Action of a human opening an Account based on the human’s Personal Data." },
     { "const": "Resolve",         "description": "The Action of a Process setting up a multi-M-Instance Session that involves two/more than two Processes in two/more than two M-Instances." },
     { "const": "Rights Manage",   "description": "The Action of a Process modifying the Rights of a Process or an Item." },

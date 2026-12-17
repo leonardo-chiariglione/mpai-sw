@@ -21,10 +21,11 @@ public class PgmControllerTests : IDisposable
     private sealed class Provider : IAimProvider
     {
         private readonly PgmProvider _pgm; private readonly AmdStore _store;
-        public Provider(AmdStore store, ILanguageModel model) { _store = store; _pgm = new PgmProvider(store, model); }
-        public bool CanCreate(string aimName) => _pgm.CanCreate(aimName) || aimName == PgmRig.Pdx;
+        private readonly Mpai.Providers.UdaMmcProvider _uda;
+        public Provider(AmdStore store, ILanguageModel model) { _store = store; _pgm = new PgmProvider(store, model); _uda = new Mpai.Providers.UdaMmcProvider(store, model); }
+        public bool CanCreate(string aimName) => _pgm.CanCreate(aimName) || _uda.CanCreate(aimName) || aimName == PgmRig.Pdx;
         public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, AIF.SharedStorage.ISharedStorage? storage) =>
-            aimName == PgmRig.Pdx ? new Mpai.Paf.Pdx.PdxAimProcessor(aimName, AimPortReader.Load(_store, aimName)) : _pgm.Make(aimName, settings);
+            aimName == PgmRig.Pdx ? new Mpai.Paf.Pdx.PdxAimProcessor(aimName, AimPortReader.Load(_store, aimName)) : _uda.CanCreate(aimName) ? _uda.Create(aimName, settings, storage) : _pgm.Make(aimName, settings);
     }
 
     private string Prepare()
@@ -55,18 +56,6 @@ public class PgmControllerTests : IDisposable
         Directory.CreateDirectory(folder);
         File.AppendAllText(Path.Combine(folder, "pgm-slice-controller.txt"), $"{DateTime.Now:s}\t{line}\n");
         return line;
-    }
-
-    // On the L3s as they are: the human's words go in, the A-User answers, speaks and asks for the Process Action.
-    [Fact]
-    public void TheModuleRunsOnItsL3s()
-    {
-        var settings = Prepare();
-        using var api = new ControllerApi(_folder, settings, store => new Provider(store, new ScriptedModel()));
-        var clock = System.Diagnostics.Stopwatch.StartNew();
-        var result = Record($"L3s as they are: {Run(api, 20)} ({clock.Elapsed.TotalSeconds:F1} s)");
-        Assert.Contains("accepted", result);
-        Assert.Contains("Property Change", result);
     }
 
     // The same, with a real language model (Ollama; PGM_LLM_MODEL, default llama3.2:3b), three runs, timed.

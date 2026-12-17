@@ -25,7 +25,7 @@ public sealed partial class AUserAgent
     };
     private OrderWorkflow? orderWorkflow;
 
-    // THE H-USER AS IT IS CALLED in the M-Instance (the name given at registration: "Pete"); with none given, the User's own ID.
+    // THE H-USER AS IT IS CALLED in the M-Instance (the name given at registration: "Leo"); with none given, the User's own ID.
     private string HUserName() =>
         m.HumanProcessOf(User) is { } hUser ? (string?)m.InfoOf(hUser)?["HUserName"] ?? hUser : "my H-User";
 
@@ -53,7 +53,7 @@ public sealed partial class AUserAgent
         // ALL THE M-LOCATIONS, EACH IN ITS CONTEXT: a place within the place that contains it, the outermost within the M-Instance; and the Items that stand in a place.
         foreach (var (id, _) in m.List("MMM-LOC")) Is(id, PlnAim.Within, m.Get(id)?.Location ?? m.ID);
         foreach (var item in new[] { door, (string?)m.InfoOf(User)?["Persona"] }) if (item is not null && m.Get(item)?.Location is { } place) Is(item, PlnAim.Within, place);
-        return new JsonObject { ["Header"] = "PGM-STT-V1.0", ["StateID"] = PgmAim.NewId("stt"), ["StateTime"] = PgmAim.Time(), ["Relations"] = relations };
+        return new JsonObject { ["Header"] = "MMC-STT-V2.5", ["StateID"] = PgmAim.NewId("stt"), ["StateTime"] = PgmAim.Time(), ["Relations"] = relations };
     }
 
     private bool IsOpen(string door, string hall) => m.ClosedBetween(hall + "-Doorstep", hall).All(d => d != door);

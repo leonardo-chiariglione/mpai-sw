@@ -87,7 +87,7 @@ internal sealed class OrderWorkflow(string label, string mInstance, Func<Workflo
             // what was said, without who said it ("Anna: Who are you?"): a voice is not a recognition
             await HeardAsync("voice", Patience, cancel) is { } said ? ("OSD-BTO-V1.5", PgmAim.Text(said[(said.IndexOf(':') + 1)..].Trim()).ToJsonString()) : null));
 
-    // The Workflow (PGM-WKF) the Module gives: one that waits for the bell stands beside what is done at once.
+    // The Workflow (MMC-WKF) the Module gives: one that waits for the bell stands beside what is done at once.
     public void Run(JsonObject data)
     {
         var text = (string?)data["WDL"] ?? "";

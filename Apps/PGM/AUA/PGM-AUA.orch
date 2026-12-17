@@ -34,7 +34,7 @@ on Start:
     stream  Sound           (OSD-BAO-V1.5)  from device "Hearing"
     stream  Sight           (OSD-BVO-V1.5)  from device "Seeing"
     stream  RoomAnswer      (MMM-PAC-V2.2)  from device "Room"
-    stream  State           (PGM-STT-V1.0)  from device "Room"
+    stream  State           (MMC-STT-V2.5)  from device "Room"
     stream  Geometry        (OSD-LOC-V1.5)  from device "Room"
     stream  Knowledge       (MMC-DKN-V2.5)  from device "Command"
 
@@ -42,7 +42,7 @@ on Start:
     deliver Action          (MMM-ACT-V2.2)  to device "Doing"
     deliver RoomRequest     (MMM-PAC-V2.2)  to device "Room"
     deliver Avatar          (PAF-PAV-V1.6)  to device "Avatar"
-    deliver Plan            (PGM-WKF-V1.0)  to device "Plan"
+    deliver Plan            (MMC-WKF-V2.5)  to device "Plan"
 
     prompt "The A-User is ready. Tell it what to do when the bell rings, then let the Visitor ring."
 

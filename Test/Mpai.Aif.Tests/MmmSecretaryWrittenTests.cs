@@ -73,12 +73,12 @@ public class MmmSecretaryWrittenTests
 
         var n = new Dictionary<string, int>();
         var slowest = 0L;
-        async Task<JsonObject> Write(MmmClient who, string words)
+        async Task<JsonObject> Write(MmmClient who, string words, string how = "ask:")
         {
             var k = n[who.ProcessID] = n.GetValueOrDefault(who.ProcessID) + 1;
             var id = $"Ask-{who.ProcessID}-{k}";
             var clock = Stopwatch.StartNew();
-            Assert.Equal(200, (await who.PerformAsync("MM-Send", Uc2.C(id, to: Meeting.Secretary, with: Uc2.Message(id, "ask:" + words)))).Http);
+            Assert.Equal(200, (await who.PerformAsync("MM-Send", Uc2.C(id, to: Meeting.Secretary, with: Uc2.Message(id, how + words)))).Http);
             var reply = $"Secretary-{who.ProcessID}-{k}";
             for (var i = 0; i < 50 && (await who.ReadAsync(reply)).Http != 200; i++) { await services.PumpAsync(); await services.PumpDialogueAsync(); }
             slowest = Math.Max(slowest, clock.ElapsedMilliseconds);
@@ -116,6 +116,21 @@ public class MmmSecretaryWrittenTests
 
         r = await Write(anna, "could you open the window");                                             // not of the list: no OK
         Assert.StartsWith("Sorry, I understand only the requests of the list", (string?)r["Say"]);
+
+        // BY HER NAME (2026-12-17): when the Secretary is an A-User, the requests of the list are hers; anything else is passed back for her as the person's A-User
+        r = await Write(anna, "raise my hands", "askn:");
+        Assert.Equal("OK. Your hand is up.", (string?)r["Say"]);
+        r = await Write(anna, "walk to the door", "askn:");
+        Assert.True((bool?)r["Pass"]);
+        Assert.False((bool)r["Written"]!);
+
+        // with a language model, "put my hand up" is understood as a request of the meeting; "walk to the door" is none: passed back
+        services.Interpret = (user, words) => Task.FromResult<(JsonObject?, string?)>(words.Contains("hand") ? (new JsonObject { ["UserCommandRQ"] = new JsonObject { ["Hand"] = "Raise" } }, null) : (null, null));
+        r = await Write(anna, "put my hand up please", "askn:");
+        Assert.StartsWith("OK.", (string?)r["Say"]);
+        r = await Write(anna, "walk to the door", "askn:");
+        Assert.True((bool?)r["Pass"]);
+        services.Interpret = null;
 
         r = await Write(bruno, "raise my hand");                                                        // another participant, its own answers
         Assert.Equal("OK. Your hand is up.", (string?)r["Say"]);

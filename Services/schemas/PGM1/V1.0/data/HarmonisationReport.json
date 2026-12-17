@@ -1,0 +1,32 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://services.mpai.community/schemas/PGM1/V1.0/data/HarmonisationReport.json",
+  "title":                "Harmonisation Report V1.0",
+  "description":          "What the Harmoniser did with each Action and Process Action it received from Execution and from Basic Knowledge: passed on, merged with another, delayed or dropped, and why. It is given to A-User Control, so that nothing the Harmoniser leaves out is lost without a trace.",
+  "type":                 "object",
+  "additionalProperties": false,
+  "required":             [ "Header", "MInstance", "UEnvironment", "SessionID", "HarmonisationID", "HarmonisationTime", "Items" ],
+
+  "properties":           {
+
+    "Header":             { "type": "string", "const": "PGM-HRP-V1.0" },
+    "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
+    "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
+    "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },
+    "HarmonisationID":    { "type": "string" },
+    "HarmonisationTime":  { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "Items":              { "type": "array",
+                            "description": "One entry for each Action or Process Action received.",
+                            "items": { "type": "object",
+                                       "additionalProperties": false,
+                                       "required": [ "ItemID", "Source", "Kind", "Decision" ],
+                                       "properties": {
+                                         "ItemID":       { "type": "string", "description": "Identifier of the Action or of the Process Action, as received." },
+                                         "Source":       { "type": "string", "enum": [ "Execution", "BasicKnowledge" ], "description": "Where it came from: Execution (authorised by the accepted Workflow) or Basic Knowledge (expression only)." },
+                                         "Kind":         { "type": "string", "enum": [ "Action", "ProcessAction" ] },
+                                         "Decision":     { "type": "string", "enum": [ "passed", "merged", "delayed", "dropped" ] },
+                                         "Reason":       { "type": "string", "enum": [ "not_authorised", "no_rights", "rule", "body_conflict", "inconsistent", "duplicate", "timing" ], "description": "Why it was not passed on as received; absent when passed." },
+                                         "ConflictsWith":{ "type": "string", "description": "Identifier of the item that took precedence (body_conflict, duplicate)." },
+                                         "DelayMs":      { "type": "number", "minimum": 0, "description": "For delayed: how much later it is performed, in milliseconds." } } } },
+
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

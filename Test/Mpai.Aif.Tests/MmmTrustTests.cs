@@ -5,7 +5,7 @@ using Mpai.Mmm.Server;
 
 namespace Mpai.Aif.Tests;
 
-// RIGHTS AND TRUST IN THE MEETING (MMM Phase 5). Who is in the meeting is the convener's decision - a human's - and the MPAI Building Service carries it out with Rights:
+// RIGHTS AND TRUST IN THE MEETING (MMM Phase 5). Who is in the meeting is the convener's decision - a human's - and MPAI carries it out with Rights:
 // the room is not open (no meeting code): a User is seated only if it has been invited; the minutes are read by the participants only; a User the convener
 // takes out of the meeting can no longer enter, see the room, or be given the minutes.
 [Trait("Group", "Fast")]
@@ -91,7 +91,7 @@ public class MmmTrustTests
         Assert.Equal(403, in1.Http);
         Assert.Equal(403, (await bruno.PerformAsync("MM-Capture", Uc2.C(at: Meeting.Room, with: PointOfView()))).Http);
 
-        // Anna invites Bruno: the invitation is a Message of the MPAI Building Service; now he is seated.
+        // Anna invites Bruno: the invitation is a Message of MPAI; now he is seated.
         await Tell(anna, "Invite-Bruno", "invite;user=Bruno"); await services.PumpAsync();
         Assert.StartsWith("invitation;room=MeetingRoom", Meeting.TextOf((await bruno.ReadAsync("Invitation-Bruno")).Item));
         Assert.Equal("seated", await Join(services, anna));

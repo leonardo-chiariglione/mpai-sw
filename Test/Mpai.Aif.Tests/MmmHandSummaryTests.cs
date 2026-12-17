@@ -91,10 +91,10 @@ public class MmmHandSummaryTests
         await room.Send(room.Bruno, Meeting.BuildingService, "hand;up");
         Assert.Equal("hands:Bruno", await room.HandsSeenBy(room.Anna));
         Assert.Equal("hands:Bruno", await room.HandsSeenBy(room.Bruno));
-        Assert.Contains("MPAI Building Service: Bruno raised a hand", room.Services.TheMinutes);
+        Assert.Contains("MPAI: Bruno raised a hand", room.Services.TheMinutes);
         await room.Send(room.Bruno, Meeting.BuildingService, "hand;down");
         Assert.Equal("hands:", await room.HandsSeenBy(room.Anna));
-        Assert.Contains("MPAI Building Service: Bruno lowered the hand", room.Services.TheMinutes);
+        Assert.Contains("MPAI: Bruno lowered the hand", room.Services.TheMinutes);
     }
 
     [Fact]
@@ -140,7 +140,7 @@ public class MmmHandSummaryTests
         await room.Speak(room.Bruno, 1.5);                                            // 5.5 s in all
         Assert.Empty(room.Services.HandsUp);
         Assert.Equal("hands:", await room.HandsSeenBy(room.Anna));
-        Assert.Contains("MPAI Building Service: Bruno lowered the hand (after speaking)", room.Services.TheMinutes);
+        Assert.Contains("MPAI: Bruno lowered the hand (after speaking)", room.Services.TheMinutes);
     }
 
     [Fact]
@@ -175,7 +175,7 @@ public class MmmHandSummaryTests
         Assert.Null(reply["TranslatedSummary"]); Assert.Null(reply["Speech"]);
         Assert.Contains("Anna: we agreed to meet on Friday", condensed.Single());
         Assert.Contains("Bruno: I will bring the slides", condensed.Single());
-        Assert.DoesNotContain("MPAI Building Service:", condensed.Single());
+        Assert.DoesNotContain("MPAI:", condensed.Single());
         Assert.DoesNotContain("before anybody asked", condensed.Single());
         // Anna did not ask, and cannot read Bruno's own answer - but the summary is for the participants: she is sent it too, written, in English as she chose no other language.
         Assert.DoesNotContain(await room.Anna.InboxAsync(), i => i.ID.StartsWith("Summary-for-", StringComparison.Ordinal));

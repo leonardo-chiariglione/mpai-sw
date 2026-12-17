@@ -20,7 +20,9 @@
                       {"Name": "BKNPLNRequest",  "Direction": "Output", "DataType": "PGM-KPL-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "BKNDACRequest",  "Direction": "Output", "DataType": "PGM-KDA-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
                       {"Name": "BKNUSRRequest",  "Direction": "Output", "DataType": "PGM-KUS-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
-                      {"Name": "BKNPALRequest",  "Direction": "Output", "DataType": "PGM-KPA-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false}],
+                      {"Name": "BKNPALRequest",  "Direction": "Output", "DataType": "PGM-KPA-V1.0", "Technology": "Software", "Protocol": "", "IsRemote": false},
+                      {"Name": "Actions", "Direction": "Output", "DataType": "MMM-ACT-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true},
+                      {"Name": "ProcessActions", "Direction": "Output", "DataType": "MMM-PAC-V3.0", "Technology": "Software", "Protocol": "", "IsRemote": false, "IsOptional": true}],
 
   "SubAIMs":         [ ],
 

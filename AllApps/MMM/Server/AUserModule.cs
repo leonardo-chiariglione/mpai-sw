@@ -14,7 +14,9 @@ internal sealed class AUserModule
     private static readonly string[] Aims =
     [
         "1PGM-AUC-V1.0-I01", "1PGM-CXT-V1.0-I01", "1PGM-PRC-V1.0-I01", "1PGM-BKN-V1.0-I01", "1PGM-DAC-V1.0-I01", "1PGM-USR-V1.0-I01", "1PGM-PAL-V1.0-I01", "1PGM-AUF-V1.0-I01", "1PGM-PLN-V1.0-I01",
-        "1PAF-PDX-V1.6-I01", AUserAgent.Module, "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01"
+        "1PAF-PDX-V1.6-I01", AUserAgent.Module, "1PGM-PSD-V1.0-I01", "1PGM-FRD-V1.0-I01", "1PGM-BPL-V1.0-I01", "1PGM-AOG-V1.0-I01", "1PGM-EFD-V1.0-I01", "1PGM-EBD-V1.0-I01", "1PGM-ASD-V1.0-I01",
+        // the Autonomous User of the H-A User Dialogue Architecture (2026-12-17): Translation, Planning, Read-back & Acceptance, State Generation, Execution, Harmoniser
+        "1MMC-TRL-V2.5-I01", "1MMC-PLN-V2.5-I01", "1MMC-RBA-V2.5-I01", "1PGM-STG-V1.0-I01", "1PGM-EXE-V1.0-I01", "1PGM-HRM-V1.0-I01"
     ];
 
     public ControllerApi Api { get; }
@@ -23,7 +25,7 @@ internal sealed class AUserModule
     public static string? SpokenWordsOf(JsonObject pav) =>
         pav["SPOOrSPOID"] is JsonArray { Count: > 0 } speeches && speeches[0] is JsonObject speech && (string?)speech["DescrMetadata"] is { Length: > 0 } words ? words : null;
 
-    public AUserModule(string repo, string folder, string persona, IEnumerable<string> doors, IEnumerable<string> places, IEnumerable<string> placeIds, JsonObject knowledge, JsonArray rights, ILanguageModel model, ISpeechSynthesiser voice, bool plansOrders = true)
+    public AUserModule(string repo, string folder, string persona, IEnumerable<string> doors, IEnumerable<string> places, IEnumerable<string> placeIds, JsonObject knowledge, JsonArray rights, ILanguageModel model, ISpeechSynthesiser voice, bool plansOrders = true, JsonObject? rules = null)
     {
         Directory.CreateDirectory(folder);
         foreach (var aim in Aims) File.Copy(Path.Combine(repo, "AIMs", "AMDs", aim + ".json"), Path.Combine(folder, aim + ".json"), overwrite: true);
@@ -31,11 +33,13 @@ internal sealed class AUserModule
         var data = Directory.CreateDirectory(Path.Combine(folder, "data")).FullName;
         var knowledgeFile = Path.Combine(data, "domain-knowledge.json"); File.WriteAllText(knowledgeFile, knowledge.ToJsonString());
         var rightsFile = Path.Combine(data, "rights.json"); File.WriteAllText(rightsFile, rights.ToJsonString());
+        // the Rules the M-Instance has in force, as A-User Control gives them to Planning and the Harmoniser
+        var rulesFile = rules is null ? "" : Path.Combine(data, "rules.json"); if (rules is not null) File.WriteAllText(rulesFile, rules.ToJsonString());
         var settings = new JsonObject
         {
             ["1PGM-BKN-V1.0-I01"] = new JsonObject { [BknAim.PersonaSetting] = persona, [BknAim.LevelSetting] = "1" },
             ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.KnowledgeSetting] = knowledgeFile },
-            ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = persona, [AucAim.RightsSetting] = rightsFile, [AucAim.PlacesSetting] = string.Join(",", placeIds) },
+            ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = persona, [AucAim.RightsSetting] = rightsFile, [AucAim.RulesSetting] = rulesFile, [AucAim.PlacesSetting] = string.Join(",", placeIds) },
             ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = persona, [BknAim.PersonaSetting] = persona }
         };
         // Orders go through Planning (translation, read-back, acceptance) only where the User Agent runs the accepted Workflow; the places and Items Prompt Creation lists come with them.
@@ -50,11 +54,12 @@ internal sealed class AUserModule
     private sealed class Provider(AmdStore store, ILanguageModel model, ISpeechSynthesiser voice) : IAimProvider
     {
         private readonly PgmProvider pgm = new(store, model, null, voice);
-        public bool CanCreate(string aimName) => pgm.CanCreate(aimName) || aimName == "1PAF-PDX-V1.6-I01";
+        private readonly Mpai.Providers.UdaMmcProvider uda = new(store, model);      // Translation, Planning, Read-back & Acceptance (MMC V2.5) of the Autonomous User
+        public bool CanCreate(string aimName) => pgm.CanCreate(aimName) || uda.CanCreate(aimName) || aimName == "1PAF-PDX-V1.6-I01";
         public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, AIF.SharedStorage.ISharedStorage? storage) =>
             Create(aimName, settings, storage, null);
         public IAimProcessor Create(string aimName, IReadOnlyDictionary<string, string> settings, AIF.SharedStorage.ISharedStorage? storage, AIF.SharedStorage.ISharedStorage? privateStorage) =>
             aimName == "1PAF-PDX-V1.6-I01" ? new Mpai.Paf.Pdx.PdxAimProcessor(aimName, AimPortReader.Load(store, aimName))
-                : pgm.Create(aimName, settings, storage, privateStorage);
+                : uda.CanCreate(aimName) ? uda.Create(aimName, settings, storage) : pgm.Create(aimName, settings, storage, privateStorage);
     }
 }

@@ -38,5 +38,27 @@
     "salutare",
     "accogli"
   ],
-  "DefaultGreeting": "Ciao."
+  "DefaultGreeting": "Ciao.",
+  "Replies": {
+    "Steps": {
+      "stand_outside": "uscire, chiudermi la porta alle spalle e stare davanti alla porta",
+      "ring_bell": "suonare il campanello",
+      "wait_for_door": "aspettare che la porta si apra",
+      "tell_identity_if_asked": "dire chi sono se me lo chiedono",
+      "open_door": "aprire la porta",
+      "ask_who": "chiedere al visitatore chi è",
+      "report_visitor": "dirti chi è",
+      "greet_visitor": "dire «{greeting}» al visitatore"
+    },
+    "Comma": ", ",
+    "And": " e ",
+    "Now": "Farò questo: {0}.",
+    "When": "Quando suonerà il campanello, farò questo: {0}.",
+    "EveryTime": "Ogni volta che suonerà il campanello, farò questo: {0}.",
+    "Question": "Lo faccio?",
+    "Accepted": "Va bene.",
+    "Refused": "Va bene, non lo farò.",
+    "AlreadySo": "È già così.",
+    "Cannot": "Non posso farlo: {0}."
+  }
 }

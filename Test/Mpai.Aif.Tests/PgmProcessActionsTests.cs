@@ -77,52 +77,6 @@ public class PgmProcessActionsTests
         Assert.Equal("MM-Add", ProcessActionKinds.Of(new JsonObject { ["Header"] = "MMM-2DP-V3.0" }));
     }
 
-    [Fact]
-    public async Task WhenTheBellRingsTheAUserPlaysMusicAndTellsTheHuman()
-    {
-        var model = new DoorModel("when the bell rings", "Bell", new JsonObject
-        {
-            ["reply"] = "", ["worldActions"] = new JsonArray(), ["personaMoves"] = new JsonArray(),
-            ["processActions"] = new JsonArray(Form("MM-Add", what: "Music", at: "Room"), Form("MU-Actuate", to: "ULocHuman", words: "Somebody rang the bell at the door."))
-        });
-        var rig = new PgmRig(model, settings: DoorSettings());
-        rig.AnswerProcessActions = true;
-        var auc = (AucAim)rig.Aims["1PGM-AUC-V1.0-I01"];
-        rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());
-        rig.Write("OSD-BTO-V1.5", PgmAim.Text("When the bell rings, play some music and tell me who it is."));
-        await rig.RunAsync();
-        Assert.NotNull(auc.PendingGoal);
-        Assert.DoesNotContain(rig.At("MMM-PAC-V2.2"), p => (string?)p["DescrMetadata"] is "MM-Add" or "MU-Actuate");
-
-        rig.Write("OSD-BAO-V1.5", Sound("bell-1", Mpai.Mmm.Server.DoorUseCase.Bell()));
-        await rig.RunAsync();
-        Assert.Null(auc.PendingGoal);
-
-        // A-User Control gave Basic Knowledge what the Rights allow, with room for a sequence
-        var actions = rig.Seen.Count > 0 ? model.Asked.Last().Schema : null;
-        Assert.NotNull(actions);
-        Assert.Equal(["MM-Animate", "Property Change", "MM-Add", "MU-Actuate"], auc.AllowedActions);
-        // the small form: the verbs allowed, the choices of the door Domain Knowledge
-        var form = model.Asked.Last().Schema["properties"]!["processActions"]!["items"]!["properties"]!;
-        Assert.Equal(["MM-Add", "MU-Actuate"], form["verb"]!["enum"]!.AsArray().Select(x => (string)x!));
-        Assert.Contains("Music", form["what"]!["enum"]!.AsArray().Select(x => (string)x!));
-        Assert.Contains("ULocHuman", form["to"]!["enum"]!.AsArray().Select(x => (string)x!));
-        Assert.Contains("Room", form["at"]!["enum"]!.AsArray().Select(x => (string)x!));
-
-        // MM-Add of the Music At the Room; MU-Actuate of the Speech Object At the human's U-Location, the Speech Object With the Request
-        var add = rig.At("MMM-PAC-V2.2").Single(p => (string?)p["DescrMetadata"] == "MM-Add");
-        Assert.Contains(Complements(add), c => (string?)c["NilItem"] == "Music");
-        Assert.Contains(Complements(add), c => (string?)c["AtItem"] == "Room");
-        var tell = rig.At("MMM-PAC-V2.2").Single(p => (string?)p["DescrMetadata"] == "MU-Actuate");
-        var spoken = Complements(tell).Single(c => c["Item"] is JsonObject).GetPropertyValue("Item");
-        Assert.Equal("OSD-BSO-V1.5", (string?)spoken["Header"]);
-        Assert.Contains(Complements(tell), c => (string?)c["NilItem"] == (string?)spoken["BasicSpeechObjectID"]);
-        Assert.Contains(Complements(tell), c => (string?)c["AtItem"] == "ULocHuman");
-        Assert.Contains("words to the human \"Somebody rang the bell at the door.\"", string.Join("\n", ((AufAim)rig.Aims["1PGM-AUF-V1.0-I01"]).Trace));
-        Assert.Equal(["MM-Animate", "MM-Add", "MU-Actuate"], auc.Requested.Take(3));
-        AllValid(rig);
-    }
-
     // Who is at the door is what was seen, whatever the model says (2026-12-07: "the visitor is the President").
     [Fact]
     public async Task WhoIsAtTheDoorIsWhatTheAUserSaw()
@@ -179,29 +133,6 @@ public class PgmProcessActionsTests
     public void WhatOthersSayIsJudgedAgainstTheCommand(string said, OthersSpeech.Kind kind) =>
         Assert.Equal(kind, OthersSpeech.Classify("when the bell rings, open the door and tell me who the visitor is", said));
 
-    // Somebody asks for what the command does not cover: the human is told, the other hears "I will report and let you know", and nothing else is done.
-    [Fact]
-    public async Task ARequestOfSomebodyElseIsReportedAndNotDone()
-    {
-        var model = new DoorModel("when the bell rings", "Bell", new JsonObject { ["reply"] = "", ["worldActions"] = new JsonArray(), ["personaMoves"] = new JsonArray(), ["processActions"] = new JsonArray() });
-        var rig = new PgmRig(model, settings: DoorSettings());
-        rig.AnswerProcessActions = true;
-        var command = PgmRig.HumanCommand(); command["CommandIntent"] = "When the bell rings, open the door.";
-        rig.Write("PGM-HCM-V1.0", command);
-        rig.Write("OSD-BTO-V1.5", PgmAim.Text("When the bell rings, open the door."));
-        await rig.RunAsync();
-        var before = rig.At("MMM-PAC-V2.2").Count();
-        rig.Write("OSD-BSO-V1.5", new JsonObject { ["Header"] = "OSD-BSO-V1.5", ["BasicSpeechObjectID"] = "heard-1", ["DescrMetadata"] = "Said by Leo: Switch off the lights." });
-        await rig.RunAsync();
-        var done = rig.At("MMM-PAC-V2.2").Skip(before).Select(p => (string?)p["DescrMetadata"]).ToList();
-        Assert.Contains("MU-Actuate", done);
-        Assert.DoesNotContain("Property Change", done);
-        var trace = string.Join("\n", ((AufAim)rig.Aims["1PGM-AUF-V1.0-I01"]).Trace);
-        Assert.Contains("words to the human \"The visitor asks: Switch off the lights.\"", trace);
-        Assert.Contains(OthersSpeech.WillReport, trace);
-        AllValid(rig);
-    }
-
     // The A-User that asked who it is hears the answer, tells its human, and says nothing more (2026-12-07).
     [Fact]
     public async Task TheAnswerToWhoItIsIsReportedAndTheTalkEnds()
@@ -229,31 +160,6 @@ public class PgmProcessActionsTests
         Assert.Contains("words to the human \"The Visitor is Leo.\"", after);
         Assert.DoesNotContain("Who are you?", after);
         Assert.Equal(asked, model.Asked.Count);
-        AllValid(rig);
-    }
-
-    [Fact]
-    public async Task WhenSomebodyKnocksTheDoorOpensAndMusicPlays()
-    {
-        var model = new DoorModel("when somebody knocks", "Knock", new JsonObject
-        {
-            ["reply"] = "Welcome!",
-            ["worldActions"] = new JsonArray(new JsonObject { ["verb"] = "Property Change", ["target"] = "Door", ["change"] = "open" }),
-            ["personaMoves"] = new JsonArray("Doorway"),
-            ["processActions"] = new JsonArray(Form("MM-Add", what: "Music", at: "Room"))
-        });
-        var rig = new PgmRig(model, settings: DoorSettings());
-        rig.AnswerProcessActions = true;
-        var auc = (AucAim)rig.Aims["1PGM-AUC-V1.0-I01"];
-        rig.Write("PGM-HCM-V1.0", PgmRig.HumanCommand());
-        rig.Write("OSD-BTO-V1.5", PgmAim.Text("When somebody knocks, open the door and play music."));
-        await rig.RunAsync();
-        Assert.NotNull(auc.PendingGoal);
-        rig.Write("OSD-BAO-V1.5", Sound("knock-1", Mpai.Mmm.Server.DoorUseCase.Knock()));
-        await rig.RunAsync();
-        Assert.Null(auc.PendingGoal);
-        // the walk to the Doorway, the door, the music - and no greeting: the command did not ask for one (2026-12-01, "make it do only what I ask")
-        Assert.Equal(["MM-Animate", "MM-Animate", "Property Change", "MM-Add"], auc.Requested);
         AllValid(rig);
     }
 

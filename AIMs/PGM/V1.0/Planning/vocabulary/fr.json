@@ -40,5 +40,27 @@
     "accueille",
     "accueillir"
   ],
-  "DefaultGreeting": "Bonjour."
+  "DefaultGreeting": "Bonjour.",
+  "Replies": {
+    "Steps": {
+      "stand_outside": "sortir, fermer la porte derrière moi et me tenir devant",
+      "ring_bell": "sonner",
+      "wait_for_door": "attendre que la porte s'ouvre",
+      "tell_identity_if_asked": "dire qui je suis si on me le demande",
+      "open_door": "ouvrir la porte",
+      "ask_who": "demander au visiteur qui il est",
+      "report_visitor": "vous dire qui c'est",
+      "greet_visitor": "dire « {greeting} » au visiteur"
+    },
+    "Comma": ", ",
+    "And": " et ",
+    "Now": "Je vais {0}.",
+    "When": "Quand on sonnera, je vais {0}.",
+    "EveryTime": "Chaque fois qu'on sonnera, je vais {0}.",
+    "Question": "Je le fais ?",
+    "Accepted": "D'accord.",
+    "Refused": "D'accord, je ne le ferai pas.",
+    "AlreadySo": "C'est déjà le cas.",
+    "Cannot": "Je ne peux pas le faire : {0}."
+  }
 }

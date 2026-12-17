@@ -39,7 +39,19 @@ public sealed class CxtAim : PgmAim
         _descriptors = Out("PGM-CXD-V1.0"); _domainOut = Out("PGM-DOM-V1.0"); _historyOut = Out("PGM-IHI-V1.0"); _response = Out(Auc.Cxt);
     }
 
+    private JsonObject? _soundCxd;
+
+    // A BELL OR A KNOCK IS CONTEXT FOR WHOEVER WAITS FOR IT (an Execution at "when the bell rings"): heard without a watch of A-User Control's, it is given as Context Descriptors whose
+    // audio entity is named for the class ("bell-<id>"). A watched event is answered as before.
     public override async Task<Message> ProcessAsync(Message message)
+    {
+        _soundCxd = null;
+        var result = await ProcessCore(message);
+        if (_soundCxd is not null && !result.Ports.ContainsKey(_descriptors)) result.Ports[_descriptors] = _soundCxd.ToJsonString();
+        return result;
+    }
+
+    private async Task<Message> ProcessCore(Message message)
     {
         // What somebody other than the human said (a Speech Object that says who and what): reported to A-User Control, never taken for the human's words.
         if (Read(message, _speech) is { } others && (string?)others["DescrMetadata"] is { } who && who.StartsWith(OthersSpeech.SaidBy, StringComparison.Ordinal))
@@ -78,6 +90,8 @@ public sealed class CxtAim : PgmAim
             }
             var id = (string?)audio["BasicAudioObjectID"] ?? NewId("bao");
             LastAudioEvent = (cls, id, why);
+            if (cls is AudioEvents.Bell or AudioEvents.Knock && !(_watch is { } w0 && WatchedEvent(w0) == cls))
+                _soundCxd = Descriptors(Session.Of(audio), new JsonObject { ["EntityID"] = cls.ToLowerInvariant() + "-" + id, ["ASDItemID"] = id, ["AudioObject"] = audio.DeepClone() });
             if (_watch is { } watch && WatchedEvent(watch) == cls)
             {
                 _watch = null;
@@ -174,6 +188,7 @@ public sealed class PrcAim : PgmAim
     public PrcAim(string instanceId, AimPortReader ports) : base(instanceId, ports)
     {
         _descriptors = In("PGM-CXD-V1.0"); _request = In(Auc.Prc); _historyIn = In("PGM-IHI-V1.0"); _query = In("PGM-KPR-V1.0");
+        In("MMC-TDO-V2.5");   // the sentences that are not an order, from Translation (nothing is received yet)
         _prompt = Out("PGM-PCP-V1.0"); _queryOut = Out("PGM-KPR-V1.0"); _response = Out(Auc.Prc); _historyOut = Out("PGM-IHI-V1.0");
     }
 
@@ -268,7 +283,7 @@ public sealed class DacAim : PgmAim
     public const string RdfType = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", RdfsLabel = "http://www.w3.org/2000/01/rdf-schema#label", NamedAs = "is named in the request as";
     // THE DOMAIN, as the Module is given it at its boundary Ports (2026-12-13: the User Agent is the shield of the Module and gives data at Ports; it sets nothing on an AIM): the Domain Knowledge
     // (MMC-DKN-V2.5; the Setting gives the first, and the Port gives it anew when an App's domain grows - what a human teaches its A-User, N-82), the geometry of the domain (a Location Object, Space,
-    // OSD-LOC-V1.5; also given anew while the Module runs: doors open and close) and the State of the domain now (a State, PGM-STT-V1.0), the latest each given. Each is kept until given again.
+    // OSD-LOC-V1.5; also given anew while the Module runs: doors open and close) and the State of the domain now (a State, MMC-STT-V2.5), the latest each given. Each is kept until given again.
     public JsonObject? Knowledge { get; set; }
     // The geometry of the domain (a Location Object, Space), given to a Request for it; set also while the Module runs (doors open and close).
     public JsonObject? Geometry { get; private set; }
@@ -280,7 +295,10 @@ public sealed class DacAim : PgmAim
     {
         _auc = In(Auc.Dac); _domainIn = In("PGM-DOM-V1.0"); _query = In("PGM-KDA-V1.0"); _historyIn = In("PGM-IHI-V1.0");
         _domainOut = Out("PGM-DOM-V1.0"); _answer = Out("PGM-KDA-V1.0"); _historyOut = Out("PGM-IHI-V1.0"); _response = Out(Auc.Dac);
-        _stateIn = In("PGM-STT-V1.0"); _geometryIn = In("OSD-LOC-V1.5"); _knowledgeIn = In("MMC-DKN-V2.5");
+        _stateIn = In("MMC-STT-V2.5"); _geometryIn = In("OSD-LOC-V1.5"); _knowledgeIn = In("MMC-DKN-V2.5");
+        // The switchboard to the services of the domain: the requests of the dialogue AIMs (Translation, Planning, State Generation, Read-back & Acceptance, Execution, ports 1-5) and the
+        // Ontology (port 6), one of the services; nothing is sent through them yet.
+        for (var n = 1; n <= 6; n++) { In("MMC-ONQ-V2.5", n); Out("MMC-ONQ-V2.5", n); }
     }
 
     public override Task<Message> ProcessAsync(Message message)

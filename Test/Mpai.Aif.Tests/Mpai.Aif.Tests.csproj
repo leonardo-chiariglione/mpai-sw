@@ -52,6 +52,9 @@
     <ProjectReference Include="..\..\AIMs\PAF\V1.6\VCR\Mpai.Paf.Vcr.csproj" />
     <ProjectReference Include="..\..\AIMs\Providers\Mpai.Providers.csproj" />
     <ProjectReference Include="..\..\AIMs\PGM\V1.0\Mpai.Pgm.csproj" />
+    <ProjectReference Include="..\..\AIMs\MMC\V2.5\TRL\Mpai.Mmc.Trl.csproj" />
+    <ProjectReference Include="..\..\AIMs\MMC\V2.5\PLN\Mpai.Mmc.Pln.csproj" />
+    <ProjectReference Include="..\..\AIMs\MMC\V2.5\RBA\Mpai.Mmc.Rba.csproj" />
     <ProjectReference Include="..\..\AIMs\OSD\V1.5\TMA\Mpai.Osd.Tma.csproj" />
     <ProjectReference Include="..\..\AIMs\PAF\V1.6\PDX\Mpai.Paf.Pdx.csproj" />
     <ProjectReference Include="..\..\AllApps\MMM\Instance\Mpai.Mmm.csproj" />

@@ -690,7 +690,7 @@ async Task StartOwnAsync(Run run, OwnClients.Own own, string? serviceUrl = null)
                               .Replace("{nameq}", Uri.EscapeDataString(person)).Replace("{name}", person).Replace("{key}", runKey).Replace("{downloads}", downloads);
     // On the instance of MPAI as a Service the Module's storage is the instance's: the window is not given a storage of its own.
     var clientArgs = serviceUrl is null ? own.ClientArgs : System.Text.RegularExpressions.Regex.Replace(own.ClientArgs, @"\s*--storage\s+""[^""]*""", "");
-    if (serviceUrl is not null && own.MasArgs is { } masArgs) clientArgs += " " + masArgs;   // an App whose Controller is inside its program (AUA): told to use the instance's
+    if (serviceUrl is not null && own.MasArgs is { } masArgs) clientArgs += " " + masArgs;   // an App whose Controller is inside its program: told to use the instance's
     if (own.ControllerExe is { } exe && serviceUrl is null)
     {
         if (!File.Exists(exe)) throw new InvalidOperationException($"its Controller is not built: {exe} (dotnet build {own.ControllerProject})");

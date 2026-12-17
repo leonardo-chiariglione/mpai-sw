@@ -1,0 +1,32 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://services.mpai.community/schemas/PGM1/V1.0/data/AUCHRM.json",
+  "title":                "AUC-HRM V1.0",
+  "description":          "The Data Type exchanged between A-User Control (AUC) and Harmoniser (HRM). It has two modes, told apart by Mode: Request (RQ), the directive of AUC to HRM, which harmonises the Actions and Process Actions of Execution and of Basic Knowledge (HRM) or stops (STP); and Response (RS), the status of HRM to AUC. Every Request is answered by a Response.",
+  "type":                 "object",
+  "additionalProperties": false,
+  "required":             [ "Header", "Mode", "MInstance", "UEnvironment", "SessionID", "AUCHRMID", "AUCHRMTime" ],
+
+  "properties":           {
+
+    "Header":             { "type": "string", "const": "PGM-UCH-V1.0" },
+    "Mode":               { "type": "string", "enum": [ "RQ", "RS" ], "description": "RQ: Request (AUC to HRM). RS: Response (HRM to AUC)." },
+    "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
+    "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
+    "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },
+    "AUCHRMID":      { "type": "string", "description": "Identifier of this Request or Response." },
+    "AUCHRMTime":    { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "Timeout":            { "type": "integer", "exclusiveMinimum": 0, "description": "Request only. The time, in milliseconds from the time of the Request, within which the Response shall be received. When it elapses without a Response, A-User Control treats the Request as not answered and the AIM shall not act on it any more." },
+    "RequestID":          { "type": "string", "description": "Response only. ID of the Request this Response answers." },
+    "Instruction":        { "type": "string", "enum": ["HRM", "STP"], "description": "Request only. The Instruction under which AUC issues the Request." },
+    "Exchange":           { "type": "object", "additionalProperties": false, "required": [ "Phase" ], "description": "Request only.",
+                            "properties": { "Phase": { "type": "string", "enum": [ "new", "continuation" ] }, "ResponseID": { "type": "string", "description": "ID of the Response to which a continuation Request follows." } } },
+    "Outcome":            { "type": "string", "enum": [ "achieved", "achieved_differently", "not_achieved" ], "description": "Response only. The outcome reached." },
+    "Reason":             { "type": "object", "additionalProperties": false, "required": [ "Code" ], "description": "Response only. Structured reason, required when Outcome is not 'achieved'.",
+                            "properties": { "Code": { "type": "string", "enum": [ "none", "service_unavailable", "constraint_conflict", "insufficient_context", "deadline_exceeded", "not_permitted" ] }, "Description": { "type": "string" } } },
+
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":      { "type": "string", "maxLength": 2048 } },
+
+  "allOf":                [ { "if": { "properties": { "Mode": { "const": "RQ" } } }, "then": { "required": [ "Instruction", "Exchange" ], "properties": { "RequestID": false, "Outcome": false, "Reason": false } } },
+                            { "if": { "properties": { "Mode": { "const": "RS" } } }, "then": { "required": [ "RequestID", "Outcome" ], "properties": { "Instruction": false, "Exchange": false } } },
+                            { "if": { "required": [ "Mode", "Outcome" ], "properties": { "Mode": { "const": "RS" }, "Outcome": { "enum": [ "achieved_differently", "not_achieved" ] } } }, "then": { "required": [ "Reason" ] } } ] }

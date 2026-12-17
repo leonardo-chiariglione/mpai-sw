@@ -1,0 +1,26 @@
+{ "$schema":              "https://json-schema.org/draft/2020-12/schema",
+  "$id":                  "https://services.mpai.community/schemas/MMC/V2.5/data/ExecReport.json",
+  "title":                "Exec Report V2.5",
+  "description":          "What comes back about the Actions and Process Actions that Execution has issued: the Response to each Process Action, the Events that came, and the end of the Workflow or its failure with the reason. It enters the A-User from the M-Instance and goes to State Generation, to keep the State true, and to Planning, which uses what was refused or is missing to make a new plan.",
+  "type":                 "object",
+  "additionalProperties": false,
+  "required":             [ "Header", "MInstance", "UEnvironment", "SessionID", "ExecReportID", "ExecReportTime", "WorkflowID" ],
+
+  "properties":           {
+
+    "Header":             { "type": "string", "const": "MMC-EXR-V2.5" },
+    "MInstance":          { "type": "string", "description": "Identifier of the M-Instance." },
+    "UEnvironment":       { "type": "string", "description": "Identifier of the U-Environment." },
+    "SessionID":          { "type": "string", "description": "Identifier of the A-User session." },
+    "ExecReportID":       { "type": "string" },
+    "ExecReportTime":     { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/SimpleTime.json" },
+    "WorkflowID":         { "type": "string", "description": "Identifier of the accepted Workflow this report is about." },
+
+    "Responses":          { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/ProcessAction.json" }, "description": "The Response to each Process Action that Execution has issued." },
+    "Events":             { "type": "array", "items": { "$ref": "https://services.mpai.community/schemas/MMM4/V3.0/data/Event.json" }, "description": "The Events that came while the Workflow was run." },
+    "End":                { "type": "object", "additionalProperties": false, "required": [ "Status" ], "description": "Present when the Workflow has ended.", "properties": {
+      "Status":           { "type": "string", "enum": [ "completed", "failed" ] },
+      "Reason":           { "type": "string", "description": "Why the Workflow failed." } } },
+
+    "DataXMData":         { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
+    "DescrMetadata":      { "type": "string", "maxLength": 2048 } } }

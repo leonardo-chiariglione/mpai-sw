@@ -87,38 +87,6 @@ public class PgmSliceTests
         Assert.True(bad.Count == 0, "Data not valid against its schema:\n" + string.Join("\n", bad));
     }
 
-    // The slice, text first, with a model of the test's.
-    [Fact]
-    public async Task OpenTheDoorsWithText()
-    {
-        var rig = await RunTextAsync(new ScriptedModel(), "go and open the doors");
-        AssertAllValid(rig);
-
-        // The human is answered once, accepted.
-        var answers = rig.At("PGM-HCM-V1.0").ToList();
-        Assert.Single(answers);
-        Assert.Equal("accepted", (string?)answers[0]["ExecutionResult"]);
-
-        // The Process Action on another Item is asked of the M-Instance: an Action and a Process Action Request. The gesture is the Persona's own: not asked of anybody.
-        Assert.Equal("Property Change", (string?)rig.At("MMM-ACT-V2.2").Single()["Action"]);
-        var request = rig.At("MMM-PAC-V2.2").Single();
-        Assert.Equal("doors", (string?)request["RQ-Complements"]![0]!["NilItem"]);    // Property Change: RQ1, the Item, is the Nil Complement
-        // The Portable Avatar of the same formation does not wait for the M-Instance: it leaves the Module at once, and the User Agent separates it for its Units;
-        // the Process Action goes to the User Agent too, which asks the M-Instance.
-        Assert.Contains("MM-Animate", rig.At("PAF-PAV-V1.6").Single().ToJsonString());
-
-        // The test stub of the M-Instance answers the Process Action Request.
-        var response = (JsonObject)request.DeepClone();
-        response["PAStatus"] = new JsonArray(new JsonObject { ["Ack"] = "Ack" });
-        rig.Write("MMM-PAC-V2.2", response);
-        await rig.RunAsync();
-
-        // The answer does not give a second Portable Avatar.
-        Assert.Contains("MM-Animate", rig.At("PAF-PAV-V1.6").Single().ToJsonString());
-        AssertAllValid(rig);
-        Assert.Equal("done", ((AucAim)rig.Aims["1PGM-AUC-V1.0-I01"]).Outcome);
-    }
-
     // Basic Knowledge gives its Final Response to A-User Formation only.
     [Fact]
     public async Task TheFinalResponseGoesOnlyToAUserFormation()

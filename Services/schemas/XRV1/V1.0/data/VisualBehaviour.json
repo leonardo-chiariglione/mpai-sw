@@ -18,15 +18,12 @@
         "ClappingIntensity":    { "type": "number", "minimum": 0, "maximum": 100, "description": "Intensity of the clapping, on a scale from 0 to 100." },
 
         "Gestures":             { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": [ "Gesture" ], "properties": {
-          "Gesture":            { "type": "string", "enum":  [ "Raising arms", "Waving", "Jumping",  "Pointing to a direction", "Dancing" ] },
+          "Gesture":            { "type": "string", "enum":  [ "Raising arms", "Waving", "Jumping",  "Pointing to a direction", "Dancing", "StandSit" ] },
           "Intensity":          { "type": "number", "minimum": 0, "maximum": 100, "description": "Intensity of the Gesture, on a scale from 0 to 100." },
           "JumpHeight":         { "type": "number", "minimum": 0, "description": "Height of the jump, in meters, when the Gesture is Jumping." },
-          "PointOfView":        { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json", "description": "Direction pointed to, when the Gesture is Pointing to a direction." },
-          "DanceObject":        { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/DanceObject.json", "description": "The dance, when the Gesture is Dancing." } } } },
+          "Gazing":             { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json", "description": "Direction pointed to, when the Gesture is Pointing to a direction." },
+          "DanceObject":        { "$ref": "https://services.mpai.community/schemas/XRV1/V1.0/data/DanceObject.json", "description": "The dance, when the Gesture is Dancing." } } } } }},
 
-        "Gazing":               { "$ref": "https://services.mpai.community/schemas/OSD/V1.5/data/PointOfView.json" },
-        "StadiumWave":          { "type": "boolean" },
-        "StandSit":             { "type": "boolean" } } },
 
     "DataXMData":               { "$ref": "https://services.mpai.community/schemas/PTF/V1.0/data/DataExchangeMetadata.json" },
     "DescrMetadata":            { "type": "string", "maxLength": 2048 } } }

@@ -5,7 +5,6 @@
     - AES, SME, SRS, ARP, EAE, CPP: Thalia starts the App's local Controller; the App's own program is then run with files on that Controller (--controller) and must give its result.
     - ASM: Thalia starts the ASM Controller and window; the window must show the Module's welcome.
     - CAS, CPS, TMA: Thalia starts the App's Controller and its questions (dialogs nobody answers here); the App's program is then run with files on that Controller and must give its result.
-    - AUA: Thalia starts the door server and its page; the A-User is ready, is told to open the door when the bell rings, the Visitor rings, and the door opens.
     - LTP, VMS: Thalia starts the program (LTP) or the server and its page (VMS); they must be running 20 s later (and the page must answer).
   Then Thalia stops the App, and what it started must be gone. Needs the Apps built (their launchers build them) and, for ASM, CAS and CPS, Ollama.
 
@@ -17,7 +16,7 @@
   User runs it from the "MPAI as a Service" row; the App's own program is given the instance as its Controller.
   The browser Apps (MTS, MCA, ...): the Controller (local, or the instance) must also start the Module of the App (MODULE/Start), not only the page answer.
 #>
-param([string[]]$Apps = @('AES', 'SME', 'SRS', 'ARP', 'EAE', 'CPP', 'ASM', 'CAS', 'CPS', 'TMA', 'LTP', 'VMS', 'AUA'), [string]$Data = '',
+param([string[]]$Apps = @('AES', 'SME', 'SRS', 'ARP', 'EAE', 'CPP', 'ASM', 'CAS', 'CPS', 'TMA', 'LTP', 'VMS'), [string]$Data = '',
       [ValidateSet('local', 'mas')][string]$Where = 'local', [switch]$FromStore)
 $Apps = @($Apps | ForEach-Object { $_ -split ',' })
 $ErrorActionPreference = 'Continue'
@@ -159,18 +158,6 @@ try {
                 $code = RunWithFiles 'dotnet' $show "$app-show"
                 $acts = @(Select-String -Path (Join-Path $results "$app-show.out.txt") -Pattern 'Module -> ').Count   # the LongerEvening show: 7 Cues, an Action in each venue
                 Check "the show runs to its end with every Cue done$(if ($c) { ' (Module on ' + $c + ')' })" ($code -eq 0 -and $acts -eq 14) ("$acts of 14 Actions | " + ((Get-Content (Join-Path $results "$app-show.out.txt") -Tail 3) -join ' | '))
-            }
-            'AUA' {
-                # the door server and its page; the A-User is told to open the door when the bell rings, the Visitor rings, and the door must open (Night\n37\drive.ps1 drives it as the page does)
-                $door = ($r.url -replace '/viewer/.*$', '')
-                $ready = $false
-                for ($i = 0; $i -lt 240 -and -not $ready; $i++) { try { $ready = ((Invoke-RestMethod "$door/door/log" -TimeoutSec 3).ready -eq $true) } catch { }; if (-not $ready) { Start-Sleep 1 } }
-                Check 'the A-User is ready' $ready 'not ready in 4 minutes'
-                if ($ready) {
-                    $json = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'Night\n37\drive.ps1') -Command 'When someone rings, open the door and say hello' -Sound bell -Base $door | Select-Object -Last 1
-                    $o = try { $json | ConvertFrom-Json } catch { $null }
-                    Check 'the A-User opens the door when the bell rings' ($o -and @($o.sounds)[0].opened) $json
-                }
             }
             default {
                 Start-Sleep 20

@@ -297,7 +297,7 @@ public sealed class DoorUseCase
         // ALL THE M-LOCATIONS, EACH IN ITS CONTEXT: a place within the place that contains it, the outermost within the M-Instance; and the Items that stand in a place.
         foreach (var (id, _) in m.List("MMM-LOC")) Is(id, PlnAim.Within, m.Get(id)?.Location ?? m.ID);
         foreach (var item in new[] { Door, HostPersona, VisitorPersona, Table }) if (m.Get(item)?.Location is { } place) Is(item, PlnAim.Within, place);
-        return new JsonObject { ["Header"] = "PGM-STT-V1.0", ["StateID"] = PgmAim.NewId("stt"), ["StateTime"] = PgmAim.Time(), ["Relations"] = relations };
+        return new JsonObject { ["Header"] = "MMC-STT-V2.5", ["StateID"] = PgmAim.NewId("stt"), ["StateTime"] = PgmAim.Time(), ["Relations"] = relations };
     }
 
     // The voice of A-User Formation: the Text-To-Speech of MMC (Piper), as a Speech Object whose data is a WAV file (16 kHz, 16 bit, mono).
@@ -323,7 +323,7 @@ public sealed class DoorUseCase
     // the Responses of the M-Instance to Room. The interpreter writes them to the Module's Ports, in the order each device produced them.
     private Task WriteAsync(string dataType, JsonNode data)
     {
-        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" or "PGM-STT-V1.0" => room, _ => hearing };
+        var device = dataType switch { "PGM-HCM-V1.0" or "OSD-BTO-V1.5" => command, "MMM-PAC-V2.2" or "MMC-STT-V2.5" => room, _ => hearing };
         device.Produce(dataType, data.ToJsonString());
         return Task.CompletedTask;
     }
@@ -389,7 +389,7 @@ public sealed class DoorUseCase
             ["Header"] = "PGM-HCM-V1.0", ["Mode"] = "RQ", ["MInstance"] = MI, ["UEnvironment"] = Human, ["SessionID"] = "door-session",
             ["HumanCommandID"] = $"hc-{++commands}", ["HumanCommandTime"] = PgmAim.Time(), ["CommandType"] = "instruct", ["CommandIntent"] = text
         };
-        if (DomainState() is { } domainState) await WriteAsync("PGM-STT-V1.0", domainState);   // the State as it is now, given to Domain Access at its Port
+        if (DomainState() is { } domainState) await WriteAsync("MMC-STT-V2.5", domainState);   // the State as it is now, given to Domain Access at its Port
         await WriteAsync("PGM-HCM-V1.0", hc);
         await WriteAsync("OSD-BTO-V1.5", PgmAim.Text(text));
     }
@@ -450,7 +450,7 @@ public sealed class DoorUseCase
             case "MMM-PAC-V2.2":
                 await PerformAsync(data);
                 break;
-            case "PGM-WKF-V1.0":
+            case "MMC-WKF-V2.5":
                 Orders.Run(data);
                 break;
             case "PAF-PAV-V1.6":

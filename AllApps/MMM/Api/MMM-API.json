@@ -7825,7 +7825,7 @@
           "const": "With"
          },
          "PerceptibilityState": {
-          "type": "integer",
+          "type": "integer", "description": "0=Imperceptible, 1=Perceptible. If no Perceptibility State is set, the Item is perceptible.",
           "enum": [
            0,
            1
@@ -14494,7 +14494,7 @@
       "description": "The Action of a Process adding an Asset to its repository and making it perceptible."
      },
      {
-      "const": "Property Manage",
+      "const": "Property Change",
       "description": "The Action of a Process modifying the perceptible characteristics of an Item:"
      },
      {
@@ -19124,7 +19124,7 @@
           "const": "With"
          },
          "PerceptibilityState": {
-          "type": "integer",
+          "type": "integer", "description": "0=Imperceptible, 1=Perceptible. If no Perceptibility State is set, the Item is perceptible.",
           "enum": [
            0,
            1

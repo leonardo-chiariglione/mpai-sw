@@ -58,7 +58,7 @@ public class DomainKnowledgeTests
     }
 
     // THE TWO LAYERS OF A CAV (2026-11-28): the Domain Type, from CAV-TEC V2.0 (the file of the Access of DKR), and the Domain Instance, the places of the Proving Ground.
-    private static JsonObject CavTec() => (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Root, "Apps", "CAV", "CAO", "Access", "CavTecDomainKnowledge.json")))!;
+    private static JsonObject CavTec() => (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(Repository.Root, "Apps", "CAV", "CAO", "Access", "CavTecDomainKnowledgeOntology.json")))!;
     private static List<string?> Found(string request) =>
         DkrAimProcessor.Retrieve(DkrAimProcessor.Merge(CavTec(), Cav()), request)["Items"]!.AsArray().Select(i => (string?)i!["ItemID"]).ToList();
 
@@ -85,6 +85,11 @@ public class DomainKnowledgeTests
     [InlineData("Please take me to the Roundabout.", "HCIMessage.RequestedRoutes,J23_0")]
     [InlineData("Yes, let's go.", "HCIMessage.RouteCommand:Execute")]
     [InlineData("Pull over, please.", "HCIMessage.RouteCommand:Suspend")]
+    // the words of the taxi (2026-12-12, the review of the lay words in the context of M3360): getting out ends the Route; "please go" executes it
+    [InlineData("Let me get out.", "HCIMessage.RouteCommand:Stop")]
+    [InlineData("I want to get off here.", "HCIMessage.RouteCommand:Stop")]
+    [InlineData("Taxi, let me out.", "HCIMessage.RouteCommand:Stop")]
+    [InlineData("Please go.", "HCIMessage.RouteCommand:Execute")]
     [InlineData("Banana", "")]
     public void TheItemsARequestNamesAreWhatItSelects(string request, string references)
     {
@@ -95,11 +100,13 @@ public class DomainKnowledgeTests
     }
 
     [Fact]
-    public void TheCavTecKnowledgeComesFromTheStandardAndSatisfiesItsSchema()
+    public void TheCavKnowledgeNamesItsSourcesAndSatisfiesItsSchema()
     {
         var tec = CavTec();
         Assert.Null(new Mpai.Mmm.Schemas(Repository.Schemas).Check(tec));
-        Assert.All(tec["Items"]!.AsArray(), i => Assert.StartsWith("https://mpai.community/standards/mpai-cav/tec/v2-0/", (string?)i!["Source"]));
+        // every item names its Source; the items of CAV-TEC (the Route Commands, the Routes and the terms of the standard) come from its web pages, the others from the Domain Ontology for Automobiles (M3332)
+        Assert.All(tec["Items"]!.AsArray(), i => Assert.False(string.IsNullOrWhiteSpace((string?)i!["Source"])));
+        Assert.True(tec["Items"]!.AsArray().Count(i => ((string?)i!["Source"])!.StartsWith("https://mpai.community/standards/mpai-cav/tec/v2-0/")) >= 20);
         Assert.Equal("HCIMessage.RouteCommand:Suspend", (string?)tec["Items"]!.AsArray().First(i => (string?)i!["ItemID"] == "cmd-suspend")!["Reference"]);
     }
 
