@@ -1,0 +1,716 @@
+@prefix auto: <https://ontologies.mpai.community/AUTO/V0.1/automobile#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://ontologies.mpai.community/AUTO/V0.1/automobile> a owl:Ontology ; rdfs:label "The automobile"@en ; owl:versionInfo "0.1" ;
+    rdfs:comment "A draft: not published, not part of a standard. The vocabulary of an automobile and of a ride for the MMM taxi and the MMM self-drive Apps, given to the A-User that serves the passenger."@en .
+
+auto:Place a owl:Class ; rdfs:label "Place"@en .
+auto:Road a owl:Class ; rdfs:label "Road"@en .
+auto:Vehicle a owl:Class ; rdfs:label "Vehicle"@en .
+auto:Part a owl:Class ; rdfs:label "Part"@en .
+auto:Sensor a owl:Class ; rdfs:label "Sensor"@en .
+auto:Signal a owl:Class ; rdfs:label "Signal"@en .
+auto:Role a owl:Class ; rdfs:label "Role"@en .
+auto:Thing a owl:Class ; rdfs:label "Thing"@en .
+auto:State a owl:Class ; rdfs:label "State"@en .
+auto:Quantity a owl:Class ; rdfs:label "Quantity"@en .
+auto:Activity a owl:Class ; rdfs:label "Activity"@en .
+auto:MPAIBuilding a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the MPAI building"@en .
+auto:MetaverseSquare a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Metaverse Square"@en .
+auto:EntrancePlaza a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Entrance Plaza"@en .
+auto:TaxiRank a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the taxi rank"@en .
+auto:TaxiBay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a bay of the taxi rank"@en .
+auto:LayBy a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the lay-by"@en .
+auto:Roundabout a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Roundabout"@en .
+auto:Park a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Park"@en .
+auto:ProvingGround a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Proving Ground"@en .
+auto:Stadium a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Stadium"@en .
+auto:Apartment a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the apartment"@en .
+auto:FrontOfTheApartment a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "in front of the apartment"@en .
+auto:Library a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Library"@en .
+auto:Cafe a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the Cafe"@en .
+auto:Home a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "home"@en .
+auto:Kerb a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the kerb"@en .
+auto:Pavement a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the pavement"@en .
+auto:CarPark a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a car park"@en .
+auto:ChargingPoint a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a charging point"@en .
+auto:Origin a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "where the ride starts"@en .
+auto:Destination a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the destination"@en .
+auto:PickUpPoint a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the pick-up point"@en .
+auto:DropOffPoint a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the drop-off point"@en .
+auto:WayPoint a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a way point"@en .
+auto:IntermediateStop a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "a stop on the way"@en .
+auto:Outside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "outside"@en .
+auto:Inside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "inside"@en .
+auto:Cabin a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Place ; rdfs:label "the cabin"@en .
+auto:Street a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a street"@en .
+auto:Avenue a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "an avenue"@en .
+auto:ApartmentStreet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "Apartment Street"@en .
+auto:StadiumStreet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "Stadium Street"@en .
+auto:Lane a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a lane"@en .
+auto:Junction a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a junction"@en .
+auto:RoundaboutEntry a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the entry of the Roundabout"@en .
+auto:RoundaboutExit a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "an exit of the Roundabout"@en .
+auto:PedestrianCrossing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a pedestrian crossing"@en .
+auto:StopLine a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the stop line"@en .
+auto:RoadSurface a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the road surface"@en .
+auto:Bend a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a bend"@en .
+auto:Straight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a straight"@en .
+auto:Hill a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a hill"@en .
+auto:SpeedBump a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a speed bump"@en .
+auto:SpeedLimit a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the speed limit"@en .
+auto:RoadEdge a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "the edge of the road"@en .
+auto:RoadWorks a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "road works"@en .
+auto:OneWayStreet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Road ; rdfs:label "a one-way street"@en .
+auto:Automobile a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "an automobile"@en .
+auto:Car a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "a car"@en .
+auto:Saloon a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "a saloon car"@en .
+auto:Taxi a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "a taxi"@en .
+auto:PersonalCAV a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "my CAV, the personal CAV of its H-User"@en .
+auto:ElectricAutomobile a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "an electric automobile"@en .
+auto:ConnectedAutonomousVehicle a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Vehicle ; rdfs:label "a connected autonomous vehicle"@en .
+auto:Door a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the door"@en .
+auto:PassengerDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the door for the passenger"@en .
+auto:Seat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the seat"@en .
+auto:PassengerSeat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the passenger seat"@en .
+auto:SeatBelt a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the seat belt"@en .
+auto:Window a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the window"@en .
+auto:Boot a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the boot"@en .
+auto:Bonnet a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the bonnet"@en .
+auto:Wheel a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a wheel"@en .
+auto:Tyre a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a tyre"@en .
+auto:Brake a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the brake"@en .
+auto:SteeringWheel a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the steering wheel"@en .
+auto:Accelerator a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the accelerator"@en .
+auto:ElectricMotor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the electric motor"@en .
+auto:Battery a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the battery"@en .
+auto:ChargingPort a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the charging port"@en .
+auto:Headlamp a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a headlamp"@en .
+auto:BrakeLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a brake light"@en .
+auto:IndicatorLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "an indicator light"@en .
+auto:HazardLights a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the hazard lights"@en .
+auto:Horn a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the horn"@en .
+auto:WindscreenWiper a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a windscreen wiper"@en .
+auto:Mirror a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a mirror"@en .
+auto:Dashboard a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the dashboard"@en .
+auto:Display a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the display of the cabin"@en .
+auto:Speaker a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the speaker of the cabin"@en .
+auto:CabinMicrophone a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the microphone of the cabin"@en .
+auto:TaxiSign a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the TAXI sign on the roof"@en .
+auto:Taximeter a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the taximeter"@en .
+auto:Roof a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the roof"@en .
+auto:Windscreen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the windscreen"@en .
+auto:Bumper a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "a bumper"@en .
+auto:DoorLock a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the lock of the door"@en .
+auto:ChildLock a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the child lock"@en .
+auto:AirConditioning a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the air conditioning"@en .
+auto:Handle a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the door handle"@en .
+auto:Luggage a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Part ; rdfs:label "the luggage"@en .
+auto:Camera a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "a camera"@en .
+auto:OutsideCamera a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the camera outside the vehicle"@en .
+auto:CabinCamera a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the camera of the cabin"@en .
+auto:Lidar a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the lidar"@en .
+auto:Radar a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the radar"@en .
+auto:UltrasonicSensor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "an ultrasonic sensor"@en .
+auto:PositioningReceiver a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the positioning receiver"@en .
+auto:WheelSpeedSensor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the wheel speed sensor"@en .
+auto:InertialUnit a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the inertial unit"@en .
+auto:Speedometer a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the speedometer"@en .
+auto:BatteryGauge a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the battery gauge"@en .
+auto:RainSensor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Sensor ; rdfs:label "the rain sensor"@en .
+auto:TrafficLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a traffic light"@en .
+auto:RedLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a red light"@en .
+auto:AmberLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "an amber light"@en .
+auto:GreenLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a green light"@en .
+auto:StopSign a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a stop sign"@en .
+auto:GiveWaySign a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a give-way sign"@en .
+auto:SpeedLimitSign a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a speed limit sign"@en .
+auto:PedestrianSignal a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a pedestrian signal"@en .
+auto:Sound a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "a sound"@en .
+auto:HornSound a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "the sound of the horn"@en .
+auto:DoorSound a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Signal ; rdfs:label "the sound of the door"@en .
+auto:Passenger a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the passenger"@en .
+auto:Driver a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the driver"@en .
+auto:TaxiDriver a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the driver of the taxi"@en .
+auto:CAVProcess a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the CAV, the Process that drives"@en .
+auto:HCIAUser a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the A-User of the Human-CAV Interaction"@en .
+auto:Owner a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the owner of the CAV"@en .
+auto:Rider a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the rider"@en .
+auto:Pedestrian a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "a pedestrian"@en .
+auto:Cyclist a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "a cyclist"@en .
+auto:OtherRoadUser a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "another road user"@en .
+auto:TaxiOperator a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the operator of the taxi service"@en .
+auto:ProvingGroundService a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the Proving Ground Service"@en .
+auto:HUser a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "the H-User"@en .
+auto:Visitor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Role ; rdfs:label "a visitor"@en .
+auto:Ride a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the ride"@en .
+auto:Trip a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the trip"@en .
+auto:Booking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the booking"@en .
+auto:Fare a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the fare"@en .
+auto:FareCard a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the fare card"@en .
+auto:Payment a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the payment"@en .
+auto:Receipt a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the receipt"@en .
+auto:Route a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the route"@en .
+auto:LeastTimeRoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the quickest route"@en .
+auto:SightseeingRoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a route for sightseeing"@en .
+auto:AlternativeRoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "another route"@en .
+auto:RouteChoice a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the choice of the route"@en .
+auto:OfflineMap a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the map"@en .
+auto:RideRight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the Right for the ride"@en .
+auto:DigitalKey a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the digital key"@en .
+auto:Belongings a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the belongings"@en .
+auto:Message a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a message"@en .
+auto:ViewOfTheRoad a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a view of the road"@en .
+auto:ViewOfTheOutside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a view of the outside"@en .
+auto:Reason a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the reason"@en .
+auto:Rule a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "a rule of the road"@en .
+auto:Weather a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the weather"@en .
+auto:Grip a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the grip of the road"@en .
+auto:Time a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Thing ; rdfs:label "the time"@en .
+auto:Free a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "free"@en .
+auto:Hired a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "hired"@en .
+auto:Waiting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "waiting"@en .
+auto:OnTheWay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "on the way"@en .
+auto:Arrived a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "arrived"@en .
+auto:Aboard a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "aboard"@en .
+auto:Moving a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "moving"@en .
+auto:Stopped a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "stopped"@en .
+auto:Parked a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "parked"@en .
+auto:Occupied a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "occupied"@en .
+auto:Empty a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "empty"@en .
+auto:DoorOpen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "the door is open"@en .
+auto:DoorClosed a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "the door is closed"@en .
+auto:DoorLocked a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "the door is locked"@en .
+auto:Charging a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "charging"@en .
+auto:Charged a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "charged"@en .
+auto:BatteryLow a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "the battery is low"@en .
+auto:Seated a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "seated"@en .
+auto:BeltFastened a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "the belt is fastened"@en .
+auto:Recognised a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "recognised"@en .
+auto:NotRecognised a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "not recognised"@en .
+auto:AtTheBay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "at its bay"@en .
+auto:Delayed a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "delayed"@en .
+auto:Lost a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:State ; rdfs:label "lost"@en .
+auto:Speed a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the speed"@en .
+auto:Distance a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the distance"@en .
+auto:Duration a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the duration"@en .
+auto:EstimatedArrival a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the estimated time of arrival"@en .
+auto:FareAmount a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the amount of the fare"@en .
+auto:BatteryLevel a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the level of the battery"@en .
+auto:Range a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the range"@en .
+auto:Acceleration a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the acceleration"@en .
+auto:Heading a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the heading"@en .
+auto:Position a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the position"@en .
+auto:Temperature a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the temperature"@en .
+auto:Visibility a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the visibility"@en .
+auto:DistanceToTheCarAhead a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Quantity ; rdfs:label "the distance to the car ahead"@en .
+auto:CallingATaxi a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "calling a taxi"@en ; skos:altLabel "call a taxi"@en ; skos:altLabel "get me a taxi"@en ; skos:altLabel "I need a taxi"@en ; skos:altLabel "I want a taxi"@en ; skos:altLabel "order a taxi"@en .
+auto:HailingATaxi a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "hailing a taxi"@en ; skos:altLabel "taxi"@en ; skos:altLabel "taxi please"@en ; skos:altLabel "over here"@en .
+auto:WaitingAtTheRank a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "waiting at the rank"@en .
+auto:BookingARide a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "booking a ride"@en ; skos:altLabel "book a ride"@en ; skos:altLabel "book a taxi"@en ; skos:altLabel "I would like a ride"@en .
+auto:GivingTheDestination a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "giving the destination"@en ; skos:altLabel "take me to the Roundabout"@en ; skos:altLabel "take me to the Park"@en ; skos:altLabel "take me to the Library"@en ; skos:altLabel "take me to the Cafe"@en ; skos:altLabel "take me to the Stadium"@en ; skos:altLabel "take me to the MPAI building"@en ; skos:altLabel "to the Roundabout"@en ; skos:altLabel "to the Park"@en ; skos:altLabel "I want to go to"@en ; skos:altLabel "drive me to"@en ; skos:altLabel "go to"@en .
+auto:ChangingTheDestination a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "changing the destination"@en ; skos:altLabel "change the destination"@en ; skos:altLabel "go somewhere else"@en ; skos:altLabel "take me somewhere else"@en ; skos:altLabel "no, to the"@en .
+auto:ConfirmingTheFare a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "confirming the fare"@en ; skos:altLabel "that is fine"@en ; skos:altLabel "that is ok"@en ; skos:altLabel "I accept the fare"@en ; skos:altLabel "yes"@en .
+auto:PayingTheFare a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "paying the fare"@en ; skos:altLabel "pay the fare"@en ; skos:altLabel "I will pay"@en ; skos:altLabel "here is the card"@en ; skos:altLabel "pay with the card"@en .
+auto:AskingTheFare a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "asking the fare"@en ; skos:altLabel "how much is the fare"@en ; skos:altLabel "how much will it cost"@en ; skos:altLabel "what is the fare"@en ; skos:altLabel "what will it cost"@en .
+auto:AskingTheTime a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "asking how long it takes"@en ; skos:altLabel "how long will it take"@en ; skos:altLabel "when do we arrive"@en ; skos:altLabel "how long is it"@en ; skos:altLabel "what time do we arrive"@en ; skos:altLabel "are we there yet"@en .
+auto:CancellingTheRide a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "cancelling the ride"@en ; skos:altLabel "cancel the ride"@en ; skos:altLabel "cancel the taxi"@en ; skos:altLabel "I do not need it any more"@en ; skos:altLabel "never mind"@en .
+auto:WalkingToTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "walking to the door"@en .
+auto:RecognisingThePassenger a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "recognising the passenger"@en .
+auto:UnlockingTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "unlocking the door"@en ; skos:altLabel "unlock the door"@en .
+auto:OpeningTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "opening the door"@en ; skos:altLabel "open the door"@en ; skos:altLabel "open the door please"@en ; skos:altLabel "let me in"@en .
+auto:GettingIn a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "getting in"@en ; skos:altLabel "get in"@en ; skos:altLabel "I get in"@en ; skos:altLabel "I am getting in"@en .
+auto:TakingTheSeat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "taking the seat"@en ; skos:altLabel "sit down"@en ; skos:altLabel "take a seat"@en ; skos:altLabel "sit on the seat"@en .
+auto:FasteningTheSeatBelt a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "fastening the seat belt"@en ; skos:altLabel "fasten the seat belt"@en ; skos:altLabel "put on the seat belt"@en ; skos:altLabel "belt up"@en .
+auto:ClosingTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "closing the door"@en ; skos:altLabel "close the door"@en ; skos:altLabel "shut the door"@en .
+auto:GoingAboard a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "going aboard"@en .
+auto:GivingTheRightForTheRide a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "giving the Right for the ride"@en .
+auto:TakingTheRightBack a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "taking the Right back"@en .
+auto:SettingOff a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "setting off"@en ; skos:altLabel "go"@en ; skos:altLabel "let us go"@en ; skos:altLabel "set off"@en ; skos:altLabel "start"@en ; skos:altLabel "drive off"@en ; skos:altLabel "off we go"@en .
+auto:Driving a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "driving"@en ; skos:altLabel "drive"@en ; skos:altLabel "drive on"@en .
+auto:Accelerating a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "accelerating"@en ; skos:altLabel "faster"@en ; skos:altLabel "go faster"@en ; skos:altLabel "speed up"@en ; skos:altLabel "accelerate"@en .
+auto:Slowing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "slowing down"@en ; skos:altLabel "slower"@en ; skos:altLabel "go slower"@en ; skos:altLabel "slow down"@en ; skos:altLabel "take it easy"@en .
+auto:Braking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "braking"@en .
+auto:Stopping a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "stopping"@en ; skos:altLabel "stop"@en ; skos:altLabel "stop here"@en ; skos:altLabel "stop the car"@en ; skos:altLabel "pull over"@en ; skos:altLabel "halt"@en .
+auto:StoppingAtALight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "stopping at a red light"@en .
+auto:WaitingAtTheLight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "waiting at the light"@en .
+auto:GoingOnAtGreen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "going on at green"@en .
+auto:TurningLeft a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "turning left"@en ; skos:altLabel "turn left"@en ; skos:altLabel "left at the next junction"@en .
+auto:TurningRight a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "turning right"@en ; skos:altLabel "turn right"@en ; skos:altLabel "right at the next junction"@en .
+auto:GoingStraightOn a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "going straight on"@en ; skos:altLabel "go straight on"@en ; skos:altLabel "keep going straight"@en ; skos:altLabel "straight ahead"@en .
+auto:EnteringTheRoundabout a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "entering the Roundabout"@en .
+auto:LeavingTheRoundabout a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "leaving the Roundabout"@en .
+auto:GivingWay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "giving way"@en .
+auto:FollowingTheRoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "following the route"@en .
+auto:ChoosingARoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "choosing a route"@en ; skos:altLabel "show me the routes"@en ; skos:altLabel "which routes are there"@en ; skos:altLabel "what routes are there"@en ; skos:altLabel "suggest a route"@en .
+auto:SelectingARoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "selecting a route"@en ; skos:altLabel "take the first route"@en ; skos:altLabel "take the second route"@en ; skos:altLabel "take the quickest route"@en ; skos:altLabel "take the scenic route"@en ; skos:altLabel "the second one"@en ; skos:altLabel "the first one"@en .
+auto:AddingAStop a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "adding a stop on the way"@en ; skos:altLabel "stop at the Library on the way"@en ; skos:altLabel "stop at the Cafe on the way"@en ; skos:altLabel "stop at the Park on the way"@en ; skos:altLabel "with a stop at"@en ; skos:altLabel "stop on the way at"@en ; skos:altLabel "make a stop at"@en .
+auto:StoppingOnTheWay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "stopping on the way"@en .
+auto:ChangingLane a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "changing lane"@en .
+auto:Overtaking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "overtaking"@en ; skos:altLabel "overtake"@en ; skos:altLabel "pass the car ahead"@en .
+auto:Reversing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "reversing"@en ; skos:altLabel "reverse"@en ; skos:altLabel "go back a little"@en .
+auto:AvoidingAnObstacle a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "avoiding an obstacle"@en .
+auto:HonkingTheHorn a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "sounding the horn"@en ; skos:altLabel "sound the horn"@en ; skos:altLabel "honk"@en .
+auto:SwitchingTheLights a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "switching the lights"@en .
+auto:AskingWhyWeStopped a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "asking why we stopped"@en ; skos:altLabel "why did we stop"@en ; skos:altLabel "why are we stopping"@en ; skos:altLabel "why have we stopped"@en ; skos:altLabel "what is the matter"@en .
+auto:AskingTheBattery a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "asking about the battery"@en ; skos:altLabel "how is the battery"@en ; skos:altLabel "how much battery is left"@en ; skos:altLabel "what is the battery level"@en ; skos:altLabel "is there enough battery"@en ; skos:altLabel "how far can we go"@en .
+auto:AskingWhereWeAre a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "asking where we are"@en ; skos:altLabel "where are we"@en ; skos:altLabel "where is the taxi"@en ; skos:altLabel "what is this place"@en .
+auto:AskingTheSpeed a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "asking the speed"@en ; skos:altLabel "how fast are we going"@en ; skos:altLabel "what is our speed"@en .
+auto:ShowingTheRoad a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "showing the road"@en ; skos:altLabel "show me the road"@en ; skos:altLabel "show me the road ahead"@en ; skos:altLabel "let me see the road"@en .
+auto:ShowingTheOutside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "showing the outside"@en ; skos:altLabel "show me the outside"@en ; skos:altLabel "show me the outside of the MPAI building"@en ; skos:altLabel "what is outside"@en ; skos:altLabel "let me see outside"@en .
+auto:AnnouncingTheArrival a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "announcing the arrival"@en .
+auto:AnnouncingTheRoute a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "saying the route"@en .
+auto:SayingWhatChanges a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "saying what changes on the way"@en .
+auto:Arriving a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "arriving"@en .
+auto:Parking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "parking"@en ; skos:altLabel "park here"@en ; skos:altLabel "park the car"@en ; skos:altLabel "find a place to park"@en .
+auto:StoppingTheRide a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "stopping the ride"@en ; skos:altLabel "stop the ride"@en ; skos:altLabel "let me out"@en ; skos:altLabel "I want to get out"@en ; skos:altLabel "drop me here"@en ; skos:altLabel "this is fine, stop"@en .
+auto:GettingOut a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "getting out"@en ; skos:altLabel "get out"@en ; skos:altLabel "I get out"@en ; skos:altLabel "I am getting out"@en ; skos:altLabel "step out"@en .
+auto:LeavingTheTaxi a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "leaving the taxi"@en .
+auto:ReturningToTheBay a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "returning to the bay"@en ; skos:altLabel "go back to the rank"@en ; skos:altLabel "go back to the bay"@en .
+auto:ComingToThePassenger a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "coming to the passenger"@en .
+auto:TakingMeHome a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "taking the passenger home"@en ; skos:altLabel "take me home"@en ; skos:altLabel "go home"@en ; skos:altLabel "back home"@en .
+auto:CallingMyCAV a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "calling my CAV"@en ; skos:altLabel "call my CAV"@en ; skos:altLabel "bring my CAV"@en ; skos:altLabel "where is my CAV"@en ; skos:altLabel "bring the car round"@en ; skos:altLabel "come and get me"@en .
+auto:TakingMeForARide a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "taking me out for a ride"@en ; skos:altLabel "take me out for a ride"@en ; skos:altLabel "take me for a ride"@en ; skos:altLabel "let us go for a drive"@en ; skos:altLabel "a ride please"@en ; skos:altLabel "take me for a spin"@en .
+auto:ChargingTheBattery a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "charging the battery"@en ; skos:altLabel "charge the battery"@en ; skos:altLabel "go and charge"@en ; skos:altLabel "plug it in"@en .
+auto:WaitingForMe a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "waiting for the passenger"@en ; skos:altLabel "wait for me"@en ; skos:altLabel "wait here"@en ; skos:altLabel "stay here"@en .
+auto:HandingOverTheKey a owl:Class, owl:NamedIndividual ; rdfs:subClassOf auto:Activity ; rdfs:label "handing over the digital key"@en ; skos:altLabel "give the key to"@en ; skos:altLabel "let him use my CAV"@en .
+
+auto:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .
+auto:locatedAt a owl:ObjectProperty ; rdfs:range auto:Place ; rdfs:label "X is at Y"@en .
+auto:startsAt a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:range auto:Place ; rdfs:label "X starts at Y"@en .
+auto:endsAt a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:range auto:Place ; rdfs:label "X ends at Y"@en .
+auto:doneAt a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:label "X is done at Y"@en .
+auto:doneBy a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:range auto:Role ; rdfs:label "X is done by Y"@en .
+auto:doneWith a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:label "X is done with Y"@en .
+auto:concerns a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:label "X concerns Y"@en .
+auto:needs a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:label "X needs Y"@en .
+auto:results a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:range auto:State ; rdfs:label "X results in Y"@en .
+auto:followedBy a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:range auto:Activity ; rdfs:label "after X comes Y"@en .
+auto:triggeredBy a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:label "X is triggered by Y"@en .
+auto:allowedBy a owl:ObjectProperty ; rdfs:domain auto:Activity ; rdfs:label "X is allowed by Y"@en .
+auto:usedFor a owl:ObjectProperty ; rdfs:range auto:Activity ; rdfs:label "X is used for Y"@en .
+auto:measures a owl:ObjectProperty ; rdfs:domain auto:Sensor ; rdfs:range auto:Quantity ; rdfs:label "X measures Y"@en .
+auto:detects a owl:ObjectProperty ; rdfs:domain auto:Sensor ; rdfs:label "X detects Y"@en .
+auto:indicates a owl:ObjectProperty ; rdfs:domain auto:Signal ; rdfs:label "X tells Y"@en .
+auto:canBe a owl:ObjectProperty ; rdfs:range auto:State ; rdfs:label "X can be Y"@en .
+auto:hasQuantity a owl:ObjectProperty ; rdfs:range auto:Quantity ; rdfs:label "X has Y"@en .
+auto:carries a owl:ObjectProperty ; rdfs:domain auto:Vehicle ; rdfs:label "X carries Y"@en .
+auto:drivenBy a owl:ObjectProperty ; rdfs:domain auto:Vehicle ; rdfs:range auto:Role ; rdfs:label "X is driven by Y"@en .
+auto:ownedBy a owl:ObjectProperty ; rdfs:range auto:Role ; rdfs:label "X belongs to Y"@en .
+auto:runsOn a owl:ObjectProperty ; rdfs:domain auto:Vehicle ; rdfs:range auto:Road ; rdfs:label "X runs on Y"@en .
+auto:leadsTo a owl:ObjectProperty ; rdfs:range auto:Place ; rdfs:label "X leads to Y"@en .
+auto:mayDo a owl:ObjectProperty ; rdfs:domain auto:Role ; rdfs:range auto:Activity ; rdfs:label "X may see to Y"@en .
+auto:mayNotDo a owl:ObjectProperty ; rdfs:domain auto:Role ; rdfs:range auto:Activity ; rdfs:label "X may not see to Y"@en .
+auto:shouldDo a owl:ObjectProperty ; rdfs:domain auto:Role ; rdfs:range auto:Activity ; rdfs:label "X should see to Y"@en .
+auto:shouldNotDo a owl:ObjectProperty ; rdfs:domain auto:Role ; rdfs:range auto:Activity ; rdfs:label "X should refrain from Y"@en .
+
+auto:TaxiRank auto:locatedAt auto:MetaverseSquare .
+auto:TaxiBay auto:partOf auto:TaxiRank .
+auto:LayBy auto:locatedAt auto:MetaverseSquare .
+auto:EntrancePlaza auto:leadsTo auto:MPAIBuilding .
+auto:ApartmentStreet auto:leadsTo auto:Apartment .
+auto:StadiumStreet auto:leadsTo auto:Stadium .
+auto:FrontOfTheApartment auto:partOf auto:ApartmentStreet .
+auto:RoundaboutEntry auto:partOf auto:Roundabout .
+auto:RoundaboutExit auto:partOf auto:Roundabout .
+auto:StopLine auto:partOf auto:Junction .
+auto:Roundabout auto:locatedAt auto:ProvingGround .
+auto:Park auto:locatedAt auto:ProvingGround .
+auto:Stadium auto:locatedAt auto:ProvingGround .
+auto:Kerb auto:partOf auto:Street .
+auto:Pavement auto:partOf auto:Street .
+auto:Lane auto:partOf auto:Street .
+auto:PedestrianCrossing auto:partOf auto:Street .
+auto:SpeedBump auto:partOf auto:Street .
+auto:TrafficLight auto:partOf auto:Junction .
+auto:StopSign auto:partOf auto:Junction .
+auto:GiveWaySign auto:partOf auto:Junction .
+auto:SpeedLimitSign auto:partOf auto:Street .
+auto:Cabin auto:partOf auto:Automobile .
+auto:Origin auto:leadsTo auto:Destination .
+auto:Taxi auto:carries auto:Passenger .
+auto:Taxi auto:drivenBy auto:CAVProcess .
+auto:Taxi auto:ownedBy auto:TaxiOperator .
+auto:Taxi auto:canBe auto:Free .
+auto:Taxi auto:canBe auto:Hired .
+auto:Taxi auto:canBe auto:AtTheBay .
+auto:Taxi auto:canBe auto:OnTheWay .
+auto:Taxi auto:canBe auto:Occupied .
+auto:Taxi auto:canBe auto:Empty .
+auto:PersonalCAV auto:carries auto:Owner .
+auto:PersonalCAV auto:drivenBy auto:CAVProcess .
+auto:PersonalCAV auto:ownedBy auto:Owner .
+auto:PersonalCAV auto:canBe auto:Waiting .
+auto:PersonalCAV auto:canBe auto:Parked .
+auto:PersonalCAV auto:canBe auto:Moving .
+auto:PersonalCAV auto:canBe auto:Charging .
+auto:PersonalCAV auto:canBe auto:BatteryLow .
+auto:Automobile auto:canBe auto:Moving .
+auto:Automobile auto:canBe auto:Stopped .
+auto:Automobile auto:canBe auto:Parked .
+auto:Automobile auto:canBe auto:Occupied .
+auto:Automobile auto:canBe auto:Empty .
+auto:Automobile auto:runsOn auto:Street .
+auto:Automobile auto:runsOn auto:Avenue .
+auto:Automobile auto:runsOn auto:Lane .
+auto:Automobile auto:hasQuantity auto:Speed .
+auto:Automobile auto:hasQuantity auto:Position .
+auto:Automobile auto:hasQuantity auto:Heading .
+auto:Automobile auto:hasQuantity auto:Acceleration .
+auto:Automobile auto:hasQuantity auto:BatteryLevel .
+auto:Automobile auto:hasQuantity auto:Range .
+auto:Taxi auto:hasQuantity auto:FareAmount .
+auto:Ride auto:hasQuantity auto:Distance .
+auto:Ride auto:hasQuantity auto:Duration .
+auto:Ride auto:hasQuantity auto:EstimatedArrival .
+auto:Ride auto:hasQuantity auto:FareAmount .
+auto:Route auto:hasQuantity auto:Distance .
+auto:Route auto:hasQuantity auto:Duration .
+auto:Door auto:partOf auto:Automobile .
+auto:Seat auto:partOf auto:Automobile .
+auto:SeatBelt auto:partOf auto:Automobile .
+auto:Window auto:partOf auto:Automobile .
+auto:Boot auto:partOf auto:Automobile .
+auto:Bonnet auto:partOf auto:Automobile .
+auto:Wheel auto:partOf auto:Automobile .
+auto:Brake auto:partOf auto:Automobile .
+auto:SteeringWheel auto:partOf auto:Automobile .
+auto:Accelerator auto:partOf auto:Automobile .
+auto:ElectricMotor auto:partOf auto:Automobile .
+auto:Battery auto:partOf auto:Automobile .
+auto:ChargingPort auto:partOf auto:Automobile .
+auto:Headlamp auto:partOf auto:Automobile .
+auto:BrakeLight auto:partOf auto:Automobile .
+auto:IndicatorLight auto:partOf auto:Automobile .
+auto:HazardLights auto:partOf auto:Automobile .
+auto:Horn auto:partOf auto:Automobile .
+auto:WindscreenWiper auto:partOf auto:Automobile .
+auto:Mirror auto:partOf auto:Automobile .
+auto:Dashboard auto:partOf auto:Automobile .
+auto:Display auto:partOf auto:Automobile .
+auto:Speaker auto:partOf auto:Automobile .
+auto:CabinMicrophone auto:partOf auto:Automobile .
+auto:Roof auto:partOf auto:Automobile .
+auto:Windscreen auto:partOf auto:Automobile .
+auto:Bumper auto:partOf auto:Automobile .
+auto:AirConditioning auto:partOf auto:Automobile .
+auto:PassengerDoor auto:partOf auto:Automobile .
+auto:PassengerSeat auto:partOf auto:Cabin .
+auto:Tyre auto:partOf auto:Wheel .
+auto:DoorLock auto:partOf auto:Door .
+auto:ChildLock auto:partOf auto:Door .
+auto:Handle auto:partOf auto:Door .
+auto:TaxiSign auto:partOf auto:Taxi .
+auto:Taximeter auto:partOf auto:Taxi .
+auto:Door auto:canBe auto:DoorOpen .
+auto:Door auto:canBe auto:DoorClosed .
+auto:Door auto:canBe auto:DoorLocked .
+auto:Battery auto:canBe auto:Charging .
+auto:Battery auto:canBe auto:Charged .
+auto:Battery auto:canBe auto:BatteryLow .
+auto:Seat auto:canBe auto:Occupied .
+auto:Seat auto:canBe auto:Empty .
+auto:SeatBelt auto:canBe auto:BeltFastened .
+auto:Battery auto:hasQuantity auto:BatteryLevel .
+auto:Battery auto:hasQuantity auto:Range .
+auto:Battery auto:hasQuantity auto:Temperature .
+auto:Wheel auto:hasQuantity auto:Speed .
+auto:Camera auto:partOf auto:Automobile .
+auto:Lidar auto:partOf auto:Automobile .
+auto:Radar auto:partOf auto:Automobile .
+auto:UltrasonicSensor auto:partOf auto:Automobile .
+auto:PositioningReceiver auto:partOf auto:Automobile .
+auto:WheelSpeedSensor auto:partOf auto:Automobile .
+auto:InertialUnit auto:partOf auto:Automobile .
+auto:Speedometer auto:partOf auto:Automobile .
+auto:BatteryGauge auto:partOf auto:Automobile .
+auto:RainSensor auto:partOf auto:Automobile .
+auto:OutsideCamera auto:partOf auto:Automobile .
+auto:CabinCamera auto:partOf auto:Cabin .
+auto:OutsideCamera auto:usedFor auto:RecognisingThePassenger .
+auto:CabinCamera auto:usedFor auto:RecognisingThePassenger .
+auto:CabinMicrophone auto:usedFor auto:GivingTheDestination .
+auto:Speaker auto:usedFor auto:AnnouncingTheArrival .
+auto:Display auto:usedFor auto:ShowingTheRoad .
+auto:Camera auto:detects auto:TrafficLight .
+auto:Camera auto:detects auto:RedLight .
+auto:Camera auto:detects auto:GreenLight .
+auto:Camera auto:detects auto:AmberLight .
+auto:Camera auto:detects auto:StopSign .
+auto:Camera auto:detects auto:StopLine .
+auto:Camera auto:detects auto:Pedestrian .
+auto:Camera auto:detects auto:Cyclist .
+auto:Camera auto:detects auto:PedestrianCrossing .
+auto:Lidar auto:detects auto:OtherRoadUser .
+auto:Lidar auto:detects auto:Pedestrian .
+auto:Lidar auto:detects auto:Cyclist .
+auto:Lidar auto:detects auto:RoadEdge .
+auto:Radar auto:detects auto:OtherRoadUser .
+auto:UltrasonicSensor auto:detects auto:OtherRoadUser .
+auto:Lidar auto:measures auto:DistanceToTheCarAhead .
+auto:Radar auto:measures auto:DistanceToTheCarAhead .
+auto:Radar auto:measures auto:Speed .
+auto:Speedometer auto:measures auto:Speed .
+auto:WheelSpeedSensor auto:measures auto:Speed .
+auto:PositioningReceiver auto:measures auto:Position .
+auto:InertialUnit auto:measures auto:Acceleration .
+auto:InertialUnit auto:measures auto:Heading .
+auto:BatteryGauge auto:measures auto:BatteryLevel .
+auto:Camera auto:measures auto:Visibility .
+auto:RedLight auto:indicates auto:StoppingAtALight .
+auto:AmberLight auto:indicates auto:Slowing .
+auto:GreenLight auto:indicates auto:GoingOnAtGreen .
+auto:StopSign auto:indicates auto:Stopping .
+auto:GiveWaySign auto:indicates auto:GivingWay .
+auto:RedLight auto:partOf auto:TrafficLight .
+auto:AmberLight auto:partOf auto:TrafficLight .
+auto:GreenLight auto:partOf auto:TrafficLight .
+auto:CallingATaxi auto:followedBy auto:WaitingAtTheRank .
+auto:HailingATaxi auto:followedBy auto:WalkingToTheDoor .
+auto:BookingARide auto:followedBy auto:ComingToThePassenger .
+auto:ComingToThePassenger auto:followedBy auto:WalkingToTheDoor .
+auto:WalkingToTheDoor auto:followedBy auto:RecognisingThePassenger .
+auto:RecognisingThePassenger auto:followedBy auto:UnlockingTheDoor .
+auto:UnlockingTheDoor auto:followedBy auto:OpeningTheDoor .
+auto:OpeningTheDoor auto:followedBy auto:GettingIn .
+auto:GettingIn auto:followedBy auto:TakingTheSeat .
+auto:TakingTheSeat auto:followedBy auto:FasteningTheSeatBelt .
+auto:FasteningTheSeatBelt auto:followedBy auto:ClosingTheDoor .
+auto:ClosingTheDoor auto:followedBy auto:GivingTheDestination .
+auto:GivingTheDestination auto:followedBy auto:ConfirmingTheFare .
+auto:ConfirmingTheFare auto:followedBy auto:GivingTheRightForTheRide .
+auto:GivingTheRightForTheRide auto:followedBy auto:GoingAboard .
+auto:GoingAboard auto:followedBy auto:SettingOff .
+auto:SettingOff auto:followedBy auto:Driving .
+auto:Driving auto:followedBy auto:FollowingTheRoute .
+auto:FollowingTheRoute auto:followedBy auto:Arriving .
+auto:Arriving auto:followedBy auto:AnnouncingTheArrival .
+auto:AnnouncingTheArrival auto:followedBy auto:StoppingTheRide .
+auto:StoppingTheRide auto:followedBy auto:OpeningTheDoor .
+auto:GettingOut auto:followedBy auto:TakingTheRightBack .
+auto:TakingTheRightBack auto:followedBy auto:ClosingTheDoor .
+auto:LeavingTheTaxi auto:followedBy auto:ReturningToTheBay .
+auto:ChoosingARoute auto:followedBy auto:SelectingARoute .
+auto:SelectingARoute auto:followedBy auto:FollowingTheRoute .
+auto:AddingAStop auto:followedBy auto:FollowingTheRoute .
+auto:StoppingAtALight auto:followedBy auto:WaitingAtTheLight .
+auto:WaitingAtTheLight auto:followedBy auto:GoingOnAtGreen .
+auto:EnteringTheRoundabout auto:followedBy auto:LeavingTheRoundabout .
+auto:Slowing auto:followedBy auto:Stopping .
+auto:Braking auto:followedBy auto:Stopping .
+auto:Stopping auto:followedBy auto:Parking .
+auto:CallingMyCAV auto:followedBy auto:ComingToThePassenger .
+auto:TakingMeForARide auto:followedBy auto:ChoosingARoute .
+auto:PayingTheFare auto:followedBy auto:GettingOut .
+auto:GettingOut auto:followedBy auto:LeavingTheTaxi .
+auto:StoppingAtALight auto:triggeredBy auto:RedLight .
+auto:GoingOnAtGreen auto:triggeredBy auto:GreenLight .
+auto:Slowing auto:triggeredBy auto:AmberLight .
+auto:Stopping auto:triggeredBy auto:StopSign .
+auto:GivingWay auto:triggeredBy auto:GiveWaySign .
+auto:Braking auto:triggeredBy auto:AvoidingAnObstacle .
+auto:RecognisingThePassenger auto:triggeredBy auto:WalkingToTheDoor .
+auto:OpeningTheDoor auto:triggeredBy auto:RecognisingThePassenger .
+auto:AnnouncingTheArrival auto:triggeredBy auto:Arriving .
+auto:CallingATaxi auto:doneBy auto:Passenger .
+auto:HailingATaxi auto:doneBy auto:Passenger .
+auto:WaitingAtTheRank auto:doneBy auto:Passenger .
+auto:BookingARide auto:doneBy auto:Passenger .
+auto:GivingTheDestination auto:doneBy auto:Passenger .
+auto:ChangingTheDestination auto:doneBy auto:Passenger .
+auto:ConfirmingTheFare auto:doneBy auto:Passenger .
+auto:PayingTheFare auto:doneBy auto:Passenger .
+auto:AskingTheFare auto:doneBy auto:Passenger .
+auto:AskingTheTime auto:doneBy auto:Passenger .
+auto:CancellingTheRide auto:doneBy auto:Passenger .
+auto:WalkingToTheDoor auto:doneBy auto:Passenger .
+auto:GettingIn auto:doneBy auto:Passenger .
+auto:TakingTheSeat auto:doneBy auto:Passenger .
+auto:FasteningTheSeatBelt auto:doneBy auto:Passenger .
+auto:GoingAboard auto:doneBy auto:Passenger .
+auto:ChoosingARoute auto:doneBy auto:Passenger .
+auto:SelectingARoute auto:doneBy auto:Passenger .
+auto:AddingAStop auto:doneBy auto:Passenger .
+auto:AskingWhyWeStopped auto:doneBy auto:Passenger .
+auto:AskingTheBattery auto:doneBy auto:Passenger .
+auto:AskingWhereWeAre auto:doneBy auto:Passenger .
+auto:AskingTheSpeed auto:doneBy auto:Passenger .
+auto:GettingOut auto:doneBy auto:Passenger .
+auto:LeavingTheTaxi auto:doneBy auto:Passenger .
+auto:GivingTheRightForTheRide auto:doneBy auto:Passenger .
+auto:CallingMyCAV auto:doneBy auto:Passenger .
+auto:TakingMeForARide auto:doneBy auto:Passenger .
+auto:StoppingTheRide auto:doneBy auto:Passenger .
+auto:RecognisingThePassenger auto:doneBy auto:CAVProcess .
+auto:UnlockingTheDoor auto:doneBy auto:CAVProcess .
+auto:OpeningTheDoor auto:doneBy auto:CAVProcess .
+auto:ClosingTheDoor auto:doneBy auto:CAVProcess .
+auto:SettingOff auto:doneBy auto:CAVProcess .
+auto:Driving auto:doneBy auto:CAVProcess .
+auto:Accelerating auto:doneBy auto:CAVProcess .
+auto:Slowing auto:doneBy auto:CAVProcess .
+auto:Braking auto:doneBy auto:CAVProcess .
+auto:Stopping auto:doneBy auto:CAVProcess .
+auto:StoppingAtALight auto:doneBy auto:CAVProcess .
+auto:WaitingAtTheLight auto:doneBy auto:CAVProcess .
+auto:GoingOnAtGreen auto:doneBy auto:CAVProcess .
+auto:TurningLeft auto:doneBy auto:CAVProcess .
+auto:TurningRight auto:doneBy auto:CAVProcess .
+auto:GoingStraightOn auto:doneBy auto:CAVProcess .
+auto:EnteringTheRoundabout auto:doneBy auto:CAVProcess .
+auto:LeavingTheRoundabout auto:doneBy auto:CAVProcess .
+auto:GivingWay auto:doneBy auto:CAVProcess .
+auto:FollowingTheRoute auto:doneBy auto:CAVProcess .
+auto:StoppingOnTheWay auto:doneBy auto:CAVProcess .
+auto:ChangingLane auto:doneBy auto:CAVProcess .
+auto:Overtaking auto:doneBy auto:CAVProcess .
+auto:Reversing auto:doneBy auto:CAVProcess .
+auto:AvoidingAnObstacle auto:doneBy auto:CAVProcess .
+auto:HonkingTheHorn auto:doneBy auto:CAVProcess .
+auto:SwitchingTheLights auto:doneBy auto:CAVProcess .
+auto:Arriving auto:doneBy auto:CAVProcess .
+auto:Parking auto:doneBy auto:CAVProcess .
+auto:ReturningToTheBay auto:doneBy auto:CAVProcess .
+auto:ComingToThePassenger auto:doneBy auto:CAVProcess .
+auto:TakingTheRightBack auto:doneBy auto:CAVProcess .
+auto:TakingMeHome auto:doneBy auto:CAVProcess .
+auto:ChargingTheBattery auto:doneBy auto:CAVProcess .
+auto:WaitingForMe auto:doneBy auto:CAVProcess .
+auto:AnnouncingTheArrival auto:doneBy auto:HCIAUser .
+auto:AnnouncingTheRoute auto:doneBy auto:HCIAUser .
+auto:SayingWhatChanges auto:doneBy auto:HCIAUser .
+auto:ShowingTheRoad auto:doneBy auto:HCIAUser .
+auto:ShowingTheOutside auto:doneBy auto:HCIAUser .
+auto:HandingOverTheKey auto:doneBy auto:Owner .
+auto:PayingTheFare auto:allowedBy auto:TaxiOperator .
+auto:GivingTheRightForTheRide auto:allowedBy auto:TaxiOperator .
+auto:CallingMyCAV auto:allowedBy auto:Owner .
+auto:TakingMeForARide auto:allowedBy auto:Owner .
+auto:UnlockingTheDoor auto:allowedBy auto:RideRight .
+auto:GoingAboard auto:allowedBy auto:RideRight .
+auto:OpeningTheDoor auto:allowedBy auto:RideRight .
+auto:WaitingAtTheRank auto:doneAt auto:TaxiRank .
+auto:ComingToThePassenger auto:endsAt auto:PickUpPoint .
+auto:Arriving auto:endsAt auto:Destination .
+auto:SettingOff auto:startsAt auto:Origin .
+auto:ReturningToTheBay auto:endsAt auto:TaxiBay .
+auto:TakingMeHome auto:endsAt auto:Home .
+auto:Parking auto:doneAt auto:CarPark .
+auto:ChargingTheBattery auto:doneAt auto:ChargingPoint .
+auto:StoppingAtALight auto:doneAt auto:Junction .
+auto:WaitingAtTheLight auto:doneAt auto:StopLine .
+auto:EnteringTheRoundabout auto:doneAt auto:RoundaboutEntry .
+auto:LeavingTheRoundabout auto:doneAt auto:RoundaboutExit .
+auto:GettingOut auto:doneAt auto:Kerb .
+auto:WalkingToTheDoor auto:doneAt auto:Kerb .
+auto:GettingIn auto:doneAt auto:PickUpPoint .
+auto:GettingOut auto:endsAt auto:DropOffPoint .
+auto:OpeningTheDoor auto:doneWith auto:Door .
+auto:ClosingTheDoor auto:doneWith auto:Door .
+auto:UnlockingTheDoor auto:doneWith auto:DoorLock .
+auto:FasteningTheSeatBelt auto:doneWith auto:SeatBelt .
+auto:TakingTheSeat auto:doneWith auto:PassengerSeat .
+auto:HonkingTheHorn auto:doneWith auto:Horn .
+auto:SwitchingTheLights auto:doneWith auto:Headlamp .
+auto:Braking auto:doneWith auto:Brake .
+auto:Accelerating auto:doneWith auto:Accelerator .
+auto:TurningLeft auto:doneWith auto:SteeringWheel .
+auto:TurningRight auto:doneWith auto:SteeringWheel .
+auto:ChargingTheBattery auto:doneWith auto:ChargingPort .
+auto:RecognisingThePassenger auto:doneWith auto:OutsideCamera .
+auto:RecognisingThePassenger auto:doneWith auto:CabinCamera .
+auto:RecognisingThePassenger auto:doneWith auto:CabinMicrophone .
+auto:GivingTheDestination auto:doneWith auto:CabinMicrophone .
+auto:AnnouncingTheArrival auto:doneWith auto:Speaker .
+auto:ShowingTheRoad auto:doneWith auto:Display .
+auto:ShowingTheOutside auto:doneWith auto:Display .
+auto:GivingTheDestination auto:concerns auto:Destination .
+auto:ChangingTheDestination auto:concerns auto:Destination .
+auto:ConfirmingTheFare auto:concerns auto:Fare .
+auto:PayingTheFare auto:concerns auto:Fare .
+auto:AskingTheFare auto:concerns auto:Fare .
+auto:AskingTheTime auto:concerns auto:EstimatedArrival .
+auto:CancellingTheRide auto:concerns auto:Booking .
+auto:BookingARide auto:concerns auto:Booking .
+auto:GivingTheRightForTheRide auto:concerns auto:RideRight .
+auto:TakingTheRightBack auto:concerns auto:RideRight .
+auto:ChoosingARoute auto:concerns auto:Route .
+auto:SelectingARoute auto:concerns auto:RouteChoice .
+auto:AddingAStop auto:concerns auto:IntermediateStop .
+auto:FollowingTheRoute auto:concerns auto:Route .
+auto:AskingWhyWeStopped auto:concerns auto:Reason .
+auto:AskingTheBattery auto:concerns auto:Battery .
+auto:AskingTheSpeed auto:concerns auto:Speed .
+auto:ShowingTheRoad auto:concerns auto:ViewOfTheRoad .
+auto:ShowingTheOutside auto:concerns auto:ViewOfTheOutside .
+auto:HandingOverTheKey auto:concerns auto:DigitalKey .
+auto:AnnouncingTheRoute auto:concerns auto:Route .
+auto:Arriving auto:concerns auto:Destination .
+auto:Parking auto:concerns auto:Automobile .
+auto:EnteringTheRoundabout auto:concerns auto:Roundabout .
+auto:LeavingTheRoundabout auto:concerns auto:Roundabout .
+auto:StoppingAtALight auto:concerns auto:TrafficLight .
+auto:Overtaking auto:concerns auto:OtherRoadUser .
+auto:GivingWay auto:concerns auto:OtherRoadUser .
+auto:AvoidingAnObstacle auto:concerns auto:OtherRoadUser .
+auto:TakingMeForARide auto:concerns auto:Ride .
+auto:CallingMyCAV auto:concerns auto:PersonalCAV .
+auto:CallingATaxi auto:concerns auto:Taxi .
+auto:HailingATaxi auto:concerns auto:Taxi .
+auto:WaitingAtTheRank auto:concerns auto:Taxi .
+auto:OpeningTheDoor auto:needs auto:RideRight .
+auto:GoingAboard auto:needs auto:RideRight .
+auto:SettingOff auto:needs auto:DoorClosed .
+auto:SettingOff auto:needs auto:Aboard .
+auto:SettingOff auto:needs auto:BeltFastened .
+auto:Driving auto:needs auto:Route .
+auto:FollowingTheRoute auto:needs auto:Route .
+auto:RecognisingThePassenger auto:needs auto:Passenger .
+auto:PayingTheFare auto:needs auto:Fare .
+auto:ConfirmingTheFare auto:needs auto:Fare .
+auto:TakingTheSeat auto:needs auto:DoorOpen .
+auto:GettingOut auto:needs auto:DoorOpen .
+auto:ChargingTheBattery auto:needs auto:Parked .
+auto:ComingToThePassenger auto:needs auto:Booking .
+auto:OpeningTheDoor auto:results auto:DoorOpen .
+auto:ClosingTheDoor auto:results auto:DoorClosed .
+auto:GettingIn auto:results auto:Aboard .
+auto:TakingTheSeat auto:results auto:Seated .
+auto:FasteningTheSeatBelt auto:results auto:BeltFastened .
+auto:SettingOff auto:results auto:Moving .
+auto:Stopping auto:results auto:Stopped .
+auto:Parking auto:results auto:Parked .
+auto:Arriving auto:results auto:Arrived .
+auto:GettingOut auto:results auto:Empty .
+auto:ReturningToTheBay auto:results auto:AtTheBay .
+auto:ReturningToTheBay auto:results auto:Free .
+auto:BookingARide auto:results auto:Hired .
+auto:ComingToThePassenger auto:results auto:OnTheWay .
+auto:WaitingAtTheRank auto:results auto:Waiting .
+auto:WaitingForMe auto:results auto:Waiting .
+auto:ChargingTheBattery auto:results auto:Charged .
+auto:RecognisingThePassenger auto:results auto:Recognised .
+auto:GoingAboard auto:results auto:Aboard .
+auto:CancellingTheRide auto:results auto:Free .
+auto:CAVProcess auto:shouldDo auto:StoppingAtALight .
+auto:CAVProcess auto:shouldDo auto:GivingWay .
+auto:CAVProcess auto:shouldNotDo auto:SettingOff .
+auto:CAVProcess auto:mayDo auto:OpeningTheDoor .
+auto:CAVProcess auto:mayDo auto:ClosingTheDoor .
+auto:CAVProcess auto:mayDo auto:StoppingOnTheWay .
+auto:CAVProcess auto:mayDo auto:HonkingTheHorn .
+auto:Passenger auto:mayDo auto:AskingWhyWeStopped .
+auto:Passenger auto:mayDo auto:ChangingTheDestination .
+auto:Passenger auto:mayDo auto:StoppingTheRide .
+auto:Passenger auto:mayDo auto:AddingAStop .
+auto:Passenger auto:mayNotDo auto:Driving .
+auto:Passenger auto:shouldDo auto:FasteningTheSeatBelt .
+auto:Passenger auto:shouldDo auto:PayingTheFare .
+auto:Owner auto:mayDo auto:CallingMyCAV .
+auto:Owner auto:mayDo auto:TakingMeForARide .
+auto:Owner auto:mayDo auto:HandingOverTheKey .
+auto:Visitor auto:mayNotDo auto:CallingMyCAV .
+auto:HCIAUser auto:shouldDo auto:SayingWhatChanges .
+auto:HCIAUser auto:shouldNotDo auto:Driving .

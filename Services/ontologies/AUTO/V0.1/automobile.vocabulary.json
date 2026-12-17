@@ -1,0 +1,4117 @@
+{
+ "Ontology": "https://ontologies.mpai.community/AUTO/V0.1/automobile#",
+ "Terms": [
+  {
+   "Id": "MPAIBuilding",
+   "Kind": "Place",
+   "Words": "the MPAI building",
+   "Sayings": []
+  },
+  {
+   "Id": "MetaverseSquare",
+   "Kind": "Place",
+   "Words": "the Metaverse Square",
+   "Sayings": []
+  },
+  {
+   "Id": "EntrancePlaza",
+   "Kind": "Place",
+   "Words": "the Entrance Plaza",
+   "Sayings": []
+  },
+  {
+   "Id": "TaxiRank",
+   "Kind": "Place",
+   "Words": "the taxi rank",
+   "Sayings": []
+  },
+  {
+   "Id": "TaxiBay",
+   "Kind": "Place",
+   "Words": "a bay of the taxi rank",
+   "Sayings": []
+  },
+  {
+   "Id": "LayBy",
+   "Kind": "Place",
+   "Words": "the lay-by",
+   "Sayings": []
+  },
+  {
+   "Id": "Roundabout",
+   "Kind": "Place",
+   "Words": "the Roundabout",
+   "Sayings": []
+  },
+  {
+   "Id": "Park",
+   "Kind": "Place",
+   "Words": "the Park",
+   "Sayings": []
+  },
+  {
+   "Id": "ProvingGround",
+   "Kind": "Place",
+   "Words": "the Proving Ground",
+   "Sayings": []
+  },
+  {
+   "Id": "Stadium",
+   "Kind": "Place",
+   "Words": "the Stadium",
+   "Sayings": []
+  },
+  {
+   "Id": "Apartment",
+   "Kind": "Place",
+   "Words": "the apartment",
+   "Sayings": []
+  },
+  {
+   "Id": "FrontOfTheApartment",
+   "Kind": "Place",
+   "Words": "in front of the apartment",
+   "Sayings": []
+  },
+  {
+   "Id": "Library",
+   "Kind": "Place",
+   "Words": "the Library",
+   "Sayings": []
+  },
+  {
+   "Id": "Cafe",
+   "Kind": "Place",
+   "Words": "the Cafe",
+   "Sayings": []
+  },
+  {
+   "Id": "Home",
+   "Kind": "Place",
+   "Words": "home",
+   "Sayings": []
+  },
+  {
+   "Id": "Kerb",
+   "Kind": "Place",
+   "Words": "the kerb",
+   "Sayings": []
+  },
+  {
+   "Id": "Pavement",
+   "Kind": "Place",
+   "Words": "the pavement",
+   "Sayings": []
+  },
+  {
+   "Id": "CarPark",
+   "Kind": "Place",
+   "Words": "a car park",
+   "Sayings": []
+  },
+  {
+   "Id": "ChargingPoint",
+   "Kind": "Place",
+   "Words": "a charging point",
+   "Sayings": []
+  },
+  {
+   "Id": "Origin",
+   "Kind": "Place",
+   "Words": "where the ride starts",
+   "Sayings": []
+  },
+  {
+   "Id": "Destination",
+   "Kind": "Place",
+   "Words": "the destination",
+   "Sayings": []
+  },
+  {
+   "Id": "PickUpPoint",
+   "Kind": "Place",
+   "Words": "the pick-up point",
+   "Sayings": []
+  },
+  {
+   "Id": "DropOffPoint",
+   "Kind": "Place",
+   "Words": "the drop-off point",
+   "Sayings": []
+  },
+  {
+   "Id": "WayPoint",
+   "Kind": "Place",
+   "Words": "a way point",
+   "Sayings": []
+  },
+  {
+   "Id": "IntermediateStop",
+   "Kind": "Place",
+   "Words": "a stop on the way",
+   "Sayings": []
+  },
+  {
+   "Id": "Outside",
+   "Kind": "Place",
+   "Words": "outside",
+   "Sayings": []
+  },
+  {
+   "Id": "Inside",
+   "Kind": "Place",
+   "Words": "inside",
+   "Sayings": []
+  },
+  {
+   "Id": "Cabin",
+   "Kind": "Place",
+   "Words": "the cabin",
+   "Sayings": []
+  },
+  {
+   "Id": "Street",
+   "Kind": "Road",
+   "Words": "a street",
+   "Sayings": []
+  },
+  {
+   "Id": "Avenue",
+   "Kind": "Road",
+   "Words": "an avenue",
+   "Sayings": []
+  },
+  {
+   "Id": "ApartmentStreet",
+   "Kind": "Road",
+   "Words": "Apartment Street",
+   "Sayings": []
+  },
+  {
+   "Id": "StadiumStreet",
+   "Kind": "Road",
+   "Words": "Stadium Street",
+   "Sayings": []
+  },
+  {
+   "Id": "Lane",
+   "Kind": "Road",
+   "Words": "a lane",
+   "Sayings": []
+  },
+  {
+   "Id": "Junction",
+   "Kind": "Road",
+   "Words": "a junction",
+   "Sayings": []
+  },
+  {
+   "Id": "RoundaboutEntry",
+   "Kind": "Road",
+   "Words": "the entry of the Roundabout",
+   "Sayings": []
+  },
+  {
+   "Id": "RoundaboutExit",
+   "Kind": "Road",
+   "Words": "an exit of the Roundabout",
+   "Sayings": []
+  },
+  {
+   "Id": "PedestrianCrossing",
+   "Kind": "Road",
+   "Words": "a pedestrian crossing",
+   "Sayings": []
+  },
+  {
+   "Id": "StopLine",
+   "Kind": "Road",
+   "Words": "the stop line",
+   "Sayings": []
+  },
+  {
+   "Id": "RoadSurface",
+   "Kind": "Road",
+   "Words": "the road surface",
+   "Sayings": []
+  },
+  {
+   "Id": "Bend",
+   "Kind": "Road",
+   "Words": "a bend",
+   "Sayings": []
+  },
+  {
+   "Id": "Straight",
+   "Kind": "Road",
+   "Words": "a straight",
+   "Sayings": []
+  },
+  {
+   "Id": "Hill",
+   "Kind": "Road",
+   "Words": "a hill",
+   "Sayings": []
+  },
+  {
+   "Id": "SpeedBump",
+   "Kind": "Road",
+   "Words": "a speed bump",
+   "Sayings": []
+  },
+  {
+   "Id": "SpeedLimit",
+   "Kind": "Road",
+   "Words": "the speed limit",
+   "Sayings": []
+  },
+  {
+   "Id": "RoadEdge",
+   "Kind": "Road",
+   "Words": "the edge of the road",
+   "Sayings": []
+  },
+  {
+   "Id": "RoadWorks",
+   "Kind": "Road",
+   "Words": "road works",
+   "Sayings": []
+  },
+  {
+   "Id": "OneWayStreet",
+   "Kind": "Road",
+   "Words": "a one-way street",
+   "Sayings": []
+  },
+  {
+   "Id": "Automobile",
+   "Kind": "Vehicle",
+   "Words": "an automobile",
+   "Sayings": []
+  },
+  {
+   "Id": "Car",
+   "Kind": "Vehicle",
+   "Words": "a car",
+   "Sayings": []
+  },
+  {
+   "Id": "Saloon",
+   "Kind": "Vehicle",
+   "Words": "a saloon car",
+   "Sayings": []
+  },
+  {
+   "Id": "Taxi",
+   "Kind": "Vehicle",
+   "Words": "a taxi",
+   "Sayings": []
+  },
+  {
+   "Id": "PersonalCAV",
+   "Kind": "Vehicle",
+   "Words": "my CAV, the personal CAV of its H-User",
+   "Sayings": []
+  },
+  {
+   "Id": "ElectricAutomobile",
+   "Kind": "Vehicle",
+   "Words": "an electric automobile",
+   "Sayings": []
+  },
+  {
+   "Id": "ConnectedAutonomousVehicle",
+   "Kind": "Vehicle",
+   "Words": "a connected autonomous vehicle",
+   "Sayings": []
+  },
+  {
+   "Id": "Door",
+   "Kind": "Part",
+   "Words": "the door",
+   "Sayings": []
+  },
+  {
+   "Id": "PassengerDoor",
+   "Kind": "Part",
+   "Words": "the door for the passenger",
+   "Sayings": []
+  },
+  {
+   "Id": "Seat",
+   "Kind": "Part",
+   "Words": "the seat",
+   "Sayings": []
+  },
+  {
+   "Id": "PassengerSeat",
+   "Kind": "Part",
+   "Words": "the passenger seat",
+   "Sayings": []
+  },
+  {
+   "Id": "SeatBelt",
+   "Kind": "Part",
+   "Words": "the seat belt",
+   "Sayings": []
+  },
+  {
+   "Id": "Window",
+   "Kind": "Part",
+   "Words": "the window",
+   "Sayings": []
+  },
+  {
+   "Id": "Boot",
+   "Kind": "Part",
+   "Words": "the boot",
+   "Sayings": []
+  },
+  {
+   "Id": "Bonnet",
+   "Kind": "Part",
+   "Words": "the bonnet",
+   "Sayings": []
+  },
+  {
+   "Id": "Wheel",
+   "Kind": "Part",
+   "Words": "a wheel",
+   "Sayings": []
+  },
+  {
+   "Id": "Tyre",
+   "Kind": "Part",
+   "Words": "a tyre",
+   "Sayings": []
+  },
+  {
+   "Id": "Brake",
+   "Kind": "Part",
+   "Words": "the brake",
+   "Sayings": []
+  },
+  {
+   "Id": "SteeringWheel",
+   "Kind": "Part",
+   "Words": "the steering wheel",
+   "Sayings": []
+  },
+  {
+   "Id": "Accelerator",
+   "Kind": "Part",
+   "Words": "the accelerator",
+   "Sayings": []
+  },
+  {
+   "Id": "ElectricMotor",
+   "Kind": "Part",
+   "Words": "the electric motor",
+   "Sayings": []
+  },
+  {
+   "Id": "Battery",
+   "Kind": "Part",
+   "Words": "the battery",
+   "Sayings": []
+  },
+  {
+   "Id": "ChargingPort",
+   "Kind": "Part",
+   "Words": "the charging port",
+   "Sayings": []
+  },
+  {
+   "Id": "Headlamp",
+   "Kind": "Part",
+   "Words": "a headlamp",
+   "Sayings": []
+  },
+  {
+   "Id": "BrakeLight",
+   "Kind": "Part",
+   "Words": "a brake light",
+   "Sayings": []
+  },
+  {
+   "Id": "IndicatorLight",
+   "Kind": "Part",
+   "Words": "an indicator light",
+   "Sayings": []
+  },
+  {
+   "Id": "HazardLights",
+   "Kind": "Part",
+   "Words": "the hazard lights",
+   "Sayings": []
+  },
+  {
+   "Id": "Horn",
+   "Kind": "Part",
+   "Words": "the horn",
+   "Sayings": []
+  },
+  {
+   "Id": "WindscreenWiper",
+   "Kind": "Part",
+   "Words": "a windscreen wiper",
+   "Sayings": []
+  },
+  {
+   "Id": "Mirror",
+   "Kind": "Part",
+   "Words": "a mirror",
+   "Sayings": []
+  },
+  {
+   "Id": "Dashboard",
+   "Kind": "Part",
+   "Words": "the dashboard",
+   "Sayings": []
+  },
+  {
+   "Id": "Display",
+   "Kind": "Part",
+   "Words": "the display of the cabin",
+   "Sayings": []
+  },
+  {
+   "Id": "Speaker",
+   "Kind": "Part",
+   "Words": "the speaker of the cabin",
+   "Sayings": []
+  },
+  {
+   "Id": "CabinMicrophone",
+   "Kind": "Part",
+   "Words": "the microphone of the cabin",
+   "Sayings": []
+  },
+  {
+   "Id": "TaxiSign",
+   "Kind": "Part",
+   "Words": "the TAXI sign on the roof",
+   "Sayings": []
+  },
+  {
+   "Id": "Taximeter",
+   "Kind": "Part",
+   "Words": "the taximeter",
+   "Sayings": []
+  },
+  {
+   "Id": "Roof",
+   "Kind": "Part",
+   "Words": "the roof",
+   "Sayings": []
+  },
+  {
+   "Id": "Windscreen",
+   "Kind": "Part",
+   "Words": "the windscreen",
+   "Sayings": []
+  },
+  {
+   "Id": "Bumper",
+   "Kind": "Part",
+   "Words": "a bumper",
+   "Sayings": []
+  },
+  {
+   "Id": "DoorLock",
+   "Kind": "Part",
+   "Words": "the lock of the door",
+   "Sayings": []
+  },
+  {
+   "Id": "ChildLock",
+   "Kind": "Part",
+   "Words": "the child lock",
+   "Sayings": []
+  },
+  {
+   "Id": "AirConditioning",
+   "Kind": "Part",
+   "Words": "the air conditioning",
+   "Sayings": []
+  },
+  {
+   "Id": "Handle",
+   "Kind": "Part",
+   "Words": "the door handle",
+   "Sayings": []
+  },
+  {
+   "Id": "Luggage",
+   "Kind": "Part",
+   "Words": "the luggage",
+   "Sayings": []
+  },
+  {
+   "Id": "Camera",
+   "Kind": "Sensor",
+   "Words": "a camera",
+   "Sayings": []
+  },
+  {
+   "Id": "OutsideCamera",
+   "Kind": "Sensor",
+   "Words": "the camera outside the vehicle",
+   "Sayings": []
+  },
+  {
+   "Id": "CabinCamera",
+   "Kind": "Sensor",
+   "Words": "the camera of the cabin",
+   "Sayings": []
+  },
+  {
+   "Id": "Lidar",
+   "Kind": "Sensor",
+   "Words": "the lidar",
+   "Sayings": []
+  },
+  {
+   "Id": "Radar",
+   "Kind": "Sensor",
+   "Words": "the radar",
+   "Sayings": []
+  },
+  {
+   "Id": "UltrasonicSensor",
+   "Kind": "Sensor",
+   "Words": "an ultrasonic sensor",
+   "Sayings": []
+  },
+  {
+   "Id": "PositioningReceiver",
+   "Kind": "Sensor",
+   "Words": "the positioning receiver",
+   "Sayings": []
+  },
+  {
+   "Id": "WheelSpeedSensor",
+   "Kind": "Sensor",
+   "Words": "the wheel speed sensor",
+   "Sayings": []
+  },
+  {
+   "Id": "InertialUnit",
+   "Kind": "Sensor",
+   "Words": "the inertial unit",
+   "Sayings": []
+  },
+  {
+   "Id": "Speedometer",
+   "Kind": "Sensor",
+   "Words": "the speedometer",
+   "Sayings": []
+  },
+  {
+   "Id": "BatteryGauge",
+   "Kind": "Sensor",
+   "Words": "the battery gauge",
+   "Sayings": []
+  },
+  {
+   "Id": "RainSensor",
+   "Kind": "Sensor",
+   "Words": "the rain sensor",
+   "Sayings": []
+  },
+  {
+   "Id": "TrafficLight",
+   "Kind": "Signal",
+   "Words": "a traffic light",
+   "Sayings": []
+  },
+  {
+   "Id": "RedLight",
+   "Kind": "Signal",
+   "Words": "a red light",
+   "Sayings": []
+  },
+  {
+   "Id": "AmberLight",
+   "Kind": "Signal",
+   "Words": "an amber light",
+   "Sayings": []
+  },
+  {
+   "Id": "GreenLight",
+   "Kind": "Signal",
+   "Words": "a green light",
+   "Sayings": []
+  },
+  {
+   "Id": "StopSign",
+   "Kind": "Signal",
+   "Words": "a stop sign",
+   "Sayings": []
+  },
+  {
+   "Id": "GiveWaySign",
+   "Kind": "Signal",
+   "Words": "a give-way sign",
+   "Sayings": []
+  },
+  {
+   "Id": "SpeedLimitSign",
+   "Kind": "Signal",
+   "Words": "a speed limit sign",
+   "Sayings": []
+  },
+  {
+   "Id": "PedestrianSignal",
+   "Kind": "Signal",
+   "Words": "a pedestrian signal",
+   "Sayings": []
+  },
+  {
+   "Id": "Sound",
+   "Kind": "Signal",
+   "Words": "a sound",
+   "Sayings": []
+  },
+  {
+   "Id": "HornSound",
+   "Kind": "Signal",
+   "Words": "the sound of the horn",
+   "Sayings": []
+  },
+  {
+   "Id": "DoorSound",
+   "Kind": "Signal",
+   "Words": "the sound of the door",
+   "Sayings": []
+  },
+  {
+   "Id": "Passenger",
+   "Kind": "Role",
+   "Words": "the passenger",
+   "Sayings": []
+  },
+  {
+   "Id": "Driver",
+   "Kind": "Role",
+   "Words": "the driver",
+   "Sayings": []
+  },
+  {
+   "Id": "TaxiDriver",
+   "Kind": "Role",
+   "Words": "the driver of the taxi",
+   "Sayings": []
+  },
+  {
+   "Id": "CAVProcess",
+   "Kind": "Role",
+   "Words": "the CAV, the Process that drives",
+   "Sayings": []
+  },
+  {
+   "Id": "HCIAUser",
+   "Kind": "Role",
+   "Words": "the A-User of the Human-CAV Interaction",
+   "Sayings": []
+  },
+  {
+   "Id": "Owner",
+   "Kind": "Role",
+   "Words": "the owner of the CAV",
+   "Sayings": []
+  },
+  {
+   "Id": "Rider",
+   "Kind": "Role",
+   "Words": "the rider",
+   "Sayings": []
+  },
+  {
+   "Id": "Pedestrian",
+   "Kind": "Role",
+   "Words": "a pedestrian",
+   "Sayings": []
+  },
+  {
+   "Id": "Cyclist",
+   "Kind": "Role",
+   "Words": "a cyclist",
+   "Sayings": []
+  },
+  {
+   "Id": "OtherRoadUser",
+   "Kind": "Role",
+   "Words": "another road user",
+   "Sayings": []
+  },
+  {
+   "Id": "TaxiOperator",
+   "Kind": "Role",
+   "Words": "the operator of the taxi service",
+   "Sayings": []
+  },
+  {
+   "Id": "ProvingGroundService",
+   "Kind": "Role",
+   "Words": "the Proving Ground Service",
+   "Sayings": []
+  },
+  {
+   "Id": "HUser",
+   "Kind": "Role",
+   "Words": "the H-User",
+   "Sayings": []
+  },
+  {
+   "Id": "Visitor",
+   "Kind": "Role",
+   "Words": "a visitor",
+   "Sayings": []
+  },
+  {
+   "Id": "Ride",
+   "Kind": "Thing",
+   "Words": "the ride",
+   "Sayings": []
+  },
+  {
+   "Id": "Trip",
+   "Kind": "Thing",
+   "Words": "the trip",
+   "Sayings": []
+  },
+  {
+   "Id": "Booking",
+   "Kind": "Thing",
+   "Words": "the booking",
+   "Sayings": []
+  },
+  {
+   "Id": "Fare",
+   "Kind": "Thing",
+   "Words": "the fare",
+   "Sayings": []
+  },
+  {
+   "Id": "FareCard",
+   "Kind": "Thing",
+   "Words": "the fare card",
+   "Sayings": []
+  },
+  {
+   "Id": "Payment",
+   "Kind": "Thing",
+   "Words": "the payment",
+   "Sayings": []
+  },
+  {
+   "Id": "Receipt",
+   "Kind": "Thing",
+   "Words": "the receipt",
+   "Sayings": []
+  },
+  {
+   "Id": "Route",
+   "Kind": "Thing",
+   "Words": "the route",
+   "Sayings": []
+  },
+  {
+   "Id": "LeastTimeRoute",
+   "Kind": "Thing",
+   "Words": "the quickest route",
+   "Sayings": []
+  },
+  {
+   "Id": "SightseeingRoute",
+   "Kind": "Thing",
+   "Words": "a route for sightseeing",
+   "Sayings": []
+  },
+  {
+   "Id": "AlternativeRoute",
+   "Kind": "Thing",
+   "Words": "another route",
+   "Sayings": []
+  },
+  {
+   "Id": "RouteChoice",
+   "Kind": "Thing",
+   "Words": "the choice of the route",
+   "Sayings": []
+  },
+  {
+   "Id": "OfflineMap",
+   "Kind": "Thing",
+   "Words": "the map",
+   "Sayings": []
+  },
+  {
+   "Id": "RideRight",
+   "Kind": "Thing",
+   "Words": "the Right for the ride",
+   "Sayings": []
+  },
+  {
+   "Id": "DigitalKey",
+   "Kind": "Thing",
+   "Words": "the digital key",
+   "Sayings": []
+  },
+  {
+   "Id": "Belongings",
+   "Kind": "Thing",
+   "Words": "the belongings",
+   "Sayings": []
+  },
+  {
+   "Id": "Message",
+   "Kind": "Thing",
+   "Words": "a message",
+   "Sayings": []
+  },
+  {
+   "Id": "ViewOfTheRoad",
+   "Kind": "Thing",
+   "Words": "a view of the road",
+   "Sayings": []
+  },
+  {
+   "Id": "ViewOfTheOutside",
+   "Kind": "Thing",
+   "Words": "a view of the outside",
+   "Sayings": []
+  },
+  {
+   "Id": "Reason",
+   "Kind": "Thing",
+   "Words": "the reason",
+   "Sayings": []
+  },
+  {
+   "Id": "Rule",
+   "Kind": "Thing",
+   "Words": "a rule of the road",
+   "Sayings": []
+  },
+  {
+   "Id": "Weather",
+   "Kind": "Thing",
+   "Words": "the weather",
+   "Sayings": []
+  },
+  {
+   "Id": "Grip",
+   "Kind": "Thing",
+   "Words": "the grip of the road",
+   "Sayings": []
+  },
+  {
+   "Id": "Time",
+   "Kind": "Thing",
+   "Words": "the time",
+   "Sayings": []
+  },
+  {
+   "Id": "Free",
+   "Kind": "State",
+   "Words": "free",
+   "Sayings": []
+  },
+  {
+   "Id": "Hired",
+   "Kind": "State",
+   "Words": "hired",
+   "Sayings": []
+  },
+  {
+   "Id": "Waiting",
+   "Kind": "State",
+   "Words": "waiting",
+   "Sayings": []
+  },
+  {
+   "Id": "OnTheWay",
+   "Kind": "State",
+   "Words": "on the way",
+   "Sayings": []
+  },
+  {
+   "Id": "Arrived",
+   "Kind": "State",
+   "Words": "arrived",
+   "Sayings": []
+  },
+  {
+   "Id": "Aboard",
+   "Kind": "State",
+   "Words": "aboard",
+   "Sayings": []
+  },
+  {
+   "Id": "Moving",
+   "Kind": "State",
+   "Words": "moving",
+   "Sayings": []
+  },
+  {
+   "Id": "Stopped",
+   "Kind": "State",
+   "Words": "stopped",
+   "Sayings": []
+  },
+  {
+   "Id": "Parked",
+   "Kind": "State",
+   "Words": "parked",
+   "Sayings": []
+  },
+  {
+   "Id": "Occupied",
+   "Kind": "State",
+   "Words": "occupied",
+   "Sayings": []
+  },
+  {
+   "Id": "Empty",
+   "Kind": "State",
+   "Words": "empty",
+   "Sayings": []
+  },
+  {
+   "Id": "DoorOpen",
+   "Kind": "State",
+   "Words": "the door is open",
+   "Sayings": []
+  },
+  {
+   "Id": "DoorClosed",
+   "Kind": "State",
+   "Words": "the door is closed",
+   "Sayings": []
+  },
+  {
+   "Id": "DoorLocked",
+   "Kind": "State",
+   "Words": "the door is locked",
+   "Sayings": []
+  },
+  {
+   "Id": "Charging",
+   "Kind": "State",
+   "Words": "charging",
+   "Sayings": []
+  },
+  {
+   "Id": "Charged",
+   "Kind": "State",
+   "Words": "charged",
+   "Sayings": []
+  },
+  {
+   "Id": "BatteryLow",
+   "Kind": "State",
+   "Words": "the battery is low",
+   "Sayings": []
+  },
+  {
+   "Id": "Seated",
+   "Kind": "State",
+   "Words": "seated",
+   "Sayings": []
+  },
+  {
+   "Id": "BeltFastened",
+   "Kind": "State",
+   "Words": "the belt is fastened",
+   "Sayings": []
+  },
+  {
+   "Id": "Recognised",
+   "Kind": "State",
+   "Words": "recognised",
+   "Sayings": []
+  },
+  {
+   "Id": "NotRecognised",
+   "Kind": "State",
+   "Words": "not recognised",
+   "Sayings": []
+  },
+  {
+   "Id": "AtTheBay",
+   "Kind": "State",
+   "Words": "at its bay",
+   "Sayings": []
+  },
+  {
+   "Id": "Delayed",
+   "Kind": "State",
+   "Words": "delayed",
+   "Sayings": []
+  },
+  {
+   "Id": "Lost",
+   "Kind": "State",
+   "Words": "lost",
+   "Sayings": []
+  },
+  {
+   "Id": "Speed",
+   "Kind": "Quantity",
+   "Words": "the speed",
+   "Sayings": []
+  },
+  {
+   "Id": "Distance",
+   "Kind": "Quantity",
+   "Words": "the distance",
+   "Sayings": []
+  },
+  {
+   "Id": "Duration",
+   "Kind": "Quantity",
+   "Words": "the duration",
+   "Sayings": []
+  },
+  {
+   "Id": "EstimatedArrival",
+   "Kind": "Quantity",
+   "Words": "the estimated time of arrival",
+   "Sayings": []
+  },
+  {
+   "Id": "FareAmount",
+   "Kind": "Quantity",
+   "Words": "the amount of the fare",
+   "Sayings": []
+  },
+  {
+   "Id": "BatteryLevel",
+   "Kind": "Quantity",
+   "Words": "the level of the battery",
+   "Sayings": []
+  },
+  {
+   "Id": "Range",
+   "Kind": "Quantity",
+   "Words": "the range",
+   "Sayings": []
+  },
+  {
+   "Id": "Acceleration",
+   "Kind": "Quantity",
+   "Words": "the acceleration",
+   "Sayings": []
+  },
+  {
+   "Id": "Heading",
+   "Kind": "Quantity",
+   "Words": "the heading",
+   "Sayings": []
+  },
+  {
+   "Id": "Position",
+   "Kind": "Quantity",
+   "Words": "the position",
+   "Sayings": []
+  },
+  {
+   "Id": "Temperature",
+   "Kind": "Quantity",
+   "Words": "the temperature",
+   "Sayings": []
+  },
+  {
+   "Id": "Visibility",
+   "Kind": "Quantity",
+   "Words": "the visibility",
+   "Sayings": []
+  },
+  {
+   "Id": "DistanceToTheCarAhead",
+   "Kind": "Quantity",
+   "Words": "the distance to the car ahead",
+   "Sayings": []
+  },
+  {
+   "Id": "CallingATaxi",
+   "Kind": "Activity",
+   "Words": "calling a taxi",
+   "Sayings": [
+    "call a taxi",
+    "get me a taxi",
+    "I need a taxi",
+    "I want a taxi",
+    "order a taxi"
+   ]
+  },
+  {
+   "Id": "HailingATaxi",
+   "Kind": "Activity",
+   "Words": "hailing a taxi",
+   "Sayings": [
+    "taxi",
+    "taxi please",
+    "over here"
+   ]
+  },
+  {
+   "Id": "WaitingAtTheRank",
+   "Kind": "Activity",
+   "Words": "waiting at the rank",
+   "Sayings": []
+  },
+  {
+   "Id": "BookingARide",
+   "Kind": "Activity",
+   "Words": "booking a ride",
+   "Sayings": [
+    "book a ride",
+    "book a taxi",
+    "I would like a ride"
+   ]
+  },
+  {
+   "Id": "GivingTheDestination",
+   "Kind": "Activity",
+   "Words": "giving the destination",
+   "Sayings": [
+    "take me to the Roundabout",
+    "take me to the Park",
+    "take me to the Library",
+    "take me to the Cafe",
+    "take me to the Stadium",
+    "take me to the MPAI building",
+    "to the Roundabout",
+    "to the Park",
+    "I want to go to",
+    "drive me to",
+    "go to"
+   ]
+  },
+  {
+   "Id": "ChangingTheDestination",
+   "Kind": "Activity",
+   "Words": "changing the destination",
+   "Sayings": [
+    "change the destination",
+    "go somewhere else",
+    "take me somewhere else",
+    "no, to the"
+   ]
+  },
+  {
+   "Id": "ConfirmingTheFare",
+   "Kind": "Activity",
+   "Words": "confirming the fare",
+   "Sayings": [
+    "that is fine",
+    "that is ok",
+    "I accept the fare",
+    "yes"
+   ]
+  },
+  {
+   "Id": "PayingTheFare",
+   "Kind": "Activity",
+   "Words": "paying the fare",
+   "Sayings": [
+    "pay the fare",
+    "I will pay",
+    "here is the card",
+    "pay with the card"
+   ]
+  },
+  {
+   "Id": "AskingTheFare",
+   "Kind": "Activity",
+   "Words": "asking the fare",
+   "Sayings": [
+    "how much is the fare",
+    "how much will it cost",
+    "what is the fare",
+    "what will it cost"
+   ]
+  },
+  {
+   "Id": "AskingTheTime",
+   "Kind": "Activity",
+   "Words": "asking how long it takes",
+   "Sayings": [
+    "how long will it take",
+    "when do we arrive",
+    "how long is it",
+    "what time do we arrive",
+    "are we there yet"
+   ]
+  },
+  {
+   "Id": "CancellingTheRide",
+   "Kind": "Activity",
+   "Words": "cancelling the ride",
+   "Sayings": [
+    "cancel the ride",
+    "cancel the taxi",
+    "I do not need it any more",
+    "never mind"
+   ]
+  },
+  {
+   "Id": "WalkingToTheDoor",
+   "Kind": "Activity",
+   "Words": "walking to the door",
+   "Sayings": []
+  },
+  {
+   "Id": "RecognisingThePassenger",
+   "Kind": "Activity",
+   "Words": "recognising the passenger",
+   "Sayings": []
+  },
+  {
+   "Id": "UnlockingTheDoor",
+   "Kind": "Activity",
+   "Words": "unlocking the door",
+   "Sayings": [
+    "unlock the door"
+   ]
+  },
+  {
+   "Id": "OpeningTheDoor",
+   "Kind": "Activity",
+   "Words": "opening the door",
+   "Sayings": [
+    "open the door",
+    "open the door please",
+    "let me in"
+   ]
+  },
+  {
+   "Id": "GettingIn",
+   "Kind": "Activity",
+   "Words": "getting in",
+   "Sayings": [
+    "get in",
+    "I get in",
+    "I am getting in"
+   ]
+  },
+  {
+   "Id": "TakingTheSeat",
+   "Kind": "Activity",
+   "Words": "taking the seat",
+   "Sayings": [
+    "sit down",
+    "take a seat",
+    "sit on the seat"
+   ]
+  },
+  {
+   "Id": "FasteningTheSeatBelt",
+   "Kind": "Activity",
+   "Words": "fastening the seat belt",
+   "Sayings": [
+    "fasten the seat belt",
+    "put on the seat belt",
+    "belt up"
+   ]
+  },
+  {
+   "Id": "ClosingTheDoor",
+   "Kind": "Activity",
+   "Words": "closing the door",
+   "Sayings": [
+    "close the door",
+    "shut the door"
+   ]
+  },
+  {
+   "Id": "GoingAboard",
+   "Kind": "Activity",
+   "Words": "going aboard",
+   "Sayings": []
+  },
+  {
+   "Id": "GivingTheRightForTheRide",
+   "Kind": "Activity",
+   "Words": "giving the Right for the ride",
+   "Sayings": []
+  },
+  {
+   "Id": "TakingTheRightBack",
+   "Kind": "Activity",
+   "Words": "taking the Right back",
+   "Sayings": []
+  },
+  {
+   "Id": "SettingOff",
+   "Kind": "Activity",
+   "Words": "setting off",
+   "Sayings": [
+    "go",
+    "let us go",
+    "set off",
+    "start",
+    "drive off",
+    "off we go"
+   ]
+  },
+  {
+   "Id": "Driving",
+   "Kind": "Activity",
+   "Words": "driving",
+   "Sayings": [
+    "drive",
+    "drive on"
+   ]
+  },
+  {
+   "Id": "Accelerating",
+   "Kind": "Activity",
+   "Words": "accelerating",
+   "Sayings": [
+    "faster",
+    "go faster",
+    "speed up",
+    "accelerate"
+   ]
+  },
+  {
+   "Id": "Slowing",
+   "Kind": "Activity",
+   "Words": "slowing down",
+   "Sayings": [
+    "slower",
+    "go slower",
+    "slow down",
+    "take it easy"
+   ]
+  },
+  {
+   "Id": "Braking",
+   "Kind": "Activity",
+   "Words": "braking",
+   "Sayings": []
+  },
+  {
+   "Id": "Stopping",
+   "Kind": "Activity",
+   "Words": "stopping",
+   "Sayings": [
+    "stop",
+    "stop here",
+    "stop the car",
+    "pull over",
+    "halt"
+   ]
+  },
+  {
+   "Id": "StoppingAtALight",
+   "Kind": "Activity",
+   "Words": "stopping at a red light",
+   "Sayings": []
+  },
+  {
+   "Id": "WaitingAtTheLight",
+   "Kind": "Activity",
+   "Words": "waiting at the light",
+   "Sayings": []
+  },
+  {
+   "Id": "GoingOnAtGreen",
+   "Kind": "Activity",
+   "Words": "going on at green",
+   "Sayings": []
+  },
+  {
+   "Id": "TurningLeft",
+   "Kind": "Activity",
+   "Words": "turning left",
+   "Sayings": [
+    "turn left",
+    "left at the next junction"
+   ]
+  },
+  {
+   "Id": "TurningRight",
+   "Kind": "Activity",
+   "Words": "turning right",
+   "Sayings": [
+    "turn right",
+    "right at the next junction"
+   ]
+  },
+  {
+   "Id": "GoingStraightOn",
+   "Kind": "Activity",
+   "Words": "going straight on",
+   "Sayings": [
+    "go straight on",
+    "keep going straight",
+    "straight ahead"
+   ]
+  },
+  {
+   "Id": "EnteringTheRoundabout",
+   "Kind": "Activity",
+   "Words": "entering the Roundabout",
+   "Sayings": []
+  },
+  {
+   "Id": "LeavingTheRoundabout",
+   "Kind": "Activity",
+   "Words": "leaving the Roundabout",
+   "Sayings": []
+  },
+  {
+   "Id": "GivingWay",
+   "Kind": "Activity",
+   "Words": "giving way",
+   "Sayings": []
+  },
+  {
+   "Id": "FollowingTheRoute",
+   "Kind": "Activity",
+   "Words": "following the route",
+   "Sayings": []
+  },
+  {
+   "Id": "ChoosingARoute",
+   "Kind": "Activity",
+   "Words": "choosing a route",
+   "Sayings": [
+    "show me the routes",
+    "which routes are there",
+    "what routes are there",
+    "suggest a route"
+   ]
+  },
+  {
+   "Id": "SelectingARoute",
+   "Kind": "Activity",
+   "Words": "selecting a route",
+   "Sayings": [
+    "take the first route",
+    "take the second route",
+    "take the quickest route",
+    "take the scenic route",
+    "the second one",
+    "the first one"
+   ]
+  },
+  {
+   "Id": "AddingAStop",
+   "Kind": "Activity",
+   "Words": "adding a stop on the way",
+   "Sayings": [
+    "stop at the Library on the way",
+    "stop at the Cafe on the way",
+    "stop at the Park on the way",
+    "with a stop at",
+    "stop on the way at",
+    "make a stop at"
+   ]
+  },
+  {
+   "Id": "StoppingOnTheWay",
+   "Kind": "Activity",
+   "Words": "stopping on the way",
+   "Sayings": []
+  },
+  {
+   "Id": "ChangingLane",
+   "Kind": "Activity",
+   "Words": "changing lane",
+   "Sayings": []
+  },
+  {
+   "Id": "Overtaking",
+   "Kind": "Activity",
+   "Words": "overtaking",
+   "Sayings": [
+    "overtake",
+    "pass the car ahead"
+   ]
+  },
+  {
+   "Id": "Reversing",
+   "Kind": "Activity",
+   "Words": "reversing",
+   "Sayings": [
+    "reverse",
+    "go back a little"
+   ]
+  },
+  {
+   "Id": "AvoidingAnObstacle",
+   "Kind": "Activity",
+   "Words": "avoiding an obstacle",
+   "Sayings": []
+  },
+  {
+   "Id": "HonkingTheHorn",
+   "Kind": "Activity",
+   "Words": "sounding the horn",
+   "Sayings": [
+    "sound the horn",
+    "honk"
+   ]
+  },
+  {
+   "Id": "SwitchingTheLights",
+   "Kind": "Activity",
+   "Words": "switching the lights",
+   "Sayings": []
+  },
+  {
+   "Id": "AskingWhyWeStopped",
+   "Kind": "Activity",
+   "Words": "asking why we stopped",
+   "Sayings": [
+    "why did we stop",
+    "why are we stopping",
+    "why have we stopped",
+    "what is the matter"
+   ]
+  },
+  {
+   "Id": "AskingTheBattery",
+   "Kind": "Activity",
+   "Words": "asking about the battery",
+   "Sayings": [
+    "how is the battery",
+    "how much battery is left",
+    "what is the battery level",
+    "is there enough battery",
+    "how far can we go"
+   ]
+  },
+  {
+   "Id": "AskingWhereWeAre",
+   "Kind": "Activity",
+   "Words": "asking where we are",
+   "Sayings": [
+    "where are we",
+    "where is the taxi",
+    "what is this place"
+   ]
+  },
+  {
+   "Id": "AskingTheSpeed",
+   "Kind": "Activity",
+   "Words": "asking the speed",
+   "Sayings": [
+    "how fast are we going",
+    "what is our speed"
+   ]
+  },
+  {
+   "Id": "ShowingTheRoad",
+   "Kind": "Activity",
+   "Words": "showing the road",
+   "Sayings": [
+    "show me the road",
+    "show me the road ahead",
+    "let me see the road"
+   ]
+  },
+  {
+   "Id": "ShowingTheOutside",
+   "Kind": "Activity",
+   "Words": "showing the outside",
+   "Sayings": [
+    "show me the outside",
+    "show me the outside of the MPAI building",
+    "what is outside",
+    "let me see outside"
+   ]
+  },
+  {
+   "Id": "AnnouncingTheArrival",
+   "Kind": "Activity",
+   "Words": "announcing the arrival",
+   "Sayings": []
+  },
+  {
+   "Id": "AnnouncingTheRoute",
+   "Kind": "Activity",
+   "Words": "saying the route",
+   "Sayings": []
+  },
+  {
+   "Id": "SayingWhatChanges",
+   "Kind": "Activity",
+   "Words": "saying what changes on the way",
+   "Sayings": []
+  },
+  {
+   "Id": "Arriving",
+   "Kind": "Activity",
+   "Words": "arriving",
+   "Sayings": []
+  },
+  {
+   "Id": "Parking",
+   "Kind": "Activity",
+   "Words": "parking",
+   "Sayings": [
+    "park here",
+    "park the car",
+    "find a place to park"
+   ]
+  },
+  {
+   "Id": "StoppingTheRide",
+   "Kind": "Activity",
+   "Words": "stopping the ride",
+   "Sayings": [
+    "stop the ride",
+    "let me out",
+    "I want to get out",
+    "drop me here",
+    "this is fine, stop"
+   ]
+  },
+  {
+   "Id": "GettingOut",
+   "Kind": "Activity",
+   "Words": "getting out",
+   "Sayings": [
+    "get out",
+    "I get out",
+    "I am getting out",
+    "step out"
+   ]
+  },
+  {
+   "Id": "LeavingTheTaxi",
+   "Kind": "Activity",
+   "Words": "leaving the taxi",
+   "Sayings": []
+  },
+  {
+   "Id": "ReturningToTheBay",
+   "Kind": "Activity",
+   "Words": "returning to the bay",
+   "Sayings": [
+    "go back to the rank",
+    "go back to the bay"
+   ]
+  },
+  {
+   "Id": "ComingToThePassenger",
+   "Kind": "Activity",
+   "Words": "coming to the passenger",
+   "Sayings": []
+  },
+  {
+   "Id": "TakingMeHome",
+   "Kind": "Activity",
+   "Words": "taking the passenger home",
+   "Sayings": [
+    "take me home",
+    "go home",
+    "back home"
+   ]
+  },
+  {
+   "Id": "CallingMyCAV",
+   "Kind": "Activity",
+   "Words": "calling my CAV",
+   "Sayings": [
+    "call my CAV",
+    "bring my CAV",
+    "where is my CAV",
+    "bring the car round",
+    "come and get me"
+   ]
+  },
+  {
+   "Id": "TakingMeForARide",
+   "Kind": "Activity",
+   "Words": "taking me out for a ride",
+   "Sayings": [
+    "take me out for a ride",
+    "take me for a ride",
+    "let us go for a drive",
+    "a ride please",
+    "take me for a spin"
+   ]
+  },
+  {
+   "Id": "ChargingTheBattery",
+   "Kind": "Activity",
+   "Words": "charging the battery",
+   "Sayings": [
+    "charge the battery",
+    "go and charge",
+    "plug it in"
+   ]
+  },
+  {
+   "Id": "WaitingForMe",
+   "Kind": "Activity",
+   "Words": "waiting for the passenger",
+   "Sayings": [
+    "wait for me",
+    "wait here",
+    "stay here"
+   ]
+  },
+  {
+   "Id": "HandingOverTheKey",
+   "Kind": "Activity",
+   "Words": "handing over the digital key",
+   "Sayings": [
+    "give the key to",
+    "let him use my CAV"
+   ]
+  }
+ ],
+ "Relations": [
+  {
+   "Id": "locatedAt",
+   "Subject": [
+    "Vehicle",
+    "Part",
+    "Thing",
+    "Role",
+    "Place",
+    "Road"
+   ],
+   "Object": [
+    "Place"
+   ],
+   "Said": "{s} is at {o}"
+  },
+  {
+   "Id": "startsAt",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Place"
+   ],
+   "Said": "{s} starts at {o}"
+  },
+  {
+   "Id": "endsAt",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Place"
+   ],
+   "Said": "{s} ends at {o}"
+  },
+  {
+   "Id": "doneAt",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Place",
+    "Road"
+   ],
+   "Said": "{s} is done at {o}"
+  },
+  {
+   "Id": "doneBy",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Role"
+   ],
+   "Said": "{s} is done by {o}"
+  },
+  {
+   "Id": "doneWith",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Part",
+    "Sensor"
+   ],
+   "Said": "{s} is done with {o}"
+  },
+  {
+   "Id": "concerns",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Thing",
+    "Part",
+    "Vehicle",
+    "Place",
+    "Road",
+    "Quantity",
+    "Signal",
+    "Role"
+   ],
+   "Said": "{s} concerns {o}"
+  },
+  {
+   "Id": "needs",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Thing",
+    "State",
+    "Role"
+   ],
+   "Said": "{s} needs {o}"
+  },
+  {
+   "Id": "results",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "State"
+   ],
+   "Said": "{s} results in {o}"
+  },
+  {
+   "Id": "followedBy",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Activity"
+   ],
+   "Said": "after {s} comes {o}"
+  },
+  {
+   "Id": "triggeredBy",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Signal",
+    "Activity"
+   ],
+   "Said": "{s} is triggered by {o}"
+  },
+  {
+   "Id": "allowedBy",
+   "Subject": [
+    "Activity"
+   ],
+   "Object": [
+    "Role",
+    "Thing"
+   ],
+   "Said": "{s} is allowed by {o}"
+  },
+  {
+   "Id": "usedFor",
+   "Subject": [
+    "Part",
+    "Sensor",
+    "Thing",
+    "Signal"
+   ],
+   "Object": [
+    "Activity"
+   ],
+   "Said": "{s} is used for {o}"
+  },
+  {
+   "Id": "measures",
+   "Subject": [
+    "Sensor"
+   ],
+   "Object": [
+    "Quantity"
+   ],
+   "Said": "{s} measures {o}"
+  },
+  {
+   "Id": "detects",
+   "Subject": [
+    "Sensor"
+   ],
+   "Object": [
+    "Signal",
+    "Role",
+    "Road"
+   ],
+   "Said": "{s} detects {o}"
+  },
+  {
+   "Id": "indicates",
+   "Subject": [
+    "Signal"
+   ],
+   "Object": [
+    "State",
+    "Activity"
+   ],
+   "Said": "{s} tells {o}"
+  },
+  {
+   "Id": "canBe",
+   "Subject": [
+    "Vehicle",
+    "Part"
+   ],
+   "Object": [
+    "State"
+   ],
+   "Said": "{s} can be {o}"
+  },
+  {
+   "Id": "hasQuantity",
+   "Subject": [
+    "Vehicle",
+    "Part",
+    "Thing"
+   ],
+   "Object": [
+    "Quantity"
+   ],
+   "Said": "{s} has {o}"
+  },
+  {
+   "Id": "carries",
+   "Subject": [
+    "Vehicle"
+   ],
+   "Object": [
+    "Role",
+    "Thing"
+   ],
+   "Said": "{s} carries {o}"
+  },
+  {
+   "Id": "drivenBy",
+   "Subject": [
+    "Vehicle"
+   ],
+   "Object": [
+    "Role"
+   ],
+   "Said": "{s} is driven by {o}"
+  },
+  {
+   "Id": "ownedBy",
+   "Subject": [
+    "Vehicle",
+    "Thing"
+   ],
+   "Object": [
+    "Role"
+   ],
+   "Said": "{s} belongs to {o}"
+  },
+  {
+   "Id": "runsOn",
+   "Subject": [
+    "Vehicle"
+   ],
+   "Object": [
+    "Road"
+   ],
+   "Said": "{s} runs on {o}"
+  },
+  {
+   "Id": "leadsTo",
+   "Subject": [
+    "Road",
+    "Place"
+   ],
+   "Object": [
+    "Place"
+   ],
+   "Said": "{s} leads to {o}"
+  },
+  {
+   "Id": "mayDo",
+   "Subject": [
+    "Role"
+   ],
+   "Object": [
+    "Activity"
+   ],
+   "Said": "{s} may see to {o}"
+  },
+  {
+   "Id": "mayNotDo",
+   "Subject": [
+    "Role"
+   ],
+   "Object": [
+    "Activity"
+   ],
+   "Said": "{s} may not see to {o}"
+  },
+  {
+   "Id": "shouldDo",
+   "Subject": [
+    "Role"
+   ],
+   "Object": [
+    "Activity"
+   ],
+   "Said": "{s} should see to {o}"
+  },
+  {
+   "Id": "shouldNotDo",
+   "Subject": [
+    "Role"
+   ],
+   "Object": [
+    "Activity"
+   ],
+   "Said": "{s} should refrain from {o}"
+  }
+ ],
+ "Statements": [
+  [
+   "TaxiRank",
+   "locatedAt",
+   "MetaverseSquare"
+  ],
+  [
+   "TaxiBay",
+   "partOf",
+   "TaxiRank"
+  ],
+  [
+   "LayBy",
+   "locatedAt",
+   "MetaverseSquare"
+  ],
+  [
+   "EntrancePlaza",
+   "leadsTo",
+   "MPAIBuilding"
+  ],
+  [
+   "ApartmentStreet",
+   "leadsTo",
+   "Apartment"
+  ],
+  [
+   "StadiumStreet",
+   "leadsTo",
+   "Stadium"
+  ],
+  [
+   "FrontOfTheApartment",
+   "partOf",
+   "ApartmentStreet"
+  ],
+  [
+   "RoundaboutEntry",
+   "partOf",
+   "Roundabout"
+  ],
+  [
+   "RoundaboutExit",
+   "partOf",
+   "Roundabout"
+  ],
+  [
+   "StopLine",
+   "partOf",
+   "Junction"
+  ],
+  [
+   "Roundabout",
+   "locatedAt",
+   "ProvingGround"
+  ],
+  [
+   "Park",
+   "locatedAt",
+   "ProvingGround"
+  ],
+  [
+   "Stadium",
+   "locatedAt",
+   "ProvingGround"
+  ],
+  [
+   "Kerb",
+   "partOf",
+   "Street"
+  ],
+  [
+   "Pavement",
+   "partOf",
+   "Street"
+  ],
+  [
+   "Lane",
+   "partOf",
+   "Street"
+  ],
+  [
+   "PedestrianCrossing",
+   "partOf",
+   "Street"
+  ],
+  [
+   "SpeedBump",
+   "partOf",
+   "Street"
+  ],
+  [
+   "TrafficLight",
+   "partOf",
+   "Junction"
+  ],
+  [
+   "StopSign",
+   "partOf",
+   "Junction"
+  ],
+  [
+   "GiveWaySign",
+   "partOf",
+   "Junction"
+  ],
+  [
+   "SpeedLimitSign",
+   "partOf",
+   "Street"
+  ],
+  [
+   "Cabin",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Origin",
+   "leadsTo",
+   "Destination"
+  ],
+  [
+   "Taxi",
+   "carries",
+   "Passenger"
+  ],
+  [
+   "Taxi",
+   "drivenBy",
+   "CAVProcess"
+  ],
+  [
+   "Taxi",
+   "ownedBy",
+   "TaxiOperator"
+  ],
+  [
+   "Taxi",
+   "canBe",
+   "Free"
+  ],
+  [
+   "Taxi",
+   "canBe",
+   "Hired"
+  ],
+  [
+   "Taxi",
+   "canBe",
+   "AtTheBay"
+  ],
+  [
+   "Taxi",
+   "canBe",
+   "OnTheWay"
+  ],
+  [
+   "Taxi",
+   "canBe",
+   "Occupied"
+  ],
+  [
+   "Taxi",
+   "canBe",
+   "Empty"
+  ],
+  [
+   "PersonalCAV",
+   "carries",
+   "Owner"
+  ],
+  [
+   "PersonalCAV",
+   "drivenBy",
+   "CAVProcess"
+  ],
+  [
+   "PersonalCAV",
+   "ownedBy",
+   "Owner"
+  ],
+  [
+   "PersonalCAV",
+   "canBe",
+   "Waiting"
+  ],
+  [
+   "PersonalCAV",
+   "canBe",
+   "Parked"
+  ],
+  [
+   "PersonalCAV",
+   "canBe",
+   "Moving"
+  ],
+  [
+   "PersonalCAV",
+   "canBe",
+   "Charging"
+  ],
+  [
+   "PersonalCAV",
+   "canBe",
+   "BatteryLow"
+  ],
+  [
+   "Automobile",
+   "canBe",
+   "Moving"
+  ],
+  [
+   "Automobile",
+   "canBe",
+   "Stopped"
+  ],
+  [
+   "Automobile",
+   "canBe",
+   "Parked"
+  ],
+  [
+   "Automobile",
+   "canBe",
+   "Occupied"
+  ],
+  [
+   "Automobile",
+   "canBe",
+   "Empty"
+  ],
+  [
+   "Automobile",
+   "runsOn",
+   "Street"
+  ],
+  [
+   "Automobile",
+   "runsOn",
+   "Avenue"
+  ],
+  [
+   "Automobile",
+   "runsOn",
+   "Lane"
+  ],
+  [
+   "Automobile",
+   "hasQuantity",
+   "Speed"
+  ],
+  [
+   "Automobile",
+   "hasQuantity",
+   "Position"
+  ],
+  [
+   "Automobile",
+   "hasQuantity",
+   "Heading"
+  ],
+  [
+   "Automobile",
+   "hasQuantity",
+   "Acceleration"
+  ],
+  [
+   "Automobile",
+   "hasQuantity",
+   "BatteryLevel"
+  ],
+  [
+   "Automobile",
+   "hasQuantity",
+   "Range"
+  ],
+  [
+   "Taxi",
+   "hasQuantity",
+   "FareAmount"
+  ],
+  [
+   "Ride",
+   "hasQuantity",
+   "Distance"
+  ],
+  [
+   "Ride",
+   "hasQuantity",
+   "Duration"
+  ],
+  [
+   "Ride",
+   "hasQuantity",
+   "EstimatedArrival"
+  ],
+  [
+   "Ride",
+   "hasQuantity",
+   "FareAmount"
+  ],
+  [
+   "Route",
+   "hasQuantity",
+   "Distance"
+  ],
+  [
+   "Route",
+   "hasQuantity",
+   "Duration"
+  ],
+  [
+   "Door",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Seat",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "SeatBelt",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Window",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Boot",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Bonnet",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Wheel",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Brake",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "SteeringWheel",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Accelerator",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "ElectricMotor",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Battery",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "ChargingPort",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Headlamp",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "BrakeLight",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "IndicatorLight",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "HazardLights",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Horn",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "WindscreenWiper",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Mirror",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Dashboard",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Display",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Speaker",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "CabinMicrophone",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Roof",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Windscreen",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Bumper",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "AirConditioning",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "PassengerDoor",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "PassengerSeat",
+   "partOf",
+   "Cabin"
+  ],
+  [
+   "Tyre",
+   "partOf",
+   "Wheel"
+  ],
+  [
+   "DoorLock",
+   "partOf",
+   "Door"
+  ],
+  [
+   "ChildLock",
+   "partOf",
+   "Door"
+  ],
+  [
+   "Handle",
+   "partOf",
+   "Door"
+  ],
+  [
+   "TaxiSign",
+   "partOf",
+   "Taxi"
+  ],
+  [
+   "Taximeter",
+   "partOf",
+   "Taxi"
+  ],
+  [
+   "Door",
+   "canBe",
+   "DoorOpen"
+  ],
+  [
+   "Door",
+   "canBe",
+   "DoorClosed"
+  ],
+  [
+   "Door",
+   "canBe",
+   "DoorLocked"
+  ],
+  [
+   "Battery",
+   "canBe",
+   "Charging"
+  ],
+  [
+   "Battery",
+   "canBe",
+   "Charged"
+  ],
+  [
+   "Battery",
+   "canBe",
+   "BatteryLow"
+  ],
+  [
+   "Seat",
+   "canBe",
+   "Occupied"
+  ],
+  [
+   "Seat",
+   "canBe",
+   "Empty"
+  ],
+  [
+   "SeatBelt",
+   "canBe",
+   "BeltFastened"
+  ],
+  [
+   "Battery",
+   "hasQuantity",
+   "BatteryLevel"
+  ],
+  [
+   "Battery",
+   "hasQuantity",
+   "Range"
+  ],
+  [
+   "Battery",
+   "hasQuantity",
+   "Temperature"
+  ],
+  [
+   "Wheel",
+   "hasQuantity",
+   "Speed"
+  ],
+  [
+   "Camera",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Lidar",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Radar",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "UltrasonicSensor",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "PositioningReceiver",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "WheelSpeedSensor",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "InertialUnit",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "Speedometer",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "BatteryGauge",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "RainSensor",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "OutsideCamera",
+   "partOf",
+   "Automobile"
+  ],
+  [
+   "CabinCamera",
+   "partOf",
+   "Cabin"
+  ],
+  [
+   "OutsideCamera",
+   "usedFor",
+   "RecognisingThePassenger"
+  ],
+  [
+   "CabinCamera",
+   "usedFor",
+   "RecognisingThePassenger"
+  ],
+  [
+   "CabinMicrophone",
+   "usedFor",
+   "GivingTheDestination"
+  ],
+  [
+   "Speaker",
+   "usedFor",
+   "AnnouncingTheArrival"
+  ],
+  [
+   "Display",
+   "usedFor",
+   "ShowingTheRoad"
+  ],
+  [
+   "Camera",
+   "detects",
+   "TrafficLight"
+  ],
+  [
+   "Camera",
+   "detects",
+   "RedLight"
+  ],
+  [
+   "Camera",
+   "detects",
+   "GreenLight"
+  ],
+  [
+   "Camera",
+   "detects",
+   "AmberLight"
+  ],
+  [
+   "Camera",
+   "detects",
+   "StopSign"
+  ],
+  [
+   "Camera",
+   "detects",
+   "StopLine"
+  ],
+  [
+   "Camera",
+   "detects",
+   "Pedestrian"
+  ],
+  [
+   "Camera",
+   "detects",
+   "Cyclist"
+  ],
+  [
+   "Camera",
+   "detects",
+   "PedestrianCrossing"
+  ],
+  [
+   "Lidar",
+   "detects",
+   "OtherRoadUser"
+  ],
+  [
+   "Lidar",
+   "detects",
+   "Pedestrian"
+  ],
+  [
+   "Lidar",
+   "detects",
+   "Cyclist"
+  ],
+  [
+   "Lidar",
+   "detects",
+   "RoadEdge"
+  ],
+  [
+   "Radar",
+   "detects",
+   "OtherRoadUser"
+  ],
+  [
+   "UltrasonicSensor",
+   "detects",
+   "OtherRoadUser"
+  ],
+  [
+   "Lidar",
+   "measures",
+   "DistanceToTheCarAhead"
+  ],
+  [
+   "Radar",
+   "measures",
+   "DistanceToTheCarAhead"
+  ],
+  [
+   "Radar",
+   "measures",
+   "Speed"
+  ],
+  [
+   "Speedometer",
+   "measures",
+   "Speed"
+  ],
+  [
+   "WheelSpeedSensor",
+   "measures",
+   "Speed"
+  ],
+  [
+   "PositioningReceiver",
+   "measures",
+   "Position"
+  ],
+  [
+   "InertialUnit",
+   "measures",
+   "Acceleration"
+  ],
+  [
+   "InertialUnit",
+   "measures",
+   "Heading"
+  ],
+  [
+   "BatteryGauge",
+   "measures",
+   "BatteryLevel"
+  ],
+  [
+   "Camera",
+   "measures",
+   "Visibility"
+  ],
+  [
+   "RedLight",
+   "indicates",
+   "StoppingAtALight"
+  ],
+  [
+   "AmberLight",
+   "indicates",
+   "Slowing"
+  ],
+  [
+   "GreenLight",
+   "indicates",
+   "GoingOnAtGreen"
+  ],
+  [
+   "StopSign",
+   "indicates",
+   "Stopping"
+  ],
+  [
+   "GiveWaySign",
+   "indicates",
+   "GivingWay"
+  ],
+  [
+   "RedLight",
+   "partOf",
+   "TrafficLight"
+  ],
+  [
+   "AmberLight",
+   "partOf",
+   "TrafficLight"
+  ],
+  [
+   "GreenLight",
+   "partOf",
+   "TrafficLight"
+  ],
+  [
+   "CallingATaxi",
+   "followedBy",
+   "WaitingAtTheRank"
+  ],
+  [
+   "HailingATaxi",
+   "followedBy",
+   "WalkingToTheDoor"
+  ],
+  [
+   "BookingARide",
+   "followedBy",
+   "ComingToThePassenger"
+  ],
+  [
+   "ComingToThePassenger",
+   "followedBy",
+   "WalkingToTheDoor"
+  ],
+  [
+   "WalkingToTheDoor",
+   "followedBy",
+   "RecognisingThePassenger"
+  ],
+  [
+   "RecognisingThePassenger",
+   "followedBy",
+   "UnlockingTheDoor"
+  ],
+  [
+   "UnlockingTheDoor",
+   "followedBy",
+   "OpeningTheDoor"
+  ],
+  [
+   "OpeningTheDoor",
+   "followedBy",
+   "GettingIn"
+  ],
+  [
+   "GettingIn",
+   "followedBy",
+   "TakingTheSeat"
+  ],
+  [
+   "TakingTheSeat",
+   "followedBy",
+   "FasteningTheSeatBelt"
+  ],
+  [
+   "FasteningTheSeatBelt",
+   "followedBy",
+   "ClosingTheDoor"
+  ],
+  [
+   "ClosingTheDoor",
+   "followedBy",
+   "GivingTheDestination"
+  ],
+  [
+   "GivingTheDestination",
+   "followedBy",
+   "ConfirmingTheFare"
+  ],
+  [
+   "ConfirmingTheFare",
+   "followedBy",
+   "GivingTheRightForTheRide"
+  ],
+  [
+   "GivingTheRightForTheRide",
+   "followedBy",
+   "GoingAboard"
+  ],
+  [
+   "GoingAboard",
+   "followedBy",
+   "SettingOff"
+  ],
+  [
+   "SettingOff",
+   "followedBy",
+   "Driving"
+  ],
+  [
+   "Driving",
+   "followedBy",
+   "FollowingTheRoute"
+  ],
+  [
+   "FollowingTheRoute",
+   "followedBy",
+   "Arriving"
+  ],
+  [
+   "Arriving",
+   "followedBy",
+   "AnnouncingTheArrival"
+  ],
+  [
+   "AnnouncingTheArrival",
+   "followedBy",
+   "StoppingTheRide"
+  ],
+  [
+   "StoppingTheRide",
+   "followedBy",
+   "OpeningTheDoor"
+  ],
+  [
+   "GettingOut",
+   "followedBy",
+   "TakingTheRightBack"
+  ],
+  [
+   "TakingTheRightBack",
+   "followedBy",
+   "ClosingTheDoor"
+  ],
+  [
+   "LeavingTheTaxi",
+   "followedBy",
+   "ReturningToTheBay"
+  ],
+  [
+   "ChoosingARoute",
+   "followedBy",
+   "SelectingARoute"
+  ],
+  [
+   "SelectingARoute",
+   "followedBy",
+   "FollowingTheRoute"
+  ],
+  [
+   "AddingAStop",
+   "followedBy",
+   "FollowingTheRoute"
+  ],
+  [
+   "StoppingAtALight",
+   "followedBy",
+   "WaitingAtTheLight"
+  ],
+  [
+   "WaitingAtTheLight",
+   "followedBy",
+   "GoingOnAtGreen"
+  ],
+  [
+   "EnteringTheRoundabout",
+   "followedBy",
+   "LeavingTheRoundabout"
+  ],
+  [
+   "Slowing",
+   "followedBy",
+   "Stopping"
+  ],
+  [
+   "Braking",
+   "followedBy",
+   "Stopping"
+  ],
+  [
+   "Stopping",
+   "followedBy",
+   "Parking"
+  ],
+  [
+   "CallingMyCAV",
+   "followedBy",
+   "ComingToThePassenger"
+  ],
+  [
+   "TakingMeForARide",
+   "followedBy",
+   "ChoosingARoute"
+  ],
+  [
+   "PayingTheFare",
+   "followedBy",
+   "GettingOut"
+  ],
+  [
+   "GettingOut",
+   "followedBy",
+   "LeavingTheTaxi"
+  ],
+  [
+   "StoppingAtALight",
+   "triggeredBy",
+   "RedLight"
+  ],
+  [
+   "GoingOnAtGreen",
+   "triggeredBy",
+   "GreenLight"
+  ],
+  [
+   "Slowing",
+   "triggeredBy",
+   "AmberLight"
+  ],
+  [
+   "Stopping",
+   "triggeredBy",
+   "StopSign"
+  ],
+  [
+   "GivingWay",
+   "triggeredBy",
+   "GiveWaySign"
+  ],
+  [
+   "Braking",
+   "triggeredBy",
+   "AvoidingAnObstacle"
+  ],
+  [
+   "RecognisingThePassenger",
+   "triggeredBy",
+   "WalkingToTheDoor"
+  ],
+  [
+   "OpeningTheDoor",
+   "triggeredBy",
+   "RecognisingThePassenger"
+  ],
+  [
+   "AnnouncingTheArrival",
+   "triggeredBy",
+   "Arriving"
+  ],
+  [
+   "CallingATaxi",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "HailingATaxi",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "WaitingAtTheRank",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "BookingARide",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "GivingTheDestination",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "ChangingTheDestination",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "ConfirmingTheFare",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "PayingTheFare",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "AskingTheFare",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "AskingTheTime",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "CancellingTheRide",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "WalkingToTheDoor",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "GettingIn",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "TakingTheSeat",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "FasteningTheSeatBelt",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "GoingAboard",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "ChoosingARoute",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "SelectingARoute",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "AddingAStop",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "AskingWhyWeStopped",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "AskingTheBattery",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "AskingWhereWeAre",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "AskingTheSpeed",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "GettingOut",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "LeavingTheTaxi",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "GivingTheRightForTheRide",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "CallingMyCAV",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "TakingMeForARide",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "StoppingTheRide",
+   "doneBy",
+   "Passenger"
+  ],
+  [
+   "RecognisingThePassenger",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "UnlockingTheDoor",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "OpeningTheDoor",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "ClosingTheDoor",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "SettingOff",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "Driving",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "Accelerating",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "Slowing",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "Braking",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "Stopping",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "StoppingAtALight",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "WaitingAtTheLight",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "GoingOnAtGreen",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "TurningLeft",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "TurningRight",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "GoingStraightOn",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "EnteringTheRoundabout",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "LeavingTheRoundabout",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "GivingWay",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "FollowingTheRoute",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "StoppingOnTheWay",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "ChangingLane",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "Overtaking",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "Reversing",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "AvoidingAnObstacle",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "HonkingTheHorn",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "SwitchingTheLights",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "Arriving",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "Parking",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "ReturningToTheBay",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "ComingToThePassenger",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "TakingTheRightBack",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "TakingMeHome",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "ChargingTheBattery",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "WaitingForMe",
+   "doneBy",
+   "CAVProcess"
+  ],
+  [
+   "AnnouncingTheArrival",
+   "doneBy",
+   "HCIAUser"
+  ],
+  [
+   "AnnouncingTheRoute",
+   "doneBy",
+   "HCIAUser"
+  ],
+  [
+   "SayingWhatChanges",
+   "doneBy",
+   "HCIAUser"
+  ],
+  [
+   "ShowingTheRoad",
+   "doneBy",
+   "HCIAUser"
+  ],
+  [
+   "ShowingTheOutside",
+   "doneBy",
+   "HCIAUser"
+  ],
+  [
+   "HandingOverTheKey",
+   "doneBy",
+   "Owner"
+  ],
+  [
+   "PayingTheFare",
+   "allowedBy",
+   "TaxiOperator"
+  ],
+  [
+   "GivingTheRightForTheRide",
+   "allowedBy",
+   "TaxiOperator"
+  ],
+  [
+   "CallingMyCAV",
+   "allowedBy",
+   "Owner"
+  ],
+  [
+   "TakingMeForARide",
+   "allowedBy",
+   "Owner"
+  ],
+  [
+   "UnlockingTheDoor",
+   "allowedBy",
+   "RideRight"
+  ],
+  [
+   "GoingAboard",
+   "allowedBy",
+   "RideRight"
+  ],
+  [
+   "OpeningTheDoor",
+   "allowedBy",
+   "RideRight"
+  ],
+  [
+   "WaitingAtTheRank",
+   "doneAt",
+   "TaxiRank"
+  ],
+  [
+   "ComingToThePassenger",
+   "endsAt",
+   "PickUpPoint"
+  ],
+  [
+   "Arriving",
+   "endsAt",
+   "Destination"
+  ],
+  [
+   "SettingOff",
+   "startsAt",
+   "Origin"
+  ],
+  [
+   "ReturningToTheBay",
+   "endsAt",
+   "TaxiBay"
+  ],
+  [
+   "TakingMeHome",
+   "endsAt",
+   "Home"
+  ],
+  [
+   "Parking",
+   "doneAt",
+   "CarPark"
+  ],
+  [
+   "ChargingTheBattery",
+   "doneAt",
+   "ChargingPoint"
+  ],
+  [
+   "StoppingAtALight",
+   "doneAt",
+   "Junction"
+  ],
+  [
+   "WaitingAtTheLight",
+   "doneAt",
+   "StopLine"
+  ],
+  [
+   "EnteringTheRoundabout",
+   "doneAt",
+   "RoundaboutEntry"
+  ],
+  [
+   "LeavingTheRoundabout",
+   "doneAt",
+   "RoundaboutExit"
+  ],
+  [
+   "GettingOut",
+   "doneAt",
+   "Kerb"
+  ],
+  [
+   "WalkingToTheDoor",
+   "doneAt",
+   "Kerb"
+  ],
+  [
+   "GettingIn",
+   "doneAt",
+   "PickUpPoint"
+  ],
+  [
+   "GettingOut",
+   "endsAt",
+   "DropOffPoint"
+  ],
+  [
+   "OpeningTheDoor",
+   "doneWith",
+   "Door"
+  ],
+  [
+   "ClosingTheDoor",
+   "doneWith",
+   "Door"
+  ],
+  [
+   "UnlockingTheDoor",
+   "doneWith",
+   "DoorLock"
+  ],
+  [
+   "FasteningTheSeatBelt",
+   "doneWith",
+   "SeatBelt"
+  ],
+  [
+   "TakingTheSeat",
+   "doneWith",
+   "PassengerSeat"
+  ],
+  [
+   "HonkingTheHorn",
+   "doneWith",
+   "Horn"
+  ],
+  [
+   "SwitchingTheLights",
+   "doneWith",
+   "Headlamp"
+  ],
+  [
+   "Braking",
+   "doneWith",
+   "Brake"
+  ],
+  [
+   "Accelerating",
+   "doneWith",
+   "Accelerator"
+  ],
+  [
+   "TurningLeft",
+   "doneWith",
+   "SteeringWheel"
+  ],
+  [
+   "TurningRight",
+   "doneWith",
+   "SteeringWheel"
+  ],
+  [
+   "ChargingTheBattery",
+   "doneWith",
+   "ChargingPort"
+  ],
+  [
+   "RecognisingThePassenger",
+   "doneWith",
+   "OutsideCamera"
+  ],
+  [
+   "RecognisingThePassenger",
+   "doneWith",
+   "CabinCamera"
+  ],
+  [
+   "RecognisingThePassenger",
+   "doneWith",
+   "CabinMicrophone"
+  ],
+  [
+   "GivingTheDestination",
+   "doneWith",
+   "CabinMicrophone"
+  ],
+  [
+   "AnnouncingTheArrival",
+   "doneWith",
+   "Speaker"
+  ],
+  [
+   "ShowingTheRoad",
+   "doneWith",
+   "Display"
+  ],
+  [
+   "ShowingTheOutside",
+   "doneWith",
+   "Display"
+  ],
+  [
+   "GivingTheDestination",
+   "concerns",
+   "Destination"
+  ],
+  [
+   "ChangingTheDestination",
+   "concerns",
+   "Destination"
+  ],
+  [
+   "ConfirmingTheFare",
+   "concerns",
+   "Fare"
+  ],
+  [
+   "PayingTheFare",
+   "concerns",
+   "Fare"
+  ],
+  [
+   "AskingTheFare",
+   "concerns",
+   "Fare"
+  ],
+  [
+   "AskingTheTime",
+   "concerns",
+   "EstimatedArrival"
+  ],
+  [
+   "CancellingTheRide",
+   "concerns",
+   "Booking"
+  ],
+  [
+   "BookingARide",
+   "concerns",
+   "Booking"
+  ],
+  [
+   "GivingTheRightForTheRide",
+   "concerns",
+   "RideRight"
+  ],
+  [
+   "TakingTheRightBack",
+   "concerns",
+   "RideRight"
+  ],
+  [
+   "ChoosingARoute",
+   "concerns",
+   "Route"
+  ],
+  [
+   "SelectingARoute",
+   "concerns",
+   "RouteChoice"
+  ],
+  [
+   "AddingAStop",
+   "concerns",
+   "IntermediateStop"
+  ],
+  [
+   "FollowingTheRoute",
+   "concerns",
+   "Route"
+  ],
+  [
+   "AskingWhyWeStopped",
+   "concerns",
+   "Reason"
+  ],
+  [
+   "AskingTheBattery",
+   "concerns",
+   "Battery"
+  ],
+  [
+   "AskingTheSpeed",
+   "concerns",
+   "Speed"
+  ],
+  [
+   "ShowingTheRoad",
+   "concerns",
+   "ViewOfTheRoad"
+  ],
+  [
+   "ShowingTheOutside",
+   "concerns",
+   "ViewOfTheOutside"
+  ],
+  [
+   "HandingOverTheKey",
+   "concerns",
+   "DigitalKey"
+  ],
+  [
+   "AnnouncingTheRoute",
+   "concerns",
+   "Route"
+  ],
+  [
+   "Arriving",
+   "concerns",
+   "Destination"
+  ],
+  [
+   "Parking",
+   "concerns",
+   "Automobile"
+  ],
+  [
+   "EnteringTheRoundabout",
+   "concerns",
+   "Roundabout"
+  ],
+  [
+   "LeavingTheRoundabout",
+   "concerns",
+   "Roundabout"
+  ],
+  [
+   "StoppingAtALight",
+   "concerns",
+   "TrafficLight"
+  ],
+  [
+   "Overtaking",
+   "concerns",
+   "OtherRoadUser"
+  ],
+  [
+   "GivingWay",
+   "concerns",
+   "OtherRoadUser"
+  ],
+  [
+   "AvoidingAnObstacle",
+   "concerns",
+   "OtherRoadUser"
+  ],
+  [
+   "TakingMeForARide",
+   "concerns",
+   "Ride"
+  ],
+  [
+   "CallingMyCAV",
+   "concerns",
+   "PersonalCAV"
+  ],
+  [
+   "CallingATaxi",
+   "concerns",
+   "Taxi"
+  ],
+  [
+   "HailingATaxi",
+   "concerns",
+   "Taxi"
+  ],
+  [
+   "WaitingAtTheRank",
+   "concerns",
+   "Taxi"
+  ],
+  [
+   "OpeningTheDoor",
+   "needs",
+   "RideRight"
+  ],
+  [
+   "GoingAboard",
+   "needs",
+   "RideRight"
+  ],
+  [
+   "SettingOff",
+   "needs",
+   "DoorClosed"
+  ],
+  [
+   "SettingOff",
+   "needs",
+   "Aboard"
+  ],
+  [
+   "SettingOff",
+   "needs",
+   "BeltFastened"
+  ],
+  [
+   "Driving",
+   "needs",
+   "Route"
+  ],
+  [
+   "FollowingTheRoute",
+   "needs",
+   "Route"
+  ],
+  [
+   "RecognisingThePassenger",
+   "needs",
+   "Passenger"
+  ],
+  [
+   "PayingTheFare",
+   "needs",
+   "Fare"
+  ],
+  [
+   "ConfirmingTheFare",
+   "needs",
+   "Fare"
+  ],
+  [
+   "TakingTheSeat",
+   "needs",
+   "DoorOpen"
+  ],
+  [
+   "GettingOut",
+   "needs",
+   "DoorOpen"
+  ],
+  [
+   "ChargingTheBattery",
+   "needs",
+   "Parked"
+  ],
+  [
+   "ComingToThePassenger",
+   "needs",
+   "Booking"
+  ],
+  [
+   "OpeningTheDoor",
+   "results",
+   "DoorOpen"
+  ],
+  [
+   "ClosingTheDoor",
+   "results",
+   "DoorClosed"
+  ],
+  [
+   "GettingIn",
+   "results",
+   "Aboard"
+  ],
+  [
+   "TakingTheSeat",
+   "results",
+   "Seated"
+  ],
+  [
+   "FasteningTheSeatBelt",
+   "results",
+   "BeltFastened"
+  ],
+  [
+   "SettingOff",
+   "results",
+   "Moving"
+  ],
+  [
+   "Stopping",
+   "results",
+   "Stopped"
+  ],
+  [
+   "Parking",
+   "results",
+   "Parked"
+  ],
+  [
+   "Arriving",
+   "results",
+   "Arrived"
+  ],
+  [
+   "GettingOut",
+   "results",
+   "Empty"
+  ],
+  [
+   "ReturningToTheBay",
+   "results",
+   "AtTheBay"
+  ],
+  [
+   "ReturningToTheBay",
+   "results",
+   "Free"
+  ],
+  [
+   "BookingARide",
+   "results",
+   "Hired"
+  ],
+  [
+   "ComingToThePassenger",
+   "results",
+   "OnTheWay"
+  ],
+  [
+   "WaitingAtTheRank",
+   "results",
+   "Waiting"
+  ],
+  [
+   "WaitingForMe",
+   "results",
+   "Waiting"
+  ],
+  [
+   "ChargingTheBattery",
+   "results",
+   "Charged"
+  ],
+  [
+   "RecognisingThePassenger",
+   "results",
+   "Recognised"
+  ],
+  [
+   "GoingAboard",
+   "results",
+   "Aboard"
+  ],
+  [
+   "CancellingTheRide",
+   "results",
+   "Free"
+  ],
+  [
+   "CAVProcess",
+   "shouldDo",
+   "StoppingAtALight"
+  ],
+  [
+   "CAVProcess",
+   "shouldDo",
+   "GivingWay"
+  ],
+  [
+   "CAVProcess",
+   "shouldNotDo",
+   "SettingOff"
+  ],
+  [
+   "CAVProcess",
+   "mayDo",
+   "OpeningTheDoor"
+  ],
+  [
+   "CAVProcess",
+   "mayDo",
+   "ClosingTheDoor"
+  ],
+  [
+   "CAVProcess",
+   "mayDo",
+   "StoppingOnTheWay"
+  ],
+  [
+   "CAVProcess",
+   "mayDo",
+   "HonkingTheHorn"
+  ],
+  [
+   "Passenger",
+   "mayDo",
+   "AskingWhyWeStopped"
+  ],
+  [
+   "Passenger",
+   "mayDo",
+   "ChangingTheDestination"
+  ],
+  [
+   "Passenger",
+   "mayDo",
+   "StoppingTheRide"
+  ],
+  [
+   "Passenger",
+   "mayDo",
+   "AddingAStop"
+  ],
+  [
+   "Passenger",
+   "mayNotDo",
+   "Driving"
+  ],
+  [
+   "Passenger",
+   "shouldDo",
+   "FasteningTheSeatBelt"
+  ],
+  [
+   "Passenger",
+   "shouldDo",
+   "PayingTheFare"
+  ],
+  [
+   "Owner",
+   "mayDo",
+   "CallingMyCAV"
+  ],
+  [
+   "Owner",
+   "mayDo",
+   "TakingMeForARide"
+  ],
+  [
+   "Owner",
+   "mayDo",
+   "HandingOverTheKey"
+  ],
+  [
+   "Visitor",
+   "mayNotDo",
+   "CallingMyCAV"
+  ],
+  [
+   "HCIAUser",
+   "shouldDo",
+   "SayingWhatChanges"
+  ],
+  [
+   "HCIAUser",
+   "shouldNotDo",
+   "Driving"
+  ]
+ ]
+}

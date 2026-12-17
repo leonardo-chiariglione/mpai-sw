@@ -1,0 +1,2041 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:auto="https://ontologies.mpai.community/AUTO/V0.1/automobile#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TurningLeft">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">turning left</rdfs:label>
+    <skos:altLabel xml:lang="en">turn left</skos:altLabel>
+    <skos:altLabel xml:lang="en">left at the next junction</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#SteeringWheel"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#results">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">X results in Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Camera">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">a camera</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TrafficLight"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RedLight"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GreenLight"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#AmberLight"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#StopSign"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#StopLine"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Pedestrian"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Cyclist"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#PedestrianCrossing"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Visibility"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Outside">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">outside</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#mayDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X may see to Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#FrontOfTheApartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">in front of the apartment</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ApartmentStreet"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Hill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">a hill</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Taximeter">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the taximeter</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Taxi"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#BookingARide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">booking a ride</rdfs:label>
+    <skos:altLabel xml:lang="en">book a ride</skos:altLabel>
+    <skos:altLabel xml:lang="en">book a taxi</skos:altLabel>
+    <skos:altLabel xml:lang="en">I would like a ride</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ComingToThePassenger"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Booking"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Hired"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#concerns">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X concerns Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AskingWhereWeAre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">asking where we are</rdfs:label>
+    <skos:altLabel xml:lang="en">where are we</skos:altLabel>
+    <skos:altLabel xml:lang="en">where is the taxi</skos:altLabel>
+    <skos:altLabel xml:lang="en">what is this place</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#partOf">
+    <rdfs:label xml:lang="en">part of</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Payment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the payment</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ShowingTheOutside">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">showing the outside</rdfs:label>
+    <skos:altLabel xml:lang="en">show me the outside</skos:altLabel>
+    <skos:altLabel xml:lang="en">show me the outside of the MPAI building</skos:altLabel>
+    <skos:altLabel xml:lang="en">what is outside</skos:altLabel>
+    <skos:altLabel xml:lang="en">let me see outside</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#HCIAUser"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Display"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ViewOfTheOutside"/>
+  </owl:Class>
+  <owl:Ontology rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile">
+    <rdfs:label xml:lang="en">The automobile</rdfs:label>
+    <owl:versionInfo>0.1</owl:versionInfo>
+    <rdfs:comment xml:lang="en">A draft: not published, not part of a standard. The vocabulary of an automobile and of a ride for the MMM taxi and the MMM self-drive Apps, given to the A-User that serves the passenger.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Weather">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the weather</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#LayBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the lay-by</rdfs:label>
+    <auto:locatedAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#MetaverseSquare"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#leadsTo">
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">X leads to Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#EnteringTheRoundabout">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">entering the Roundabout</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#LeavingTheRoundabout"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RoundaboutEntry"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Roundabout"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#allowedBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X is allowed by Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Reversing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">reversing</rdfs:label>
+    <skos:altLabel xml:lang="en">reverse</skos:altLabel>
+    <skos:altLabel xml:lang="en">go back a little</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ElectricAutomobile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:label xml:lang="en">an electric automobile</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Radar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the radar</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OtherRoadUser"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DistanceToTheCarAhead"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speed"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Lidar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the lidar</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OtherRoadUser"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Pedestrian"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Cyclist"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RoadEdge"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DistanceToTheCarAhead"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AlternativeRoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">another route</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Rule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">a rule of the road</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Bend">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">a bend</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SpeedBump">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">a speed bump</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Street"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Dashboard">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the dashboard</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AskingTheTime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">asking how long it takes</rdfs:label>
+    <skos:altLabel xml:lang="en">how long will it take</skos:altLabel>
+    <skos:altLabel xml:lang="en">when do we arrive</skos:altLabel>
+    <skos:altLabel xml:lang="en">how long is it</skos:altLabel>
+    <skos:altLabel xml:lang="en">what time do we arrive</skos:altLabel>
+    <skos:altLabel xml:lang="en">are we there yet</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#EstimatedArrival"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#PassengerDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the door for the passenger</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#HUser">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the H-User</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Delayed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">delayed</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#WaitingForMe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">waiting for the passenger</rdfs:label>
+    <skos:altLabel xml:lang="en">wait for me</skos:altLabel>
+    <skos:altLabel xml:lang="en">wait here</skos:altLabel>
+    <skos:altLabel xml:lang="en">stay here</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Waiting"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#measures">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">X measures Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#PedestrianSignal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">a pedestrian signal</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#UltrasonicSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">an ultrasonic sensor</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:detects rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OtherRoadUser"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#followedBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">after X comes Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChildLock">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the child lock</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Door"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Driver">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the driver</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Boot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the boot</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Inside">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">inside</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GoingStraightOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">going straight on</rdfs:label>
+    <skos:altLabel xml:lang="en">go straight on</skos:altLabel>
+    <skos:altLabel xml:lang="en">keep going straight</skos:altLabel>
+    <skos:altLabel xml:lang="en">straight ahead</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Window">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the window</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Saloon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:label xml:lang="en">a saloon car</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#EntrancePlaza">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the Entrance Plaza</rdfs:label>
+    <auto:leadsTo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#MPAIBuilding"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Bumper">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">a bumper</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SpeedLimitSign">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">a speed limit sign</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Street"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sound">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">a sound</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Roof">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the roof</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#shouldDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X should see to Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AskingTheBattery">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">asking about the battery</rdfs:label>
+    <skos:altLabel xml:lang="en">how is the battery</skos:altLabel>
+    <skos:altLabel xml:lang="en">how much battery is left</skos:altLabel>
+    <skos:altLabel xml:lang="en">what is the battery level</skos:altLabel>
+    <skos:altLabel xml:lang="en">is there enough battery</skos:altLabel>
+    <skos:altLabel xml:lang="en">how far can we go</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Battery"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Bonnet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the bonnet</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RoadWorks">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">road works</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Handle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the door handle</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Door"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#FareCard">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the fare card</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#CallingATaxi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">calling a taxi</rdfs:label>
+    <skos:altLabel xml:lang="en">call a taxi</skos:altLabel>
+    <skos:altLabel xml:lang="en">get me a taxi</skos:altLabel>
+    <skos:altLabel xml:lang="en">I need a taxi</skos:altLabel>
+    <skos:altLabel xml:lang="en">I want a taxi</skos:altLabel>
+    <skos:altLabel xml:lang="en">order a taxi</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#WaitingAtTheRank"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Taxi"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#startsAt">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">X starts at Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SwitchingTheLights">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">switching the lights</rdfs:label>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Headlamp"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Accelerating">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">accelerating</rdfs:label>
+    <skos:altLabel xml:lang="en">faster</skos:altLabel>
+    <skos:altLabel xml:lang="en">go faster</skos:altLabel>
+    <skos:altLabel xml:lang="en">speed up</skos:altLabel>
+    <skos:altLabel xml:lang="en">accelerate</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Accelerator"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#locatedAt">
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">X is at Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Grip">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the grip of the road</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RainSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the rain sensor</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#IndicatorLight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">an indicator light</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Straight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">a straight</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#drivenBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">X is driven by Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TurningRight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">turning right</rdfs:label>
+    <skos:altLabel xml:lang="en">turn right</skos:altLabel>
+    <skos:altLabel xml:lang="en">right at the next junction</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#SteeringWheel"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AskingTheSpeed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">asking the speed</rdfs:label>
+    <skos:altLabel xml:lang="en">how fast are we going</skos:altLabel>
+    <skos:altLabel xml:lang="en">what is our speed</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speed"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#shouldNotDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X should refrain from Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChargingTheBattery">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">charging the battery</rdfs:label>
+    <skos:altLabel xml:lang="en">charge the battery</skos:altLabel>
+    <skos:altLabel xml:lang="en">go and charge</skos:altLabel>
+    <skos:altLabel xml:lang="en">plug it in</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChargingPoint"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChargingPort"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Parked"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Charged"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Pavement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the pavement</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Street"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AskingTheFare">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">asking the fare</rdfs:label>
+    <skos:altLabel xml:lang="en">how much is the fare</skos:altLabel>
+    <skos:altLabel xml:lang="en">how much will it cost</skos:altLabel>
+    <skos:altLabel xml:lang="en">what is the fare</skos:altLabel>
+    <skos:altLabel xml:lang="en">what will it cost</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Fare"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#HornSound">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">the sound of the horn</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#HazardLights">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the hazard lights</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#HailingATaxi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">hailing a taxi</rdfs:label>
+    <skos:altLabel xml:lang="en">taxi</skos:altLabel>
+    <skos:altLabel xml:lang="en">taxi please</skos:altLabel>
+    <skos:altLabel xml:lang="en">over here</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#WalkingToTheDoor"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Taxi"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#OfflineMap">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the map</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#CancellingTheRide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">cancelling the ride</rdfs:label>
+    <skos:altLabel xml:lang="en">cancel the ride</skos:altLabel>
+    <skos:altLabel xml:lang="en">cancel the taxi</skos:altLabel>
+    <skos:altLabel xml:lang="en">I do not need it any more</skos:altLabel>
+    <skos:altLabel xml:lang="en">never mind</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Booking"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Free"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#WayPoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">a way point</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Mirror">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">a mirror</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#detects">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">X detects Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Visitor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">a visitor</rdfs:label>
+    <auto:mayNotDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CallingMyCAV"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SightseeingRoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">a route for sightseeing</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#LeastTimeRoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the quickest route</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RoadSurface">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">the road surface</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Overtaking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">overtaking</rdfs:label>
+    <skos:altLabel xml:lang="en">overtake</skos:altLabel>
+    <skos:altLabel xml:lang="en">pass the car ahead</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OtherRoadUser"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#usedFor">
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X is used for Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#doneBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">X is done by Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#doneWith">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X is done with Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#endsAt">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">X ends at Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ConnectedAutonomousVehicle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:label xml:lang="en">a connected autonomous vehicle</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#BrakeLight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">a brake light</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Receipt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the receipt</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speedometer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the speedometer</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speed"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ProvingGroundService">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the Proving Ground Service</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Message">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">a message</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TakingMeHome">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">taking the passenger home</rdfs:label>
+    <skos:altLabel xml:lang="en">take me home</skos:altLabel>
+    <skos:altLabel xml:lang="en">go home</skos:altLabel>
+    <skos:altLabel xml:lang="en">back home</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:endsAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Home"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#WheelSpeedSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the wheel speed sensor</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speed"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#StadiumStreet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">Stadium Street</rdfs:label>
+    <auto:leadsTo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Stadium"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ownedBy">
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">X belongs to Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Trip">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the trip</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#BatteryGauge">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the battery gauge</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#BatteryLevel"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Windscreen">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the windscreen</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Belongings">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the belongings</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChangingLane">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">changing lane</rdfs:label>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Time">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the time</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Lost">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">lost</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#doneAt">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X is done at Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Rider">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the rider</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#OneWayStreet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">a one-way street</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiSign">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the TAXI sign on the roof</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Taxi"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AirConditioning">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the air conditioning</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#triggeredBy">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X is triggered by Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Car">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:label xml:lang="en">a car</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Luggage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the luggage</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#indicates">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">X tells Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Tyre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">a tyre</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Wheel"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AnnouncingTheRoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">saying the route</rdfs:label>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#HCIAUser"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Route"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#InertialUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the inertial unit</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Acceleration"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Heading"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#carries">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:label xml:lang="en">X carries Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Library">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the Library</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#mayNotDo">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X may not see to Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Seat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the seat</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Occupied"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Empty"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#canBe">
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">X can be Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SpeedLimit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">the speed limit</rdfs:label>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#hasQuantity">
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">X has Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Braking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">braking</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Stopping"/>
+    <auto:triggeredBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#AvoidingAnObstacle"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Brake"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorSound">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">the sound of the door</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Cafe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the Cafe</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#PositioningReceiver">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the positioning receiver</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:measures rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Position"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#needs">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">X needs Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ElectricMotor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the electric motor</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#NotRecognised">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">not recognised</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiDriver">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the driver of the taxi</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#WindscreenWiper">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">a windscreen wiper</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Park">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the Park</rdfs:label>
+    <auto:locatedAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ProvingGround"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#runsOn">
+    <rdfs:domain rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:range rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">X runs on Y</rdfs:label>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#FollowingTheRoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">following the route</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Arriving"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Route"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Route"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:label xml:lang="en">an automobile</rdfs:label>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Moving"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Stopped"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Parked"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Occupied"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Empty"/>
+    <auto:runsOn rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Street"/>
+    <auto:runsOn rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Avenue"/>
+    <auto:runsOn rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Lane"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speed"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Position"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Heading"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Acceleration"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#BatteryLevel"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Range"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AnnouncingTheArrival">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">announcing the arrival</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#StoppingTheRide"/>
+    <auto:triggeredBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Arriving"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#HCIAUser"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speaker"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RouteChoice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the choice of the route</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#CallingMyCAV">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">calling my CAV</rdfs:label>
+    <skos:altLabel xml:lang="en">call my CAV</skos:altLabel>
+    <skos:altLabel xml:lang="en">bring my CAV</skos:altLabel>
+    <skos:altLabel xml:lang="en">where is my CAV</skos:altLabel>
+    <skos:altLabel xml:lang="en">bring the car round</skos:altLabel>
+    <skos:altLabel xml:lang="en">come and get me</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ComingToThePassenger"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:allowedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Owner"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#PersonalCAV"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#CabinCamera">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the camera of the cabin</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Cabin"/>
+    <auto:usedFor rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RecognisingThePassenger"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Driving">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">driving</rdfs:label>
+    <skos:altLabel xml:lang="en">drive</skos:altLabel>
+    <skos:altLabel xml:lang="en">drive on</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#FollowingTheRoute"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Route"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#PayingTheFare">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">paying the fare</rdfs:label>
+    <skos:altLabel xml:lang="en">pay the fare</skos:altLabel>
+    <skos:altLabel xml:lang="en">I will pay</skos:altLabel>
+    <skos:altLabel xml:lang="en">here is the card</skos:altLabel>
+    <skos:altLabel xml:lang="en">pay with the card</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GettingOut"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:allowedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiOperator"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Fare"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Fare"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Arriving">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">arriving</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#AnnouncingTheArrival"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:endsAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Destination"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Destination"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Arrived"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GivingTheDestination">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">giving the destination</rdfs:label>
+    <skos:altLabel xml:lang="en">take me to the Roundabout</skos:altLabel>
+    <skos:altLabel xml:lang="en">take me to the Park</skos:altLabel>
+    <skos:altLabel xml:lang="en">take me to the Library</skos:altLabel>
+    <skos:altLabel xml:lang="en">take me to the Cafe</skos:altLabel>
+    <skos:altLabel xml:lang="en">take me to the Stadium</skos:altLabel>
+    <skos:altLabel xml:lang="en">take me to the MPAI building</skos:altLabel>
+    <skos:altLabel xml:lang="en">to the Roundabout</skos:altLabel>
+    <skos:altLabel xml:lang="en">to the Park</skos:altLabel>
+    <skos:altLabel xml:lang="en">I want to go to</skos:altLabel>
+    <skos:altLabel xml:lang="en">drive me to</skos:altLabel>
+    <skos:altLabel xml:lang="en">go to</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ConfirmingTheFare"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CabinMicrophone"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Destination"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#StoppingTheRide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">stopping the ride</rdfs:label>
+    <skos:altLabel xml:lang="en">stop the ride</skos:altLabel>
+    <skos:altLabel xml:lang="en">let me out</skos:altLabel>
+    <skos:altLabel xml:lang="en">I want to get out</skos:altLabel>
+    <skos:altLabel xml:lang="en">drop me here</skos:altLabel>
+    <skos:altLabel xml:lang="en">this is fine, stop</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OpeningTheDoor"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#UnlockingTheDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">unlocking the door</rdfs:label>
+    <skos:altLabel xml:lang="en">unlock the door</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OpeningTheDoor"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:allowedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RideRight"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorLock"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Reason">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the reason</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#IntermediateStop">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">a stop on the way</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Aboard">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">aboard</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChoosingARoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">choosing a route</rdfs:label>
+    <skos:altLabel xml:lang="en">show me the routes</skos:altLabel>
+    <skos:altLabel xml:lang="en">which routes are there</skos:altLabel>
+    <skos:altLabel xml:lang="en">what routes are there</skos:altLabel>
+    <skos:altLabel xml:lang="en">suggest a route</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#SelectingARoute"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Route"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#PassengerSeat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the passenger seat</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Cabin"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GettingOut">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">getting out</rdfs:label>
+    <skos:altLabel xml:lang="en">get out</skos:altLabel>
+    <skos:altLabel xml:lang="en">I get out</skos:altLabel>
+    <skos:altLabel xml:lang="en">I am getting out</skos:altLabel>
+    <skos:altLabel xml:lang="en">step out</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TakingTheRightBack"/>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#LeavingTheTaxi"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Kerb"/>
+    <auto:endsAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DropOffPoint"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorOpen"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Empty"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Taxi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:label xml:lang="en">a taxi</rdfs:label>
+    <auto:carries rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:drivenBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:ownedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiOperator"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Free"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Hired"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#AtTheBay"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OnTheWay"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Occupied"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Empty"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#FareAmount"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Recognised">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">recognised</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#FareAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the amount of the fare</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ClosingTheDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">closing the door</rdfs:label>
+    <skos:altLabel xml:lang="en">close the door</skos:altLabel>
+    <skos:altLabel xml:lang="en">shut the door</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GivingTheDestination"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Door"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorClosed"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SteeringWheel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the steering wheel</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RoadEdge">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">the edge of the road</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#WalkingToTheDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">walking to the door</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RecognisingThePassenger"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Kerb"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AddingAStop">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">adding a stop on the way</rdfs:label>
+    <skos:altLabel xml:lang="en">stop at the Library on the way</skos:altLabel>
+    <skos:altLabel xml:lang="en">stop at the Cafe on the way</skos:altLabel>
+    <skos:altLabel xml:lang="en">stop at the Park on the way</skos:altLabel>
+    <skos:altLabel xml:lang="en">with a stop at</skos:altLabel>
+    <skos:altLabel xml:lang="en">stop on the way at</skos:altLabel>
+    <skos:altLabel xml:lang="en">make a stop at</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#FollowingTheRoute"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#IntermediateStop"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#HandingOverTheKey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">handing over the digital key</rdfs:label>
+    <skos:altLabel xml:lang="en">give the key to</skos:altLabel>
+    <skos:altLabel xml:lang="en">let him use my CAV</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Owner"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DigitalKey"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Owner">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the owner of the CAV</rdfs:label>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CallingMyCAV"/>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TakingMeForARide"/>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#HandingOverTheKey"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GoingAboard">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">going aboard</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#SettingOff"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:allowedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RideRight"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RideRight"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Aboard"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GoingOnAtGreen">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">going on at green</rdfs:label>
+    <auto:triggeredBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GreenLight"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#HCIAUser">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the A-User of the Human-CAV Interaction</rdfs:label>
+    <auto:shouldDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#SayingWhatChanges"/>
+    <auto:shouldNotDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Driving"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Slowing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">slowing down</rdfs:label>
+    <skos:altLabel xml:lang="en">slower</skos:altLabel>
+    <skos:altLabel xml:lang="en">go slower</skos:altLabel>
+    <skos:altLabel xml:lang="en">slow down</skos:altLabel>
+    <skos:altLabel xml:lang="en">take it easy</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Stopping"/>
+    <auto:triggeredBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#AmberLight"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Ride">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the ride</rdfs:label>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Distance"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Duration"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#EstimatedArrival"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#FareAmount"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Parking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">parking</rdfs:label>
+    <skos:altLabel xml:lang="en">park here</skos:altLabel>
+    <skos:altLabel xml:lang="en">park the car</skos:altLabel>
+    <skos:altLabel xml:lang="en">find a place to park</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CarPark"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Parked"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#BeltFastened">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">the belt is fastened</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ShowingTheRoad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">showing the road</rdfs:label>
+    <skos:altLabel xml:lang="en">show me the road</skos:altLabel>
+    <skos:altLabel xml:lang="en">show me the road ahead</skos:altLabel>
+    <skos:altLabel xml:lang="en">let me see the road</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#HCIAUser"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Display"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ViewOfTheRoad"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#PersonalCAV">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle"/>
+    <rdfs:label xml:lang="en">my CAV, the personal CAV of its H-User</rdfs:label>
+    <auto:carries rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Owner"/>
+    <auto:drivenBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:ownedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Owner"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Waiting"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Parked"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Moving"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Charging"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#BatteryLow"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AmberLight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">an amber light</rdfs:label>
+    <auto:indicates rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Slowing"/>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TrafficLight"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Destination">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the destination</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Wheel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">a wheel</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speed"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GivingWay">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">giving way</rdfs:label>
+    <auto:triggeredBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GiveWaySign"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OtherRoadUser"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Seated">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">seated</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the CAV, the Process that drives</rdfs:label>
+    <auto:shouldDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#StoppingAtALight"/>
+    <auto:shouldDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GivingWay"/>
+    <auto:shouldNotDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#SettingOff"/>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OpeningTheDoor"/>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ClosingTheDoor"/>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#StoppingOnTheWay"/>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#HonkingTheHorn"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Booking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the booking</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Hired">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">hired</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#OnTheWay">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">on the way</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiOperator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the operator of the taxi service</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Stopping">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">stopping</rdfs:label>
+    <skos:altLabel xml:lang="en">stop</skos:altLabel>
+    <skos:altLabel xml:lang="en">stop here</skos:altLabel>
+    <skos:altLabel xml:lang="en">stop the car</skos:altLabel>
+    <skos:altLabel xml:lang="en">pull over</skos:altLabel>
+    <skos:altLabel xml:lang="en">halt</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Parking"/>
+    <auto:triggeredBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#StopSign"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Stopped"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#LeavingTheRoundabout">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">leaving the Roundabout</rdfs:label>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RoundaboutExit"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Roundabout"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TrafficLight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">a traffic light</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Junction"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#PickUpPoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the pick-up point</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ProvingGround">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the Proving Ground</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Empty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">empty</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Range">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the range</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TakingTheRightBack">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">taking the Right back</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ClosingTheDoor"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RideRight"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Route">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the route</rdfs:label>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Distance"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Duration"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Roundabout">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the Roundabout</rdfs:label>
+    <auto:locatedAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ProvingGround"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RoundaboutExit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">an exit of the Roundabout</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Roundabout"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#HonkingTheHorn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">sounding the horn</rdfs:label>
+    <skos:altLabel xml:lang="en">sound the horn</skos:altLabel>
+    <skos:altLabel xml:lang="en">honk</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Horn"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#MetaverseSquare">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the Metaverse Square</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TakingTheSeat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">taking the seat</rdfs:label>
+    <skos:altLabel xml:lang="en">sit down</skos:altLabel>
+    <skos:altLabel xml:lang="en">take a seat</skos:altLabel>
+    <skos:altLabel xml:lang="en">sit on the seat</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#FasteningTheSeatBelt"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#PassengerSeat"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorOpen"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Seated"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SettingOff">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">setting off</rdfs:label>
+    <skos:altLabel xml:lang="en">go</skos:altLabel>
+    <skos:altLabel xml:lang="en">let us go</skos:altLabel>
+    <skos:altLabel xml:lang="en">set off</skos:altLabel>
+    <skos:altLabel xml:lang="en">start</skos:altLabel>
+    <skos:altLabel xml:lang="en">drive off</skos:altLabel>
+    <skos:altLabel xml:lang="en">off we go</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Driving"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:startsAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Origin"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorClosed"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Aboard"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#BeltFastened"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Moving"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Horn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the horn</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChangingTheDestination">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">changing the destination</rdfs:label>
+    <skos:altLabel xml:lang="en">change the destination</skos:altLabel>
+    <skos:altLabel xml:lang="en">go somewhere else</skos:altLabel>
+    <skos:altLabel xml:lang="en">take me somewhere else</skos:altLabel>
+    <skos:altLabel xml:lang="en">no, to the</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Destination"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#OpeningTheDoor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">opening the door</rdfs:label>
+    <skos:altLabel xml:lang="en">open the door</skos:altLabel>
+    <skos:altLabel xml:lang="en">open the door please</skos:altLabel>
+    <skos:altLabel xml:lang="en">let me in</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GettingIn"/>
+    <auto:triggeredBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RecognisingThePassenger"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:allowedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RideRight"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Door"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RideRight"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorOpen"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorLock">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the lock of the door</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Door"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RecognisingThePassenger">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">recognising the passenger</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#UnlockingTheDoor"/>
+    <auto:triggeredBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#WalkingToTheDoor"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OutsideCamera"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CabinCamera"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CabinMicrophone"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Recognised"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Door">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the door</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorOpen"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorClosed"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorLocked"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#StopLine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">the stop line</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Junction"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorLocked">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">the door is locked</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RoundaboutEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">the entry of the Roundabout</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Roundabout"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Temperature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the temperature</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#LeavingTheTaxi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">leaving the taxi</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ReturningToTheBay"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Duration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the duration</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Battery">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the battery</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Charging"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Charged"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#BatteryLow"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#BatteryLevel"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Range"/>
+    <auto:hasQuantity rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Temperature"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChargingPoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">a charging point</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GivingTheRightForTheRide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">giving the Right for the ride</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GoingAboard"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:allowedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiOperator"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RideRight"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SeatBelt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the seat belt</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:canBe rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#BeltFastened"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#StoppingOnTheWay">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">stopping on the way</rdfs:label>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GettingIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">getting in</rdfs:label>
+    <skos:altLabel xml:lang="en">get in</skos:altLabel>
+    <skos:altLabel xml:lang="en">I get in</skos:altLabel>
+    <skos:altLabel xml:lang="en">I am getting in</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TakingTheSeat"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#PickUpPoint"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Aboard"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Apartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the apartment</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#FasteningTheSeatBelt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">fastening the seat belt</rdfs:label>
+    <skos:altLabel xml:lang="en">fasten the seat belt</skos:altLabel>
+    <skos:altLabel xml:lang="en">put on the seat belt</skos:altLabel>
+    <skos:altLabel xml:lang="en">belt up</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ClosingTheDoor"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:doneWith rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#SeatBelt"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#BeltFastened"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity">
+    <rdfs:label xml:lang="en">Activity</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#WaitingAtTheRank">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">waiting at the rank</rdfs:label>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiRank"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Taxi"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Waiting"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#MPAIBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the MPAI building</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#StoppingAtALight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">stopping at a red light</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#WaitingAtTheLight"/>
+    <auto:triggeredBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RedLight"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Junction"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TrafficLight"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ApartmentStreet">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">Apartment Street</rdfs:label>
+    <auto:leadsTo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Apartment"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TakingMeForARide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">taking me out for a ride</rdfs:label>
+    <skos:altLabel xml:lang="en">take me out for a ride</skos:altLabel>
+    <skos:altLabel xml:lang="en">take me for a ride</skos:altLabel>
+    <skos:altLabel xml:lang="en">let us go for a drive</skos:altLabel>
+    <skos:altLabel xml:lang="en">a ride please</skos:altLabel>
+    <skos:altLabel xml:lang="en">take me for a spin</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChoosingARoute"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:allowedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Owner"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Ride"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Street">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">a street</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Stadium">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the Stadium</rdfs:label>
+    <auto:locatedAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ProvingGround"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Charging">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">charging</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#EstimatedArrival">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the estimated time of arrival</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorClosed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">the door is closed</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GreenLight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">a green light</rdfs:label>
+    <auto:indicates rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GoingOnAtGreen"/>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TrafficLight"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the speed</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#WaitingAtTheLight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">waiting at the light</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GoingOnAtGreen"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:doneAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#StopLine"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ReturningToTheBay">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">returning to the bay</rdfs:label>
+    <skos:altLabel xml:lang="en">go back to the rank</skos:altLabel>
+    <skos:altLabel xml:lang="en">go back to the bay</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:endsAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiBay"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#AtTheBay"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Free"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RedLight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">a red light</rdfs:label>
+    <auto:indicates rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#StoppingAtALight"/>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TrafficLight"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#DistanceToTheCarAhead">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the distance to the car ahead</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">the passenger</rdfs:label>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#AskingWhyWeStopped"/>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChangingTheDestination"/>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#StoppingTheRide"/>
+    <auto:mayDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#AddingAStop"/>
+    <auto:mayNotDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Driving"/>
+    <auto:shouldDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#FasteningTheSeatBelt"/>
+    <auto:shouldDo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#PayingTheFare"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SelectingARoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">selecting a route</rdfs:label>
+    <skos:altLabel xml:lang="en">take the first route</skos:altLabel>
+    <skos:altLabel xml:lang="en">take the second route</skos:altLabel>
+    <skos:altLabel xml:lang="en">take the quickest route</skos:altLabel>
+    <skos:altLabel xml:lang="en">take the scenic route</skos:altLabel>
+    <skos:altLabel xml:lang="en">the second one</skos:altLabel>
+    <skos:altLabel xml:lang="en">the first one</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#FollowingTheRoute"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RouteChoice"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Position">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the position</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#CabinMicrophone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the microphone of the cabin</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:usedFor rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GivingTheDestination"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road">
+    <rdfs:label xml:lang="en">Road</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#RideRight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the Right for the ride</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Charged">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">charged</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Display">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the display of the cabin</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:usedFor rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#ShowingTheRoad"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AskingWhyWeStopped">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">asking why we stopped</rdfs:label>
+    <skos:altLabel xml:lang="en">why did we stop</skos:altLabel>
+    <skos:altLabel xml:lang="en">why are we stopping</skos:altLabel>
+    <skos:altLabel xml:lang="en">why have we stopped</skos:altLabel>
+    <skos:altLabel xml:lang="en">what is the matter</skos:altLabel>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Reason"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ViewOfTheRoad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">a view of the road</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AvoidingAnObstacle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">avoiding an obstacle</rdfs:label>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OtherRoadUser"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#OtherRoadUser">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">another road user</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Kerb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the kerb</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Street"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#OutsideCamera">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor"/>
+    <rdfs:label xml:lang="en">the camera outside the vehicle</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:usedFor rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#RecognisingThePassenger"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ConfirmingTheFare">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">confirming the fare</rdfs:label>
+    <skos:altLabel xml:lang="en">that is fine</skos:altLabel>
+    <skos:altLabel xml:lang="en">that is ok</skos:altLabel>
+    <skos:altLabel xml:lang="en">I accept the fare</skos:altLabel>
+    <skos:altLabel xml:lang="en">yes</skos:altLabel>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GivingTheRightForTheRide"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Passenger"/>
+    <auto:concerns rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Fare"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Fare"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiRank">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the taxi rank</rdfs:label>
+    <auto:locatedAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#MetaverseSquare"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#GiveWaySign">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">a give-way sign</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Junction"/>
+    <auto:indicates rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#GivingWay"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#StopSign">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal"/>
+    <rdfs:label xml:lang="en">a stop sign</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Junction"/>
+    <auto:indicates rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Stopping"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Home">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">home</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Distance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the distance</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part">
+    <rdfs:label xml:lang="en">Part</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Lane">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">a lane</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Street"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Brake">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the brake</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Speaker">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the speaker of the cabin</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+    <auto:usedFor rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#AnnouncingTheArrival"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Junction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">a junction</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ViewOfTheOutside">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">a view of the outside</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Occupied">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">occupied</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Parked">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">parked</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#PedestrianCrossing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">a pedestrian crossing</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Street"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity">
+    <rdfs:label xml:lang="en">Quantity</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ChargingPort">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the charging port</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Accelerator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">the accelerator</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiBay">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">a bay of the taxi rank</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#TaxiRank"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing">
+    <rdfs:label xml:lang="en">Thing</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Cabin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the cabin</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#CarPark">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">a car park</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#SayingWhatChanges">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">saying what changes on the way</rdfs:label>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#HCIAUser"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Cyclist">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">a cyclist</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Stopped">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">stopped</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#BatteryLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the level of the battery</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Heading">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the heading</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Moving">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">moving</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#AtTheBay">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">at its bay</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#DropOffPoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">the drop-off point</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#ComingToThePassenger">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Activity"/>
+    <rdfs:label xml:lang="en">coming to the passenger</rdfs:label>
+    <auto:followedBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#WalkingToTheDoor"/>
+    <auto:doneBy rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#CAVProcess"/>
+    <auto:endsAt rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#PickUpPoint"/>
+    <auto:needs rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Booking"/>
+    <auto:results rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#OnTheWay"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Avenue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Road"/>
+    <rdfs:label xml:lang="en">an avenue</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Free">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">free</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Waiting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">waiting</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#DigitalKey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the digital key</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role">
+    <rdfs:label xml:lang="en">Role</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#DoorOpen">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">the door is open</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Headlamp">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Part"/>
+    <rdfs:label xml:lang="en">a headlamp</rdfs:label>
+    <auto:partOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Automobile"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#State">
+    <rdfs:label xml:lang="en">State</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Fare">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Thing"/>
+    <rdfs:label xml:lang="en">the fare</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Origin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place"/>
+    <rdfs:label xml:lang="en">where the ride starts</rdfs:label>
+    <auto:leadsTo rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Destination"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Acceleration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the acceleration</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Place">
+    <rdfs:label xml:lang="en">Place</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Pedestrian">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Role"/>
+    <rdfs:label xml:lang="en">a pedestrian</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Vehicle">
+    <rdfs:label xml:lang="en">Vehicle</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#BatteryLow">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">the battery is low</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Arrived">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#State"/>
+    <rdfs:label xml:lang="en">arrived</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Signal">
+    <rdfs:label xml:lang="en">Signal</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Sensor">
+    <rdfs:label xml:lang="en">Sensor</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://ontologies.mpai.community/AUTO/V0.1/automobile#Visibility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:subClassOf rdf:resource="https://ontologies.mpai.community/AUTO/V0.1/automobile#Quantity"/>
+    <rdfs:label xml:lang="en">the visibility</rdfs:label>
+  </owl:Class>
+</rdf:RDF>

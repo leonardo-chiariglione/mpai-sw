@@ -2952,3 +2952,7 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - Update, same night: the three orders of M3357 with the commands as given ("Pete, ...", "Anna, ...", "Pete, ..."): 8 of 8 starting states right. A yes or a no to what the A-User said back is never held in the queue of waiting orders (it waited behind its own order for five minutes), and frees the A-User at once.
 - THL launcher page and the meeting page: the microphone Thalia chose is the one the meeting opens (mpai-units.js: stream takes deviceLabel; the meeting page passes &mic=<label>); the sign-in card goes away after signing in and the Apps show. All on the Thalia server since 2026-12-17 (backups in C:\Users\MPAI\deploy).
 - Open: the microphone choice (micLabel, camLabel) is one file on the Thalia server for everybody (/api/prefs): another person's Find my microphone can change it; to be kept per browser.
+
+## 2026-12-17 evening - the automobile ontology (draft AUTO V0.1)
+- New, not published, not part of a standard: Services\ontologies\AUTO\V0.1 (automobile.ttl, automobile.owl, automobile.vocabulary.json, made by make_automobile_ontology.py). The vocabulary of the MMM taxi and MMM self-drive Apps, the sibling of APT V0.1 and MTG V0.1: 259 terms in 11 kinds (Place, Road, Vehicle, Part, Sensor, Signal, Role, Thing, State, Quantity, Activity), 28 relations, 408 statements, 168 sayings (the words people say for 46 of the 70 Activities).
+- Not uploaded to ontologies.mpai.community (upload set only when asked). Not yet read by any App.
