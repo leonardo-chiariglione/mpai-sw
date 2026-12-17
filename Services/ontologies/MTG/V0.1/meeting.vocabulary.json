@@ -2278,7 +2278,8 @@
     "?start",
     "?hours",
     "?secretary",
-    "?title"
+    "?title",
+    "?message"
    ],
    "Needs": [
     [
@@ -2301,7 +2302,7 @@
    "Basis": "The A-User calls the CreateMeeting Process of the M-Instance in the name of its H-User: the meeting is created with the time it starts and how long it lasts, the guests are invited and the notice is emailed to them in the H-User's name.",
    "Right": "MM-Send \"CreateMeeting\"",
    "WDL": [
-    "perform (MMM-PAT-V2.2) MM-Send Nil \"create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title\" To \"CreateMeeting\""
+    "perform (MMM-PAT-V2.2) MM-Send Nil \"create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message\" To \"CreateMeeting\""
    ],
    "Id": "SendAMeetingNotice",
    "Words": "send the notice of a meeting, with the time it starts and how long it lasts",
@@ -2311,9 +2312,10 @@
     "start": "when the meeting starts, as a UTC time such as 2026-12-17T22:00:00Z",
     "hours": "how many hours it lasts, as a number",
     "secretary": "who serves as Secretary: me, when the one asked is to serve, or the name of one of the Chair's A-Users",
-    "title": "the title of the meeting, when one is given"
+    "title": "the title of the meeting, only when the sentence says what it is called",
+    "message": "what is to be said to the guests in the invitation, only when the sentence gives it"
    },
-   "Say": "I will create the meeting and send the notice to {guests}. It starts at {start}. It lasts {hours} hour(s). {secretary} will serve as Secretary. {title} is its title. Shall I?"
+   "Say": "I will create the meeting and send the notice to {guests}. It starts at {start}. It lasts {hours} hour(s). {secretary} will serve as Secretary. The title is {title}. The message to the guests is {message}. Shall I?"
   }
  ]
 }

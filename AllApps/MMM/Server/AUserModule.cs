@@ -44,7 +44,7 @@ internal sealed class AUserModule
             ["1MMC-TRL-V2.5-I01"] = new JsonObject { [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1" }
         };
         // Orders go through Planning (translation, read-back, acceptance) only where the User Agent runs the accepted Workflow; the places and Items Prompt Creation lists come with them.
-        if (plansOrders) settings["1PGM-BKN-V1.0-I01"]![BknAim.OrdersSetting] = BknAim.PlanOrders;
+        if (plansOrders) { settings["1PGM-BKN-V1.0-I01"]![BknAim.OrdersSetting] = BknAim.PlanOrders; settings["1PGM-BKN-V1.0-I01"]![BknAim.InstructionsSetting] = "1"; }
         if (doors.Any() || places.Any())
             settings["1PGM-PRC-V1.0-I01"] = new JsonObject { [PrcAim.ItemsSetting] = doors.Any() ? string.Join(",", doors) : " ", [PrcAim.MLocationsSetting] = string.Join(",", places) };
         File.WriteAllText(Path.Combine(folder, "settings.json"), settings.ToJsonString());

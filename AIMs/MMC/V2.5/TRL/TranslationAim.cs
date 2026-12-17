@@ -34,15 +34,7 @@ public sealed class TranslationAim : PgmAim
     public bool AsksDomainAccess { get; init; }
     private readonly Dictionary<string, (JsonObject Tdo, string Sentence, string? From)> _asked = new();
 
-    // Whether the sentence asks the one it is said to to DO something (an instruction or a request), as against a question, a statement or a greeting.
-    private async Task<bool> IsInstructionAsync(string sentence)
-    {
-        var schema = new JsonObject { ["type"] = "object", ["properties"] = new JsonObject { ["instruction"] = new JsonObject { ["type"] = "boolean" } }, ["required"] = new JsonArray("instruction") };
-        const string system = "A User says something to another User who serves it. Say whether the sentence asks the other User to DO something (an order, an instruction, a request for an action) "
-            + "or not (a question, a statement, a greeting, thanks). 'where are you' and 'hello' are not; 'go to the kitchen', 'bring me a glass' and 'please close the window' are.";
-        try { return JsonNode.Parse(await _model.AnswerAsync(system, "The sentence: " + sentence, schema)) is JsonObject a && a["instruction"]?.GetValue<bool>() == true; }
-        catch (Exception e) { Console.WriteLine($"Translation: could not tell whether the sentence is an order: {e.Message}"); return false; }
-    }
+    private Task<bool> IsInstructionAsync(string sentence) => OrderGoal.IsInstructionAsync(_model, sentence);
 
     // What the H-User is told when an order cannot be taken further: what the ontologies hold of its words, or that they hold nothing.
     private static string ReasonOf(JsonObject answer)
@@ -76,14 +68,15 @@ public sealed class TranslationAim : PgmAim
         foreach (var w in options.SelectMany(o => o.Wants).GroupBy(w => w.Name)) properties[w.Key] = new JsonObject { ["type"] = "string" };
         var schema = new JsonObject { ["type"] = "object", ["properties"] = properties, ["required"] = new JsonArray("action") };
         var system = "A User says something to another User who serves it. Say which of these things the sentence asks the other User to do, or none, and take from the sentence what that thing needs to be told; "
-            + "leave out what the sentence does not say. The time now is " + DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm'Z'") + " UTC. Things: "
+            + "leave out what the sentence does not say - above all a title, which is only what the sentence calls the meeting (the words 'MMM meeting' are no title) and a message, which is only what is to be said to the guests. "
+            + "'You will serve as secretary' said to the one addressed means the secretary is me. The time now is " + DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm'Z'") + " UTC. Things: "
             + string.Join(" ", options.Select(o => $"{o.Id}: {o.Words}. Needs: " + string.Join("; ", o.Wants.Select(w => $"{w.Name} = {w.What}")) + "."));
         JsonObject? chosen;
         try { chosen = JsonNode.Parse(await _model.AnswerAsync(system, "The sentence: " + sentence, schema)) as JsonObject; }
         catch (Exception e) { Console.WriteLine($"Translation: could not match the sentence to an Action: {e.Message}"); return null; }
         if ((string?)chosen?["action"] is not { } picked || options.FirstOrDefault(o => o.Id == picked) is not { Id: not null } option) return null;
         var parameters = new JsonObject();
-        foreach (var w in option.Wants) if ((string?)chosen![w.Name] is { Length: > 0 } value) parameters[w.Name] = value;
+        foreach (var w in option.Wants) if ((string?)chosen![w.Name] is { Length: > 0 } value) parameters[w.Name] = w.Name == "secretary" && value.Trim().ToLowerInvariant() is "you" or "yourself" or "myself" or "i" ? "me" : value;
         var session = Session.Of(tdo);
         var goal = new JsonObject { ["Header"] = "MMC-GOA-V2.5" };
         session.Stamp(goal);
@@ -105,7 +98,7 @@ public sealed class TranslationAim : PgmAim
     {
         if (template.Length == 0) return "I will " + words + (values.Count > 0 ? ": " + string.Join(", ", values.Select(p => $"{p.Key} {p.Value}")) : "") + ". Shall I?";
         var sentences = System.Text.RegularExpressions.Regex.Split(template, @"(?<=[.?!])\s+").Select(t => System.Text.RegularExpressions.Regex.Replace(t, @"\{(\w+)\}", m =>
-            (string?)values[m.Groups[1].Value] is { Length: > 0 } v ? (v.ToLowerInvariant() is "me" or "myself" ? "I" : v) : "\u0001"));
+            (string?)values[m.Groups[1].Value] is { Length: > 0 } v ? (v.ToLowerInvariant() is "me" or "myself" ? "I" : v.TrimEnd('.')) : "\u0001"));
         return string.Join(" ", sentences.Where(t => !t.Contains('\u0001')));
     }
 

@@ -126,7 +126,7 @@ public class DomainAccessOntologyTests
             // the Action asked for, from what Domain Access says can be asked for
             if (schema["properties"]?["action"] is not null)
                 return Task.FromResult(user.Contains("meeting notice", StringComparison.OrdinalIgnoreCase)
-                    ? new JsonObject { ["action"] = "SendAMeetingNotice", ["guests"] = "leonardo@cedeo.net", ["start"] = "2026-12-17T22:00:00Z", ["hours"] = "1", ["secretary"] = "me" }.ToJsonString()
+                    ? new JsonObject { ["action"] = "SendAMeetingNotice", ["guests"] = "leonardo@cedeo.net", ["start"] = "2026-12-17T22:00:00Z", ["hours"] = "1", ["secretary"] = "you", ["title"] = "" }.ToJsonString()
                     : new JsonObject { ["action"] = "none" }.ToJsonString());
             var answer = new JsonObject();
             foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(user, @"^(part\d+): ", System.Text.RegularExpressions.RegexOptions.Multiline)) answer[m.Groups[1].Value] = "other";
@@ -218,7 +218,7 @@ public class DomainAccessOntologyTests
     {
         var rig = new PgmRig(new StandInModel(), null, new Dictionary<string, string>
         {
-            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1"
+            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1", [BknAim.OrdersSetting] = BknAim.PlanOrders, [BknAim.InstructionsSetting] = "1"
         });
         ((StgAim)rig.Aims["1PGM-STG-V1.0-I01"]).Initial = new JsonObject
         {
@@ -234,6 +234,10 @@ public class DomainAccessOntologyTests
         Console.WriteLine("test: read back: " + rba.Said);
         Assert.Equal("I will create the meeting and send the notice to leonardo@cedeo.net. It starts at 2026-12-17T22:00:00Z. It lasts 1 hour(s). I will serve as Secretary. Shall I?", rba.Said.Trim());
         Assert.True(rba.Waiting);
+        // Basic Knowledge does not answer what Translation took: the read-back is the only thing said
+        var told = rig.At("PAF-PAV-V1.6").Select(p => SpokenWordsOf((JsonObject)p)).Where(w => w is not null).ToList();
+        Console.WriteLine("test: said: " + string.Join(" | ", told));
+        Assert.Single(told);
         var wkf = (string?)rba.Proposed?["WDL"] ?? "";
         Console.WriteLine("test: workflow: " + wkf.Replace("\n", " / "));
         Assert.Contains("create;guests=leonardo@cedeo.net;start=2026-12-17T22:00:00Z;hours=1;secretary=me", wkf);

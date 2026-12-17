@@ -25,6 +25,16 @@ public static class OrderGoal
         return null;
     }
 
+    // Whether the sentence asks the one it is said to to DO something (an instruction or a request), as against a question, a statement or a greeting. Translation and Basic Knowledge ask the same.
+    public static async Task<bool> IsInstructionAsync(ILanguageModel model, string sentence)
+    {
+        var schema = new JsonObject { ["type"] = "object", ["properties"] = new JsonObject { ["instruction"] = new JsonObject { ["type"] = "boolean" } }, ["required"] = new JsonArray("instruction") };
+        const string system = "A User says something to another User who serves it. Say whether the sentence asks the other User to DO something (an order, an instruction, a request for an action) "
+            + "or not (a question, a statement, a greeting, thanks). 'where are you' and 'hello' are not; 'go to the kitchen', 'bring me a glass' and 'please close the window' are.";
+        try { return JsonNode.Parse(await model.AnswerAsync(system, "The sentence: " + sentence, schema)) is JsonObject a && a["instruction"]?.GetValue<bool>() == true; }
+        catch (Exception e) { Console.WriteLine($"Could not tell whether the sentence is an order: {e.Message}"); return false; }
+    }
+
     // Null when the order is not made of these steps: Basic Knowledge then answers it as any other command.
     public static async Task<Order?> Of(ILanguageModel model, string order, PgmAim.Session session)
     {

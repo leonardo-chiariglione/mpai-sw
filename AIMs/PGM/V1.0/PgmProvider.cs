@@ -59,7 +59,8 @@ public sealed class PgmProvider : IAimProvider
             "1PGM-CXT-V1.0-I01" => new CxtAim(aimName, Ports(aimName), _recogniser) { Asd = (AsdAim)Make("1PGM-ASD-V1.0-I01", settings) },
             "1PGM-ASD-V1.0-I01" => new AsdAim(aimName, Ports(aimName)),
             "1PGM-PRC-V1.0-I01" => new PrcAim(aimName, Ports(aimName)) { Items = List(PrcAim.ItemsSetting) ?? ["doors", "window", "table", "lamp"], MLocations = List(PrcAim.MLocationsSetting) ?? [], PersonaBehaviours = behaviours ?? Communicative.Behaviours },
-            "1PGM-BKN-V1.0-I01" => new BknAim(aimName, Ports(aimName), _model ?? OllamaModel.From(settings), persona) { LevelDeclared = Number(BknAim.LevelSetting) ?? 1, PlansOrders = settings.TryGetValue(BknAim.OrdersSetting, out var po) && po == BknAim.PlanOrders },
+            "1PGM-BKN-V1.0-I01" => new BknAim(aimName, Ports(aimName), _model ?? OllamaModel.From(settings), persona) { LevelDeclared = Number(BknAim.LevelSetting) ?? 1, PlansOrders = settings.TryGetValue(BknAim.OrdersSetting, out var po) && po == BknAim.PlanOrders,
+                LeavesInstructionsToTranslation = settings.TryGetValue(BknAim.InstructionsSetting, out var it) && it == "1" },
             "1PGM-DAC-V1.0-I01" => new DacAim(aimName, Ports(aimName))
             {
                 // The Domain Knowledge of the App (a file; a relative path is of the repository)

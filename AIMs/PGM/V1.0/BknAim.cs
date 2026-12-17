@@ -157,7 +157,13 @@ public sealed class BknAim : PgmAim
             _grounding = _answers.GetValueOrDefault("PGM-KDA-V1.0");
             _pendingRequest = null; _pendingPrompt = null; _consulting = false; _answers.Clear();
             _lastPrompt = prompt;
-            outputs.AddRange(await Conclude(request, prompt));
+            if (LeavesInstructionsToTranslation && await OrderGoal.IsInstructionAsync(_model, (string?)prompt["Prompt"] ?? ""))
+            {
+                var quiet = Auc.Make(Auc.Bkn, Auc.Response, Session.Of(request), Auc.IdOf(request));
+                quiet["Outcome"] = "achieved"; quiet["DeliberationState"] = "concluded"; quiet["ActionsOutcome"] = new JsonObject { ["Outcome"] = "not_requested", ["StepCount"] = 0 };
+                outputs.Add((_response, quiet));
+            }
+            else outputs.AddRange(await Conclude(request, prompt));
         }
         return Give(message, outputs);
     }
@@ -294,6 +300,10 @@ public sealed class BknAim : PgmAim
     public const string LevelSetting = "Bkn.Level";
     // Orders become Goals for Planning (setting Bkn.Orders = "Plan"): where Domain Access gives the State Planning reads.
     public const string OrdersSetting = "Bkn.Orders", PlanOrders = "Plan";
+    // WHAT IS ASKED OF THE A-USER IS TRANSLATION'S (2026-12-17): where Translation takes every instruction (a Goal, or Not Understood with what the ontologies hold), Basic Knowledge does not answer
+    // one as a conversation: it invented an invitation and a link for "send an MMM meeting notice". It answers questions, greetings and statements.
+    public const string InstructionsSetting = "Bkn.InstructionsToTranslation";
+    public bool LeavesInstructionsToTranslation { get; init; }
     public bool PlansOrders { get; init; }
     public int LevelDeclared { get; init; } = 1;
 
