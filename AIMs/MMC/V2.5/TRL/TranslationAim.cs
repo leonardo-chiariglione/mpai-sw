@@ -76,7 +76,8 @@ public sealed class TranslationAim : PgmAim
         catch (Exception e) { Console.WriteLine($"Translation: could not match the sentence to an Action: {e.Message}"); return null; }
         if ((string?)chosen?["action"] is not { } picked || options.FirstOrDefault(o => o.Id == picked) is not { Id: not null } option) return null;
         var parameters = new JsonObject();
-        foreach (var w in option.Wants) if ((string?)chosen![w.Name] is { Length: > 0 } value) parameters[w.Name] = w.Name == "secretary" && value.Trim().ToLowerInvariant() is "you" or "yourself" or "myself" or "i" ? "me" : value;
+        foreach (var w in option.Wants)
+            if (CleanValue(w.Name, (string?)chosen![w.Name], option.Words) is { Length: > 0 } value) parameters[w.Name] = value;
         var session = Session.Of(tdo);
         var goal = new JsonObject { ["Header"] = "MMC-GOA-V2.5" };
         session.Stamp(goal);
@@ -91,6 +92,29 @@ public sealed class TranslationAim : PgmAim
         goal["Language"] = "en";
         goal["ReadBack"] = ReadBackOf(option.Say, option.Words, parameters);
         return goal;
+    }
+
+    private static readonly Dictionary<string, double> NumberWords = new(StringComparer.OrdinalIgnoreCase)
+        { ["half"] = 0.5, ["one"] = 1, ["two"] = 2, ["three"] = 3, ["four"] = 4, ["five"] = 5, ["six"] = 6, ["seven"] = 7, ["eight"] = 8, ["nine"] = 9, ["ten"] = 10, ["eleven"] = 11, ["twelve"] = 12 };
+
+    // What the model gave for a value, made what the Action can use. A value it fills in when the sentence gave none ("None", "N/A") is none; a number of hours is a number ("One" is 1); a title that only
+    // repeats the words of the thing asked for ("MMM meeting" for "send an MMM meeting notice") is no title; "you" or "yourself" for the one who serves is me.
+    private static string? CleanValue(string name, string? value, string actionWords)
+    {
+        var v = (value ?? "").Trim().Trim('"', '\'');
+        if (v.Length == 0 || v.ToLowerInvariant() is "none" or "null" or "n/a" or "na" or "nil" or "-" or "unknown" or "not given" or "not specified") return null;
+        switch (name)
+        {
+            case "hours":
+                if (double.TryParse(v.Split(' ')[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var h)) return h.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                return NumberWords.TryGetValue(v.Split(' ')[0], out var n) ? n.ToString(System.Globalization.CultureInfo.InvariantCulture) : null;
+            case "title":
+                var own = new HashSet<string>(System.Text.RegularExpressions.Regex.Split(actionWords.ToLowerInvariant(), @"\W+"));
+                return System.Text.RegularExpressions.Regex.Split(v.ToLowerInvariant(), @"\W+").Where(x => x.Length > 0).All(own.Contains) ? null : v;
+            case "secretary":
+                return v.ToLowerInvariant() is "you" or "yourself" or "myself" or "i" ? "me" : v;
+            default: return v;
+        }
     }
 
     // What the A-User says it will do: the sentences of the Action's own template whose values were given ("me" is "I"); with no template, the Action's words and its values.

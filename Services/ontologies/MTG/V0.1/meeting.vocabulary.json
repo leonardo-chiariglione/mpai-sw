@@ -490,7 +490,7 @@
   {
    "Id": "SendAMeetingNotice",
    "Kind": "Action",
-   "Words": "send the notice of a meeting, with the time it starts and how long it lasts",
+   "Words": "send an MMM meeting notice, with the time it starts and how long it lasts",
    "Sayings": []
   }
  ],
@@ -2305,7 +2305,7 @@
     "perform (MMM-PAT-V2.2) MM-Send Nil \"create;guests=?guests;start=?start;hours=?hours;secretary=?secretary;title=?title;message=?message\" To \"CreateMeeting\""
    ],
    "Id": "SendAMeetingNotice",
-   "Words": "send the notice of a meeting, with the time it starts and how long it lasts",
+   "Words": "send an MMM meeting notice, with the time it starts and how long it lasts",
    "Realises": "Inviting",
    "Ask": {
     "guests": "the email addresses the notice goes to, separated by commas",

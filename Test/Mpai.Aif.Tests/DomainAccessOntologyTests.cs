@@ -126,7 +126,7 @@ public class DomainAccessOntologyTests
             // the Action asked for, from what Domain Access says can be asked for
             if (schema["properties"]?["action"] is not null)
                 return Task.FromResult(user.Contains("meeting notice", StringComparison.OrdinalIgnoreCase)
-                    ? new JsonObject { ["action"] = "SendAMeetingNotice", ["guests"] = "leonardo@cedeo.net", ["start"] = "2026-12-17T22:00:00Z", ["hours"] = "1", ["secretary"] = "you", ["title"] = "" }.ToJsonString()
+                    ? new JsonObject { ["action"] = "SendAMeetingNotice", ["guests"] = "leonardo@cedeo.net", ["start"] = "2026-12-17T22:00:00Z", ["hours"] = "One", ["secretary"] = "you", ["title"] = "MMM meeting", ["message"] = "None" }.ToJsonString()
                     : new JsonObject { ["action"] = "none" }.ToJsonString());
             var answer = new JsonObject();
             foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(user, @"^(part\d+): ", System.Text.RegularExpressions.RegexOptions.Multiline)) answer[m.Groups[1].Value] = "other";
@@ -242,6 +242,9 @@ public class DomainAccessOntologyTests
         Console.WriteLine("test: workflow: " + wkf.Replace("\n", " / "));
         Assert.Contains("create;guests=leonardo@cedeo.net;start=2026-12-17T22:00:00Z;hours=1;secretary=me", wkf);
         Assert.DoesNotContain("?title", wkf);
+        Assert.DoesNotContain("None", wkf);
+        Assert.DoesNotContain("MMM meeting", wkf);      // not a title: the words of the request itself
+        Assert.DoesNotContain("title=", wkf);
         Assert.Contains("MM-Send \"CreateMeeting\"", wkf);
         // the yes: Execution asks the M-Instance (the Process Action MM-Send, to CreateMeeting)
         rig.AnswerProcessActions = true;

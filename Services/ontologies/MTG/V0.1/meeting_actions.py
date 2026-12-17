@@ -102,7 +102,7 @@ ACTIONS = [
 # ---- an A-User sends the notice of a meeting (2026-12-17, "Anna, send an MMM meeting notice to ..., start time at 22 UTC for one hour, you will serve as secretary").
 # The A-User of the Chair calls the CreateMeeting Process; Planning may put the Action in a plan (_Planned), and the A-User may be asked for it (_Ask: what it needs to be told).
 ACTIONS.append({
-    '_Id': 'SendAMeetingNotice', '_Words': 'send the notice of a meeting, with the time it starts and how long it lasts', '_Realises': 'Inviting', '_PerformedBy': AU, '_Planned': True,
+    '_Id': 'SendAMeetingNotice', '_Words': 'send an MMM meeting notice, with the time it starts and how long it lasts', '_Realises': 'Inviting', '_PerformedBy': AU, '_Planned': True,
     '_Say': 'I will create the meeting and send the notice to {guests}. It starts at {start}. It lasts {hours} hour(s). {secretary} will serve as Secretary. The title is {title}. The message to the guests is {message}. Shall I?',
     '_Ask': {'guests': 'the email addresses the notice goes to, separated by commas',
              'start': 'when the meeting starts, as a UTC time such as 2026-12-17T22:00:00Z',

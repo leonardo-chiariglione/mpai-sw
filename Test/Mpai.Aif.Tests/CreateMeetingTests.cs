@@ -75,4 +75,29 @@ public class CreateMeetingTests
         }
         finally { await app.StopAsync(); }
     }
+
+    // THE RIGHT TO SEND THE NOTICE (2026-12-17, the user: "an example of the Right granted to Anna to send an email"): an A-User may call CreateMeeting only when its human has given it the Right
+    // to send to it; the human's request gives it.
+    [Fact]
+    public async Task AnAUserSendsToCreateMeetingOnlyWithTheRightItsHumanGaveIt()
+    {
+        var m = new MInstance(Repository.Schemas) { RequireCredentials = false };
+        World.Setup(m, Repository.Root);
+        m.AddUser("Leo", "Leo-human"); m.AddUser("Anna-Leo", "Leo-human");
+        var app = MmmServer.Build(m, "http://127.0.0.1:0");
+        await app.StartAsync();
+        try
+        {
+            using var http = new HttpClient { BaseAddress = new Uri(app.Urls.First()) };
+            Assert.False(m.MayDo("Anna-Leo", "MM-Send", null, CreateMeetingProcess.ID));
+            var leo = new MmmClient(http, "Leo", m.TokenOf("Leo"));
+            var given = await leo.PerformAsync("Rights Change", Uc2.C("Anna-Leo", with: [World.SendPA("Anna-Leo", CreateMeetingProcess.ID), Uc2.Rights("Req-Anna-Leo-Send-CreateMeeting", "May", "Granted", World.SendID("Anna-Leo", CreateMeetingProcess.ID))]));
+            Assert.True(given.Http == 200, $"{given.Http} {given.Response.PaStatus.Code} {given.Response.PaStatus.Detail}");
+            Assert.True(m.MayDo("Anna-Leo", "MM-Send", null, CreateMeetingProcess.ID));
+            Assert.False(m.MayDo("Anna-Leo", "MM-Send", null, "Pete"));
+            m.WithdrawRequested("Anna-Leo");
+            Assert.False(m.MayDo("Anna-Leo", "MM-Send", null, CreateMeetingProcess.ID));
+        }
+        finally { await app.StopAsync(); }
+    }
 }

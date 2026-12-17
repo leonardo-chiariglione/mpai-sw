@@ -745,6 +745,30 @@ public sealed partial class AUserAgent
                 var toName = Of("ToItem") ?? "";
                 // (WORDS TO SOMEBODY AT A PLACE are speech: A-User Control directs A-User Formation to form it, and it comes as a Portable Avatar. Only words to the H-User are a Message.)
                 var recipient = m.HumanProcessOf(User) ?? (toName.StartsWith("ULoc-", StringComparison.Ordinal) ? toName["ULoc-".Length..] : toName);
+                // A PROCESS OF THE M-INSTANCE (2026-12-17, "send an MMM meeting notice"): the Message goes to CreateMeeting, not to the human; what it answers is told to the human
+                if (toName == Mpai.Mmm.Client.CreateMeetingProcess.ID)
+                {
+                    // the human's request gives the A-User the Right to send to CreateMeeting, as it gives the Right to walk or to open a door
+                    if (m.HumanProcessOf(User) is { } owner)
+                    {
+                        var given = await new MmmClient(inside, owner, m.TokenOf(owner)).PerformAsync("Rights Change", Uc2.C(User, with: [World.SendPA(User, toName), Uc2.Rights($"Req-{User}-Send-{toName}", "May", "Granted", World.SendID(User, toName))]));
+                        if (given.Http is < 200 or >= 300) Console.WriteLine($"A-User {User}: no Right to send to {toName}: {given.Response.PaStatus.Detail ?? given.Response.PaStatus.Code}");
+                    }
+                    var before = m.InboxWithSenders(User).Select(i => i.Item1).Where(i => i.StartsWith("CreateMeeting-reply-", StringComparison.Ordinal)).ToHashSet();
+                    r = await me.PerformAsync("MM-Send", Uc2.C(Of("NilItem"), to: toName, with: message is null ? [] : [message.DeepClone()]));
+                    if (r.Http is >= 200 and < 300)
+                    {
+                        string? answer = null;
+                        for (var i = 0; i < 60 && answer is null; i++)
+                        {
+                            await Task.Delay(500);
+                            if (m.InboxWithSenders(User).Select(x => x.Item1).FirstOrDefault(x => x.StartsWith("CreateMeeting-reply-", StringComparison.Ordinal) && !before.Contains(x)) is { } reply) answer = Taxis.TextOf(m.Get(reply)?.Body);
+                        }
+                        Say("A-User", answer ?? "I asked CreateMeeting, and it has not answered.");
+                    }
+                    else Say("A-User", $"I could not ask CreateMeeting: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
+                    break;
+                }
                 r = await me.PerformAsync("MM-Send", Uc2.C(Of("NilItem"), to: recipient, with: message is null ? [] : [message.DeepClone()]));
                 var sentWords = Taxis.TextOf(message);
                 recipient = HUserName();

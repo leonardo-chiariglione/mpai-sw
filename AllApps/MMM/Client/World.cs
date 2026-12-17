@@ -19,6 +19,11 @@ public static class World
     public static string AddID(string user, string location) => $"PA-Add-{user}-{location}";
     public static JsonObject AddPA(string user, string location) =>
         Uc2.PA("MMM-2DP-V3.0", "MMAdd", AddID(user, location), ("RQ2", "At", "MLocationID", JsonValue.Create(location)!));
+    // THE RIGHT TO SEND A MESSAGE TO A PROCESS (2026-12-17, "Anna, send an MMM meeting notice"): the human gives its A-User the Right to MM-Send to CreateMeeting - which sends the email in the
+    // human's name - for that request.
+    public static string SendID(string user, string to) => $"PA-Send-{user}-{to}";
+    public static JsonObject SendPA(string user, string to) =>
+        Uc2.PA("MMM-2SP-V3.0", "MMSend", SendID(user, to), ("RQ2", "To", "ProcessID", JsonValue.Create(to)!));
     public static string WalkID(string user, string location) => $"PA-Walk-{user}-{location}";
     public static JsonObject WalkPA(string user, string location) =>
         Uc2.PA("MMM-2AP-V3.0", "MMAnimate", WalkID(user, location), ("RQ3", "At", "MLocationID", JsonValue.Create(location)!));

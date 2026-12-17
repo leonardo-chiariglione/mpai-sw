@@ -22,7 +22,8 @@ public sealed class CreateMeetingProcess(HttpClient http, MInstance m, MeetingSe
         foreach (var (id, _) in m.InboxWithSenders(ID)) seen.Add(id);          // what was asked of an earlier run is not done again
     }
 
-    private bool MayCreate(string user) => m.IsOfficerOrAbove(user) || m.ManagerEmail is { Length: > 0 } chair && string.Equals(m.EmailOf(user)?.Trim(), chair.Trim(), StringComparison.OrdinalIgnoreCase);
+    // an A-User may create it for the human it serves, when that human may AND has given it the Right to send to CreateMeeting (the request gives it) (2026-12-17: "Anna, send an MMM meeting notice")
+    private bool MayCreate(string user) => m.IsAUser(user) && m.MayDo(user, "MM-Send", null, ID) && m.HumanProcessOf(user) is { } human && MayCreate(human) || m.IsOfficerOrAbove(user) || m.ManagerEmail is { Length: > 0 } chair && string.Equals(m.EmailOf(user)?.Trim(), chair.Trim(), StringComparison.OrdinalIgnoreCase);
 
     public async Task PumpAsync()
     {

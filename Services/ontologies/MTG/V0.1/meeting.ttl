@@ -80,7 +80,7 @@ mtg:GrantSharing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ;
 mtg:RevokeSharing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "take back the right to share a screen"@en .
 mtg:LowerHandOfAnother a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "lower the hand of another participant"@en .
 mtg:EndTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "end the meeting"@en .
-mtg:SendAMeetingNotice a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "send the notice of a meeting, with the time it starts and how long it lasts"@en .
+mtg:SendAMeetingNotice a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "send an MMM meeting notice, with the time it starts and how long it lasts"@en .
 
 mtg:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .
 mtg:isAt a owl:ObjectProperty ; rdfs:domain mtg:Thing ; rdfs:range mtg:Place ; rdfs:label "X is Y"@en .

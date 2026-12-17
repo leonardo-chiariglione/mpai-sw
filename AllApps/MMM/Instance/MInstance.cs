@@ -1481,6 +1481,9 @@ public sealed class MInstance
     // The Rights given for requests are withdrawn: the request is done, or its A-User is told to stop.
     public void WithdrawRequested(string process) { lock (gate) if (holdings.TryGetValue(process, out var held)) held.RemoveAll(h => h.StartsWith("Req-", StringComparison.Ordinal)); }
 
+    // Does a Right of the Process allow it (for a Service that asks, as CreateMeeting does of an A-User)?
+    public bool MayDo(string process, string action, string? nil, string? target) { lock (gate) return Allowed(process, action, nil, target); }
+
     // Does a Right of the Process allow it? A May Not prevails.
     private bool Allowed(string process, string action, string? nil, string? target)
     {
