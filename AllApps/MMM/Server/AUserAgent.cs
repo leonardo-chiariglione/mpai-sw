@@ -764,7 +764,13 @@ public sealed partial class AUserAgent
                             await Task.Delay(500);
                             if (m.InboxWithSenders(User).Select(x => x.Item1).FirstOrDefault(x => x.StartsWith("CreateMeeting-reply-", StringComparison.Ordinal) && !before.Contains(x)) is { } reply) answer = Taxis.TextOf(m.Get(reply)?.Body);
                         }
-                        Say("A-User", answer ?? "I asked CreateMeeting, and it has not answered.");
+                        // what CreateMeeting answers is a report for a page; the A-User tells its human in its own words what it did
+                        var asked = (Taxis.TextOf(message) ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries).Select(x => x.Split('=', 2)).Where(x => x.Length == 2).ToDictionary(x => x[0].Trim(), x => x[1].Trim());
+                        string Of2(string k) => asked.GetValueOrDefault(k) ?? "";
+                        Say("A-User", answer is null ? "I asked for the meeting, and I have had no answer."
+                            : answer.StartsWith("The meeting is created", StringComparison.Ordinal)
+                                ? $"Done. I created the meeting and sent the notice to {Of2("guests")}. It starts at {Of2("start")}, and {(Of2("secretary") is "" or "me" ? "I am" : Of2("secretary") + " is")} its Secretary."
+                                : $"I could not create the meeting: {answer}");
                     }
                     else Say("A-User", $"I could not ask CreateMeeting: {r.Response.PaStatus.Detail ?? r.Response.PaStatus.Code}");
                     break;
