@@ -29121,6 +29121,14 @@ datatype:PAF-HDM-V1.6 a mkg:DataType ;
         datatype:PTF-DEM-V1.0 ;
     mkg:webPage <https://mpai.community/standards/mpai-paf/v1-6/data-types/head-model/> .
 
+<https://mpai.community/kg/datatype/PAF/GestureDescriptorsObject> a mkg:DataType ;
+    mkg:acronym "PAF/GestureDescriptorsObject" ;
+    mkg:description "" ;
+    mkg:noAcronym true ;
+    mkg:schema <https://schemas.mpai.community/PAF/V1.6/data/GestureDescriptorsObject.json> ;
+    mkg:sourceAI true ;
+    mkg:title "Gesture Descriptors Object V1.6" .
+
 <https://mpai.community/kg/datatype/PRF/AIMProfiles> a mkg:DataType ;
     mkg:acronym "PRF/AIMProfiles" ;
     mkg:description "" ;
@@ -45072,7 +45080,8 @@ standard:PAF a mkg:Standard ;
         datatype:PAF-HDM-V1.6,
         datatype:PAF-MCO-V1.6,
         datatype:PAF-PAV-V1.6,
-        datatype:PAF-TEM-V1.6 ;
+        datatype:PAF-TEM-V1.6,
+        <https://mpai.community/kg/datatype/PAF/GestureDescriptorsObject> ;
     mkg:version "V1.6" ;
     mkg:webSpec <https://mpai.community/standards/mpai-paf/> .
 

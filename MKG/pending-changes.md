@@ -2899,3 +2899,7 @@ LISTED, NOT DECIDED: whether other Data Types (the MMM Item, other OSD Objects) 
 - MKG: the pages of the TFA Qualifiers are named without the word (Spatial Qualifier = data-types/spatial), so they showed twice (schema node and "web only" node). build_mkg.py now also tries the page name without "Qualifier"; scrape_web.py reads page links case-insensitively (data-types/Location/). Rebuilt (42,746 triples); only Gesture Descriptors stays web-only (no V1.5 schema). Pushed d73d9dd0; live MKG checked identical to the build.
 - MMM-TEC V3.0 Definitions page: "Rights Manage" (Action) replaced by "Rights Change"; no alias or note in the ontology (only the Service name "Rights Manage" remains). MMM ontology regenerated and its web chapter (MMM-TEC V3.0 Ontology) updated.
 - CAV-TEC V2.0 ontology regenerated (passenger phrases, three new Entitlements, Roadside Unit) and its web chapter updated.
+
+## 2026-12-17 - Gesture Descriptors Object schema added (PAF V1.6)
+- Services/schemas/PAF/V1.6/data/GestureDescriptorsObject.json copied unchanged from the schemas folder in OneDrive (the file the user gave). The MKG now has the node PAF/GestureDescriptorsObject (42,754 triples).
+- The Object refers to TFA/V1.5/data/GestureDescriptorsQualifier.json, which exists only in OneDrive (draft of 16 August, empty SubTypes and Attributes) and is not in the published TFA V1.5 schemas; the TFA page Gesture Descriptors stays web-only until that schema is placed.
