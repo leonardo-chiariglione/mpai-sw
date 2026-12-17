@@ -368,6 +368,9 @@ def web_pages(g, stats):
             cand = [slug(title), slug(re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', stem))]
             if kind == 'DataType':
                 cand.append(slug(re.sub(r'\bObject$', '', title.strip())))
+                # the pages of the TFA Qualifiers are named without the word (Spatial Qualifier = data-types/spatial)
+                cand.append(slug(re.sub(r'\bQualifier$', '', re.sub(r'\s+V\d+(\.\d+)*\s*$', '', title).strip())))
+                cand.append(slug(re.sub(r'\s*Qualifier$', '', re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', stem))))
             hit = next(((c, t[c]) for t in tables for c in cand if c in t), None)
             if hit:
                 g.add((n, MKG.webPage, URIRef(hit[1]['url'])))

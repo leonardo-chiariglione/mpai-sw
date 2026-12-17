@@ -61,10 +61,10 @@ for s in table:
             h = get(base + page + '/')
             if h is None:
                 continue
-            for m in re.finditer(r'<a[^>]+href="(%s%s/([a-z0-9-]+)/?)"[^>]*>(.*?)</a>' % (re.escape(base), page), h, flags=re.S):
+            for m in re.finditer(r'<a[^>]+href="(%s%s/([A-Za-z0-9-]+)/?)"[^>]*>(.*?)</a>' % (re.escape(base), page), h, flags=re.S):
                 name = html.unescape(re.sub(r'<[^>]+>', '', m.group(3))).strip()
                 if name:
-                    entry[page][m.group(2)] = {'url': m.group(1), 'name': name}
+                    entry[page][m.group(2).lower()] = {'url': m.group(1), 'name': name}     # a link written with a capital (data-types/Location/) is the same page
         out.setdefault(acr, {})[part] = entry
         print('%-4s %-4s %-6s AIMs=%3d data types=%3d  %s' % (acr, part, entry['version'], len(entry['ai-modules']), len(entry['data-types']), base))
 # the Process Actions of MMM-TEC are listed in a table of their page: MMM-<code> <name>

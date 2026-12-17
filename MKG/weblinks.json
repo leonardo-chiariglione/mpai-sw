@@ -2079,6 +2079,10 @@
      "name": "Right Parallelepiped",
      "url": "https://mpai.community/standards/mpai-osd/v1-5/data-types/right-parallelepiped/"
     },
+    "rrule": {
+     "name": "RRULE",
+     "url": "https://mpai.community/standards/mpai-osd/v1-5/data-types/RRULE/"
+    },
     "salience-score": {
      "name": "Salience Score",
      "url": "https://mpai.community/standards/mpai-osd/v1-5/data-types/salience-score/"
@@ -2932,6 +2936,10 @@
     "lidar": {
      "name": "LiDAR Qualifier",
      "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/lidar/"
+    },
+    "location": {
+     "name": "Location Qualifier",
+     "url": "https://mpai.community/standards/mpai-tfa/v1-5/data-types/Location/"
     },
     "medical-imaging": {
      "name": "Medical Imaging Qualifier",

@@ -1019,158 +1019,6 @@
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-ptf/v1-0/data-types/trust-operation-taxonomy/> .
 
-<https://mpai.community/kg/datatype/TFA/3d-model> a mkg:DataType ;
-    mkg:acronym "TFA/3d-model" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "3D Model Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/3d-model/> .
-
-<https://mpai.community/kg/datatype/TFA/animation> a mkg:DataType ;
-    mkg:acronym "TFA/animation" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Animation Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/animation/> .
-
-<https://mpai.community/kg/datatype/TFA/any> a mkg:DataType ;
-    mkg:acronym "TFA/any" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Any Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/any/> .
-
-<https://mpai.community/kg/datatype/TFA/audio> a mkg:DataType ;
-    mkg:acronym "TFA/audio" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Audio Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio/> .
-
-<https://mpai.community/kg/datatype/TFA/audio-visual> a mkg:DataType ;
-    mkg:acronym "TFA/audio-visual" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Audio-Visual Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio-visual/> .
-
-<https://mpai.community/kg/datatype/TFA/behavioural-signal> a mkg:DataType ;
-    mkg:acronym "TFA/behavioural-signal" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Behavioural Signal Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/behavioural-signal/> .
-
-<https://mpai.community/kg/datatype/TFA/body-descriptors> a mkg:DataType ;
-    mkg:acronym "TFA/body-descriptors" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Body Descriptors Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/body-descriptors/> .
-
-<https://mpai.community/kg/datatype/TFA/certificate> a mkg:DataType ;
-    mkg:acronym "TFA/certificate" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Certificate Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/certificate/> .
-
-<https://mpai.community/kg/datatype/TFA/clinical-record> a mkg:DataType ;
-    mkg:acronym "TFA/clinical-record" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Clinical Record Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/clinical-record/> .
-
-<https://mpai.community/kg/datatype/TFA/colour> a mkg:DataType ;
-    mkg:acronym "TFA/colour" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Colour Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/colour/> .
-
-<https://mpai.community/kg/datatype/TFA/contract> a mkg:DataType ;
-    mkg:acronym "TFA/contract" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Contract Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/contract/> .
-
-<https://mpai.community/kg/datatype/TFA/control> a mkg:DataType ;
-    mkg:acronym "TFA/control" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Control Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/control/> .
-
-<https://mpai.community/kg/datatype/TFA/currency> a mkg:DataType ;
-    mkg:acronym "TFA/currency" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Currency Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/currency/> .
-
-<https://mpai.community/kg/datatype/TFA/dance> a mkg:DataType ;
-    mkg:acronym "TFA/dance" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Dance Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/dance/> .
-
-<https://mpai.community/kg/datatype/TFA/discovery> a mkg:DataType ;
-    mkg:acronym "TFA/discovery" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Discovery Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/discovery/> .
-
-<https://mpai.community/kg/datatype/TFA/ecg> a mkg:DataType ;
-    mkg:acronym "TFA/ecg" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "ECG Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ecg/> .
-
-<https://mpai.community/kg/datatype/TFA/eeg> a mkg:DataType ;
-    mkg:acronym "TFA/eeg" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "EEG Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/eeg/> .
-
-<https://mpai.community/kg/datatype/TFA/ehr> a mkg:DataType ;
-    mkg:acronym "TFA/ehr" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "EHR Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ehr/> .
-
-<https://mpai.community/kg/datatype/TFA/face-descriptors> a mkg:DataType ;
-    mkg:acronym "TFA/face-descriptors" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Face Descriptors Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/face-descriptors/> .
-
 <https://mpai.community/kg/datatype/TFA/gesture-descriptors> a mkg:DataType ;
     mkg:acronym "TFA/gesture-descriptors" ;
     mkg:noAcronym true ;
@@ -1178,182 +1026,6 @@
     mkg:title "Gesture Descriptors Qualifier" ;
     mkg:webOnly true ;
     mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/gesture-descriptors/> .
-
-<https://mpai.community/kg/datatype/TFA/gnss> a mkg:DataType ;
-    mkg:acronym "TFA/gnss" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "GNSS Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/gnss/> .
-
-<https://mpai.community/kg/datatype/TFA/health-data> a mkg:DataType ;
-    mkg:acronym "TFA/health-data" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Health Data Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/health-data/> .
-
-<https://mpai.community/kg/datatype/TFA/interpretation> a mkg:DataType ;
-    mkg:acronym "TFA/interpretation" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Interpretation Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/interpretation/> .
-
-<https://mpai.community/kg/datatype/TFA/lidar> a mkg:DataType ;
-    mkg:acronym "TFA/lidar" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "LiDAR Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/lidar/> .
-
-<https://mpai.community/kg/datatype/TFA/medical-imaging> a mkg:DataType ;
-    mkg:acronym "TFA/medical-imaging" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Medical Imaging Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/medical-imaging/> .
-
-<https://mpai.community/kg/datatype/TFA/metaverse> a mkg:DataType ;
-    mkg:acronym "TFA/metaverse" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Metaverse Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/metaverse/> .
-
-<https://mpai.community/kg/datatype/TFA/ml-model> a mkg:DataType ;
-    mkg:acronym "TFA/ml-model" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "ML Model Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ml-model/> .
-
-<https://mpai.community/kg/datatype/TFA/mocap> a mkg:DataType ;
-    mkg:acronym "TFA/mocap" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "MoCap Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/mocap/> .
-
-<https://mpai.community/kg/datatype/TFA/neurophysiological-signal> a mkg:DataType ;
-    mkg:acronym "TFA/neurophysiological-signal" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Neurophysiological Signal Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/neurophysiological-signal/> .
-
-<https://mpai.community/kg/datatype/TFA/offline-map> a mkg:DataType ;
-    mkg:acronym "TFA/offline-map" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Offline Map Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/offline-map/> .
-
-<https://mpai.community/kg/datatype/TFA/omics> a mkg:DataType ;
-    mkg:acronym "TFA/omics" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Omics Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/omics/> .
-
-<https://mpai.community/kg/datatype/TFA/physiological-signal> a mkg:DataType ;
-    mkg:acronym "TFA/physiological-signal" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Physiological Signal Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/physiological-signal/> .
-
-<https://mpai.community/kg/datatype/TFA/program> a mkg:DataType ;
-    mkg:acronym "TFA/program" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Program Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/program/> .
-
-<https://mpai.community/kg/datatype/TFA/radar> a mkg:DataType ;
-    mkg:acronym "TFA/radar" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "RADAR Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/radar/> .
-
-<https://mpai.community/kg/datatype/TFA/spatial> a mkg:DataType ;
-    mkg:acronym "TFA/spatial" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Spatial Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/spatial/> .
-
-<https://mpai.community/kg/datatype/TFA/speech> a mkg:DataType ;
-    mkg:acronym "TFA/speech" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Speech Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech/> .
-
-<https://mpai.community/kg/datatype/TFA/speech-descriptors> a mkg:DataType ;
-    mkg:acronym "TFA/speech-descriptors" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Speech Descriptors Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech-descriptors/> .
-
-<https://mpai.community/kg/datatype/TFA/text> a mkg:DataType ;
-    mkg:acronym "TFA/text" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Text Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/text/> .
-
-<https://mpai.community/kg/datatype/TFA/text-descriptors> a mkg:DataType ;
-    mkg:acronym "TFA/text-descriptors" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Text Descriptors Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/text-descriptors/> .
-
-<https://mpai.community/kg/datatype/TFA/time> a mkg:DataType ;
-    mkg:acronym "TFA/time" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Time Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/time/> .
-
-<https://mpai.community/kg/datatype/TFA/ultrasound> a mkg:DataType ;
-    mkg:acronym "TFA/ultrasound" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Ultrasound Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ultrasound/> .
-
-<https://mpai.community/kg/datatype/TFA/visual> a mkg:DataType ;
-    mkg:acronym "TFA/visual" ;
-    mkg:noAcronym true ;
-    mkg:ofStandard standard:TFA ;
-    mkg:title "Visual Qualifier" ;
-    mkg:webOnly true ;
-    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/visual/> .
 
 framework:AI_Framework a mkg:Framework ;
     mkg:acronym "AI Framework" ;
@@ -29385,7 +29057,8 @@ datatype:OSD-RRL-V1.5 a mkg:DataType ;
     mkg:schema <https://services.mpai.community/schemas/OSD/V1.5/data/RRULE.json> ;
     mkg:sourceAI true ;
     mkg:title "RRULE V1.5" ;
-    mkg:uses datatype:OSD-TIM-V1.5 .
+    mkg:uses datatype:OSD-TIM-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/RRULE/> .
 
 datatype:OSD-RSG-V1.5 a mkg:DataType ;
     mkg:acronym "OSD-RSG-V1.5" ;
@@ -32085,7 +31758,8 @@ datatype:TFA-AMQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Animation Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/animation/> .
 
 datatype:TFA-CCQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-CCQ-V1.5" ;
@@ -32095,7 +31769,8 @@ datatype:TFA-CCQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Contract Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/contract/> .
 
 datatype:TFA-CTQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-CTQ-V1.5" ;
@@ -32105,7 +31780,8 @@ datatype:TFA-CTQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Certificate Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/certificate/> .
 
 datatype:TFA-CUQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-CUQ-V1.5" ;
@@ -32115,7 +31791,8 @@ datatype:TFA-CUQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Currency Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/currency/> .
 
 datatype:TFA-CXQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-CXQ-V1.5" ;
@@ -32125,7 +31802,8 @@ datatype:TFA-CXQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Control Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/control/> .
 
 datatype:TFA-DNQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-DNQ-V1.5" ;
@@ -32135,7 +31813,8 @@ datatype:TFA-DNQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Dance Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/dance/> .
 
 datatype:TFA-DVQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-DVQ-V1.5" ;
@@ -32145,7 +31824,8 @@ datatype:TFA-DVQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Discovery Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/discovery/> .
 
 datatype:TFA-GNQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-GNQ-V1.5" ;
@@ -32155,7 +31835,8 @@ datatype:TFA-GNQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "GNSS Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/gnss/> .
 
 datatype:TFA-HDQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-HDQ-V1.5" ;
@@ -32174,7 +31855,8 @@ datatype:TFA-HDQ-V1.5 a mkg:DataType ;
         datatype:TFA-MIQ-V1.5,
         datatype:TFA-NPQ-V1.5,
         datatype:TFA-OCQ-V1.5,
-        datatype:TFA-PSQ-V1.5 .
+        datatype:TFA-PSQ-V1.5 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/health-data/> .
 
 datatype:TFA-IFQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-IFQ-V1.5" ;
@@ -32184,7 +31866,8 @@ datatype:TFA-IFQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Interpretation Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/interpretation/> .
 
 datatype:TFA-LCQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-LCQ-V1.5" ;
@@ -32196,7 +31879,8 @@ datatype:TFA-LCQ-V1.5 a mkg:DataType ;
     mkg:uses datatype:OSD-LOC-V1.5,
         datatype:OSD-SLC-V1.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/Location/> .
 
 datatype:TFA-MAQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-MAQ-V1.5" ;
@@ -32206,7 +31890,8 @@ datatype:TFA-MAQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Metaverse Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/metaverse/> .
 
 datatype:TFA-MCQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-MCQ-V1.5" ;
@@ -32216,7 +31901,8 @@ datatype:TFA-MCQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "MoCap Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/mocap/> .
 
 datatype:TFA-MIQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-MIQ-V1.5" ;
@@ -32226,7 +31912,8 @@ datatype:TFA-MIQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Medical Imaging Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/medical-imaging/> .
 
 datatype:TFA-PRQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-PRQ-V1.5" ;
@@ -32236,7 +31923,8 @@ datatype:TFA-PRQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Program Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/program/> .
 
 datatype:TFA-TIQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-TIQ-V1.5" ;
@@ -32246,7 +31934,8 @@ datatype:TFA-TIQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Time Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/time/> .
 
 datatype:XRV-CLS-V1.0 a mkg:DataType ;
     mkg:acronym "XRV-CLS-V1.0" ;
@@ -33652,7 +33341,8 @@ datatype:TFA-AVQ-V1.5 a mkg:DataType ;
     mkg:title "AudioVisual Qualifier V1.5" ;
     mkg:uses datatype:OSD-BBX-V1.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio-visual/> .
 
 datatype:TFA-BDQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-BDQ-V1.5" ;
@@ -33664,7 +33354,8 @@ datatype:TFA-BDQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Body Descriptors Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/body-descriptors/> .
 
 datatype:TFA-BSQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-BSQ-V1.5" ;
@@ -33674,7 +33365,8 @@ datatype:TFA-BSQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Behavioural Signal Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/behavioural-signal/> .
 
 datatype:TFA-CRQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-CRQ-V1.5" ;
@@ -33684,7 +33376,8 @@ datatype:TFA-CRQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Clinical Record Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/clinical-record/> .
 
 datatype:TFA-ECQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-ECQ-V1.5" ;
@@ -33694,7 +33387,8 @@ datatype:TFA-ECQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "ECG Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ecg/> .
 
 datatype:TFA-EEQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-EEQ-V1.5" ;
@@ -33704,7 +33398,8 @@ datatype:TFA-EEQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "EEG Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/eeg/> .
 
 datatype:TFA-EHQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-EHQ-V1.5" ;
@@ -33714,7 +33409,8 @@ datatype:TFA-EHQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "EHR Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ehr/> .
 
 datatype:TFA-FDQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-FDQ-V1.5" ;
@@ -33726,7 +33422,8 @@ datatype:TFA-FDQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Face Descriptors Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/face-descriptors/> .
 
 datatype:TFA-NPQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-NPQ-V1.5" ;
@@ -33736,7 +33433,8 @@ datatype:TFA-NPQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Neurophysiological Signal Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/neurophysiological-signal/> .
 
 datatype:TFA-OCQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-OCQ-V1.5" ;
@@ -33746,7 +33444,8 @@ datatype:TFA-OCQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Omics Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/omics/> .
 
 datatype:TFA-PSQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-PSQ-V1.5" ;
@@ -33756,7 +33455,8 @@ datatype:TFA-PSQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Physiological Signal Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/physiological-signal/> .
 
 datatype:TFA-SDQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-SDQ-V1.5" ;
@@ -33768,7 +33468,8 @@ datatype:TFA-SDQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Speech Descriptors Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech-descriptors/> .
 
 datatype:TFA-TDQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-TDQ-V1.5" ;
@@ -33780,7 +33481,8 @@ datatype:TFA-TDQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Text Descriptors Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/text-descriptors/> .
 
 datatype:XRV-RDI-V1.0 a mkg:DataType ;
     mkg:acronym "XRV-RDI-V1.0" ;
@@ -35333,7 +35035,8 @@ datatype:TFA-CLQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Colour Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/colour/> .
 
 datatype:XRV-RVS-V1.0 a mkg:DataType ;
     mkg:acronym "XRV-RVS-V1.0" ;
@@ -37087,7 +36790,8 @@ datatype:TFA-3MQ-V1.5 a mkg:DataType ;
     mkg:title "3D Model Qualifier V1.5" ;
     mkg:uses datatype:OSD-DSG-V1.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/3d-model/> .
 
 datatype:TFA-LIQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-LIQ-V1.5" ;
@@ -37097,7 +36801,8 @@ datatype:TFA-LIQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "LiDAR Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/lidar/> .
 
 datatype:TFA-OMQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-OMQ-V1.5" ;
@@ -37107,7 +36812,8 @@ datatype:TFA-OMQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Offline Map Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/offline-map/> .
 
 datatype:TFA-RAQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-RAQ-V1.5" ;
@@ -37117,7 +36823,8 @@ datatype:TFA-RAQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "RADAR Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/radar/> .
 
 datatype:TFA-USQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-USQ-V1.5" ;
@@ -37127,7 +36834,8 @@ datatype:TFA-USQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Ultrasound Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ultrasound/> .
 
 datatype:XRV-AUC-V1.0 a mkg:DataType ;
     mkg:acronym "XRV-AUC-V1.0" ;
@@ -38596,7 +38304,8 @@ datatype:TFA-TXQ-V1.5 a mkg:DataType ;
     mkg:title "Text Qualifier V1.5" ;
     mkg:uses datatype:OSD-IID-V1.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/text/> .
 
 l3:1CAE-ASI-V2.5-I01 a mkg:L3 ;
     mkg:acronym "1CAE-ASI-V2.5-I01" ;
@@ -39088,7 +38797,8 @@ datatype:TFA-AUQ-V1.5 a mkg:DataType ;
         datatype:OSD-DSG-V1.5,
         datatype:OSD-IID-V1.5,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/audio/> .
 
 datatype:TFA-AYQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-AYQ-V1.5" ;
@@ -39098,7 +38808,8 @@ datatype:TFA-AYQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Any Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/any/> .
 
 datatype:TFA-MMQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-MMQ-V1.5" ;
@@ -39109,7 +38820,8 @@ datatype:TFA-MMQ-V1.5 a mkg:DataType ;
     mkg:title "ML Model Qualifier V1.5" ;
     mkg:uses datatype:AIP-MLM-V1.0,
         datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/ml-model/> .
 
 datatype:TFA-VIQ-V1.5 a mkg:DataType ;
     mkg:acronym "TFA-VIQ-V1.5" ;
@@ -39126,7 +38838,8 @@ datatype:TFA-VIQ-V1.5 a mkg:DataType ;
         datatype:OSD-IID-V1.5,
         datatype:OSD-STM-V1.5,
         datatype:OSD-VGM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/visual/> .
 
 datatype:XRV-ABH-V1.0 a mkg:DataType ;
     mkg:acronym "XRV-ABH-V1.0" ;
@@ -39799,7 +39512,8 @@ datatype:TFA-SPQ-V1.5 a mkg:DataType ;
         datatype:OSD-OPV-V1.5,
         datatype:OSD-STM-V1.5,
         datatype:OSD-TXO-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/speech/> .
 
 l3:1MMC-EDP-V2.5-I01 a mkg:L3 ;
     mkg:acronym "1MMC-EDP-V2.5-I01" ;
@@ -42854,7 +42568,8 @@ datatype:TFA-SAQ-V1.5 a mkg:DataType ;
     mkg:sourceAI true ;
     mkg:title "Spatial Qualifier V1.5" ;
     mkg:uses datatype:OSD-STM-V1.5,
-        datatype:PTF-DEM-V1.0 .
+        datatype:PTF-DEM-V1.0 ;
+    mkg:webPage <https://mpai.community/standards/mpai-tfa/v1-5/data-types/spatial/> .
 
 datatype:XRV-CTO-V1.0 a mkg:DataType ;
     mkg:acronym "XRV-CTO-V1.0" ;
@@ -46793,6 +46508,55 @@ datatype:OSD-BOO-V1.5 a mkg:DataType ;
         datatype:TFA-OMQ-V1.5 ;
     mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/basic-offline-map-object/> .
 
+standard:TFA a mkg:Standard ;
+    mkg:acronym "TFA" ;
+    mkg:inM3260 true ;
+    mkg:sourceAI true ;
+    mkg:specifies datatype:TFA-3MQ-V1.5,
+        datatype:TFA-AMQ-V1.5,
+        datatype:TFA-AUQ-V1.5,
+        datatype:TFA-AVQ-V1.5,
+        datatype:TFA-AYQ-V1.5,
+        datatype:TFA-BDQ-V1.5,
+        datatype:TFA-BSQ-V1.5,
+        datatype:TFA-CCQ-V1.5,
+        datatype:TFA-CLQ-V1.5,
+        datatype:TFA-CRQ-V1.5,
+        datatype:TFA-CTQ-V1.5,
+        datatype:TFA-CUQ-V1.5,
+        datatype:TFA-CXQ-V1.5,
+        datatype:TFA-DNQ-V1.5,
+        datatype:TFA-DVQ-V1.5,
+        datatype:TFA-ECQ-V1.5,
+        datatype:TFA-EEQ-V1.5,
+        datatype:TFA-EHQ-V1.5,
+        datatype:TFA-FDQ-V1.5,
+        datatype:TFA-GNQ-V1.5,
+        datatype:TFA-HDQ-V1.5,
+        datatype:TFA-IFQ-V1.5,
+        datatype:TFA-LCQ-V1.5,
+        datatype:TFA-LIQ-V1.5,
+        datatype:TFA-MAQ-V1.5,
+        datatype:TFA-MCQ-V1.5,
+        datatype:TFA-MIQ-V1.5,
+        datatype:TFA-MMQ-V1.5,
+        datatype:TFA-NPQ-V1.5,
+        datatype:TFA-OCQ-V1.5,
+        datatype:TFA-OMQ-V1.5,
+        datatype:TFA-PRQ-V1.5,
+        datatype:TFA-PSQ-V1.5,
+        datatype:TFA-RAQ-V1.5,
+        datatype:TFA-SAQ-V1.5,
+        datatype:TFA-SDQ-V1.5,
+        datatype:TFA-SPQ-V1.5,
+        datatype:TFA-TDQ-V1.5,
+        datatype:TFA-TIQ-V1.5,
+        datatype:TFA-TXQ-V1.5,
+        datatype:TFA-USQ-V1.5,
+        datatype:TFA-VIQ-V1.5 ;
+    mkg:version "V1.5" ;
+    mkg:webSpec <https://mpai.community/standards/mpai-tfa/> .
+
 datatype:PGM-CXD-V1.0 a mkg:DataType ;
     mkg:acronym "PGM-CXD-V1.0" ;
     mkg:description "The aggregated result of Context Description, delivered to Prompt Creation: the Enhanced Audio Scene Descriptors, the Enhanced Visual Scene Descriptors and the User State." ;
@@ -47515,55 +47279,6 @@ datatype:OSD-TIM-V1.5 a mkg:DataType ;
     mkg:uses datatype:PTF-DEM-V1.0,
         datatype:TFA-TIQ-V1.5 ;
     mkg:webPage <https://mpai.community/standards/mpai-osd/v1-5/data-types/time/> .
-
-standard:TFA a mkg:Standard ;
-    mkg:acronym "TFA" ;
-    mkg:inM3260 true ;
-    mkg:sourceAI true ;
-    mkg:specifies datatype:TFA-3MQ-V1.5,
-        datatype:TFA-AMQ-V1.5,
-        datatype:TFA-AUQ-V1.5,
-        datatype:TFA-AVQ-V1.5,
-        datatype:TFA-AYQ-V1.5,
-        datatype:TFA-BDQ-V1.5,
-        datatype:TFA-BSQ-V1.5,
-        datatype:TFA-CCQ-V1.5,
-        datatype:TFA-CLQ-V1.5,
-        datatype:TFA-CRQ-V1.5,
-        datatype:TFA-CTQ-V1.5,
-        datatype:TFA-CUQ-V1.5,
-        datatype:TFA-CXQ-V1.5,
-        datatype:TFA-DNQ-V1.5,
-        datatype:TFA-DVQ-V1.5,
-        datatype:TFA-ECQ-V1.5,
-        datatype:TFA-EEQ-V1.5,
-        datatype:TFA-EHQ-V1.5,
-        datatype:TFA-FDQ-V1.5,
-        datatype:TFA-GNQ-V1.5,
-        datatype:TFA-HDQ-V1.5,
-        datatype:TFA-IFQ-V1.5,
-        datatype:TFA-LCQ-V1.5,
-        datatype:TFA-LIQ-V1.5,
-        datatype:TFA-MAQ-V1.5,
-        datatype:TFA-MCQ-V1.5,
-        datatype:TFA-MIQ-V1.5,
-        datatype:TFA-MMQ-V1.5,
-        datatype:TFA-NPQ-V1.5,
-        datatype:TFA-OCQ-V1.5,
-        datatype:TFA-OMQ-V1.5,
-        datatype:TFA-PRQ-V1.5,
-        datatype:TFA-PSQ-V1.5,
-        datatype:TFA-RAQ-V1.5,
-        datatype:TFA-SAQ-V1.5,
-        datatype:TFA-SDQ-V1.5,
-        datatype:TFA-SPQ-V1.5,
-        datatype:TFA-TDQ-V1.5,
-        datatype:TFA-TIQ-V1.5,
-        datatype:TFA-TXQ-V1.5,
-        datatype:TFA-USQ-V1.5,
-        datatype:TFA-VIQ-V1.5 ;
-    mkg:version "V1.5" ;
-    mkg:webSpec <https://mpai.community/standards/mpai-tfa/> .
 
 aim:MMC-EDP-V2.5 a mkg:AIM ;
     mkg:acronym "MMC-EDP-V2.5" ;
