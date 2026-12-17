@@ -8,14 +8,17 @@ A statement is (term, relation, term). The terms are classes that are also used 
 
     python Services/ontologies/APT/V0.1/make_apartment_ontology.py
 """
-import json, os
+import json, os, sys
 import rdflib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared')]
+import action_knowledge as AK
+import apartment_actions as AA
 BASE = 'https://ontologies.mpai.community/APT/V0.1/apartment#'
 
 # ---- the kinds of terms and the terms: (id, parent, the words for it)
-KINDS = ['Place', 'Thing', 'Role', 'Activity']
+KINDS = ['Place', 'Thing', 'Role', 'Activity', 'Action']
 TERMS = [
     ('Outside', 'Place', 'outside the apartment'), ('Inside', 'Place', 'inside the apartment'),
     ('Doorstep', 'Outside', 'on the doorstep, outside the front door'), ('EntranceHall', 'Inside', 'in the entrance hall'),
@@ -27,7 +30,7 @@ TERMS = [
     ('GoingToTheDoor', 'Activity', 'going to the door'), ('OpeningTheDoor', 'Activity', 'opening the front door'), ('Greeting', 'Activity', 'greeting'),
     ('InvitingIn', 'Activity', 'inviting in'), ('ComingIn', 'Activity', 'coming in'), ('ClosingTheDoor', 'Activity', 'closing the front door'),
     ('OfferingASeat', 'Activity', 'offering a seat'), ('Sitting', 'Activity', 'sitting down'), ('TakingLeave', 'Activity', 'taking leave'),
-]
+] + AK.terms(AA.ACTIONS)
 
 # ---- the relations: (id, kind of the subject, kind of the object, how a statement is said)
 RELATIONS = [
@@ -42,6 +45,7 @@ RELATIONS = [
     ('doesNotEnter', 'Role', 'Place', '{s} does not go {o} uninvited'),
     ('shouldDo', 'Role', 'Activity', '{s} should see to {o}'),
     ('shouldNotDo', 'Role', 'Activity', '{s} should refrain from {o}'),
+    ('realises', 'Action', 'Activity', '{s} carries out {o}'),
 ]
 
 # ---- what is known of an apartment in general
@@ -61,6 +65,8 @@ STATEMENTS = [
     ('Resident', 'shouldDo', 'Greeting'), ('Resident', 'shouldDo', 'ClosingTheDoor'), ('Guest', 'shouldDo', 'TakingLeave'),
 ]
 
+STATEMENTS += [(a['_Id'], 'realises', a['_Realises']) for a in AA.ACTIONS if '_Realises' in a]
+
 
 def write():
     q = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"@en'
@@ -74,6 +80,7 @@ def write():
     out += ['', 'apt:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .']
     out += ['apt:%s a owl:ObjectProperty ; rdfs:domain apt:%s ; rdfs:range apt:%s ; rdfs:label %s .' % (r, d, g, q(t.format(s='X', o='Y'))) for r, d, g, t in RELATIONS]
     out += [''] + ['apt:%s apt:%s apt:%s .' % s for s in STATEMENTS]
+    out += AK.turtle('apt', BASE, AA.ACTIONS, AA.FACTS, AA.PLAN_KIND, q)
     text = '\n'.join(out) + '\n'
 
     parents = {i: p for i, p, _ in TERMS}
@@ -85,6 +92,7 @@ def write():
         assert s in parents and o in parents, (s, r, o)
         if r != 'partOf': assert (kind(s), kind(o)) == known[r], (s, r, o)
 
+    AK.check(AA.ACTIONS, AA.FACTS, [i for i in parents if kind(i) == 'Activity'])
     graph = rdflib.Graph().parse(data=text, format='turtle')
     put = lambda name, what: open(os.path.join(HERE, name), 'w', encoding='utf-8', newline='\n').write(what)
     put('apartment.ttl', text)
@@ -93,7 +101,10 @@ def write():
         'Ontology': BASE,
         'Terms': [{'Id': i, 'Kind': kind(i), 'Words': w} for i, _, w in TERMS],
         'Relations': [{'Id': r, 'Subject': d, 'Object': g, 'Said': t} for r, d, g, t in RELATIONS],
-        'Statements': [list(s) for s in STATEMENTS]}, indent=1) + '\n')
+        'Statements': [list(s) for s in STATEMENTS],
+        **AK.vocabulary(AA.ACTIONS, AA.FACTS, AA.PLAN_KIND)}, indent=1) + '\n')
+    planner = os.path.join(HERE, '..', '..', '..', '..', 'AIMs', 'PGM', 'V1.0', 'Planning', 'actions.json')
+    put2 = open(planner, 'w', encoding='utf-8', newline='\n'); put2.write(AK.planner_file(AA.ACTIONS)); put2.close()
     print(len(TERMS), 'terms,', len(RELATIONS), 'relations,', len(STATEMENTS), 'statements,', len(graph), 'triples')
 
 

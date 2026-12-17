@@ -10,6 +10,7 @@ apt:Place a owl:Class ; rdfs:label "Place"@en .
 apt:Thing a owl:Class ; rdfs:label "Thing"@en .
 apt:Role a owl:Class ; rdfs:label "Role"@en .
 apt:Activity a owl:Class ; rdfs:label "Activity"@en .
+apt:Action a owl:Class ; rdfs:label "Action"@en .
 apt:Outside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Place ; rdfs:label "outside the apartment"@en .
 apt:Inside a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Place ; rdfs:label "inside the apartment"@en .
 apt:Doorstep a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Outside ; rdfs:label "on the doorstep, outside the front door"@en .
@@ -40,6 +41,15 @@ apt:ClosingTheDoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activi
 apt:OfferingASeat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "offering a seat"@en .
 apt:Sitting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "sitting down"@en .
 apt:TakingLeave a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Activity ; rdfs:label "taking leave"@en .
+apt:WalkTo a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "walk to a place"@en .
+apt:OpenADoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "open a door"@en .
+apt:CloseADoor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "close a door"@en .
+apt:RingTheBell a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "ring the bell of a home"@en .
+apt:AskWhoItIs a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "ask who is at the door"@en .
+apt:GreetAVisitor a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "greet a visitor"@en .
+apt:SayWhoIAm a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "say who one is"@en .
+apt:InterpretTheAnswer a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "understand what was answered"@en .
+apt:TellTheResident a owl:Class, owl:NamedIndividual ; rdfs:subClassOf apt:Action ; rdfs:label "tell the resident who is at the door"@en .
 
 apt:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .
 apt:isAt a owl:ObjectProperty ; rdfs:domain apt:Thing ; rdfs:range apt:Place ; rdfs:label "X is Y"@en .
@@ -53,6 +63,7 @@ apt:waitsAt a owl:ObjectProperty ; rdfs:domain apt:Role ; rdfs:range apt:Place ;
 apt:doesNotEnter a owl:ObjectProperty ; rdfs:domain apt:Role ; rdfs:range apt:Place ; rdfs:label "X does not go Y uninvited"@en .
 apt:shouldDo a owl:ObjectProperty ; rdfs:domain apt:Role ; rdfs:range apt:Activity ; rdfs:label "X should see to Y"@en .
 apt:shouldNotDo a owl:ObjectProperty ; rdfs:domain apt:Role ; rdfs:range apt:Activity ; rdfs:label "X should refrain from Y"@en .
+apt:realises a owl:ObjectProperty ; rdfs:domain apt:Action ; rdfs:range apt:Activity ; rdfs:label "X carries out Y"@en .
 
 apt:Doorstep apt:partOf apt:Outside .
 apt:EntranceHall apt:partOf apt:Inside .
@@ -96,3 +107,138 @@ apt:Visitor apt:shouldDo apt:Ringing .
 apt:Resident apt:shouldDo apt:Greeting .
 apt:Resident apt:shouldDo apt:ClosingTheDoor .
 apt:Guest apt:shouldDo apt:TakingLeave .
+apt:WalkTo apt:realises apt:GoingToTheDoor .
+apt:OpenADoor apt:realises apt:OpeningTheDoor .
+apt:CloseADoor apt:realises apt:ClosingTheDoor .
+apt:RingTheBell apt:realises apt:Ringing .
+apt:GreetAVisitor apt:realises apt:Greeting .
+
+apt:Fact a owl:Class ; rdfs:label "Fact"@en ; rdfs:comment "A relation of the facts Planning reasons over: an Action needs, adds and removes facts of these relations."@en .
+apt:processAction a owl:AnnotationProperty ; rdfs:label "processAction"@en .
+apt:performer a owl:AnnotationProperty ; rdfs:label "performer"@en .
+apt:askedBy a owl:AnnotationProperty ; rdfs:label "askedBy"@en .
+apt:parameters a owl:AnnotationProperty ; rdfs:label "parameters"@en .
+apt:needs a owl:AnnotationProperty ; rdfs:label "needs"@en .
+apt:adds a owl:AnnotationProperty ; rdfs:label "adds"@en .
+apt:removes a owl:AnnotationProperty ; rdfs:label "removes"@en .
+apt:fails a owl:AnnotationProperty ; rdfs:label "fails"@en .
+apt:basis a owl:AnnotationProperty ; rdfs:label "basis"@en .
+apt:right a owl:AnnotationProperty ; rdfs:label "right"@en .
+apt:wdl a owl:AnnotationProperty ; rdfs:label "wdl"@en .
+apt:answer a owl:AnnotationProperty ; rdfs:label "answer"@en .
+apt:also a owl:AnnotationProperty ; rdfs:label "also"@en .
+apt:planKind a owl:AnnotationProperty ; rdfs:label "plan kind"@en .
+<https://ontologies.mpai.community/APT/V0.1/apartment> apt:planKind "search: the A-User looks for the shortest list of Actions that takes the State to its Goal (the door, the bell, the visitor)"@en .
+apt:fact_at a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} is at {1}"@en ; apt:arity 2 .
+apt:fact_connects a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} connects {1} with {2}"@en ; apt:arity 3 .
+apt:fact_open a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} is open"@en ; apt:arity 1 .
+apt:fact_mayBeAt a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} may be at {1}"@en ; apt:arity 2 .
+apt:fact_mayChange a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} may change {1}"@en ; apt:arity 2 .
+apt:fact_reaches a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} can reach {1}"@en ; apt:arity 2 .
+apt:fact_bellAt a owl:NamedIndividual, apt:Fact ; rdfs:label "the bell of {0} is at {1}"@en ; apt:arity 2 .
+apt:fact_mayAdd a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} may add at {1}"@en ; apt:arity 2 .
+apt:fact_happened a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} happened, done by {1}"@en ; apt:arity 2 .
+apt:fact_hears a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} can hear {1}"@en ; apt:arity 2 .
+apt:fact_asked a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} asked {1} who it is"@en ; apt:arity 2 .
+apt:fact_said a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} said who it is to {1}"@en ; apt:arity 2 .
+apt:fact_greeted a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} greeted {1}"@en ; apt:arity 2 .
+apt:fact_knows a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} knows that {1} is {2}"@en ; apt:arity 3 .
+apt:fact_hasAnswerOf a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} has an answer of {1}"@en ; apt:arity 2 .
+apt:fact_serves a owl:NamedIndividual, apt:Fact ; rdfs:label "{0} serves {1}"@en ; apt:arity 2 .
+apt:arity a owl:AnnotationProperty ; rdfs:label "number of words"@en .
+apt:WalkTo apt:processAction "MM-Animate" ; apt:performer "?a" .
+apt:WalkTo apt:parameters "[\"?from\", \"?to\"]" .
+apt:WalkTo apt:needs "[\"at\", \"?a\", \"?from\"]" .
+apt:WalkTo apt:needs "[\"connects\", \"?d\", \"?from\", \"?to\"]" .
+apt:WalkTo apt:needs "[\"open\", \"?d\"]" .
+apt:WalkTo apt:needs "[\"mayBeAt\", \"?a\", \"?to\"]" .
+apt:WalkTo apt:adds "[\"at\", \"?a\", \"?to\"]" .
+apt:WalkTo apt:removes "[\"at\", \"?a\", \"?from\"]" .
+apt:WalkTo apt:fails "InsRights: no Right to be at the destination" .
+apt:WalkTo apt:fails "a closed door is on the way" .
+apt:WalkTo apt:right "MM-Animate \"?to\"" .
+apt:WalkTo apt:basis "MMM V3.0 definition; Rights and doors as the reference software enforces them" .
+apt:WalkTo apt:wdl "perform (MMM-PAT-V2.2) MM-Animate At \"?to\"" .
+apt:OpenADoor apt:processAction "Property Change" ; apt:performer "?a" .
+apt:OpenADoor apt:parameters "[\"?d\", \"?l\"]" .
+apt:OpenADoor apt:needs "[\"at\", \"?a\", \"?l\"]" .
+apt:OpenADoor apt:needs "[\"reaches\", \"?l\", \"?d\"]" .
+apt:OpenADoor apt:needs "[\"mayChange\", \"?a\", \"?d\"]" .
+apt:OpenADoor apt:needs "[\"not\", [\"open\", \"?d\"]]" .
+apt:OpenADoor apt:adds "[\"open\", \"?d\"]" .
+apt:OpenADoor apt:fails "LocOOR: farther than 2.5 m from the door" .
+apt:OpenADoor apt:fails "InsRights" .
+apt:OpenADoor apt:right "Property Change \"?d\"" .
+apt:OpenADoor apt:basis "Item Property OpenState; reference software" .
+apt:OpenADoor apt:wdl "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Open\"" .
+apt:CloseADoor apt:processAction "Property Change" ; apt:performer "?a" .
+apt:CloseADoor apt:parameters "[\"?d\", \"?l\"]" .
+apt:CloseADoor apt:needs "[\"at\", \"?a\", \"?l\"]" .
+apt:CloseADoor apt:needs "[\"reaches\", \"?l\", \"?d\"]" .
+apt:CloseADoor apt:needs "[\"mayChange\", \"?a\", \"?d\"]" .
+apt:CloseADoor apt:needs "[\"open\", \"?d\"]" .
+apt:CloseADoor apt:removes "[\"open\", \"?d\"]" .
+apt:CloseADoor apt:fails "LocOOR" .
+apt:CloseADoor apt:fails "InsRights" .
+apt:CloseADoor apt:right "Property Change \"?d\"" .
+apt:CloseADoor apt:basis "as open" .
+apt:CloseADoor apt:wdl "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Closed\"" .
+apt:RingTheBell apt:processAction "MM-Add" ; apt:performer "?a" .
+apt:RingTheBell apt:parameters "[\"?l\", \"?home\"]" .
+apt:RingTheBell apt:needs "[\"at\", \"?a\", \"?l\"]" .
+apt:RingTheBell apt:needs "[\"bellAt\", \"?l\", \"?home\"]" .
+apt:RingTheBell apt:needs "[\"mayAdd\", \"?a\", \"?home\"]" .
+apt:RingTheBell apt:adds "[\"happened\", \"bell\", \"?a\"]" .
+apt:RingTheBell apt:fails "InsRights" .
+apt:RingTheBell apt:right "MM-Add \"?home\"" .
+apt:RingTheBell apt:basis "reference software: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set" .
+apt:RingTheBell apt:wdl "perform (MMM-PAT-V2.2) MM-Add Nil \"Bell\" At \"?home\"" .
+apt:AskWhoItIs apt:processAction "MM-Add" ; apt:performer "?a" .
+apt:AskWhoItIs apt:parameters "[\"?l\", \"?o\"]" .
+apt:AskWhoItIs apt:needs "[\"at\", \"?a\", \"?l\"]" .
+apt:AskWhoItIs apt:needs "[\"mayAdd\", \"?a\", \"?l\"]" .
+apt:AskWhoItIs apt:needs "[\"hears\", \"?o\", \"?a\"]" .
+apt:AskWhoItIs apt:adds "[\"asked\", \"?o\", \"?a\"]" .
+apt:AskWhoItIs apt:fails "InsRights" .
+apt:AskWhoItIs apt:fails "nobody hears" .
+apt:AskWhoItIs apt:right "MM-Send \"?l\"" .
+apt:AskWhoItIs apt:basis "speech as the reference software does it: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set" .
+apt:AskWhoItIs apt:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"Who are you?\" To \"?l\"" .
+apt:GreetAVisitor apt:processAction "MM-Add" ; apt:performer "?a" .
+apt:GreetAVisitor apt:parameters "[\"?l\", \"?o\"]" .
+apt:GreetAVisitor apt:needs "[\"at\", \"?a\", \"?l\"]" .
+apt:GreetAVisitor apt:needs "[\"mayAdd\", \"?a\", \"?l\"]" .
+apt:GreetAVisitor apt:needs "[\"hears\", \"?o\", \"?a\"]" .
+apt:GreetAVisitor apt:adds "[\"greeted\", \"?a\", \"?o\"]" .
+apt:GreetAVisitor apt:fails "InsRights" .
+apt:GreetAVisitor apt:fails "nobody hears" .
+apt:GreetAVisitor apt:right "MM-Send \"?l\"" .
+apt:GreetAVisitor apt:basis "a greeting said to somebody who hears it (speech as for ask-identity); the words are those the order gave (?words)" .
+apt:GreetAVisitor apt:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"?words\" To \"?l\"" .
+apt:SayWhoIAm apt:processAction "MM-Add" ; apt:performer "?a" .
+apt:SayWhoIAm apt:parameters "[\"?l\", \"?o\"]" .
+apt:SayWhoIAm apt:needs "[\"at\", \"?a\", \"?l\"]" .
+apt:SayWhoIAm apt:needs "[\"mayAdd\", \"?a\", \"?l\"]" .
+apt:SayWhoIAm apt:needs "[\"hears\", \"?o\", \"?a\"]" .
+apt:SayWhoIAm apt:adds "[\"said\", \"?a\", \"?o\"]" .
+apt:SayWhoIAm apt:adds "[\"knows\", \"?o\", \"identity\", \"?a\"]" .
+apt:SayWhoIAm apt:fails "InsRights" .
+apt:SayWhoIAm apt:fails "nobody hears" .
+apt:SayWhoIAm apt:right "MM-Send \"?l\"" .
+apt:SayWhoIAm apt:basis "as ask-identity" .
+apt:SayWhoIAm apt:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"I am ?name.\" To \"?l\"" .
+apt:InterpretTheAnswer apt:processAction "Interpret" ; apt:performer "?a" .
+apt:InterpretTheAnswer apt:parameters "[\"?o\"]" .
+apt:InterpretTheAnswer apt:needs "[\"hasAnswerOf\", \"?a\", \"?o\"]" .
+apt:InterpretTheAnswer apt:adds "[\"knows\", \"?a\", \"identity\", \"?o\"]" .
+apt:InterpretTheAnswer apt:fails "the element asked for is not found" .
+apt:InterpretTheAnswer apt:basis "InterpretPA V3.0; the reference software does not carry it out" .
+apt:TellTheResident apt:processAction "MM-Send" ; apt:performer "?a" .
+apt:TellTheResident apt:parameters "[\"?h\", \"?o\"]" .
+apt:TellTheResident apt:needs "[\"knows\", \"?a\", \"identity\", \"?o\"]" .
+apt:TellTheResident apt:needs "[\"serves\", \"?a\", \"?h\"]" .
+apt:TellTheResident apt:adds "[\"knows\", \"?h\", \"identity\", \"?o\"]" .
+apt:TellTheResident apt:fails "the receiving Process does not exist" .
+apt:TellTheResident apt:right "MM-Send \"?h\"" .
+apt:TellTheResident apt:basis "MMM V3.0 definition" .
+apt:TellTheResident apt:wdl "perform (MMM-PAT-V2.2) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\"" .

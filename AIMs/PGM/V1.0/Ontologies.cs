@@ -26,14 +26,28 @@ public sealed class OntologyIndex
     public IReadOnlyList<string> Ontologies { get; }
     // What could not be read (a missing folder, a file that is no vocabulary): Domain Access tells A-User Control, it does not hide it.
     public IReadOnlyList<string> Unreadable { get; }
+    // WHAT AN ACTION NEEDS AND CHANGES (2026-12-17, M3360): an Action of an ontology says, in facts, what must hold for it, what it adds and removes, which Right it takes and how it fails.
+    // The sentences are made when the ontology is read, with the facts said in the words the ontology gives them.
+    public sealed record ActionInfo(string Iri, string Words, string Performer, string Needs, string Adds, string Removes, string Right, string Fails, string Basis, string PlanKind);
+    private readonly Dictionary<string, ActionInfo> actions = new();                  // Action IRI -> what it needs and changes
+    private readonly Dictionary<string, List<string>> realisedBy = new();             // Activity IRI -> the Actions that carry it out
+    public int ActionCount => actions.Count;
+    public ActionInfo? ActionOf(Term t) => actions.GetValueOrDefault(t.Iri);
+
     private readonly Dictionary<string, List<string>> statements;   // term IRI -> what is known of it, each as a sentence
 
-    private OntologyIndex(IReadOnlyList<Term> terms, IReadOnlyList<string> ontologies, Dictionary<string, List<string>> statements, IReadOnlyList<string> unreadable)
-        => (Terms, Ontologies, this.statements, Unreadable) = (terms, ontologies, statements, unreadable);
+    private OntologyIndex(IReadOnlyList<Term> terms, IReadOnlyList<string> ontologies, Dictionary<string, List<string>> statements, IReadOnlyList<string> unreadable,
+        Dictionary<string, ActionInfo>? actions = null, Dictionary<string, List<string>>? realisedBy = null)
+    {
+        (Terms, Ontologies, this.statements, Unreadable) = (terms, ontologies, statements, unreadable);
+        if (actions is not null) this.actions = actions;
+        if (realisedBy is not null) this.realisedBy = realisedBy;
+    }
 
     public static OntologyIndex Load(string folder)
     {
         var terms = new List<Term>(); var names = new List<string>(); var said = new Dictionary<string, List<string>>(); var bad = new List<string>();
+        var actions = new Dictionary<string, ActionInfo>(); var realised = new Dictionary<string, List<string>>();
         if (!Directory.Exists(folder)) return new OntologyIndex([], [], said, [folder]);
         foreach (var file in Directory.EnumerateFiles(folder, "*.vocabulary.json", SearchOption.AllDirectories).OrderBy(f => f, StringComparer.Ordinal))
         {
@@ -54,6 +68,7 @@ public sealed class OntologyIndex
                     var distinct = all.Select(n => n.Trim()).Where(n => n.Length >= 3).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
                     terms.Add(new Term(name, @base, id, (string)t["Kind"]!, w, distinct));
                 }
+                ReadActions(v, @base, name, actions, realised);
                 var relations = v["Relations"]!.AsArray().OfType<JsonObject>().ToDictionary(r => (string)r["Id"]!, r => (string)r["Said"]!);
                 foreach (var s in v["Statements"]!.AsArray().OfType<JsonArray>())
                 {
@@ -67,7 +82,31 @@ public sealed class OntologyIndex
             }
             catch (Exception e) { bad.Add($"{file}: {e.Message}"); }
         }
-        return new OntologyIndex(terms, names, said, bad);
+        return new OntologyIndex(terms, names, said, bad, actions, realised);
+    }
+
+    private static void ReadActions(JsonObject v, string @base, string name, Dictionary<string, ActionInfo> actions, Dictionary<string, List<string>> realised)
+    {
+        if (v["Actions"] is not JsonArray list) return;
+        var facts = (v["Facts"] as JsonArray ?? []).OfType<JsonObject>().ToDictionary(f => (string)f["Id"]!, f => (string)f["Said"]!);
+        string Fact(JsonArray f)
+        {
+            var not = f.Count == 2 && f[0] is JsonValue && (string?)f[0] == "not" && f[1] is JsonArray;
+            var body = not ? (JsonArray)f[1]! : f;
+            var id = (string)body[0]!; var args = body.Skip(1).Select(a => ((string?)a ?? "").TrimStart('?')).ToArray<object>();
+            string said;
+            try { said = facts.TryGetValue(id, out var t) ? string.Format(t, args) : id + " " + string.Join(' ', args); }
+            catch (FormatException) { said = id + " " + string.Join(' ', args); }
+            return not ? "not so that " + said : said;
+        }
+        string All(JsonNode? n) => string.Join("; ", (n as JsonArray ?? []).OfType<JsonArray>().Select(Fact));
+        foreach (var a in list.OfType<JsonObject>())
+        {
+            var id = (string)a["Id"]!; var iri = @base + id;
+            actions[iri] = new ActionInfo(iri, (string?)a["Words"] ?? id, (string?)a["Performer"] ?? "", All(a["Needs"]), All(a["Adds"]), All(a["Removes"]), (string?)a["Right"] ?? "",
+                string.Join("; ", (a["Fails"] as JsonArray ?? []).Select(x => (string?)x ?? "")), (string?)a["Basis"] ?? "", (string?)v["PlanKind"] ?? "");
+            if ((string?)a["Realises"] is { } act) { if (!realised.TryGetValue(@base + act, out var l)) realised[@base + act] = l = []; l.Add(iri); }
+        }
     }
 
     // "in the meeting room" is also "the meeting room" and "meeting room": the words of a term in a sentence are found with or without what leads them.
@@ -98,6 +137,22 @@ public sealed class OntologyIndex
     public string Meaning(Term t)
     {
         var what = $"{Regex.Replace(t.Words.Trim(), @"^(in|at|to|on|of|by|from)\s+", "", RegexOptions.IgnoreCase)}: {("AEIOU".Contains(t.Kind[0]) ? "an" : "a")} {t.Kind} of the {t.Ontology} ontology";
-        return statements.TryGetValue(t.Iri, out var known) ? what + ". " + string.Join(". ", known.Take(4)) : what;
+        var text = statements.TryGetValue(t.Iri, out var known) ? what + ". " + string.Join(". ", known.Take(4)) : what;
+        if (actions.TryGetValue(t.Iri, out var self)) return text + ". " + DoSentence(self);
+        if (realisedBy.TryGetValue(t.Iri, out var by))
+            text += ". It is carried out by " + string.Join(" or ", by.Take(2).Select(i => actions[i]).Select(a => $"the Action \"{a.Words}\" ({DoSentence(a)})"));
+        return text;
+    }
+
+    // What an Action needs, adds, removes and which Right it takes, in one sentence.
+    public static string DoSentence(ActionInfo a)
+    {
+        var parts = new List<string>();
+        if (a.Needs.Length > 0) parts.Add("it needs that " + a.Needs);
+        if (a.Adds.Length > 0) parts.Add("it brings about that " + a.Adds);
+        if (a.Removes.Length > 0) parts.Add("it ends that " + a.Removes);
+        if (a.Right.Length > 0) parts.Add("it takes the Right " + a.Right);
+        if (a.Fails.Length > 0) parts.Add("it fails when " + a.Fails);
+        return string.Join(", ", parts);
     }
 }

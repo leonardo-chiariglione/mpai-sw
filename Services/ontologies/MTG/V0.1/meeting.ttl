@@ -10,6 +10,7 @@ mtg:Place a owl:Class ; rdfs:label "Place"@en .
 mtg:Thing a owl:Class ; rdfs:label "Thing"@en .
 mtg:Role a owl:Class ; rdfs:label "Role"@en .
 mtg:Activity a owl:Class ; rdfs:label "Activity"@en .
+mtg:Action a owl:Class ; rdfs:label "Action"@en .
 mtg:MPAIBuilding a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the MPAI building"@en .
 mtg:MeetingsWing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the Meetings wing of the MPAI building"@en .
 mtg:MeetingRoom a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the meeting room"@en ; skos:altLabel "the MMM room"@en ; skos:altLabel "the MMM meeting room"@en ; skos:altLabel "the meeting room"@en .
@@ -54,6 +55,30 @@ mtg:ReturningToTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg
 mtg:ClosingTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "closing the meeting"@en ; skos:altLabel "close the meeting"@en .
 mtg:ConfirmingTheClosing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "confirming the closing"@en ; skos:altLabel "yes"@en ; skos:altLabel "go ahead"@en ; skos:altLabel "do it"@en .
 mtg:Leaving a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Activity ; rdfs:label "leaving the meeting"@en .
+mtg:RaiseHand a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "raise the hand of a participant"@en .
+mtg:LowerHand a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "lower the hand of a participant"@en .
+mtg:LowerHandAfterSpeaking a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "lower a hand by itself after its owner has spoken"@en .
+mtg:MuteMicrophone a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "switch off the microphone of a participant"@en .
+mtg:UnmuteMicrophone a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "switch on the microphone of a participant"@en .
+mtg:ShareScreen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "let a participant show a screen"@en .
+mtg:StopSharing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "stop the screen of a participant"@en .
+mtg:MakeSummary a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "make the summary of what is said, for a participant"@en .
+mtg:StopSummary a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "stop the summary"@en .
+mtg:HideSummary a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "take the summary off the display of a participant"@en .
+mtg:StopReading a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "stop reading the summary to a participant"@en .
+mtg:AnswerAloud a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "answer a participant by voice as well as in writing"@en .
+mtg:AnswerInWriting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "answer a participant in writing only"@en .
+mtg:AskToCloseTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "ask the convener to be sure the meeting is closed"@en .
+mtg:CloseTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "close the meeting for everybody, once the convener has said yes"@en .
+mtg:KeepTheMeetingOpen a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "leave the meeting open, the convener having said no"@en .
+mtg:ReturnToTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "take a participant back to the meeting from the dialogue with the Secretary"@en .
+mtg:ConveneTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "convene the meeting"@en .
+mtg:InviteGuest a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "invite a guest"@en .
+mtg:RevokeGuest a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "take back the invitation of a guest"@en .
+mtg:GrantSharing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "let a participant share a screen"@en .
+mtg:RevokeSharing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "take back the right to share a screen"@en .
+mtg:LowerHandOfAnother a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "lower the hand of another participant"@en .
+mtg:EndTheMeeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Action ; rdfs:label "end the meeting"@en .
 
 mtg:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .
 mtg:isAt a owl:ObjectProperty ; rdfs:domain mtg:Thing ; rdfs:range mtg:Place ; rdfs:label "X is Y"@en .
@@ -67,6 +92,9 @@ mtg:mayDo a owl:ObjectProperty ; rdfs:domain mtg:Role ; rdfs:range mtg:Activity 
 mtg:mayNotDo a owl:ObjectProperty ; rdfs:domain mtg:Role ; rdfs:range mtg:Activity ; rdfs:label "X may not see to Y"@en .
 mtg:shouldDo a owl:ObjectProperty ; rdfs:domain mtg:Role ; rdfs:range mtg:Activity ; rdfs:label "X should see to Y"@en .
 mtg:shouldNotDo a owl:ObjectProperty ; rdfs:domain mtg:Role ; rdfs:range mtg:Activity ; rdfs:label "X should refrain from Y"@en .
+mtg:realises a owl:ObjectProperty ; rdfs:domain mtg:Action ; rdfs:range mtg:Activity ; rdfs:label "X carries out Y"@en .
+mtg:performedBy a owl:ObjectProperty ; rdfs:domain mtg:Action ; rdfs:range mtg:Role ; rdfs:label "X is done by Y"@en .
+mtg:askedBy a owl:ObjectProperty ; rdfs:domain mtg:Action ; rdfs:range mtg:Role ; rdfs:label "X is asked for by Y"@en .
 
 mtg:MeetingsWing mtg:partOf mtg:MPAIBuilding .
 mtg:MeetingRoom mtg:partOf mtg:MeetingsWing .
@@ -145,3 +173,320 @@ mtg:Participant mtg:mayDo mtg:RaisingTheHand .
 mtg:Guest mtg:shouldDo mtg:WaitingForTheStart .
 mtg:Secretary mtg:shouldDo mtg:KeepingMinutes .
 mtg:Secretary mtg:shouldNotDo mtg:ClosingTheMeeting .
+mtg:RaiseHand mtg:realises mtg:RaisingTheHand .
+mtg:LowerHand mtg:realises mtg:LoweringTheHand .
+mtg:LowerHandAfterSpeaking mtg:realises mtg:LoweringTheHand .
+mtg:MuteMicrophone mtg:realises mtg:Muting .
+mtg:UnmuteMicrophone mtg:realises mtg:Unmuting .
+mtg:ShareScreen mtg:realises mtg:SharingTheScreen .
+mtg:StopSharing mtg:realises mtg:StoppingTheSharing .
+mtg:MakeSummary mtg:realises mtg:MakingTheSummary .
+mtg:StopSummary mtg:realises mtg:MakingTheSummary .
+mtg:HideSummary mtg:realises mtg:HidingTheSummary .
+mtg:StopReading mtg:realises mtg:StoppingTheReading .
+mtg:AnswerAloud mtg:realises mtg:AnsweringAloud .
+mtg:AnswerInWriting mtg:realises mtg:AnsweringInWriting .
+mtg:AskToCloseTheMeeting mtg:realises mtg:ClosingTheMeeting .
+mtg:CloseTheMeeting mtg:realises mtg:ConfirmingTheClosing .
+mtg:KeepTheMeetingOpen mtg:realises mtg:ConfirmingTheClosing .
+mtg:ReturnToTheMeeting mtg:realises mtg:ReturningToTheMeeting .
+mtg:ConveneTheMeeting mtg:realises mtg:Convening .
+mtg:InviteGuest mtg:realises mtg:Inviting .
+mtg:RevokeGuest mtg:realises mtg:Inviting .
+mtg:GrantSharing mtg:realises mtg:SharingTheScreen .
+mtg:RevokeSharing mtg:realises mtg:StoppingTheSharing .
+mtg:LowerHandOfAnother mtg:realises mtg:LoweringTheHand .
+mtg:EndTheMeeting mtg:realises mtg:ClosingTheMeeting .
+mtg:RaiseHand mtg:performedBy mtg:Secretary .
+mtg:LowerHand mtg:performedBy mtg:Secretary .
+mtg:LowerHandAfterSpeaking mtg:performedBy mtg:Secretary .
+mtg:MuteMicrophone mtg:performedBy mtg:Secretary .
+mtg:UnmuteMicrophone mtg:performedBy mtg:Secretary .
+mtg:ShareScreen mtg:performedBy mtg:Secretary .
+mtg:StopSharing mtg:performedBy mtg:Secretary .
+mtg:MakeSummary mtg:performedBy mtg:Secretary .
+mtg:StopSummary mtg:performedBy mtg:Secretary .
+mtg:HideSummary mtg:performedBy mtg:Secretary .
+mtg:StopReading mtg:performedBy mtg:Secretary .
+mtg:AnswerAloud mtg:performedBy mtg:Secretary .
+mtg:AnswerInWriting mtg:performedBy mtg:Secretary .
+mtg:AskToCloseTheMeeting mtg:performedBy mtg:Secretary .
+mtg:CloseTheMeeting mtg:performedBy mtg:Secretary .
+mtg:KeepTheMeetingOpen mtg:performedBy mtg:Secretary .
+mtg:ReturnToTheMeeting mtg:performedBy mtg:Secretary .
+mtg:ConveneTheMeeting mtg:performedBy mtg:Convener .
+mtg:InviteGuest mtg:performedBy mtg:Convener .
+mtg:RevokeGuest mtg:performedBy mtg:Convener .
+mtg:GrantSharing mtg:performedBy mtg:Convener .
+mtg:RevokeSharing mtg:performedBy mtg:Convener .
+mtg:LowerHandOfAnother mtg:performedBy mtg:Convener .
+mtg:EndTheMeeting mtg:performedBy mtg:Convener .
+mtg:RaiseHand mtg:askedBy mtg:Participant .
+mtg:LowerHand mtg:askedBy mtg:Participant .
+mtg:LowerHandAfterSpeaking mtg:askedBy mtg:Secretary .
+mtg:MuteMicrophone mtg:askedBy mtg:Participant .
+mtg:UnmuteMicrophone mtg:askedBy mtg:Participant .
+mtg:ShareScreen mtg:askedBy mtg:Participant .
+mtg:StopSharing mtg:askedBy mtg:Participant .
+mtg:MakeSummary mtg:askedBy mtg:Participant .
+mtg:StopSummary mtg:askedBy mtg:Participant .
+mtg:HideSummary mtg:askedBy mtg:Participant .
+mtg:StopReading mtg:askedBy mtg:Participant .
+mtg:AnswerAloud mtg:askedBy mtg:Participant .
+mtg:AnswerInWriting mtg:askedBy mtg:Participant .
+mtg:AskToCloseTheMeeting mtg:askedBy mtg:Convener .
+mtg:CloseTheMeeting mtg:askedBy mtg:Convener .
+mtg:KeepTheMeetingOpen mtg:askedBy mtg:Convener .
+mtg:ReturnToTheMeeting mtg:askedBy mtg:Participant .
+mtg:ConveneTheMeeting mtg:askedBy mtg:Convener .
+mtg:InviteGuest mtg:askedBy mtg:Convener .
+mtg:RevokeGuest mtg:askedBy mtg:Convener .
+mtg:GrantSharing mtg:askedBy mtg:Convener .
+mtg:RevokeSharing mtg:askedBy mtg:Convener .
+mtg:LowerHandOfAnother mtg:askedBy mtg:Convener .
+mtg:EndTheMeeting mtg:askedBy mtg:Convener .
+
+mtg:Fact a owl:Class ; rdfs:label "Fact"@en ; rdfs:comment "A relation of the facts Planning reasons over: an Action needs, adds and removes facts of these relations."@en .
+mtg:processAction a owl:AnnotationProperty ; rdfs:label "processAction"@en .
+mtg:performer a owl:AnnotationProperty ; rdfs:label "performer"@en .
+mtg:askedBy a owl:AnnotationProperty ; rdfs:label "askedBy"@en .
+mtg:parameters a owl:AnnotationProperty ; rdfs:label "parameters"@en .
+mtg:needs a owl:AnnotationProperty ; rdfs:label "needs"@en .
+mtg:adds a owl:AnnotationProperty ; rdfs:label "adds"@en .
+mtg:removes a owl:AnnotationProperty ; rdfs:label "removes"@en .
+mtg:fails a owl:AnnotationProperty ; rdfs:label "fails"@en .
+mtg:basis a owl:AnnotationProperty ; rdfs:label "basis"@en .
+mtg:right a owl:AnnotationProperty ; rdfs:label "right"@en .
+mtg:wdl a owl:AnnotationProperty ; rdfs:label "wdl"@en .
+mtg:answer a owl:AnnotationProperty ; rdfs:label "answer"@en .
+mtg:also a owl:AnnotationProperty ; rdfs:label "also"@en .
+mtg:planKind a owl:AnnotationProperty ; rdfs:label "plan kind"@en .
+<https://ontologies.mpai.community/MTG/V0.1/meeting> mtg:planKind "turn-taking: the floor goes to one participant at a time; the Secretary sees to what a participant asks of the meeting, the convener to who is in it"@en .
+mtg:fact_participant a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} has a seat in the meeting"@en ; mtg:arity 1 .
+mtg:fact_convener a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} is the convener"@en ; mtg:arity 1 .
+mtg:fact_meetingOpen a owl:NamedIndividual, mtg:Fact ; rdfs:label "the meeting is open"@en ; mtg:arity 0 .
+mtg:fact_handUp a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} has a hand up, asking for the floor"@en ; mtg:arity 1 .
+mtg:fact_spokeLong a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} has spoken for at least five seconds since raising a hand"@en ; mtg:arity 1 .
+mtg:fact_micOn a owl:NamedIndividual, mtg:Fact ; rdfs:label "the microphone of {0} is on"@en ; mtg:arity 1 .
+mtg:fact_sharing a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} shows a screen"@en ; mtg:arity 1 .
+mtg:fact_mayShare a owl:NamedIndividual, mtg:Fact ; rdfs:label "the convener has let {0} share a screen"@en ; mtg:arity 1 .
+mtg:fact_summaryRunning a owl:NamedIndividual, mtg:Fact ; rdfs:label "a summary of what is said runs for {0}"@en ; mtg:arity 1 .
+mtg:fact_summaryShown a owl:NamedIndividual, mtg:Fact ; rdfs:label "the summary is on the display of {0}"@en ; mtg:arity 1 .
+mtg:fact_reading a owl:NamedIndividual, mtg:Fact ; rdfs:label "the summary is being read to {0}"@en ; mtg:arity 1 .
+mtg:fact_answersSpoken a owl:NamedIndividual, mtg:Fact ; rdfs:label "the Secretary answers {0} by voice as well as in writing"@en ; mtg:arity 1 .
+mtg:fact_closingAsked a owl:NamedIndividual, mtg:Fact ; rdfs:label "the Secretary asked {0} to be sure the meeting is to be closed"@en ; mtg:arity 1 .
+mtg:fact_invited a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} is invited by the convener"@en ; mtg:arity 1 .
+mtg:fact_admitted a owl:NamedIndividual, mtg:Fact ; rdfs:label "{0} is admitted to the meeting"@en ; mtg:arity 1 .
+mtg:fact_convened a owl:NamedIndividual, mtg:Fact ; rdfs:label "the meeting has been convened"@en ; mtg:arity 0 .
+mtg:arity a owl:AnnotationProperty ; rdfs:label "number of words"@en .
+mtg:RaiseHand mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:RaiseHand mtg:askedBy "Participant" .
+mtg:RaiseHand mtg:parameters "[\"?u\"]" .
+mtg:RaiseHand mtg:needs "[\"participant\", \"?u\"]" .
+mtg:RaiseHand mtg:needs "[\"not\", [\"handUp\", \"?u\"]]" .
+mtg:RaiseHand mtg:adds "[\"handUp\", \"?u\"]" .
+mtg:RaiseHand mtg:fails "not a participant of the meeting" .
+mtg:RaiseHand mtg:right "Hand \"?u\"" .
+mtg:RaiseHand mtg:basis "A request of the list: the Secretary tells the meeting service; everybody is told who has a hand up and it is noted in the minutes." .
+mtg:LowerHand mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:LowerHand mtg:askedBy "Participant" .
+mtg:LowerHand mtg:parameters "[\"?u\"]" .
+mtg:LowerHand mtg:needs "[\"participant\", \"?u\"]" .
+mtg:LowerHand mtg:needs "[\"handUp\", \"?u\"]" .
+mtg:LowerHand mtg:removes "[\"handUp\", \"?u\"]" .
+mtg:LowerHand mtg:fails "not a participant of the meeting" .
+mtg:LowerHand mtg:right "Hand \"?u\"" .
+mtg:LowerHand mtg:basis "A request of the list. The convener may lower the hand of another participant (LowerHandOfAnother)." .
+mtg:LowerHandAfterSpeaking mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:LowerHandAfterSpeaking mtg:askedBy "Secretary" .
+mtg:LowerHandAfterSpeaking mtg:parameters "[\"?u\"]" .
+mtg:LowerHandAfterSpeaking mtg:needs "[\"handUp\", \"?u\"]" .
+mtg:LowerHandAfterSpeaking mtg:needs "[\"spokeLong\", \"?u\"]" .
+mtg:LowerHandAfterSpeaking mtg:removes "[\"handUp\", \"?u\"]" .
+mtg:LowerHandAfterSpeaking mtg:removes "[\"spokeLong\", \"?u\"]" .
+mtg:LowerHandAfterSpeaking mtg:right "Hand \"?u\"" .
+mtg:LowerHandAfterSpeaking mtg:basis "The hand comes down by itself once its owner has spoken for five seconds; the Secretary tells the meeting service how long the voice lasted, with no speech recognition." .
+mtg:MuteMicrophone mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:MuteMicrophone mtg:askedBy "Participant" .
+mtg:MuteMicrophone mtg:parameters "[\"?u\"]" .
+mtg:MuteMicrophone mtg:needs "[\"participant\", \"?u\"]" .
+mtg:MuteMicrophone mtg:needs "[\"micOn\", \"?u\"]" .
+mtg:MuteMicrophone mtg:removes "[\"micOn\", \"?u\"]" .
+mtg:MuteMicrophone mtg:right "Microphone \"?u\"" .
+mtg:MuteMicrophone mtg:basis "A request of the list: the page of the participant switches its microphone." .
+mtg:UnmuteMicrophone mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:UnmuteMicrophone mtg:askedBy "Participant" .
+mtg:UnmuteMicrophone mtg:parameters "[\"?u\"]" .
+mtg:UnmuteMicrophone mtg:needs "[\"participant\", \"?u\"]" .
+mtg:UnmuteMicrophone mtg:needs "[\"not\", [\"micOn\", \"?u\"]]" .
+mtg:UnmuteMicrophone mtg:adds "[\"micOn\", \"?u\"]" .
+mtg:UnmuteMicrophone mtg:right "Microphone \"?u\"" .
+mtg:UnmuteMicrophone mtg:basis "A request of the list: the page of the participant switches its microphone." .
+mtg:ShareScreen mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:ShareScreen mtg:askedBy "Participant" .
+mtg:ShareScreen mtg:parameters "[\"?u\"]" .
+mtg:ShareScreen mtg:needs "[\"participant\", \"?u\"]" .
+mtg:ShareScreen mtg:needs "[\"mayShare\", \"?u\"]" .
+mtg:ShareScreen mtg:needs "[\"not\", [\"sharing\", \"?u\"]]" .
+mtg:ShareScreen mtg:adds "[\"sharing\", \"?u\"]" .
+mtg:ShareScreen mtg:fails "the convener has not let the participant share: the meeting service refuses" .
+mtg:ShareScreen mtg:fails "the Secretary does not check the grant itself" .
+mtg:ShareScreen mtg:right "Screen \"?u\"" .
+mtg:ShareScreen mtg:basis "A request of the list: the page starts the screen helper. Sharing is the convener's to give, one participant at a time." .
+mtg:StopSharing mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:StopSharing mtg:askedBy "Participant" .
+mtg:StopSharing mtg:parameters "[\"?u\"]" .
+mtg:StopSharing mtg:needs "[\"participant\", \"?u\"]" .
+mtg:StopSharing mtg:needs "[\"sharing\", \"?u\"]" .
+mtg:StopSharing mtg:removes "[\"sharing\", \"?u\"]" .
+mtg:StopSharing mtg:right "Screen \"?u\"" .
+mtg:StopSharing mtg:basis "A request of the list." .
+mtg:MakeSummary mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:MakeSummary mtg:askedBy "Participant" .
+mtg:MakeSummary mtg:parameters "[\"?u\", \"?language\", \"?form\"]" .
+mtg:MakeSummary mtg:needs "[\"participant\", \"?u\"]" .
+mtg:MakeSummary mtg:needs "[\"not\", [\"summaryRunning\", \"?u\"]]" .
+mtg:MakeSummary mtg:adds "[\"summaryRunning\", \"?u\"]" .
+mtg:MakeSummary mtg:adds "[\"summaryShown\", \"?u\"]" .
+mtg:MakeSummary mtg:fails "there is no summary in this meeting" .
+mtg:MakeSummary mtg:fails "Japanese and Chinese are written, not spoken: no voice speaks them" .
+mtg:MakeSummary mtg:right "Summary \"?u\"" .
+mtg:MakeSummary mtg:basis "A request of the list, or in a language and a form (written or spoken). It covers what is said in the next minute, because the speech recognition runs only while a summary is open; Written is the form by default." .
+mtg:StopSummary mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:StopSummary mtg:askedBy "Participant" .
+mtg:StopSummary mtg:parameters "[\"?u\"]" .
+mtg:StopSummary mtg:needs "[\"participant\", \"?u\"]" .
+mtg:StopSummary mtg:needs "[\"summaryRunning\", \"?u\"]" .
+mtg:StopSummary mtg:removes "[\"summaryRunning\", \"?u\"]" .
+mtg:StopSummary mtg:fails "no summary is running" .
+mtg:StopSummary mtg:right "Summary \"?u\"" .
+mtg:StopSummary mtg:basis "A request of the list: the summary is made at once, of what was said since, and stays on the display." .
+mtg:HideSummary mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:HideSummary mtg:askedBy "Participant" .
+mtg:HideSummary mtg:parameters "[\"?u\"]" .
+mtg:HideSummary mtg:needs "[\"participant\", \"?u\"]" .
+mtg:HideSummary mtg:needs "[\"summaryShown\", \"?u\"]" .
+mtg:HideSummary mtg:removes "[\"summaryShown\", \"?u\"]" .
+mtg:HideSummary mtg:right "Display \"?u\"" .
+mtg:HideSummary mtg:basis "A request of the list." .
+mtg:StopReading mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:StopReading mtg:askedBy "Participant" .
+mtg:StopReading mtg:parameters "[\"?u\"]" .
+mtg:StopReading mtg:needs "[\"participant\", \"?u\"]" .
+mtg:StopReading mtg:needs "[\"reading\", \"?u\"]" .
+mtg:StopReading mtg:removes "[\"reading\", \"?u\"]" .
+mtg:StopReading mtg:right "Display \"?u\"" .
+mtg:StopReading mtg:basis "A request of the list." .
+mtg:AnswerAloud mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:AnswerAloud mtg:askedBy "Participant" .
+mtg:AnswerAloud mtg:parameters "[\"?u\"]" .
+mtg:AnswerAloud mtg:needs "[\"participant\", \"?u\"]" .
+mtg:AnswerAloud mtg:needs "[\"not\", [\"answersSpoken\", \"?u\"]]" .
+mtg:AnswerAloud mtg:adds "[\"answersSpoken\", \"?u\"]" .
+mtg:AnswerAloud mtg:right "Answers \"?u\"" .
+mtg:AnswerAloud mtg:basis "A request of the list: it holds for that participant until it asks otherwise." .
+mtg:AnswerInWriting mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:AnswerInWriting mtg:askedBy "Participant" .
+mtg:AnswerInWriting mtg:parameters "[\"?u\"]" .
+mtg:AnswerInWriting mtg:needs "[\"participant\", \"?u\"]" .
+mtg:AnswerInWriting mtg:needs "[\"answersSpoken\", \"?u\"]" .
+mtg:AnswerInWriting mtg:removes "[\"answersSpoken\", \"?u\"]" .
+mtg:AnswerInWriting mtg:right "Answers \"?u\"" .
+mtg:AnswerInWriting mtg:basis "A request of the list; the default." .
+mtg:AskToCloseTheMeeting mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:AskToCloseTheMeeting mtg:askedBy "Convener" .
+mtg:AskToCloseTheMeeting mtg:parameters "[\"?u\"]" .
+mtg:AskToCloseTheMeeting mtg:needs "[\"convener\", \"?u\"]" .
+mtg:AskToCloseTheMeeting mtg:needs "[\"meetingOpen\"]" .
+mtg:AskToCloseTheMeeting mtg:adds "[\"closingAsked\", \"?u\"]" .
+mtg:AskToCloseTheMeeting mtg:fails "only the convener can close the meeting" .
+mtg:AskToCloseTheMeeting mtg:right "Meeting \"?u\"" .
+mtg:AskToCloseTheMeeting mtg:basis "A request of the list. The Secretary asks \"Do you want to close the meeting for everybody? Say yes or no.\"" .
+mtg:CloseTheMeeting mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:CloseTheMeeting mtg:askedBy "Convener" .
+mtg:CloseTheMeeting mtg:parameters "[\"?u\"]" .
+mtg:CloseTheMeeting mtg:needs "[\"convener\", \"?u\"]" .
+mtg:CloseTheMeeting mtg:needs "[\"closingAsked\", \"?u\"]" .
+mtg:CloseTheMeeting mtg:removes "[\"meetingOpen\"]" .
+mtg:CloseTheMeeting mtg:removes "[\"closingAsked\", \"?u\"]" .
+mtg:CloseTheMeeting mtg:fails "a yes with no question before it is not understood: the participant says the request again" .
+mtg:CloseTheMeeting mtg:right "Meeting \"?u\"" .
+mtg:CloseTheMeeting mtg:basis "The convener's plain yes. A no leaves the meeting open (KeepTheMeetingOpen)." .
+mtg:KeepTheMeetingOpen mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:KeepTheMeetingOpen mtg:askedBy "Convener" .
+mtg:KeepTheMeetingOpen mtg:parameters "[\"?u\"]" .
+mtg:KeepTheMeetingOpen mtg:needs "[\"convener\", \"?u\"]" .
+mtg:KeepTheMeetingOpen mtg:needs "[\"closingAsked\", \"?u\"]" .
+mtg:KeepTheMeetingOpen mtg:removes "[\"closingAsked\", \"?u\"]" .
+mtg:KeepTheMeetingOpen mtg:right "Meeting \"?u\"" .
+mtg:KeepTheMeetingOpen mtg:basis "The convener's plain no." .
+mtg:ReturnToTheMeeting mtg:processAction "MM-Send" ; mtg:performer "Secretary" .
+mtg:ReturnToTheMeeting mtg:askedBy "Participant" .
+mtg:ReturnToTheMeeting mtg:parameters "[\"?u\"]" .
+mtg:ReturnToTheMeeting mtg:needs "[\"participant\", \"?u\"]" .
+mtg:ReturnToTheMeeting mtg:basis "A request of the list: \"thank you\", \"that is all\", \"back to the meeting\", \"goodbye\"." .
+mtg:ConveneTheMeeting mtg:processAction "MM-Send" ; mtg:performer "Convener" .
+mtg:ConveneTheMeeting mtg:askedBy "Convener" .
+mtg:ConveneTheMeeting mtg:parameters "[\"?u\"]" .
+mtg:ConveneTheMeeting mtg:needs "[\"not\", [\"convened\"]]" .
+mtg:ConveneTheMeeting mtg:adds "[\"convened\"]" .
+mtg:ConveneTheMeeting mtg:adds "[\"meetingOpen\"]" .
+mtg:ConveneTheMeeting mtg:adds "[\"convener\", \"?u\"]" .
+mtg:ConveneTheMeeting mtg:fails "already convened by another User" .
+mtg:ConveneTheMeeting mtg:right "Meeting \"?u\"" .
+mtg:ConveneTheMeeting mtg:basis "The first User that convenes it is the convener." .
+mtg:InviteGuest mtg:processAction "MM-Send" ; mtg:performer "Convener" .
+mtg:InviteGuest mtg:askedBy "Convener" .
+mtg:InviteGuest mtg:parameters "[\"?u\", \"?g\"]" .
+mtg:InviteGuest mtg:needs "[\"convener\", \"?u\"]" .
+mtg:InviteGuest mtg:needs "[\"meetingOpen\"]" .
+mtg:InviteGuest mtg:adds "[\"invited\", \"?g\"]" .
+mtg:InviteGuest mtg:fails "only the convener decides who is in the meeting" .
+mtg:InviteGuest mtg:right "Invitation \"?g\"" .
+mtg:InviteGuest mtg:basis "An invitation is a Message from the meeting service; the guest is admitted at the convener's word." .
+mtg:RevokeGuest mtg:processAction "MM-Send" ; mtg:performer "Convener" .
+mtg:RevokeGuest mtg:askedBy "Convener" .
+mtg:RevokeGuest mtg:parameters "[\"?u\", \"?g\"]" .
+mtg:RevokeGuest mtg:needs "[\"convener\", \"?u\"]" .
+mtg:RevokeGuest mtg:needs "[\"invited\", \"?g\"]" .
+mtg:RevokeGuest mtg:removes "[\"invited\", \"?g\"]" .
+mtg:RevokeGuest mtg:removes "[\"admitted\", \"?g\"]" .
+mtg:RevokeGuest mtg:fails "only the convener decides who is in the meeting" .
+mtg:RevokeGuest mtg:right "Invitation \"?g\"" .
+mtg:RevokeGuest mtg:basis "The convener revokes; the guest is sent out." .
+mtg:GrantSharing mtg:processAction "MM-Send" ; mtg:performer "Convener" .
+mtg:GrantSharing mtg:askedBy "Convener" .
+mtg:GrantSharing mtg:parameters "[\"?u\", \"?p\"]" .
+mtg:GrantSharing mtg:needs "[\"convener\", \"?u\"]" .
+mtg:GrantSharing mtg:needs "[\"participant\", \"?p\"]" .
+mtg:GrantSharing mtg:adds "[\"mayShare\", \"?p\"]" .
+mtg:GrantSharing mtg:fails "only the convener lets a participant share a screen" .
+mtg:GrantSharing mtg:right "Screen \"?p\"" .
+mtg:GrantSharing mtg:basis "Sharing is the convener's to give, one participant at a time, and to take back." .
+mtg:RevokeSharing mtg:processAction "MM-Send" ; mtg:performer "Convener" .
+mtg:RevokeSharing mtg:askedBy "Convener" .
+mtg:RevokeSharing mtg:parameters "[\"?u\", \"?p\"]" .
+mtg:RevokeSharing mtg:needs "[\"convener\", \"?u\"]" .
+mtg:RevokeSharing mtg:needs "[\"mayShare\", \"?p\"]" .
+mtg:RevokeSharing mtg:removes "[\"mayShare\", \"?p\"]" .
+mtg:RevokeSharing mtg:removes "[\"sharing\", \"?p\"]" .
+mtg:RevokeSharing mtg:fails "only the convener lets a participant share a screen" .
+mtg:RevokeSharing mtg:right "Screen \"?p\"" .
+mtg:RevokeSharing mtg:basis "The convener takes it back." .
+mtg:LowerHandOfAnother mtg:processAction "MM-Send" ; mtg:performer "Convener" .
+mtg:LowerHandOfAnother mtg:askedBy "Convener" .
+mtg:LowerHandOfAnother mtg:parameters "[\"?u\", \"?p\"]" .
+mtg:LowerHandOfAnother mtg:needs "[\"convener\", \"?u\"]" .
+mtg:LowerHandOfAnother mtg:needs "[\"handUp\", \"?p\"]" .
+mtg:LowerHandOfAnother mtg:removes "[\"handUp\", \"?p\"]" .
+mtg:LowerHandOfAnother mtg:right "Hand \"?p\"" .
+mtg:LowerHandOfAnother mtg:basis "Only the convener lowers the hand of another." .
+mtg:EndTheMeeting mtg:processAction "MM-Send" ; mtg:performer "Convener" .
+mtg:EndTheMeeting mtg:askedBy "Convener" .
+mtg:EndTheMeeting mtg:parameters "[\"?u\"]" .
+mtg:EndTheMeeting mtg:needs "[\"convener\", \"?u\"]" .
+mtg:EndTheMeeting mtg:needs "[\"meetingOpen\"]" .
+mtg:EndTheMeeting mtg:removes "[\"meetingOpen\"]" .
+mtg:EndTheMeeting mtg:fails "only the convener ends the meeting" .
+mtg:EndTheMeeting mtg:right "Meeting \"?u\"" .
+mtg:EndTheMeeting mtg:basis "The convener asks the meeting service directly, with no question from the Secretary." .

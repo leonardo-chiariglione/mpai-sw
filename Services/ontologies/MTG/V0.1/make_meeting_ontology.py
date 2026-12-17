@@ -8,14 +8,18 @@ A statement is (term, relation, term). The terms are classes that are also used 
 
     python Services/ontologies/MTG/V0.1/make_meeting_ontology.py
 """
-import json, os
+import json, os, sys
 import rdflib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared')]
+import action_knowledge as AK
+import meeting_actions as MA
+
 BASE = 'https://ontologies.mpai.community/MTG/V0.1/meeting#'
 
 # ---- the kinds of terms and the terms: (id, parent, the words for it)
-KINDS = ['Place', 'Thing', 'Role', 'Activity']
+KINDS = ['Place', 'Thing', 'Role', 'Activity', 'Action']
 TERMS = [
     ('MPAIBuilding', 'Place', 'in the MPAI building'), ('MeetingsWing', 'Place', 'in the Meetings wing of the MPAI building'), ('MeetingRoom', 'Place', 'in the meeting room'),
     ('Meeting', 'Thing', 'the meeting'), ('Invitation', 'Thing', 'an invitation'), ('Seat', 'Thing', 'a seat'), ('Board', 'Thing', 'the board'),
@@ -32,7 +36,7 @@ TERMS = [
     ('ReadingTheSummary', 'Activity', 'reading the summary'), ('HidingTheSummary', 'Activity', 'hiding the summary'), ('StoppingTheReading', 'Activity', 'stopping the reading'),
     ('AnsweringAloud', 'Activity', 'answering aloud'), ('AnsweringInWriting', 'Activity', 'answering in writing'), ('ReturningToTheMeeting', 'Activity', 'going back to the meeting'),
     ('ClosingTheMeeting', 'Activity', 'closing the meeting'), ('ConfirmingTheClosing', 'Activity', 'confirming the closing'), ('Leaving', 'Activity', 'leaving the meeting'),
-]
+] + AK.terms(MA.ACTIONS)
 
 # ---- the relations: (id, kind of the subject, kind of the object, how a statement is said)
 RELATIONS = [
@@ -47,6 +51,9 @@ RELATIONS = [
     ('mayNotDo', 'Role', 'Activity', '{s} may not see to {o}'),
     ('shouldDo', 'Role', 'Activity', '{s} should see to {o}'),
     ('shouldNotDo', 'Role', 'Activity', '{s} should refrain from {o}'),
+    ('realises', 'Action', 'Activity', '{s} carries out {o}'),
+    ('performedBy', 'Action', 'Role', '{s} is done by {o}'),
+    ('askedBy', 'Action', 'Role', '{s} is asked for by {o}'),
 ]
 
 # ---- what is known of a meeting in general (from the meeting program of the MMM: its rules, as they are today)
@@ -81,6 +88,8 @@ STATEMENTS = [
     ('Participant', 'mayDo', 'AskingForASummary'), ('Participant', 'mayDo', 'RaisingTheHand'),
     ('Guest', 'shouldDo', 'WaitingForTheStart'), ('Secretary', 'shouldDo', 'KeepingMinutes'), ('Secretary', 'shouldNotDo', 'ClosingTheMeeting'),
 ]
+STATEMENTS += [(a['_Id'], 'realises', a['_Realises']) for a in MA.ACTIONS] + [(a['_Id'], 'performedBy', a['Performer']) for a in MA.ACTIONS] \
+    + [(a['_Id'], 'askedBy', a['AskedBy']) for a in MA.ACTIONS]
 
 # ---- other words for a Place or a Thing (the names people use for it; the MMM Meeting App's room is also "the MMM room")
 SYNONYMS = {
@@ -119,6 +128,7 @@ def write():
     out += ['', 'mtg:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .']
     out += ['mtg:%s a owl:ObjectProperty ; rdfs:domain mtg:%s ; rdfs:range mtg:%s ; rdfs:label %s .' % (r, d, g, q(t.format(s='X', o='Y'))) for r, d, g, t in RELATIONS]
     out += [''] + ['mtg:%s mtg:%s mtg:%s .' % s for s in STATEMENTS]
+    out += AK.turtle('mtg', BASE, MA.ACTIONS, MA.FACTS, MA.PLAN_KIND, q)
     text = '\n'.join(out) + '\n'
 
     parents = {i: p for i, p, _ in TERMS}
@@ -132,6 +142,8 @@ def write():
         if r == 'partOf': assert kind(s) == kind(o) == 'Place', (s, r, o)
         else: assert (kind(s), kind(o)) == known[r], (s, r, o)
     for i in SAYINGS: assert kind(i) == 'Activity', i
+    AK.check(MA.ACTIONS, MA.FACTS, [i for i in parents if kind(i) == 'Activity'])
+    assert all(a['Performer'] in parents and a['AskedBy'] in parents for a in MA.ACTIONS)
     for i in SYNONYMS: assert kind(i) in ('Place', 'Thing'), i
 
     graph = rdflib.Graph().parse(data=text, format='turtle')
@@ -142,8 +154,9 @@ def write():
         'Ontology': BASE,
         'Terms': [{'Id': i, 'Kind': kind(i), 'Words': w, 'Sayings': SAYINGS.get(i, []) + SYNONYMS.get(i, [])} for i, _, w in TERMS],
         'Relations': [{'Id': r, 'Subject': d, 'Object': g, 'Said': t} for r, d, g, t in RELATIONS],
-        'Statements': [list(s) for s in STATEMENTS]}, indent=1) + '\n')
-    print(len(TERMS), 'terms,', len(RELATIONS), 'relations,', len(STATEMENTS), 'statements,', sum(len(v) for v in SAYINGS.values()), 'sayings,', len(graph), 'triples')
+        'Statements': [list(s) for s in STATEMENTS],
+        **AK.vocabulary(MA.ACTIONS, MA.FACTS, MA.PLAN_KIND)}, indent=1) + '\n')
+    print(len(TERMS), 'terms,', len(MA.ACTIONS), 'Actions,', len(RELATIONS), 'relations,', len(STATEMENTS), 'statements,', sum(len(v) for v in SAYINGS.values()), 'sayings,', len(graph), 'triples')
 
 
 write()

@@ -9,14 +9,17 @@ A statement is (term, relation, term). The terms are classes that are also used 
 
     python Services/ontologies/AUTO/V0.1/make_automobile_ontology.py
 """
-import json, os
+import json, os, sys
 import rdflib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '_shared')]
+import action_knowledge as AK
+import taxi_actions as TA
 BASE = 'https://ontologies.mpai.community/AUTO/V0.1/automobile#'
 
 # ---- the kinds of terms
-KINDS = ['Place', 'Road', 'Vehicle', 'Part', 'Sensor', 'Signal', 'Role', 'Thing', 'State', 'Quantity', 'Activity']
+KINDS = ['Place', 'Road', 'Vehicle', 'Part', 'Sensor', 'Signal', 'Role', 'Thing', 'State', 'Quantity', 'Activity', 'Action']
 
 # ---- the terms by kind: (id, the words for it)
 BY_KIND = {
@@ -110,7 +113,7 @@ BY_KIND = {
     ],
 }
 
-TERMS = [(i, k, w) for k, items in BY_KIND.items() for i, w in items]
+TERMS = [(i, k, w) for k, items in BY_KIND.items() for i, w in items] + AK.terms(TA.ACTIONS)
 
 # ---- the relations: (id, kinds of the subject, kinds of the object, how a statement is said)
 RELATIONS = [
@@ -137,6 +140,8 @@ RELATIONS = [
     ('ownedBy', ['Vehicle', 'Thing'], ['Role'], '{s} belongs to {o}'),
     ('runsOn', ['Vehicle'], ['Road'], '{s} runs on {o}'),
     ('leadsTo', ['Road', 'Place'], ['Place'], '{s} leads to {o}'),
+    ('realises', ['Action'], ['Activity'], '{s} carries out {o}'),
+    ('performedBy', ['Action'], ['Role'], '{s} is done by {o}'),
     ('mayDo', ['Role'], ['Activity'], '{s} may see to {o}'),
     ('mayNotDo', ['Role'], ['Activity'], '{s} may not see to {o}'),
     ('shouldDo', ['Role'], ['Activity'], '{s} should see to {o}'),
@@ -256,7 +261,7 @@ add('Passenger', 'shouldDo', 'FasteningTheSeatBelt'); add('Passenger', 'shouldDo
 add('Owner', 'mayDo', 'CallingMyCAV'); add('Owner', 'mayDo', 'TakingMeForARide'); add('Owner', 'mayDo', 'HandingOverTheKey'); add('Visitor', 'mayNotDo', 'CallingMyCAV')
 
 add('HCIAUser', 'shouldDo', 'SayingWhatChanges'); add('HCIAUser', 'shouldNotDo', 'Driving')
-STATEMENTS = [s for s in S]
+STATEMENTS = [s for s in S] + [(a['_Id'], 'realises', a['_Realises']) for a in TA.ACTIONS] + [(a['_Id'], 'performedBy', a['Performer']) for a in TA.ACTIONS]
 
 # ---- what people say for an Activity (the sentences of the taxi and of the personal CAV, and the ways they are said)
 SAYINGS = {
@@ -325,6 +330,7 @@ def write():
         rng = ' ; rdfs:range auto:%s' % g[0] if len(g) == 1 else ''
         out.append('auto:%s a owl:ObjectProperty%s%s ; rdfs:label %s .' % (r, dom, rng, q(t.format(s='X', o='Y'))))
     out += [''] + ['auto:%s auto:%s auto:%s .' % (ident(s), r, ident(o)) for s, r, o in STATEMENTS]
+    out += AK.turtle('auto', BASE, TA.ACTIONS, TA.FACTS, TA.PLAN_KIND, q)
     text = '\n'.join(out) + '\n'
 
     parents = {i: k for i, k, _ in TERMS}
@@ -341,6 +347,7 @@ def write():
     for i in SAYINGS: assert parents[i] == 'Activity', i
     assert len(set(STATEMENTS)) == len(STATEMENTS), 'a statement is listed twice'
 
+    AK.check(TA.ACTIONS, TA.FACTS, [i for i, k in parents.items() if k == 'Activity'])
     graph = rdflib.Graph().parse(data=text, format='turtle')
     put = lambda name, what: open(os.path.join(HERE, name), 'w', encoding='utf-8', newline='\n').write(what)
     put('automobile.ttl', text)
@@ -349,7 +356,8 @@ def write():
         'Ontology': BASE,
         'Terms': [{'Id': ident(i), 'Kind': k, 'Words': w, 'Sayings': SAYINGS.get(i, [])} for i, k, w in TERMS],
         'Relations': [{'Id': r, 'Subject': d, 'Object': g, 'Said': t} for r, d, g, t in RELATIONS],
-        'Statements': [[ident(s), r, ident(o)] for s, r, o in STATEMENTS]}, indent=1) + '\n')
+        'Statements': [[ident(s), r, ident(o)] for s, r, o in STATEMENTS],
+        **AK.vocabulary(TA.ACTIONS, TA.FACTS, TA.PLAN_KIND)}, indent=1) + '\n')
     print(len(TERMS), 'terms,', len(KINDS), 'kinds,', len(RELATIONS) + 1, 'relations,', len(STATEMENTS), 'statements,', sum(len(v) for v in SAYINGS.values()), 'sayings,', len(graph), 'triples')
 
 if __name__ == '__main__':

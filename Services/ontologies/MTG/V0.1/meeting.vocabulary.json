@@ -336,6 +336,150 @@
    "Kind": "Activity",
    "Words": "leaving the meeting",
    "Sayings": []
+  },
+  {
+   "Id": "RaiseHand",
+   "Kind": "Action",
+   "Words": "raise the hand of a participant",
+   "Sayings": []
+  },
+  {
+   "Id": "LowerHand",
+   "Kind": "Action",
+   "Words": "lower the hand of a participant",
+   "Sayings": []
+  },
+  {
+   "Id": "LowerHandAfterSpeaking",
+   "Kind": "Action",
+   "Words": "lower a hand by itself after its owner has spoken",
+   "Sayings": []
+  },
+  {
+   "Id": "MuteMicrophone",
+   "Kind": "Action",
+   "Words": "switch off the microphone of a participant",
+   "Sayings": []
+  },
+  {
+   "Id": "UnmuteMicrophone",
+   "Kind": "Action",
+   "Words": "switch on the microphone of a participant",
+   "Sayings": []
+  },
+  {
+   "Id": "ShareScreen",
+   "Kind": "Action",
+   "Words": "let a participant show a screen",
+   "Sayings": []
+  },
+  {
+   "Id": "StopSharing",
+   "Kind": "Action",
+   "Words": "stop the screen of a participant",
+   "Sayings": []
+  },
+  {
+   "Id": "MakeSummary",
+   "Kind": "Action",
+   "Words": "make the summary of what is said, for a participant",
+   "Sayings": []
+  },
+  {
+   "Id": "StopSummary",
+   "Kind": "Action",
+   "Words": "stop the summary",
+   "Sayings": []
+  },
+  {
+   "Id": "HideSummary",
+   "Kind": "Action",
+   "Words": "take the summary off the display of a participant",
+   "Sayings": []
+  },
+  {
+   "Id": "StopReading",
+   "Kind": "Action",
+   "Words": "stop reading the summary to a participant",
+   "Sayings": []
+  },
+  {
+   "Id": "AnswerAloud",
+   "Kind": "Action",
+   "Words": "answer a participant by voice as well as in writing",
+   "Sayings": []
+  },
+  {
+   "Id": "AnswerInWriting",
+   "Kind": "Action",
+   "Words": "answer a participant in writing only",
+   "Sayings": []
+  },
+  {
+   "Id": "AskToCloseTheMeeting",
+   "Kind": "Action",
+   "Words": "ask the convener to be sure the meeting is closed",
+   "Sayings": []
+  },
+  {
+   "Id": "CloseTheMeeting",
+   "Kind": "Action",
+   "Words": "close the meeting for everybody, once the convener has said yes",
+   "Sayings": []
+  },
+  {
+   "Id": "KeepTheMeetingOpen",
+   "Kind": "Action",
+   "Words": "leave the meeting open, the convener having said no",
+   "Sayings": []
+  },
+  {
+   "Id": "ReturnToTheMeeting",
+   "Kind": "Action",
+   "Words": "take a participant back to the meeting from the dialogue with the Secretary",
+   "Sayings": []
+  },
+  {
+   "Id": "ConveneTheMeeting",
+   "Kind": "Action",
+   "Words": "convene the meeting",
+   "Sayings": []
+  },
+  {
+   "Id": "InviteGuest",
+   "Kind": "Action",
+   "Words": "invite a guest",
+   "Sayings": []
+  },
+  {
+   "Id": "RevokeGuest",
+   "Kind": "Action",
+   "Words": "take back the invitation of a guest",
+   "Sayings": []
+  },
+  {
+   "Id": "GrantSharing",
+   "Kind": "Action",
+   "Words": "let a participant share a screen",
+   "Sayings": []
+  },
+  {
+   "Id": "RevokeSharing",
+   "Kind": "Action",
+   "Words": "take back the right to share a screen",
+   "Sayings": []
+  },
+  {
+   "Id": "LowerHandOfAnother",
+   "Kind": "Action",
+   "Words": "lower the hand of another participant",
+   "Sayings": []
+  },
+  {
+   "Id": "EndTheMeeting",
+   "Kind": "Action",
+   "Words": "end the meeting",
+   "Sayings": []
   }
  ],
  "Relations": [
@@ -404,6 +548,24 @@
    "Subject": "Role",
    "Object": "Activity",
    "Said": "{s} should refrain from {o}"
+  },
+  {
+   "Id": "realises",
+   "Subject": "Action",
+   "Object": "Activity",
+   "Said": "{s} carries out {o}"
+  },
+  {
+   "Id": "performedBy",
+   "Subject": "Action",
+   "Object": "Role",
+   "Said": "{s} is done by {o}"
+  },
+  {
+   "Id": "askedBy",
+   "Subject": "Action",
+   "Object": "Role",
+   "Said": "{s} is asked for by {o}"
   }
  ],
  "Statements": [
@@ -791,6 +953,1283 @@
    "Secretary",
    "shouldNotDo",
    "ClosingTheMeeting"
+  ],
+  [
+   "RaiseHand",
+   "realises",
+   "RaisingTheHand"
+  ],
+  [
+   "LowerHand",
+   "realises",
+   "LoweringTheHand"
+  ],
+  [
+   "LowerHandAfterSpeaking",
+   "realises",
+   "LoweringTheHand"
+  ],
+  [
+   "MuteMicrophone",
+   "realises",
+   "Muting"
+  ],
+  [
+   "UnmuteMicrophone",
+   "realises",
+   "Unmuting"
+  ],
+  [
+   "ShareScreen",
+   "realises",
+   "SharingTheScreen"
+  ],
+  [
+   "StopSharing",
+   "realises",
+   "StoppingTheSharing"
+  ],
+  [
+   "MakeSummary",
+   "realises",
+   "MakingTheSummary"
+  ],
+  [
+   "StopSummary",
+   "realises",
+   "MakingTheSummary"
+  ],
+  [
+   "HideSummary",
+   "realises",
+   "HidingTheSummary"
+  ],
+  [
+   "StopReading",
+   "realises",
+   "StoppingTheReading"
+  ],
+  [
+   "AnswerAloud",
+   "realises",
+   "AnsweringAloud"
+  ],
+  [
+   "AnswerInWriting",
+   "realises",
+   "AnsweringInWriting"
+  ],
+  [
+   "AskToCloseTheMeeting",
+   "realises",
+   "ClosingTheMeeting"
+  ],
+  [
+   "CloseTheMeeting",
+   "realises",
+   "ConfirmingTheClosing"
+  ],
+  [
+   "KeepTheMeetingOpen",
+   "realises",
+   "ConfirmingTheClosing"
+  ],
+  [
+   "ReturnToTheMeeting",
+   "realises",
+   "ReturningToTheMeeting"
+  ],
+  [
+   "ConveneTheMeeting",
+   "realises",
+   "Convening"
+  ],
+  [
+   "InviteGuest",
+   "realises",
+   "Inviting"
+  ],
+  [
+   "RevokeGuest",
+   "realises",
+   "Inviting"
+  ],
+  [
+   "GrantSharing",
+   "realises",
+   "SharingTheScreen"
+  ],
+  [
+   "RevokeSharing",
+   "realises",
+   "StoppingTheSharing"
+  ],
+  [
+   "LowerHandOfAnother",
+   "realises",
+   "LoweringTheHand"
+  ],
+  [
+   "EndTheMeeting",
+   "realises",
+   "ClosingTheMeeting"
+  ],
+  [
+   "RaiseHand",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "LowerHand",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "LowerHandAfterSpeaking",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "MuteMicrophone",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "UnmuteMicrophone",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "ShareScreen",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "StopSharing",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "MakeSummary",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "StopSummary",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "HideSummary",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "StopReading",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "AnswerAloud",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "AnswerInWriting",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "AskToCloseTheMeeting",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "CloseTheMeeting",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "KeepTheMeetingOpen",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "ReturnToTheMeeting",
+   "performedBy",
+   "Secretary"
+  ],
+  [
+   "ConveneTheMeeting",
+   "performedBy",
+   "Convener"
+  ],
+  [
+   "InviteGuest",
+   "performedBy",
+   "Convener"
+  ],
+  [
+   "RevokeGuest",
+   "performedBy",
+   "Convener"
+  ],
+  [
+   "GrantSharing",
+   "performedBy",
+   "Convener"
+  ],
+  [
+   "RevokeSharing",
+   "performedBy",
+   "Convener"
+  ],
+  [
+   "LowerHandOfAnother",
+   "performedBy",
+   "Convener"
+  ],
+  [
+   "EndTheMeeting",
+   "performedBy",
+   "Convener"
+  ],
+  [
+   "RaiseHand",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "LowerHand",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "LowerHandAfterSpeaking",
+   "askedBy",
+   "Secretary"
+  ],
+  [
+   "MuteMicrophone",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "UnmuteMicrophone",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "ShareScreen",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "StopSharing",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "MakeSummary",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "StopSummary",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "HideSummary",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "StopReading",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "AnswerAloud",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "AnswerInWriting",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "AskToCloseTheMeeting",
+   "askedBy",
+   "Convener"
+  ],
+  [
+   "CloseTheMeeting",
+   "askedBy",
+   "Convener"
+  ],
+  [
+   "KeepTheMeetingOpen",
+   "askedBy",
+   "Convener"
+  ],
+  [
+   "ReturnToTheMeeting",
+   "askedBy",
+   "Participant"
+  ],
+  [
+   "ConveneTheMeeting",
+   "askedBy",
+   "Convener"
+  ],
+  [
+   "InviteGuest",
+   "askedBy",
+   "Convener"
+  ],
+  [
+   "RevokeGuest",
+   "askedBy",
+   "Convener"
+  ],
+  [
+   "GrantSharing",
+   "askedBy",
+   "Convener"
+  ],
+  [
+   "RevokeSharing",
+   "askedBy",
+   "Convener"
+  ],
+  [
+   "LowerHandOfAnother",
+   "askedBy",
+   "Convener"
+  ],
+  [
+   "EndTheMeeting",
+   "askedBy",
+   "Convener"
   ]
+ ],
+ "PlanKind": "turn-taking: the floor goes to one participant at a time; the Secretary sees to what a participant asks of the meeting, the convener to who is in it",
+ "Facts": [
+  {
+   "Id": "participant",
+   "Words": 1,
+   "Said": "{0} has a seat in the meeting"
+  },
+  {
+   "Id": "convener",
+   "Words": 1,
+   "Said": "{0} is the convener"
+  },
+  {
+   "Id": "meetingOpen",
+   "Words": 0,
+   "Said": "the meeting is open"
+  },
+  {
+   "Id": "handUp",
+   "Words": 1,
+   "Said": "{0} has a hand up, asking for the floor"
+  },
+  {
+   "Id": "spokeLong",
+   "Words": 1,
+   "Said": "{0} has spoken for at least five seconds since raising a hand"
+  },
+  {
+   "Id": "micOn",
+   "Words": 1,
+   "Said": "the microphone of {0} is on"
+  },
+  {
+   "Id": "sharing",
+   "Words": 1,
+   "Said": "{0} shows a screen"
+  },
+  {
+   "Id": "mayShare",
+   "Words": 1,
+   "Said": "the convener has let {0} share a screen"
+  },
+  {
+   "Id": "summaryRunning",
+   "Words": 1,
+   "Said": "a summary of what is said runs for {0}"
+  },
+  {
+   "Id": "summaryShown",
+   "Words": 1,
+   "Said": "the summary is on the display of {0}"
+  },
+  {
+   "Id": "reading",
+   "Words": 1,
+   "Said": "the summary is being read to {0}"
+  },
+  {
+   "Id": "answersSpoken",
+   "Words": 1,
+   "Said": "the Secretary answers {0} by voice as well as in writing"
+  },
+  {
+   "Id": "closingAsked",
+   "Words": 1,
+   "Said": "the Secretary asked {0} to be sure the meeting is to be closed"
+  },
+  {
+   "Id": "invited",
+   "Words": 1,
+   "Said": "{0} is invited by the convener"
+  },
+  {
+   "Id": "admitted",
+   "Words": 1,
+   "Said": "{0} is admitted to the meeting"
+  },
+  {
+   "Id": "convened",
+   "Words": 0,
+   "Said": "the meeting has been convened"
+  }
+ ],
+ "Actions": [
+  {
+   "Name": "RaiseHand",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "not",
+     [
+      "handUp",
+      "?u"
+     ]
+    ]
+   ],
+   "Adds": [
+    [
+     "handUp",
+     "?u"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "not a participant of the meeting"
+   ],
+   "Basis": "A request of the list: the Secretary tells the meeting service; everybody is told who has a hand up and it is noted in the minutes.",
+   "Right": "Hand \"?u\"",
+   "Id": "RaiseHand",
+   "Words": "raise the hand of a participant",
+   "Realises": "RaisingTheHand"
+  },
+  {
+   "Name": "LowerHand",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "handUp",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "handUp",
+     "?u"
+    ]
+   ],
+   "Fails": [
+    "not a participant of the meeting"
+   ],
+   "Basis": "A request of the list. The convener may lower the hand of another participant (LowerHandOfAnother).",
+   "Right": "Hand \"?u\"",
+   "Id": "LowerHand",
+   "Words": "lower the hand of a participant",
+   "Realises": "LoweringTheHand"
+  },
+  {
+   "Name": "LowerHandAfterSpeaking",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Secretary",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "handUp",
+     "?u"
+    ],
+    [
+     "spokeLong",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "handUp",
+     "?u"
+    ],
+    [
+     "spokeLong",
+     "?u"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "The hand comes down by itself once its owner has spoken for five seconds; the Secretary tells the meeting service how long the voice lasted, with no speech recognition.",
+   "Right": "Hand \"?u\"",
+   "Id": "LowerHandAfterSpeaking",
+   "Words": "lower a hand by itself after its owner has spoken",
+   "Realises": "LoweringTheHand"
+  },
+  {
+   "Name": "MuteMicrophone",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "micOn",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "micOn",
+     "?u"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "A request of the list: the page of the participant switches its microphone.",
+   "Right": "Microphone \"?u\"",
+   "Id": "MuteMicrophone",
+   "Words": "switch off the microphone of a participant",
+   "Realises": "Muting"
+  },
+  {
+   "Name": "UnmuteMicrophone",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "not",
+     [
+      "micOn",
+      "?u"
+     ]
+    ]
+   ],
+   "Adds": [
+    [
+     "micOn",
+     "?u"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [],
+   "Basis": "A request of the list: the page of the participant switches its microphone.",
+   "Right": "Microphone \"?u\"",
+   "Id": "UnmuteMicrophone",
+   "Words": "switch on the microphone of a participant",
+   "Realises": "Unmuting"
+  },
+  {
+   "Name": "ShareScreen",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "mayShare",
+     "?u"
+    ],
+    [
+     "not",
+     [
+      "sharing",
+      "?u"
+     ]
+    ]
+   ],
+   "Adds": [
+    [
+     "sharing",
+     "?u"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "the convener has not let the participant share: the meeting service refuses",
+    "the Secretary does not check the grant itself"
+   ],
+   "Basis": "A request of the list: the page starts the screen helper. Sharing is the convener's to give, one participant at a time.",
+   "Right": "Screen \"?u\"",
+   "Id": "ShareScreen",
+   "Words": "let a participant show a screen",
+   "Realises": "SharingTheScreen"
+  },
+  {
+   "Name": "StopSharing",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "sharing",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "sharing",
+     "?u"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "A request of the list.",
+   "Right": "Screen \"?u\"",
+   "Id": "StopSharing",
+   "Words": "stop the screen of a participant",
+   "Realises": "StoppingTheSharing"
+  },
+  {
+   "Name": "MakeSummary",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u",
+    "?language",
+    "?form"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "not",
+     [
+      "summaryRunning",
+      "?u"
+     ]
+    ]
+   ],
+   "Adds": [
+    [
+     "summaryRunning",
+     "?u"
+    ],
+    [
+     "summaryShown",
+     "?u"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "there is no summary in this meeting",
+    "Japanese and Chinese are written, not spoken: no voice speaks them"
+   ],
+   "Basis": "A request of the list, or in a language and a form (written or spoken). It covers what is said in the next minute, because the speech recognition runs only while a summary is open; Written is the form by default.",
+   "Right": "Summary \"?u\"",
+   "Id": "MakeSummary",
+   "Words": "make the summary of what is said, for a participant",
+   "Realises": "MakingTheSummary"
+  },
+  {
+   "Name": "StopSummary",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "summaryRunning",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "summaryRunning",
+     "?u"
+    ]
+   ],
+   "Fails": [
+    "no summary is running"
+   ],
+   "Basis": "A request of the list: the summary is made at once, of what was said since, and stays on the display.",
+   "Right": "Summary \"?u\"",
+   "Id": "StopSummary",
+   "Words": "stop the summary",
+   "Realises": "MakingTheSummary"
+  },
+  {
+   "Name": "HideSummary",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "summaryShown",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "summaryShown",
+     "?u"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "A request of the list.",
+   "Right": "Display \"?u\"",
+   "Id": "HideSummary",
+   "Words": "take the summary off the display of a participant",
+   "Realises": "HidingTheSummary"
+  },
+  {
+   "Name": "StopReading",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "reading",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "reading",
+     "?u"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "A request of the list.",
+   "Right": "Display \"?u\"",
+   "Id": "StopReading",
+   "Words": "stop reading the summary to a participant",
+   "Realises": "StoppingTheReading"
+  },
+  {
+   "Name": "AnswerAloud",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "not",
+     [
+      "answersSpoken",
+      "?u"
+     ]
+    ]
+   ],
+   "Adds": [
+    [
+     "answersSpoken",
+     "?u"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [],
+   "Basis": "A request of the list: it holds for that participant until it asks otherwise.",
+   "Right": "Answers \"?u\"",
+   "Id": "AnswerAloud",
+   "Words": "answer a participant by voice as well as in writing",
+   "Realises": "AnsweringAloud"
+  },
+  {
+   "Name": "AnswerInWriting",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ],
+    [
+     "answersSpoken",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "answersSpoken",
+     "?u"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "A request of the list; the default.",
+   "Right": "Answers \"?u\"",
+   "Id": "AnswerInWriting",
+   "Words": "answer a participant in writing only",
+   "Realises": "AnsweringInWriting"
+  },
+  {
+   "Name": "AskToCloseTheMeeting",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "convener",
+     "?u"
+    ],
+    [
+     "meetingOpen"
+    ]
+   ],
+   "Adds": [
+    [
+     "closingAsked",
+     "?u"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "only the convener can close the meeting"
+   ],
+   "Basis": "A request of the list. The Secretary asks \"Do you want to close the meeting for everybody? Say yes or no.\"",
+   "Right": "Meeting \"?u\"",
+   "Id": "AskToCloseTheMeeting",
+   "Words": "ask the convener to be sure the meeting is closed",
+   "Realises": "ClosingTheMeeting"
+  },
+  {
+   "Name": "CloseTheMeeting",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "convener",
+     "?u"
+    ],
+    [
+     "closingAsked",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "meetingOpen"
+    ],
+    [
+     "closingAsked",
+     "?u"
+    ]
+   ],
+   "Fails": [
+    "a yes with no question before it is not understood: the participant says the request again"
+   ],
+   "Basis": "The convener's plain yes. A no leaves the meeting open (KeepTheMeetingOpen).",
+   "Right": "Meeting \"?u\"",
+   "Id": "CloseTheMeeting",
+   "Words": "close the meeting for everybody, once the convener has said yes",
+   "Realises": "ConfirmingTheClosing"
+  },
+  {
+   "Name": "KeepTheMeetingOpen",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "convener",
+     "?u"
+    ],
+    [
+     "closingAsked",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "closingAsked",
+     "?u"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "The convener's plain no.",
+   "Right": "Meeting \"?u\"",
+   "Id": "KeepTheMeetingOpen",
+   "Words": "leave the meeting open, the convener having said no",
+   "Realises": "ConfirmingTheClosing"
+  },
+  {
+   "Name": "ReturnToTheMeeting",
+   "Action": "MM-Send",
+   "Performer": "Secretary",
+   "AskedBy": "Participant",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "participant",
+     "?u"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [],
+   "Fails": [],
+   "Basis": "A request of the list: \"thank you\", \"that is all\", \"back to the meeting\", \"goodbye\".",
+   "Right": "",
+   "Id": "ReturnToTheMeeting",
+   "Words": "take a participant back to the meeting from the dialogue with the Secretary",
+   "Realises": "ReturningToTheMeeting"
+  },
+  {
+   "Name": "ConveneTheMeeting",
+   "Action": "MM-Send",
+   "Performer": "Convener",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "not",
+     [
+      "convened"
+     ]
+    ]
+   ],
+   "Adds": [
+    [
+     "convened"
+    ],
+    [
+     "meetingOpen"
+    ],
+    [
+     "convener",
+     "?u"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "already convened by another User"
+   ],
+   "Basis": "The first User that convenes it is the convener.",
+   "Right": "Meeting \"?u\"",
+   "Id": "ConveneTheMeeting",
+   "Words": "convene the meeting",
+   "Realises": "Convening"
+  },
+  {
+   "Name": "InviteGuest",
+   "Action": "MM-Send",
+   "Performer": "Convener",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u",
+    "?g"
+   ],
+   "Needs": [
+    [
+     "convener",
+     "?u"
+    ],
+    [
+     "meetingOpen"
+    ]
+   ],
+   "Adds": [
+    [
+     "invited",
+     "?g"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "only the convener decides who is in the meeting"
+   ],
+   "Basis": "An invitation is a Message from the meeting service; the guest is admitted at the convener's word.",
+   "Right": "Invitation \"?g\"",
+   "Id": "InviteGuest",
+   "Words": "invite a guest",
+   "Realises": "Inviting"
+  },
+  {
+   "Name": "RevokeGuest",
+   "Action": "MM-Send",
+   "Performer": "Convener",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u",
+    "?g"
+   ],
+   "Needs": [
+    [
+     "convener",
+     "?u"
+    ],
+    [
+     "invited",
+     "?g"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "invited",
+     "?g"
+    ],
+    [
+     "admitted",
+     "?g"
+    ]
+   ],
+   "Fails": [
+    "only the convener decides who is in the meeting"
+   ],
+   "Basis": "The convener revokes; the guest is sent out.",
+   "Right": "Invitation \"?g\"",
+   "Id": "RevokeGuest",
+   "Words": "take back the invitation of a guest",
+   "Realises": "Inviting"
+  },
+  {
+   "Name": "GrantSharing",
+   "Action": "MM-Send",
+   "Performer": "Convener",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u",
+    "?p"
+   ],
+   "Needs": [
+    [
+     "convener",
+     "?u"
+    ],
+    [
+     "participant",
+     "?p"
+    ]
+   ],
+   "Adds": [
+    [
+     "mayShare",
+     "?p"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "only the convener lets a participant share a screen"
+   ],
+   "Basis": "Sharing is the convener's to give, one participant at a time, and to take back.",
+   "Right": "Screen \"?p\"",
+   "Id": "GrantSharing",
+   "Words": "let a participant share a screen",
+   "Realises": "SharingTheScreen"
+  },
+  {
+   "Name": "RevokeSharing",
+   "Action": "MM-Send",
+   "Performer": "Convener",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u",
+    "?p"
+   ],
+   "Needs": [
+    [
+     "convener",
+     "?u"
+    ],
+    [
+     "mayShare",
+     "?p"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "mayShare",
+     "?p"
+    ],
+    [
+     "sharing",
+     "?p"
+    ]
+   ],
+   "Fails": [
+    "only the convener lets a participant share a screen"
+   ],
+   "Basis": "The convener takes it back.",
+   "Right": "Screen \"?p\"",
+   "Id": "RevokeSharing",
+   "Words": "take back the right to share a screen",
+   "Realises": "StoppingTheSharing"
+  },
+  {
+   "Name": "LowerHandOfAnother",
+   "Action": "MM-Send",
+   "Performer": "Convener",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u",
+    "?p"
+   ],
+   "Needs": [
+    [
+     "convener",
+     "?u"
+    ],
+    [
+     "handUp",
+     "?p"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "handUp",
+     "?p"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "Only the convener lowers the hand of another.",
+   "Right": "Hand \"?p\"",
+   "Id": "LowerHandOfAnother",
+   "Words": "lower the hand of another participant",
+   "Realises": "LoweringTheHand"
+  },
+  {
+   "Name": "EndTheMeeting",
+   "Action": "MM-Send",
+   "Performer": "Convener",
+   "AskedBy": "Convener",
+   "Parameters": [
+    "?u"
+   ],
+   "Needs": [
+    [
+     "convener",
+     "?u"
+    ],
+    [
+     "meetingOpen"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "meetingOpen"
+    ]
+   ],
+   "Fails": [
+    "only the convener ends the meeting"
+   ],
+   "Basis": "The convener asks the meeting service directly, with no question from the Secretary.",
+   "Right": "Meeting \"?u\"",
+   "Id": "EndTheMeeting",
+   "Words": "end the meeting",
+   "Realises": "ClosingTheMeeting"
+  }
  ]
 }

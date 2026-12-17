@@ -1768,6 +1768,114 @@
     "give the key to",
     "let him use my CAV"
    ]
+  },
+  {
+   "Id": "CallTheTaxi",
+   "Kind": "Action",
+   "Words": "call the taxi to a place",
+   "Sayings": []
+  },
+  {
+   "Id": "GiveTheDestination",
+   "Kind": "Action",
+   "Words": "give the destination of the ride",
+   "Sayings": []
+  },
+  {
+   "Id": "QuoteTheFare",
+   "Kind": "Action",
+   "Words": "quote the fare of the ride",
+   "Sayings": []
+  },
+  {
+   "Id": "ConfirmTheFare",
+   "Kind": "Action",
+   "Words": "confirm the fare",
+   "Sayings": []
+  },
+  {
+   "Id": "ComeToThePassenger",
+   "Kind": "Action",
+   "Words": "bring the taxi to the passenger",
+   "Sayings": []
+  },
+  {
+   "Id": "GiveTheRightForTheRide",
+   "Kind": "Action",
+   "Words": "give the passenger the Right for the ride",
+   "Sayings": []
+  },
+  {
+   "Id": "OpenTheTaxiDoor",
+   "Kind": "Action",
+   "Words": "open the door of the taxi",
+   "Sayings": []
+  },
+  {
+   "Id": "GetIn",
+   "Kind": "Action",
+   "Words": "get in the taxi",
+   "Sayings": []
+  },
+  {
+   "Id": "CloseTheTaxiDoor",
+   "Kind": "Action",
+   "Words": "close the door of the taxi",
+   "Sayings": []
+  },
+  {
+   "Id": "ChooseTheRoute",
+   "Kind": "Action",
+   "Words": "choose the route to the destination",
+   "Sayings": []
+  },
+  {
+   "Id": "SetOff",
+   "Kind": "Action",
+   "Words": "set off",
+   "Sayings": []
+  },
+  {
+   "Id": "StopAtTheLight",
+   "Kind": "Action",
+   "Words": "stop at a red light, at the stop line",
+   "Sayings": []
+  },
+  {
+   "Id": "GoOnAtGreen",
+   "Kind": "Action",
+   "Words": "go on when the light is green",
+   "Sayings": []
+  },
+  {
+   "Id": "ArriveAtTheDestination",
+   "Kind": "Action",
+   "Words": "arrive at the destination and stop",
+   "Sayings": []
+  },
+  {
+   "Id": "OpenTheDoorAtTheDestination",
+   "Kind": "Action",
+   "Words": "open the door at the destination",
+   "Sayings": []
+  },
+  {
+   "Id": "GetOut",
+   "Kind": "Action",
+   "Words": "get out of the taxi",
+   "Sayings": []
+  },
+  {
+   "Id": "TakeTheRightBack",
+   "Kind": "Action",
+   "Words": "take the Right for the ride back",
+   "Sayings": []
+  },
+  {
+   "Id": "ReturnToTheBay",
+   "Kind": "Action",
+   "Words": "return to a bay of the rank and be free",
+   "Sayings": []
   }
  ],
  "Relations": [
@@ -2030,6 +2138,26 @@
     "Place"
    ],
    "Said": "{s} leads to {o}"
+  },
+  {
+   "Id": "realises",
+   "Subject": [
+    "Action"
+   ],
+   "Object": [
+    "Activity"
+   ],
+   "Said": "{s} carries out {o}"
+  },
+  {
+   "Id": "performedBy",
+   "Subject": [
+    "Action"
+   ],
+   "Object": [
+    "Role"
+   ],
+   "Said": "{s} is done by {o}"
   },
   {
    "Id": "mayDo",
@@ -4112,6 +4240,995 @@
    "HCIAUser",
    "shouldNotDo",
    "Driving"
+  ],
+  [
+   "CallTheTaxi",
+   "realises",
+   "CallingATaxi"
+  ],
+  [
+   "GiveTheDestination",
+   "realises",
+   "GivingTheDestination"
+  ],
+  [
+   "QuoteTheFare",
+   "realises",
+   "AskingTheFare"
+  ],
+  [
+   "ConfirmTheFare",
+   "realises",
+   "ConfirmingTheFare"
+  ],
+  [
+   "ComeToThePassenger",
+   "realises",
+   "ComingToThePassenger"
+  ],
+  [
+   "GiveTheRightForTheRide",
+   "realises",
+   "GivingTheRightForTheRide"
+  ],
+  [
+   "OpenTheTaxiDoor",
+   "realises",
+   "OpeningTheDoor"
+  ],
+  [
+   "GetIn",
+   "realises",
+   "GettingIn"
+  ],
+  [
+   "CloseTheTaxiDoor",
+   "realises",
+   "ClosingTheDoor"
+  ],
+  [
+   "ChooseTheRoute",
+   "realises",
+   "ChoosingARoute"
+  ],
+  [
+   "SetOff",
+   "realises",
+   "SettingOff"
+  ],
+  [
+   "StopAtTheLight",
+   "realises",
+   "StoppingAtALight"
+  ],
+  [
+   "GoOnAtGreen",
+   "realises",
+   "GoingOnAtGreen"
+  ],
+  [
+   "ArriveAtTheDestination",
+   "realises",
+   "Arriving"
+  ],
+  [
+   "OpenTheDoorAtTheDestination",
+   "realises",
+   "OpeningTheDoor"
+  ],
+  [
+   "GetOut",
+   "realises",
+   "GettingOut"
+  ],
+  [
+   "TakeTheRightBack",
+   "realises",
+   "TakingTheRightBack"
+  ],
+  [
+   "ReturnToTheBay",
+   "realises",
+   "ReturningToTheBay"
+  ],
+  [
+   "CallTheTaxi",
+   "performedBy",
+   "Passenger"
+  ],
+  [
+   "GiveTheDestination",
+   "performedBy",
+   "Passenger"
+  ],
+  [
+   "QuoteTheFare",
+   "performedBy",
+   "HCIAUser"
+  ],
+  [
+   "ConfirmTheFare",
+   "performedBy",
+   "Passenger"
+  ],
+  [
+   "ComeToThePassenger",
+   "performedBy",
+   "CAVProcess"
+  ],
+  [
+   "GiveTheRightForTheRide",
+   "performedBy",
+   "TaxiOperator"
+  ],
+  [
+   "OpenTheTaxiDoor",
+   "performedBy",
+   "CAVProcess"
+  ],
+  [
+   "GetIn",
+   "performedBy",
+   "Passenger"
+  ],
+  [
+   "CloseTheTaxiDoor",
+   "performedBy",
+   "CAVProcess"
+  ],
+  [
+   "ChooseTheRoute",
+   "performedBy",
+   "HCIAUser"
+  ],
+  [
+   "SetOff",
+   "performedBy",
+   "CAVProcess"
+  ],
+  [
+   "StopAtTheLight",
+   "performedBy",
+   "CAVProcess"
+  ],
+  [
+   "GoOnAtGreen",
+   "performedBy",
+   "CAVProcess"
+  ],
+  [
+   "ArriveAtTheDestination",
+   "performedBy",
+   "CAVProcess"
+  ],
+  [
+   "OpenTheDoorAtTheDestination",
+   "performedBy",
+   "CAVProcess"
+  ],
+  [
+   "GetOut",
+   "performedBy",
+   "Passenger"
+  ],
+  [
+   "TakeTheRightBack",
+   "performedBy",
+   "TaxiOperator"
+  ],
+  [
+   "ReturnToTheBay",
+   "performedBy",
+   "CAVProcess"
   ]
+ ],
+ "PlanKind": "protocol: the steps of a ride follow one another as the world allows; each needs what the one before it added, and the Right for the ride is given and taken back",
+ "Facts": [
+  {
+   "Id": "at",
+   "Words": 2,
+   "Said": "{0} is at {1}"
+  },
+  {
+   "Id": "called",
+   "Words": 2,
+   "Said": "{0} has called {1}"
+  },
+  {
+   "Id": "free",
+   "Words": 1,
+   "Said": "{0} is free"
+  },
+  {
+   "Id": "destinationIs",
+   "Words": 2,
+   "Said": "the destination of {0} is {1}"
+  },
+  {
+   "Id": "fareQuoted",
+   "Words": 2,
+   "Said": "the fare quoted to {0} is {1}"
+  },
+  {
+   "Id": "fareConfirmed",
+   "Words": 1,
+   "Said": "{0} has confirmed the fare"
+  },
+  {
+   "Id": "rightForRide",
+   "Words": 2,
+   "Said": "{0} holds the Right for the ride of {1}"
+  },
+  {
+   "Id": "doorOpen",
+   "Words": 1,
+   "Said": "the door of {0} is open"
+  },
+  {
+   "Id": "aboard",
+   "Words": 2,
+   "Said": "{0} is aboard {1}"
+  },
+  {
+   "Id": "route",
+   "Words": 2,
+   "Said": "{0} follows a route to {1}"
+  },
+  {
+   "Id": "moving",
+   "Words": 1,
+   "Said": "{0} is moving"
+  },
+  {
+   "Id": "stopped",
+   "Words": 1,
+   "Said": "{0} is stopped"
+  },
+  {
+   "Id": "redLight",
+   "Words": 1,
+   "Said": "the light {0} is red"
+  },
+  {
+   "Id": "greenLight",
+   "Words": 1,
+   "Said": "the light {0} is green"
+  },
+  {
+   "Id": "nearDestination",
+   "Words": 2,
+   "Said": "{0} is near {1}"
+  },
+  {
+   "Id": "paid",
+   "Words": 1,
+   "Said": "{0} has paid the fare"
+  }
+ ],
+ "Actions": [
+  {
+   "Name": "CallTheTaxi",
+   "Action": "MM-Send",
+   "Performer": "Passenger",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?place"
+   ],
+   "Needs": [
+    [
+     "at",
+     "?p",
+     "?place"
+    ],
+    [
+     "free",
+     "?cav"
+    ]
+   ],
+   "Adds": [
+    [
+     "called",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "no taxi is free"
+   ],
+   "Basis": "The passenger calls from where it is, or waits at the rank (HailingATaxi, WaitingAtTheRank).",
+   "Right": "MM-Send \"?cav\"",
+   "Id": "CallTheTaxi",
+   "Words": "call the taxi to a place",
+   "Realises": "CallingATaxi"
+  },
+  {
+   "Name": "GiveTheDestination",
+   "Action": "MM-Send",
+   "Performer": "Passenger",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?d"
+   ],
+   "Needs": [
+    [
+     "called",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Adds": [
+    [
+     "destinationIs",
+     "?p",
+     "?d"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "the destination is not known to the A-User of the CAV"
+   ],
+   "Basis": "Said once; it may be changed before the ride starts (ChangingTheDestination).",
+   "Right": "MM-Send \"?cav\"",
+   "Id": "GiveTheDestination",
+   "Words": "give the destination of the ride",
+   "Realises": "GivingTheDestination"
+  },
+  {
+   "Name": "QuoteTheFare",
+   "Action": "MM-Send",
+   "Performer": "HCIAUser",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?fare"
+   ],
+   "Needs": [
+    [
+     "destinationIs",
+     "?p",
+     "?d"
+    ]
+   ],
+   "Adds": [
+    [
+     "fareQuoted",
+     "?p",
+     "?fare"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [],
+   "Basis": "The fare is on a card of the taxi service.",
+   "Right": "MM-Send \"?p\"",
+   "Id": "QuoteTheFare",
+   "Words": "quote the fare of the ride",
+   "Realises": "AskingTheFare"
+  },
+  {
+   "Name": "ConfirmTheFare",
+   "Action": "MM-Send",
+   "Performer": "Passenger",
+   "Parameters": [
+    "?p",
+    "?cav"
+   ],
+   "Needs": [
+    [
+     "fareQuoted",
+     "?p",
+     "?fare"
+    ]
+   ],
+   "Adds": [
+    [
+     "fareConfirmed",
+     "?p"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "the passenger does not agree: the ride is cancelled (CancellingTheRide)"
+   ],
+   "Basis": "No ride starts before the fare is confirmed.",
+   "Right": "MM-Send \"?cav\"",
+   "Id": "ConfirmTheFare",
+   "Words": "confirm the fare",
+   "Realises": "ConfirmingTheFare"
+  },
+  {
+   "Name": "ComeToThePassenger",
+   "Action": "MM-Move",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?place"
+   ],
+   "Needs": [
+    [
+     "called",
+     "?p",
+     "?cav"
+    ],
+    [
+     "fareConfirmed",
+     "?p"
+    ],
+    [
+     "at",
+     "?p",
+     "?place"
+    ]
+   ],
+   "Adds": [
+    [
+     "at",
+     "?cav",
+     "?place"
+    ],
+    [
+     "stopped",
+     "?cav"
+    ]
+   ],
+   "Removes": [
+    [
+     "free",
+     "?cav"
+    ]
+   ],
+   "Fails": [
+    "an obstacle on the way",
+    "no Right to be at the place"
+   ],
+   "Basis": "The CAV is the Process that moves the Vehicle Item.",
+   "Right": "MM-Move \"?cav\"",
+   "Id": "ComeToThePassenger",
+   "Words": "bring the taxi to the passenger",
+   "Realises": "ComingToThePassenger"
+  },
+  {
+   "Name": "GiveTheRightForTheRide",
+   "Action": "MM-Send",
+   "Performer": "TaxiOperator",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?place"
+   ],
+   "Needs": [
+    [
+     "fareConfirmed",
+     "?p"
+    ],
+    [
+     "at",
+     "?cav",
+     "?place"
+    ],
+    [
+     "at",
+     "?p",
+     "?place"
+    ]
+   ],
+   "Adds": [
+    [
+     "rightForRide",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [],
+   "Basis": "Rule 2: a Process asked by another that holds the Right is granted it; here the Right is for the ride.",
+   "Right": "MM-Send \"?p\"",
+   "Id": "GiveTheRightForTheRide",
+   "Words": "give the passenger the Right for the ride",
+   "Realises": "GivingTheRightForTheRide"
+  },
+  {
+   "Name": "OpenTheTaxiDoor",
+   "Action": "Property Change",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav"
+   ],
+   "Needs": [
+    [
+     "rightForRide",
+     "?p",
+     "?cav"
+    ],
+    [
+     "stopped",
+     "?cav"
+    ]
+   ],
+   "Adds": [
+    [
+     "doorOpen",
+     "?cav"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "no Right for the ride"
+   ],
+   "Basis": "The CAV opens the door with a Property Change; the passenger does not.",
+   "Right": "Property Change \"?cav\"",
+   "Id": "OpenTheTaxiDoor",
+   "Words": "open the door of the taxi",
+   "Realises": "OpeningTheDoor"
+  },
+  {
+   "Name": "GetIn",
+   "Action": "MM-Animate",
+   "Performer": "Passenger",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?place"
+   ],
+   "Needs": [
+    [
+     "doorOpen",
+     "?cav"
+    ],
+    [
+     "at",
+     "?p",
+     "?place"
+    ],
+    [
+     "at",
+     "?cav",
+     "?place"
+    ]
+   ],
+   "Adds": [
+    [
+     "aboard",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Removes": [
+    [
+     "at",
+     "?p",
+     "?place"
+    ]
+   ],
+   "Fails": [
+    "no Right to be in the taxi"
+   ],
+   "Basis": "The passenger takes the seat and fastens the seat belt (TakingTheSeat, FasteningTheSeatBelt).",
+   "Right": "MM-Animate \"?cav\"",
+   "Id": "GetIn",
+   "Words": "get in the taxi",
+   "Realises": "GettingIn"
+  },
+  {
+   "Name": "CloseTheTaxiDoor",
+   "Action": "Property Change",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav"
+   ],
+   "Needs": [
+    [
+     "doorOpen",
+     "?cav"
+    ],
+    [
+     "aboard",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "doorOpen",
+     "?cav"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "The ride does not start with a door open.",
+   "Right": "Property Change \"?cav\"",
+   "Id": "CloseTheTaxiDoor",
+   "Words": "close the door of the taxi",
+   "Realises": "ClosingTheDoor"
+  },
+  {
+   "Name": "ChooseTheRoute",
+   "Action": "MM-Send",
+   "Performer": "HCIAUser",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?d"
+   ],
+   "Needs": [
+    [
+     "destinationIs",
+     "?p",
+     "?d"
+    ],
+    [
+     "aboard",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Adds": [
+    [
+     "route",
+     "?cav",
+     "?d"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "no route to the destination"
+   ],
+   "Basis": "Chosen by the A-User of the CAV, or selected by the passenger (SelectingARoute).",
+   "Right": "MM-Send \"?p\"",
+   "Id": "ChooseTheRoute",
+   "Words": "choose the route to the destination",
+   "Realises": "ChoosingARoute"
+  },
+  {
+   "Name": "SetOff",
+   "Action": "MM-Move",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?d"
+   ],
+   "Needs": [
+    [
+     "aboard",
+     "?p",
+     "?cav"
+    ],
+    [
+     "route",
+     "?cav",
+     "?d"
+    ],
+    [
+     "stopped",
+     "?cav"
+    ],
+    [
+     "not",
+     [
+      "doorOpen",
+      "?cav"
+     ]
+    ]
+   ],
+   "Adds": [
+    [
+     "moving",
+     "?cav"
+    ]
+   ],
+   "Removes": [
+    [
+     "stopped",
+     "?cav"
+    ]
+   ],
+   "Fails": [
+    "a door is open",
+    "the road is blocked"
+   ],
+   "Basis": "The CAV moves the Vehicle Item along the route.",
+   "Right": "MM-Move \"?cav\"",
+   "Id": "SetOff",
+   "Words": "set off",
+   "Realises": "SettingOff"
+  },
+  {
+   "Name": "StopAtTheLight",
+   "Action": "MM-Move",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?l"
+   ],
+   "Needs": [
+    [
+     "moving",
+     "?cav"
+    ],
+    [
+     "redLight",
+     "?l"
+    ]
+   ],
+   "Adds": [
+    [
+     "stopped",
+     "?cav"
+    ]
+   ],
+   "Removes": [
+    [
+     "moving",
+     "?cav"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "The stop line is where the car stops; the traffic light is a Signal of the road.",
+   "Right": "MM-Move \"?cav\"",
+   "Id": "StopAtTheLight",
+   "Words": "stop at a red light, at the stop line",
+   "Realises": "StoppingAtALight"
+  },
+  {
+   "Name": "GoOnAtGreen",
+   "Action": "MM-Move",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?l"
+   ],
+   "Needs": [
+    [
+     "stopped",
+     "?cav"
+    ],
+    [
+     "greenLight",
+     "?l"
+    ],
+    [
+     "aboard",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Adds": [
+    [
+     "moving",
+     "?cav"
+    ]
+   ],
+   "Removes": [
+    [
+     "stopped",
+     "?cav"
+    ]
+   ],
+   "Fails": [
+    "something in the way"
+   ],
+   "Basis": "It does not go before the light is green.",
+   "Right": "MM-Move \"?cav\"",
+   "Id": "GoOnAtGreen",
+   "Words": "go on when the light is green",
+   "Realises": "GoingOnAtGreen"
+  },
+  {
+   "Name": "ArriveAtTheDestination",
+   "Action": "MM-Move",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?d"
+   ],
+   "Needs": [
+    [
+     "moving",
+     "?cav"
+    ],
+    [
+     "nearDestination",
+     "?cav",
+     "?d"
+    ]
+   ],
+   "Adds": [
+    [
+     "at",
+     "?cav",
+     "?d"
+    ],
+    [
+     "stopped",
+     "?cav"
+    ]
+   ],
+   "Removes": [
+    [
+     "moving",
+     "?cav"
+    ]
+   ],
+   "Fails": [
+    "the kerb side is not free"
+   ],
+   "Basis": "It stops on the kerb side; the A-User says that the ride has arrived (AnnouncingTheArrival).",
+   "Right": "MM-Move \"?cav\"",
+   "Id": "ArriveAtTheDestination",
+   "Words": "arrive at the destination and stop",
+   "Realises": "Arriving"
+  },
+  {
+   "Name": "OpenTheDoorAtTheDestination",
+   "Action": "Property Change",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?d"
+   ],
+   "Needs": [
+    [
+     "at",
+     "?cav",
+     "?d"
+    ],
+    [
+     "stopped",
+     "?cav"
+    ],
+    [
+     "rightForRide",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Adds": [
+    [
+     "doorOpen",
+     "?cav"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [],
+   "Basis": "The Right for the ride is still held: it is taken back after the passenger is out.",
+   "Right": "Property Change \"?cav\"",
+   "Id": "OpenTheDoorAtTheDestination",
+   "Words": "open the door at the destination",
+   "Realises": "OpeningTheDoor"
+  },
+  {
+   "Name": "GetOut",
+   "Action": "MM-Animate",
+   "Performer": "Passenger",
+   "Parameters": [
+    "?p",
+    "?cav",
+    "?d"
+   ],
+   "Needs": [
+    [
+     "aboard",
+     "?p",
+     "?cav"
+    ],
+    [
+     "doorOpen",
+     "?cav"
+    ],
+    [
+     "at",
+     "?cav",
+     "?d"
+    ]
+   ],
+   "Adds": [
+    [
+     "at",
+     "?p",
+     "?d"
+    ]
+   ],
+   "Removes": [
+    [
+     "aboard",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "The passenger leaves the taxi.",
+   "Right": "MM-Animate \"?cav\"",
+   "Id": "GetOut",
+   "Words": "get out of the taxi",
+   "Realises": "GettingOut"
+  },
+  {
+   "Name": "TakeTheRightBack",
+   "Action": "MM-Send",
+   "Performer": "TaxiOperator",
+   "Parameters": [
+    "?p",
+    "?cav"
+   ],
+   "Needs": [
+    [
+     "rightForRide",
+     "?p",
+     "?cav"
+    ],
+    [
+     "not",
+     [
+      "aboard",
+      "?p",
+      "?cav"
+     ]
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "rightForRide",
+     "?p",
+     "?cav"
+    ]
+   ],
+   "Fails": [],
+   "Basis": "After the passenger is out.",
+   "Right": "MM-Send \"?p\"",
+   "Id": "TakeTheRightBack",
+   "Words": "take the Right for the ride back",
+   "Realises": "TakingTheRightBack"
+  },
+  {
+   "Name": "ReturnToTheBay",
+   "Action": "MM-Move",
+   "Performer": "CAVProcess",
+   "Parameters": [
+    "?p",
+    "?cav"
+   ],
+   "Needs": [
+    [
+     "not",
+     [
+      "aboard",
+      "?p",
+      "?cav"
+     ]
+    ],
+    [
+     "not",
+     [
+      "rightForRide",
+      "?p",
+      "?cav"
+     ]
+    ]
+   ],
+   "Adds": [
+    [
+     "free",
+     "?cav"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [],
+   "Basis": "The taxi is free again at a bay.",
+   "Right": "MM-Move \"?cav\"",
+   "Id": "ReturnToTheBay",
+   "Words": "return to a bay of the rank and be free",
+   "Realises": "ReturningToTheBay"
+  }
  ]
 }

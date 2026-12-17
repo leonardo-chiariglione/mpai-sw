@@ -150,6 +150,51 @@
    "Id": "TakingLeave",
    "Kind": "Activity",
    "Words": "taking leave"
+  },
+  {
+   "Id": "WalkTo",
+   "Kind": "Action",
+   "Words": "walk to a place"
+  },
+  {
+   "Id": "OpenADoor",
+   "Kind": "Action",
+   "Words": "open a door"
+  },
+  {
+   "Id": "CloseADoor",
+   "Kind": "Action",
+   "Words": "close a door"
+  },
+  {
+   "Id": "RingTheBell",
+   "Kind": "Action",
+   "Words": "ring the bell of a home"
+  },
+  {
+   "Id": "AskWhoItIs",
+   "Kind": "Action",
+   "Words": "ask who is at the door"
+  },
+  {
+   "Id": "GreetAVisitor",
+   "Kind": "Action",
+   "Words": "greet a visitor"
+  },
+  {
+   "Id": "SayWhoIAm",
+   "Kind": "Action",
+   "Words": "say who one is"
+  },
+  {
+   "Id": "InterpretTheAnswer",
+   "Kind": "Action",
+   "Words": "understand what was answered"
+  },
+  {
+   "Id": "TellTheResident",
+   "Kind": "Action",
+   "Words": "tell the resident who is at the door"
   }
  ],
  "Relations": [
@@ -218,6 +263,12 @@
    "Subject": "Role",
    "Object": "Activity",
    "Said": "{s} should refrain from {o}"
+  },
+  {
+   "Id": "realises",
+   "Subject": "Action",
+   "Object": "Activity",
+   "Said": "{s} carries out {o}"
   }
  ],
  "Statements": [
@@ -430,6 +481,533 @@
    "Guest",
    "shouldDo",
    "TakingLeave"
+  ],
+  [
+   "WalkTo",
+   "realises",
+   "GoingToTheDoor"
+  ],
+  [
+   "OpenADoor",
+   "realises",
+   "OpeningTheDoor"
+  ],
+  [
+   "CloseADoor",
+   "realises",
+   "ClosingTheDoor"
+  ],
+  [
+   "RingTheBell",
+   "realises",
+   "Ringing"
+  ],
+  [
+   "GreetAVisitor",
+   "realises",
+   "Greeting"
   ]
+ ],
+ "PlanKind": "search: the A-User looks for the shortest list of Actions that takes the State to its Goal (the door, the bell, the visitor)",
+ "Facts": [
+  {
+   "Id": "at",
+   "Words": 2,
+   "Said": "{0} is at {1}"
+  },
+  {
+   "Id": "connects",
+   "Words": 3,
+   "Said": "{0} connects {1} with {2}"
+  },
+  {
+   "Id": "open",
+   "Words": 1,
+   "Said": "{0} is open"
+  },
+  {
+   "Id": "mayBeAt",
+   "Words": 2,
+   "Said": "{0} may be at {1}"
+  },
+  {
+   "Id": "mayChange",
+   "Words": 2,
+   "Said": "{0} may change {1}"
+  },
+  {
+   "Id": "reaches",
+   "Words": 2,
+   "Said": "{0} can reach {1}"
+  },
+  {
+   "Id": "bellAt",
+   "Words": 2,
+   "Said": "the bell of {0} is at {1}"
+  },
+  {
+   "Id": "mayAdd",
+   "Words": 2,
+   "Said": "{0} may add at {1}"
+  },
+  {
+   "Id": "happened",
+   "Words": 2,
+   "Said": "{0} happened, done by {1}"
+  },
+  {
+   "Id": "hears",
+   "Words": 2,
+   "Said": "{0} can hear {1}"
+  },
+  {
+   "Id": "asked",
+   "Words": 2,
+   "Said": "{0} asked {1} who it is"
+  },
+  {
+   "Id": "said",
+   "Words": 2,
+   "Said": "{0} said who it is to {1}"
+  },
+  {
+   "Id": "greeted",
+   "Words": 2,
+   "Said": "{0} greeted {1}"
+  },
+  {
+   "Id": "knows",
+   "Words": 3,
+   "Said": "{0} knows that {1} is {2}"
+  },
+  {
+   "Id": "hasAnswerOf",
+   "Words": 2,
+   "Said": "{0} has an answer of {1}"
+  },
+  {
+   "Id": "serves",
+   "Words": 2,
+   "Said": "{0} serves {1}"
+  }
+ ],
+ "Actions": [
+  {
+   "Name": "walk",
+   "Action": "MM-Animate",
+   "Performer": "?a",
+   "Parameters": [
+    "?from",
+    "?to"
+   ],
+   "Needs": [
+    [
+     "at",
+     "?a",
+     "?from"
+    ],
+    [
+     "connects",
+     "?d",
+     "?from",
+     "?to"
+    ],
+    [
+     "open",
+     "?d"
+    ],
+    [
+     "mayBeAt",
+     "?a",
+     "?to"
+    ]
+   ],
+   "Adds": [
+    [
+     "at",
+     "?a",
+     "?to"
+    ]
+   ],
+   "Removes": [
+    [
+     "at",
+     "?a",
+     "?from"
+    ]
+   ],
+   "Fails": [
+    "InsRights: no Right to be at the destination",
+    "a closed door is on the way"
+   ],
+   "Basis": "MMM V3.0 definition; Rights and doors as the reference software enforces them",
+   "Right": "MM-Animate \"?to\"",
+   "WDL": [
+    "perform (MMM-PAT-V2.2) MM-Animate At \"?to\""
+   ],
+   "Id": "WalkTo",
+   "Words": "walk to a place",
+   "Realises": "GoingToTheDoor"
+  },
+  {
+   "Name": "open",
+   "Action": "Property Change",
+   "Performer": "?a",
+   "Parameters": [
+    "?d",
+    "?l"
+   ],
+   "Needs": [
+    [
+     "at",
+     "?a",
+     "?l"
+    ],
+    [
+     "reaches",
+     "?l",
+     "?d"
+    ],
+    [
+     "mayChange",
+     "?a",
+     "?d"
+    ],
+    [
+     "not",
+     [
+      "open",
+      "?d"
+     ]
+    ]
+   ],
+   "Adds": [
+    [
+     "open",
+     "?d"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "LocOOR: farther than 2.5 m from the door",
+    "InsRights"
+   ],
+   "Basis": "Item Property OpenState; reference software",
+   "Right": "Property Change \"?d\"",
+   "WDL": [
+    "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Open\""
+   ],
+   "Id": "OpenADoor",
+   "Words": "open a door",
+   "Realises": "OpeningTheDoor"
+  },
+  {
+   "Name": "close",
+   "Action": "Property Change",
+   "Performer": "?a",
+   "Parameters": [
+    "?d",
+    "?l"
+   ],
+   "Needs": [
+    [
+     "at",
+     "?a",
+     "?l"
+    ],
+    [
+     "reaches",
+     "?l",
+     "?d"
+    ],
+    [
+     "mayChange",
+     "?a",
+     "?d"
+    ],
+    [
+     "open",
+     "?d"
+    ]
+   ],
+   "Adds": [],
+   "Removes": [
+    [
+     "open",
+     "?d"
+    ]
+   ],
+   "Fails": [
+    "LocOOR",
+    "InsRights"
+   ],
+   "Basis": "as open",
+   "Right": "Property Change \"?d\"",
+   "WDL": [
+    "perform (MMM-PAT-V2.2) Property Change Nil \"?d\" With \"OpenState=Closed\""
+   ],
+   "Id": "CloseADoor",
+   "Words": "close a door",
+   "Realises": "ClosingTheDoor"
+  },
+  {
+   "Name": "ring",
+   "Action": "MM-Add",
+   "Performer": "?a",
+   "Parameters": [
+    "?l",
+    "?home"
+   ],
+   "Needs": [
+    [
+     "at",
+     "?a",
+     "?l"
+    ],
+    [
+     "bellAt",
+     "?l",
+     "?home"
+    ],
+    [
+     "mayAdd",
+     "?a",
+     "?home"
+    ]
+   ],
+   "Adds": [
+    [
+     "happened",
+     "bell",
+     "?a"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "InsRights"
+   ],
+   "Basis": "reference software: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
+   "Right": "MM-Add \"?home\"",
+   "WDL": [
+    "perform (MMM-PAT-V2.2) MM-Add Nil \"Bell\" At \"?home\""
+   ],
+   "Id": "RingTheBell",
+   "Words": "ring the bell of a home",
+   "Realises": "Ringing"
+  },
+  {
+   "Name": "ask-identity",
+   "Action": "MM-Add",
+   "Performer": "?a",
+   "Parameters": [
+    "?l",
+    "?o"
+   ],
+   "Needs": [
+    [
+     "at",
+     "?a",
+     "?l"
+    ],
+    [
+     "mayAdd",
+     "?a",
+     "?l"
+    ],
+    [
+     "hears",
+     "?o",
+     "?a"
+    ]
+   ],
+   "Adds": [
+    [
+     "asked",
+     "?o",
+     "?a"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "InsRights",
+    "nobody hears"
+   ],
+   "Basis": "speech as the reference software does it: MM-Add of an Audio Object; perceptible, as no Perceptibility State is set",
+   "Right": "MM-Send \"?l\"",
+   "WDL": [
+    "perform (MMM-PAT-V2.2) MM-Send Nil \"Who are you?\" To \"?l\""
+   ],
+   "Id": "AskWhoItIs",
+   "Words": "ask who is at the door"
+  },
+  {
+   "Name": "greet",
+   "Action": "MM-Add",
+   "Performer": "?a",
+   "Parameters": [
+    "?l",
+    "?o"
+   ],
+   "Needs": [
+    [
+     "at",
+     "?a",
+     "?l"
+    ],
+    [
+     "mayAdd",
+     "?a",
+     "?l"
+    ],
+    [
+     "hears",
+     "?o",
+     "?a"
+    ]
+   ],
+   "Adds": [
+    [
+     "greeted",
+     "?a",
+     "?o"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "InsRights",
+    "nobody hears"
+   ],
+   "Basis": "a greeting said to somebody who hears it (speech as for ask-identity); the words are those the order gave (?words)",
+   "Right": "MM-Send \"?l\"",
+   "WDL": [
+    "perform (MMM-PAT-V2.2) MM-Send Nil \"?words\" To \"?l\""
+   ],
+   "Id": "GreetAVisitor",
+   "Words": "greet a visitor",
+   "Realises": "Greeting"
+  },
+  {
+   "Name": "say-identity",
+   "Action": "MM-Add",
+   "Performer": "?a",
+   "Parameters": [
+    "?l",
+    "?o"
+   ],
+   "Needs": [
+    [
+     "at",
+     "?a",
+     "?l"
+    ],
+    [
+     "mayAdd",
+     "?a",
+     "?l"
+    ],
+    [
+     "hears",
+     "?o",
+     "?a"
+    ]
+   ],
+   "Adds": [
+    [
+     "said",
+     "?a",
+     "?o"
+    ],
+    [
+     "knows",
+     "?o",
+     "identity",
+     "?a"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "InsRights",
+    "nobody hears"
+   ],
+   "Basis": "as ask-identity",
+   "Right": "MM-Send \"?l\"",
+   "WDL": [
+    "perform (MMM-PAT-V2.2) MM-Send Nil \"I am ?name.\" To \"?l\""
+   ],
+   "Id": "SayWhoIAm",
+   "Words": "say who one is"
+  },
+  {
+   "Name": "interpret",
+   "Action": "Interpret",
+   "Performer": "?a",
+   "Parameters": [
+    "?o"
+   ],
+   "Needs": [
+    [
+     "hasAnswerOf",
+     "?a",
+     "?o"
+    ]
+   ],
+   "Adds": [
+    [
+     "knows",
+     "?a",
+     "identity",
+     "?o"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "the element asked for is not found"
+   ],
+   "Basis": "InterpretPA V3.0; the reference software does not carry it out",
+   "WDL": [],
+   "Id": "InterpretTheAnswer",
+   "Words": "understand what was answered"
+  },
+  {
+   "Name": "tell",
+   "Action": "MM-Send",
+   "Performer": "?a",
+   "Parameters": [
+    "?h",
+    "?o"
+   ],
+   "Needs": [
+    [
+     "knows",
+     "?a",
+     "identity",
+     "?o"
+    ],
+    [
+     "serves",
+     "?a",
+     "?h"
+    ]
+   ],
+   "Adds": [
+    [
+     "knows",
+     "?h",
+     "identity",
+     "?o"
+    ]
+   ],
+   "Removes": [],
+   "Fails": [
+    "the receiving Process does not exist"
+   ],
+   "Basis": "MMM V3.0 definition",
+   "Right": "MM-Send \"?h\"",
+   "WDL": [
+    "perform (MMM-PAT-V2.2) MM-Send Nil \"The visitor says: {Answer}\" To \"?h\""
+   ],
+   "Id": "TellTheResident",
+   "Words": "tell the resident who is at the door"
+  }
  ]
 }

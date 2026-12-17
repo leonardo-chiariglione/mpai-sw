@@ -174,4 +174,35 @@ public class DomainAccessOntologyTests
         Assert.DoesNotContain(rig.Seen, s => s.DataType == "MMC-NUN-V2.5");
         Assert.Contains(rig.Seen, s => s.Aim == "1MMC-TRL-V2.5-I01" && s.Direction == "Output" && s.DataType == "MMC-TDO-V2.5" && s.Verdict == "valid");
     }
+
+    // WHAT AN ACTION NEEDS AND CHANGES (2026-12-17): the ontologies carry the Actions of their domain - the door of an apartment, the Secretary of a meeting, a taxi ride.
+    [Fact]
+    public void The_Actions_of_the_three_domains_are_read_with_what_they_need_and_change()
+    {
+        var index = Index();
+        Assert.True(index.ActionCount >= 50, index.ActionCount.ToString());
+        var raise = index.Terms.Single(t => t.Id == "RaiseHand");
+        var info = index.ActionOf(raise)!;
+        Assert.Equal("Secretary", info.Performer);
+        Assert.Contains("has a seat in the meeting", info.Needs);
+        Assert.Contains("has a hand up", info.Adds);
+        Assert.Contains("turn-taking", info.PlanKind);
+        var close = index.ActionOf(index.Terms.Single(t => t.Id == "AskToCloseTheMeeting"))!;
+        Assert.Contains("only the convener can close the meeting", close.Fails);
+        var open = index.ActionOf(index.Terms.Single(t => t.Id == "OpenTheTaxiDoor"))!;
+        Assert.Contains("Property Change", open.Right);
+        Assert.Contains("protocol", open.PlanKind);
+        Assert.Contains("search", index.ActionOf(index.Terms.Single(t => t.Id == "WalkTo"))!.PlanKind);
+    }
+
+    [Fact]
+    public void What_people_say_for_an_Activity_leads_to_the_Action_that_carries_it_out()
+    {
+        var index = Index();
+        var hit = Assert.Single(index.Find("mute me"), h => h.Term.Id == "Muting");
+        var meaning = index.Meaning(hit.Term);
+        Assert.Contains("It is carried out by the Action", meaning);
+        Assert.Contains("switch off the microphone of a participant", meaning);
+        Assert.Contains("it needs that", meaning);
+    }
 }
