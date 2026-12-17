@@ -203,7 +203,7 @@ public static class AufResponse
 // Final Response Demultiplexing, Animation Object Generation, Text-To-Speech (the synthesiser given), Entity Face Description, Entity Body Description, and the multiplexing of the Portable Avatar.
 public sealed class AufAim : PgmAim
 {
-    private readonly string _request, _model, _speechModel, _final, _state, _avatar, _response, _actions, _avatarIdPort, _actionIn, _actionIn3;
+    private readonly string _request, _model, _speechModel, _final, _state, _avatar, _response, _actions, _avatarIdPort, _actionIn, _actionIn3, _nun1, _nun2;
     private readonly Dictionary<string, JsonObject> _plannedActions = [];   // the Actions given by Planning, by keyword: formed when A-User Control directs it to proceed
     private readonly PsdAim _psd; private readonly FrdAim _frd; private readonly BplAim _bpl; private readonly AogAim _aog; private readonly EfdAim _efd; private readonly EbdAim _ebd;
     private readonly ISpeechSynthesiser _voice;
@@ -224,7 +224,7 @@ public sealed class AufAim : PgmAim
     {
         (_psd, _frd, _bpl, _aog, _efd, _ebd, _voice, _avatarId) = (psd, frd, bpl, aog, efd, ebd, voice, avatarId);
         _request = In(Auc.Auf); _model = In("OSD-B3O-V1.5"); _speechModel = In("AIP-MLO-V1.0"); _final = In("PGM-FRS-V1.0"); _state = In("MMC-EST-V2.5"); _avatarIdPort = In("OSD-IID-V1.5"); _actionIn = In("MMM-ACT-V2.2"); _actionIn3 = In("MMM-ACT-V3.0");
-        In("MMC-NUN-V2.5", 1); In("MMC-NUN-V2.5", 2);   // what Translation and Planning did not understand (the H-User is told in the Portable Avatar; nothing is received yet)
+        _nun1 = In("MMC-NUN-V2.5", 1); _nun2 = In("MMC-NUN-V2.5", 2);   // what Translation and Planning did not understand: the H-User is told its Reason in the Portable Avatar
         _avatar = Out("PAF-PAV-V1.6"); _response = Out(Auc.Auf); _actions = Out("MMM-PAT-V2.2");
     }
 
@@ -235,6 +235,9 @@ public sealed class AufAim : PgmAim
     {
         if (Read(message, _request) is { } rq && Auc.IsRequest(rq)) _pendingRequest = rq;
         if (Read(message, _final) is { } fr) _pendingFinal = fr;
+        // WHAT TRANSLATION OR PLANNING DID NOT UNDERSTAND (2026-12-17): its Reason is said to the H-User, as the words of the dialogue are (under the Request A-User Control gave last).
+        foreach (var nunKey in new[] { _nun1, _nun2 })
+            if (Read(message, nunKey) is { } notUnderstood && (string?)notUnderstood["Reason"] is { Length: > 0 } reason) _pendingFinal = Auc.Words(Session.Of(notUnderstood), reason);
         if (Read(message, _model) is { } m) _avatarModel = m;
         if (Read(message, _speechModel) is { } sm) _speechModelObject = sm;
         if (Read(message, _state) is { } st) _aUserState = st;

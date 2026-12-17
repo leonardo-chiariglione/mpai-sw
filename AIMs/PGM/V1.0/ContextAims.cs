@@ -298,7 +298,29 @@ public sealed class DacAim : PgmAim
         _stateIn = In("MMC-STT-V2.5"); _geometryIn = In("OSD-LOC-V1.5"); _knowledgeIn = In("MMC-DKN-V2.5");
         // The switchboard to the services of the domain: the requests of the dialogue AIMs (Translation, Planning, State Generation, Read-back & Acceptance, Execution, ports 1-5) and the
         // Ontology (port 6), one of the services; nothing is sent through them yet.
-        for (var n = 1; n <= 6; n++) { In("MMC-ONQ-V2.5", n); Out("MMC-ONQ-V2.5", n); }
+        for (var n = 1; n <= 6; n++) { _onqIn[n] = In("MMC-ONQ-V2.5", n); _onqOut[n] = Out("MMC-ONQ-V2.5", n); }
+    }
+
+    // THE ONTOLOGIES (2026-12-17): where Domain Access looks for what the dialogue AIMs ask about (the Ontology Query of MMC V2.5): in all the ontologies it is given, not in one.
+    public const string OntologiesSetting = "Domain.Ontologies";
+    public OntologyIndex Ontologies { get; set; } = OntologyIndex.Empty;
+    private readonly string[] _onqIn = new string[7], _onqOut = new string[7];
+
+    // The Response to an Ontology Query Request: what the ontologies hold about the words of the Query (Found says whether they hold anything), each term as its identifier in the ontology and
+    // what it means there. When no ontology could be read the Response says so (DescrMetadata): an answer of "not found" is never given for a source that was not there.
+    private JsonObject OntologyResponse(JsonObject rq)
+    {
+        var r = new JsonObject { ["Header"] = "MMC-ONQ-V2.5", ["Mode"] = "RS" };
+        Session.Of(rq).Stamp(r);
+        r["OntologyQueryID"] = NewId("onq"); r["OntologyQueryTime"] = Time(); r["RequestID"] = (string?)rq["OntologyQueryID"] ?? "";
+        r["Part"] = (string?)rq["Part"] ?? "ItemsAndSpace";
+        var hits = Ontologies.Find((string?)rq["Query"] ?? "");
+        r["Found"] = hits.Count > 0;
+        r["Entries"] = new JsonArray(hits.Select(h => (JsonNode)new JsonObject { ["Term"] = h.Term.Iri, ["Meaning"] = Ontologies.Meaning(h.Term) }).ToArray());
+        if (Ontologies.Terms.Count == 0) r["DescrMetadata"] = "No ontology could be read" + (Ontologies.Unreadable.Count > 0 ? ": " + string.Join("; ", Ontologies.Unreadable) : ".");
+        else if (Ontologies.Unreadable.Count > 0) r["DescrMetadata"] = "Not read: " + string.Join("; ", Ontologies.Unreadable);
+        if (r["DescrMetadata"] is JsonValue d && ((string)d!).Length > 2048) r["DescrMetadata"] = ((string)d!)[..2048];
+        return r;
     }
 
     public override Task<Message> ProcessAsync(Message message)
@@ -311,7 +333,7 @@ public sealed class DacAim : PgmAim
         if (Read(message, _query) is { } q && (string?)q["Mode"] == Auc.Request)
         {
             var a = Mpai.Pgm.Knowledge.Answer("PGM-KDA-V1.0", q);
-            if ((string?)q["Kind"] == "semantic_grounding" && Knowledge is not null) Ground(a, (string?)q["Question"] ?? "");
+            if ((string?)q["Kind"] == "semantic_grounding" && (Knowledge is not null || Ontologies.Terms.Count > 0)) Ground(a, (string?)q["Question"] ?? "");
             outputs.Add((_answer, a));
         }
         if (Read(message, _auc) is { } rq && Auc.IsRequest(rq))
@@ -330,6 +352,9 @@ public sealed class DacAim : PgmAim
             if (State?.DeepClone() is JsonObject state) { Session.Of(d).Stamp(state); r["State"] = state; }
             outputs.Add((_domainOut, r));
         }
+        // the dialogue AIMs (Translation 1, Planning 2, State Generation 3, Read-back & Acceptance 4, Execution 5) ask what the ontologies hold; each is answered on its own Port
+        for (var n = 1; n <= 5; n++)
+            if (Read(message, _onqIn[n]) is { } oq && (string?)oq["Mode"] == "RQ") outputs.Add((_onqOut[n], OntologyResponse(oq)));
         return Done(Give(message, outputs));
     }
 
@@ -339,7 +364,7 @@ public sealed class DacAim : PgmAim
     private void Ground(JsonObject answer, string question)
     {
         var said = Spaced(question);
-        var items = (Knowledge!["Items"] as JsonArray ?? []).OfType<JsonObject>().Where(i => (string?)i["Reference"] is { Length: > 0 }).ToList();
+        var items = ((Knowledge?["Items"] as JsonArray) ?? []).OfType<JsonObject>().Where(i => (string?)i["Reference"] is { Length: > 0 }).ToList();
         string? NamedBy(JsonObject i) => new[] { (string?)i["Name"] }.Concat((i["Synonyms"] as JsonArray ?? []).Select(s => (string?)s))
             .Where(w => w is { Length: > 0 }).OrderByDescending(w => w!.Length).FirstOrDefault(w => Spaced(w!).Trim().Length > 0 && said.Contains(Spaced(w!)));
         var ordered = items.Select(i => (Item: i, Named: NamedBy(i))).OrderBy(x => x.Named is null).ToList();
@@ -353,8 +378,19 @@ public sealed class DacAim : PgmAim
             if (named is not null) relations.Add(new JsonObject { ["Subject"] = reference, ["Predicate"] = NamedAs, ["Object"] = named });
             if ((string?)i["Text"] is { Length: > 0 } t) text.Add($"{reference}: {t}");
         }
+        // What the ontologies hold of the words of the Question (any of them, not that of the App): the term, its kind, its label and the words by which it was named.
+        var sources = new List<string>();
+        if (Knowledge is not null) sources.Add((string?)Knowledge["DomainKnowledgeID"] ?? "Domain Knowledge");
+        foreach (var hit in Ontologies.Find(question))
+        {
+            relations.Add(new JsonObject { ["Subject"] = hit.Term.Iri, ["Predicate"] = RdfType, ["Object"] = hit.Term.KindIri });
+            relations.Add(new JsonObject { ["Subject"] = hit.Term.Iri, ["Predicate"] = RdfsLabel, ["Object"] = hit.Term.Words });
+            relations.Add(new JsonObject { ["Subject"] = hit.Term.Iri, ["Predicate"] = NamedAs, ["Object"] = hit.Named });
+            text.Add($"{hit.Term.Iri}: {Ontologies.Meaning(hit.Term)}");
+            if (!sources.Contains(hit.Term.Ontology + " ontology")) sources.Add(hit.Term.Ontology + " ontology");
+        }
         answer["Answer"] = new JsonObject { ["Relations"] = relations, ["Text"] = string.Join("\n", text) };
-        answer["SourcesUsed"] = new JsonArray((string?)Knowledge["DomainKnowledgeID"] ?? "Domain Knowledge");
+        answer["SourcesUsed"] = new JsonArray(sources.Select(s => (JsonNode)s).ToArray());
         answer["Outcome"] = relations.Count > 0 ? "answered" : "not_answered";
     }
 

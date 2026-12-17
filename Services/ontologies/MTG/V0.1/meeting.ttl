@@ -12,7 +12,7 @@ mtg:Role a owl:Class ; rdfs:label "Role"@en .
 mtg:Activity a owl:Class ; rdfs:label "Activity"@en .
 mtg:MPAIBuilding a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the MPAI building"@en .
 mtg:MeetingsWing a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the Meetings wing of the MPAI building"@en .
-mtg:MeetingRoom a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the meeting room"@en .
+mtg:MeetingRoom a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Place ; rdfs:label "in the meeting room"@en ; skos:altLabel "the MMM room"@en ; skos:altLabel "the MMM meeting room"@en ; skos:altLabel "the meeting room"@en .
 mtg:Meeting a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "the meeting"@en .
 mtg:Invitation a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "an invitation"@en .
 mtg:Seat a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:Thing ; rdfs:label "a seat"@en .

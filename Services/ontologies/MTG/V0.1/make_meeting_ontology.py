@@ -82,6 +82,11 @@ STATEMENTS = [
     ('Guest', 'shouldDo', 'WaitingForTheStart'), ('Secretary', 'shouldDo', 'KeepingMinutes'), ('Secretary', 'shouldNotDo', 'ClosingTheMeeting'),
 ]
 
+# ---- other words for a Place or a Thing (the names people use for it; the MMM Meeting App's room is also "the MMM room")
+SYNONYMS = {
+    'MeetingRoom': ['the MMM room', 'the MMM meeting room', 'the meeting room'],
+}
+
 # ---- what people say for an Activity (the phrases of the Secretary today, and the ways they are said: "mike", "mic")
 SAYINGS = {
     'RaisingTheHand': ['raise my hand', 'put up my hand'],
@@ -109,7 +114,7 @@ def write():
            '    rdfs:comment "A draft: not published, not part of a standard. The context ontology of a meeting, given to the A-User that is its Secretary."@en .', '']
     out += ['mtg:%s a owl:Class ; rdfs:label "%s"@en .' % (k, k) for k in KINDS]
     for i, p, w in TERMS:
-        say = ''.join(' ; skos:altLabel %s' % q(s) for s in SAYINGS.get(i, []))
+        say = ''.join(' ; skos:altLabel %s' % q(s) for s in SAYINGS.get(i, []) + SYNONYMS.get(i, []))
         out.append('mtg:%s a owl:Class, owl:NamedIndividual ; rdfs:subClassOf mtg:%s ; rdfs:label %s%s .' % (i, p, q(w), say))
     out += ['', 'mtg:partOf a owl:ObjectProperty ; rdfs:label "part of"@en .']
     out += ['mtg:%s a owl:ObjectProperty ; rdfs:domain mtg:%s ; rdfs:range mtg:%s ; rdfs:label %s .' % (r, d, g, q(t.format(s='X', o='Y'))) for r, d, g, t in RELATIONS]
@@ -127,6 +132,7 @@ def write():
         if r == 'partOf': assert kind(s) == kind(o) == 'Place', (s, r, o)
         else: assert (kind(s), kind(o)) == known[r], (s, r, o)
     for i in SAYINGS: assert kind(i) == 'Activity', i
+    for i in SYNONYMS: assert kind(i) in ('Place', 'Thing'), i
 
     graph = rdflib.Graph().parse(data=text, format='turtle')
     put = lambda name, what: open(os.path.join(HERE, name), 'w', encoding='utf-8', newline='\n').write(what)
@@ -134,7 +140,7 @@ def write():
     put('meeting.owl', graph.serialize(format='pretty-xml'))
     put('meeting.vocabulary.json', json.dumps({
         'Ontology': BASE,
-        'Terms': [{'Id': i, 'Kind': kind(i), 'Words': w, 'Sayings': SAYINGS.get(i, [])} for i, _, w in TERMS],
+        'Terms': [{'Id': i, 'Kind': kind(i), 'Words': w, 'Sayings': SAYINGS.get(i, []) + SYNONYMS.get(i, [])} for i, _, w in TERMS],
         'Relations': [{'Id': r, 'Subject': d, 'Object': g, 'Said': t} for r, d, g, t in RELATIONS],
         'Statements': [list(s) for s in STATEMENTS]}, indent=1) + '\n')
     print(len(TERMS), 'terms,', len(RELATIONS), 'relations,', len(STATEMENTS), 'statements,', sum(len(v) for v in SAYINGS.values()), 'sayings,', len(graph), 'triples')

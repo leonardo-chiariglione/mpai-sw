@@ -38,9 +38,10 @@ internal sealed class AUserModule
         var settings = new JsonObject
         {
             ["1PGM-BKN-V1.0-I01"] = new JsonObject { [BknAim.PersonaSetting] = persona, [BknAim.LevelSetting] = "1" },
-            ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.KnowledgeSetting] = knowledgeFile },
+            ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.KnowledgeSetting] = knowledgeFile, [DacAim.OntologiesSetting] = Path.Combine(repo, "Services", "ontologies") },
             ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = persona, [AucAim.RightsSetting] = rightsFile, [AucAim.RulesSetting] = rulesFile, [AucAim.PlacesSetting] = string.Join(",", placeIds) },
-            ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = persona, [BknAim.PersonaSetting] = persona }
+            ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = persona, [BknAim.PersonaSetting] = persona },
+            ["1MMC-TRL-V2.5-I01"] = new JsonObject { [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1" }
         };
         // Orders go through Planning (translation, read-back, acceptance) only where the User Agent runs the accepted Workflow; the places and Items Prompt Creation lists come with them.
         if (plansOrders) settings["1PGM-BKN-V1.0-I01"]![BknAim.OrdersSetting] = BknAim.PlanOrders;

@@ -26,7 +26,10 @@ public sealed class UdaMmcProvider : IAimProvider
         var ports = AimPortReader.Load(_store, aimName);
         return aimName switch
         {
-            "1MMC-TRL-V2.5-I01" => new Mpai.Mmc.Trl.TranslationAim(aimName, ports, _model ?? OllamaModel.From(settings)),
+            "1MMC-TRL-V2.5-I01" => new Mpai.Mmc.Trl.TranslationAim(aimName, ports, _model ?? OllamaModel.From(settings))
+            {
+                AsksDomainAccess = settings.TryGetValue(Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting, out var asks) && asks == "1"
+            },
             "1MMC-PLN-V2.5-I01" => new Mpai.Mmc.Pln.PlanningAim(aimName, ports, System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root,
                 settings.TryGetValue(PlnAim.KnowledgeSetting, out var k) && k.Length > 0 ? k : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))),
             "1MMC-RBA-V2.5-I01" => new Mpai.Mmc.Rba.ReadbackAim(aimName, ports),

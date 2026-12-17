@@ -17,7 +17,11 @@
    "Id": "MeetingRoom",
    "Kind": "Place",
    "Words": "in the meeting room",
-   "Sayings": []
+   "Sayings": [
+    "the MMM room",
+    "the MMM meeting room",
+    "the meeting room"
+   ]
   },
   {
    "Id": "Meeting",

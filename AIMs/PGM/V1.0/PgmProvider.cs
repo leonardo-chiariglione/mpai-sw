@@ -64,7 +64,9 @@ public sealed class PgmProvider : IAimProvider
             {
                 // The Domain Knowledge of the App (a file; a relative path is of the repository)
                 Knowledge = settings.TryGetValue(DacAim.KnowledgeSetting, out var dk) && dk.Length > 0 && System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, dk) is var dkf && System.IO.File.Exists(dkf)
-                    ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(dkf)) as System.Text.Json.Nodes.JsonObject : null
+                    ? System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(dkf)) as System.Text.Json.Nodes.JsonObject : null,
+                // The ontologies it draws upon (a folder of vocabulary files; a relative path is of the repository)
+                Ontologies = settings.TryGetValue(DacAim.OntologiesSetting, out var dof) && dof.Length > 0 ? OntologyIndex.Load(System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root, dof)) : OntologyIndex.Empty
             },
             "1PGM-PLN-V1.0-I01" => new PlnAim(aimName, Ports(aimName), System.IO.Path.Combine(Mpai.Core.MpaiPaths.Root,
                 settings.TryGetValue(PlnAim.KnowledgeSetting, out var pk) && pk.Length > 0 ? pk : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))),
