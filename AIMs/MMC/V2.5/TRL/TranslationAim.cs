@@ -77,7 +77,7 @@ public sealed class TranslationAim : PgmAim
         if ((string?)chosen?["action"] is not { } picked || options.FirstOrDefault(o => o.Id == picked) is not { Id: not null } option) return null;
         var parameters = new JsonObject();
         foreach (var w in option.Wants)
-            if (CleanValue(w.Name, (string?)chosen![w.Name], option.Words) is { Length: > 0 } value) parameters[w.Name] = value;
+            if (CleanValue(w.Name, (string?)chosen![w.Name], option.Words, sentence) is { Length: > 0 } value) parameters[w.Name] = value;
         var session = Session.Of(tdo);
         var goal = new JsonObject { ["Header"] = "MMC-GOA-V2.5" };
         session.Stamp(goal);
@@ -99,7 +99,7 @@ public sealed class TranslationAim : PgmAim
 
     // What the model gave for a value, made what the Action can use. A value it fills in when the sentence gave none ("None", "N/A") is none; a number of hours is a number ("One" is 1); a title that only
     // repeats the words of the thing asked for ("MMM meeting" for "send an MMM meeting notice") is no title; "you" or "yourself" for the one who serves is me.
-    private static string? CleanValue(string name, string? value, string actionWords)
+    private static string? CleanValue(string name, string? value, string actionWords, string sentence)
     {
         var v = (value ?? "").Trim().Trim('"', '\'');
         if (v.Length == 0 || v.ToLowerInvariant() is "none" or "null" or "n/a" or "na" or "nil" or "-" or "unknown" or "not given" or "not specified") return null;
@@ -108,7 +108,10 @@ public sealed class TranslationAim : PgmAim
             case "hours":
                 if (double.TryParse(v.Split(' ')[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var h)) return h.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 return NumberWords.TryGetValue(v.Split(' ')[0], out var n) ? n.ToString(System.Globalization.CultureInfo.InvariantCulture) : null;
-            case "title":
+            case "title" or "message":
+                // words of the person: they are in the sentence; what the model made up to fill the place ("Some unspecified message") is not
+                if (!sentence.Contains(v, StringComparison.OrdinalIgnoreCase)) return null;
+                if (name == "message") return v;
                 var own = new HashSet<string>(System.Text.RegularExpressions.Regex.Split(actionWords.ToLowerInvariant(), @"\W+"));
                 return System.Text.RegularExpressions.Regex.Split(v.ToLowerInvariant(), @"\W+").Where(x => x.Length > 0).All(own.Contains) ? null : v;
             case "secretary":

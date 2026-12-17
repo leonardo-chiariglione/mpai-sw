@@ -40,6 +40,7 @@ internal sealed class AUserModule
             ["1PGM-BKN-V1.0-I01"] = new JsonObject { [BknAim.PersonaSetting] = persona, [BknAim.LevelSetting] = "1" },
             ["1PGM-DAC-V1.0-I01"] = new JsonObject { [DacAim.KnowledgeSetting] = knowledgeFile, [DacAim.OntologiesSetting] = Path.Combine(repo, "Services", "ontologies") },
             ["1PGM-AUC-V1.0-I01"] = new JsonObject { [AucAim.LevelSetting] = "1", [BknAim.PersonaSetting] = persona, [AucAim.RightsSetting] = rightsFile, [AucAim.RulesSetting] = rulesFile, [AucAim.PlacesSetting] = string.Join(",", placeIds) },
+            ["1PGM-EXE-V1.0-I01"] = new JsonObject { [ExeAim.ProcessesSetting] = Mpai.Mmm.Client.CreateMeetingProcess.ID },
             ["1PGM-AUF-V1.0-I01"] = new JsonObject { ["Avatar.Id"] = persona, [BknAim.PersonaSetting] = persona },
             ["1MMC-TRL-V2.5-I01"] = new JsonObject { [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1" }
         };

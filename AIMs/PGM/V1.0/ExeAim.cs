@@ -21,6 +21,10 @@ public sealed class ExeAim : PgmAim
     private readonly Queue<(string Kind, string Detail)> _steps = new();   // Kind "offer" for a wait, the Detail its name
     private Session _session;
     private string? _awaitingId, _waitingFor, _answer;   // _answer: the words of the last Event heard (what {Answer} stands for)
+    // THE PROCESSES OF THE M-INSTANCE an MM-Send may go To (2026-12-17, "CreateMeeting"): a Message to one of them is requested of the M-Instance as a Process Action; a Message to anybody
+    // else - a place, a person - is words, formed into speech. (Setting Exe.Processes.)
+    public const string ProcessesSetting = "Exe.Processes";
+    public string[] Processes { get; init; } = [];
     public int Pending => _steps.Count;
     public bool Truncated { get; private set; }
     public bool Failed { get; private set; }
@@ -92,6 +96,17 @@ public sealed class ExeAim : PgmAim
         return Done(Give(message, outputs));
     }
 
+    // A Message to a Process of the M-Instance: its ID the Nil Item, the Message With the Request, the Process To.
+    private JsonArray MessageTo(string process, string rest)
+    {
+        var id = NewId("msg");
+        var words = Regex.Match(rest, "Nil\\s+\"(?<v>[^\"]*)\"") is { Success: true } n ? n.Groups["v"].Value : "";
+        return new JsonArray(
+            new JsonObject { ["NilItem"] = id },
+            new JsonObject { ["WithItem"] = id, ["Item"] = new JsonObject { ["Header"] = "MMM-MSG-V3.0", ["MInstanceID"] = _session.MInstance, ["MessageID"] = id, ["MessageData"] = new JsonArray(new JsonObject { ["MessageData"] = words }) } },
+            new JsonObject { ["ToItem"] = process });
+    }
+
     // THE REQUEST COMPLEMENTS OF A STEP (2026-12-17): what the step names - Nil, At, To, From, With, each with its value in quotes - is what the M-Instance is asked, as the Request
     // Complements of the Process Action (NilItem, AtItem, ToItem, FromItem, WithItem). A Property Change With "Name=Value" carries the Item Property Report of that change.
     private JsonArray Complements(string kind, string rest)
@@ -118,17 +133,18 @@ public sealed class ExeAim : PgmAim
         var (kind, rest) = _steps.Dequeue();
         if (kind == "offer") { _waitingFor = rest; return; }
         Requested.Add(kind);
-        if (kind != "MM-Send")
+        var toProcess = kind == "MM-Send" && Regex.Match(rest, "\\bTo\\s+\"(?<v>[^\"]*)\"") is { Success: true } tm && Processes.Contains(tm.Groups["v"].Value) ? tm.Groups["v"].Value : null;
+        if (kind != "MM-Send" || toProcess is not null)
         {
             _awaitingId = NewId("pa");
             outputs.Add((_request, new JsonObject { ["Header"] = "MMM-PAC-V3.0", ["MInstanceID"] = _session.MInstance, ["UEnvironmentID"] = _session.UEnvironment, ["ProcessActionID"] = _awaitingId,
-                ["ProcessActionTime"] = Time(), ["RQ-Complements"] = Complements(kind, rest), ["PAStatus"] = new JsonArray(), ["DescrMetadata"] = kind }));
+                ["ProcessActionTime"] = Time(), ["RQ-Complements"] = toProcess is null ? Complements(kind, rest) : MessageTo(toProcess, rest), ["PAStatus"] = new JsonArray(), ["DescrMetadata"] = kind }));
         }
         if (kind is "MM-Animate" or "MM-Move" or "MU-Animate" or "MU-Move" or "MM-Send" or "MU-Send" or "UM-Send")
             outputs.Add((_action, new JsonObject { ["Header"] = "MMM-ACT-V3.0", ["Action"] = kind }));
         // the words of an MM-Send (the first text in quotes: Nil "Hello." To "Pete") go to A-User Formation, which forms the speech
-        if (kind == "MM-Send" && Regex.Match(rest, "\"(?<w>[^\"]+)\"") is { Success: true } said) outputs.Add((_words, Auc.Words(_session, said.Groups["w"].Value.Replace("{Answer}", _answer ?? "", StringComparison.Ordinal))));
+        if (kind == "MM-Send" && toProcess is null && Regex.Match(rest, "\"(?<w>[^\"]+)\"") is { Success: true } said) outputs.Add((_words, Auc.Words(_session, said.Groups["w"].Value.Replace("{Answer}", _answer ?? "", StringComparison.Ordinal))));
         // words are not waited for (no Process Action is requested for them): the next step follows
-        if (kind == "MM-Send" && _steps.Count > 0) Step(outputs);
+        if (kind == "MM-Send" && toProcess is null && _steps.Count > 0) Step(outputs);
     }
 }

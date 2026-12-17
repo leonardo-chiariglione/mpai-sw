@@ -126,7 +126,7 @@ public class DomainAccessOntologyTests
             // the Action asked for, from what Domain Access says can be asked for
             if (schema["properties"]?["action"] is not null)
                 return Task.FromResult(user.Contains("meeting notice", StringComparison.OrdinalIgnoreCase)
-                    ? new JsonObject { ["action"] = "SendAMeetingNotice", ["guests"] = "leonardo@cedeo.net", ["start"] = "2026-12-17T22:00:00Z", ["hours"] = "One", ["secretary"] = "you", ["title"] = "MMM meeting", ["message"] = "None" }.ToJsonString()
+                    ? new JsonObject { ["action"] = "SendAMeetingNotice", ["guests"] = "leonardo@cedeo.net", ["start"] = "2026-12-17T22:00:00Z", ["hours"] = "One", ["secretary"] = "you", ["title"] = "MMM meeting", ["message"] = "Some unspecified message" }.ToJsonString()
                     : new JsonObject { ["action"] = "none" }.ToJsonString());
             var answer = new JsonObject();
             foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(user, @"^(part\d+): ", System.Text.RegularExpressions.RegexOptions.Multiline)) answer[m.Groups[1].Value] = "other";
@@ -218,7 +218,7 @@ public class DomainAccessOntologyTests
     {
         var rig = new PgmRig(new StandInModel(), null, new Dictionary<string, string>
         {
-            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1", [BknAim.OrdersSetting] = BknAim.PlanOrders, [BknAim.InstructionsSetting] = "1"
+            [DacAim.OntologiesSetting] = Path.Combine("Services", "ontologies"), [Mpai.Mmc.Trl.TranslationAim.AsksDomainAccessSetting] = "1", [BknAim.OrdersSetting] = BknAim.PlanOrders, [BknAim.InstructionsSetting] = "1", [ExeAim.ProcessesSetting] = "CreateMeeting"
         });
         ((StgAim)rig.Aims["1PGM-STG-V1.0-I01"]).Initial = new JsonObject
         {
@@ -252,5 +252,6 @@ public class DomainAccessOntologyTests
         await rig.RunAsync();
         var acts = rig.At("MMM-ACT-V3.0").Concat(rig.At("MMM-PAC-V3.0")).OfType<JsonObject>().Select(p => p.ToJsonString()).ToList();
         Assert.Contains(acts, a => a.Contains("\"Action\":\"MM-Send\""));      // Execution asks the User Agent for it; what it carries is the line of the Workflow checked above
+        Assert.Empty(rig.At("PAF-PAV-V1.6").Select(p => SpokenWordsOf((JsonObject)p)).Where(w => w is not null && w.Contains("create;")));
     }
 }

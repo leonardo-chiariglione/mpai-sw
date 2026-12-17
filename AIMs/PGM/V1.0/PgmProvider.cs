@@ -73,7 +73,7 @@ public sealed class PgmProvider : IAimProvider
                 settings.TryGetValue(PlnAim.KnowledgeSetting, out var pk) && pk.Length > 0 ? pk : System.IO.Path.Combine("AIMs", "PGM", "V1.0", "Planning"))),
             "1PGM-HRM-V1.0-I01" => new HrmAim(aimName, Ports(aimName)),
             "1PGM-STG-V1.0-I01" => new StgAim(aimName, Ports(aimName)),
-            "1PGM-EXE-V1.0-I01" => new ExeAim(aimName, Ports(aimName)),
+            "1PGM-EXE-V1.0-I01" => new ExeAim(aimName, Ports(aimName)) { Processes = List(ExeAim.ProcessesSetting) ?? [] },
             "1PGM-USR-V1.0-I01" => new UsrAim(aimName, Ports(aimName)),
             "1PGM-PAL-V1.0-I01" => new PalAim(aimName, Ports(aimName)),
             "1PGM-PSD-V1.0-I01" => new PsdAim(aimName, Ports(aimName)),
