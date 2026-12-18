@@ -126,6 +126,29 @@ function label(text) {
   return new CSS2DObject(d);
 }
 
+// THE LABELS OF THE SQUARE (2026-12-18, the user: "this corruption" - thirty-three villa names piled on one another at the horizon): a label is drawn only within a distance (a villa 35 m, the other
+// places 160 m), only in front of the camera, and not on top of one already drawn: the places that matter first (Apartment, Theatre, Cafe, Library, MPAI, the rank), then the nearest.
+const labelPoint = new THREE.Vector3();
+function placeLabels() {
+  const candidates = [];
+  for (const l of buildingLabels) {
+    l.getWorldPosition(labelPoint);
+    const far = labelPoint.distanceTo(camera.position), villa = /^Villa /.test(l.element.textContent);
+    if (far > (villa ? 35 : 160)) { l.visible = false; continue; }
+    labelPoint.project(camera);
+    if (labelPoint.z > 1 || Math.abs(labelPoint.x) > 1.05 || Math.abs(labelPoint.y) > 1.05) { l.visible = false; continue; }
+    candidates.push({ l, villa, far, sx: (labelPoint.x + 1) / 2 * innerWidth, sy: (1 - labelPoint.y) / 2 * innerHeight });
+  }
+  candidates.sort((a, b) => Number(a.villa) - Number(b.villa) || a.far - b.far);
+  const placed = [];
+  for (const c of candidates) {
+    const w = c.l.element.textContent.length * 8 + 16, h = 26;
+    const covered = placed.some(r => Math.abs(r.sx - c.sx) < (r.w + w) / 2 && Math.abs(r.sy - c.sy) < (r.h + h) / 2);
+    c.l.visible = !covered;
+    if (!covered) placed.push({ sx: c.sx, sy: c.sy, w, h });
+  }
+}
+
 
 // ---------------------------------------------------------------- the world (?world): the Square, the buildings (glTF), their doors
 // AllApps/MMM/World/world.json says where everything is: the Square, the buildings with their walls and doors, the rooms, the seats, the acoustics of the meeting room. The buildings are
@@ -3757,6 +3780,7 @@ renderer.setAnimationLoop(() => {
     if (d.yaw != null) d.object.rotation.y = Math.PI + d.yaw * Math.PI / 180;   // a Persona looks where its yaw says (the model faces +z at rest; yaw 0 is north, -z)
   }
   if (W && client) for (const l of buildingLabels) l.visible = client.loc === 'MVS';
+  if (W && client && client.loc === 'MVS') placeLabels();
   if (W && client) for (const g of gates) g.label.visible = g.at === client.loc;
   if (W && client) for (const d of doors) d.leaf.visible = d.id !== 'Theatre-StageSteps' && (!!d.locked || !d.open || Math.hypot(client.x - d.x, client.y - d.y) > 2);      // the steps to the stage are an opening of the proscenium, never a leaf (only the Rights keep the audience off the stage)      // one rule (2026-12-03): every door is seen; it opens as one comes to it, unless it is closed or closed to this User, and closes behind
   if (W && client) for (const d of doors) if (d.label) d.label.visible = d.id !== 'Theatre-StageSteps' && (d.from === client.at && client.at !== 'MVS' || d.to === client.at && d.from !== 'MVS') && (client.at === 'Atrium' || d.id === 'MeetingRoom-door' || Math.hypot(client.x - d.x, client.y - d.y) < 22);   // the doors of the place it is in: in the atrium all of them, elsewhere those within 22 m (13 m hid them; all of them piled up), and the MMM meeting room's always (2026-12-03)   // the names of the buildings are for whoever is outside
